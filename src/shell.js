@@ -4,6 +4,7 @@ function svgI(d, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" vie
 var ICON = {
   all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
+  essentials: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',
@@ -127,9 +128,9 @@ function apply() {
 function setView(v) {
   if (!(v === 'all' || v === 'live' || v === 'cut' || catById[v])) v = 'all';
   S.view = v; if (S.q) { S.q = ''; qIn.value = ''; }
-  apply(); writeHash(); window.scrollTo(0, 0);
+  anchorPad.style.height = '0'; apply(); writeHash(); window.scrollTo(0, 0);
 }
-function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; apply(); window.scrollTo(0, 0); }
+function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; anchorPad.style.height = '0'; apply(); window.scrollTo(0, 0); }
 qIn.addEventListener('input', function () { setQ(qIn.value); });
 clrBtn.addEventListener('click', function () { setQ(''); qIn.focus(); });
 
@@ -174,11 +175,19 @@ var insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#
 /* Opening or closing the inspector changes the grid's width, so cards reflow (3 to 2 columns). The width change
    is instant (see .main in shell.css), so we can apply it, read the card's new position and scroll back in the
    same frame, before anything is painted: the card stays exactly where it was, with no visible jump. */
+var anchorPad = el('<div class="anchor-pad" aria-hidden="true"></div>');
+content.appendChild(anchorPad);
 function anchorCard(card, apply) {
   var y0 = card.getBoundingClientRect().top;
   apply();
+  anchorPad.style.height = '0';
   var dy = card.getBoundingClientRect().top - y0;   // forces layout now
-  if (Math.abs(dy) > .5) window.scrollBy(0, dy);
+  if (Math.abs(dy) > .5) {
+    /* a card in the last rows can need more scroll than the page has: lend it the missing height */
+    var doc = document.documentElement, short = window.scrollY + dy - (doc.scrollHeight - window.innerHeight);
+    if (short > 0) anchorPad.style.height = Math.ceil(short) + 'px';
+    window.scrollBy(0, dy);
+  }
 }
 function openInsp(id, keepFocus) {
   var e = byId[id], cat = catById[e.cat]; if (!e) return;
@@ -268,6 +277,7 @@ function gridMove(from, key) {
 }
 document.addEventListener('keydown', function (ev) {
   var t = ev.target, k = ev.key, mod = ev.ctrlKey || ev.metaKey;
+  if (ev.defaultPrevented) return;   // a demo already used this key (arrow keys in a tab list, Esc in a menu)
   if ((mod && k.toLowerCase() === 'k') || (k === '/' && !typing(t))) { ev.preventDefault(); qIn.focus(); qIn.select(); return; }
   if (t === qIn) {
     if (k === 'Escape') { ev.preventDefault(); if (qIn.value) setQ(''); else qIn.blur(); }
@@ -294,7 +304,7 @@ document.addEventListener('keydown', function (ev) {
   }
   if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  if (/^[0-7]$/.test(k)) { setView(k === '0' ? 'all' : CATS[+k - 1].id); }
+  if (/^[0-9]$/.test(k) && (k === '0' || CATS[+k - 1])) { setView(k === '0' ? 'all' : CATS[+k - 1].id); }
 });
 /* simple focus trap only when the inspector covers the page (narrow screens) */
 insp.addEventListener('keydown', function (ev) {

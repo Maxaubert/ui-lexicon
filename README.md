@@ -9,19 +9,21 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-Effects are grouped in seven categories:
+Effects are grouped in eight categories:
 
 | Category | Examples |
 |---|---|
+| Essentials | Tab underline, chip, toggle switch, sticky header, sliding tab indicator, modal, toast, skeleton loader, command palette |
 | Cursor & hover | Cursor glow border, magnetic button, blob cursor, lens, focus cards, dock magnification |
 | Scroll | Parallax, sticky scroll reveal, scroll stack, scroll velocity marquee |
 | Text | Text scramble, split text, Dia text reveal, split-flap board |
 | Surfaces & materials | Glassmorphism, neumorphism, holographic card, liquid glass, progressive blur |
-| Layout & navigation | Bento grid, sliding tab indicator, card stack |
+| Layout & navigation | Bento grid, layout grid, card stack |
 | Transitions & motion | View transitions, physics particles |
 | 3D & depth | Tilt card, orbital gallery, magnet lines |
 
-Basics everyone already knows (gradient text, hover underlines, skeleton loaders and the like) are left out on purpose.
+**Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
+They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
 
 ## Use it
 
@@ -33,7 +35,7 @@ HTML, CSS and JavaScript.
 | `/` or `Ctrl+K` | Search |
 | `J` / `K` or arrows | Next / previous effect in the inspector |
 | `C` | Copy the code of the open effect |
-| `0` to `7` | Jump to a category |
+| `1` to `8` | Jump to a category (`0` shows all) |
 | `D` | Toggle compact grid |
 | `[` | Collapse the sidebar |
 | `Esc` | Close |
