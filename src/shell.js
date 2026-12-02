@@ -171,17 +171,14 @@ function copyText(txt, msg, btn) {
 
 /* ---------- inspector ---------- */
 var insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), drCtx = null, closeT = 0;
-/* Opening or closing the inspector changes the grid's width, so cards reflow (3 to 2 columns) while the margin
-   animates. Keep the given card at the same height on screen through the whole reflow. */
-var anchorRaf = 0;
-function anchorCard(card, done) {
-  cancelAnimationFrame(anchorRaf);
-  var y0 = card.getBoundingClientRect().top, t0 = performance.now();
-  (function tick(now) {
-    var dy = card.getBoundingClientRect().top - y0;
-    if (Math.abs(dy) > .5) window.scrollBy(0, dy);
-    if (now - t0 < 450) anchorRaf = requestAnimationFrame(tick); else if (done) done();
-  })(t0);
+/* Opening or closing the inspector changes the grid's width, so cards reflow (3 to 2 columns). The width change
+   is instant (see .main in shell.css), so we can apply it, read the card's new position and scroll back in the
+   same frame, before anything is painted: the card stays exactly where it was, with no visible jump. */
+function anchorCard(card, apply) {
+  var y0 = card.getBoundingClientRect().top;
+  apply();
+  var dy = card.getBoundingClientRect().top - y0;   // forces layout now
+  if (Math.abs(dy) > .5) window.scrollBy(0, dy);
 }
 function openInsp(id, keepFocus) {
   var e = byId[id], cat = catById[e.cat]; if (!e) return;
@@ -208,11 +205,8 @@ function openInsp(id, keepFocus) {
     var cb = $('.copy', inBody); cb.addEventListener('click', function () { copyText(code, e.name + ' code copied', cb); });
   }
   inBody.scrollTop = 0;
-  if (!wasOpen) {
-    // anchor first (records the card's position before the layout changes), then make sure it is fully visible
-    anchorCard(e.card, function () { e.card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); });
-    body.classList.add('inspecting');
-  } else e.card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+  if (!wasOpen) anchorCard(e.card, function () { body.classList.add('inspecting'); });
+  else e.card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
   updatePos(); writeHash();
   if (!keepFocus) $('#close').focus({ preventScroll: true });
 }
@@ -227,8 +221,9 @@ function step(d) {
 function closeInsp(silent) {
   if (!S.cur) return;
   var e = byId[S.cur]; e.card.classList.remove('cur');
-  if (!e.card.hidden) anchorCard(e.card);
-  body.classList.remove('inspecting'); S.cur = null;
+  if (!e.card.hidden) anchorCard(e.card, function () { body.classList.remove('inspecting'); });
+  else body.classList.remove('inspecting');
+  S.cur = null;
   if (drCtx) { drCtx.destroy(); drCtx = null; }
   closeT = setTimeout(function () { if (!S.cur) inBody.innerHTML = ''; }, 300);
   writeHash();
