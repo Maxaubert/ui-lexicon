@@ -237,20 +237,29 @@ demos['dock-magnification'] = function (st, x) {
   var cols = ['#c8ff2e', '#ff4fa3', '#3de0ff', '#ffd23a', '#9a7bff', '#ff7a3d'], h = '';
   cols.forEach(function (c, i) { h += '<div class="dk" style="background:' + c + '">' + mkIcon(GLOW_ICONS[i]) + '</div>'; });
   st.innerHTML = '<div class="dockwrap"><div class="dock">' + h + '</div></div>';
-  var items = [].slice.call(st.querySelectorAll('.dk')), size = items.map(function () { return 42; }), mx = null;
+  // Every icon keeps a fixed 42px slot, so the bar never resizes. Icons only scale visually (up from the
+  // bottom edge) and neighbours slide apart to make room, like the macOS dock.
+  var BASE = 42, PEAK = 30, SPREAD = 42, GAP = 8;   // side padding (40px) holds the spread, so icons stay inside the bar
+  var dock = $('.dock', st), pad = parseFloat(getComputedStyle(dock).paddingLeft) || 0;
+  var items = [].slice.call(st.querySelectorAll('.dk')), size = items.map(function () { return BASE; }), mx = null;
   x.on(st, 'pointermove', function (e) { mx = e.clientX; });
   x.on(st, 'pointerleave', function () { mx = null; });
   x.loop(function () {
-    var rects = items.map(function (i) { return i.getBoundingClientRect(); });
+    var dr = dock.getBoundingClientRect(), k = dr.width / (dock.offsetWidth || 1), extra = [], total = 0; // k: any CSS scale on the dock
     items.forEach(function (it, i) {
-      var c = rects[i].left + rects[i].width / 2, tgt = 42;
-      if (mx !== null) { var d = Math.abs(mx - c); tgt = 42 + 40 * Math.exp(-(d * d) / (2 * 55 * 55)); }
+      var c = dr.left + (pad + i * (BASE + GAP) + BASE / 2) * k, tgt = BASE;   // fixed slot centre, unaffected by the animation
+      if (mx !== null) { var d = (mx - c) / k; tgt = BASE + PEAK * Math.exp(-(d * d) / (2 * SPREAD * SPREAD)); }
       size[i] += (tgt - size[i]) * .22;
-      it.style.width = it.style.height = size[i].toFixed(1) + 'px';
+      extra[i] = size[i] - BASE; total += extra[i];
+    });
+    var run = 0;
+    items.forEach(function (it, i) {
+      var shift = run + extra[i] / 2 - total / 2; run += extra[i];
+      it.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + (size[i] / BASE).toFixed(4) + ')';
     });
   });
 };
-CODE['dock-magnification'] = 'const base = 42, peak = 40, spread = 55; // px\nlet mouseX = null;\ndock.addEventListener("pointermove", e => mouseX = e.clientX);\ndock.addEventListener("pointerleave", () => mouseX = null);\n\nfunction frame() {\n  for (const icon of dock.children) {\n    const r = icon.getBoundingClientRect();\n    const d = mouseX === null ? 1e9 : Math.abs(mouseX - (r.left + r.width / 2));\n    const target = base + peak * Math.exp(-(d * d) / (2 * spread * spread));\n    const cur = parseFloat(icon.style.width) || base;\n    icon.style.width = icon.style.height = cur + (target - cur) * 0.22 + "px";\n  }\n  requestAnimationFrame(frame);\n}\nframe();\n\n/* CSS */\n.dock { display: flex; align-items: flex-end; gap: 8px; }';
+CODE['dock-magnification'] = '/* Fixed slots: the bar never resizes; icons scale up from the bottom and push neighbours aside */\n.dock { display: flex; align-items: flex-end; gap: 8px; }\n.dock > * { width: 42px; height: 42px; flex: none; transform-origin: 50% 100%; will-change: transform; }\n\nconst BASE = 42, PEAK = 30, SPREAD = 42, GAP = 8, icons = [...dock.children], size = icons.map(() => BASE);\nlet mouseX = null;\ndock.addEventListener("pointermove", e => mouseX = e.clientX);\ndock.addEventListener("pointerleave", () => mouseX = null);\n\n(function frame() {\n  const left = icons[0].getBoundingClientRect().left;\n  const extra = icons.map((icon, i) => {\n    const d = mouseX === null ? 1e9 : mouseX - (left + i * (BASE + GAP) + BASE / 2); // fixed slot centre\n    const target = BASE + PEAK * Math.exp(-(d * d) / (2 * SPREAD * SPREAD));\n    size[i] += (target - size[i]) * 0.22;\n    return size[i] - BASE;\n  });\n  const total = extra.reduce((a, b) => a + b, 0);\n  let run = 0;\n  icons.forEach((icon, i) => {\n    const shift = run + extra[i] / 2 - total / 2; run += extra[i];\n    icon.style.transform = "translateX(" + shift + "px) scale(" + size[i] / BASE + ")";\n  });\n  requestAnimationFrame(frame);\n})();';
 
 demos['blob-cursor'] = function (st, x) {
   st.innerHTML = '<div class="bc"><div class="bc-targets"><button class="bc-t">Say hello</button><button class="bc-t">Open menu</button><button class="bc-t">Buy now</button></div><div class="bc-blob"></div></div>';
