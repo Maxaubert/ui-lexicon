@@ -58,7 +58,7 @@ body.collapsed .collapse svg { transform: scaleX(-1); }
 body.collapsed .ni { justify-content: center; padding: 0; }
 
 /* ---------- main ---------- */
-.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin .22s var(--ease); }
+.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); } /* margin-right (inspector) changes instantly so the scroll anchor is exact */
 body.collapsed .main { margin-left: var(--swc); }
 .bar { position: sticky; top: 0; z-index: 20; height: var(--top); display: flex; align-items: center; gap: 12px; padding: 0 20px 0 24px; background: rgba(10, 10, 14, .86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--hair); }
 .menu { display: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--fg); place-items: center; }
