@@ -9,21 +9,25 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-Effects are grouped in eight categories:
+114 effects, grouped in 9 categories:
 
-| Category | Examples |
-|---|---|
-| Essentials | Tab underline, chip, toggle switch, sticky header, sliding tab indicator, modal, toast, skeleton loader, command palette |
-| Cursor & hover | Cursor glow border, magnetic button, blob cursor, lens, focus cards, dock magnification |
-| Scroll | Parallax, sticky scroll reveal, scroll stack, scroll velocity marquee |
-| Text | Text scramble, split text, Dia text reveal, split-flap board |
-| Surfaces & materials | Glassmorphism, neumorphism, holographic card, liquid glass, progressive blur |
-| Layout & navigation | Bento grid, layout grid, card stack |
-| Transitions & motion | View transitions, physics particles |
-| 3D & depth | Tilt card, orbital gallery, magnet lines |
+| Category | Effects | Examples |
+|---|---|---|
+| Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
+| Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
+| Cursor & hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
+| Scroll | 9 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar |
+| Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
+| Surfaces & materials | 9 | Glassmorphism, liquid glass, metallic paint, shine sweep, datamosh |
+| Layout & navigation | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
+| Transitions & motion | 7 | View transitions, marquee, theme toggle reveal, clip-path polygon reveal, animated list |
+| 3D & depth | 7 | Tilt card, card flip, orbital gallery, sticker peel, depth-map scan reveal |
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
+
+**Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
+progress, bursts and nudges.
 
 ## Use it
 
@@ -35,7 +39,7 @@ HTML, CSS and JavaScript.
 | `/` or `Ctrl+K` | Search |
 | `J` / `K` or arrows | Next / previous effect in the inspector |
 | `C` | Copy the code of the open effect |
-| `1` to `8` | Jump to a category (`0` shows all) |
+| `1` to `9` | Jump to a category (`0` shows all) |
 | `D` | Toggle compact grid |
 | `[` | Collapse the sidebar |
 | `Esc` | Close |
@@ -55,6 +59,15 @@ node build.js
 | `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, grid, search, inspector, keyboard |
 
 The build fails if any text contains an em-dash.
+
+Each effect also needs:
+
+- `META[slug].act`: the action chip on its tile (`Hover`, `Move`, `Drag`, `Click`, `Hold`, `Scroll`, `Type`, `Keys`,
+  `Watch`, or two joined with ` or `). `hc` moves the chip to another corner (`tl`, `tr`, `bl`, `br`, `tc`, `bc`).
+- `SUB[slug]`: its subgroup inside the category. `SUBS` sets the order of the subgroups.
+- An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
+  `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
+  so scrolling the page past a tile never gets stuck.
 
 ## License
 
