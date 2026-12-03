@@ -24,7 +24,7 @@
   --ui: "Schibsted Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #0a0a0e; --side: #0d0d12; --hair: rgba(255, 255, 255, .065); --hair2: rgba(255, 255, 255, .11);
   --dim: #8b889b; --hov: rgba(255, 255, 255, .045); --sel: rgba(255, 255, 255, .075);
-  --sw: 236px; --swc: 60px; --top: 52px; --insp: 480px;
+  --sw: 274px; --swc: 60px; --top: 52px; --insp: 480px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
   --cardmin: 340px; --gap: 14px;
 }
 * { box-sizing: border-box; }
@@ -47,7 +47,7 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .collapse:hover { background: var(--hov); color: var(--fg); }
 .nav { flex: 1; overflow: auto; padding: 6px 8px 16px; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
-.grp { margin-top: 18px; padding: 0 10px 6px; font-size: 11.5px; font-weight: 500; color: var(--dim); white-space: nowrap; }
+.grp { margin-top: 20px; padding: 0 10px 6px; font-size: 11.5px; font-weight: 550; color: var(--dim); letter-spacing: .02em; white-space: nowrap; }
 .ni { width: 100%; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #c9c6d4; text-align: left; white-space: nowrap; transition: background .12s, color .12s; }
 .ni:hover { background: var(--hov); color: var(--fg); }
 .ni[aria-current="true"] { background: var(--sel); color: var(--fg); }
@@ -55,16 +55,39 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .ni[aria-current="true"] .ic, .ni:hover .ic { color: var(--c, var(--fg)); }
 .ni .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 .ni .ct { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ni[data-view] { padding-right: 32px; } /* view counts line up with the category counts (left of the chevron) */
+/* sidebar zones (Basics, Effects, Views); each category folds out a rail of its subsections */
+.nc .ni .chev { width: 16px; height: 16px; display: grid; place-items: center; margin-right: -4px; color: var(--dim); opacity: .55; transition: transform .3s var(--ease), opacity .15s; }
+.nc .ni .chev svg { width: 12px; height: 12px; stroke-width: 2; }
+.nc .ni:hover .chev, .nc.open .ni .chev { opacity: 1; }
+.nc.open .ni .chev { transform: rotate(90deg); }
+.nc.zero .ni { opacity: .42; }
+.ns { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
+.nc.open .ns { grid-template-rows: 1fr; }
+.ns-in { min-height: 0; overflow: hidden; }
+.ns-rail { position: relative; margin: 2px 0 8px 18px; padding-left: 1px; }
+.ns-rail::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: color-mix(in srgb, var(--c) 22%, var(--hair)); }
+.nsi { position: relative; width: 100%; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 32px 0 19px; border: 0; border-radius: 7px; background: none; color: var(--dim); font-size: 13px; text-align: left; white-space: nowrap; transition: background .12s, color .12s; }
+.nsi .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nsi .ct { font-size: 11.5px; color: var(--dim); opacity: .8; font-variant-numeric: tabular-nums; }
+.nsi:hover { background: var(--hov); color: var(--fg); }
+.nsi::before { content: ''; position: absolute; left: -2.5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--c); transform: scale(0); transition: transform .25s var(--ease); }
+.nsi[aria-current="true"] { color: var(--fg); }
+.nsi[aria-current="true"]::before { transform: scale(1); }
 .side-foot { flex: none; border-top: 1px solid var(--hair); padding: 10px 16px; display: flex; gap: 14px; align-items: center; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; }
 .side-foot span { display: inline-flex; align-items: center; gap: 6px; }
 
 body.collapsed .side { width: var(--swc); }
 body.collapsed .brand span, body.collapsed .ni .lb, body.collapsed .ni .ct, body.collapsed .side-foot { display: none; }
 body.collapsed .grp { height: 1px; padding: 0; margin: 14px 10px; background: var(--hair); color: transparent; overflow: hidden; }
+.nav > .grp:first-child { margin-top: 4px; }
 body.collapsed .side-top { padding: 0 0 0 19px; }
 body.collapsed .side-top .collapse { position: absolute; left: calc(var(--swc) - 14px); top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink3); border: 1px solid var(--hair2); color: var(--fg); }
 body.collapsed .collapse svg { transform: scaleX(-1); }
 body.collapsed .ni { justify-content: center; padding: 0; }
+body.collapsed .ni[data-view] { padding-right: 10px; }
+body.collapsed .ns, body.collapsed .nc .ni .chev { display: none; } /* the collapsed rail shows icons only */
+@media (max-width: 600px) { body.collapsed .ns { display: grid; } body.collapsed .nc .ni .chev { display: grid; } }
 
 /* ---------- main ---------- */
 .main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); } /* margin-right (inspector) changes instantly so the scroll anchor is exact */
@@ -91,15 +114,34 @@ body.collapsed .main { margin-left: var(--swc); }
 
 /* ---------- grid ---------- */
 .content { padding: 8px 24px 80px; }
-.sec { padding-top: 18px; }
-.sec-h { display: flex; align-items: center; gap: 10px; height: 34px; margin-bottom: 8px; color: var(--dim); font-size: 12.5px; font-weight: 500; }
-.sec-h .sw { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-.sec-h b { color: #d6d3df; font-weight: 550; }
-.sec-h::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
-body.single .sec-h { display: none; }
-body.single .sec { padding-top: 16px; }
+/* one scroll: a heading per category, and each subsection in one soft box with its name on the top edge */
+.sec { padding-top: 44px; scroll-margin-top: var(--top); }
+.content > .sec:first-child { padding-top: 22px; }
+.sec-h { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; margin: 0 4px 30px; color: var(--dim); font-size: 12.5px; font-weight: 500; }
+.sec-h .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.sec-h h2 { margin: 0; font: 650 22px/1.2 var(--display); letter-spacing: -.012em; color: var(--fg); text-wrap: balance; }
+.sec-h .num { font-size: 13px; color: var(--dim); }
+.sec-h .blurb { grid-column: 2 / -1; margin: 4px 0 0; max-width: 68ch; font-size: 13.5px; color: var(--dim); }
+.sbox { position: relative; margin-top: 30px; padding: 26px 14px 14px; border-radius: 26px; border: 1px solid color-mix(in srgb, var(--c) 13%, var(--hair)); background: color-mix(in srgb, var(--c) 3%, transparent); scroll-margin-top: calc(var(--top) + 30px); transition: border-color .6s var(--ease); }
+.sec-h + .sbox, .sec-h ~ .sbox:first-of-type { margin-top: 0; }
+.sbox-l { position: absolute; top: 0; left: 18px; transform: translateY(-50%); height: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 0 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 20%, var(--hair)); background: color-mix(in srgb, var(--c) 7%, var(--bg)); font-size: 12.5px; white-space: nowrap; }
+.sbox-l b { font-weight: 550; color: #dedbe6; }
+.sbox-l .num { font-size: 11.5px; color: var(--dim); }
+.sbox.hit { animation: sbox-hit 1.4s var(--ease); } /* a short border flash on the box a sidebar click jumped to */
+@keyframes sbox-hit { 0%, 25% { border-color: color-mix(in srgb, var(--c) 55%, var(--hair)); } 100% { border-color: color-mix(in srgb, var(--c) 13%, var(--hair)); } }
+body.compact .sbox { padding: 24px 10px 10px; border-radius: 20px; margin-top: 26px; }
+body.compact .sec-h + .sbox { margin-top: 0; }
+/* with the inspector open, a tighter box keeps two cards above their 300px layout */
+@media (min-width: 1280px) { body.inspecting .sbox { padding-left: 9px; padding-right: 9px; } }
+@media (max-width: 600px) {
+  .sbox { padding: 24px 8px 8px; border-radius: 20px; }
+  .sbox-l { left: 14px; }
+  .sec-h h2 { font-size: 19px; }
+}
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--cardmin), 100%), 1fr)); gap: var(--gap); }
 body.compact { --cardmin: 248px; --gap: 10px; }
+/* the boxes and the wider sidebar take 78px from the grid, so keep two card columns on small laptops */
+@media (min-width: 601px) and (max-width: 1100px) { :root { --cardmin: 300px; } }
 /* demo fitting follows the real card width, not the density setting */
 .card { container: card / inline-size; }
 @container card (max-width: 372px) {
@@ -177,13 +219,6 @@ body.compact .name .t { font-size: 12.5px; }
 body.compact .ah { height: 20px; font-size: 10.5px; padding: 0 7px 0 5px; }
 body.compact .ah svg.i { width: 12px; height: 12px; }
 
-/* subgroup headings inside a category view */
-.sub-h { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; padding: 12px 2px 0; font-size: 12px; color: var(--dim); }
-.sub-h:first-child { padding-top: 0; }
-.sub-h b { font-weight: 500; color: #bcb8c8; }
-.sub-h .num { font-size: 11.5px; opacity: .75; }
-body:not(.single) .sub-h { display: none; }
-body.compact .sub-h { display: none; } /* compact packs 4+ columns: row breaks per subgroup would leave many holes, so the order alone groups them */
 .stage.bg-warm { background: #2b140f; }
 
 /* static preview for effects without a demo yet */
@@ -278,6 +313,7 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
 /* the reduced-motion rule above gives every element a 1 ms transition on all properties; the pad's height must apply at once, or anchorCard measures the old page height */
 .anchor-pad { transition: none !important; }
+
 
 
 /* ======= demos ======= */
@@ -2813,13 +2849,13 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 var CATS = [
   { id: 'essentials', title: 'Essentials', blurb: 'Common UI patterns everyone has seen. Know their names to describe a site precisely.', color: '#c3ccda' },
   { id: 'micro', title: 'Micro-interactions', blurb: 'Small feedback animations: button states, progress, success bursts, nudges.', color: '#ff9ecf' },
-  { id: 'cursor', title: 'Cursor & hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
+  { id: 'cursor', title: 'Cursor and hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
   { id: 'scroll', title: 'Scroll', blurb: 'Effects driven by how far or how fast you scroll.', color: '#ff7a3d' },
   { id: 'text', title: 'Text', blurb: 'Ways to bring words on screen.', color: '#ff4fa3' },
-  { id: 'surface', title: 'Surfaces & materials', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
-  { id: 'layout', title: 'Layout & navigation', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
-  { id: 'motion', title: 'Transitions & motion', blurb: 'Motion between states and screens.', color: '#ffd23a' },
-  { id: 'depth', title: '3D & depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' }
+  { id: 'surface', title: 'Backgrounds and surfaces', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
+  { id: 'layout', title: 'Layout', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
+  { id: 'motion', title: 'Transitions', blurb: 'Motion between states and screens.', color: '#ffd23a' },
+  { id: 'depth', title: '3D and depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' }
 ];
 var E = [
   ['essentials', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
@@ -3072,7 +3108,7 @@ var META = {
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
-  essentials: ['Navigation', 'Overlays', 'Inputs and controls', 'Feedback and status', 'Content and layout'],
+  essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Feedback and loading', 'Content blocks', 'Page sections'],
   micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging'],
@@ -3093,40 +3129,42 @@ var SUB = {
   'pagination': 'Navigation',
   'stepper': 'Navigation',
   'scroll-to-top-button': 'Navigation',
-  /* essentials: Overlays */
-  'tooltip': 'Overlays',
-  'popover': 'Overlays',
-  'dropdown-menu': 'Overlays',
-  'modal-dialog': 'Overlays',
-  'drawer': 'Overlays',
-  'backdrop': 'Overlays',
-  'toast': 'Overlays',
-  'cookie-banner': 'Overlays',
-  'command-palette': 'Overlays',
-  /* essentials: Inputs and controls */
-  'chip': 'Inputs and controls',
-  'toggle-switch': 'Inputs and controls',
-  'checkbox': 'Inputs and controls',
-  'radio-button': 'Inputs and controls',
-  'segmented-control': 'Inputs and controls',
-  'autocomplete': 'Inputs and controls',
-  'call-to-action': 'Inputs and controls',
-  'floating-action-button': 'Inputs and controls',
-  'focus-ring': 'Inputs and controls',
-  /* essentials: Feedback and status */
-  'badge': 'Feedback and status',
-  'progress-bar': 'Feedback and status',
-  'spinner': 'Feedback and status',
-  'skeleton-loader': 'Feedback and status',
-  'empty-state': 'Feedback and status',
-  'ripple': 'Feedback and status',
-  /* essentials: Content and layout */
-  'hero-section': 'Content and layout',
-  'accordion': 'Content and layout',
-  'carousel': 'Content and layout',
-  'avatar-stack': 'Content and layout',
-  'keyboard-key-hint': 'Content and layout',
-  'scroll-reveal': 'Content and layout',
+  /* essentials: Menus and overlays */
+  'tooltip': 'Menus and overlays',
+  'popover': 'Menus and overlays',
+  'dropdown-menu': 'Menus and overlays',
+  'modal-dialog': 'Menus and overlays',
+  'drawer': 'Menus and overlays',
+  'backdrop': 'Menus and overlays',
+  'command-palette': 'Menus and overlays',
+  'cookie-banner': 'Menus and overlays',
+  'toast': 'Menus and overlays',
+  /* essentials: Buttons and actions */
+  'call-to-action': 'Buttons and actions',
+  'floating-action-button': 'Buttons and actions',
+  'ripple': 'Buttons and actions',
+  'focus-ring': 'Buttons and actions',
+  'keyboard-key-hint': 'Buttons and actions',
+  /* essentials: Form controls */
+  'chip': 'Form controls',
+  'toggle-switch': 'Form controls',
+  'checkbox': 'Form controls',
+  'radio-button': 'Form controls',
+  'segmented-control': 'Form controls',
+  'autocomplete': 'Form controls',
+  /* essentials: Feedback and loading */
+  'spinner': 'Feedback and loading',
+  'skeleton-loader': 'Feedback and loading',
+  'progress-bar': 'Feedback and loading',
+  'badge': 'Feedback and loading',
+  'empty-state': 'Feedback and loading',
+  /* essentials: Content blocks */
+  'avatar-stack': 'Content blocks',
+  'accordion': 'Content blocks',
+  'carousel': 'Content blocks',
+  /* essentials: Page sections */
+  'hero-section': 'Page sections',
+  'scroll-reveal': 'Page sections',
   /* micro: Buttons */
   'press-feedback': 'Buttons',
   'stateful-button': 'Buttons',
@@ -9713,16 +9751,46 @@ var body = document.body, content = $('#content'), nav = $('#nav'), qIn = $('#q'
 var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
-/* ---------- sidebar ---------- */
+/* ---------- sidebar ----------
+   Two zones, Basics and Effects. Each category folds out its subsections. A click jumps (smooth scroll), it never
+   filters; the scrollspy below keeps the current category and subsection lit and the open fold in step. */
 function navItem(view, label, icon, n, color, key) {
   return '<button class="ni" data-view="' + view + '"' + (color ? ' style="--c:' + color + '"' : '') + ' title="' + esc(label) + (key != null ? '  (' + key + ')' : '') + '">' +
     '<span class="ic">' + svgI(icon) + '</span><span class="lb">' + esc(label) + '</span><span class="ct">' + n + '</span></button>';
 }
-var navH = navItem('all', 'All effects', ICON.all, effects.length, null, 0) + navItem('live', 'Live demos', ICON.live, liveCount, null) + '<div class="grp">Categories</div>';
-CATS.forEach(function (c, i) { navH += navItem(c.id, c.title, ICON[c.id], effects.filter(function (e) { return e.cat === c.id; }).length, c.color, i + 1); });
-navH += '<div class="grp">Review</div>' + navItem('cut', 'Cut list', ICON.cut, CUT.length, '#ff5a4d');
+var ZONES = [['Basics', ['essentials', 'micro']], ['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']]];
+function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
+  var out = (SUBS[cid] || []).slice();
+  effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
+  return out.filter(function (sb) { return effects.some(function (e) { return e.cat === cid && e.sub === sb; }); });
+}
+function subId(cid, sb) { return 'sub-' + cid + '-' + (slug(sb) || 'other'); }
+var navH = '';
+ZONES.forEach(function (z) {
+  navH += '<div class="grp">' + z[0] + '</div>';
+  z[1].forEach(function (cid) {
+    var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
+    navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" title="' + esc(c.title) + '  (' + k + ')">' +
+      '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
+      '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
+      '<div class="ns" id="ns-' + cid + '" inert><div class="ns-in"><div class="ns-rail">' +
+      subsOf(cid).map(function (sb) {
+        var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
+        return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
+      }).join('') + '</div></div></div></div>';
+  });
+});
+navH += '<div class="grp">Views</div>' + navItem('live', 'Live demos only', ICON.live, liveCount, null) + navItem('cut', 'Cut list', ICON.cut, CUT.length, '#ff5a4d');
 nav.innerHTML = navH;
-nav.addEventListener('click', function (ev) { var b = ev.target.closest('.ni'); if (!b) return; setView(b.dataset.view); body.classList.remove('navopen'); });
+nav.addEventListener('click', function (ev) {
+  var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
+  if (sb) jumpTo(sb.dataset.cat, sb.dataset.sub);
+  else if (b && b.dataset.cat) jumpTo(b.dataset.cat);
+  else if (b) setView(S.view === b.dataset.view ? 'all' : b.dataset.view);   // a view is a toggle: click again for everything
+  else return;
+  body.classList.remove('navopen');
+});
 
 /* ---------- grid ---------- */
 var STILL = {
@@ -9800,28 +9868,35 @@ function actHint(e, stage, wrap, x) {
 }
 
 var cards = [];
+/* One continuous page: a heading per category, and each subsection in its own soft box with its name on the top edge. */
 CATS.forEach(function (c) {
   var list = effects.filter(function (e) { return e.cat === c.id; });
-  var sec = el('<section class="sec" data-cat="' + c.id + '"><div class="sec-h" style="--c:' + c.color + '"><i class="sw"></i><b>' + esc(c.title) + '</b><span class="num"></span></div><div class="grid"></div></section>');
-  var grid = $('.grid', sec), sub = null;
-  list.forEach(function (e) {
-    if (e.sub !== sub) { // subgroup heading: a full grid row, shown only in a category view
-      sub = e.sub;
-      grid.appendChild(el('<div class="sub-h" style="--c:' + c.color + '"><b>' + esc(sub) + '</b><span class="num">' + list.filter(function (f) { return f.sub === sub; }).length + '</span></div>'));
-    }
-    var card = document.createElement('article');
-    card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
-    card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
-      '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
-    var stage = $('.stage', card);
-    if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
-    else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
-    $('.name', card).addEventListener('click', function () { openInsp(e.id); });
-    grid.appendChild(card);
-    e.card = card; e.sec = sec; cards.push(e);
+  var sec = el('<section class="sec" data-cat="' + c.id + '" id="cat-' + c.id + '" style="--c:' + c.color + '" aria-labelledby="h-' + c.id + '">' +
+    '<header class="sec-h"><i class="sw" aria-hidden="true"></i><h2 id="h-' + c.id + '">' + esc(c.title) + '</h2><span class="num"></span>' +
+    '<p class="blurb">' + esc(c.blurb) + '</p></header></section>');
+  subsOf(c.id).forEach(function (sb) {
+    var items = list.filter(function (e) { return e.sub === sb; });
+    var box = el('<div class="sbox" role="group" data-cat="' + c.id + '" data-sub="' + esc(sb) + '" id="' + subId(c.id, sb) + '" aria-label="' + esc(sb || 'Other') + '">' +
+      '<div class="sbox-l"><b>' + esc(sb || 'Other') + '</b><span class="num"></span></div><div class="grid"></div></div>');
+    var grid = $('.grid', box);
+    items.forEach(function (e) {
+      var card = document.createElement('article');
+      card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
+      card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
+        '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
+      var stage = $('.stage', card);
+      if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
+      else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
+      $('.name', card).addEventListener('click', function () { openInsp(e.id); });
+      grid.appendChild(card);
+      e.card = card; e.sec = sec; e.box = box; cards.push(e);
+    });
+    sec.appendChild(box);
   });
   content.appendChild(sec);
 });
+/* the J/K order follows the page, box by box */
+cards.sort(function (a, b) { return a.card.compareDocumentPosition(b.card) & 2 ? 1 : -1; });
 
 /* hints go on once the grid is in the page, so the scroll guard can measure each stage */
 cards.forEach(function (e) { if (e.live) actHint(e, $('.stage', e.card), $('.stw', e.card), e.cx); });
@@ -9843,33 +9918,98 @@ function visible() { return cards.filter(function (e) { return !e.card.hidden &&
 
 function apply() {
   var words = S.q.toLowerCase().split(/\s+/).filter(Boolean), searching = words.length > 0, isCut = S.view === 'cut' && !searching;
-  body.classList.toggle('single', !searching && !!catById[S.view]);
   var n = 0;
   cards.forEach(function (e) {
-    var inView = searching || S.view === 'all' || (S.view === 'live' && e.live) || S.view === e.cat;
+    var inView = searching || S.view === 'all' || (S.view === 'live' && e.live);
     e.card.hidden = isCut || !(inView && matches(e, words));
+  });
+  [].forEach.call(content.querySelectorAll('.sbox'), function (box) {
+    var k = box.querySelectorAll('.card:not([hidden])').length;
+    box.hidden = k === 0; $('.sbox-l .num', box).textContent = k;
   });
   CATS.forEach(function (c) {
     var sec = content.querySelector('.sec[data-cat="' + c.id + '"]');
     var k = cards.filter(function (e) { return e.cat === c.id && !e.card.hidden; }).length;
     sec.hidden = k === 0; $('.sec-h .num', sec).textContent = k; n += k;
+    var nc = nav.querySelector('.nc[data-cat="' + c.id + '"]'); nc.classList.toggle('zero', k === 0);
   });
   cutEl.hidden = !isCut; if (isCut) renderCut();
   emptyEl.hidden = isCut || n > 0;
   if (!emptyEl.hidden) $('b', emptyEl).textContent = 'Nothing matches “' + S.q.trim() + '”';
-  var label = searching ? 'Search' : S.view === 'all' ? 'All effects' : S.view === 'live' ? 'Live demos' : isCut ? 'Cut list' : catById[S.view].title;
+  var label = searching ? 'Search' : S.view === 'live' ? 'Live demos' : isCut ? 'Cut list' : 'All effects';
   titleEl.firstChild.nodeValue = label + ' ';
   countEl.textContent = isCut ? CUT.length : n;
-  [].forEach.call(nav.querySelectorAll('.ni'), function (b) { b.setAttribute('aria-current', !searching && b.dataset.view === S.view); });
+  [].forEach.call(nav.querySelectorAll('.ni[data-view]'), function (b) { b.setAttribute('aria-current', !searching && b.dataset.view === S.view); });
   clrBtn.hidden = !S.q; qKbd.hidden = !!S.q;
   if (S.cur && (byId[S.cur].card.hidden)) closeInsp(true);
   else if (S.cur) updatePos();
+  spyPinY = null; spyNow();
 }
 function setView(v) {
-  if (!(v === 'all' || v === 'live' || v === 'cut' || catById[v])) v = 'all';
+  if (!(v === 'all' || v === 'live' || v === 'cut')) v = 'all';
   S.view = v; if (S.q) { S.q = ''; qIn.value = ''; }
   anchorPad.style.height = '0'; apply(); writeHash(); window.scrollTo(0, 0);
 }
+
+/* ---------- jump + scrollspy ---------- */
+var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null;
+function setActive(cid, sb) {
+  if (cid === spyCat && sb === spySub) return;
+  var catChanged = cid !== spyCat; spyCat = cid; spySub = sb;
+  [].forEach.call(nav.querySelectorAll('.nc'), function (nc) {
+    var on = nc.dataset.cat === cid, b = $('.ni', nc);
+    b.setAttribute('aria-current', on); b.setAttribute('aria-expanded', on);
+    nc.classList.toggle('open', on); $('.ns', nc).inert = !on;
+  });
+  [].forEach.call(nav.querySelectorAll('.nsi'), function (b) { b.setAttribute('aria-current', b.dataset.cat === cid && b.dataset.sub === sb); });
+  if (catChanged) setTimeout(keepNavInView, RM ? 0 : 320);   // after the fold has opened
+  else keepNavInView();
+}
+function keepNavInView() { /* scroll only the sidebar, never the page */
+  var t = nav.querySelector('.nsi[aria-current="true"]') || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
+  var nr = nav.getBoundingClientRect(), r = t.getBoundingClientRect(), head = $('.ni', t.closest('.nc')).getBoundingClientRect();
+  if (head.top < nr.top + 8) nav.scrollTo({ top: nav.scrollTop + head.top - nr.top - 8, behavior: RM ? 'auto' : 'smooth' });
+  else if (r.bottom > nr.bottom - 8) nav.scrollTo({ top: nav.scrollTop + r.bottom - nr.bottom + 8, behavior: RM ? 'auto' : 'smooth' });
+}
+function spyNow() {
+  if (spyLock) return;
+  /* after a jump the clicked item stays lit until the page moves again (near the page end a box cannot reach the bar) */
+  if (spyPinY != null) { if (Math.abs(window.scrollY - spyPinY) < 2) return; spyPinY = null; }
+  var secs = [].filter.call(content.querySelectorAll('.sec[data-cat]'), function (x) { return !x.hidden; });
+  if (!secs.length) { setActive(null, null); return; }
+  var vh = window.innerHeight, line = $('.bar').getBoundingClientRect().bottom + Math.min(140, vh * .22), cur = secs[0];
+  /* near the page end the reading line slides down to the window bottom, so the last boxes light in order on any screen size */
+  var left = document.documentElement.scrollHeight - vh - window.scrollY, reach = vh - line;
+  if (left < reach) line += reach - Math.max(0, left);
+  secs.forEach(function (x) { if (x.getBoundingClientRect().top <= line) cur = x; });
+  var boxes = [].filter.call(cur.querySelectorAll('.sbox'), function (x) { return !x.hidden; }), sb = boxes[0];
+  boxes.forEach(function (x) { if (x.getBoundingClientRect().top <= line) sb = x; });
+  setActive(cur.dataset.cat, sb ? sb.dataset.sub : null);
+}
+window.addEventListener('scroll', function () {
+  if (spyLock) { clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, 140); return; }
+  if (!spyRaf) spyRaf = requestAnimationFrame(function () { spyRaf = 0; spyNow(); });
+}, { passive: true });
+window.addEventListener('resize', function () { spyNow(); }, { passive: true });
+function unlockSpy() { /* pin only when the jump really arrived (or hit the page end); if the reader scrolled away, spy as usual */
+  spyLock = false;
+  var t = spyTarget, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  var there = t && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop)) < 4;
+  spyTarget = null;
+  if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
+}
+function jumpTo(cid, sb, instant) {
+  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; anchorPad.style.height = '0'; apply(); writeHash(); }
+  var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
+  var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
+  if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
+  var firstBox = [].filter.call(sec.querySelectorAll('.sbox'), function (x) { return !x.hidden; })[0];
+  spyLock = true; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
+  target.scrollIntoView({ block: 'start', behavior: RM || instant ? 'auto' : 'smooth' });
+  clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, RM || instant ? 60 : 260);   // released once scrolling goes quiet
+  if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
+}
+content.addEventListener('animationend', function (ev) { if (ev.animationName === 'sbox-hit') ev.target.classList.remove('hit'); });
 function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; anchorPad.style.height = '0'; apply(); window.scrollTo(0, 0); }
 qIn.addEventListener('input', function () { setQ(qIn.value); });
 clrBtn.addEventListener('click', function () { setQ(''); qIn.focus(); });
@@ -10044,7 +10184,8 @@ document.addEventListener('keydown', function (ev) {
   }
   if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  if (/^[0-9]$/.test(k) && (k === '0' || CATS[+k - 1])) { setView(k === '0' ? 'all' : CATS[+k - 1].id); }
+  if (k === '0') { setView('all'); return; }
+  if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
 });
 /* simple focus trap only when the inspector covers the page (narrow screens) */
 insp.addEventListener('keydown', function (ev) {
@@ -10058,8 +10199,9 @@ insp.addEventListener('keydown', function (ev) {
 /* ---------- start ---------- */
 try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); if (localStorage.getItem('fx-side') === '1') setCollapsed(true); } catch (err) {}
 var h0 = location.hash.slice(1).split('/');
-S.view = (h0[0] === 'live' || h0[0] === 'cut' || catById[h0[0]]) ? h0[0] : 'all';
+S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
 apply();
+if (catById[h0[0]]) jumpTo(h0[0], null, true);
 if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], true);
 })();
 </script>

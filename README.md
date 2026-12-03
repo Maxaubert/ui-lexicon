@@ -9,22 +9,25 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-114 effects, grouped in 9 categories:
+114 effects in 9 categories. The sidebar splits them in two zones: **Basics** (Essentials and Micro-interactions)
+and **Effects** (the other seven).
 
 | Category | Effects | Examples |
 |---|---|---|
 | Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
 | Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
-| Cursor & hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
+| Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
 | Scroll | 9 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar |
 | Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Surfaces & materials | 9 | Glassmorphism, liquid glass, metallic paint, shine sweep, datamosh |
-| Layout & navigation | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
-| Transitions & motion | 7 | View transitions, marquee, theme toggle reveal, clip-path polygon reveal, animated list |
-| 3D & depth | 7 | Tilt card, card flip, orbital gallery, sticker peel, depth-map scan reveal |
+| Backgrounds and surfaces | 9 | Glassmorphism, liquid glass, metallic paint, shine sweep, datamosh |
+| Layout | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
+| Transitions | 7 | View transitions, marquee, theme toggle reveal, clip-path polygon reveal, animated list |
+| 3D and depth | 7 | Tilt card, card flip, orbital gallery, sticker peel, depth-map scan reveal |
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
+They are grouped in Navigation, Menus and overlays, Buttons and actions, Form controls, Feedback and loading,
+Content blocks, and Page sections.
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges.
@@ -34,12 +37,17 @@ progress, bursts and nudges.
 Open `index.html` in a browser. There is no install step, no framework and no build server: every demo is plain
 HTML, CSS and JavaScript.
 
+All effects are on one page. Each category has a heading, and each subsection of a category sits in its own box.
+In the sidebar, click a category or a subsection to scroll to it. The sidebar follows the page as you scroll: it
+opens the current category to show its subsections and marks the one you are reading. **Live demos only** and
+**Cut list** under Views are filters: click again to show everything.
+
 | Key | Action |
 |---|---|
 | `/` or `Ctrl+K` | Search |
 | `J` / `K` or arrows | Next / previous effect in the inspector |
 | `C` | Copy the code of the open effect |
-| `1` to `9` | Jump to a category (`0` shows all) |
+| `1` to `9` | Jump to a category (`0` shows all and goes to the top) |
 | `D` | Toggle compact grid |
 | `[` | Collapse the sidebar |
 | `Esc` | Close |
@@ -56,7 +64,7 @@ node build.js
 |---|---|
 | `src/effects.js` | The effect data, every live demo (`demos[slug]`) and its code snippet (`CODE[slug]`) |
 | `src/effects.css` | Styles for the demos |
-| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, grid, search, inspector, keyboard |
+| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, boxed sections, scrollspy, search, inspector, keyboard |
 
 The build fails if any text contains an em-dash.
 
@@ -64,7 +72,7 @@ Each effect also needs:
 
 - `META[slug].act`: the action chip on its tile (`Hover`, `Move`, `Drag`, `Click`, `Hold`, `Scroll`, `Type`, `Keys`,
   `Watch`, or two joined with ` or `). `hc` moves the chip to another corner (`tl`, `tr`, `bl`, `br`, `tc`, `bc`).
-- `SUB[slug]`: its subgroup inside the category. `SUBS` sets the order of the subgroups.
+- `SUB[slug]`: its subsection inside the category (one box on the page, one row in the sidebar). `SUBS` sets their order.
 - An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
   `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
   so scrolling the page past a tile never gets stuck.
