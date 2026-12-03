@@ -71,7 +71,7 @@ ZONES.forEach(function (z) {
       }).join('') + '</div></div></div></div>';
   });
 });
-navH += '<div class="grp">Views</div>' + navItem('live', 'Live demos only', ICON.live, liveCount, null) + navItem('cut', 'Cut list', ICON.cut, CUT.length, '#ff5a4d');
+/* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;
 nav.addEventListener('click', function (ev) {
   var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
