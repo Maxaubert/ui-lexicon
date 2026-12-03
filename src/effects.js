@@ -15,13 +15,13 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 var CATS = [
   { id: 'essentials', title: 'Essentials', blurb: 'Common UI patterns everyone has seen. Know their names to describe a site precisely.', color: '#c3ccda' },
   { id: 'micro', title: 'Micro-interactions', blurb: 'Small feedback animations: button states, progress, success bursts, nudges.', color: '#ff9ecf' },
-  { id: 'cursor', title: 'Cursor & hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
+  { id: 'cursor', title: 'Cursor and hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
   { id: 'scroll', title: 'Scroll', blurb: 'Effects driven by how far or how fast you scroll.', color: '#ff7a3d' },
   { id: 'text', title: 'Text', blurb: 'Ways to bring words on screen.', color: '#ff4fa3' },
-  { id: 'surface', title: 'Surfaces & materials', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
-  { id: 'layout', title: 'Layout & navigation', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
-  { id: 'motion', title: 'Transitions & motion', blurb: 'Motion between states and screens.', color: '#ffd23a' },
-  { id: 'depth', title: '3D & depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' }
+  { id: 'surface', title: 'Backgrounds and surfaces', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
+  { id: 'layout', title: 'Layout', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
+  { id: 'motion', title: 'Transitions', blurb: 'Motion between states and screens.', color: '#ffd23a' },
+  { id: 'depth', title: '3D and depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' }
 ];
 var E = [
   ['essentials', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
@@ -274,7 +274,7 @@ var META = {
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
-  essentials: ['Navigation', 'Overlays', 'Inputs and controls', 'Feedback and status', 'Content and layout'],
+  essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Feedback and loading', 'Content blocks', 'Page sections'],
   micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging'],
@@ -295,40 +295,42 @@ var SUB = {
   'pagination': 'Navigation',
   'stepper': 'Navigation',
   'scroll-to-top-button': 'Navigation',
-  /* essentials: Overlays */
-  'tooltip': 'Overlays',
-  'popover': 'Overlays',
-  'dropdown-menu': 'Overlays',
-  'modal-dialog': 'Overlays',
-  'drawer': 'Overlays',
-  'backdrop': 'Overlays',
-  'toast': 'Overlays',
-  'cookie-banner': 'Overlays',
-  'command-palette': 'Overlays',
-  /* essentials: Inputs and controls */
-  'chip': 'Inputs and controls',
-  'toggle-switch': 'Inputs and controls',
-  'checkbox': 'Inputs and controls',
-  'radio-button': 'Inputs and controls',
-  'segmented-control': 'Inputs and controls',
-  'autocomplete': 'Inputs and controls',
-  'call-to-action': 'Inputs and controls',
-  'floating-action-button': 'Inputs and controls',
-  'focus-ring': 'Inputs and controls',
-  /* essentials: Feedback and status */
-  'badge': 'Feedback and status',
-  'progress-bar': 'Feedback and status',
-  'spinner': 'Feedback and status',
-  'skeleton-loader': 'Feedback and status',
-  'empty-state': 'Feedback and status',
-  'ripple': 'Feedback and status',
-  /* essentials: Content and layout */
-  'hero-section': 'Content and layout',
-  'accordion': 'Content and layout',
-  'carousel': 'Content and layout',
-  'avatar-stack': 'Content and layout',
-  'keyboard-key-hint': 'Content and layout',
-  'scroll-reveal': 'Content and layout',
+  /* essentials: Menus and overlays */
+  'tooltip': 'Menus and overlays',
+  'popover': 'Menus and overlays',
+  'dropdown-menu': 'Menus and overlays',
+  'modal-dialog': 'Menus and overlays',
+  'drawer': 'Menus and overlays',
+  'backdrop': 'Menus and overlays',
+  'command-palette': 'Menus and overlays',
+  'cookie-banner': 'Menus and overlays',
+  'toast': 'Menus and overlays',
+  /* essentials: Buttons and actions */
+  'call-to-action': 'Buttons and actions',
+  'floating-action-button': 'Buttons and actions',
+  'ripple': 'Buttons and actions',
+  'focus-ring': 'Buttons and actions',
+  'keyboard-key-hint': 'Buttons and actions',
+  /* essentials: Form controls */
+  'chip': 'Form controls',
+  'toggle-switch': 'Form controls',
+  'checkbox': 'Form controls',
+  'radio-button': 'Form controls',
+  'segmented-control': 'Form controls',
+  'autocomplete': 'Form controls',
+  /* essentials: Feedback and loading */
+  'spinner': 'Feedback and loading',
+  'skeleton-loader': 'Feedback and loading',
+  'progress-bar': 'Feedback and loading',
+  'badge': 'Feedback and loading',
+  'empty-state': 'Feedback and loading',
+  /* essentials: Content blocks */
+  'avatar-stack': 'Content blocks',
+  'accordion': 'Content blocks',
+  'carousel': 'Content blocks',
+  /* essentials: Page sections */
+  'hero-section': 'Page sections',
+  'scroll-reveal': 'Page sections',
   /* micro: Buttons */
   'press-feedback': 'Buttons',
   'stateful-button': 'Buttons',

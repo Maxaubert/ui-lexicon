@@ -41,16 +41,46 @@ var body = document.body, content = $('#content'), nav = $('#nav'), qIn = $('#q'
 var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
-/* ---------- sidebar ---------- */
+/* ---------- sidebar ----------
+   Two zones, Basics and Effects. Each category folds out its subsections. A click jumps (smooth scroll), it never
+   filters; the scrollspy below keeps the current category and subsection lit and the open fold in step. */
 function navItem(view, label, icon, n, color, key) {
   return '<button class="ni" data-view="' + view + '"' + (color ? ' style="--c:' + color + '"' : '') + ' title="' + esc(label) + (key != null ? '  (' + key + ')' : '') + '">' +
     '<span class="ic">' + svgI(icon) + '</span><span class="lb">' + esc(label) + '</span><span class="ct">' + n + '</span></button>';
 }
-var navH = navItem('all', 'All effects', ICON.all, effects.length, null, 0) + navItem('live', 'Live demos', ICON.live, liveCount, null) + '<div class="grp">Categories</div>';
-CATS.forEach(function (c, i) { navH += navItem(c.id, c.title, ICON[c.id], effects.filter(function (e) { return e.cat === c.id; }).length, c.color, i + 1); });
-navH += '<div class="grp">Review</div>' + navItem('cut', 'Cut list', ICON.cut, CUT.length, '#ff5a4d');
+var ZONES = [['Basics', ['essentials', 'micro']], ['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']]];
+function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
+  var out = (SUBS[cid] || []).slice();
+  effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
+  return out.filter(function (sb) { return effects.some(function (e) { return e.cat === cid && e.sub === sb; }); });
+}
+function subId(cid, sb) { return 'sub-' + cid + '-' + (slug(sb) || 'other'); }
+var navH = '';
+ZONES.forEach(function (z) {
+  navH += '<div class="grp">' + z[0] + '</div>';
+  z[1].forEach(function (cid) {
+    var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
+    navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" title="' + esc(c.title) + '  (' + k + ')">' +
+      '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
+      '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
+      '<div class="ns" id="ns-' + cid + '" inert><div class="ns-in"><div class="ns-rail">' +
+      subsOf(cid).map(function (sb) {
+        var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
+        return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
+      }).join('') + '</div></div></div></div>';
+  });
+});
+navH += '<div class="grp">Views</div>' + navItem('live', 'Live demos only', ICON.live, liveCount, null) + navItem('cut', 'Cut list', ICON.cut, CUT.length, '#ff5a4d');
 nav.innerHTML = navH;
-nav.addEventListener('click', function (ev) { var b = ev.target.closest('.ni'); if (!b) return; setView(b.dataset.view); body.classList.remove('navopen'); });
+nav.addEventListener('click', function (ev) {
+  var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
+  if (sb) jumpTo(sb.dataset.cat, sb.dataset.sub);
+  else if (b && b.dataset.cat) jumpTo(b.dataset.cat);
+  else if (b) setView(S.view === b.dataset.view ? 'all' : b.dataset.view);   // a view is a toggle: click again for everything
+  else return;
+  body.classList.remove('navopen');
+});
 
 /* ---------- grid ---------- */
 var STILL = {
@@ -128,28 +158,35 @@ function actHint(e, stage, wrap, x) {
 }
 
 var cards = [];
+/* One continuous page: a heading per category, and each subsection in its own soft box with its name on the top edge. */
 CATS.forEach(function (c) {
   var list = effects.filter(function (e) { return e.cat === c.id; });
-  var sec = el('<section class="sec" data-cat="' + c.id + '"><div class="sec-h" style="--c:' + c.color + '"><i class="sw"></i><b>' + esc(c.title) + '</b><span class="num"></span></div><div class="grid"></div></section>');
-  var grid = $('.grid', sec), sub = null;
-  list.forEach(function (e) {
-    if (e.sub !== sub) { // subgroup heading: a full grid row, shown only in a category view
-      sub = e.sub;
-      grid.appendChild(el('<div class="sub-h" style="--c:' + c.color + '"><b>' + esc(sub) + '</b><span class="num">' + list.filter(function (f) { return f.sub === sub; }).length + '</span></div>'));
-    }
-    var card = document.createElement('article');
-    card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
-    card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
-      '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
-    var stage = $('.stage', card);
-    if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
-    else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
-    $('.name', card).addEventListener('click', function () { openInsp(e.id); });
-    grid.appendChild(card);
-    e.card = card; e.sec = sec; cards.push(e);
+  var sec = el('<section class="sec" data-cat="' + c.id + '" id="cat-' + c.id + '" style="--c:' + c.color + '" aria-labelledby="h-' + c.id + '">' +
+    '<header class="sec-h"><i class="sw" aria-hidden="true"></i><h2 id="h-' + c.id + '">' + esc(c.title) + '</h2><span class="num"></span>' +
+    '<p class="blurb">' + esc(c.blurb) + '</p></header></section>');
+  subsOf(c.id).forEach(function (sb) {
+    var items = list.filter(function (e) { return e.sub === sb; });
+    var box = el('<div class="sbox" role="group" data-cat="' + c.id + '" data-sub="' + esc(sb) + '" id="' + subId(c.id, sb) + '" aria-label="' + esc(sb || 'Other') + '">' +
+      '<div class="sbox-l"><b>' + esc(sb || 'Other') + '</b><span class="num"></span></div><div class="grid"></div></div>');
+    var grid = $('.grid', box);
+    items.forEach(function (e) {
+      var card = document.createElement('article');
+      card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
+      card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
+        '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
+      var stage = $('.stage', card);
+      if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
+      else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
+      $('.name', card).addEventListener('click', function () { openInsp(e.id); });
+      grid.appendChild(card);
+      e.card = card; e.sec = sec; e.box = box; cards.push(e);
+    });
+    sec.appendChild(box);
   });
   content.appendChild(sec);
 });
+/* the J/K order follows the page, box by box */
+cards.sort(function (a, b) { return a.card.compareDocumentPosition(b.card) & 2 ? 1 : -1; });
 
 /* hints go on once the grid is in the page, so the scroll guard can measure each stage */
 cards.forEach(function (e) { if (e.live) actHint(e, $('.stage', e.card), $('.stw', e.card), e.cx); });
@@ -171,33 +208,98 @@ function visible() { return cards.filter(function (e) { return !e.card.hidden &&
 
 function apply() {
   var words = S.q.toLowerCase().split(/\s+/).filter(Boolean), searching = words.length > 0, isCut = S.view === 'cut' && !searching;
-  body.classList.toggle('single', !searching && !!catById[S.view]);
   var n = 0;
   cards.forEach(function (e) {
-    var inView = searching || S.view === 'all' || (S.view === 'live' && e.live) || S.view === e.cat;
+    var inView = searching || S.view === 'all' || (S.view === 'live' && e.live);
     e.card.hidden = isCut || !(inView && matches(e, words));
+  });
+  [].forEach.call(content.querySelectorAll('.sbox'), function (box) {
+    var k = box.querySelectorAll('.card:not([hidden])').length;
+    box.hidden = k === 0; $('.sbox-l .num', box).textContent = k;
   });
   CATS.forEach(function (c) {
     var sec = content.querySelector('.sec[data-cat="' + c.id + '"]');
     var k = cards.filter(function (e) { return e.cat === c.id && !e.card.hidden; }).length;
     sec.hidden = k === 0; $('.sec-h .num', sec).textContent = k; n += k;
+    var nc = nav.querySelector('.nc[data-cat="' + c.id + '"]'); nc.classList.toggle('zero', k === 0);
   });
   cutEl.hidden = !isCut; if (isCut) renderCut();
   emptyEl.hidden = isCut || n > 0;
   if (!emptyEl.hidden) $('b', emptyEl).textContent = 'Nothing matches “' + S.q.trim() + '”';
-  var label = searching ? 'Search' : S.view === 'all' ? 'All effects' : S.view === 'live' ? 'Live demos' : isCut ? 'Cut list' : catById[S.view].title;
+  var label = searching ? 'Search' : S.view === 'live' ? 'Live demos' : isCut ? 'Cut list' : 'All effects';
   titleEl.firstChild.nodeValue = label + ' ';
   countEl.textContent = isCut ? CUT.length : n;
-  [].forEach.call(nav.querySelectorAll('.ni'), function (b) { b.setAttribute('aria-current', !searching && b.dataset.view === S.view); });
+  [].forEach.call(nav.querySelectorAll('.ni[data-view]'), function (b) { b.setAttribute('aria-current', !searching && b.dataset.view === S.view); });
   clrBtn.hidden = !S.q; qKbd.hidden = !!S.q;
   if (S.cur && (byId[S.cur].card.hidden)) closeInsp(true);
   else if (S.cur) updatePos();
+  spyPinY = null; spyNow();
 }
 function setView(v) {
-  if (!(v === 'all' || v === 'live' || v === 'cut' || catById[v])) v = 'all';
+  if (!(v === 'all' || v === 'live' || v === 'cut')) v = 'all';
   S.view = v; if (S.q) { S.q = ''; qIn.value = ''; }
   anchorPad.style.height = '0'; apply(); writeHash(); window.scrollTo(0, 0);
 }
+
+/* ---------- jump + scrollspy ---------- */
+var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null;
+function setActive(cid, sb) {
+  if (cid === spyCat && sb === spySub) return;
+  var catChanged = cid !== spyCat; spyCat = cid; spySub = sb;
+  [].forEach.call(nav.querySelectorAll('.nc'), function (nc) {
+    var on = nc.dataset.cat === cid, b = $('.ni', nc);
+    b.setAttribute('aria-current', on); b.setAttribute('aria-expanded', on);
+    nc.classList.toggle('open', on); $('.ns', nc).inert = !on;
+  });
+  [].forEach.call(nav.querySelectorAll('.nsi'), function (b) { b.setAttribute('aria-current', b.dataset.cat === cid && b.dataset.sub === sb); });
+  if (catChanged) setTimeout(keepNavInView, RM ? 0 : 320);   // after the fold has opened
+  else keepNavInView();
+}
+function keepNavInView() { /* scroll only the sidebar, never the page */
+  var t = nav.querySelector('.nsi[aria-current="true"]') || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
+  var nr = nav.getBoundingClientRect(), r = t.getBoundingClientRect(), head = $('.ni', t.closest('.nc')).getBoundingClientRect();
+  if (head.top < nr.top + 8) nav.scrollTo({ top: nav.scrollTop + head.top - nr.top - 8, behavior: RM ? 'auto' : 'smooth' });
+  else if (r.bottom > nr.bottom - 8) nav.scrollTo({ top: nav.scrollTop + r.bottom - nr.bottom + 8, behavior: RM ? 'auto' : 'smooth' });
+}
+function spyNow() {
+  if (spyLock) return;
+  /* after a jump the clicked item stays lit until the page moves again (near the page end a box cannot reach the bar) */
+  if (spyPinY != null) { if (Math.abs(window.scrollY - spyPinY) < 2) return; spyPinY = null; }
+  var secs = [].filter.call(content.querySelectorAll('.sec[data-cat]'), function (x) { return !x.hidden; });
+  if (!secs.length) { setActive(null, null); return; }
+  var vh = window.innerHeight, line = $('.bar').getBoundingClientRect().bottom + Math.min(140, vh * .22), cur = secs[0];
+  /* near the page end the reading line slides down to the window bottom, so the last boxes light in order on any screen size */
+  var left = document.documentElement.scrollHeight - vh - window.scrollY, reach = vh - line;
+  if (left < reach) line += reach - Math.max(0, left);
+  secs.forEach(function (x) { if (x.getBoundingClientRect().top <= line) cur = x; });
+  var boxes = [].filter.call(cur.querySelectorAll('.sbox'), function (x) { return !x.hidden; }), sb = boxes[0];
+  boxes.forEach(function (x) { if (x.getBoundingClientRect().top <= line) sb = x; });
+  setActive(cur.dataset.cat, sb ? sb.dataset.sub : null);
+}
+window.addEventListener('scroll', function () {
+  if (spyLock) { clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, 140); return; }
+  if (!spyRaf) spyRaf = requestAnimationFrame(function () { spyRaf = 0; spyNow(); });
+}, { passive: true });
+window.addEventListener('resize', function () { spyNow(); }, { passive: true });
+function unlockSpy() { /* pin only when the jump really arrived (or hit the page end); if the reader scrolled away, spy as usual */
+  spyLock = false;
+  var t = spyTarget, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  var there = t && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop)) < 4;
+  spyTarget = null;
+  if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
+}
+function jumpTo(cid, sb, instant) {
+  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; anchorPad.style.height = '0'; apply(); writeHash(); }
+  var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
+  var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
+  if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
+  var firstBox = [].filter.call(sec.querySelectorAll('.sbox'), function (x) { return !x.hidden; })[0];
+  spyLock = true; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
+  target.scrollIntoView({ block: 'start', behavior: RM || instant ? 'auto' : 'smooth' });
+  clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, RM || instant ? 60 : 260);   // released once scrolling goes quiet
+  if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
+}
+content.addEventListener('animationend', function (ev) { if (ev.animationName === 'sbox-hit') ev.target.classList.remove('hit'); });
 function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; anchorPad.style.height = '0'; apply(); window.scrollTo(0, 0); }
 qIn.addEventListener('input', function () { setQ(qIn.value); });
 clrBtn.addEventListener('click', function () { setQ(''); qIn.focus(); });
@@ -372,7 +474,8 @@ document.addEventListener('keydown', function (ev) {
   }
   if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  if (/^[0-9]$/.test(k) && (k === '0' || CATS[+k - 1])) { setView(k === '0' ? 'all' : CATS[+k - 1].id); }
+  if (k === '0') { setView('all'); return; }
+  if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
 });
 /* simple focus trap only when the inspector covers the page (narrow screens) */
 insp.addEventListener('keydown', function (ev) {
@@ -386,7 +489,8 @@ insp.addEventListener('keydown', function (ev) {
 /* ---------- start ---------- */
 try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); if (localStorage.getItem('fx-side') === '1') setCollapsed(true); } catch (err) {}
 var h0 = location.hash.slice(1).split('/');
-S.view = (h0[0] === 'live' || h0[0] === 'cut' || catById[h0[0]]) ? h0[0] : 'all';
+S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
 apply();
+if (catById[h0[0]]) jumpTo(h0[0], null, true);
 if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], true);
 })();
