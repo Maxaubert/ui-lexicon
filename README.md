@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-114 effects in 9 categories. The sidebar splits them in two zones: **Basics** (Essentials and Micro-interactions)
+128 effects in 9 categories. The sidebar splits them in two zones: **Basics** (Essentials and Micro-interactions)
 and **Effects** (the other seven).
 
 | Category | Effects | Examples |
@@ -17,12 +17,12 @@ and **Effects** (the other seven).
 | Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
 | Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
 | Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
-| Scroll | 9 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar |
+| Scroll | 10 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar, scroll fly-through |
 | Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 9 | Glassmorphism, liquid glass, metallic paint, shine sweep, datamosh |
+| Backgrounds and surfaces | 14 | Glassmorphism, liquid glass, metallic paint, liquid mercury metaballs, god rays, water caustics, bloom glow |
 | Layout | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
-| Transitions | 7 | View transitions, marquee, theme toggle reveal, clip-path polygon reveal, animated list |
-| 3D and depth | 7 | Tilt card, card flip, orbital gallery, sticker peel, depth-map scan reveal |
+| Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
+| 3D and depth | 12 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
