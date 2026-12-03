@@ -245,7 +245,7 @@ function apply() {
 function setView(v) {
   if (!(v === 'all' || v === 'live' || v === 'cut')) v = 'all';
   S.view = v; if (S.q) { S.q = ''; qIn.value = ''; }
-  anchorPad.style.height = '0'; apply(); writeHash(); window.scrollTo(0, 0);
+  apply(); writeHash(); window.scrollTo(0, 0);
 }
 
 /* ---------- jump + scrollspy ---------- */
@@ -303,7 +303,7 @@ function unlockSpy() { /* pin only when the jump really arrived (or hit the page
   if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
 }
 function jumpTo(cid, sb, instant) {
-  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; anchorPad.style.height = '0'; apply(); writeHash(); }
+  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; apply(); writeHash(); }
   var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
   var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
   if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
@@ -314,7 +314,7 @@ function jumpTo(cid, sb, instant) {
   if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
 }
 content.addEventListener('animationend', function (ev) { if (ev.animationName === 'sbox-hit') ev.target.classList.remove('hit'); });
-function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; anchorPad.style.height = '0'; apply(); window.scrollTo(0, 0); }
+function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; apply(); window.scrollTo(0, 0); }
 qIn.addEventListener('input', function () { setQ(qIn.value); });
 clrBtn.addEventListener('click', function () { setQ(''); qIn.focus(); });
 
@@ -492,27 +492,28 @@ var HL = (function () {
   return run;
 })();
 
-/* ---------- inspector ---------- */
-var insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), drCtx = null, closeT = 0;
-/* Opening or closing the inspector changes the grid's width, so cards reflow (3 to 2 columns). The width change
-   is instant (see .main in shell.css), so we can apply it, read the card's new position and scroll back in the
-   same frame, before anything is painted: the card stays exactly where it was, with no visible jump. */
-var anchorPad = el('<div class="anchor-pad" aria-hidden="true"></div>');
-content.appendChild(anchorPad);
-function anchorCard(card, apply) {
-  var y0 = card.getBoundingClientRect().top;
-  apply();
-  anchorPad.style.height = '0';
-  var dy = card.getBoundingClientRect().top - y0;   // forces layout now
-  if (Math.abs(dy) > .5) {
-    /* a card in the last rows can need more scroll than the page has: lend it the missing height */
-    var doc = document.documentElement, short = window.scrollY + dy - (doc.scrollHeight - window.innerHeight);
-    if (short > 0) anchorPad.style.height = Math.ceil(short) + 'px';
-    window.scrollBy(0, dy);
-  }
+/* ---------- details modal ----------
+   A centered dialog over a blurred backdrop (see .modal in shell.css). It floats over the page, so opening it never
+   changes the grid. While it is open, the sidebar and the page are inert (focus stays in the dialog) and the page does
+   not scroll: the root gets overflow hidden, and the body takes the scrollbar's width as padding, so nothing moves. */
+var modal = $('#modal'), insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), mbd = $('#mbd'), drCtx = null, closeT = 0;
+var sideEl = $('#side'), mainEl = $('#main'), barEl = $('.bar');
+function lockPage(on) {
+  var de = document.documentElement;
+  if (on) { var sbw = window.innerWidth - de.clientWidth; de.style.overflow = 'hidden'; body.style.paddingRight = sbw > 0 ? sbw + 'px' : ''; }
+  else { de.style.overflow = ''; body.style.paddingRight = ''; }
+  sideEl.inert = on; mainEl.inert = on;
+}
+/* the card behind follows J/K: if it is out of view, the page moves at once (it is blurred, and a smooth scroll would
+   fight the next key press); a card already in view does not move. On first open only a card that is wholly off
+   screen (a deep link) brings the page along, so a half-visible card that was just clicked never jumps. */
+function revealCard(card, first) {
+  var r = card.getBoundingClientRect(), top = barEl.getBoundingClientRect().bottom + 16, bot = window.innerHeight - 16;
+  if (first ? r.bottom > top - 16 && r.top < bot + 16 : r.top >= top && r.bottom <= bot) return;
+  window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - (top + bot) / 2, behavior: 'instant' });
 }
 function openInsp(id, keepFocus) {
-  var e = byId[id], cat = catById[e.cat]; if (!e) return;
+  var e = byId[id]; if (!e) return; var cat = catById[e.cat];
   clearTimeout(closeT);
   var wasOpen = body.classList.contains('inspecting');
   if (drCtx) { drCtx.destroy(); drCtx = null; }
@@ -520,16 +521,18 @@ function openInsp(id, keepFocus) {
   S.cur = id; e.card.classList.add('cur');
   insp.style.setProperty('--cat', cat.color);
   crumb.innerHTML = '<i></i>' + esc(cat.title);
+  revealCard(e.card, !wasOpen);   // before the demo is built, so a scroll-driven demo never reads this jump as input
   var code = CODE[id], how = typeof HOW === 'object' && HOW[id];
-  /* order: name and other names, the live demo, then what it is and how it works, then the code */
-  inBody.innerHTML = '<h2 id="in-title">' + esc(e.name) + '</h2>' +
+  /* the live demo and its hint on the left; name, other names, what it is, how it works and the code on the right
+     (one column on narrow screens, demo first) */
+  inBody.innerHTML = '<div class="in-demo"><div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
+    (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') + '</div>' +
+    '<div class="in-text"><h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
-    '<div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
-    (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') +
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
     (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
-    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div>';
+    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
   var stage = $('.in-stage', inBody);
   if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
@@ -537,25 +540,22 @@ function openInsp(id, keepFocus) {
     $('pre code', inBody).innerHTML = HL(code);
     var cb = $('.copy', inBody); cb.addEventListener('click', function () { copyText(code, e.name + ' code copied', cb); });
   }
-  inBody.scrollTop = 0;
-  if (!wasOpen) anchorCard(e.card, function () { body.classList.add('inspecting'); });
-  else e.card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+  inBody.scrollTop = 0; $('.in-text', inBody).scrollTop = 0;
+  if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); }
   updatePos(); writeHash();
-  if (!keepFocus) $('#close').focus({ preventScroll: true });
+  /* focus always lands in the dialog: on open, and when the element that had it was replaced */
+  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) $('#close').focus({ preventScroll: true });
 }
 function updatePos() { var v = visible(), i = v.indexOf(byId[S.cur]); posEl.textContent = (i + 1) + ' / ' + v.length; }
 function step(d) {
   var v = visible(); if (!v.length || !S.cur) return;
   var i = v.indexOf(byId[S.cur]); i = (i + d + v.length) % v.length;
-  var active = document.activeElement, inGrid = active && active.classList && active.classList.contains('name');
   openInsp(v[i].id, true);
-  if (inGrid) $('.name', v[i].card).focus({ preventScroll: true });
 }
 function closeInsp(silent) {
   if (!S.cur) return;
   var e = byId[S.cur]; e.card.classList.remove('cur');
-  if (!e.card.hidden) anchorCard(e.card, function () { body.classList.remove('inspecting'); });
-  else body.classList.remove('inspecting');
+  body.classList.remove('inspecting'); lockPage(false);   // inert goes first, so focus can return to the card
   S.cur = null;
   if (drCtx) { drCtx.destroy(); drCtx = null; }
   closeT = setTimeout(function () { if (!S.cur) inBody.innerHTML = ''; }, 300);
@@ -565,7 +565,11 @@ function closeInsp(silent) {
 $('#prev').addEventListener('click', function () { step(-1); });
 $('#next').addEventListener('click', function () { step(1); });
 $('#close').addEventListener('click', function () { closeInsp(); });
-scrim.addEventListener('click', function () { if (body.classList.contains('navopen')) body.classList.remove('navopen'); else closeInsp(); });
+scrim.addEventListener('click', function () { body.classList.remove('navopen'); });
+/* a click on the backdrop closes; both the press and the release must be on it, so a drag in a demo that ends outside does not */
+var downOnBd = false;
+modal.addEventListener('pointerdown', function (ev) { downOnBd = ev.target === mbd; });
+mbd.addEventListener('click', function () { if (downOnBd) closeInsp(); downOnBd = false; });
 
 /* ---------- density + sidebar ---------- */
 var dC = $('#dComfy'), dK = $('#dCompact');
@@ -602,28 +606,32 @@ function gridMove(from, key) {
 document.addEventListener('keydown', function (ev) {
   var t = ev.target, k = ev.key, mod = ev.ctrlKey || ev.metaKey;
   if (ev.defaultPrevented) return;   // a demo already used this key (arrow keys in a tab list, Esc in a menu)
+  if (S.cur) {   // the details dialog is open: only its own keys, nothing that changes the page behind it
+    if (typing(t) || ev.altKey || mod) return;
+    if (k === 'Escape') { ev.preventDefault(); closeInsp(); return; }
+    if (k === 'j' || k === 'J' || k === 'ArrowRight') { ev.preventDefault(); step(1); return; }
+    if (k === 'k' || k === 'K' || k === 'ArrowLeft') { ev.preventDefault(); step(-1); return; }
+    if ((k === 'c' || k === 'C') && $('.copy', inBody)) { ev.preventDefault(); $('.copy', inBody).click(); return; }
+    return;
+  }
   if ((mod && k.toLowerCase() === 'k') || (k === '/' && !typing(t))) { ev.preventDefault(); qIn.focus(); qIn.select(); return; }
   if (t === qIn) {
     if (k === 'Escape') { ev.preventDefault(); if (qIn.value) setQ(''); else qIn.blur(); }
     else if (k === 'Enter' || k === 'ArrowDown') {
       var v = visible(); if (!v.length) return; ev.preventDefault();
-      if (k === 'Enter') openInsp(v[0].id, true);
-      $('.name', v[0].card).focus({ preventScroll: true });
+      if (k === 'Enter') openInsp(v[0].id);   // focus moves into the dialog, and back to this card's name on close
+      else $('.name', v[0].card).focus({ preventScroll: true });
     }
     return;
   }
   if (typing(t) || ev.altKey || mod) return;
-  if (k === 'Escape') { if (body.classList.contains('navopen')) body.classList.remove('navopen'); else closeInsp(); return; }
+  if (k === 'Escape') { body.classList.remove('navopen'); return; }
   if (t.classList && t.classList.contains('name') && /^Arrow/.test(k)) {
     var nx = gridMove(t, k);
-    if (nx) { ev.preventDefault(); nx.focus(); nx.scrollIntoView({ block: 'nearest' }); if (S.cur) openInsp(nx.closest('.card').dataset.id, true); }
+    if (nx) { ev.preventDefault(); nx.focus(); nx.scrollIntoView({ block: 'nearest' }); }
     return;
   }
-  if (S.cur) {
-    if (k === 'j' || k === 'J' || k === 'ArrowRight') { ev.preventDefault(); step(1); return; }
-    if (k === 'k' || k === 'K' || k === 'ArrowLeft') { ev.preventDefault(); step(-1); return; }
-    if ((k === 'c' || k === 'C') && $('.copy', inBody)) { ev.preventDefault(); $('.copy', inBody).click(); return; }
-  } else if (k === 'j' || k === 'J') {
+  if (k === 'j' || k === 'J') {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
   if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
@@ -631,13 +639,13 @@ document.addEventListener('keydown', function (ev) {
   if (k === '0') { setView('all'); return; }
   if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
 });
-/* simple focus trap only when the inspector covers the page (narrow screens) */
+/* focus trap: the page behind is inert, and Tab wraps around inside the dialog instead of leaving for the browser */
 insp.addEventListener('keydown', function (ev) {
-  if (ev.key !== 'Tab' || window.innerWidth >= 1280) return;
-  var f = [].slice.call(insp.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.offsetParent !== null; });
-  if (!f.length) return; var first = f[0], last = f[f.length - 1];
-  if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-  else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  if (ev.key !== 'Tab') return;
+  var f = [].slice.call(insp.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (n) { return !n.disabled && n.getClientRects().length && !n.closest('[inert]'); });
+  if (!f.length) { ev.preventDefault(); return; } var first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (ev.shiftKey && (a === first || a === insp)) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (a === last || a === insp)) { ev.preventDefault(); first.focus(); }
 });
 
 /* ---------- start ---------- */

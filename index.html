@@ -26,7 +26,7 @@
   --ui: "Schibsted Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #0a0a0e; --side: #0d0d12; --hair: rgba(255, 255, 255, .065); --hair2: rgba(255, 255, 255, .11);
   --dim: #8b889b; --hov: rgba(255, 255, 255, .045); --sel: rgba(255, 255, 255, .075);
-  --sw: 274px; --swc: 60px; --top: 52px; --insp: 480px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
+  --sw: 274px; --swc: 60px; --top: 52px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
   --cardmin: 340px; --gap: 14px;
 }
 * { box-sizing: border-box; }
@@ -92,7 +92,7 @@ body.collapsed .ns, body.collapsed .nc .ni .chev { display: none; } /* the colla
 @media (max-width: 600px) { body.collapsed .ns { display: grid; } body.collapsed .nc .ni .chev { display: grid; } }
 
 /* ---------- main ---------- */
-.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); } /* margin-right (inspector) changes instantly so the scroll anchor is exact */
+.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); }
 body.collapsed .main { margin-left: var(--swc); }
 .bar { position: sticky; top: 0; z-index: 20; height: var(--top); display: flex; align-items: center; gap: 12px; padding: 0 20px 0 24px; background: rgba(10, 10, 14, .86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--hair); }
 .menu { display: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--fg); place-items: center; }
@@ -133,8 +133,6 @@ body.collapsed .main { margin-left: var(--swc); }
 @keyframes sbox-hit { 0%, 25% { border-color: color-mix(in srgb, var(--c) 55%, var(--hair)); } 100% { border-color: color-mix(in srgb, var(--c) 13%, var(--hair)); } }
 body.compact .sbox { padding: 24px 10px 10px; border-radius: 20px; margin-top: 26px; }
 body.compact .sec-h + .sbox { margin-top: 0; }
-/* with the inspector open, a tighter box keeps two cards above their 300px layout */
-@media (min-width: 1280px) { body.inspecting .sbox { padding-left: 9px; padding-right: 9px; } }
 @media (max-width: 600px) {
   .sbox { padding: 24px 8px 8px; border-radius: 20px; }
   .sbox-l { left: 14px; }
@@ -259,13 +257,22 @@ body.compact .cutcard .mini { aspect-ratio: 4 / 3; }
 .cutbar button { margin-left: auto; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--lime); color: var(--ink); font-weight: 600; font-size: 12.5px; }
 .cutbar button:hover { background: #fff; }
 
-/* ---------- inspector ---------- */
-.scrim { position: fixed; inset: 0; background: rgba(5, 4, 8, .55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 39; }
-.insp { position: fixed; top: 0; right: 0; bottom: 0; width: var(--insp); background: var(--side); border-left: 1px solid var(--hair); z-index: 40; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .28s var(--ease), visibility 0s .28s; box-shadow: -24px 0 48px rgba(0, 0, 0, .35); }
-body.inspecting .insp { transform: none; visibility: visible; transition: transform .28s var(--ease), visibility 0s; }
-@media (min-width: 1280px) { body.inspecting .main { margin-right: var(--insp); } body.inspecting { --cardmin: 280px; } body.inspecting.compact { --cardmin: 248px; } }
-@media (max-width: 1279px) { body.inspecting .scrim { opacity: 1; pointer-events: auto; } }
-.in-top { height: var(--top); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--hair); }
+/* ---------- details modal ----------
+   A centered dialog over a blurred, tinted backdrop. It floats over the page, so opening it never changes the grid.
+   A click on the backdrop, Esc or the close button shuts it. While it is open the page behind is inert and does not scroll. */
+.scrim { position: fixed; inset: 0; background: rgba(5, 4, 8, .55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 39; } /* the phone sidebar's dimmer */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; visibility: hidden; pointer-events: none; transition: visibility 0s .26s;
+  padding: max(28px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
+body.inspecting .modal { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.mbd { position: absolute; inset: 0; background: rgba(6, 5, 10, .5); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); opacity: 0; transition: opacity .26s var(--ease); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mbd { background: rgba(6, 5, 10, .86); } }
+body.inspecting .mbd { opacity: 1; }
+.insp { position: relative; width: min(1240px, 100%); height: min(820px, 100%); background: var(--side); border: 1px solid var(--hair2); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(14px) scale(.975); transition: opacity .2s, transform .26s var(--ease); }
+body.inspecting .insp { opacity: 1; transform: none; transition: opacity .2s, transform .34s var(--ease); }
+.insp:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .insp { transform: none; } }
+.in-top { height: var(--top); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--hair); }
 .crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
 .crumb i { width: 6px; height: 6px; border-radius: 50%; background: var(--cat); flex: none; }
 .in-top .fill { flex: 1; }
@@ -273,8 +280,28 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
 .ib { width: 30px; height: 30px; border-radius: 7px; border: 0; background: none; color: var(--dim); display: grid; place-items: center; transition: background .12s, color .12s; }
 .ib:hover { background: var(--hov); color: var(--fg); }
 .ib:disabled { opacity: .35; pointer-events: none; }
-.in-body { flex: 1; overflow: auto; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
-.in-body h2 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+/* wide: demo left (a generous 4:3 stage, as big as the column allows), text and code right; the code scrolls inside its column */
+.in-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.in-demo { min-width: 0; min-height: 0; container: demo / size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 22px; border-right: 1px solid var(--hair); background: rgba(0, 0, 0, .14); }
+.in-demo .in-stw { width: min(100cqw, (100cqh - 32px) * 4 / 3); }
+.in-demo .hint { margin: 0; align-self: stretch; justify-content: center; }
+.in-text { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px 22px 22px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
+.in-text h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.in-text .code { flex: 1 0 220px; display: flex; flex-direction: column; min-height: 220px; }
+.in-text .code pre { flex: 1; min-height: 0; max-height: none; }
+/* narrow: one column, the dialog near full screen with its own scroll */
+@media (max-width: 899px), (max-height: 520px) {
+  .modal { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .insp { width: min(720px, 100%); height: 100%; border-radius: 16px; }
+  .in-body { display: block; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .in-demo { container-type: normal; border-right: 0; padding: 16px 16px 0; background: none; }
+  .in-demo .in-stw { width: min(100%, max(260px, (100vh - 170px) * 4 / 3)); } /* on a short screen (a phone on its side) the whole demo still fits in view */
+  @supports (height: 100dvh) { .in-demo .in-stw { width: min(100%, max(260px, (100dvh - 170px) * 4 / 3)); } }
+  .in-text { overflow: visible; padding: 16px 16px 24px; }
+  .in-text .code { flex: none; min-height: 0; }
+  .in-text .code pre { max-height: 360px; }
+}
+@media (max-width: 600px) { .modal { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); } .insp { border-radius: 14px; } } /* a strip of backdrop stays, so a tap outside still closes */
 .akas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
 .akas span { height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: var(--ink3); color: #cfccd9; font-size: 12.5px; }
 .in-desc { display: flex; flex-direction: column; gap: 12px; }
@@ -345,14 +372,11 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
   .search kbd { display: none; }
   .title small { display: none; }
   .content { padding: 4px 12px 60px; }
-  .insp { width: 100%; }
   .in-foot, .side-foot { display: none; }
   body.navopen .scrim { opacity: 1; pointer-events: auto; z-index: 29; }
 }
 @media (max-width: 520px) { .title { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
-/* the reduced-motion rule above gives every element a 1 ms transition on all properties; the pad's height must apply at once, or anchorCard measures the old page height */
-.anchor-pad { transition: none !important; }
 
 
 
@@ -392,8 +416,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .mag.round svg { width: 26px; height: 26px; stroke: var(--ink); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* spotlight reveal */
-.sr { position: absolute; inset: 0; display: grid; place-items: center; --x: 50%; --y: 50%; touch-action: none; }
-.sr-t { font-weight: 800; font-size: clamp(34px, 5vw, 58px); line-height: .95; letter-spacing: -.045em; text-align: center; text-transform: uppercase; }
+/* the big-text tiles (spotlight, scramble, split, dia) size their text by the tile (cqi/cqh), capped at the old viewport size, so a small card never cuts it off */
+.sr { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; --x: 50%; --y: 50%; touch-action: none; }
+.sr-t { font-weight: 800; font-size: min(clamp(34px, 5vw, 58px), 16.4cqi, 25cqh); line-height: .95; letter-spacing: -.045em; text-align: center; text-transform: uppercase; }
 .sr-base { color: #2a2836; }
 .sr-rev { position: absolute; inset: 0; display: grid; place-items: center; background: #0d0c12; -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); transition: --r .5s var(--ease); }
 .sr-rev .sr-t { background: none; color: var(--lime); }
@@ -463,23 +488,25 @@ canvas { display: block; width: 100%; height: 100%; }
 .mq, .plx, .ssr, .tbm, .sst, .kty, .thu, .shj, .spb { pointer-events: none; user-select: none; -webkit-user-select: none; }
 
 /* scramble */
-.sc { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; cursor: pointer; }
-.sc-t { font: 600 clamp(20px, 3.4vw, 34px)/1.1 var(--mono); letter-spacing: -.02em; text-align: center; min-height: 1.2em; }
+.sc { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; padding: 20px; cursor: pointer; }
+.sc-t { font: 600 min(clamp(20px, 3.4vw, 34px), 11cqi)/1.1 var(--mono); letter-spacing: -.02em; text-align: center; min-height: 1.2em; max-width: 100%; overflow-wrap: anywhere; } /* mid-scramble the spaces can be symbols: the long run wraps, it does not leave the tile */
 .sc-t span { color: var(--pink); opacity: .85; }
 
 /* split text */
-.sp { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 20px; }
-.sp-t { font-weight: 800; font-size: clamp(34px, 5.4vw, 62px); line-height: 1; letter-spacing: -.045em; text-align: center; text-wrap: balance; max-width: 16ch; }
+.sp { position: absolute; inset: 0; container: sp / size; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 20px; }
+.sp-t { font-weight: 800; font-size: min(clamp(34px, 5.4vw, 62px), 19.8cqi, (100cqh - 40px) / 3); line-height: 1; letter-spacing: -.045em; text-align: center; text-wrap: balance; max-width: 16ch; }
 .sp-w { display: inline-block; white-space: nowrap; }
 .sp-c { display: inline-block; opacity: 0; transform: translateY(.7em) rotate(10deg); filter: blur(8px); transition: opacity .6s var(--ease) var(--dl), transform .7s var(--ease) var(--dl), filter .6s var(--ease) var(--dl); }
 .sp-t.in .sp-c { opacity: 1; transform: none; filter: none; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ink3); border: 1px solid var(--line); }
 .seg button { border: 0; background: none; padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 650; color: var(--mut); }
 .seg button[aria-pressed="true"] { background: var(--pink); color: var(--ink); }
+.sp .seg button { white-space: nowrap; } /* one row, so the height the text can use is known */
+@container sp (max-width: 250px) { .sp .seg button { padding: 5px 9px; font-size: 12px; } }
 
 /* dia */
-.dia { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; }
-.dia-t { font-weight: 800; font-size: clamp(30px, 4.4vw, 52px); line-height: 1; letter-spacing: -.045em; text-align: center; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #fff calc(var(--p, -30) * 1% - 22%), var(--yellow) calc(var(--p, -30) * 1%), #4a4757 calc(var(--p, -30) * 1% + 22%)); }
+.dia { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; cursor: pointer; }
+.dia-t { font-weight: 800; font-size: min(clamp(30px, 4.4vw, 52px), 12.5cqi, 34cqh); line-height: 1; letter-spacing: -.045em; text-align: center; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #fff calc(var(--p, -30) * 1% - 22%), var(--yellow) calc(var(--p, -30) * 1%), #4a4757 calc(var(--p, -30) * 1% + 22%)); }
 
 /* glass */
 .gl { position: absolute; inset: 0; background: #0a0916; overflow: hidden; touch-action: none; }
@@ -2978,7 +3005,9 @@ input.focring-i::placeholder { color: #6d6a7c; }
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="insp" id="insp" role="dialog" aria-labelledby="in-title" aria-label="Effect details">
+<div class="modal" id="modal">
+<div class="mbd" id="mbd" aria-hidden="true"></div>
+<section class="insp" id="insp" role="dialog" aria-modal="true" aria-labelledby="in-title" tabindex="-1">
   <div class="in-top">
     <div class="crumb" id="crumb"></div>
     <span class="fill"></span>
@@ -2989,7 +3018,8 @@ input.focring-i::placeholder { color: #6d6a7c; }
   </div>
   <div class="in-body" id="in-body"></div>
   <div class="in-foot"><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>C</kbd> copy code</span><span><kbd>Esc</kbd> close</span></div>
-</aside>
+</section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -11995,7 +12025,7 @@ function apply() {
 function setView(v) {
   if (!(v === 'all' || v === 'live' || v === 'cut')) v = 'all';
   S.view = v; if (S.q) { S.q = ''; qIn.value = ''; }
-  anchorPad.style.height = '0'; apply(); writeHash(); window.scrollTo(0, 0);
+  apply(); writeHash(); window.scrollTo(0, 0);
 }
 
 /* ---------- jump + scrollspy ---------- */
@@ -12053,7 +12083,7 @@ function unlockSpy() { /* pin only when the jump really arrived (or hit the page
   if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
 }
 function jumpTo(cid, sb, instant) {
-  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; anchorPad.style.height = '0'; apply(); writeHash(); }
+  if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; apply(); writeHash(); }
   var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
   var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
   if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
@@ -12064,7 +12094,7 @@ function jumpTo(cid, sb, instant) {
   if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
 }
 content.addEventListener('animationend', function (ev) { if (ev.animationName === 'sbox-hit') ev.target.classList.remove('hit'); });
-function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; anchorPad.style.height = '0'; apply(); window.scrollTo(0, 0); }
+function setQ(q) { S.q = q; if (qIn.value !== q) qIn.value = q; apply(); window.scrollTo(0, 0); }
 qIn.addEventListener('input', function () { setQ(qIn.value); });
 clrBtn.addEventListener('click', function () { setQ(''); qIn.focus(); });
 
@@ -12242,27 +12272,28 @@ var HL = (function () {
   return run;
 })();
 
-/* ---------- inspector ---------- */
-var insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), drCtx = null, closeT = 0;
-/* Opening or closing the inspector changes the grid's width, so cards reflow (3 to 2 columns). The width change
-   is instant (see .main in shell.css), so we can apply it, read the card's new position and scroll back in the
-   same frame, before anything is painted: the card stays exactly where it was, with no visible jump. */
-var anchorPad = el('<div class="anchor-pad" aria-hidden="true"></div>');
-content.appendChild(anchorPad);
-function anchorCard(card, apply) {
-  var y0 = card.getBoundingClientRect().top;
-  apply();
-  anchorPad.style.height = '0';
-  var dy = card.getBoundingClientRect().top - y0;   // forces layout now
-  if (Math.abs(dy) > .5) {
-    /* a card in the last rows can need more scroll than the page has: lend it the missing height */
-    var doc = document.documentElement, short = window.scrollY + dy - (doc.scrollHeight - window.innerHeight);
-    if (short > 0) anchorPad.style.height = Math.ceil(short) + 'px';
-    window.scrollBy(0, dy);
-  }
+/* ---------- details modal ----------
+   A centered dialog over a blurred backdrop (see .modal in shell.css). It floats over the page, so opening it never
+   changes the grid. While it is open, the sidebar and the page are inert (focus stays in the dialog) and the page does
+   not scroll: the root gets overflow hidden, and the body takes the scrollbar's width as padding, so nothing moves. */
+var modal = $('#modal'), insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), mbd = $('#mbd'), drCtx = null, closeT = 0;
+var sideEl = $('#side'), mainEl = $('#main'), barEl = $('.bar');
+function lockPage(on) {
+  var de = document.documentElement;
+  if (on) { var sbw = window.innerWidth - de.clientWidth; de.style.overflow = 'hidden'; body.style.paddingRight = sbw > 0 ? sbw + 'px' : ''; }
+  else { de.style.overflow = ''; body.style.paddingRight = ''; }
+  sideEl.inert = on; mainEl.inert = on;
+}
+/* the card behind follows J/K: if it is out of view, the page moves at once (it is blurred, and a smooth scroll would
+   fight the next key press); a card already in view does not move. On first open only a card that is wholly off
+   screen (a deep link) brings the page along, so a half-visible card that was just clicked never jumps. */
+function revealCard(card, first) {
+  var r = card.getBoundingClientRect(), top = barEl.getBoundingClientRect().bottom + 16, bot = window.innerHeight - 16;
+  if (first ? r.bottom > top - 16 && r.top < bot + 16 : r.top >= top && r.bottom <= bot) return;
+  window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - (top + bot) / 2, behavior: 'instant' });
 }
 function openInsp(id, keepFocus) {
-  var e = byId[id], cat = catById[e.cat]; if (!e) return;
+  var e = byId[id]; if (!e) return; var cat = catById[e.cat];
   clearTimeout(closeT);
   var wasOpen = body.classList.contains('inspecting');
   if (drCtx) { drCtx.destroy(); drCtx = null; }
@@ -12270,16 +12301,18 @@ function openInsp(id, keepFocus) {
   S.cur = id; e.card.classList.add('cur');
   insp.style.setProperty('--cat', cat.color);
   crumb.innerHTML = '<i></i>' + esc(cat.title);
+  revealCard(e.card, !wasOpen);   // before the demo is built, so a scroll-driven demo never reads this jump as input
   var code = CODE[id], how = typeof HOW === 'object' && HOW[id];
-  /* order: name and other names, the live demo, then what it is and how it works, then the code */
-  inBody.innerHTML = '<h2 id="in-title">' + esc(e.name) + '</h2>' +
+  /* the live demo and its hint on the left; name, other names, what it is, how it works and the code on the right
+     (one column on narrow screens, demo first) */
+  inBody.innerHTML = '<div class="in-demo"><div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
+    (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') + '</div>' +
+    '<div class="in-text"><h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
-    '<div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
-    (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') +
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
     (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
-    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div>';
+    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
   var stage = $('.in-stage', inBody);
   if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
@@ -12287,25 +12320,22 @@ function openInsp(id, keepFocus) {
     $('pre code', inBody).innerHTML = HL(code);
     var cb = $('.copy', inBody); cb.addEventListener('click', function () { copyText(code, e.name + ' code copied', cb); });
   }
-  inBody.scrollTop = 0;
-  if (!wasOpen) anchorCard(e.card, function () { body.classList.add('inspecting'); });
-  else e.card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+  inBody.scrollTop = 0; $('.in-text', inBody).scrollTop = 0;
+  if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); }
   updatePos(); writeHash();
-  if (!keepFocus) $('#close').focus({ preventScroll: true });
+  /* focus always lands in the dialog: on open, and when the element that had it was replaced */
+  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) $('#close').focus({ preventScroll: true });
 }
 function updatePos() { var v = visible(), i = v.indexOf(byId[S.cur]); posEl.textContent = (i + 1) + ' / ' + v.length; }
 function step(d) {
   var v = visible(); if (!v.length || !S.cur) return;
   var i = v.indexOf(byId[S.cur]); i = (i + d + v.length) % v.length;
-  var active = document.activeElement, inGrid = active && active.classList && active.classList.contains('name');
   openInsp(v[i].id, true);
-  if (inGrid) $('.name', v[i].card).focus({ preventScroll: true });
 }
 function closeInsp(silent) {
   if (!S.cur) return;
   var e = byId[S.cur]; e.card.classList.remove('cur');
-  if (!e.card.hidden) anchorCard(e.card, function () { body.classList.remove('inspecting'); });
-  else body.classList.remove('inspecting');
+  body.classList.remove('inspecting'); lockPage(false);   // inert goes first, so focus can return to the card
   S.cur = null;
   if (drCtx) { drCtx.destroy(); drCtx = null; }
   closeT = setTimeout(function () { if (!S.cur) inBody.innerHTML = ''; }, 300);
@@ -12315,7 +12345,11 @@ function closeInsp(silent) {
 $('#prev').addEventListener('click', function () { step(-1); });
 $('#next').addEventListener('click', function () { step(1); });
 $('#close').addEventListener('click', function () { closeInsp(); });
-scrim.addEventListener('click', function () { if (body.classList.contains('navopen')) body.classList.remove('navopen'); else closeInsp(); });
+scrim.addEventListener('click', function () { body.classList.remove('navopen'); });
+/* a click on the backdrop closes; both the press and the release must be on it, so a drag in a demo that ends outside does not */
+var downOnBd = false;
+modal.addEventListener('pointerdown', function (ev) { downOnBd = ev.target === mbd; });
+mbd.addEventListener('click', function () { if (downOnBd) closeInsp(); downOnBd = false; });
 
 /* ---------- density + sidebar ---------- */
 var dC = $('#dComfy'), dK = $('#dCompact');
@@ -12352,28 +12386,32 @@ function gridMove(from, key) {
 document.addEventListener('keydown', function (ev) {
   var t = ev.target, k = ev.key, mod = ev.ctrlKey || ev.metaKey;
   if (ev.defaultPrevented) return;   // a demo already used this key (arrow keys in a tab list, Esc in a menu)
+  if (S.cur) {   // the details dialog is open: only its own keys, nothing that changes the page behind it
+    if (typing(t) || ev.altKey || mod) return;
+    if (k === 'Escape') { ev.preventDefault(); closeInsp(); return; }
+    if (k === 'j' || k === 'J' || k === 'ArrowRight') { ev.preventDefault(); step(1); return; }
+    if (k === 'k' || k === 'K' || k === 'ArrowLeft') { ev.preventDefault(); step(-1); return; }
+    if ((k === 'c' || k === 'C') && $('.copy', inBody)) { ev.preventDefault(); $('.copy', inBody).click(); return; }
+    return;
+  }
   if ((mod && k.toLowerCase() === 'k') || (k === '/' && !typing(t))) { ev.preventDefault(); qIn.focus(); qIn.select(); return; }
   if (t === qIn) {
     if (k === 'Escape') { ev.preventDefault(); if (qIn.value) setQ(''); else qIn.blur(); }
     else if (k === 'Enter' || k === 'ArrowDown') {
       var v = visible(); if (!v.length) return; ev.preventDefault();
-      if (k === 'Enter') openInsp(v[0].id, true);
-      $('.name', v[0].card).focus({ preventScroll: true });
+      if (k === 'Enter') openInsp(v[0].id);   // focus moves into the dialog, and back to this card's name on close
+      else $('.name', v[0].card).focus({ preventScroll: true });
     }
     return;
   }
   if (typing(t) || ev.altKey || mod) return;
-  if (k === 'Escape') { if (body.classList.contains('navopen')) body.classList.remove('navopen'); else closeInsp(); return; }
+  if (k === 'Escape') { body.classList.remove('navopen'); return; }
   if (t.classList && t.classList.contains('name') && /^Arrow/.test(k)) {
     var nx = gridMove(t, k);
-    if (nx) { ev.preventDefault(); nx.focus(); nx.scrollIntoView({ block: 'nearest' }); if (S.cur) openInsp(nx.closest('.card').dataset.id, true); }
+    if (nx) { ev.preventDefault(); nx.focus(); nx.scrollIntoView({ block: 'nearest' }); }
     return;
   }
-  if (S.cur) {
-    if (k === 'j' || k === 'J' || k === 'ArrowRight') { ev.preventDefault(); step(1); return; }
-    if (k === 'k' || k === 'K' || k === 'ArrowLeft') { ev.preventDefault(); step(-1); return; }
-    if ((k === 'c' || k === 'C') && $('.copy', inBody)) { ev.preventDefault(); $('.copy', inBody).click(); return; }
-  } else if (k === 'j' || k === 'J') {
+  if (k === 'j' || k === 'J') {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
   if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
@@ -12381,13 +12419,13 @@ document.addEventListener('keydown', function (ev) {
   if (k === '0') { setView('all'); return; }
   if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
 });
-/* simple focus trap only when the inspector covers the page (narrow screens) */
+/* focus trap: the page behind is inert, and Tab wraps around inside the dialog instead of leaving for the browser */
 insp.addEventListener('keydown', function (ev) {
-  if (ev.key !== 'Tab' || window.innerWidth >= 1280) return;
-  var f = [].slice.call(insp.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.offsetParent !== null; });
-  if (!f.length) return; var first = f[0], last = f[f.length - 1];
-  if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-  else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  if (ev.key !== 'Tab') return;
+  var f = [].slice.call(insp.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (n) { return !n.disabled && n.getClientRects().length && !n.closest('[inert]'); });
+  if (!f.length) { ev.preventDefault(); return; } var first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (ev.shiftKey && (a === first || a === insp)) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (a === last || a === insp)) { ev.preventDefault(); first.focus(); }
 });
 
 /* ---------- start ---------- */

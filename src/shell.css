@@ -15,7 +15,7 @@
   --ui: "Schibsted Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #0a0a0e; --side: #0d0d12; --hair: rgba(255, 255, 255, .065); --hair2: rgba(255, 255, 255, .11);
   --dim: #8b889b; --hov: rgba(255, 255, 255, .045); --sel: rgba(255, 255, 255, .075);
-  --sw: 274px; --swc: 60px; --top: 52px; --insp: 480px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
+  --sw: 274px; --swc: 60px; --top: 52px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
   --cardmin: 340px; --gap: 14px;
 }
 * { box-sizing: border-box; }
@@ -81,7 +81,7 @@ body.collapsed .ns, body.collapsed .nc .ni .chev { display: none; } /* the colla
 @media (max-width: 600px) { body.collapsed .ns { display: grid; } body.collapsed .nc .ni .chev { display: grid; } }
 
 /* ---------- main ---------- */
-.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); } /* margin-right (inspector) changes instantly so the scroll anchor is exact */
+.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); }
 body.collapsed .main { margin-left: var(--swc); }
 .bar { position: sticky; top: 0; z-index: 20; height: var(--top); display: flex; align-items: center; gap: 12px; padding: 0 20px 0 24px; background: rgba(10, 10, 14, .86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--hair); }
 .menu { display: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--fg); place-items: center; }
@@ -122,8 +122,6 @@ body.collapsed .main { margin-left: var(--swc); }
 @keyframes sbox-hit { 0%, 25% { border-color: color-mix(in srgb, var(--c) 55%, var(--hair)); } 100% { border-color: color-mix(in srgb, var(--c) 13%, var(--hair)); } }
 body.compact .sbox { padding: 24px 10px 10px; border-radius: 20px; margin-top: 26px; }
 body.compact .sec-h + .sbox { margin-top: 0; }
-/* with the inspector open, a tighter box keeps two cards above their 300px layout */
-@media (min-width: 1280px) { body.inspecting .sbox { padding-left: 9px; padding-right: 9px; } }
 @media (max-width: 600px) {
   .sbox { padding: 24px 8px 8px; border-radius: 20px; }
   .sbox-l { left: 14px; }
@@ -248,13 +246,22 @@ body.compact .cutcard .mini { aspect-ratio: 4 / 3; }
 .cutbar button { margin-left: auto; height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--lime); color: var(--ink); font-weight: 600; font-size: 12.5px; }
 .cutbar button:hover { background: #fff; }
 
-/* ---------- inspector ---------- */
-.scrim { position: fixed; inset: 0; background: rgba(5, 4, 8, .55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 39; }
-.insp { position: fixed; top: 0; right: 0; bottom: 0; width: var(--insp); background: var(--side); border-left: 1px solid var(--hair); z-index: 40; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .28s var(--ease), visibility 0s .28s; box-shadow: -24px 0 48px rgba(0, 0, 0, .35); }
-body.inspecting .insp { transform: none; visibility: visible; transition: transform .28s var(--ease), visibility 0s; }
-@media (min-width: 1280px) { body.inspecting .main { margin-right: var(--insp); } body.inspecting { --cardmin: 280px; } body.inspecting.compact { --cardmin: 248px; } }
-@media (max-width: 1279px) { body.inspecting .scrim { opacity: 1; pointer-events: auto; } }
-.in-top { height: var(--top); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--hair); }
+/* ---------- details modal ----------
+   A centered dialog over a blurred, tinted backdrop. It floats over the page, so opening it never changes the grid.
+   A click on the backdrop, Esc or the close button shuts it. While it is open the page behind is inert and does not scroll. */
+.scrim { position: fixed; inset: 0; background: rgba(5, 4, 8, .55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 39; } /* the phone sidebar's dimmer */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; visibility: hidden; pointer-events: none; transition: visibility 0s .26s;
+  padding: max(28px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
+body.inspecting .modal { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.mbd { position: absolute; inset: 0; background: rgba(6, 5, 10, .5); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); opacity: 0; transition: opacity .26s var(--ease); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mbd { background: rgba(6, 5, 10, .86); } }
+body.inspecting .mbd { opacity: 1; }
+.insp { position: relative; width: min(1240px, 100%); height: min(820px, 100%); background: var(--side); border: 1px solid var(--hair2); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(14px) scale(.975); transition: opacity .2s, transform .26s var(--ease); }
+body.inspecting .insp { opacity: 1; transform: none; transition: opacity .2s, transform .34s var(--ease); }
+.insp:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .insp { transform: none; } }
+.in-top { height: var(--top); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--hair); }
 .crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
 .crumb i { width: 6px; height: 6px; border-radius: 50%; background: var(--cat); flex: none; }
 .in-top .fill { flex: 1; }
@@ -262,8 +269,28 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
 .ib { width: 30px; height: 30px; border-radius: 7px; border: 0; background: none; color: var(--dim); display: grid; place-items: center; transition: background .12s, color .12s; }
 .ib:hover { background: var(--hov); color: var(--fg); }
 .ib:disabled { opacity: .35; pointer-events: none; }
-.in-body { flex: 1; overflow: auto; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
-.in-body h2 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+/* wide: demo left (a generous 4:3 stage, as big as the column allows), text and code right; the code scrolls inside its column */
+.in-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.in-demo { min-width: 0; min-height: 0; container: demo / size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 22px; border-right: 1px solid var(--hair); background: rgba(0, 0, 0, .14); }
+.in-demo .in-stw { width: min(100cqw, (100cqh - 32px) * 4 / 3); }
+.in-demo .hint { margin: 0; align-self: stretch; justify-content: center; }
+.in-text { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px 22px 22px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
+.in-text h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.in-text .code { flex: 1 0 220px; display: flex; flex-direction: column; min-height: 220px; }
+.in-text .code pre { flex: 1; min-height: 0; max-height: none; }
+/* narrow: one column, the dialog near full screen with its own scroll */
+@media (max-width: 899px), (max-height: 520px) {
+  .modal { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .insp { width: min(720px, 100%); height: 100%; border-radius: 16px; }
+  .in-body { display: block; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .in-demo { container-type: normal; border-right: 0; padding: 16px 16px 0; background: none; }
+  .in-demo .in-stw { width: min(100%, max(260px, (100vh - 170px) * 4 / 3)); } /* on a short screen (a phone on its side) the whole demo still fits in view */
+  @supports (height: 100dvh) { .in-demo .in-stw { width: min(100%, max(260px, (100dvh - 170px) * 4 / 3)); } }
+  .in-text { overflow: visible; padding: 16px 16px 24px; }
+  .in-text .code { flex: none; min-height: 0; }
+  .in-text .code pre { max-height: 360px; }
+}
+@media (max-width: 600px) { .modal { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); } .insp { border-radius: 14px; } } /* a strip of backdrop stays, so a tap outside still closes */
 .akas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
 .akas span { height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: var(--ink3); color: #cfccd9; font-size: 12.5px; }
 .in-desc { display: flex; flex-direction: column; gap: 12px; }
@@ -334,13 +361,10 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
   .search kbd { display: none; }
   .title small { display: none; }
   .content { padding: 4px 12px 60px; }
-  .insp { width: 100%; }
   .in-foot, .side-foot { display: none; }
   body.navopen .scrim { opacity: 1; pointer-events: auto; z-index: 29; }
 }
 @media (max-width: 520px) { .title { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
-/* the reduced-motion rule above gives every element a 1 ms transition on all properties; the pad's height must apply at once, or anchorCard measures the old page height */
-.anchor-pad { transition: none !important; }
 
 
