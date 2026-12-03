@@ -9,13 +9,11 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-128 effects in 9 categories. The sidebar splits them in two zones: **Basics** (Essentials and Micro-interactions)
-and **Effects** (the other seven).
+128 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
 |---|---|---|
-| Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
-| Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
 | Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
 | Scroll | 10 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar, scroll fly-through |
 | Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
@@ -23,14 +21,16 @@ and **Effects** (the other seven).
 | Layout | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
 | Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 12 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
+| Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
+| Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
+
+**Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
+progress, bursts and nudges.
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
 They are grouped in Navigation, Menus and overlays, Buttons and actions, Form controls, Feedback and loading,
 Content blocks, and Page sections.
-
-**Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
-progress, bursts and nudges.
 
 ## Use it
 
@@ -41,6 +41,9 @@ All effects are on one page. Each category has a heading, and each subsection of
 In the sidebar, click a category or a subsection to scroll to it. The sidebar follows the page as you scroll: it
 opens the current category to show its subsections and marks the one you are reading. **Live demos only** and
 **Cut list** under Views are filters: click again to show everything.
+
+Click an effect's name, or the expand icon at the end of its card, to open the inspector. It shows the live demo,
+what the effect is, how it works, and the code with syntax highlighting. The copy icon (or `C`) copies the code.
 
 | Key | Action |
 |---|---|
@@ -63,8 +66,9 @@ node build.js
 | File | Holds |
 |---|---|
 | `src/effects.js` | The effect data, every live demo (`demos[slug]`) and its code snippet (`CODE[slug]`) |
+| `src/how.js` | The "How it works" paragraph for each effect (`HOW[slug]`, plain text, `backticks` become code) |
 | `src/effects.css` | Styles for the demos |
-| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, boxed sections, scrollspy, search, inspector, keyboard |
+| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, boxed sections, scrollspy, search, inspector, code highlighter, keyboard |
 
 The build fails if any text contains an em-dash.
 

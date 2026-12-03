@@ -30,7 +30,7 @@ const head = `<!DOCTYPE html>
 <style>
 `;
 const out = head + S('shell.css') + '\n' + S('effects.css') + '\n</style>\n</head>\n' + S('body.html').replace('<i class="mark" aria-hidden="true"></i>', `<img class="mark" src="${favicon()}" alt="" aria-hidden="true">`) +
-  "\n<script>\n(function () {\n'use strict';\n" + S('effects.js') + '\n' + S('shell.js') + '</script>\n</body>\n</html>\n';
+  "\n<script>\n(function () {\n'use strict';\n" + S('effects.js') + '\n' + S('how.js') + '\n' + S('shell.js') + '</script>\n</body>\n</html>\n';
 const dashes = (out.match(/\u2014/g) || []).length;
 if (dashes) throw new Error(dashes + ' em-dashes found');
 fs.writeFileSync(path.join(__dirname, 'index.html'), out);
