@@ -99,6 +99,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .mq-g b { font-weight: 800; font-size: 54px; letter-spacing: -.04em; line-height: 1.05; padding-right: 22px; display: flex; align-items: center; gap: 22px; }
 .mq-g b::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--lime)); }
 .mq-row.o b { color: transparent; -webkit-text-stroke: 1.6px var(--fg); }
+.mq-rail { position: absolute; right: 9px; top: 14px; bottom: 14px; width: 4px; border-radius: 2px; background: rgba(255, 255, 255, .08); }
+.mq-rail i { position: absolute; left: 0; right: 0; top: 0; height: 25%; border-radius: 2px; background: rgba(245, 242, 236, .5); }
+/* the Scroll tiles play by themselves and take no input: a wheel or a swipe over them always scrolls the page */
+.mq, .plx, .ssr, .tbm, .sst, .kty, .thu, .shj, .spb { pointer-events: none; user-select: none; -webkit-user-select: none; }
 
 /* scramble */
 .sc { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; cursor: pointer; }
@@ -1324,9 +1328,8 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .plx-card i.ring { background: none; border: 10px solid rgba(13, 12, 18, .16); }
 .plx-card span { position: relative; font: 600 10px var(--mono); opacity: .7; }
 .plx-card b { position: relative; font-size: 15px; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
-.plx-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.plx-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow: hidden; scrollbar-width: none; }
 .plx-s::-webkit-scrollbar { display: none; }
-.plx-s:focus-visible { outline-offset: -3px; border-radius: inherit; }
 .plx-track { width: 1px; }
 .plx-bar { position: absolute; right: 7px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: #1e1c27; pointer-events: none; }
 .plx-bar i { position: absolute; left: 0; right: 0; top: 0; height: 26%; border-radius: inherit; background: var(--orange); will-change: transform; }
@@ -1334,8 +1337,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 /* shared inner scroller (sticky scroll reveal, tracing beam, scroll stack).
    Every inner scroller here gets a whole-pixel height: a 4:3 card is often 280.5px tall, and then Chrome keeps
    0.5px left to scroll, so the wheel never passes on to the page at the end of the list */
-.scx { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #3b3849 transparent; outline: none; }
-.scx:focus-visible { box-shadow: inset 0 0 0 2px var(--lime); }
+.scx { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow: hidden; scrollbar-width: none; }
 
 /* sticky scroll reveal */
 .ssr { position: absolute; inset: 0; background: var(--ssr-bg, #141a0c); transition: background-color .9s var(--ease); }
@@ -1425,9 +1427,8 @@ input.focring-i::placeholder { color: #6d6a7c; }
 
 /* kinetic typography on scroll (kty) */
 .kty { position: absolute; inset: 0; container-type: size; background: radial-gradient(120% 80% at 50% 115%, #3a1a10 0%, #160c0b 45%, #0a090e 75%); }
-.kty-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; outline: none; }
+.kty-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow: hidden; scrollbar-width: none; }
 .kty-s::-webkit-scrollbar { display: none; }
-.kty-s:focus-visible { box-shadow: inset 0 0 0 2px var(--orange); }
 .kty-track { position: relative; height: 500%; }
 .kty-pin { position: sticky; top: 0; height: 20%; overflow: hidden; }
 .kty-a, .kty-b, .kty-c { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-weight: 800; line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
@@ -1446,9 +1447,6 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .kty-n { position: absolute; left: 16px; top: 14px; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--mut); }
 .kty-rail { position: absolute; right: 14px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: rgba(255, 255, 255, .09); overflow: hidden; }
 .kty-rail i { position: absolute; inset: 0; background: var(--orange); transform: scaleY(0); transform-origin: top center; }
-.kty-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); pointer-events: none; white-space: nowrap; }
-.kty-hint svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: kty-bob 1.5s var(--ease) infinite; }
-@keyframes kty-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
 /* split-flap board (sfb) */
 .sfb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px 18px; background: radial-gradient(90% 120% at 50% 0%, #1b1a23, #0a090e 70%); }
@@ -1641,9 +1639,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 
 /* thread unravel */
 .thu { position: absolute; inset: 0; overflow: hidden; background: #0a090e; }
-.thu::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 2px var(--lime); opacity: 0; transition: opacity .2s; }
-.thu:has(.thu-s:focus-visible)::after { opacity: 1; }
-.thu-s { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; outline: none; }
+.thu-s { position: absolute; inset: 0; overflow: hidden; scrollbar-width: none; }
 .thu-s::-webkit-scrollbar { display: none; }
 .thu-pin { position: sticky; top: 0; height: 100%; overflow: hidden; }
 .thu-sp { height: 240%; }
@@ -1651,9 +1647,6 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .thu-under b { font-weight: 800; font-size: 34px; letter-spacing: -.04em; line-height: 1; color: var(--orange); }
 .thu-under span { color: var(--mut); font-size: 12.5px; }
 .thu-cv { position: absolute; inset: 0; pointer-events: none; }
-.thu-hint { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(13, 12, 18, .84); font: 600 11.5px var(--mono); color: var(--fg); pointer-events: none; white-space: nowrap; }
-.thu-hint svg { width: 12px; height: 12px; stroke: var(--orange); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: thu-bob 1.4s ease-in-out infinite; }
-@keyframes thu-bob { 50% { transform: translateY(3px); } }
 .thu-rail { position: absolute; right: 8px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: rgba(255, 255, 255, .22); pointer-events: none; overflow: hidden; }
 .thu-rail i { position: absolute; inset: 0; background: #fff; transform-origin: 50% 0; transform: scaleY(0); }
 
@@ -1671,8 +1664,6 @@ input.focring-i::placeholder { color: #6d6a7c; }
 
 /* section hijack: sizes follow the stage (container units), so a 248 px card and the inspector both fit */
 .shj { position: absolute; inset: 0; container: shj / size; overflow: hidden; background: #0a090e; outline: none; }
-.shj::after { content: ''; position: absolute; inset: 0; z-index: 20; pointer-events: none; box-shadow: inset 0 0 0 2px var(--lime); opacity: 0; transition: opacity .2s; }
-.shj:focus-visible::after, .shj.shj-armed::after { opacity: 1; }
 .shj-p { position: absolute; inset: 0; padding: 8cqh max(46px, 15cqw) 8cqh max(16px, 6cqw); display: flex; flex-direction: column; justify-content: flex-end; background: var(--pc); color: var(--ink); overflow: hidden; clip-path: inset(100% 0 0 0); transform: translateY(14%); transition: clip-path .85s cubic-bezier(.77, 0, .18, 1), transform .85s cubic-bezier(.77, 0, .18, 1), border-radius .85s var(--ease); }
 .shj-p::after { content: ''; position: absolute; inset: 0; background: #0a090e; opacity: 0; pointer-events: none; transition: opacity .85s var(--ease); }
 .shj-p[data-s="cur"] { clip-path: inset(0 0 0 0); transform: none; }
@@ -1687,14 +1678,11 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .shj-k { display: block; opacity: 0; transform: translateY(24px); transition: opacity 0s .85s, transform 0s .85s; }
 .shj-p[data-s="cur"] .shj-k { opacity: 1; transform: none; transition: opacity .5s calc(.3s + var(--k) * 80ms), transform .8s var(--ease) calc(.3s + var(--k) * 80ms); }
 .shj-dots { position: absolute; right: max(14px, 4.5cqw); top: 50%; transform: translateY(-50%); z-index: 10; display: flex; flex-direction: column; gap: 8px; }
-.shj-dots button { position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(13, 12, 18, .3); transition: height .5s var(--ease), background-color .3s; }
-.shj-dots button::before { content: ''; position: absolute; inset: -6px -10px; }
-.shj-dots button[aria-current="true"] { height: 26px; background: var(--ink); }
+.shj-dots i { display: block; width: 8px; height: 8px; border-radius: 999px; background: rgba(13, 12, 18, .3); transition: height .5s var(--ease), background-color .3s; }
+.shj-dots i.on { height: 26px; background: var(--ink); }
 .shj-lock { position: absolute; right: 10px; top: 10px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(13, 12, 18, .55); color: rgba(245, 242, 236, .78); font: 600 11px var(--mono); white-space: nowrap; box-shadow: 0 0 0 1.5px rgba(255, 122, 61, 0); transition: background-color .25s, color .25s, box-shadow .25s; pointer-events: none; }
 .shj-lock svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .shj.shj-locked .shj-lock { background: var(--ink); color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange), 0 0 18px rgba(255, 122, 61, .45); }
-.shj-lock.shj-bump { animation: shj-bump .34s var(--ease); }
-@keyframes shj-bump { 35% { transform: scale(1.16); } }
 .shj-rm .shj-p, .shj-rm .shj-p::after { clip-path: none !important; transform: none !important; border-radius: 0 !important; transition: opacity .25s !important; }
 .shj-rm .shj-p[data-s="next"] { opacity: 0; }
 .shj-rm .shj-k { transition: none !important; }
@@ -2340,8 +2328,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .spb { position: absolute; inset: 0; background: #0b0a10; }
 .spb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 36px; z-index: 2; background: rgba(18, 17, 25, .94); border-bottom: 1px solid rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; } /* a sticky site header; the bar rides its bottom edge */
 .spb::after { content: ""; position: absolute; left: 18px; top: 14px; width: 54px; height: 8px; border-radius: 4px; z-index: 3; background: #4a4658; box-shadow: 70px 0 0 -1px #2f2c3a, 112px 0 0 -1px #2f2c3a; pointer-events: none; } /* logo and nav links */
-.spb-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow-y: auto; padding: 58px 18px 40px; scrollbar-width: thin; scrollbar-color: #34313f transparent; }
-.spb-s:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.spb-s { position: absolute; inset: 0 0 auto; height: 100%; height: round(down, 100%, 1px); overflow: hidden; padding: 58px 18px 40px; scrollbar-width: none; }
 .spb-k { display: block; width: 34px; height: 5px; border-radius: 3px; background: var(--lime); margin-bottom: 9px; }
 .spb-h { margin: 0 0 12px; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.04em; color: var(--fg); }
 .spb-p { display: block; height: 6px; border-radius: 3px; background: #2a2835; margin: 0 0 9px; }

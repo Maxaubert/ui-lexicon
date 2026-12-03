@@ -167,7 +167,7 @@ var META = {
   'focus-cards': { c: 4, r: 2, bg: 'ink', hint: 'hover a card', act: 'Hover' },
   'lens': { c: 2, r: 2, hint: 'hover to magnify', act: 'Move', hc: 'bl' },
   'canvas-reveal': { c: 2, r: 2, hint: 'hover the card', act: 'Hover' },
-  'scroll-velocity-marquee': { c: 4, r: 1, bg: 'ink', hint: 'scroll the page', act: 'Page' },
+  'scroll-velocity-marquee': { c: 4, r: 1, bg: 'ink', hint: 'plays a scroll down and back up (the rail on the right): the text speeds up and leans, then rests', act: 'Watch' },
   'text-scramble': { c: 4, r: 1, bg: 'ink', hint: 'click to decode', act: 'Click' },
   'split-text-animation': { c: 4, r: 2, hint: 'pick an order', act: 'Click' },
   'dia-text-reveal': { c: 4, r: 1, bg: 'ink', hint: 'hover to replay', act: 'Hover' },
@@ -220,11 +220,11 @@ var META = {
   'keyboard-key-hint': { c: 2, r: 2, bg: 'ink', hint: 'click, then press the shortcuts', act: 'Keys' },
   'fluid-cursor': { c: 4, r: 2, bg: 'ink', hint: 'stir it, click to splash', act: 'Move or click' },
   'gravity-trail': { c: 2, r: 2, bg: 'ink', hint: 'move fast, then stop', act: 'Move' },
-  'parallax-scrolling': { c: 2, r: 3, bg: 'ink', hint: 'scroll inside', act: 'Scroll' },
-  'sticky-scroll-reveal': { c: 4, r: 2, bg: 'ink', hint: 'scroll the text', act: 'Scroll' },
-  'tracing-beam': { c: 2, r: 3, bg: 'ink', hint: 'scroll the changelog', act: 'Scroll' },
-  'scroll-stack': { c: 2, r: 3, bg: 'ink', hint: 'scroll the deck', act: 'Scroll', hc: 'tr' },
-  'kinetic-typography-on-scroll': { c: 3, r: 3, bg: 'ink', hint: 'scroll inside the tile', act: 'Scroll' },
+  'parallax-scrolling': { c: 2, r: 3, bg: 'ink', hint: 'auto scrolls the gallery: the three columns move at different speeds, the middle one against the others', act: 'Watch' },
+  'sticky-scroll-reveal': { c: 4, r: 2, bg: 'ink', hint: 'auto scrolls the steps: the pinned picture changes as each step passes the middle', act: 'Watch' },
+  'tracing-beam': { c: 2, r: 3, bg: 'ink', hint: 'auto scrolls the changelog: the beam draws down to the reading line and lights each entry', act: 'Watch' },
+  'scroll-stack': { c: 2, r: 3, bg: 'ink', hint: 'auto scrolls the deck: each card pins and slides over the last, which shrinks and dims', act: 'Watch', hc: 'tr' },
+  'kinetic-typography-on-scroll': { c: 3, r: 3, bg: 'ink', hint: 'auto scrolls the story: the type grows, slides and rises in step with the scroll', act: 'Watch' },
   'split-flap-board': { c: 4, r: 2, bg: 'ink', hint: 'click, or type a message', act: 'Click or type' },
   'liquid-glass': { c: 3, r: 2, bg: 'ink', hint: 'drag the glass', act: 'Drag' },
   'metallic-paint': { c: 2, r: 2, bg: 'ink', hint: 'move over the metal', act: 'Move', hc: 'tr' },
@@ -236,9 +236,9 @@ var META = {
   'ghost-trails': { c: 4, r: 2, bg: 'ink', hint: 'scroll the page, or drag inside', act: 'Drag' },
   'datamosh': { c: 3, r: 2, bg: 'ink', hint: 'drag to smear, click to reset', act: 'Drag or click', hc: 'tr' },
   'ripple-distortion': { c: 2, r: 2, bg: 'deep', hint: 'click or drag the water', act: 'Click or drag' },
-  'thread-unravel': { c: 2, r: 2, bg: 'ink', hint: 'scroll inside the poster', act: 'Scroll' },
+  'thread-unravel': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the poster: the bands slide out one by one, then weave back on the way up', act: 'Watch' },
   'inertia-flick': { c: 2, r: 2, bg: 'ink', hint: 'drag and throw, or use the arrow keys', act: 'Drag' },
-  'section-hijack': { c: 2, r: 2, bg: 'ink', hint: 'one wheel tick, swipe or arrow key (on touch, tap first)', act: 'Scroll', hc: 'br' },
+  'section-hijack': { c: 2, r: 2, bg: 'ink', hint: 'pages by itself: each step wipes in one whole panel and locks until the move ends', act: 'Watch', hc: 'br' },
   'staggered-perspective-grid': { c: 4, r: 2, bg: 'ink', hint: 'click any card, or use the arrow keys and Enter', act: 'Click' },
   'sticker-peel': { c: 2, r: 2, bg: 'deep', hint: 'drag the corner more than halfway across to peel it off', act: 'Drag' },
   'depth-map-scan-reveal': { c: 4, r: 2, bg: 'ink', hint: 'move for parallax, click to rescan', act: 'Move or click', hc: 'bl' },
@@ -266,7 +266,7 @@ var META = {
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
   'text-shimmer': { c: 2, r: 2, bg: 'ink', hint: 'click a line to finish it', act: 'Click' },
-  'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'scroll the article', act: 'Scroll', hc: 'br' },
+  'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
   'theme-toggle-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the sun or moon', act: 'Click', hc: 'bc' },
   'image-comparison-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle, or use the arrow keys', act: 'Drag', hc: 'bl' },
   'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' }
@@ -806,15 +806,19 @@ CODE['canvas-reveal'] = '// a grid of squares; each has a delay from its distanc
 demos['scroll-velocity-marquee'] = function (st, x) {
   function grp(words, c) { var s = ''; words.forEach(function (w) { s += '<b style="--c:' + c + '">' + w + '</b>'; }); return '<div class="mq-g">' + s + '</div>'; }
   var a = grp(['Faster you scroll', 'faster it runs'], '#ff7a3d'), b = grp(['Slow down', 'and it rests'], '#c8ff2e');
-  st.innerHTML = '<div class="mq"><div class="mq-row">' + a + a + a + '</div><div class="mq-row o">' + b + b + b + '</div></div>';
-  var rows = [].slice.call(st.querySelectorAll('.mq-row')), pos = [0, 0], v = 0, lastY = window.scrollY, dir = 1, kick = 0;
-  x.on(st, 'wheel', function (e) { kick += e.deltaY * .02; }, { passive: true });
-  x.loop(function () {
-    var y = window.scrollY, dy = y - lastY; lastY = y; v += ((dy + kick) - v) * .12; kick *= .9;
+  st.innerHTML = '<div class="mq" aria-hidden="true"><div class="mq-row">' + a + a + a + '</div><div class="mq-row o">' + b + b + b + '</div><div class="mq-rail"><i></i></div></div>';
+  // the demo scrolls a virtual page by itself (the rail shows it): calm, a run down, calm, a quick rewind up, forever
+  var rows = [].slice.call(st.querySelectorAll('.mq-row')), thumb = $('.mq-rail i', st), pos = [0, 0], v = 0, lastY = 0, dir = 1, last = 0, LEN = 2200;
+  var cyc = autoCycle(function () { return LEN; }, { speed: 1000, rest: 1100, hold: 1300 });
+  x.loop(function (t) {
+    var dt = last ? clamp(t - last, 1, 50) : 16.7; last = t;
+    var p = RM ? 0 : cyc(t), y = p * LEN, dy = (y - lastY) * 16.7 / dt; lastY = y; v += (dy - v) * .12;
+    if (Math.abs(v) < .01) v = 0;
     if (Math.abs(v) > .5) dir = v > 0 ? 1 : -1;
-    var speed = (RM ? 0 : 1.1) + Math.min(Math.abs(v), 90) * .55;
+    var speed = (RM ? .35 : 1.1) + Math.min(Math.abs(v), 90) * .55; // reduced motion: a slow drift, no bursts
+    thumb.style.transform = 'translateY(' + (p * 300).toFixed(1) + '%)';
     rows.forEach(function (r, i) {
-      var seg = r.firstChild.offsetWidth || 1; pos[i] += speed * dir * (i ? -1 : 1);
+      var seg = r.firstChild.offsetWidth || 1; pos[i] += speed * dir * (i ? -1 : 1) * dt / 16.7;
       pos[i] = ((pos[i] % seg) + seg) % seg;
       r.style.transform = 'translateX(' + (-pos[i] - seg) + 'px) skewX(' + clamp(-v * .35, -14, 14) + 'deg)';
     });
@@ -3213,26 +3217,18 @@ demos['parallax-scrolling'] = function (st, x) {
     cols += '<div class="plx-col">' + h + '</div>';
   }
   st.innerHTML = '<div class="plx"><div class="plx-view"><div class="plx-cols">' + cols + '</div></div>' +
-    '<div class="plx-s" tabindex="0" role="region" aria-label="Parallax demo, scroll inside"><div class="plx-track"></div></div><div class="plx-bar"><i></i></div></div>';
-  var s = x.scrollArea($('.plx-s', st)), track = $('.plx-track', st), thumb = $('.plx-bar i', st), C = [].slice.call(st.querySelectorAll('.plx-col')), R = [0, 0, 0];
-  // speed per column: 1 = with the scroll, -1 = against it, .55 = slower. Reduced motion: all move together, like a normal scroll
-  var SPD = RM ? [1, 1, 1] : [1, -1, .55];
+    '<div class="plx-s" aria-hidden="true"><div class="plx-track"></div></div><div class="plx-bar"><i></i></div></div>';
+  var s = $('.plx-s', st), track = $('.plx-track', st), thumb = $('.plx-bar i', st), C = [].slice.call(st.querySelectorAll('.plx-col')), R = [0, 0, 0];
+  // speed per column: 1 = with the scroll, -1 = against it, .55 = slower (reduced motion: the same, as one still frame)
+  var SPD = [1, -1, .55];
   function measure() { var H = s.clientHeight; if (!H) return; C.forEach(function (col, i) { R[i] = Math.max(0, col.offsetHeight - H + 24); }); track.style.height = Math.round(H + R[0]) + 'px'; /* column 1 moves 1:1 with the scroll */ }
   measure();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(measure); ro.observe(s); x.offs.push(function () { ro.disconnect(); }); }
-  var p = 0, ps = 0, auto = 0, av = 0, dir = 1, hold = 0, last = 0;
-  function user() { hold = performance.now() + 2600; }
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { x.on(s, ev, user, { passive: true }); });
-  x.on(s, 'scroll', function () { if (Math.abs(s.scrollTop - auto) > 1.5) user(); }, { passive: true });
+  var p = 0, ps = 0, last = 0, auto = autoScroll(s, { speed: 34, still: .45 });
   x.loop(function (t) {
     var dt = clamp((t - last) / 1000, 0, .05), max = s.scrollHeight - s.clientHeight; last = t;
     if (max <= 0) return;
-    if (!RM && performance.now() > hold) {
-      // idle drift: velocity eases in and turns around softly at both ends
-      av += (dir * 20 - av) * Math.min(1, dt * 1.6); auto = clamp(auto + av * dt, 0, max);
-      if (auto >= max - .5) dir = -1; else if (auto <= .5) dir = 1;
-      s.scrollTop = auto; p = auto / max;
-    } else { auto = s.scrollTop; p = auto / max; av = 0; }
+    auto(t); p = s.scrollTop / max;
     ps += (p - ps) * (RM ? 1 : 1 - Math.exp(-dt * 9));
     for (var i = 0; i < 3; i++) {
       var y = SPD[i] < 0 ? 12 - (1 - ps) * R[i] : 12 - ps * R[i] * SPD[i];
@@ -3265,40 +3261,37 @@ CODE['parallax-scrolling'] = [
 ].join('\n');
 
 /* ---------- ported: sticky scroll reveal, tracing beam, scroll stack ---------- */
-/* idle auto-scroll for the inner scroller: one gain eases every start and stop, it pauses at the end, glides back, and yields to any user input */
-function scrollIdle(x, s, speed) {
-  var A = { pos: s.scrollTop, g: 0, hold: 1400, mode: 'run', t: 0, from: 0, dur: 1, hover: false, touch: false, last: 0 };
-  function user() { A.hold = 3500; A.mode = 'run'; A.g = 0; }
-  function kb() { try { return s.matches(':focus-visible'); } catch (e) { return false; } }
-  x.on(s, 'wheel', user, { passive: true });
-  x.on(s, 'pointerdown', user);
-  x.on(s, 'keydown', user);
-  x.on(s, 'touchstart', function () { A.touch = true; user(); }, { passive: true });
-  x.on(s, 'touchend', function (e) { A.touch = e.touches.length > 0; user(); });
-  x.on(s, 'touchcancel', function () { A.touch = false; user(); });
-  x.on(s, 'pointerenter', function (e) { if (e.pointerType === 'mouse') A.hover = true; });
-  x.on(s, 'pointerleave', function () { A.hover = false; A.hold = Math.max(A.hold, 1200); });
+/* Autoplay for the Scroll tiles. These tiles take no input at all (no wheel, touch, keys or hover), so they can never
+   hold page scrolling: their scrollers are overflow:hidden and only this driver moves them. One cycle: a short rest at
+   the top, an eased run down at reading speed, a rest at the end, a smooth rewind, and again, forever. Time only moves
+   while the tile is on screen (x.loop), so it resumes where it was. The scroll-linked visuals still read scrollTop. */
+function easeRun(u, a) { // speed ramps in and out over a, constant in between
+  var v = 1 / (1 - a);
+  return u < a ? v * u * u / (2 * a) : u > 1 - a ? 1 - v * (1 - u) * (1 - u) / (2 * a) : v * (u - a / 2);
+}
+function autoCycle(len, o) { // 0..1 progress for a length of len() px; o: speed px/s, rest and hold ms
+  var speed = o.speed || 40, rest = o.rest === undefined ? 900 : o.rest, hold = o.hold === undefined ? 1500 : o.hold;
+  var ph = 0, e = 0, last = 0, p = 0;
   return function (t) {
-    var dt = A.last ? Math.min(50, t - A.last) : 16; A.last = t;
-    if (RM) return;
-    var max = s.scrollHeight - s.clientHeight; if (max <= 0) return;
-    if (Math.abs(s.scrollTop - A.pos) > 2) user();
-    var busy = A.hover || A.touch || kb(), stop = busy || A.hold > 0;
-    if (!busy && A.hold > 0) A.hold -= dt;
-    A.g += ((stop ? 0 : 1) - A.g) * (1 - Math.exp(-dt / (stop ? 170 : 480)));
-    if (A.g < .004) { A.g = 0; A.pos = s.scrollTop; return; }
-    var d = dt * A.g;
-    if (A.mode === 'run') {
-      A.pos = Math.min(max, A.pos + speed * d / 1000);
-      if (A.pos >= max) { A.mode = 'end'; A.t = 0; }
-    } else if (A.mode === 'end') {
-      A.t += d; if (A.t > 1600) { A.mode = 'back'; A.t = 0; A.from = A.pos; A.dur = clamp(A.from * 1.5, 1300, 2600); }
-    } else if (A.mode === 'back') {
-      A.t += d; var k = Math.min(1, A.t / A.dur);
-      A.pos = A.from * (.5 + .5 * Math.cos(Math.PI * k));
-      if (k >= 1) { A.mode = 'start'; A.t = 0; }
-    } else { A.t += d; if (A.t > 900) A.mode = 'run'; }
-    s.scrollTop = A.pos;
+    var dt = last ? clamp(t - last, 0, 50) : 16; last = t;
+    var L = len(); if (!(L > 0)) return p;
+    var run = clamp(L / speed * 1000, 2600, o.maxRun || 15000), back = clamp(run * .3, 1400, 2600);
+    e += dt;
+    if (ph === 0) { p = 0; if (e >= rest) { ph = 1; e = 0; } }
+    else if (ph === 1) { var u = Math.min(1, e / run); p = easeRun(u, .2); if (u >= 1) { ph = 2; e = 0; } }
+    else if (ph === 2) { p = 1; if (e >= hold) { ph = 3; e = 0; } }
+    else { var k = Math.min(1, e / back); p = 1 - (k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2); if (k >= 1) { ph = 0; e = 0; p = 0; } }
+    return p;
+  };
+}
+function autoScroll(s, o) { // drives an overflow:hidden scroller; reduced motion: one still frame at o.still
+  o = o || {};
+  var cyc = autoCycle(function () { return s.scrollHeight - s.clientHeight; }, o);
+  return function (t) {
+    var m = s.scrollHeight - s.clientHeight; if (m <= 0) return 0;
+    var p = RM ? (o.still === undefined ? .5 : o.still) : cyc(t), y = p * m;
+    if (Math.abs(s.scrollTop - y) > .3) s.scrollTop = y;
+    return p;
   };
 }
 
@@ -3325,9 +3318,9 @@ demos['sticky-scroll-reveal'] = function (st, x) {
     vis += '<div class="ssr-v" style="--g:' + s[3] + '">' + art[i] + '</div>';
     pips += '<i></i>';
   });
-  st.innerHTML = '<div class="ssr"><div class="scx" tabindex="0" aria-label="Four steps, scroll to change the picture"><div class="ssr-in"><div class="ssr-txt">' + steps + '</div>' +
+  st.innerHTML = '<div class="ssr"><div class="scx" aria-hidden="true"><div class="ssr-in"><div class="ssr-txt">' + steps + '</div>' +
     '<div class="ssr-vis"><div class="ssr-card">' + vis + '<div class="ssr-pips">' + pips + '</div><span class="ssr-lab num">01 / 04</span></div></div></div></div></div>';
-  var root = st.firstChild, sc = x.scrollArea($('.scx', st)), stepEls = st.querySelectorAll('.ssr-step'), visEls = st.querySelectorAll('.ssr-v'), pipEls = st.querySelectorAll('.ssr-pips i'), lab = $('.ssr-lab', st), cur = -1, auto = scrollIdle(x, sc, 34);
+  var root = st.firstChild, sc = $('.scx', st), stepEls = st.querySelectorAll('.ssr-step'), visEls = st.querySelectorAll('.ssr-v'), pipEls = st.querySelectorAll('.ssr-pips i'), lab = $('.ssr-lab', st), cur = -1, auto = autoScroll(sc, { speed: 34, hold: 1800, still: .4 });
   function set(i) {
     if (i === cur) return; cur = i;
     for (var k = 0; k < S.length; k++) {
@@ -3360,11 +3353,11 @@ demos['tracing-beam'] = function (st, x) {
     [0, 'v2.0', 'A fresh start', 'New layout, new type and a grid that fits any screen.']
   ], h = '';
   E2.forEach(function (e) { h += '<article class="tbm-e' + (e[0] ? ' sub' : '') + '"><i class="tbm-dot"></i>' + (e[1] ? '<span class="tbm-tag">' + e[1] + '</span>' : '') + '<h4>' + e[2] + '</h4><p>' + e[3] + '</p></article>'; });
-  st.innerHTML = '<div class="tbm"><div class="scx" tabindex="0" aria-label="Changelog, scroll to trace"><div class="tbm-in">' +
+  st.innerHTML = '<div class="tbm"><div class="scx" aria-hidden="true"><div class="tbm-in">' +
     '<svg class="tbm-svg" aria-hidden="true"><defs><linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a7bff" stop-opacity=".55"/><stop offset=".6" stop-color="#3de0ff"/><stop offset="1" stop-color="#c8ff2e"/></linearGradient></defs>' +
     '<path class="tbm-track"/><path class="tbm-beam" stroke="url(#' + gid + ')"/><circle class="tbm-halo" r="8"/><circle class="tbm-head" r="3.5"/></svg>' + h + '</div></div></div>';
-  var sc = x.scrollArea($('.scx', st)), inn = $('.tbm-in', st), svg = $('svg', st), track = $('.tbm-track', st), beam = $('.tbm-beam', st), grad = $('linearGradient', st), halo = $('.tbm-halo', st), head = $('.tbm-head', st);
-  var es = [].slice.call(st.querySelectorAll('.tbm-e')), total = 0, tab = [], marks = [], L = 0, last = 0, auto = scrollIdle(x, sc, 32);
+  var sc = $('.scx', st), inn = $('.tbm-in', st), svg = $('svg', st), track = $('.tbm-track', st), beam = $('.tbm-beam', st), grad = $('linearGradient', st), halo = $('.tbm-halo', st), head = $('.tbm-head', st);
+  var es = [].slice.call(st.querySelectorAll('.tbm-e')), total = 0, tab = [], marks = [], L = 0, last = 0, auto = autoScroll(sc, { speed: 40, still: .55 });
   function lenAtY(y) {
     if (!tab.length) return 0; if (y <= tab[0][1]) return 0; if (y >= tab[tab.length - 1][1]) return total;
     var lo = 0, hi = tab.length - 1;
@@ -3413,8 +3406,8 @@ demos['scroll-stack'] = function (st, x) {
     ['Launch', 'Ship it', 'Put it out, then watch how people use it.', 'linear-gradient(150deg, #cdbfff, #9a7bff 55%, #7a55ff)']
   ], h = '';
   C.forEach(function (c, i) { h += '<section class="sst-c' + (i === C.length - 1 ? ' last' : '') + '" style="top:' + (12 + i * 9) + 'px;--g:' + c[3] + '"><div class="sst-top"><b class="num">0' + (i + 1) + '</b><span>' + c[0] + '</span></div><div><h5>' + c[1] + '</h5><p>' + c[2] + '</p></div></section>'; });
-  st.innerHTML = '<div class="sst"><div class="scx" tabindex="0" aria-label="Card deck, scroll to stack"><div class="sst-in"><div class="sst-head"><small>FIVE STEPS</small><h4>One card at a time</h4></div>' + h + '<div class="sst-end">That is the whole deck.</div></div></div></div>';
-  var sc = x.scrollArea($('.scx', st)), cs = [].slice.call(st.querySelectorAll('.sst-c')), n = cs.length, y = [], auto = scrollIdle(x, sc, 56);
+  st.innerHTML = '<div class="sst"><div class="scx" aria-hidden="true"><div class="sst-in"><div class="sst-head"><small>FIVE STEPS</small><h4>One card at a time</h4></div>' + h + '<div class="sst-end">That is the whole deck.</div></div></div></div>';
+  var sc = $('.scx', st), cs = [].slice.call(st.querySelectorAll('.sst-c')), n = cs.length, y = [], auto = autoScroll(sc, { speed: 56, still: .5 });
   x.loop(function (t) {
     auto(t);
     var H = cs[0].offsetHeight; if (!H) return;
@@ -3432,32 +3425,23 @@ CODE['scroll-stack'] = '/* <section class="card" style="--i:0">...</section> one
 /* ---------- ported: kinetic typography on scroll ---------- */
 demos['kinetic-typography-on-scroll'] = function (st, x) {
   function letters(s, cls) { return s.split('').map(function (c) { return '<span class="' + cls + '">' + esc(c) + '</span>'; }).join(''); }
-  st.innerHTML = '<div class="kty"><div class="kty-s" tabindex="0" aria-label="Scroll here to move the type"><div class="kty-track"><div class="kty-pin">' +
+  st.innerHTML = '<div class="kty"><div class="kty-s" aria-hidden="true"><div class="kty-track"><div class="kty-pin">' +
     '<div class="kty-a" aria-hidden="true"><div class="kty-wd">' + letters('SCROLL', 'kty-l') + '</div></div>' +
     '<div class="kty-b" aria-hidden="true"><div class="kty-r">TYPE THAT</div><div class="kty-r kty-o">MOVES WITH YOU</div></div>' +
     '<div class="kty-c" aria-hidden="true"><div class="kty-box"><div class="kty-line"><span class="kty-w">' + letters('EVERY', 'kty-m') + '</span><span class="kty-w kty-hot">' + letters('STEP', 'kty-m') + '</span></div><i class="kty-u"></i></div></div>' +
     '<div class="kty-n num">0%</div><div class="kty-rail"><i></i></div>' +
-    '<div class="kty-hint"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>scroll inside</div>' +
     '</div></div></div></div>';
-  var sc = x.scrollArea($('.kty-s', st)), A = $('.kty-a', st), wd = $('.kty-wd', st), B = $('.kty-b', st), C = $('.kty-c', st);
-  var U = $('.kty-u', st), N = $('.kty-n', st), bar = $('.kty-rail i', st), hint = $('.kty-hint', st);
+  var sc = $('.kty-s', st), A = $('.kty-a', st), wd = $('.kty-wd', st), B = $('.kty-b', st), C = $('.kty-c', st);
+  var U = $('.kty-u', st), N = $('.kty-n', st), bar = $('.kty-rail i', st);
   var rows = [].slice.call(st.querySelectorAll('.kty-r')), la = [].slice.call(st.querySelectorAll('.kty-l')), lc = [].slice.call(st.querySelectorAll('.kty-m'));
-  var p = 0, v = 0, prev = 0, drawn = false, M = RM ? 0 : 1, num = -1, hold = 0, dir = 1, carry = 0;
+  var p = 0, v = 0, prev = 0, drawn = false, M = 1, num = -1, auto = autoScroll(sc, { speed: 110, hold: 1700, still: .42 }); // reduced motion: one still frame mid act 2
   function seg(a, b) { return clamp((p - a) / (b - a), 0, 1); }
   function eo(k) { return 1 - Math.pow(1 - k, 3); }
   function eio(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2; }
-  function user() { hold = 5; }
-  x.on(sc, 'wheel', user, { passive: true }); x.on(sc, 'pointerdown', user); x.on(sc, 'touchmove', user, { passive: true }); x.on(sc, 'keydown', user);
   x.loop(function (t) {
     var dt = clamp((t - prev) / 1000, 0, .05); prev = t;
     var max = sc.scrollHeight - sc.clientHeight;
-    // idle: drift through the story slowly until someone scrolls (like the list in Progressive blur)
-    if (hold > 0) hold -= dt;
-    else if (!RM && max > 0) {
-      carry += 70 * dt * dir; var step = carry | 0; carry -= step;
-      if (step) sc.scrollTop += step;
-      if (sc.scrollTop >= max - 1) dir = -1; else if (sc.scrollTop <= 0) dir = 1;
-    }
+    auto(t);
     var tg = max > 0 ? clamp(sc.scrollTop / max, 0, 1) : 0;
     var np = RM ? tg : p + (tg - p) * (1 - Math.exp(-dt * 8));
     if (Math.abs(tg - np) < 2e-4) np = tg;
@@ -3487,7 +3471,6 @@ demos['kinetic-typography-on-scroll'] = function (st, x) {
     });
     U.style.transform = 'scaleX(' + eo(seg(.9, 1)).toFixed(4) + ')';
     bar.style.transform = 'scaleY(' + p.toFixed(4) + ')';
-    hint.style.opacity = (1 - seg(0, .05)).toFixed(3);
     var n = Math.round(p * 100); if (n !== num) { num = n; N.textContent = n + '%'; }
   });
 };
@@ -4630,10 +4613,9 @@ CODE['ripple-distortion'] = [
 ].join('\n');
 
 demos['thread-unravel'] = function (st, x) {
-  st.innerHTML = '<div class="thu"><div class="thu-s" tabindex="0" aria-label="Scroll inside to unravel the poster"><div class="thu-pin"><div class="thu-under"><b>Pulled loose</b><span>now scroll back up</span></div><div class="thu-cv"></div>' +
-    '<div class="thu-hint">scroll inside <svg viewBox="0 0 12 12"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg></div></div><div class="thu-sp"></div></div><div class="thu-rail"><i></i></div></div>';
-  var sc = x.scrollArea($('.thu-s', st)), host = $('.thu-cv', st), hint = $('.thu-hint', st), bar = $('.thu-rail i', st);
-  var src = document.createElement('canvas'), sg = src.getContext('2d'), T = [], N = 0, p = 0, touched = false, last = 0, ow = 0, oh = 0, cnv = null;
+  st.innerHTML = '<div class="thu"><div class="thu-s" aria-hidden="true"><div class="thu-pin"><div class="thu-under"><b>Pulled loose</b><span>and it weaves back</span></div><div class="thu-cv"></div></div><div class="thu-sp"></div></div><div class="thu-rail"><i></i></div></div>';
+  var sc = $('.thu-s', st), host = $('.thu-cv', st), bar = $('.thu-rail i', st);
+  var src = document.createElement('canvas'), sg = src.getContext('2d'), T = [], N = 0, p = 0, last = 0, auto = autoScroll(sc, { speed: 70, hold: 1700, still: .42 }), ow = 0, oh = 0, cnv = null;
   function poster() {
     var w = ow, h = oh, i;
     src.width = cnv.width; src.height = cnv.height; sg.setTransform(src.width / w, 0, 0, src.height / h, 0, 0);
@@ -4658,14 +4640,12 @@ demos['thread-unravel'] = function (st, x) {
     poster();
   });
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 40px "Bricolage Grotesque"'), document.fonts.load('600 11px "JetBrains Mono"')]).then(function () { if (ow) poster(); }, function () {});
-  x.on(sc, 'scroll', function () { touched = true; }, { passive: true });
   x.loop(function (t) {
     if (!N || !ow) return;
     var dt = clamp((t - last) / 1000, 0, .05); last = t;
+    auto(t);
     var max = sc.scrollHeight - sc.clientHeight, sp = max > 0 ? clamp(sc.scrollTop / max, 0, 1) : 0;
-    var tgt = touched ? sp : RM ? 0 : .16 * (.5 - .5 * Math.cos(t / 1500));
-    p += (tgt - p) * (1 - Math.exp(-dt * 9));
-    hint.style.opacity = touched ? clamp(1 - sp * 6, 0, 1).toFixed(3) : 1;
+    p = RM ? sp : p + (sp - p) * (1 - Math.exp(-dt * 9));
     bar.style.transform = 'scaleY(' + p.toFixed(4) + ')';
     // draw in device pixels so every band edge sits on a whole pixel row (no seams at 125% or 150%)
     var g = cv.g, W = cv.c.width, Hd = cv.c.height, dpr = W / ow;
@@ -4845,72 +4825,29 @@ demos['section-hijack'] = function (st, x) {
   D.forEach(function (d, i) {
     var num = '0' + (i + 1);
     h += '<section class="shj-p" data-s="next" style="--pc:' + d[2] + ';z-index:' + (i + 1) + '"><span class="shj-big shj-k" style="--k:0">' + num + '</span><span class="shj-n shj-k" style="--k:0">' + num + ' / 0' + N + '</span><b class="shj-k" style="--k:1">' + d[0] + '</b><p class="shj-k" style="--k:2">' + d[1] + '</p></section>';
-    dots += '<button aria-label="Panel ' + (i + 1) + '"></button>';
+    dots += '<i></i>';
   });
-  st.innerHTML = '<div class="shj' + (RM ? ' shj-rm' : '') + '" tabindex="0" aria-label="Section hijack demo. Use the wheel, a swipe or the arrow keys.">' + h + '<div class="shj-dots">' + dots + '</div><div class="shj-lock"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/></svg><span>ready</span></div></div>';
-  var root = $('.shj', st), panels = [].slice.call(st.querySelectorAll('.shj-p')), dotEls = [].slice.call(st.querySelectorAll('.shj-dots button')), lock = $('.shj-lock', st), lockTxt = $('.shj-lock span', st);
-  var NOHOVER = matchMedia('(hover: none)').matches, armed = false, tMoved = false, tx0 = 0;
-  var cur = 0, prevCur = 0, lockUntil = 0, locked = false, lastWheel = -1e9, acc = 0, spent = false, touched = false, started = false, autoLock = false, nextAuto = -1, autoDir = 1, ty0 = 0, tFired = false;
+  st.innerHTML = '<div class="shj' + (RM ? ' shj-rm' : '') + '" aria-hidden="true">' + h + '<div class="shj-dots">' + dots + '</div><div class="shj-lock"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/></svg><span>ready</span></div></div>';
+  var root = $('.shj', st), panels = [].slice.call(st.querySelectorAll('.shj-p')), dotEls = [].slice.call(st.querySelectorAll('.shj-dots i')), lockTxt = $('.shj-lock span', st);
+  var cur = 0, lockUntil = 0, locked = false, started = false, wait = 0, autoDir = 1, last = 0, STEP = RM ? 3400 : 2400;
   function apply(from) {
     var fwd = cur > from;
     panels.forEach(function (p, k) {
       p.classList.remove('shj-late', 'shj-now');
-      if (k > Math.min(from, cur) && k < Math.max(from, cur)) p.classList.add(fwd ? 'shj-late' : 'shj-now'); // panels skipped by a dot jump stay out of sight
+      if (k > Math.min(from, cur) && k < Math.max(from, cur)) p.classList.add(fwd ? 'shj-late' : 'shj-now');
       p.dataset.s = k < cur ? 'prev' : k === cur ? 'cur' : 'next';
     });
-    dotEls.forEach(function (d, k) { d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    dotEls.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
   }
-  function setLock(on) { locked = on; root.classList.toggle('shj-locked', on); lockTxt.textContent = on ? 'locked' : NOHOVER && !armed ? 'tap, then swipe' : 'ready'; }
-  function arm(on) { if (armed === on) return; armed = on; root.classList.toggle('shj-armed', on); setLock(locked); }
-  // the shared scroll guard decides when the tile may take the wheel or a swipe: after a rest, a click, a tap or Tab
-  x.onEngage(function (on) { arm(on); if (on) touched = true; }); // the user has the tile: the idle demo stops
-  var lastBump = 0;
-  function bump() { var n = performance.now(); if (n - lastBump < 220) return; lastBump = n; lock.classList.remove('shj-bump'); void lock.offsetWidth; lock.classList.add('shj-bump'); } // at most one pulse per 220 ms, trackpads send many events
-  function go(n, auto) {
-    var now = performance.now();
-    if (n < 0 || n >= N || n === cur) return;
-    if (now < lockUntil && !(autoLock && !auto)) { bump(); return; } // the move is still playing: ignore (a demo move never eats your first input)
-    var from = cur; cur = n; apply(from); lockUntil = now + LOCK; autoLock = !!auto; setLock(true);
-  }
-  function locked2() { return performance.now() < lockUntil && !autoLock; }
-  function free(dir) { var n = cur + dir; return n >= 0 && n < N; }
-  x.wheel(root, function (e) {
-    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 300 : 1); if (!dy) return;
-    var dir = dy > 0 ? 1 : -1, now = performance.now();
-    if (now - lastWheel > 160) { acc = 0; spent = false; } // a quiet gap starts a new gesture
-    lastWheel = now;
-    if (!free(dir) && !locked2()) return; // at the first or last panel the page scrolls on
-    e.preventDefault(); touched = true;
-    if (locked2()) { bump(); return; }
-    if (spent) return; // trackpad momentum from a gesture that already moved
-    acc += dy; if (Math.abs(acc) >= 30) { spent = true; go(cur + dir); }
-  });
-  x.on(root, 'touchstart', function (e) { ty0 = e.touches[0].clientY; tx0 = e.touches[0].clientX; tFired = false; tMoved = false; }, { passive: true });
-  // touch: a swipe only pages after a tap has armed (engaged) the tile, so a finger scrolling the page is never caught
-  x.on(root, 'touchmove', function (e) {
-    var dy = ty0 - e.touches[0].clientY;
-    if (Math.abs(dy) > 8 || Math.abs(tx0 - e.touches[0].clientX) > 8) tMoved = true;
-    if (!armed || !dy) return;
-    var dir = dy > 0 ? 1 : -1;
-    if (!tFired && !free(dir) && !locked2()) return;
-    if (e.cancelable) e.preventDefault();
-    if (tFired || Math.abs(dy) < 36) return;
-    tFired = true; touched = true; go(cur + dir);
-  }, { passive: false });
-  x.on(root, 'keydown', function (e) {
-    if (e.target !== root) return; // a focused dot handles its own Space and Enter
-    var k = e.key, d = (k === 'ArrowDown' || k === 'PageDown' || k === ' ') ? 1 : (k === 'ArrowUp' || k === 'PageUp') ? -1 : 0;
-    if (!d || !free(d)) return;
-    e.preventDefault(); touched = true; go(cur + d);
-  });
-  dotEls.forEach(function (d, k) { x.on(d, 'click', function () { touched = true; go(k); }); });
+  function setLock(on) { locked = on; root.classList.toggle('shj-locked', on); lockTxt.textContent = on ? 'locked' : 'ready'; }
+  function go(n) { var from = cur; cur = n; apply(from); lockUntil = performance.now() + LOCK; setLock(true); }
+  // the demo pages by itself, one whole panel per step, down to the last and back up, forever (time only runs on screen)
   x.loop(function (t) {
-    if (!started) { started = true; void root.offsetWidth; apply(0); lockUntil = performance.now() + LOCK; autoLock = true; setLock(true); } // first panel wipes in when the tile is first seen
+    var dt = last ? clamp(t - last, 0, 50) : 16; last = t;
+    if (!started) { started = true; void root.offsetWidth; apply(0); lockUntil = performance.now() + LOCK; setLock(true); } // first panel wipes in when the tile is first seen
     if (locked && performance.now() >= lockUntil) setLock(false);
-    if (!touched && !RM) { // ping-pong through the panels until someone takes over
-      if (nextAuto < 0) nextAuto = t + 2400;
-      if (t > nextAuto) { if (!free(autoDir)) autoDir = -autoDir; go(cur + autoDir, true); nextAuto = t + 2400; }
-    }
+    wait += dt;
+    if (wait >= STEP) { wait = 0; var n = cur + autoDir; if (n < 0 || n >= N) { autoDir = -autoDir; n = cur + autoDir; } go(n); }
   });
 };
 CODE['section-hijack'] = [
@@ -6613,9 +6550,9 @@ demos['scroll-progress-bar'] = function (st, x) {
   var art = '<i class="spb-k"></i><h4 class="spb-h">A long read</h4>' + para([100, 94, 98, 62]) + '<div class="spb-img"></div>' +
     para([97, 100, 91, 99, 48]) + '<i class="spb-sub"></i>' + para([100, 96, 88, 70]) + '<div class="spb-img" style="background:linear-gradient(135deg,#5a1d3e,#3a2486 55%,#173a4a)"></div>' +
     para([99, 92, 100, 95, 56]) + '<i class="spb-sub"></i>' + para([94, 100, 97, 40]) + '<p class="spb-end">The end</p>';
-  st.innerHTML = '<div class="spb"><div class="spb-s" tabindex="0" role="region" aria-label="Article">' + art + '</div>' +
+  st.innerHTML = '<div class="spb" aria-hidden="true"><div class="spb-s">' + art + '</div>' +
     '<div class="spb-t" aria-hidden="true"><i class="spb-f"></i></div><span class="spb-pc num" aria-hidden="true">0%</span></div>';
-  var root = $('.spb', st), s = x.scrollArea($('.spb-s', st)), fill = $('.spb-f', st), pc = $('.spb-pc', st), shownP = -1, shownN = -1;
+  var root = $('.spb', st), s = $('.spb-s', st), fill = $('.spb-f', st), pc = $('.spb-pc', st), shownP = -1, shownN = -1;
   // the bar is driven straight from scroll position: no transition, so it never lags or overshoots
   function sync() {
     var max = s.scrollHeight - s.clientHeight, p = max > 0 ? clamp(s.scrollTop / max, 0, 1) : 0;
@@ -6624,32 +6561,9 @@ demos['scroll-progress-bar'] = function (st, x) {
     var n = Math.round(p * 100);
     if (n !== shownN) { shownN = n; pc.textContent = n + '%'; root.classList.toggle('done', n === 100); }
   }
-  x.on(s, 'scroll', sync, { passive: true });
-  // idle autoplay, so the tile shows the pattern without input; any real input takes over
-  var phase = 'rest', t0 = null, from = 0, to = 0, dur = 1, user = -1e9, hover = false;
-  function poke() { user = performance.now(); phase = 'off'; }
-  ['wheel', 'pointerdown', 'touchstart', 'keydown', 'focusin'].forEach(function (ev) { x.on(root, ev, poke, { passive: true }); });
-  x.on(root, 'pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; poke(); } });
-  x.on(root, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; user = performance.now(); } });
-  function go(target, ms, t) { phase = 'move'; t0 = t; from = s.scrollTop; to = target; dur = ms; }
-  if (RM) { phase = 'off'; requestAnimationFrame(function () { s.scrollTop = (s.scrollHeight - s.clientHeight) * .38; sync(); }); }
-  x.loop(function (t) {
-    sync();
-    if (RM) return;
-    if (phase === 'off') {
-      if (hover || t - user < 5000 || root.contains(document.activeElement)) return;
-      phase = 'rest'; t0 = t;
-    }
-    if (t0 === null) t0 = t;
-    var e = t - t0, max = s.scrollHeight - s.clientHeight;
-    if (phase === 'rest') { if (e > 1200) go(max, 3400, t); }
-    else if (phase === 'move') {
-      var p = Math.min(1, e / dur), k = p < .5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2;
-      s.scrollTop = from + (to - from) * k;
-      if (p >= 1) { phase = to > 0 ? 'hold' : 'rest'; t0 = t; }
-    }
-    else if (phase === 'hold') { if (e > 1100) go(0, 1500, t); }
-  });
+  // the article scrolls by itself, forever (reduced motion: one still frame at 38%)
+  var auto = autoScroll(s, { speed: 150, rest: 1200, hold: 1300, still: .38 });
+  x.loop(function (t) { auto(t); sync(); });
 };
 CODE['scroll-progress-bar'] = [
   '<div class="progress"></div>',
