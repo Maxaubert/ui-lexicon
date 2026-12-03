@@ -35,7 +35,9 @@
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="insp" id="insp" role="dialog" aria-labelledby="in-title" aria-label="Effect details">
+<div class="modal" id="modal">
+<div class="mbd" id="mbd" aria-hidden="true"></div>
+<section class="insp" id="insp" role="dialog" aria-modal="true" aria-labelledby="in-title" tabindex="-1">
   <div class="in-top">
     <div class="crumb" id="crumb"></div>
     <span class="fill"></span>
@@ -46,5 +48,6 @@
   </div>
   <div class="in-body" id="in-body"></div>
   <div class="in-foot"><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>C</kbd> copy code</span><span><kbd>Esc</kbd> close</span></div>
-</aside>
+</section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

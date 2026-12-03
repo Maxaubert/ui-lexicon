@@ -34,8 +34,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .mag.round svg { width: 26px; height: 26px; stroke: var(--ink); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* spotlight reveal */
-.sr { position: absolute; inset: 0; display: grid; place-items: center; --x: 50%; --y: 50%; touch-action: none; }
-.sr-t { font-weight: 800; font-size: clamp(34px, 5vw, 58px); line-height: .95; letter-spacing: -.045em; text-align: center; text-transform: uppercase; }
+/* the big-text tiles (spotlight, scramble, split, dia) size their text by the tile (cqi/cqh), capped at the old viewport size, so a small card never cuts it off */
+.sr { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; --x: 50%; --y: 50%; touch-action: none; }
+.sr-t { font-weight: 800; font-size: min(clamp(34px, 5vw, 58px), 16.4cqi, 25cqh); line-height: .95; letter-spacing: -.045em; text-align: center; text-transform: uppercase; }
 .sr-base { color: #2a2836; }
 .sr-rev { position: absolute; inset: 0; display: grid; place-items: center; background: #0d0c12; -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); transition: --r .5s var(--ease); }
 .sr-rev .sr-t { background: none; color: var(--lime); }
@@ -105,23 +106,25 @@ canvas { display: block; width: 100%; height: 100%; }
 .mq, .plx, .ssr, .tbm, .sst, .kty, .thu, .shj, .spb { pointer-events: none; user-select: none; -webkit-user-select: none; }
 
 /* scramble */
-.sc { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; cursor: pointer; }
-.sc-t { font: 600 clamp(20px, 3.4vw, 34px)/1.1 var(--mono); letter-spacing: -.02em; text-align: center; min-height: 1.2em; }
+.sc { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; padding: 20px; cursor: pointer; }
+.sc-t { font: 600 min(clamp(20px, 3.4vw, 34px), 11cqi)/1.1 var(--mono); letter-spacing: -.02em; text-align: center; min-height: 1.2em; max-width: 100%; overflow-wrap: anywhere; } /* mid-scramble the spaces can be symbols: the long run wraps, it does not leave the tile */
 .sc-t span { color: var(--pink); opacity: .85; }
 
 /* split text */
-.sp { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 20px; }
-.sp-t { font-weight: 800; font-size: clamp(34px, 5.4vw, 62px); line-height: 1; letter-spacing: -.045em; text-align: center; text-wrap: balance; max-width: 16ch; }
+.sp { position: absolute; inset: 0; container: sp / size; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 20px; }
+.sp-t { font-weight: 800; font-size: min(clamp(34px, 5.4vw, 62px), 19.8cqi, (100cqh - 40px) / 3); line-height: 1; letter-spacing: -.045em; text-align: center; text-wrap: balance; max-width: 16ch; }
 .sp-w { display: inline-block; white-space: nowrap; }
 .sp-c { display: inline-block; opacity: 0; transform: translateY(.7em) rotate(10deg); filter: blur(8px); transition: opacity .6s var(--ease) var(--dl), transform .7s var(--ease) var(--dl), filter .6s var(--ease) var(--dl); }
 .sp-t.in .sp-c { opacity: 1; transform: none; filter: none; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ink3); border: 1px solid var(--line); }
 .seg button { border: 0; background: none; padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 650; color: var(--mut); }
 .seg button[aria-pressed="true"] { background: var(--pink); color: var(--ink); }
+.sp .seg button { white-space: nowrap; } /* one row, so the height the text can use is known */
+@container sp (max-width: 250px) { .sp .seg button { padding: 5px 9px; font-size: 12px; } }
 
 /* dia */
-.dia { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; }
-.dia-t { font-weight: 800; font-size: clamp(30px, 4.4vw, 52px); line-height: 1; letter-spacing: -.045em; text-align: center; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #fff calc(var(--p, -30) * 1% - 22%), var(--yellow) calc(var(--p, -30) * 1%), #4a4757 calc(var(--p, -30) * 1% + 22%)); }
+.dia { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; cursor: pointer; }
+.dia-t { font-weight: 800; font-size: min(clamp(30px, 4.4vw, 52px), 12.5cqi, 34cqh); line-height: 1; letter-spacing: -.045em; text-align: center; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #fff calc(var(--p, -30) * 1% - 22%), var(--yellow) calc(var(--p, -30) * 1%), #4a4757 calc(var(--p, -30) * 1% + 22%)); }
 
 /* glass */
 .gl { position: absolute; inset: 0; background: #0a0916; overflow: hidden; touch-action: none; }

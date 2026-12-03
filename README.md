@@ -42,18 +42,22 @@ In the sidebar, click a category or a subsection to scroll to it. The sidebar fo
 opens the current category to show its subsections and marks the one you are reading. **Live demos only** and
 **Cut list** under Views are filters: click again to show everything.
 
-Click an effect's name, or the expand icon at the end of its card, to open the inspector. It shows the live demo,
-what the effect is, how it works, and the code with syntax highlighting. The copy icon (or `C`) copies the code.
+Click an effect's name, or the expand icon at the end of its card, to open its details in a dialog over the page.
+It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
+(or `C`) copies the code. The grid behind does not move. Click outside the dialog, press `Esc` or use the close
+button to go back.
 
 | Key | Action |
 |---|---|
 | `/` or `Ctrl+K` | Search |
-| `J` / `K` or arrows | Next / previous effect in the inspector |
+| `J` / `K` or arrows | Next / previous effect in the details dialog |
 | `C` | Copy the code of the open effect |
 | `1` to `9` | Jump to a category (`0` shows all and goes to the top) |
 | `D` | Toggle compact grid |
 | `[` | Collapse the sidebar |
-| `Esc` | Close |
+| `Esc` | Close the dialog |
+
+While the dialog is open, only `J` / `K`, the arrows, `C` and `Esc` work.
 
 ## Edit it
 
@@ -68,7 +72,7 @@ node build.js
 | `src/effects.js` | The effect data, every live demo (`demos[slug]`) and its code snippet (`CODE[slug]`) |
 | `src/how.js` | The "How it works" paragraph for each effect (`HOW[slug]`, plain text, `backticks` become code) |
 | `src/effects.css` | Styles for the demos |
-| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, boxed sections, scrollspy, search, inspector, code highlighter, keyboard |
+| `src/shell.js`, `src/shell.css`, `src/body.html` | The site: sidebar, boxed sections, scrollspy, search, details dialog, code highlighter, keyboard |
 
 The build fails if any text contains an em-dash.
 
