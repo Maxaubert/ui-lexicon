@@ -29,7 +29,7 @@ const head = `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
 `;
-const out = head + S('shell.css') + '\n' + S('effects.css') + '\n</style>\n</head>\n' + S('body.html') +
+const out = head + S('shell.css') + '\n' + S('effects.css') + '\n</style>\n</head>\n' + S('body.html').replace('<i class="mark" aria-hidden="true"></i>', `<img class="mark" src="${favicon()}" alt="" aria-hidden="true">`) +
   "\n<script>\n(function () {\n'use strict';\n" + S('effects.js') + '\n' + S('shell.js') + '</script>\n</body>\n</html>\n';
 const dashes = (out.match(/\u2014/g) || []).length;
 if (dashes) throw new Error(dashes + ' em-dashes found');
