@@ -111,6 +111,8 @@ body.compact { --cardmin: 248px; --gap: 10px; }
 .card:hover { border-color: var(--hair2); }
 .card.cur { border-color: color-mix(in srgb, var(--cat) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cat) 40%, transparent); }
 .card .stage { aspect-ratio: 4 / 3; }
+/* scroll speed: a tile off screen is not rendered at all (measured at 1440: 47 fps without this, 60 with it). The stage size comes from the grid and the ratio, never from its content, so nothing moves */
+.card .stage { content-visibility: auto; }
 body.compact .card .stage { aspect-ratio: 4 / 3; }
 .foot { height: 40px; flex: none; display: flex; align-items: center; border-top: 1px solid var(--hair); }
 body.compact .foot { height: 36px; }
@@ -129,12 +131,50 @@ body.compact .name .t { font-size: 12.5px; }
 
 /* stage + backgrounds (shared with the inspector) */
 .stage, .mini { font-family: var(--display); }
-.stage { position: relative; overflow: hidden; background: var(--ink2); isolation: isolate; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; overflow: hidden; overflow-anchor: none; background: var(--ink2); isolation: isolate; user-select: none; -webkit-user-select: none; }
 .stage.bg-violet { background: #2a1d6b; }
 .stage.bg-ink { background: #0a090e; }
 .stage.bg-light { background: #e3e7ef; }
 .stage.bg-lime { background: var(--lime); color: var(--ink); }
 .stage.bg-deep { background: #101a3a; }
+
+/* scroll guard (SG in effects.js): an inner scroll area only scrolls while its tile is engaged, so a wheel or a
+   swipe over a tile that is not engaged scrolls the page. The gutter keeps the width the same in both states. */
+.stage .sg-s { scrollbar-gutter: stable; }
+.stage:not(.sg-on) .sg-s { overflow-y: hidden !important; }
+.stage:not(.sg-on) .sg-t { touch-action: pan-y pinch-zoom !important; } /* a finger drags it only after a tap */
+.stw { position: relative; flex: none; }
+.stw::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cat, var(--lime)) 70%, transparent), inset 0 0 22px color-mix(in srgb, var(--cat, var(--lime)) 14%, transparent); opacity: 0; transition: opacity .25s var(--ease); }
+.stw.sg-on::after { opacity: 1; }
+.in-stw { border-radius: 12px; }
+
+/* action hint chip: what to do on this tile; fades after the first interaction */
+.ah { position: absolute; z-index: 4; height: 22px; padding: 0 8px 0 6px; border-radius: 999px; display: inline-grid; align-items: center; pointer-events: none;
+  font: 500 11px/1 var(--ui); letter-spacing: .01em; white-space: nowrap; color: #ebe8f2; background: rgba(12, 11, 17, .66); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  transition: opacity .35s var(--ease), transform .35s var(--ease), background-color .25s, color .25s, border-color .25s; }
+.ah > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; transition: opacity .2s; }
+.ah b { font-weight: 500; }
+.ah svg.i { width: 13px; height: 13px; stroke-width: 1.8; opacity: .9; }
+.ah-tl { left: 8px; top: 8px; } .ah-tr { right: 8px; top: 8px; } .ah-bl { left: 8px; bottom: 8px; } .ah-br { right: 8px; bottom: 8px; }
+.ah-tc { left: 50%; top: 8px; translate: -50% 0; } .ah-bc { left: 50%; bottom: 8px; translate: -50% 0; } .ah-mc { left: 50%; top: 50%; translate: -50% -50%; }
+.ah-off { opacity: 0; transform: translateY(-3px) scale(.96); }
+.ah-bl.ah-off, .ah-br.ah-off, .ah-bc.ah-off { transform: translateY(3px) scale(.96); }
+.ah .ah-s { opacity: 0; }
+.ah:not(.ah-sg) .ah-s { position: absolute; left: 6px; } /* the hidden cue does not widen a short chip */
+.ah.ah-sg { color: var(--ink); background: color-mix(in srgb, var(--cat, var(--lime)) 90%, #fff); border-color: transparent; }
+.ah.ah-sg .ah-a { opacity: 0; }
+.ah.ah-sg .ah-s { opacity: 1; }
+body.compact .ah { height: 20px; font-size: 10.5px; padding: 0 7px 0 5px; }
+body.compact .ah svg.i { width: 12px; height: 12px; }
+
+/* subgroup headings inside a category view */
+.sub-h { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; padding: 12px 2px 0; font-size: 12px; color: var(--dim); }
+.sub-h:first-child { padding-top: 0; }
+.sub-h b { font-weight: 500; color: #bcb8c8; }
+.sub-h .num { font-size: 11.5px; opacity: .75; }
+body:not(.single) .sub-h { display: none; }
+body.compact .sub-h { display: none; } /* compact packs 4+ columns: row breaks per subgroup would leave many holes, so the order alone groups them */
 .stage.bg-warm { background: #2b140f; }
 
 /* static preview for effects without a demo yet */
@@ -227,4 +267,6 @@ body.inspecting .insp { transform: none; visibility: visible; transition: transf
 }
 @media (max-width: 520px) { .title { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
+/* the reduced-motion rule above gives every element a 1 ms transition on all properties; the pad's height must apply at once, or anchorCard measures the old page height */
+.anchor-pad { transition: none !important; }
 

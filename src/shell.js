@@ -5,6 +5,7 @@ var ICON = {
   all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
   essentials: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  micro: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',
@@ -20,14 +21,18 @@ var ICON = {
 };
 
 var catById = {}; CATS.forEach(function (c) { catById[c.id] = c; });
-var effects = E.map(function (r) {
+var effects = E.map(function (r, i) {
   var id = slug(r[1]);
-  return { id: id, cat: r[0], name: r[1], aka: r[2], what: r[3], st: r[4], live: !!demos[id], meta: META[id] || {} };
+  return { id: id, i: i, cat: r[0], name: r[1], aka: r[2], what: r[3], st: r[4], live: !!demos[id], meta: META[id] || {}, sub: SUB[id] || '' };
 });
-/* order: category order, live demos first inside a category */
+/* order: category, then subgroup (SUBS order), then live demos first, then the order in SUB.
+   The grid, search, J/K and the inspector position all follow this one order. */
+function subRank(e) { var i = (SUBS[e.cat] || []).indexOf(e.sub); return i < 0 ? 99 : i; }
+var SUB_ORDER = Object.keys(SUB);   // inside a subgroup, the order the SUB map lists them in
+function subPos(e) { var i = SUB_ORDER.indexOf(e.id); return i < 0 ? 999 : i; }
 effects.sort(function (a, b) {
   var ca = CATS.indexOf(catById[a.cat]), cb = CATS.indexOf(catById[b.cat]);
-  return ca - cb || (b.live - a.live);
+  return ca - cb || subRank(a) - subRank(b) || (b.live - a.live) || subPos(a) - subPos(b) || a.i - b.i;
 });
 var byId = {}; effects.forEach(function (e) { byId[e.id] = e; });
 var liveCount = effects.filter(function (e) { return e.live; }).length;
@@ -66,18 +71,78 @@ var STILL = {
   'webgpu-cloth-carousel': 'M4 6c4-2 6 2 10 0s6-2 6-2v12s-2 0-6 2-6-2-10 0z'
 };
 function still(e, label) { return '<div class="still">' + (label ? '<em>No demo yet</em>' : '') + svgI(STILL[e.id] || ICON[e.cat]) + '</div>'; }
+/* ---------- action hints ----------
+   A small chip on each interactive stage says what to do (META act, such as 'Drag or click'). It fades out after the
+   first real interaction with that tile and comes back after some idle seconds. On a tile with an inner scroll area it
+   also shows the scroll guard's state: "Scrolling inside" while the tile has the wheel. */
+var TOUCH = matchMedia('(hover: none)').matches;
+var VERB = { // verb: [mouse label, touch label, icon]
+  Hover: ['Hover', 'Tap', ICON.cursor], Move: ['Move', 'Drag', ICON.cursor], Drag: ['Drag', 'Drag', 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'],
+  Click: ['Click', 'Tap', 'M9 11.5V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L4.5 16a1.6 1.6 0 0 1 2.4-2.1L9 16'],
+  Hold: ['Hold', 'Hold', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 1.5M10 2.5h4'],
+  Scroll: ['Scroll', 'Scroll', ICON.scroll], Page: ['Scroll the page', 'Scroll the page', ICON.scroll],
+  Type: ['Type', 'Type', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'], Keys: ['Press keys', 'Press keys', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
+  Tab: ['Press Tab', 'Tap', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
+  Swipe: ['Swipe', 'Swipe', 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'],
+  Watch: ['Watch', 'Watch', 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']
+};
+var HINT_CORNER = 'tl'; // the corner that covers the least demo content across all tiles (measured); META hc overrides it per tile
+function actLabel(act, guarded) {
+  var seen = {}, words = act.split(' or ').map(function (v) {
+    v = v.charAt(0).toUpperCase() + v.slice(1);
+    var w = VERB[v] ? VERB[v][TOUCH ? 1 : 0] : v;
+    if (v === 'Scroll' && guarded) w = (TOUCH ? 'Tap' : 'Hover') + ', then scroll';
+    return w;
+  }).filter(function (w) { var k = w.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+  return words.map(function (w, i) { return i ? w.charAt(0).toLowerCase() + w.slice(1) : w; }).join(' or ');
+}
+function actHint(e, stage, wrap, x) {
+  var act = e.meta.act; if (!act) return;
+  var root = stage.firstElementChild; // a Move tile: a finger drag must reach the demo, after a tap (a swipe still scrolls the page)
+  if (TOUCH && /^Move/.test(act) && root && getComputedStyle(root).touchAction !== 'none') { root.style.touchAction = 'none'; x.dragArea(root); }
+  sgScan(stage); stage._sg.scanned = true;
+  var first = act.split(' or ')[0], guarded = !!stage.querySelector('.sg-s, .sg-z'), label = actLabel(act, guarded);
+  if (TOUCH && !guarded && /^(Move|Drag)/.test(act) && stage.querySelector('.sg-t')) label = 'Tap, then ' + label.replace(/ or tap$/, '').toLowerCase();
+  var chip = el('<span class="ah ah-' + (e.meta.hc || HINT_CORNER) + '" aria-hidden="true"><span class="ah-a">' + svgI((VERB[TOUCH && first === 'Move' ? 'Drag' : TOUCH && (first === 'Hover' || first === 'Tab') ? 'Click' : first] || VERB.Click)[2]) + '<b>' + esc(label) + '</b></span>' +
+    (guarded ? '<span class="ah-s">' + svgI(ICON.scroll) + '<b>Scrolling inside</b></span>' : '') + '</span>');
+  wrap.appendChild(chip);
+  if (first === 'Watch') return;
+  var used = false, on = false, over = false, idle = 0, run = 0, px = null, py = 0;
+  function show(v) { chip.classList.toggle('ah-off', !v); }
+  function back() { if (over || on) { idle = setTimeout(back, 1500); return; } used = false; run = 0; show(true); }
+  function use() { used = true; if (!on) show(false); clearTimeout(idle); idle = setTimeout(back, 7000); }
+  x.offs.push(function () { clearTimeout(idle); });
+  ['keydown', 'input'].forEach(function (t) { x.on(stage, t, use, { passive: true }); });
+  x.on(stage, 'pointerdown', function (ev) { if (ev.pointerType !== 'touch') use(); }, { passive: true }); // a finger may only be scrolling the page
+  x.on(stage, 'click', function () { if (SG.downType === 'touch') use(); }, { passive: true });
+  x.on(stage, 'pointerup', function (ev) { if (ev.pointerType === 'touch') use(); }, { passive: true }); // a touch drag that the tile kept (no pointercancel)
+  x.on(stage, 'wheel', function () { if (x.engaged()) use(); }, { passive: true });
+  x.on(stage, 'scroll', function () { if (x.engaged()) use(); }, { capture: true, passive: true }); // a finger scrolling inside
+  x.on(stage, 'pointerenter', function () { over = true; px = null; });
+  x.on(stage, 'pointerleave', function () { over = false; });
+  if (/Hover|Move/.test(act)) x.on(stage, 'pointermove', function (ev) { // hovering is the interaction: count real travel
+    if (px !== null) run += Math.abs(ev.clientX - px) + Math.abs(ev.clientY - py);
+    px = ev.clientX; py = ev.clientY; if (run > 90 && !used) use();
+  }, { passive: true });
+  x.onEngage(function (v) { if (!guarded) return; on = v; wrap.classList.toggle('sg-on', v); chip.classList.toggle('ah-sg', v); if (v) show(true); else if (used) show(false); });
+}
+
 var cards = [];
 CATS.forEach(function (c) {
   var list = effects.filter(function (e) { return e.cat === c.id; });
   var sec = el('<section class="sec" data-cat="' + c.id + '"><div class="sec-h" style="--c:' + c.color + '"><i class="sw"></i><b>' + esc(c.title) + '</b><span class="num"></span></div><div class="grid"></div></section>');
-  var grid = $('.grid', sec);
+  var grid = $('.grid', sec), sub = null;
   list.forEach(function (e) {
+    if (e.sub !== sub) { // subgroup heading: a full grid row, shown only in a category view
+      sub = e.sub;
+      grid.appendChild(el('<div class="sub-h" style="--c:' + c.color + '"><b>' + esc(sub) + '</b><span class="num">' + list.filter(function (f) { return f.sub === sub; }).length + '</span></div>'));
+    }
     var card = document.createElement('article');
     card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
-    card.innerHTML = '<div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div>' +
+    card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
       '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
     var stage = $('.stage', card);
-    if (e.live) demos[e.id](stage, new Ctx(stage));
+    if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
     else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
     $('.name', card).addEventListener('click', function () { openInsp(e.id); });
     grid.appendChild(card);
@@ -85,6 +150,9 @@ CATS.forEach(function (c) {
   });
   content.appendChild(sec);
 });
+
+/* hints go on once the grid is in the page, so the scroll guard can measure each stage */
+cards.forEach(function (e) { if (e.live) actHint(e, $('.stage', e.card), $('.stw', e.card), e.cx); });
 
 var emptyEl = el('<div class="empty" hidden><b></b><span>Try a shorter word, or another name for it, like glow, tilt or blur.</span><br><button type="button">Clear search</button></div>');
 content.appendChild(emptyEl);
@@ -96,7 +164,7 @@ content.appendChild(cutEl);
 /* ---------- filtering ---------- */
 function matches(e, words) {
   if (!words.length) return true;
-  var hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + catById[e.cat].title).toLowerCase();
+  var hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + catById[e.cat].title + ' ' + e.sub).toLowerCase();
   return words.every(function (w) { return hay.indexOf(w) >= 0; });
 }
 function visible() { return cards.filter(function (e) { return !e.card.hidden && !e.sec.hidden; }); }
@@ -202,12 +270,12 @@ function openInsp(id, keepFocus) {
   inBody.innerHTML = '<h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
     '<p class="what">' + esc(e.what) + '</p>' +
-    '<div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div>' +
+    '<div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
     (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
     (code ? '<button class="copy" type="button">' + svgI(ICON.copy) + 'Copy</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div>';
   var stage = $('.in-stage', inBody);
-  if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); }
+  if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
   if (code) {
     $('code', inBody).textContent = code;
