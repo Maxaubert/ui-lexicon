@@ -3251,7 +3251,7 @@ var META = {
   'inertia-flick': { c: 2, r: 2, bg: 'ink', hint: 'drag and throw, or use the arrow keys', act: 'Drag' },
   'section-hijack': { c: 2, r: 2, bg: 'ink', hint: 'pages by itself: each step wipes in one whole panel and locks until the move ends', act: 'Watch', hc: 'br' },
   'staggered-perspective-grid': { c: 4, r: 2, bg: 'ink', hint: 'click any card, or use the arrow keys and Enter', act: 'Click' },
-  'sticker-peel': { c: 2, r: 2, bg: 'deep', hint: 'drag the corner more than halfway across to peel it off', act: 'Drag' },
+  'sticker-peel': { c: 2, r: 2, bg: 'deep', hint: 'drag the corner all the way across to peel it off', act: 'Drag' },
   'depth-map-scan-reveal': { c: 4, r: 2, bg: 'ink', hint: 'move for parallax, click to rescan', act: 'Move or click', hc: 'bl' },
   'clip-path-polygon-reveal': { c: 4, r: 2, bg: 'ink', hint: 'open, then click again mid-way', act: 'Click' },
   'scroll-reveal': { c: 2, r: 2, hint: 'scroll inside, then back up', act: 'Scroll' },
@@ -8025,19 +8025,22 @@ CODE['staggered-perspective-grid'] = [
 
 demos['sticker-peel'] = function (st, x) {
   st.innerHTML = '<div class="stk"><div class="stk-fit"><div class="stk-ghost"></div><div class="stk-fly">' +
-    '<div class="stk-st" tabindex="0" role="button" aria-label="Sticker. Drag the lower right corner more than halfway across, or press Enter, to peel it off.">' +
+    '<div class="stk-st" tabindex="0" role="button" aria-label="Sticker. Drag the lower right corner all the way across, or press Enter, to peel it off.">' +
     '<div class="stk-front"><div class="stk-art"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Peel</b></div></div>' +
     '<div class="stk-sh"><i></i></div><div class="stk-back"></div><div class="stk-grab"></div></div></div></div>' +
     '<button class="stk-re" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Stick it back</button>' +
     '<span class="stk-hint">pull the corner off</span></div>';
-  var box = st.firstChild, fit = $('.stk-fit', st), fly = $('.stk-fly', st), stk = $('.stk-st', st), front = $('.stk-front', st);
+  var box = st.firstChild, ghost = $('.stk-ghost', st), fit = $('.stk-fit', st), fly = $('.stk-fly', st), stk = $('.stk-st', st), front = $('.stk-front', st);
   var shw = $('.stk-sh', st), sh = $('.stk-sh i', st), back = $('.stk-back', st), re = $('.stk-re', st);
-  var S = 168, REST = 24, OFF = S * .6, d = REST, v = 0, tgt = REST, drag = false, near = 0, touched = false, last = 0, drawn = -1;
+  var S = 168, REST = 24, d = REST, v = 0, tgt = REST, drag = false, near = 0, touched = false, last = 0, drawn = -1;
   var mode = 'on', t0 = 0, d0 = 0, kbd = false, refocus = false; // mode: on (stuck), off (lifting away), gone, back (pressing down)
   function size() { var w = box.clientWidth, h = box.clientHeight; if (w) fit.style.transform = 'scale(' + clamp(Math.min(w * .6, h * .62) / S, .5, 1).toFixed(4) + ')'; }
   size();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
-  function local(e) { var r = stk.getBoundingClientRect(), k = r.width / S || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; }
+  function local(e) { var r = ghost.getBoundingClientRect(), k = r.width / S || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; }
+  // pointer to peel depth. Past halfway the loose part slides along with the hand (see slide in draw),
+  // so the corner stays under the pointer: corner = .4 * (S - d) there, which gives d = S - q / .4.
+  function dragTarget(p) { var q = (p[0] + p[1]) / 2; return clamp(q >= 0 ? S - q : S - q / .4, REST, S * 2); }
   function hoverTarget(lx, ly) {
     var dist = Math.hypot(S - lx, S - ly), p = clamp(1 - dist / (S * .95), 0, 1);
     near = p * p * (3 - 2 * p); // smoothstep, so the peel starts soft
@@ -8049,6 +8052,7 @@ demos['sticker-peel'] = function (st, x) {
     if (k >= S) { fr = '0 0,' + S + 'px 0,' + S + 'px ' + a + 'px,' + a + 'px ' + S + 'px,0 ' + S + 'px'; flap = a + 'px ' + S + 'px,' + S + 'px ' + a + 'px,' + S + 'px ' + S + 'px'; }
     else { fr = '0 0,' + k + 'px 0,0 ' + k + 'px'; flap = k + 'px 0,' + S + 'px 0,' + S + 'px ' + S + 'px,0 ' + S + 'px,0 ' + k + 'px'; }
     front.style.clipPath = 'polygon(' + fr + ')';
+    var sl = dd > S ? (dd - S) * .6 : 0; stk.style.translate = sl ? sl.toFixed(2) + 'px ' + sl.toFixed(2) + 'px' : ''; // past halfway the sticker slides with the hand, so it stays in the tile
     var m = 'matrix(0,-1,-1,0,' + k.toFixed(2) + ',' + k.toFixed(2) + ')'; // mirror across the fold line
     back.style.transform = m; back.style.clipPath = 'polygon(' + flap + ')';
     sh.style.transform = m; sh.style.clipPath = 'polygon(' + flap + ')';
@@ -8087,16 +8091,17 @@ demos['sticker-peel'] = function (st, x) {
     if (e.pointerType === 'touch' && !e.target.classList.contains('stk-grab')) return; // elsewhere a finger scrolls the page
     drag = true; touched = true; stk.classList.add('drag'); v = 0;
     try { stk.setPointerCapture(e.pointerId); } catch (err) {}
-    tgt = clamp(S - (p[0] + p[1]) / 2, REST, S * .7);
+    tgt = dragTarget(p);
   });
   x.on(box, 'pointermove', function (e) { // on the whole stage, so the peel starts as you approach the corner
     if (mode !== 'on') return;
     var p = local(e);
-    if (drag) tgt = clamp(S - (p[0] + p[1]) / 2, REST, S * .7);
+    if (drag) tgt = dragTarget(p);
     else if (e.pointerType !== 'touch') { touched = true; hoverTarget(p[0], p[1]); }
   });
   function up(e) {
     if (!drag) return; drag = false; stk.classList.remove('drag');
+    if (d > S * 1.5) { peelOff(false); return; } // let go past three quarters: it finishes the peel
     if (e && e.pointerType === 'touch') near = 0; else if (e) { var p = local(e); hoverTarget(p[0], p[1]); }
   }
   x.on(stk, 'pointerup', up); x.on(stk, 'lostpointercapture', up);
@@ -8108,9 +8113,10 @@ demos['sticker-peel'] = function (st, x) {
       if (RM) { pose(0, 0, 1, clamp(1 - (t - t0) / 220, 0, 1), 0); if (t - t0 >= 220) gone(); return; }
       // 1) the curl relaxes a little as it lets go, while the sticker rises (bigger, softer shadow)
       // 2) then it drifts up and away and fades out
-      var u = clamp((t - t0) / 380, 0, 1), eu = 1 - Math.pow(1 - u, 3), w = clamp((t - t0 - 300) / 650, 0, 1), ew = w * w * (3 - 2 * w);
-      d = d0 + (S * .46 - d0) * eu; draw(d);
-      pose(-S * (.04 * eu + .12 * ew), -S * (.07 * eu + .18 * ew), 1 + .07 * eu + .05 * ew, 1 - ew, eu);
+      // 1) the rest of the peel finishes, so it ends fully off, back side up; 2) it lifts, drifts away and fades
+      var pd = 260 + 260 * (1 - d0 / (S * 2)), u = clamp((t - t0) / pd, 0, 1), eu = 1 - Math.pow(1 - u, 3), w = clamp((t - t0 - pd + 80) / 650, 0, 1), ew = w * w * (3 - 2 * w);
+      d = d0 + (S * 2 - d0) * eu; draw(d);
+      pose(S * .06 * ew, -S * (.03 * eu + .1 * ew), 1 + .07 * eu + .05 * ew, 1 - ew, eu); // drifts up and a little back toward the middle, so it fades inside the tile
       if (w >= 1) gone();
       return;
     }
@@ -8136,7 +8142,7 @@ demos['sticker-peel'] = function (st, x) {
       else { v += ((tgt - d) * 260 - v * 26) * dt; d += v * dt; } // soft spring, a little settle on release
     } else {
       d += (tgt - d) * (1 - Math.exp(-dt * 26)); v = 0;
-      if (d >= OFF) { peelOff(false); return; } // past 60 percent: it comes off
+      if (d >= S * 1.96) { peelOff(false); return; } // peeled all the way: it comes off
     }
     draw(d);
   });
@@ -8158,10 +8164,10 @@ CODE['sticker-peel'] = '/* one box, three layers: front, flap shadow, flap back 
   '    el.style.transform = `matrix(0,-1,-1,0,${k},${k})`; el.style.clipPath = `polygon(${flap})`;\n  }\n' +
   '  const f = 100 - d / S * 50; // where the fold sits on a 135deg gradient\n' +
   '  back.style.background = `linear-gradient(135deg,#9a9eae ${f}%,#dfe2ea ${f + (100 - f) * .35}%,#fff)`;\n}\n\n' +
-  '// hover near the corner raises target; dragging sets target = S - (x + y) / 2\n' +
+  '// hover near the corner raises target; dragging sets target = S - (x + y) / 2, up to 2 * S (fully peeled)\n' +
   'let d = 24, v = 0, target = 24, last = 0, off = false; // 24 px = small resting curl\n' +
   '(function frame(t) {\n  const dt = Math.min(.033, (t - last) / 1000); last = t;\n' +
-  '  if (dragging && d > S * .6) { off = true; dragging = false; // past 60 percent: it lets go\n' +
+  '  if (dragging && d > S * 1.96) { off = true; dragging = false; // peeled all the way: it lets go\n' +
   '    wrap.animate([{}, { transform: "translate(-20px,-50px) scale(1.12)", opacity: 0,\n' +
   '      filter: "drop-shadow(0 36px 34px #0004)" }], { duration: 900, easing: "ease-in-out", fill: "forwards" })\n' +
   '      .finished.then(() => stickBackButton.hidden = false);\n  }\n' +
@@ -11733,7 +11739,7 @@ HOW['tilt-card'] = 'A scene with perspective holds a card that uses preserve-3d.
 HOW['orbital-gallery'] = 'Panels are placed on a ring with rotateY and translateZ inside a preserve-3d parent. JavaScript spins the ring by changing one rotateY angle each frame, and dragging adds speed that fades back to a slow spin. Each panel\'s opacity follows the cosine of its angle, so far ones fade.';
 HOW['magnet-lines'] = 'A canvas draws a grid of short lines every frame. For each line, the code finds the angle and distance to the cursor, then rotates the line to point at it. Lines near the cursor grow longer, thicker and turn bright. Far lines stay small and dim.';
 HOW['webgpu-cloth-carousel'] = 'A long strip mesh hangs from its top edge in WebGL2. The vertex shader pushes each vertex in depth with layered sine waves that grow toward the free bottom edge, plus a bulge at the pointer. Normals from nearby samples light the folds, and the poster texture repeats along the strip.';
-HOW['sticker-peel'] = 'A fold line cuts the square at a distance d from the corner. The front is cut with a clip-path polygon, and a mirrored copy of the corner, clipped to the flap, shows the lighter back and a blurred shadow. A spring drives d. Dragging past 60 percent releases the sticker.';
+HOW['sticker-peel'] = 'A fold line cuts the square at a distance d from the corner. The front is cut with a clip-path polygon, and a mirrored copy of the corner, clipped to the flap, shows the lighter back and a blurred shadow. A spring drives d. Drag the corner all the way across to peel it off. Let go past three quarters and it finishes the peel by itself.';
 HOW['depth-map-scan-reveal'] = 'A depth map is painted once on a hidden canvas, then sampled into a grid of dots, each with a near-to-far value. Every frame a scan value sweeps through depth, and each dot\'s size and colour depend on how close it is to that value. Near dots also follow the pointer more.';
 HOW['card-flip'] = 'A card with preserve-3d holds two faces. The back face is pre-rotated 180 degrees, and backface-visibility hides whichever face points away. Toggling a class turns the card with rotateY(180deg) and a transition. A hover target and a click or key handler set the state.';
 HOW['raymarched-sdf-scene'] = 'A fragment shader casts a ray for each pixel and moves it forward by the distance to the nearest shape, which is called sphere tracing. The shapes are distance functions blended with a smooth union. Extra marches from the hit point give soft shadows, contact shadows and a mirror bounce.';
