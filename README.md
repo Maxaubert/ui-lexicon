@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-128 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+127 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
@@ -20,7 +20,7 @@ categories below), then **Basics** (Micro-interactions, then Essentials) at the 
 | Backgrounds and surfaces | 14 | Glassmorphism, liquid glass, metallic paint, liquid mercury metaballs, god rays, water caustics, bloom glow |
 | Layout | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
 | Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
-| 3D and depth | 12 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
+| 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
 | Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
 | Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
 

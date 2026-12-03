@@ -1746,16 +1746,6 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .stk-hint { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; padding: 5px 10px; border-radius: 999px; background: rgba(8, 10, 24, .72); font: 600 11px/1 var(--mono); color: var(--fg); white-space: nowrap; pointer-events: none; transition: opacity .4s var(--ease); }
 .stk.used .stk-hint { opacity: 0; }
 
-/* depth-map scan */
-.ldr { position: absolute; inset: 0; cursor: crosshair; outline: none; background: radial-gradient(90% 70% at 50% 100%, #12121c, #08070b 70%); }
-.ldr::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px var(--lime); opacity: 0; transition: opacity .2s; }
-.ldr:focus-visible::after { opacity: 1; }
-.ldr canvas { position: absolute; inset: 0; }
-.ldr-hud { position: absolute; left: 14px; top: 12px; display: flex; gap: 10px; align-items: center; font: 600 11px/1 var(--mono); letter-spacing: .06em; color: var(--mut); pointer-events: none; }
-.ldr-hud i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
-.ldr-hud b { color: var(--fg); font-weight: 600; min-width: 6ch; }
-.ldr-tip { position: absolute; right: 12px; top: 12px; font: 600 11px/1 var(--mono); color: var(--mut); opacity: .8; pointer-events: none; }
-
 /* clip-path polygon reveal: laid out at a fixed size, then scaled to the stage (--k, set from JS) */
 .cpv { position: absolute; inset: 0; overflow: hidden; }
 .cpv-fit { position: absolute; left: 50%; top: 50%; width: 452px; height: 339px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 20px; transform: translate(-50%, -50%) scale(var(--k, 1)); }

@@ -136,7 +136,6 @@ var E = [
   ['depth', 'Magnet lines', 'interactive dot field, deforming line grid', 'A grid of lines or dots bends and lights up around the cursor.', 'new'],
   ['depth', 'WebGPU cloth carousel', 'infinite carousel, looping poster strip', 'An endless loop of posters that hang and sway like cloth. The original uses WebGPU; this demo builds the same idea with WebGL2, so it runs everywhere.', 'new'],
   ['depth', 'Sticker peel', 'peel-off corner, curled sticker, peel and stick', 'A sticker has a corner that curls up on hover or drag, showing a lighter back side and a soft shadow under the flap. Pull the corner more than halfway across and it comes off and floats away.', 'new'],
-  ['depth', 'Depth-map scan reveal', 'LiDAR scan, dot-grid depth wipe', 'A bright band sweeps through a scene by depth, not by screen position, so near parts light up first as glowing dots on a grid. Here the depth map is painted on a canvas.', 'new'],
   ['depth', 'Card flip', 'flip card, 3D flip', 'A card turns over in 3D to show its back when you hover or click it.', 'keep'],
   ['depth', 'Raymarched SDF scene', 'ray marching, signed distance fields, sphere tracing', 'A fragment shader steps a ray per pixel through math-defined shapes and draws a small lit 3D scene with soft shadows, contact shadows and a mirror bounce, with no meshes.', 'new'],
   ['surface', 'Liquid mercury metaballs', '3D smooth-union blobs, chrome metaballs', 'Four or five chrome spheres drift and melt into each other like liquid mercury, and one follows the cursor.', 'new'],
@@ -255,7 +254,6 @@ var META = {
   'section-hijack': { c: 2, r: 2, bg: 'ink', hint: 'pages by itself: each step wipes in one whole panel and locks until the move ends', act: 'Watch', hc: 'br' },
   'staggered-perspective-grid': { c: 4, r: 2, bg: 'ink', hint: 'click any card, or use the arrow keys and Enter', act: 'Click' },
   'sticker-peel': { c: 2, r: 2, bg: 'deep', hint: 'drag the corner all the way across to peel it off', act: 'Drag' },
-  'depth-map-scan-reveal': { c: 4, r: 2, bg: 'ink', hint: 'move for parallax, click to rescan', act: 'Move or click', hc: 'bl' },
   'clip-path-polygon-reveal': { c: 4, r: 2, bg: 'ink', hint: 'open, then click again mid-way', act: 'Click' },
   'scroll-reveal': { c: 2, r: 2, hint: 'scroll inside, then back up', act: 'Scroll' },
   'marquee': { c: 4, r: 1, bg: 'ink', hint: 'hover or hold to pause', act: 'Hover' },
@@ -452,7 +450,6 @@ var SUB = {
   'orbital-gallery': 'Spatial scenes',
   'webgpu-cloth-carousel': 'Spatial scenes',
   'magnet-lines': 'Spatial scenes',
-  'depth-map-scan-reveal': 'Spatial scenes',
   'raymarched-sdf-scene': 'Spatial scenes',
   'liquid-mercury-metaballs': 'Glass and materials',
   'refractive-glass-sphere': 'Glass and materials',
@@ -5184,112 +5181,6 @@ CODE['sticker-peel'] = '/* one box, three layers: front, flap shadow, flap back 
   'stickBackButton.onclick = () => { off = false; d = 0; draw(0); stickBackButton.hidden = true;\n' +
   '  wrap.animate([{ transform: "translateY(-24px) scale(1.1)", opacity: 0 },\n' +
   '    { transform: "scale(.965)", opacity: 1, offset: .6 }, { transform: "none" }], { duration: 560, easing: "ease-out" }); };';
-
-demos['depth-map-scan-reveal'] = function (st, x) {
-  st.innerHTML = '<div class="ldr" tabindex="0" role="button" aria-label="Depth scan. Click or press Enter to rescan."><div class="ldr-hud"><i></i><span>LIDAR</span><b class="num">0.0 m</b></div><span class="ldr-tip">' + (matchMedia('(hover: none)').matches ? 'tap' : 'click') + ' to rescan</span></div>';
-  var box = st.firstChild, hud = $('.ldr-hud b', st), cells = [], step = 8, t0 = null, last = 0, mx = null, my = 0, ox = 0, oy = 0, hudTxt = '', dirty = true;
-  var SWEEP = 3800, HOLD = 1700, F = 1, fading = false; // F fades the revealed dots out before a rescan
-  var PAL = ['#c8ff2e', '#8cff5a', '#4dffb0', '#3de0ff', '#6aa8ff', '#9a7bff'];
-  function paintDepth(w, h) {
-    var c = document.createElement('canvas'); c.width = w; c.height = h;
-    var g = c.getContext('2d', { willReadFrequently: true }), hz = h * .36, u = Math.min(w, h);
-    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
-    var fl = g.createLinearGradient(0, hz, 0, h); fl.addColorStop(0, 'rgb(20,20,20)'); fl.addColorStop(1, 'rgb(150,150,150)');
-    g.fillStyle = fl; g.fillRect(0, hz, w, h - hz);
-    g.globalCompositeOperation = 'lighten'; // nearest surface wins
-    function hill(cx, cy, rx, ry, n) { // ridge is farther than the foot, so the scan climbs it
-      var gr = g.createLinearGradient(0, cy - ry, 0, cy), a = n - 12, b = n + 12;
-      gr.addColorStop(0, 'rgb(' + a + ',' + a + ',' + a + ')'); gr.addColorStop(1, 'rgb(' + b + ',' + b + ',' + b + ')');
-      g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, Math.PI, 0); g.fill();
-    }
-    hill(w * .3, hz + 2, w * .34, h * .16, 40); hill(w * .78, hz + 2, w * .3, h * .22, 30);
-    function ball(cx, cy, r, nc, ne) {
-      var gr = g.createRadialGradient(cx - r * .25, cy - r * .3, 0, cx, cy, r);
-      gr.addColorStop(0, 'rgb(' + nc + ',' + nc + ',' + nc + ')'); gr.addColorStop(1, 'rgb(' + ne + ',' + ne + ',' + ne + ')');
-      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
-    }
-    function block(x0, y0, bw, bh, nTop, nBot) {
-      var gr = g.createLinearGradient(0, y0, 0, y0 + bh); gr.addColorStop(0, 'rgb(' + nTop + ',' + nTop + ',' + nTop + ')'); gr.addColorStop(1, 'rgb(' + nBot + ',' + nBot + ',' + nBot + ')');
-      g.fillStyle = gr; g.fillRect(x0, y0, bw, bh);
-    }
-    block(Math.round(w * .7), Math.round(h * .14), Math.round(u * .16), Math.round(h * .5), 70, 92);
-    ball(w * .5, h * .54, u * .17, 160, 128);
-    ball(w * .87, h * .62, u * .1, 112, 96);
-    ball(w * .2, h * .68, u * .27, 246, 200);
-    return g.getImageData(0, 0, w, h).data;
-  }
-  var cv = x.canvas(box, function (o) {
-    var w = Math.round(o.w), h = Math.round(o.h), px = paintDepth(w, h), lo = 1, hi = 0, i, j;
-    cells = [];
-    for (j = step / 2; j < h; j += step) for (i = step / 2; i < w; i += step) {
-      var a = ((j | 0) * w + (i | 0)) * 4, n = px[a];
-      if (i > 3 && i < w - 3 && j > 3 && j < h - 3 && (Math.abs(px[a - 4] - px[a + 4]) > 5 || Math.abs(px[a - w * 4] - px[a + w * 4]) > 5))
-        n = Math.max(px[a - 12], px[a + 12], px[a - w * 12], px[a + w * 12]); // on a soft (antialiased) edge: take the nearer surface beside it
-      n /= 255;
-      if (n < .04) continue; // no return: sky
-      cells.push({ x: i, y: j, n: n }); lo = Math.min(lo, n); hi = Math.max(hi, n);
-    }
-    cells.forEach(function (c) { c.k = (hi - c.n) / Math.max(.01, hi - lo); c.b = Math.min(5, (c.k * 6) | 0); }); // k: 0 = nearest, 1 = farthest
-    dirty = true;
-  });
-  box.insertBefore(cv.c, box.firstChild);
-  x.pointer(box, { move: function (px, py) { mx = px; my = py; dirty = true; }, leave: function () { mx = null; dirty = true; } });
-  x.on(box, 'click', function () { if (!RM) fading = true; });
-  x.on(box, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!RM) fading = true; } });
-  function circ(g, list) { g.beginPath(); for (var q = 0; q < list.length; q += 3) { g.moveTo(list[q] + list[q + 2], list[q + 1]); g.arc(list[q], list[q + 1], list[q + 2], 0, 6.2832); } }
-  x.loop(function (t) {
-    var dt = clamp((t - last) / 1000, 0, .05); last = t;
-    if (t0 === null) t0 = t;
-    var W = cv.w, H = cv.h, g = cv.g;
-    var tx = mx === null ? 0 : (mx / W - .5) * 2, ty = mx === null ? 0 : (my / H - .5) * 2, e = 1 - Math.exp(-dt * 7);
-    var mv = Math.abs(tx * 16 - ox) + Math.abs(ty * 10 - oy) > .02;
-    ox += (tx * 16 - ox) * e; oy += (ty * 10 - oy) * e;
-    if (RM && !dirty && !mv) return; dirty = false;
-    if (!RM && t - t0 > SWEEP + HOLD) fading = true;
-    if (fading) { F -= F * (1 - Math.exp(-dt * 7)); if (F < .015) { F = 1; fading = false; t0 = t; } } // fade out, then start again from the front
-    var u = clamp((t - t0) / SWEEP, 0, 1), s = RM ? 2 : -.08 + 1.22 * (u * .6 + .4 * u * u * (3 - 2 * u)); // 0 = near, 1 = far
-    var faint = [], buckets = [[], [], [], [], [], []], warm = [], hot = [], halo = [], FR = .9;
-    for (var q = 0; q < cells.length; q++) {
-      var c = cells[q], dk = c.k - s, band = RM ? 0 : dk >= 0 ? Math.exp(-(dk / .025) * (dk / .025)) : Math.exp(dk / .07);
-      var nn = 1 - c.k, X = c.x + ox * (nn - .35), Y = c.y + oy * (nn - .35); // near dots shift more: parallax by depth
-      var bump = band * (.45 + nn * .6), r = dk < 0 ? .9 + nn * 1.5 + bump : FR + bump, L;
-      if (dk >= 0 || F < .98) faint.push(X, Y, FR);
-      L = band > .62 ? hot : band > .26 ? warm : dk < 0 ? buckets[c.b] : null;
-      if (!L) continue;
-      r = FR + (r - FR) * F; L.push(X, Y, r);
-      if (band > .45) halo.push(X, Y, r + 1.6 + nn);
-    }
-    g.clearRect(0, 0, W, H);
-    g.fillStyle = 'rgba(132,128,156,.5)'; circ(g, faint); g.fill();
-    for (var b = 0; b < 6; b++) { if (!buckets[b].length) continue; g.globalAlpha = (.95 - b * .08) * F; g.fillStyle = PAL[b]; circ(g, buckets[b]); g.fill(); } // far dots dimmer
-    g.globalAlpha = .17 * F; g.fillStyle = '#c8ff2e'; circ(g, halo); g.fill(); // cheap glow: a bigger, faint dot under the bright ones
-    g.globalAlpha = F;
-    g.fillStyle = '#dcff7a'; circ(g, warm); g.fill();
-    g.fillStyle = '#f6ffe0'; circ(g, hot); g.fill();
-    g.globalAlpha = 1;
-    var txt = (.4 + clamp(s, 0, 1) * 11.6).toFixed(1) + ' m';
-    if (txt !== hudTxt) { hudTxt = txt; hud.textContent = txt; }
-  });
-};
-CODE['depth-map-scan-reveal'] = '// 1. paint a depth map once (white = near), then read it once\n' +
-  'dg.globalCompositeOperation = "lighten"; // the nearest surface wins\n' +
-  '/* floor: dark-to-grey gradient; objects: radial-shaded balls and boxes */\n' +
-  'const px = dg.getImageData(0, 0, W, H).data, cells = [];\n' +
-  'for (let y = 4; y < H; y += 8) for (let x = 4; x < W; x += 8) {\n' +
-  '  const n = px[(y * W + x) * 4] / 255;\n' +
-  '  if (n > .04) cells.push({ x, y, k: 1 - n }); // k: 0 = near, 1 = far; skip the sky\n}\n\n' +
-  '// 2. each frame the scan value s sweeps by depth: near to far in 3.8 s, hold, repeat\n' +
-  'function frame(t) {\n' +
-  '  const u = Math.min(1, (t % 5500) / 3800), s = -.08 + 1.22 * u; // the demo also fades out before a rescan\n' +
-  '  ctx.clearRect(0, 0, W, H);\n' +
-  '  for (const c of cells) {\n' +
-  '    const dk = c.k - s; // > 0: not reached yet\n' +
-  '    const band = dk >= 0 ? Math.exp(-((dk / .025) ** 2)) : Math.exp(dk / .07); // sharp front, soft tail\n' +
-  '    const r = .9 + (dk < 0 ? (1 - c.k) * 1.5 : 0) + band * (1.05 - c.k * .6); // near dots bigger\n' +
-  '    ctx.fillStyle = band > .62 ? "#f6ffe0" : dk < 0 ? "#c8ff2e" : "#84809c80";\n' +
-  '    const shift = .65 - c.k; // near dots follow the pointer more (ox, oy eased)\n' +
-  '    ctx.beginPath(); ctx.arc(c.x + ox * shift, c.y + oy * shift, r, 0, 2 * Math.PI); ctx.fill();\n' +
-  '  }\n  requestAnimationFrame(frame);\n}\nrequestAnimationFrame(frame);';
 
 demos['clip-path-polygon-reveal'] = function (st, x) {
   function graph(id, label) {
