@@ -5037,13 +5037,17 @@ demos['sticker-peel'] = function (st, x) {
   var shw = $('.stk-sh', st), sh = $('.stk-sh i', st), back = $('.stk-back', st), re = $('.stk-re', st);
   var S = 168, REST = 24, d = REST, v = 0, tgt = REST, drag = false, near = 0, touched = false, last = 0, drawn = -1;
   var mode = 'on', t0 = 0, d0 = 0, kbd = false, refocus = false; // mode: on (stuck), off (lifting away), gone, back (pressing down)
-  function size() { var w = box.clientWidth, h = box.clientHeight; if (w) fit.style.transform = 'scale(' + clamp(Math.min(w * .6, h * .62) / S, .5, 1).toFixed(4) + ')'; }
+  function size() { var w = box.clientWidth, h = box.clientHeight; if (w) fit.style.transform = 'scale(' + clamp(Math.min(w * .56, h * .56) / S, .45, 1).toFixed(4) + ')'; }
   size();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
   function local(e) { var r = ghost.getBoundingClientRect(), k = r.width / S || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; }
-  // pointer to peel depth. Past halfway the loose part slides along with the hand (see slide in draw),
-  // so the corner stays under the pointer: corner = .4 * (S - d) there, which gives d = S - q / .4.
-  function dragTarget(p) { var q = (p[0] + p[1]) / 2; return clamp(q >= 0 ? S - q : S - q / .4, REST, S * 2); }
+  // pointer to peel depth. The stuck part never moves: the fold line keeps walking to the far corner.
+  // Past halfway the loose part lifts toward you instead of lying flat (see lean), so the corner
+  // stays under the pointer while the hand only goes a little past the far corner: q = LEAN * (S - d).
+  var LEAN = .35;
+  function dragTarget(p) { var q = (p[0] + p[1]) / 2; return clamp(q >= 0 ? S - q : S - q / LEAN, REST, S * 2); }
+  // how flat the flap lies: 1 = flat on the sticker (mirror), lower = lifted toward the viewer (foreshortened)
+  function lean(dd) { if (dd <= S) return 1; var k = 2 * S - dd, q = LEAN * (S - dd); return clamp((q - k / 2) / (k / 2 - S), LEAN, 1); }
   function hoverTarget(lx, ly) {
     var dist = Math.hypot(S - lx, S - ly), p = clamp(1 - dist / (S * .95), 0, 1);
     near = p * p * (3 - 2 * p); // smoothstep, so the peel starts soft
@@ -5055,11 +5059,11 @@ demos['sticker-peel'] = function (st, x) {
     if (k >= S) { fr = '0 0,' + S + 'px 0,' + S + 'px ' + a + 'px,' + a + 'px ' + S + 'px,0 ' + S + 'px'; flap = a + 'px ' + S + 'px,' + S + 'px ' + a + 'px,' + S + 'px ' + S + 'px'; }
     else { fr = '0 0,' + k + 'px 0,0 ' + k + 'px'; flap = k + 'px 0,' + S + 'px 0,' + S + 'px ' + S + 'px,0 ' + S + 'px,0 ' + k + 'px'; }
     front.style.clipPath = 'polygon(' + fr + ')';
-    var sl = dd > S ? (dd - S) * .6 : 0; stk.style.translate = sl ? sl.toFixed(2) + 'px ' + sl.toFixed(2) + 'px' : ''; // past halfway the sticker slides with the hand, so it stays in the tile
-    var m = 'matrix(0,-1,-1,0,' + k.toFixed(2) + ',' + k.toFixed(2) + ')'; // mirror across the fold line
+    // mirror across the fold line, then squash toward it by lean (the flap rises off the surface)
+    var g = (lean(dd) - 1) / 2, e = (k * (1 + g)).toFixed(2), m = 'matrix(' + (-g).toFixed(4) + ',' + (-1 - g).toFixed(4) + ',' + (-1 - g).toFixed(4) + ',' + (-g).toFixed(4) + ',' + e + ',' + e + ')';
     back.style.transform = m; back.style.clipPath = 'polygon(' + flap + ')';
     sh.style.transform = m; sh.style.clipPath = 'polygon(' + flap + ')';
-    var o = 2 + Math.min(dd, S) * .07; shw.style.transform = 'translate(' + (-o) + 'px,' + (-o) + 'px)'; shw.style.opacity = (Math.min(1, dd / 36) * (1 - .45 * clamp((dd - 96) / 56, 0, 1))).toFixed(3); // lighter at a full peel, so the rim stays white
+    var o = 2 + Math.min(dd, S) * .07 + Math.max(0, dd - S) * .05; shw.style.transform = 'translate(' + (-o) + 'px,' + (-o) + 'px)'; shw.style.opacity = (Math.min(1, dd / 36) * (1 - .45 * clamp((dd - 96) / 56, 0, 1))).toFixed(3); // lighter at a full peel, so the rim stays white
     var f = 100 - dd / S * 50, f1 = f + (100 - f) * .35, f2 = f + (100 - f) * .75;
     back.style.background = 'linear-gradient(135deg,#9a9eae ' + f.toFixed(2) + '%,#dfe2ea ' + f1.toFixed(2) + '%,#f8f9fb ' + f2.toFixed(2) + '%,#fff)';
   }
@@ -5104,7 +5108,7 @@ demos['sticker-peel'] = function (st, x) {
   });
   function up(e) {
     if (!drag) return; drag = false; stk.classList.remove('drag');
-    if (d > S * 1.5) { peelOff(false); return; } // let go past three quarters: it finishes the peel
+    if (d > S * 1.7) { peelOff(false); return; } // let go when nearly off: it finishes the peel
     if (e && e.pointerType === 'touch') near = 0; else if (e) { var p = local(e); hoverTarget(p[0], p[1]); }
   }
   x.on(stk, 'pointerup', up); x.on(stk, 'lostpointercapture', up);
@@ -5144,7 +5148,7 @@ demos['sticker-peel'] = function (st, x) {
       if (RM) { d += (tgt - d) * (1 - Math.exp(-dt * 14)); v = 0; }
       else { v += ((tgt - d) * 260 - v * 26) * dt; d += v * dt; } // soft spring, a little settle on release
     } else {
-      d += (tgt - d) * (1 - Math.exp(-dt * 26)); v = 0;
+      d += (tgt - d) * (1 - Math.exp(-dt * (tgt > d ? 16 : 26))); v = 0; // the glue holds back a little as it peels
       if (d >= S * 1.96) { peelOff(false); return; } // peeled all the way: it comes off
     }
     draw(d);
