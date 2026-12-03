@@ -76,7 +76,11 @@ nav.innerHTML = navH;
 nav.addEventListener('click', function (ev) {
   var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
   if (sb) jumpTo(sb.dataset.cat, sb.dataset.sub);
-  else if (b && b.dataset.cat) jumpTo(b.dataset.cat);
+  else if (b && b.dataset.cat) {
+    /* the arrow, or a click on the category you are already in, folds it open or shut; otherwise it jumps */
+    if (ev.target.closest('.chev') || b.dataset.cat === spyCat) { setFold(foldCat === b.dataset.cat ? null : b.dataset.cat); return; }
+    jumpTo(b.dataset.cat);
+  }
   else if (b) setView(S.view === b.dataset.view ? 'all' : b.dataset.view);   // a view is a toggle: click again for everything
   else return;
   body.classList.remove('navopen');
@@ -242,18 +246,25 @@ function setView(v) {
 }
 
 /* ---------- jump + scrollspy ---------- */
+var foldCat = null;
+function setFold(cid) { /* folds open only on request: the arrow, or a second click on the current category */
+  foldCat = cid;
+  [].forEach.call(nav.querySelectorAll('.nc'), function (nc) {
+    var on = nc.dataset.cat === cid;
+    $('.ni', nc).setAttribute('aria-expanded', on); nc.classList.toggle('open', on); $('.ns', nc).inert = !on;
+  });
+  if (cid) setTimeout(keepNavInView, RM ? 0 : 320);
+}
 var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null;
 function setActive(cid, sb) {
   if (cid === spyCat && sb === spySub) return;
   var catChanged = cid !== spyCat; spyCat = cid; spySub = sb;
   [].forEach.call(nav.querySelectorAll('.nc'), function (nc) {
-    var on = nc.dataset.cat === cid, b = $('.ni', nc);
-    b.setAttribute('aria-current', on); b.setAttribute('aria-expanded', on);
-    nc.classList.toggle('open', on); $('.ns', nc).inert = !on;
+    $('.ni', nc).setAttribute('aria-current', nc.dataset.cat === cid);
   });
+  if (catChanged && foldCat && foldCat !== cid) setFold(null);   // an open fold closes once you leave its category
   [].forEach.call(nav.querySelectorAll('.nsi'), function (b) { b.setAttribute('aria-current', b.dataset.cat === cid && b.dataset.sub === sb); });
-  if (catChanged) setTimeout(keepNavInView, RM ? 0 : 320);   // after the fold has opened
-  else keepNavInView();
+  keepNavInView();
 }
 function keepNavInView() { /* scroll only the sidebar, never the page */
   var t = nav.querySelector('.nsi[aria-current="true"]') || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
