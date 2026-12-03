@@ -137,7 +137,21 @@ var E = [
   ['depth', 'WebGPU cloth carousel', 'infinite carousel, looping poster strip', 'An endless loop of posters that hang and sway like cloth. The original uses WebGPU; this demo builds the same idea with WebGL2, so it runs everywhere.', 'new'],
   ['depth', 'Sticker peel', 'peel-off corner, curled sticker, peel and stick', 'A sticker has a corner that curls up on hover or drag, showing a lighter back side and a soft shadow under the flap. Pull the corner more than halfway across and it comes off and floats away.', 'new'],
   ['depth', 'Depth-map scan reveal', 'LiDAR scan, dot-grid depth wipe', 'A bright band sweeps through a scene by depth, not by screen position, so near parts light up first as glowing dots on a grid. Here the depth map is painted on a canvas.', 'new'],
-  ['depth', 'Card flip', 'flip card, 3D flip', 'A card turns over in 3D to show its back when you hover or click it.', 'keep']
+  ['depth', 'Card flip', 'flip card, 3D flip', 'A card turns over in 3D to show its back when you hover or click it.', 'keep'],
+  ['depth', 'Raymarched SDF scene', 'ray marching, signed distance fields, sphere tracing', 'A fragment shader steps a ray per pixel through math-defined shapes and draws a small lit 3D scene with soft shadows, contact shadows and a mirror bounce, with no meshes.', 'new'],
+  ['surface', 'Liquid mercury metaballs', '3D smooth-union blobs, chrome metaballs', 'Four or five chrome spheres drift and melt into each other like liquid mercury, and one follows the cursor.', 'new'],
+  ['surface', 'Refractive glass sphere', 'glass orb, lens refraction, dispersion', 'A clear ball floats over a moving pattern and bends, flips and rainbow-fringes the pattern behind it.', 'new'],
+  ['depth', 'Reflective floor', 'mirror floor, planar reflection, glossy stage', 'A slowly turning object and a title stand on a glossy floor that shows a fading, slightly blurred mirror image of them.', 'new'],
+  ['depth', 'Paper cutout parallax', 'papercut depth, layered shadows, shadow-stacked parallax', 'Cut-paper landscape layers (hills, trees, sun) cast soft shadows on each other and shift by depth as the pointer moves.', 'new'],
+  ['motion', 'Infinite tunnel', 'wormhole, perspective tunnel, infinite tubes', 'The viewer flies endlessly down a glowing ribbed tunnel that bends toward the pointer.', 'new'],
+  ['motion', 'Starfield warp', 'hyperspace jump, warp speed, lightspeed', 'Stars streak out from the centre as if the ship jumps to lightspeed. Holding the pointer down engages the jump.', 'new'],
+  ['scroll', 'Scroll fly-through', 'Z-space scroll, camera fly-through, depth scroll', 'Scrolling moves a camera forward through a corridor of cards and labels placed at different depths, which fade in from fog and pass by.', 'new'],
+  ['motion', 'Point cloud morph', 'particle morph, GPGPU particles, particles forming text', 'About 20 000 glowing points flow between a sphere, a torus knot and a word, and scatter away from the cursor.', 'new'],
+  ['depth', 'Isometric voxel wave', 'isometric cubes, voxel city', 'A 14 by 14 grid of isometric cubes rises and falls in a wave, and the wave ripples out from where the pointer is.', 'new'],
+  ['depth', 'Dotted globe with arcs', 'GitHub globe, cobe-style globe', 'A sphere made of dots slowly turns while glowing arcs fly between cities, and you can drag it to spin.', 'new'],
+  ['surface', 'God rays', 'crepuscular rays, light shafts, volumetric light scattering', 'Beams of light stream from a bright sun through a row of drifting shapes, and the beams swing when the pointer moves the sun.', 'new'],
+  ['surface', 'Water caustics', 'pool light, light through water', 'Bright, shifting web-like light patterns play over a pool floor with tiles, as if sun shines through moving water.', 'new'],
+  ['surface', 'Bloom glow', 'HDR glow, light bleed', 'Neon shapes and text spill soft light into the dark around them, and the glow swells when the pointer hovers a sign.', 'new']
 ];
 var CUT = [
   ['Aurora background', 'Soft blurred colour blobs; everywhere and no special name.', 'aur'],
@@ -269,7 +283,21 @@ var META = {
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
   'theme-toggle-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the sun or moon', act: 'Click', hc: 'bc' },
   'image-comparison-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle, or use the arrow keys', act: 'Drag', hc: 'bl' },
-  'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' }
+  'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' },
+  'raymarched-sdf-scene': { c: 2, r: 2, bg: 'ink', hint: 'drag to orbit the camera, or use the arrow keys', act: 'Drag' },
+  'liquid-mercury-metaballs': { c: 2, r: 2, bg: 'ink', hint: 'move to pull the fifth drop around', act: 'Move' },
+  'refractive-glass-sphere': { c: 2, r: 2, bg: 'ink', hint: 'move to steer the glass ball over the pattern', act: 'Move' },
+  'reflective-floor': { c: 2, r: 2, bg: 'ink', hint: 'move left and right to turn the object', act: 'Move' },
+  'paper-cutout-parallax': { c: 2, r: 2, bg: 'ink', hint: 'move across the scene', act: 'Move' },
+  'infinite-tunnel': { c: 2, r: 2, bg: 'ink', hint: 'move to bend the tunnel', act: 'Move' },
+  'starfield-warp': { c: 2, r: 2, bg: 'ink', hint: 'press and hold to jump', act: 'Hold' },
+  'scroll-fly-through': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls: the camera flies forward through cards at different depths, which come out of the fog and pass by', act: 'Watch' },
+  'point-cloud-morph': { c: 2, r: 2, bg: 'ink', hint: 'move through the cloud to scatter it, click to morph now', act: 'Move or click' },
+  'isometric-voxel-wave': { c: 2, r: 2, bg: 'ink', hint: 'move over the grid: the wave starts where you point, click for a splash', act: 'Move or click' },
+  'dotted-globe-with-arcs': { c: 3, r: 2, bg: 'ink', hint: 'drag sideways to spin the globe, it coasts and then settles back to its slow turn', act: 'Drag', hc: 'bl' },
+  'god-rays': { c: 3, r: 2, bg: 'ink', hint: 'move, or tap and drag sideways, to steer the sun: the beams swing through the gaps between the shapes', act: 'Move', hc: 'bl' },
+  'water-caustics': { c: 3, r: 2, bg: 'ink', hint: 'click or tap the water to drop a ripple, or drag across it with the mouse', act: 'Click', hc: 'bl' },
+  'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
@@ -424,7 +452,21 @@ var SUB = {
   'orbital-gallery': 'Spatial scenes',
   'webgpu-cloth-carousel': 'Spatial scenes',
   'magnet-lines': 'Spatial scenes',
-  'depth-map-scan-reveal': 'Spatial scenes'
+  'depth-map-scan-reveal': 'Spatial scenes',
+  'raymarched-sdf-scene': 'Spatial scenes',
+  'liquid-mercury-metaballs': 'Glass and materials',
+  'refractive-glass-sphere': 'Glass and materials',
+  'reflective-floor': 'Spatial scenes',
+  'paper-cutout-parallax': 'Spatial scenes',
+  'infinite-tunnel': 'Ambient motion',
+  'starfield-warp': 'Ambient motion',
+  'scroll-fly-through': 'Scroll-linked',
+  'point-cloud-morph': 'Ambient motion',
+  'isometric-voxel-wave': 'Spatial scenes',
+  'dotted-globe-with-arcs': 'Spatial scenes',
+  'god-rays': 'Filters',
+  'water-caustics': 'Glass and materials',
+  'bloom-glow': 'Filters'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -6787,3 +6829,1785 @@ demos['animated-list'] = function (st, x) {
   }, 2200);
 };
 CODE['animated-list'] = '/* <ul class="list"> of <li><div class="row"> */\n.list { height: 240px; overflow: hidden; }\n.list li { overflow: hidden; } /* li: height, row: opacity */\n\nconst ease = "cubic-bezier(.16, 1, .3, 1)";\nfunction add(li) {\n  list.prepend(li);\n  const h = li.offsetHeight; // measure, then open from 0\n  li.animate([{ height: "0px" }, { height: h + "px" }], { duration: 500, easing: ease });\n  li.firstElementChild.animate(\n    [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }],\n    { duration: 400, delay: 60, easing: ease, fill: "backwards" });\n}\nfunction remove(li) {\n  li.firstElementChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });\n  li.animate([{ height: li.offsetHeight + "px" }, { height: "0px" }],\n    { duration: 380, delay: 100, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" })\n    .onfinish = () => li.remove();\n}\n// prefers-reduced-motion: skip the animations, insert and remove at once';
+
+
+/* ---------- one WebGL budget for every tile that can give its context back ----------
+   A browser keeps about 16 WebGL contexts alive and kills the oldest one when a page asks for more. Timers alone cannot
+   hold that line during a fast scroll, so every such tile asks here first.
+   - At the cap, the live tile furthest from the middle of the screen hands its context back. If the asking tile is itself the
+     furthest, it waits.
+   - Only one context is made every few frames, so shader compiles never pile up in one frame.
+   - None is made while the page flies past (a flick, End, a sidebar jump): nobody could see the tile anyway.
+   glbTake(el, drop, retry): true when el may make a context now. drop() must free it and call glbGive(el).
+   retry() is called on a later frame after a "no" (for tiles with no frame loop of their own that asks again). */
+var GLB = { live: [], wait: [], cap: matchMedia('(hover: none)').matches ? (window.innerWidth <= 700 ? 3 : 4) : 9, last: 0, fastT: 0, sy: 0, st: 0, raf: 0 }; // touch devices: mobile browsers allow fewer contexts (Chrome on Android about 8 in all, as far as known), and 4 older tiles keep one each
+window.addEventListener('scroll', function () {
+  var now = performance.now(), y = window.scrollY, dt = Math.max(8, now - GLB.st);
+  if (Math.abs(y - GLB.sy) / dt > 2.5) GLB.fastT = now; // faster than 2 500 px a second
+  GLB.sy = y; GLB.st = now;
+}, { passive: true });
+function glbDist(el) { // how far the tile's middle is from the middle of the screen
+  var r = el.getBoundingClientRect();
+  if (!r.width && !r.height) return 1e9;
+  return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
+}
+function glbGive(el) { for (var i = GLB.live.length; i--;) if (GLB.live[i].el === el) GLB.live.splice(i, 1); }
+function glbLater(el, fn) { for (var i = GLB.wait.length; i--;) if (GLB.wait[i].el === el) return; GLB.wait.push({ el: el, fn: fn }); if (!GLB.raf) GLB.raf = requestAnimationFrame(glbPump); }
+function glbPump() { GLB.raf = 0; var w = GLB.wait; GLB.wait = []; w.forEach(function (o) { if (o.el.isConnected) o.fn(); }); }
+function glbTake(el, drop, retry) {
+  var now = performance.now(), i, insp = !!el.closest('#insp'), ok = true; // the inspector never waits
+  for (i = GLB.live.length; i--;) if (GLB.live[i].el === el) return true;
+  if (!insp && (now - GLB.last < 48 || now - GLB.fastT < 140)) ok = false;
+  else if (GLB.live.length >= GLB.cap) {
+    if (now - (el._glbNo || 0) < 250) ok = false; // asked a moment ago: do not measure again every frame
+    else {
+      var far = null, fd = insp ? -1 : glbDist(el);
+      for (i = 0; i < GLB.live.length; i++) { var d = glbDist(GLB.live[i].el); if (d > fd) { fd = d; far = GLB.live[i]; } }
+      if (far) { far.drop(); glbGive(far.el); if (far.retry) glbLater(far.el, far.retry); /* it asks again, so it comes back when there is room */ } else { el._glbNo = now; ok = false; }
+    }
+  }
+  if (!ok) {
+    if (retry) glbLater(el, retry);
+    return false;
+  }
+  if (!insp) GLB.last = now;
+  GLB.live.push({ el: el, drop: drop, retry: retry }); return true;
+}
+
+/* ---------- advanced 1: WebGL2 tile runner, shared by the three shader tiles below ----------
+   The GL context only exists while the tile is near the screen: it is made about 600 px before the tile scrolls in and
+   given back (WEBGL_lose_context) 5 s after it is far away, so a page full of shader tiles stays under the browser's
+   context limit. Each demo keeps its own state (time, camera, pointer), so a new context carries on where the old one
+   stopped. o.cls: class prefix. o.size(w, h): canvas pixels for a w x h host. o.build(gl): { name: program } (compiled
+   in parallel when KHR_parallel_shader_compile exists; the poster stays until they link). o.setup(gl, programs):
+   { draw(), resize(w, h)? } or null. o.tick(dt): advance the state, return false when nothing changed. o.slow(r): called
+   when frames stay over 25 ms for a second, r = wanted frame time / measured one; return true after lowering the render
+   scale. o.wake(): the tile is back on screen after a pause. */
+function adv1Size(w, h, q) { // device pixels (DPR up to 2) under a 600 000 pixel budget, times the quality step q
+  var d = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(600000 / (w * h))) * q;
+  return [w * d, h * d];
+}
+function adv1Step(q, r) { return Math.max(.3, q * clamp(Math.sqrt(r) * .92, .4, .85)); } // pixels scale with the frame time: one step lands near 60 fps
+function adv1Prog(gl, fs) {
+  var VS = '#version 300 es\nvoid main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2. - 1., 0., 1.); }';
+  function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  var p = gl.createProgram(), v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fs);
+  gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
+  return p;
+}
+function adv1Ready(gl, p) { // link result, with the uniform locations hung on the program
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { adv1Gl.err = gl.getProgramInfoLog(p) + ' ' + gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]); return false; }
+  p.U = {};
+  for (var i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { var nm = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); p.U[nm] = gl.getUniformLocation(p, nm); }
+  return true;
+}
+function adv1Gl(x, host, o) {
+  var cv = null, gl = null, R = null, pend = null, near = false, dead = false, gone = false, farT = 0, lost = 0;
+  var last = 0, avg = 0, slowMs = 0, dirty = true;
+  function release() {
+    clearTimeout(farT); pend = null; glbGive(host); if (!cv) return;
+    var c = cv, g = gl; cv = gl = R = null;
+    if (g) { var e = g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+    c.remove();
+  }
+  function fail() { release(); dead = true; host.classList.add(o.cls + '-nogl'); }
+  function fit() {
+    if (!cv) return;
+    var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    var s = o.size(w, h), cw = Math.max(1, Math.round(s[0])), ch = Math.max(1, Math.round(s[1]));
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; if (R && R.resize) R.resize(cw, ch); }
+    dirty = true;
+  }
+  function make() {
+    if (cv || dead || gone || !glbTake(host, release)) return;
+    cv = document.createElement('canvas'); cv.className = o.cls + '-cv'; cv.setAttribute('aria-hidden', 'true');
+    host.insertBefore(cv, host.firstChild);
+    try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false }); } catch (err) { gl = null; }
+    if (!gl) { fail(); return; }
+    var c = cv;
+    c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (c !== cv) return; release(); if (++lost > 2) fail(); }); // the browser took it: try again later, give up after 3
+    var par = gl.getExtension('KHR_parallel_shader_compile');
+    pend = { par: par, P: o.build(gl) }; // compile now, link result read once it is ready, so a slow driver never stalls a scroll
+  }
+  function finish() {
+    var P = pend.P, ok = true;
+    if (pend.par) for (var k in P) if (!gl.getProgramParameter(P[k], pend.par.COMPLETION_STATUS_KHR)) return; // still compiling
+    for (var k2 in P) ok = ok && adv1Ready(gl, P[k2]);
+    pend = null;
+    R = ok ? o.setup(gl, P) : null;
+    if (!R) { fail(); return; }
+    fit();
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      near = es[es.length - 1].isIntersecting; clearTimeout(farT);
+      if (near) make(); else farT = setTimeout(release, 700);
+    }, { rootMargin: '120px 0px' });
+    io.observe(host); x.offs.push(function () { io.disconnect(); });
+  } else { near = true; make(); }
+  x.offs.push(function () { gone = true; release(); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
+  x.loop(function (t) {
+    var gap = last ? t - last : 16.7, dt = Math.min(.05, gap / 1000); last = t;
+    if (!cv && near && !dead && !gone) make();
+    if (pend) finish();
+    if (gap > 400 && o.wake) o.wake();
+    var ch = o.tick(dt);
+    if (!R) return;
+    if (ch !== false || dirty) {
+      dirty = false; R.draw();
+      if (!cv.classList.contains('on')) { var c = cv; requestAnimationFrame(function () { c.classList.add('on'); }); }
+    }
+    // slow-frame guard: a smoothed frame gap over 25 ms for a second lowers the scale; a single long gap (a pause, a tab switch) is skipped
+    if (gap > 400) { avg = slowMs = 0; return; }
+    avg = avg ? avg * .85 + gap * .15 : gap;
+    slowMs = avg > 25 ? slowMs + gap : 0;
+    if (slowMs > 1000 && o.slow) { var r = 16.7 / avg; slowMs = 0; avg = 0; if (o.slow(r)) fit(); }
+  });
+  return { redraw: function () { dirty = true; } };
+}
+
+/* ---------- depth: raymarched SDF scene ---------- */
+var RSDF_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT; uniform vec2 uA;',
+  'out vec4 o;',
+  'const vec3 L = vec3(-.5462, .7283, .4142);', // key light, up and to the left (normalised)
+  'const vec3 KEY = vec3(1.55, 1.42, 1.25);',
+  'mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }',
+  'float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }',
+  'vec3 P1, P2, P3; mat2 R1, R2;',
+  'float dBox(vec3 p) { p -= P1; p.xz *= R1; vec3 q = abs(p) - vec3(.34); return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .08; }',
+  'float dTor(vec3 p) { p -= P2; p.xz *= R2; p = vec3(p.x, p.z, -p.y); return length(vec2(length(p.xz) - .36, p.y)) - .13; }',
+  'float dSph(vec3 p) { return length(p - P3) - .33; }',
+  'float obj(vec3 p) { return smin(smin(dBox(p), dTor(p), .3), dSph(p), .34); }',
+  'float map(vec3 p) { return min(obj(p), p.y); }',
+  'vec3 nrm(vec3 p) { const vec2 k = vec2(1., -1.); const float h = .0015;', // tetrahedron gradient: 4 taps
+  '  return normalize(k.xyy * obj(p + k.xyy * h) + k.yyx * obj(p + k.yyx * h) + k.yxy * obj(p + k.yxy * h) + k.xxx * obj(p + k.xxx * h)); }',
+  'vec3 tint(vec3 p) { vec3 w = exp(-vec3(dBox(p), dTor(p), dSph(p)) * 16.);', // each shape keeps its colour, blends where they melt
+  '  return (w.x * vec3(.50, .40, 1.) + w.y * vec3(.24, .92, .62) + w.z * vec3(1., .46, .24)) / (w.x + w.y + w.z); }',
+  'float gMd, gMt;', // closest approach of the last miss: soft edges, also at a lowered render scale
+  'float trace(vec3 ro, vec3 rd, float tmax, int n) {',
+  '  gMd = 1e9; gMt = 0.;',
+  '  vec3 oc = ro - vec3(0., .5, 0.); float b = dot(oc, rd), h = b * b - dot(oc, oc) + 3.1;', // bounding sphere first
+  '  if (h < 0.) return -1.;',
+  '  h = sqrt(h); float t = max(-b - h, 0.), t1 = min(-b + h, tmax);',
+  '  for (int i = 0; i < 64; i++) { if (i >= n || t > t1) break; float d = obj(ro + rd * t); if (d < .001) return t; if (d < gMd) { gMd = d; gMt = t; } t += d; }',
+  '  return -1.;',
+  '}',
+  'float shadow(vec3 ro, vec3 rd) { float r = 1., t = .03;', // soft shadow: closest miss along the ray to the light
+  '  for (int i = 0; i < 24; i++) { float h = obj(ro + rd * t); r = min(r, 10. * h / t); t += clamp(h, .03, .3); if (r < .003 || t > 5.) break; }',
+  '  r = clamp(r, 0., 1.); return r * r * (3. - 2. * r); }',
+  'float ao(vec3 p, vec3 n) { float s = 0., w = 1.;', // 5 taps along the normal
+  '  for (int i = 0; i < 5; i++) { float h = .02 + .11 * float(i); s += (h - map(p + n * h)) * w; w *= .75; }',
+  '  return clamp(1. - 2.4 * s, 0., 1.); }',
+  'vec3 bg(vec3 rd) { return mix(vec3(.018, .019, .026), vec3(.062, .066, .085), smoothstep(-.15, .7, rd.y)); }',
+  'vec3 sky(vec3 rd) { return bg(rd) * 1.4 + vec3(2.2, 2.1, 1.9) * smoothstep(.9, .95, dot(rd, L)) + vec3(.25, .4, .55) * smoothstep(.5, 1., -rd.z * .6 - rd.x * .8) * .25; }',
+  'float checker(vec2 p, float w) { vec2 i = 2. * (abs(fract((p - .5 * w) * .5) - .5) - abs(fract((p + .5 * w) * .5) - .5)) / w; return .5 - .5 * i.x * i.y; }',
+  'vec3 floorCol(vec3 p, float w) { float c = checker(p.xz * 1.6, min(w, 1.)); return mix(vec3(.055, .057, .066), vec3(.1, .102, .114), c) * (.45 + .9 * exp(-.18 * dot(p.xz, p.xz))); }',
+  'vec3 lite(vec3 p, vec3 n, vec3 rd, vec3 alb, float spec, float sh, float oc) {',
+  '  float dif = max(dot(n, L), 0.);',
+  '  vec3 hv = normalize(L - rd);',
+  '  vec3 amb = mix(vec3(.05, .045, .04), vec3(.15, .17, .23), .5 + .5 * n.y);',
+  '  vec3 c = alb * (KEY * dif * sh + amb * oc);',
+  '  c += KEY * pow(max(dot(n, hv), 0.), 60.) * dif * sh * spec;',
+  '  c += alb * vec3(.35, .5, .7) * pow(clamp(1. + dot(n, rd), 0., 1.), 3.) * .45 * oc;', // cool rim from behind
+  '  return c;',
+  '}',
+  'vec3 bounce(vec3 ro, vec3 rd, float skyK) {', // one mirror bounce: 32 steps, no shadows
+  '  float tf = rd.y < 0. ? -ro.y / rd.y : 1e9;',
+  '  float t = trace(ro, rd, min(tf, 12.), 32);',
+  '  if (t > 0.) { vec3 p = ro + rd * t, n = nrm(p); return lite(p, n, rd, tint(p), .5, 1., 1.); }',
+  '  if (tf < 12.) { vec3 p = ro + rd * tf; return mix(lite(p, vec3(0., 1., 0.), rd, floorCol(p, .3), .2, 1., 1.), bg(rd), 1. - exp(-.02 * tf * tf)); }',
+  '  return sky(rd) * skyK;',
+  '}',
+  'void main() {',
+  '  vec2 uv = (gl_FragCoord.xy - .5 * uR) / uR.y;',
+  '  P1 = vec3(-.84, .46, -.1); R1 = rot(uT * .3 + .5);',
+  '  P2 = vec3(.84, .5, -.04); R2 = rot(uT * .45 - 1.);',
+  '  P3 = vec3(sin(uT * .55) * .46, .5 + .2 * sin(uT * 1.1), .3 + .12 * cos(uT * .55));', // the ball swings between the two: it never sinks all the way into one
+  '  float cp = cos(uA.y);',
+  '  vec3 ta = vec3(0., .4, 0.), ro = ta + 5.5 * vec3(cp * sin(uA.x), sin(uA.y), cp * cos(uA.x));',
+  '  vec3 w = normalize(ta - ro), u = normalize(cross(w, vec3(0., 1., 0.))), v = cross(u, w);',
+  '  vec3 rd = normalize(uv.x * u + uv.y * v + 1.9 * w);',
+  '  float pf = 1. / (uR.y * 1.9);', // world size of one pixel at distance 1
+  '  vec3 col = bg(rd);',
+  '  float tf = rd.y < 0. ? -ro.y / rd.y : 1e9;',
+  '  float t = trace(ro, rd, min(tf, 20.), 64), cov = 1.;',
+  '  if (t < 0.) {',
+  '    float md = gMd, mt = gMt;', // a miss within about a pixel of a shape: shade that shape and blend it in by cover
+  '    cov = mt > 0. ? 1. - smoothstep(0., mt * pf * 1.6, md) : 0.;',
+  '    if (cov > 0.) t = mt;',
+  '    if (tf < 20.) {',
+  '      vec3 p = ro + rd * tf, n = vec3(0., 1., 0.);',
+  '      float sh = shadow(p + n * .002, L);',
+  '      col = lite(p, n, rd, floorCol(p, tf * pf * 4. / max(-rd.y, .08)), .25, sh, ao(p, n));',
+  '      float fr = .08 + .55 * pow(1. - max(-rd.y, 0.), 4.);',
+  '      col = mix(col, bounce(p + n * .002, reflect(rd, n), .35), fr);', // glossy floor: the shapes show upside down in it
+  '      col = mix(col, bg(rd), 1. - exp(-.012 * tf * tf));',
+  '    }',
+  '  }',
+  '  if (t > 0.) {',
+  '    vec3 p = ro + rd * t, n = nrm(p), alb = tint(p);',
+  '    float sh = dot(n, L) > 0. ? shadow(p + n * .01, L) : 0.;',
+  '    vec3 c = lite(p, n, rd, alb, 1., sh, ao(p, n));',
+  '    float fr = .05 + .6 * pow(1. - max(dot(n, -rd), 0.), 5.);', // capped: grazing mirror rays flicker at a lowered render scale
+  '    col = mix(col, mix(c, bounce(p + n * .02, reflect(rd, n), 1.), fr), cov);',
+  '  }',
+  '  col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14);', // ACES fit
+  '  col = pow(clamp(col, 0., 1.), vec3(.4545));',
+  '  col *= 1. - .35 * dot(uv * .9, uv * .9);',
+  '  o = vec4(col + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255., 1.);',
+  '}'
+].join('\n');
+demos['raymarched-sdf-scene'] = function (st, x) {
+  st.innerHTML = '<div class="rsdf" tabindex="0" role="img" aria-label="Ray marched 3D scene: a box, a ring and a ball melting together on a glossy floor. Drag or use the arrow keys to orbit."><p class="rsdf-fb">WebGL2 is off here, so the scene cannot be drawn.</p></div>';
+  var host = x.dragArea(st.firstChild);
+  var yaw = .12, pitch = .3, vy = 0, vp = 0, T = 3.4, auto = RM ? 0 : 1, now = 0, use = -1e9, drag = null, q = 1, moved = true;
+  function dt0(e) { return Math.max(1, e.timeStamp - drag.ts) / 1000; }
+  x.on(host, 'pointerdown', function (e) {
+    if (e.button) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ts: e.timeStamp }; vy = vp = 0; use = now; auto = 0; // the auto orbit stops at once, so the view stays where it is let go
+    try { host.setPointerCapture(e.pointerId); } catch (err) {}
+    host.classList.add('rsdf-drag');
+  });
+  x.on(host, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var k = 3.4 / Math.max(200, host.clientWidth), dx = e.clientX - drag.x, dy = e.clientY - drag.y, s = dt0(e);
+    yaw -= dx * k; pitch = clamp(pitch + dy * k, .08, 1.05);
+    vy = vy * .4 + (-dx * k / s) * .6; vp = vp * .4 + (dy * k / s) * .6;
+    drag.x = e.clientX; drag.y = e.clientY; drag.ts = e.timeStamp; use = now; moved = true;
+  });
+  function up(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.type === 'pointercancel' || e.timeStamp - drag.ts > 80 || RM) vy = vp = 0; // a pause before letting go: no flick
+    vy = clamp(vy, -4, 4); vp = clamp(vp, -2, 2);
+    drag = null; use = now; host.classList.remove('rsdf-drag');
+  }
+  x.on(host, 'pointerup', up); x.on(host, 'pointercancel', up);
+  x.on(host, 'keydown', function (e) {
+    var d = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    if (RM) { yaw += d[0] * .2; pitch = clamp(pitch + d[1] * .12, .08, 1.05); } else { vy = d[0] * 1.6; vp = d[1] * 1.1; }
+    use = now; moved = true; auto = 0;
+  });
+  adv1Gl(x, host, {
+    cls: 'rsdf',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, RSDF_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform2f(p.U.uA, yaw, pitch);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      now += dt;
+      var ch = moved; moved = false;
+      if (!drag) {
+        if (Math.abs(vy) + Math.abs(vp) > 1e-3) { yaw += vy * dt; pitch = clamp(pitch + vp * dt, .08, 1.05); var f = Math.exp(-dt * 3.5); vy *= f; vp *= f; ch = true; }
+        else vy = vp = 0;
+        var want = RM || now - use < 3.5 ? 0 : 1; // the slow auto orbit fades back in 3.5 s after the last touch
+        auto += (want - auto) * (1 - Math.exp(-dt * 1.1));
+        if (auto > 1e-3) { yaw += dt * .16 * auto; ch = true; }
+      }
+      if (!RM) { T += dt; ch = true; }
+      return ch;
+    }
+  });
+};
+CODE['raymarched-sdf-scene'] = '// WebGL2 fragment shader on one full-screen triangle. No meshes: the scene is a distance function.\nfloat smin(float a, float b, float k) {            // smooth union: shapes melt together\n  float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }\nfloat obj(vec3 p) { return smin(smin(box(p), torus(p), .3), sphere(p), .34); }\nfloat map(vec3 p) { return min(obj(p), p.y); }      // plus a floor at y = 0\n\nfloat march(vec3 ro, vec3 rd) {                    // sphere tracing\n  float t = 0.;\n  for (int i = 0; i < 64; i++) {\n    float d = obj(ro + rd * t);\n    if (d < .001) return t;                         // hit\n    t += d; if (t > 20.) break;                     // safe step = distance to the nearest surface\n  }\n  return -1.;\n}\nfloat softShadow(vec3 ro, vec3 rd) {               // the closest near-miss gives the penumbra\n  float r = 1., t = .03;\n  for (int i = 0; i < 24; i++) {\n    float h = obj(ro + rd * t); r = min(r, 10. * h / t); t += clamp(h, .03, .3);\n  }\n  return clamp(r, 0., 1.);\n}\n// shade: diffuse * softShadow * ambient occlusion (5 taps along the normal),\n// then mix in one reflected ray (32 steps) by Fresnel: pow(1. - dot(n, -rd), 5.)\n\n// JS: draw at device pixels, and shrink the canvas when frames get slow (CSS scales it back up)\nlet q = 1;                                           // quality step\nfunction fit() { const d = Math.min(2, devicePixelRatio) * q;\n  canvas.width = box.clientWidth * d; canvas.height = box.clientHeight * d; }\nif (frameMs > 25) { q *= Math.sqrt(16.7 / frameMs); fit(); }   // pixels scale with the frame time';
+
+/* ---------- surface: liquid mercury metaballs ---------- */
+var LQM_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform vec4 uB[5]; uniform vec4 uS;',
+  'out vec4 o;',
+  'float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }',
+  'float map(vec3 p) { float d = length(p - uB[0].xyz) - uB[0].w;',
+  '  for (int i = 1; i < 5; i++) d = smin(d, length(p - uB[i].xyz) - uB[i].w, .6);',
+  '  return d; }',
+  'vec3 nrm(vec3 p) { const vec2 k = vec2(1., -1.); const float h = .002;',
+  '  return normalize(k.xyy * map(p + k.xyy * h) + k.yyx * map(p + k.yyx * h) + k.yxy * map(p + k.yxy * h) + k.xxx * map(p + k.xxx * h)); }',
+  'float sbox(vec3 d, vec3 c, vec3 up, vec2 sz) {', // a soft rectangular light seen in direction c
+  '  float a = dot(d, c); if (a <= 0.) return 0.;',
+  '  vec3 u = normalize(up - c * dot(up, c)), v = cross(c, u);',
+  '  vec2 q = abs(vec2(dot(d, u), dot(d, v)) / a), e = 1. - smoothstep(sz * .72, sz, q);',
+  '  return e.x * e.y; }',
+  'vec3 env(vec3 d) {', // procedural studio: gradient sky, dark floor, softboxes
+  '  vec3 c = mix(vec3(.045, .05, .065), vec3(.2, .21, .25), smoothstep(0., .9, d.y));',
+  '  float fl = smoothstep(-1., -.02, d.y); c = mix(vec3(.012, .012, .016) + vec3(.2, .205, .23) * fl * fl * fl, c, smoothstep(-.035, .035, d.y));', // floor: bright at the horizon, black straight down
+  '  c += vec3(.45, .5, .6) * exp(-abs(d.y) * 26.) * .45;',
+  '  c += vec3(2.6, 2.5, 2.35) * sbox(d, normalize(vec3(-.5, .5, .72)), vec3(0., 1., 0.), vec2(.34, .95));',
+  '  c += vec3(1.5, 1.6, 1.8) * sbox(d, normalize(vec3(.9, .28, .3)), vec3(0., 1., 0.), vec2(.14, .85));',
+  '  c += vec3(1.1, 1.1, 1.15) * sbox(d, vec3(0., 1., 0.), vec3(1., 0., 0.), vec2(1.3, .2));',
+  '  c += vec3(.24, .86, 1.) * .5 * sbox(d, normalize(vec3(-.9, -.2, -.25)), vec3(0., 1., 0.), vec2(.55, .55));', // a cyan card
+  '  return c; }',
+  'void main() {',
+  '  vec2 uv = (gl_FragCoord.xy - .5 * uR) / uR.y;',
+  '  vec3 ro = vec3(0., 0., 5.), rd = normalize(vec3(uv, -1.6));',
+  '  vec3 col = mix(vec3(.075, .08, .1), vec3(.012, .012, .018), smoothstep(.0, .85, length(uv * vec2(.85, 1.15) - vec2(0., .06))));',
+  '  vec3 oc = ro - uS.xyz; float b = dot(oc, rd), h = b * b - dot(oc, oc) + uS.w * uS.w;', // bounding sphere: empty pixels skip the march
+  '  if (h > 0.) {',
+  '    h = sqrt(h); float t = max(-b - h, 0.), t1 = -b + h, md = 1e9, mt = t; bool hit = false;',
+  '    for (int i = 0; i < 48; i++) { float d = map(ro + rd * t); if (d < md) { md = d; mt = t; } if (d < .0015) { hit = true; break; } t += d; if (t > t1) break; }',
+  '    float px = mt / (uR.y * 1.6);', // one pixel at that depth: a near miss still gets partial cover, so edges stay smooth
+  '    float cov = hit ? 1. : 1. - smoothstep(0., px * 1.4, md);',
+  '    if (cov > 0.) {',
+  '      vec3 p = ro + rd * (hit ? t : mt), n = nrm(p), r = reflect(rd, n);',
+  '      float fr = pow(1. - max(dot(n, -rd), 0.), 5.);',
+  '      vec3 m = env(r) * mix(vec3(.74, .77, .82), vec3(1.), fr);',
+  '      float occ = clamp(.5 + .5 * map(p + n * .3) / .3, 0., 1.);', // creases between drops darken
+  '      m *= .45 + .55 * occ;',
+  '      col = mix(col, m, cov);',
+  '    }',
+  '  }',
+  '  col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14);',
+  '  o = vec4(pow(clamp(col, 0., 1.), vec3(.4545)), 1.);',
+  '}'
+].join('\n');
+demos['liquid-mercury-metaballs'] = function (st, x) {
+  st.innerHTML = '<div class="lqm" role="img" aria-label="Five chrome drops drift and melt into each other like mercury. The fifth follows the pointer."><p class="lqm-fb">WebGL2 is off here, so the drops cannot be drawn.</p></div>';
+  var host = st.firstChild;
+  var B = new Float32Array(20), S = new Float32Array(4), T = 1.5, q = 1, aim = null, cur = [1.1, .5, .3], W = 1, Hh = 1;
+  var D = [[1.15, .23, .4, .55, .31, 1.3, .52], [-1.2, .19, 2.1, .62, .27, .4, .45], [.9, .29, 4., .7, .37, 2.6, .48], [-.7, .33, 5.2, .5, .21, 3.7, .4]]; // x amp, x speed, phase, y amp, y speed, y phase, radius
+  function place(dt) {
+    for (var i = 0; i < 4; i++) {
+      var d = D[i];
+      B[i * 4] = d[0] * Math.sin(T * d[1] + d[2]); B[i * 4 + 1] = d[3] * Math.sin(T * d[4] + d[5]); B[i * 4 + 2] = .35 * Math.sin(T * .17 * (i + 1) + d[2]); B[i * 4 + 3] = d[6];
+    }
+    var t = aim || [1.05 * Math.cos(T * .33), .55 * Math.sin(T * .51), .25], k = dt == null ? 1 : 1 - Math.exp(-dt * (aim ? 7 : 2.2));
+    for (var j = 0; j < 3; j++) cur[j] += (t[j] - cur[j]) * k;
+    B[16] = cur[0]; B[17] = cur[1]; B[18] = cur[2]; B[19] = .4;
+    var cx = 0, cy = 0, cz = 0, r = 0;
+    for (i = 0; i < 5; i++) { cx += B[i * 4] / 5; cy += B[i * 4 + 1] / 5; cz += B[i * 4 + 2] / 5; }
+    for (i = 0; i < 5; i++) r = Math.max(r, Math.hypot(B[i * 4] - cx, B[i * 4 + 1] - cy, B[i * 4 + 2] - cz) + B[i * 4 + 3]);
+    S[0] = cx; S[1] = cy; S[2] = cz; S[3] = r + .25; // smooth union grows the shape by up to k / 4
+  }
+  function point(e) {
+    var r = host.getBoundingClientRect(); W = r.width; Hh = r.height;
+    var ux = (e.clientX - r.left - W / 2) / Hh, uy = -(e.clientY - r.top - Hh / 2) / Hh, s = 4.7 / 1.6; // the pointer ray hits the z = .3 plane
+    aim = [clamp(ux * s, -W / Hh * 1.45 + .4, W / Hh * 1.45 - .4), clamp(uy * s, -1.05, 1.05), .3];
+  }
+  x.on(host, 'pointermove', point); x.on(host, 'pointerdown', point);
+  x.on(host, 'pointerleave', function () { aim = null; });
+  x.on(host, 'pointercancel', function () { aim = null; });
+  x.on(host, 'pointerup', function (e) { if (e.pointerType !== 'mouse') aim = null; });
+  var still = false;
+  place();
+  adv1Gl(x, host, {
+    cls: 'lqm',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, LQM_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform4fv(p.U.uB, B); gl.uniform4fv(p.U.uS, S);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      if (!RM) T += dt;
+      var b = cur[0] + cur[1]; place(dt);
+      if (!RM) return true;
+      var ch = Math.abs(cur[0] + cur[1] - b) > 1e-4 || !still; still = true; return ch; // reduced motion: only the pointer drop moves
+    }
+  });
+};
+CODE['liquid-mercury-metaballs'] = '// WebGL2. Five spheres joined with a smooth union, ray marched, shaded by reflection only.\nuniform vec4 uB[5];                                  // xyz centre, w radius (animated in JS)\nfloat smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }\nfloat map(vec3 p) {\n  float d = length(p - uB[0].xyz) - uB[0].w;\n  for (int i = 1; i < 5; i++) d = smin(d, length(p - uB[i].xyz) - uB[i].w, .6);\n  return d;\n}\nvec3 env(vec3 d) {                                   // a fake photo studio\n  vec3 c = mix(floorDark, skyGrey, smoothstep(-.03, .03, d.y));\n  c += 2.5 * softbox(d, normalize(vec3(-.5, .5, .72)));   // big key light\n  c += 1.6 * softbox(d, normalize(vec3(.9, .28, .3)));    // thin strip light\n  return c;\n}\nvoid main() {\n  // skip the march when the ray misses a sphere that holds every drop (uS)\n  float t = march(ro, rd, 48);                       // 48 steps\n  vec3 n = normal(ro + rd * t);\n  float fresnel = pow(1. - dot(n, -rd), 5.);\n  vec3 col = env(reflect(rd, n)) * mix(vec3(.75), vec3(1.), fresnel);\n}\n// JS: the cursor drop eases toward the pointer ray where it crosses z = .3\ncursor.x += (target.x - cursor.x) * (1 - Math.exp(-dt * 7));';
+
+/* ---------- surface: refractive glass sphere ---------- */
+var RGLS_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT; uniform vec3 uS;',
+  'out vec4 o;',
+  'const float ZP = -1.7;', // the pattern lies on the plane z = -1.7, the ball moves in z = 0
+  'const vec3 LD = vec3(-.2297, .3215, .9186);',
+  'vec3 pal(float i) { i = mod(i, 4.); return i < 1. ? vec3(.78, 1., .18) : i < 2. ? vec3(.24, .88, 1.) : i < 3. ? vec3(.6, .48, 1.) : vec3(1., .31, .64); }',
+  'vec3 pat(vec2 q, float w) {',
+  '  vec3 c = mix(vec3(.05, .05, .07), vec3(.02, .02, .03), clamp(length(q) * .35, 0., 1.));',
+  '  float s = (q.x + q.y) * .7071 * 1.7 + uT * .22, f = fract(s);', // diagonal stripes that slide
+  '  float band = smoothstep(-w, w, f - .06) - smoothstep(-w, w, f - .42);',
+  '  c = mix(c, pal(floor(s)) * .44, band * .9);',
+  '  vec2 g = abs(fract(q * 2.5 + .5) - .5) / 2.5;', // faint grid
+  '  float ln = (1. - smoothstep(.003, .003 + w, min(g.x, g.y))) * .22;',
+  '  vec2 dq = (fract(q * 2.5 + .5) - .5) / 2.5;', // a white dot on every crossing
+  '  ln = max(ln, 1. - smoothstep(.03, .03 + w, length(dq)));',
+  '  return c + vec3(.86, .87, .92) * ln * .6; }',
+  'vec3 lit(vec2 q, float w) {', // shadow of the ball on the pattern, with the bright focus it makes
+  '  vec2 sc = uS.xy - LD.xy * (-ZP) / LD.z; float d = length(q - sc) / uS.z;',
+  '  vec3 c = pat(q, w) * (1. - .45 * smoothstep(1.25, .45, d));',
+  '  return c + vec3(1., .96, .88) * (.42 * exp(-d * d * 16.) + .07 * exp(-d * d * 2.5)); }',
+  'vec3 studio(vec3 d) { return mix(vec3(.03, .03, .04), vec3(.35, .37, .43), smoothstep(-.2, .8, d.y)) + vec3(2.2) * smoothstep(.93, .98, dot(d, normalize(vec3(-.45, .6, .66)))); }',
+  'void main() {',
+  '  vec2 uv = (gl_FragCoord.xy - .5 * uR) / uR.y;',
+  '  vec3 ro = vec3(0., 0., 4.), rd = normalize(vec3(uv, -2.)), C = vec3(uS.xy, 0.);',
+  '  float tb = (ZP - ro.z) / rd.z, w = tb / (2. * uR.y) * 1.2;', // w: one pixel on the pattern plane
+  '  vec3 col = lit((ro + rd * tb).xy, w);',
+  '  vec3 oc = ro - C; float b = dot(oc, rd), dd = sqrt(max(dot(oc, oc) - b * b, 0.)), r = uS.z;',
+  '  float cov = clamp((r - dd) / (-b / (2. * uR.y)) + .5, 0., 1.);', // 1 px soft edge
+  '  {', // no branch: fwidth stays valid inside the ball
+  '    float h = sqrt(max(b * b - dot(oc, oc) + r * r, 0.));',
+  '    vec3 p = ro + rd * (-b - h), n = normalize(p - C);',
+  '    vec3 rc;',
+  '    for (int k = 0; k < 3; k++) {', // R, G and B bend by slightly different amounts: dispersion
+  '      float ior = 1.5 + .02 * float(k);',
+  '      vec3 d1 = refract(rd, n, 1. / ior);',
+  '      vec3 p2 = p + d1 * (-2. * dot(p - C, d1)), n2 = normalize(p2 - C);', // exit point on the far side
+  '      vec3 d2 = refract(d1, -n2, ior); if (dot(d2, d2) < .5) d2 = reflect(d1, -n2);',
+  '      vec2 q = p2.xy + d2.xy * (ZP - p2.z) / min(d2.z, -.05);',
+  '      rc[k] = lit(q, max(w, length(fwidth(q)) * .8))[k];',
+  '    }',
+  '    float c = max(dot(n, -rd), 0.), F = .04 + .96 * pow(1. - c, 5.);',
+  '    vec3 rf = reflect(rd, n);',
+  '    vec3 g = rc * vec3(.95, .97, 1.) * (1. - F) + studio(rf) * F;',
+  '    g += vec3(1.4) * pow(max(dot(rf, normalize(vec3(-.45, .6, .66))), 0.), 180.);',
+  '    g += vec3(.75, .88, 1.) * smoothstep(.88, 1., 1. - c) * .16;', // thin bright rim
+  '    col = mix(col, g, cov);',
+  '  }',
+  '  col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14);',
+  '  o = vec4(pow(clamp(col, 0., 1.), vec3(.4545)), 1.);',
+  '}'
+].join('\n');
+demos['refractive-glass-sphere'] = function (st, x) {
+  st.innerHTML = '<div class="rgls" role="img" aria-label="A clear glass ball floats over sliding stripes and bends, flips and colour-fringes them. It follows the pointer."><p class="rgls-fb">WebGL2 is off here, so the glass cannot be drawn.</p></div>';
+  var host = st.firstChild;
+  var T = 2, aim = null, P = [0, 0], A = 1.33, R = .44, still = false, first = true;
+  function room() { return [Math.max(0, A - R - .06), Math.max(0, 1 - R - .06)]; } // the ball stays whole inside the tile
+  function idle() { var m = room(); return [Math.sin(T * .45) * m[0] * .62, Math.sin(T * .9) * m[1] * .55]; } // figure eight
+  function point(e) {
+    var r = host.getBoundingClientRect(), m = room(); A = r.width / r.height * .5 * 2;
+    aim = [clamp((e.clientX - r.left - r.width / 2) / r.height * 2, -m[0], m[0]), clamp(-(e.clientY - r.top - r.height / 2) / r.height * 2, -m[1], m[1])];
+  }
+  x.on(host, 'pointermove', point); x.on(host, 'pointerdown', point);
+  x.on(host, 'pointerleave', function () { aim = null; });
+  x.on(host, 'pointercancel', function () { aim = null; });
+  x.on(host, 'pointerup', function (e) { if (e.pointerType !== 'mouse') aim = null; });
+  adv1Gl(x, host, {
+    cls: 'rgls',
+    size: function (w, h) { var d = Math.min(1.5, window.devicePixelRatio || 1); A = w / h; return [w * d, h * d]; }, // cheap: full resolution
+    build: function (gl) { return { p: adv1Prog(gl, RGLS_FS) }; },
+    setup: function (gl, Pg) {
+      var p = Pg.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform3f(p.U.uS, P[0], P[1], R);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      if (!RM) T += dt;
+      var t = aim || (RM ? [room()[0] * .35, .08] : idle()), k = first ? 1 : 1 - Math.exp(-dt * (aim ? 8 : 2.5)); first = false;
+      var ox = P[0], oy = P[1]; P[0] += (t[0] - P[0]) * k; P[1] += (t[1] - P[1]) * k;
+      if (!RM) return true;
+      var ch = Math.abs(P[0] - ox) + Math.abs(P[1] - oy) > 1e-5 || !still; still = true; return ch;
+    }
+  });
+};
+CODE['refractive-glass-sphere'] = '// WebGL2, one pass, no marching: an exact ray-sphere hit, then two refractions.\nvec3 glass(vec3 rd, vec3 p, vec3 n, vec3 C) {      // p: entry point, n: its normal\n  vec3 col;\n  for (int k = 0; k < 3; k++) {\n    float ior = 1.50 + .02 * float(k);             // R 1.50, G 1.52, B 1.54: dispersion\n    vec3 d1 = refract(rd, n, 1. / ior);            // into the glass\n    vec3 p2 = p + d1 * (-2. * dot(p - C, d1));     // out the far side\n    vec3 d2 = refract(d1, -normalize(p2 - C), ior);\n    vec2 q = p2.xy + d2.xy * (PLANE_Z - p2.z) / d2.z;   // where it lands on the pattern\n    col[k] = pattern(q)[k];                        // the image comes out flipped\n  }\n  float F = .04 + .96 * pow(1. - dot(n, -rd), 5.); // Fresnel: edges reflect more\n  return mix(col, studio(reflect(rd, n)), F);\n}\n// JS: the ball eases toward the pointer, idle it traces a figure eight\nball.x += (aim.x - ball.x) * (1 - Math.exp(-dt * 8));';
+
+
+/* ===== advanced 2: reflective floor ===== */
+demos['reflective-floor'] = function (st, x) {
+  var REF = !!(window.CSS && CSS.supports && (CSS.supports('-webkit-box-reflect', 'below 0px') || CSS.supports('box-reflect', 'below 0px')));
+  var faces = ['ft', 'rt', 'bk', 'lf'].map(function (f) { return '<i class="rfl-f rfl-' + f + '"></i>'; }).join('');
+  var row = '<div class="rfl-pv"><div class="rfl-cube">' + faces + '</div></div><div class="rfl-t"><small>Series 01</small><b>Gloss</b></div>';
+  st.innerHTML = '<div class="rfl' + (REF ? '' : ' rfl-nobr') + '"><i class="rfl-glow"></i><div class="rfl-floor"></div>' +
+    '<div class="rfl-row">' + row + '</div>' + (REF ? '' : '<div class="rfl-ref" aria-hidden="true"><div class="rfl-row">' + row + '</div></div>') +
+    '<i class="rfl-glaze"></i><i class="rfl-hz"></i></div>';
+  var root = st.firstChild, IDLE = RM ? 0 : 26;   // idle turn in deg/s
+  var Y = { p: -34, v: IDLE, t: 0 }, hov = false, anchor = 0, last = 0, shown = '';
+  x.pointer(root, {
+    move: function (px, py, e, r) {
+      var nx = px / r.width - .5;
+      if (!hov) { hov = true; anchor = Y.p - nx * 200; }   // keep the angle where the pointer came in, so nothing jumps
+      Y.t = anchor + nx * 200;
+    },
+    leave: function () { hov = false; }
+  });
+  x.loop(function (t) {
+    var dt = clamp((t - last) / 1000, 0, .033); last = t;
+    if (hov) { Y.v += (-90 * (Y.p - Y.t) - 17 * Y.v) * dt; }   // follow the pointer with a soft spring
+    else Y.v += (IDLE - Y.v) * (1 - Math.exp(-dt * 1.6));   // let go: ease back to the idle turn
+    Y.p += Y.v * dt;
+    var s = Y.p.toFixed(2) + 'deg';
+    if (s !== shown) { shown = s; root.style.setProperty('--yaw', s); }
+  });
+};
+CODE['reflective-floor'] = [
+  '/* HTML: <div class="row"><div class="pv"><div class="cube">4 faces</div></div><b>Gloss</b></div> */',
+  '.row { display: flex; align-items: flex-end;',
+  '  -webkit-box-reflect: below 1px linear-gradient(transparent 35%, #0008); }',
+  '.pv { perspective: 400px; perspective-origin: 50% 100%; } /* eye on the floor: the cube\'s base stays on the line */',
+  '.cube { transform-style: preserve-3d; transform: translateZ(-50px) rotateY(var(--yaw)); }',
+  '.floor-glaze { position: absolute; top: 64%; bottom: 0; left: 0; right: 0;',
+  '  backdrop-filter: blur(1.4px); } /* softens the mirror image */',
+  '',
+  '/* no box-reflect (Firefox): a flipped copy under the floor line */',
+  '@supports not (-webkit-box-reflect: below 0) {',
+  '  .mirror { transform: scaleY(-1); filter: blur(2px);',
+  '    mask: linear-gradient(#0008, transparent 46%); }',
+  '}',
+  '',
+  '// pointer x turns it, idle keeps a slow turn',
+  'scene.onpointermove = e => { const r = scene.getBoundingClientRect();',
+  '  target = anchor + ((e.clientX - r.left) / r.width - .5) * 200; };',
+  'root.style.setProperty("--yaw", yaw + "deg");'
+].join('\n');
+
+
+/* ---------- advanced 3: shared WebGL2 lifecycle ----------
+   One full-screen triangle and one fragment shader. The context is made on the first visible frame and released
+   (canvas removed, context lost on purpose) after 3 s off screen, so tiles far down the page hold no GPU context. */
+function adv3Gl(x, host, o) {
+  var S = { gl: null, cv: null, U: {}, W: 0, H: 0, dpr: 1, dead: false, away: 0, lost: 0, failed: false };
+  var VS = '#version 300 es\nvoid main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2. - 1., 0., 1.); }';
+  function fail() {
+    S.failed = true; release();
+    if (!host.querySelector('.' + o.pre + '-fb')) host.appendChild(el('<div class="' + o.pre + '-fb">WebGL2 is off here, so this tile shows a still stand-in.</div>'));
+  }
+  function size() {
+    if (!S.gl) return;
+    var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    S.dpr = Math.min(o.dpr || 1.5, window.devicePixelRatio || 1);
+    var cw = Math.round(w * S.dpr), ch = Math.round(h * S.dpr);
+    if (S.cv.width !== cw || S.cv.height !== ch) { S.cv.width = cw; S.cv.height = ch; }
+    S.W = w; S.H = h; S.gl.viewport(0, 0, cw, ch);
+  }
+  function release() {
+    glbGive(host); if (!S.gl) return;
+    var gl = S.gl, cv = S.cv, ext = gl.getExtension('WEBGL_lose_context');
+    S.gl = null; S.cv = null; cv._bye = true; cv.remove();
+    if (ext) ext.loseContext();
+  }
+  function build() {
+    if (!glbTake(host, release)) return;
+    var cv = document.createElement('canvas'), gl = null;
+    cv.setAttribute('aria-hidden', 'true');
+    try { gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) { fail(); return; }
+    function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, o.fs), pr = gl.createProgram();
+    if (!vs || !fs) { S.gl = gl; S.cv = cv; fail(); return; }
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { S.gl = gl; S.cv = cv; fail(); return; }
+    gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
+    S.U = {}; o.uni.forEach(function (n) { S.U[n] = gl.getUniformLocation(pr, n); });
+    cv.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault(); if (cv._bye) return;
+      if (S.cv === cv) { S.gl = null; S.cv = null; cv.remove(); glbGive(host); }
+      if (++S.lost > 3) fail();   // lost again and again: stop trying
+    });
+    host.insertBefore(cv, host.firstChild);
+    S.gl = gl; S.cv = cv; size();
+  }
+  S.ready = function () { if (S.dead || S.failed) return false; if (!S.gl) build(); return !!S.gl; };
+  S.draw = function () { S.gl.drawArrays(S.gl.TRIANGLES, 0, 3); };
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
+  x.timer(function () { if (x.vis) S.away = 0; else if (++S.away >= 1) release(); }, 1000);
+  x.offs.push(function () { S.dead = true; release(); });
+  return S;
+}
+function adv3Ease(k, dt) { return 1 - Math.pow(1 - k, dt * 60); } // a per-frame lerp factor at 60 fps, the same at any frame rate
+
+/* ---------- paper cutout parallax ---------- */
+var pcpN = 0;
+demos['paper-cutout-parallax'] = function (st, x) {
+  var id = 'pcpG' + (++pcpN), rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(7);
+  // far to near: depth, base line, amplitude, colour, trees
+  var L = [
+    { d: .16, y: 455, a: 55, c: '#c0739f', k: '#8a4f8c', t: 0 },
+    { d: .3, y: 505, a: 60, c: '#9556a0', k: '#673a85', t: 0 },
+    { d: .46, y: 560, a: 52, c: '#6d4196', k: '#472a72', t: 8 },
+    { d: .64, y: 620, a: 46, c: '#4b2f82', k: '#2f1e5c', t: 0 },
+    { d: .82, y: 672, a: 42, c: '#302163', k: '#1c1442', t: 6 },
+    { d: 1, y: 735, a: 34, c: '#1a1340', k: '#0d0a24', t: 0 }
+  ];
+  function hill(l) {
+    var f = [.004 + rnd() * .003, .011 + rnd() * .006, .027 + rnd() * .01], p = [rnd() * 6.3, rnd() * 6.3, rnd() * 6.3];
+    function y(xx) { return l.y + l.a * (Math.sin(xx * f[0] + p[0]) * .62 + Math.sin(xx * f[1] + p[1]) * .28 + Math.sin(xx * f[2] + p[2]) * .1); }
+    var top = '', xx;
+    for (xx = -140; xx <= 1340; xx += 16) top += (xx === -140 ? 'M' : 'L') + xx + ' ' + y(xx).toFixed(1);
+    var d = top + 'L1340 900L-140 900Z';
+    for (var i = 0; i < l.t; i++) { // pines standing on the ridge
+      var tx = 60 + (1080 / l.t) * (i + rnd() * .8), ty = y(tx) + 6, h = 52 + rnd() * 60 * l.d, w = h * .3;
+      d += 'M' + (tx - w).toFixed(1) + ' ' + ty.toFixed(1) + 'L' + tx.toFixed(1) + ' ' + (ty - h).toFixed(1) + 'L' + (tx + w).toFixed(1) + ' ' + ty.toFixed(1) + 'Z';
+      d += 'M' + (tx - w * .78).toFixed(1) + ' ' + (ty - h * .38).toFixed(1) + 'L' + tx.toFixed(1) + ' ' + (ty - h * 1.12).toFixed(1) + 'L' + (tx + w * .78).toFixed(1) + ' ' + (ty - h * .38).toFixed(1) + 'Z';
+    }
+    var gid = id + 'h' + Math.round(l.y); // paper lit from above: lighter at the ridge, darker lower down
+    return '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + (l.y - l.a) + '" x2="0" y2="' + (l.y + l.a + 150) + '"><stop offset="0" stop-color="' + l.c + '"/><stop offset="1" stop-color="' + l.k + '"/></linearGradient>' +
+      '<path d="' + d + '" fill="url(#' + gid + ')"/><path d="' + top + '" fill="none" stroke="rgba(255,222,236,.24)" stroke-width="2"/>';
+  }
+  function svg(inner) { return '<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + inner + '</svg>'; }
+  var cloud = function (cx, cy, s) { return '<path fill="#7a4f8c" d="M' + (cx - 70 * s) + ' ' + cy + 'a' + 30 * s + ' ' + 30 * s + ' 0 0 1 ' + 38 * s + ' -' + 26 * s + 'a' + 40 * s + ' ' + 40 * s + ' 0 0 1 ' + 72 * s + ' -' + 6 * s + 'a' + 28 * s + ' ' + 28 * s + ' 0 0 1 ' + 30 * s + ' ' + 32 * s + 'z"/>'; };
+  var html = '<div class="pcp" role="img" aria-label="Paper cutout landscape. Move the pointer and the layers shift by depth.">' +
+    '<div class="pcp-sky"><svg aria-hidden="true"><filter id="' + id + '"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .85  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#' + id + ')"/></svg></div>' +
+    '<div class="pcp-l pcp-sun" data-d=".05">' + svg('<defs><radialGradient id="' + id + 's"><stop offset="0" stop-color="#ffc58f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/></radialGradient></defs><circle cx="790" cy="400" r="240" fill="url(#' + id + 's)"/><circle cx="790" cy="400" r="86" fill="#ffc690"/>') + '</div>' +
+    '<div class="pcp-l pcp-cl" data-d=".1">' + svg(cloud(330, 300, 1.2) + cloud(960, 250, .9) + cloud(640, 340, .7)) + '</div>';
+  L.forEach(function (l) { html += '<div class="pcp-l" data-d="' + l.d + '">' + svg(hill(l)) + '</div>'; });
+  st.innerHTML = html + '<div class="pcp-frame"></div><span class="pcp-tag">6 LAYERS</span></div>';
+  var root = st.firstChild, lays = [].slice.call(root.querySelectorAll('.pcp-l')), ds = lays.map(function (n) { return +n.getAttribute('data-d'); });
+  var cur = { x: 0, y: 0 }, tgt = { x: 0, y: 0 }, over = false, last = 0, W = 1, H = 1, amp = RM ? .4 : 1;
+  function dims() { W = root.clientWidth || 1; H = root.clientHeight || 1; }
+  dims(); if ('ResizeObserver' in window) { var ro = new ResizeObserver(dims); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  x.pointer(root, {
+    move: function (px, py, e, r) { over = true; tgt.x = clamp(px / r.width * 2 - 1, -1, 1); tgt.y = clamp(py / r.height * 2 - 1, -1, 1); },
+    leave: function () { over = false; }
+  });
+  function paint() {
+    var mx = W * .13 * amp, my = H * .055 * amp; // stays inside the overscan (15% sideways, 7% up and down)
+    for (var i = 0; i < lays.length; i++) lays[i].style.transform = 'translate3d(' + (-cur.x * mx * ds[i]).toFixed(2) + 'px,' + (-cur.y * my * ds[i]).toFixed(2) + 'px,0)';
+  }
+  x.loop(function (t) {
+    var dt = clamp((t - last) / 1000, 0, .05); last = t;
+    if (!over) { if (RM) { tgt.x = 0; tgt.y = 0; } else { tgt.x = Math.sin(t / 2600) * .7; tgt.y = Math.sin(t / 3700) * .35; } }
+    var k = adv3Ease(.08, dt), dx = tgt.x - cur.x, dy = tgt.y - cur.y;
+    if (Math.abs(dx) + Math.abs(dy) < 1e-4) return;
+    cur.x += dx * k; cur.y += dy * k; paint();
+  });
+  paint();
+};
+CODE['paper-cutout-parallax'] = '<!-- each layer: an oversized box with one SVG hill path -->\n<div class="scene">\n  <div class="layer" data-d=".16"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">\n    <path d="M-140 455 L... L1340 900 L-140 900Z" fill="#6a4688"/></svg></div>\n  <!-- ... five more, darker and nearer ... -->\n</div>\n\n.layer { position: absolute; inset: -7% -15%; will-change: transform; }\n/* each cut casts a soft shadow on the layer behind it */\n.layer svg { filter: drop-shadow(0 -4px 10px rgba(5, 2, 16, .8)); }\n\n// JS: near layers move most; only transforms change per frame\nconst layers = [...document.querySelectorAll(".layer")];\nconst cur = { x: 0, y: 0 }, tgt = { x: 0, y: 0 };\nscene.addEventListener("pointermove", e => {\n  const r = scene.getBoundingClientRect();\n  tgt.x = (e.clientX - r.left) / r.width * 2 - 1;\n  tgt.y = (e.clientY - r.top) / r.height * 2 - 1;\n});\n(function frame() {\n  cur.x += (tgt.x - cur.x) * 0.08; cur.y += (tgt.y - cur.y) * 0.08;\n  for (const l of layers) {\n    const d = +l.dataset.d;\n    l.style.transform = `translate3d(${-cur.x * 46 * d}px, ${-cur.y * 14 * d}px, 0)`; // 46px: about 13% of the width\n  }\n  requestAnimationFrame(frame);\n})();';
+
+/* ---------- infinite tunnel ---------- */
+var TNL_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uRes, uOff; uniform float uT;',
+  'out vec4 o;',
+  'vec3 neon(float i) { float k = mod(i, 3.); return k < 1. ? vec3(1., .31, .64) : k < 2. ? vec3(.24, .88, 1.) : vec3(1., .82, .23); }',
+  'void main() {',
+  '  vec2 p = (gl_FragCoord.xy - .5 * uRes) / uRes.y;',
+  '  float r0 = length(p);',
+  // bend: every ring stays a circle; a ring of radius rho has its centre at uOff * (1 - rho / R), so deeper (smaller)
+  // rings sit nearer the pointer. Solving |p - c(rho)| = rho for rho is one quadratic: no loop, no fold while |uOff| < R.
+  '  const float R = .85;',
+  '  vec2 A = p - uOff, Bv = uOff / R; float ab = dot(A, Bv), k = 1. - dot(Bv, Bv);',
+  '  float rho = (ab + sqrt(max(ab * ab + k * dot(A, A), 0.))) / k;',
+  '  if (rho < R) p = A + Bv * rho;',
+  '  float r = max(length(p), 1e-3), px = 1. / uRes.y;',
+  '  float u = atan(p.y, p.x) / 6.2831853 * 16.;',
+  '  float z = .45 / r + uT, zr = z * 3.;',
+  '  float fu = 16. * px / (6.2831853 * r), fz = 1.35 * px / (r * r);', // analytic pixel widths: no seam where atan wraps
+  '  float gu = .5 - abs(fract(u) - .5), gz = .5 - abs(fract(zr) - .5);',
+  '  float seam = max(1. - smoothstep(0., fu * 1.5 + .03, gu), 1. - smoothstep(0., fz * 1.5 + .04, gz));',
+  '  float ri = floor(z + .5), rd = abs(fract(z + .5) - .5);',
+  '  vec3 c = neon(ri);',
+  '  float ring = 1. - smoothstep(0., max(fz * .7, .018), rd), halo = exp(-rd * 9.);',
+  '  float rib = sin(fract(zr) * 3.14159);',
+  '  float side = .65 + .35 * sin(floor(u) * 2.4 + mod(floor(zr), 45.) * 1.3);',
+  '  vec3 panel = vec3(.1, .085, .2) * (.3 + .9 * rib) * side + c * halo * .5 * (.4 + .6 * rib);',
+  '  vec3 col = panel * (1. - seam) + c * seam * (.22 + .8 * halo) + c * ring * 2.6;',
+  '  float d4 = (.5 - abs(fract(u / 4. + .5) - .5)) * 4.;', // four rails of running lights
+  '  float rail = 1. - smoothstep(0., fu * 2. + .05, d4);',
+  '  float dash = smoothstep(.36, .3, abs(fract(z * 2. - uT * 1.6) - .5)) * (1. - smoothstep(.0, .5, fz * 6.));',
+  '  col += vec3(.75, .88, 1.) * rail * dash * 1.4;',
+  '  float fog = smoothstep(.02, .5, r); fog = pow(fog, 1.5);',
+  '  col *= fog;',
+  '  col += neon(floor(uT + .5) + 1.) * .06 * smoothstep(.2, .0, r);',
+  '  col *= 1. - .3 * smoothstep(.55, 1.1, r0);',
+  '  col = col / (1. + col * .45);',
+  '  o = vec4(pow(col, vec3(.85)), 1.);',
+  '}'
+].join('\n');
+demos['infinite-tunnel'] = function (st, x) {
+  st.innerHTML = '<div class="tnl" role="img" aria-label="An endless glowing tunnel. Move the pointer to bend it."></div>';
+  var root = st.firstChild, G = adv3Gl(x, root, { pre: 'tnl', fs: TNL_FS, uni: ['uRes', 'uOff', 'uT'], dpr: 1.5 });
+  var tgt = { x: 0, y: 0 }, cur = RM ? { x: .35, y: -.2 } : { x: 0, y: 0 }, over = false, last = 0, T = 3.1; // reduced motion: start on the still pose, no drift in
+  x.pointer(root, {
+    move: function (px, py, e, r) { over = true; tgt.x = clamp(px / r.width * 2 - 1, -1, 1); tgt.y = clamp(py / r.height * 2 - 1, -1, 1); },
+    leave: function () { over = false; }
+  });
+  x.loop(function (t) {
+    var dt = clamp((t - last) / 1000, 0, .05); last = t;
+    if (!G.ready() || !G.W) return;
+    if (!over) { if (RM) { tgt.x = .35; tgt.y = -.2; } else { tgt.x = Math.sin(t / 2900) * .55; tgt.y = Math.sin(t / 2100 + 1) * .35; } }
+    var k = adv3Ease(.06, dt); cur.x += (tgt.x - cur.x) * k; cur.y += (tgt.y - cur.y) * k;
+    if (!RM) T = (T + dt * 1.25) % 15; // every pattern repeats at 15, so the wrap is seamless and floats stay exact
+    var gl = G.gl, asp = G.W / G.H;
+    gl.uniform2f(G.U.uRes, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.uniform2f(G.U.uOff, cur.x * .27 * Math.min(asp, 1.6), -cur.y * .27); // shader y points up
+    gl.uniform1f(G.U.uT, T);
+    G.draw();
+  });
+};
+CODE['infinite-tunnel'] = '// one fragment shader pass: polar mapping turns the screen into a tube\nuniform vec2 uRes, uOff;   // uOff: where the far end bends to (the pointer)\nuniform float uT;          // time = how far down the tube we are\nout vec4 outColor;\nvec3 neon(float i) { float k = mod(i, 3.); return k < 1. ? vec3(1., .31, .64) : k < 2. ? vec3(.24, .88, 1.) : vec3(1., .82, .23); }\n\nvoid main() {\n  vec2 p = (gl_FragCoord.xy - .5 * uRes) / uRes.y;\n  // bend: a ring of radius rho is centred at uOff * (1 - rho / R): deeper rings sit nearer the pointer.\n  // |p - c(rho)| = rho is one quadratic in rho, so each ring stays a circle.\n  const float R = .85;\n  vec2 A = p - uOff, B = uOff / R; float ab = dot(A, B), k = 1. - dot(B, B);\n  float rho = (ab + sqrt(ab * ab + k * dot(A, A))) / k;\n  if (rho < R) p = A + B * rho;\n  float r = length(p);\n  float u = atan(p.y, p.x) / 6.2831853 * 16.; // around the wall\n  float z = .45 / r + uT;                     // down the tunnel\n  float seams = smoothstep(.45, .5, abs(fract(u) - .5));\n  float ring  = smoothstep(.02, 0., abs(fract(z + .5) - .5));\n  vec3 c = neon(floor(z + .5));                // each ring its own colour\n  vec3 col = vec3(.05, .045, .09) + c * (seams * .35 + ring * 2.);\n  col *= pow(smoothstep(.02, .5, r), 1.5);   // fog to black at the centre\n  outColor = vec4(col, 1.);\n}';
+
+/* ---------- starfield warp ---------- */
+demos['starfield-warp'] = function (st, x) {
+  st.innerHTML = '<div class="sfw" role="img" aria-label="Starfield. Press and hold to jump to warp speed."><div class="sfw-flash"></div><span class="sfw-hud">WARP <span class="sfw-bar"><i></i></span><span class="sfw-n">0.0</span></span></div>';
+  var root = st.firstChild, flash = $('.sfw-flash', root), bar = $('.sfw-bar i', root), num = $('.sfw-n', root);
+  var N = 600, S = new Float32Array(N * 3), Z0 = 1000, held = false, used = false, last = 0, cycle = 0, warp = 0, z = 0, lastN = '';
+  var steer = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  function seed(i, far) { S[i * 3] = (Math.random() * 2 - 1) * 900; S[i * 3 + 1] = (Math.random() * 2 - 1) * 900; S[i * 3 + 2] = far ? Z0 * (.75 + Math.random() * .25) : 4 + Math.random() * Z0; }
+  for (var i = 0; i < N; i++) seed(i, false);
+  var cv = x.canvas(root, function () { first = true; });
+  root.insertBefore(cv.c, root.firstChild);
+  var first = true, cols = ['rgba(150,170,230,', 'rgba(205,220,255,', 'rgba(255,255,255,'];
+  function down(e) { if (e.button > 0) return; held = true; used = true; try { root.setPointerCapture(e.pointerId); } catch (err) {} }
+  function up() { held = false; }
+  x.on(root, 'pointerdown', down); x.on(root, 'pointerup', up); x.on(root, 'pointercancel', up); x.on(root, 'lostpointercapture', up);
+  x.on(root, 'contextmenu', function (e) { e.preventDefault(); });
+  x.on(root, 'pointermove', function (e) { var r = root.getBoundingClientRect(); aim.x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); aim.y = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); });
+  x.on(root, 'pointerleave', function () { if (!held) { aim.x = 0; aim.y = 0; } });
+  x.loop(function (t) {
+    var dt = clamp((t - last) / 1000, 0, .05); last = t;
+    var g = cv.g, w = cv.w, h = cv.h; if (!w) return;
+    cycle += dt;
+    var want = held ? 1 : (!used && !RM && cycle % 6 > 3.6 && cycle % 6 < 5.2) ? 1 : 0; // idle demo: a short jump every 6 s
+    warp += (want - warp) * adv3Ease(want > warp ? .035 : .06, dt);
+    var k = adv3Ease(.05, dt); steer.x += (aim.x - steer.x) * k; steer.y += (aim.y - steer.y) * k;
+    var e = warp * warp * (3 - 2 * warp), speed = RM ? 0 : (85 + 2400 * e) * dt, cx = w / 2 + steer.x * w * .12, cy = h / 2 + steer.y * h * .12, f = Math.min(w, h) * .9;
+    if (RM && !first && Math.abs(want - warp) < .002) return; // reduced motion: still frames only
+    first = false;
+    // a translucent clear leaves the trails; at warp it fades slower, so streaks grow longer
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = 'rgba(4,4,10,' + (RM ? 1 : .55 - .3 * e).toFixed(3) + ')'; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    var paths = [new Path2D(), new Path2D(), new Path2D()], streak = RM ? 260 * e + 2 : speed + 2;
+    for (var i = 0; i < N; i++) {
+      var o = i * 3, sz = S[o + 2], nz = sz - speed;
+      if (nz < 2) { seed(i, true); continue; }
+      var x1 = cx + S[o] / nz * f, y1 = cy + S[o + 1] / nz * f;
+      if (x1 < -50 || x1 > w + 50 || y1 < -50 || y1 > h + 50) { seed(i, true); continue; }
+      var pz = nz + streak, x0 = cx + S[o] / pz * f, y0 = cy + S[o + 1] / pz * f;
+      S[o + 2] = nz;
+      var b = nz < Z0 * .22 ? 2 : nz < Z0 * .55 ? 1 : 0;
+      if (x1 - x0 < .4 && x1 - x0 > -.4 && y1 - y0 < .4 && y1 - y0 > -.4) x0 -= .5;
+      paths[b].moveTo(x0, y0); paths[b].lineTo(x1, y1);
+    }
+    for (b = 0; b < 3; b++) { g.strokeStyle = cols[b] + (.35 + b * .3).toFixed(2) + ')'; g.lineWidth = .7 + b * .6 + e * b * .5; g.stroke(paths[b]); }
+    flash.style.opacity = (e * .9).toFixed(3); flash.style.setProperty('--cx', (cx / w * 100).toFixed(1) + '%'); flash.style.setProperty('--cy', (cy / h * 100).toFixed(1) + '%');
+    bar.style.setProperty('--w', e.toFixed(3));
+    var label = (e * 9.9).toFixed(1); if (label !== lastN) { num.textContent = label; lastN = label; }
+  });
+};
+CODE['starfield-warp'] = '// 600 stars in one Float32Array: x, y, z. Canvas 2D, one path per brightness.\nconst N = 600, S = new Float32Array(N * 3);\nlet warp = 0, held = false;\nscene.onpointerdown = () => held = true;\nscene.onpointerup = scene.onpointercancel = () => held = false;\n\nfunction frame() {\n  warp += ((held ? 1 : 0) - warp) * 0.05;           // ease in and out of the jump\n  const speed = 1 + 40 * warp * warp;\n  g.globalCompositeOperation = "source-over";\n  g.fillStyle = `rgba(4,4,10,${0.55 - 0.3 * warp})`; // translucent clear = trails\n  g.fillRect(0, 0, w, h);\n  g.globalCompositeOperation = "lighter";\n  const paths = [new Path2D(), new Path2D(), new Path2D()];\n  for (let i = 0; i < N; i++) {\n    const o = i * 3, z = (S[o + 2] -= speed);\n    if (z < 2) { reset(i); continue; }\n    const zp = z + speed + 2;                          // where it was a moment ago\n    const b = z < 220 ? 2 : z < 550 ? 1 : 0;\n    paths[b].moveTo(w / 2 + S[o] / zp * f, h / 2 + S[o + 1] / zp * f);\n    paths[b].lineTo(w / 2 + S[o] / z * f,  h / 2 + S[o + 1] / z * f);\n  }\n  paths.forEach((p, b) => { g.strokeStyle = COLS[b]; g.lineWidth = 0.7 + b * 0.6; g.stroke(p); });\n  requestAnimationFrame(frame);\n}';
+
+
+/* ===== advanced 4: scroll fly-through, point cloud morph, isometric voxel wave ===== */
+/* A WebGL2 context that only lives while its tile is near the screen. It is made when the tile comes within 300 px and
+   released (WEBGL_lose_context) 1.2 s after it leaves, so a page with many GL tiles stays under the browser's cap on live
+   contexts. All demo state lives outside make(), so a rebuilt context carries on where the last one stopped. */
+function adv4Gl(x, box, attrs, make, fail) {
+  var cur = null, offT = 0, backT = 0, failed = false, near = !('IntersectionObserver' in window), quick = 0;
+  function lose(gl) { if (gl.isContextLost()) return; var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+  function fit() {
+    if (!cur) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cur.cv.width !== pw || cur.cv.height !== ph) { cur.cv.width = pw; cur.cv.height = ph; }
+    cur.r.fit(pw, ph, w, h, dpr);
+    if (!cur.dead) cur.r.draw(); // setting a canvas size clears it: draw now, so a resize never shows an empty frame
+  }
+  function up() {
+    if (cur || failed || !box.isConnected || !glbTake(box, down, again)) return;
+    var cv = document.createElement('canvas'), gl = null, r = null;
+    cv.className = 'adv4-cv'; cv.setAttribute('aria-hidden', 'true');
+    try { gl = cv.getContext('webgl2', attrs); } catch (e) { gl = null; }
+    if (gl) { try { r = make(gl, cv); } catch (e) { r = null; } }
+    if (!r) { if (gl) lose(gl); glbGive(box); failed = true; fail(); return; }
+    box.insertBefore(cv, box.firstChild);
+    var me = cur = { gl: gl, cv: cv, r: r, dead: false, born: performance.now() };
+    cv.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault(); me.dead = true; if (cur !== me) return; // a normal release also fires this
+      // lost while on screen (GPU reset, or the browser took it back): build a new one, at most 3 times in quick succession
+      quick = performance.now() - me.born < 2000 ? quick + 1 : 0;
+      if (cur === me && quick < 3) { clearTimeout(backT); backT = setTimeout(function () { if (cur === me) { down(); if (near) up(); } }, 400); }
+    });
+    fit();
+  }
+  function again() { if (near) up(); }
+  function down() { glbGive(box); if (!cur) return; var c = cur; cur = null; lose(c.gl); c.cv.remove(); }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      near = en[en.length - 1].isIntersecting;
+      if (near) { clearTimeout(offT); if (cur && cur.dead) down(); up(); }
+      else { clearTimeout(offT); offT = setTimeout(down, 700); }
+    }, { rootMargin: '120px' });
+    io.observe(box); x.offs.push(function () { io.disconnect(); });
+  } else setTimeout(up, 0);
+  x.offs.push(function () { clearTimeout(offT); clearTimeout(backT); down(); });
+  return {
+    draw: function () { if (!cur && near) up(); /* the budget took it, or made it wait */ if (cur && !cur.dead && cur.cv.width) cur.r.draw(); },
+    age: function () { return cur && !cur.dead ? performance.now() - cur.born : 0; }
+  };
+}
+function adv4Prog(gl, vs, fs) {
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link');
+  var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name; u[nm] = gl.getUniformLocation(p, nm); }
+  return { p: p, u: u };
+}
+function adv4Sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+
+/* ---------- scroll: scroll fly-through ---------- */
+var SFT_ITEMS = [
+  ['c', -1, 'Arrival', '01', 'radial-gradient(80% 90% at 20% 20%, #c8ff2e, transparent 60%), linear-gradient(135deg, #1f6b5a, #0f2d3a)'],
+  ['c', 1, 'Signal', '02', 'radial-gradient(70% 80% at 80% 30%, #ff4fa3, transparent 62%), linear-gradient(135deg, #4b2a8a, #1a1236)'],
+  ['w', 0, 'DEPTH', '', ''],
+  ['c', -1, 'Drift', '03', 'radial-gradient(90% 70% at 30% 80%, #3de0ff, transparent 60%), linear-gradient(160deg, #213a7a, #0c1430)'],
+  ['t', 1, 'z  -1 840 px', '', ''],
+  ['c', 1, 'Orbit', '04', 'conic-gradient(from 200deg at 60% 55%, #ffd23a, #ff7a3d, #9a7bff, #ffd23a)'],
+  ['c', -1, 'Prism', '05', 'linear-gradient(120deg, #9a7bff, #3de0ff 55%, #4dffb0)'],
+  ['w', 0, 'FOCUS', '', 'sft-w2'],
+  ['c', 1, 'Haze', '06', 'radial-gradient(90% 90% at 70% 70%, #ff7a3d, transparent 60%), linear-gradient(135deg, #4a1630, #160a14)'],
+  ['t', -1, 'fog  0.62', '', ''],
+  ['c', -1, 'Bloom', '07', 'radial-gradient(60% 70% at 40% 40%, #ff9ecf, transparent 65%), linear-gradient(135deg, #5b2a6e, #1c1030)'],
+  ['c', 1, 'Echo', '08', 'radial-gradient(80% 80% at 60% 30%, #4dffb0, transparent 60%), linear-gradient(135deg, #14504a, #0a1a1c)']
+];
+demos['scroll-fly-through'] = function (st, x) {
+  var h = '';
+  SFT_ITEMS.forEach(function (it) {
+    var inner = it[0] === 'c' ? '<div class="sft-card"><i style="--g:' + it[4] + '"></i><b>' + it[2] + '</b><span>' + it[3] + ' / chapter</span></div>'
+      : it[0] === 'w' ? '<div class="sft-word ' + it[4] + '">' + it[2] + '</div>' : '<div class="sft-tag">' + it[2] + '</div>';
+    h += '<div class="sft-it"><div class="sft-in">' + inner + '</div></div>';
+  });
+  st.innerHTML = '<div class="sft" role="img" aria-label="Scroll fly-through. The view auto scrolls, and the camera flies forward through cards placed at different depths, which come out of the fog and pass by.">' +
+    '<div class="sft-glow"></div><canvas class="sft-fc" aria-hidden="true"></canvas><div class="sft-view">' + h + '</div>' +
+    '<div class="sft-hud" aria-hidden="true"><span class="sft-ms"><i></i></span><span class="sft-z">0 px</span></div></div>';
+  var box = st.firstChild, view = $('.sft-view', st), fc = $('.sft-fc', st), fx = fc.getContext('2d'), dpr = 1, dot = $('.sft-ms i', st), zl = $('.sft-z', st);
+  var items = [].slice.call(st.querySelectorAll('.sft-it')).map(function (n, i) { return { n: n, it: SFT_ITEMS[i], o: -1, bl: -1 }; });
+  var W = 0, H = 0, P = 0, gap = 0, L = 0, near = 0, gs = 0;
+  function fit() {
+    var w = box.clientWidth, hh = box.clientHeight; if (!w || !hh) return;
+    var first = !W; W = w; H = hh; P = W * .95; gap = W * .42; L = gap * items.length; near = P * .55; gs = gap / 2;
+    view.style.perspective = P.toFixed(0) + 'px';
+    dpr = Math.min(2, window.devicePixelRatio || 1); fc.width = Math.round(W * dpr); fc.height = Math.round(H * dpr);
+    if (first) p = gap * (RM ? 4.55 : 3.2);
+    dirty = true;
+  }
+  var p = 0, v = 0, acc = 1.2, kick = 0, last = 0, dirty = true;
+  /* the floor grid, projected by hand on a 2D canvas: anti-aliased lines whose alpha falls as they crowd
+     together in the distance, so nothing shimmers or forms moire while the camera moves */
+  function fade(f) { return f < .1 ? f / .1 : f < .26 ? 1 : f < .7 ? 1 - (f - .26) / .44 : 0; }
+  function drawFloor() {
+    var cx = W / 2, hy = H * .42, ch = H * .3, d0 = P - near, far = L * .7, off = p % gs, prev = null;
+    fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H); fx.lineWidth = 1;
+    function sy(d) { return hy + ch * P / d; }
+    for (var k = 0; ; k++) {   // cross lines, near to far
+      var sd = k * gs - off; if (sd < 0) continue; if (sd > far) break;
+      var y = sy(d0 + sd), gapPx = prev == null ? 99 : prev - y; prev = y;
+      var a = .5 * fade(sd / L) * clamp((gapPx - 1.5) / 5, 0, 1); if (a < .01 || y > H + 1) continue;
+      fx.strokeStyle = 'rgba(154,123,255,' + a.toFixed(3) + ')';
+      fx.beginPath(); fx.moveTo(0, y); fx.lineTo(W, y); fx.stroke();
+    }
+    var span = Math.ceil((W * 1.6) / gs);
+    for (var j = -span; j <= span; j++) {   // rails toward the vanishing point, in short pieces to carry the fade
+      var X = j * gs, SEG = 22;
+      for (var q = 0; q < SEG; q++) {
+        var s0 = far * q / SEG, s1 = far * (q + 1) / SEG, am = .32 * fade((s0 + s1) / 2 / L);
+        var x0 = cx + X * P / (d0 + s0), x1 = cx + X * P / (d0 + s1);
+        if (am < .01 || Math.max(x0, x1) < -2 || Math.min(x0, x1) > W + 2) continue;
+        var dens = clamp((gs * P / (d0 + s1) - 1.5) / 5, 0, 1); if (dens < .02) continue;
+        fx.strokeStyle = 'rgba(61,224,255,' + (am * dens).toFixed(3) + ')';
+        fx.beginPath(); fx.moveTo(x0, sy(d0 + s0)); fx.lineTo(x1, sy(d0 + s1)); fx.stroke();
+      }
+    }
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
+  fit();
+  x.loop(function (t) {
+    var dt = last ? clamp((t - last) / 1000, 0, .05) : 0; last = t;
+    if (!W) { fit(); if (!W) return; }
+    if (!RM) {
+      // a scroll flick every 2.1 s (fast, then it glides out), on top of a slow drift: it reads as someone scrolling
+      acc += dt; if (acc >= 2.1) { acc -= 2.1; v += W * 1.3; kick = 1; }
+      v += (W * .06 - v) * (1 - Math.exp(-dt * 1.5)); p += v * dt; kick *= Math.exp(-dt * 4);
+      dirty = true;
+    }
+    if (!dirty) return; dirty = false;
+    for (var i = 0; i < items.length; i++) {
+      var I = items[i], u = ((p - i * gap) % L + L) % L, z = near - L + u;
+      var a = adv4Sm((z - (near - L)) / (L * .38)), b = adv4Sm((near - z) / (P * .32)), o = a * b;
+      var X = I.it[1] * W * (I.it[0] === 't' ? .17 : .25), Y = H * (I.it[0] === 'w' ? -.2 : I.it[0] === 't' ? .2 : .04);
+      I.n.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,' + z.toFixed(1) + 'px)';
+      var oq = Math.round(o * 200) / 200; if (oq !== I.o) { I.o = oq; I.n.style.opacity = oq; I.n.style.visibility = oq ? '' : 'hidden'; }
+      var bl = Math.round(((1 - a) * 4 + (1 - b) * 2.5) * 2) / 2; if (bl !== I.bl) { I.bl = bl; I.n.style.filter = bl ? 'blur(' + bl + 'px)' : 'none'; }
+    }
+    drawFloor();
+    dot.style.transform = 'translateY(' + (kick * .5).toFixed(3) + 'em)'; dot.style.opacity = (.45 + kick * .55).toFixed(2);
+    zl.textContent = Math.round(p).toLocaleString('en-US').replace(/,/g, ' ') + ' px';
+  });
+};
+CODE['scroll-fly-through'] = '/* HTML: <div class="view"><div class="item">...</div> x 12</div> */\n.view { perspective: 600px; perspective-origin: 50% 42%; }\n.item { position: absolute; left: 50%; top: 42%; will-change: transform, opacity; }\n\n// JS: each item sits at its own depth. Scroll moves them all toward the camera,\n// and an item that passes the camera wraps to the far end (an endless corridor).\nconst gap = 260, L = gap * items.length, near = 330;   // near: where an item has faded out\nfunction render(scroll) {\n  items.forEach((el, i) => {\n    const z = near - L + (((scroll - i * gap) % L) + L) % L;\n    const fogIn  = smooth((z - (near - L)) / (L * .38));   // 0 in the far fog, 1 when close\n    const fadeOut = smooth((near - z) / 190);              // 0 just before it reaches the camera\n    el.style.transform = `translate3d(${el.dataset.x}px, ${el.dataset.y}px, ${z}px)`;\n    el.style.opacity = fogIn * fadeOut;\n    el.style.filter = `blur(${(1 - fogIn) * 4}px)`;\n  });\n}\nconst smooth = v => (v = Math.min(1, Math.max(0, v)), v * v * (3 - 2 * v));\naddEventListener("scroll", () => render(scrollY));';
+
+/* ---------- motion: point cloud morph ---------- */
+var PCM_N = 20000, PCM_LOW = 8000, PCM_NAMES = ['sphere', 'knot', 'word'];
+function pcmShapes(N) {
+  var A = new Float32Array(N * 3), B = new Float32Array(N * 3), C = new Float32Array(N * 3), S = new Float32Array(N), i, k, g = Math.PI * (3 - Math.sqrt(5));
+  var ord = new Uint32Array(N), sw; for (i = 0; i < N; i++) ord[i] = i;
+  for (i = N - 1; i > 0; i--) { k = Math.random() * (i + 1) | 0; sw = ord[i]; ord[i] = ord[k]; ord[k] = sw; } // shuffled, so the first 8 000 points still cover the whole sphere
+  for (i = 0; i < N; i++) { // Fibonacci sphere, with a thin random shell
+    var y = 1 - 2 * (ord[i] + .5) / N, r = Math.sqrt(1 - y * y), th = g * ord[i], rr = 1.02 + (Math.random() - .5) * .05;
+    A[i * 3] = Math.cos(th) * r * rr; A[i * 3 + 1] = y * rr; A[i * 3 + 2] = Math.sin(th) * r * rr; S[i] = Math.random();
+  }
+  for (i = 0; i < N; i++) { // (2,3) torus knot with a round tube
+    var ph = Math.random() * Math.PI * 2, q = 3 * ph, R = .62 + .28 * Math.cos(q);
+    var a = Math.random() * Math.PI * 2, tb = .085 * Math.sqrt(Math.random());
+    B[i * 3] = R * Math.cos(2 * ph) + Math.cos(a) * tb; B[i * 3 + 1] = R * Math.sin(2 * ph) + Math.sin(a) * tb; B[i * 3 + 2] = .28 * Math.sin(q) + Math.sin(a + 1.3) * tb;
+  }
+  // the word, sampled from an offscreen 2D canvas (a system font, so no web font has to be loaded first)
+  var cw = 640, ch = 240, c = document.createElement('canvas'), g2 = c.getContext('2d'), pts = [];
+  c.width = cw; c.height = ch;
+  g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.font = '900 190px "Segoe UI", system-ui, Arial, sans-serif';
+  g2.fillText('FORM', cw / 2, ch / 2 + 8);
+  var d = g2.getImageData(0, 0, cw, ch).data, x0 = cw, x1 = 0, y0 = ch, y1 = 0;
+  for (var yy = 0; yy < ch; yy += 2) for (var xx = 0; xx < cw; xx += 2) if (d[(yy * cw + xx) * 4 + 3] > 128) { pts.push(xx, yy); if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+  if (pts.length < 40) { C.set(A); } else {
+    var sc = 2.7 / Math.max(1, x1 - x0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    for (i = 0; i < N; i++) {
+      k = (Math.random() * pts.length / 2 | 0) * 2;
+      C[i * 3] = (pts[k] + Math.random() * 2 - cx) * sc; C[i * 3 + 1] = -(pts[k + 1] + Math.random() * 2 - cy) * sc; C[i * 3 + 2] = (Math.random() - .5) * .14;
+    }
+  }
+  return { pos: [A, B, C], seed: S };
+}
+demos['point-cloud-morph'] = function (st, x) {
+  st.innerHTML = '<div class="pcm" tabindex="0" role="img" aria-label="Point cloud. Points flow between a sphere, a torus knot and a word. Move the pointer through it to scatter the points; click, Enter or Space morphs to the next shape now.">' +
+    '<span class="pcm-lb" aria-hidden="true"><b class="pcm-sh">sphere</b><span class="pcm-n">20 000 points</span></span></div>';
+  var box = st.firstChild, shL = $('.pcm-sh', st), nL = $('.pcm-n', st), SH = pcmShapes(PCM_N);
+  var S = { s: 0, u: 0, hold: .6, go: false, T: 3, n: PCM_N, fr: [], mx: 0, my: 0, tx: 0, ty: 0, h: 0, ht: 0, W: 1, H: 1, dpr: 1, lb: '' };
+  var VS = '#version 300 es\nin vec3 aA; in vec3 aB; in float aS;\nuniform float uU, uT, uH, uSize, uYaw, uPitch; uniform vec2 uM, uK, uI;\nout vec3 vC; out float vA;\n' +
+    'void main() {\n' +
+    '  float k = clamp(uU * 1.35 - aS * .35, 0., 1.); k = k * k * (3. - 2. * k);\n' + // each point leaves a little later than the last
+    '  vec3 p = mix(aA, aB, k), q = p * 2.3 + vec3(uT * .31, uT * .27, uT * .23) + aS * 6.283;\n' +
+    '  float tr = sin(3.14159 * k);\n' +
+    '  p += vec3(sin(q.y), sin(q.z), sin(q.x)) * .02 + vec3(sin(q.z * 1.7 + aS * 9.), cos(q.x * 1.3 + aS * 4.), sin(q.y * 1.9)) * .3 * tr;\n' + // drift, and a swirl in flight
+    '  float g = clamp(p.y * .42 + .5 + (aS - .5) * .25, 0., 1.);\n' +
+    '  float cy = cos(uYaw), sy = sin(uYaw), cp = cos(uPitch), sp = sin(uPitch);\n' +
+    '  p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z);\n' +
+    '  p = vec3(p.x, cp * p.y - sp * p.z, sp * p.y + cp * p.z);\n' +
+    '  float z = p.z + 3.4;\n' +
+    '  vec2 n = p.xy * 2.05 / z * uI;\n' + // perspective, scaled by the short side
+    '  vec2 dv = (n - uM) * uK; float dl = length(dv);\n' +
+    '  float push = uH * .17 * exp(-dl * dl / .05);\n' + // scatter away from the pointer
+    '  vec2 dir = normalize(dv + vec2(sin(aS * 91.), cos(aS * 57.)) * dl * .7 + 1e-5);\n' + // a little random spread, so no hard ring
+    '  n += dir * push * (.55 + aS * .9) * uI;\n' +
+    '  gl_Position = vec4(n, 0., 1.);\n' +
+    '  gl_PointSize = uSize * 3.4 / z * (aS > .985 ? 1.9 : 1.);\n' +
+    '  vec3 c1 = vec3(.24, .88, 1.), c2 = vec3(.6, .48, 1.), c3 = vec3(1., .31, .64);\n' +
+    '  vC = g < .5 ? mix(c1, c2, g * 2.) : mix(c2, c3, g * 2. - 1.);\n' +
+    '  vA = (.3 + .32 * clamp(1.6 - z / 3.4 * .9, 0., 1.)) * (1. + push * 1.5) * (aS > .985 ? 1.6 : 1.);\n' +
+    '}';
+  var FS = '#version 300 es\nprecision mediump float;\nin vec3 vC; in float vA; out vec4 o;\nvoid main() { vec2 d = gl_PointCoord - .5; float r = dot(d, d) * 4.; if (r > 1.) discard; float a = exp(-r * 3.2) * vA; o = vec4(vC * a, a); }';
+  function label() {
+    var t = S.u > 0 ? PCM_NAMES[S.s] + ' → ' + PCM_NAMES[(S.s + 1) % 3] : PCM_NAMES[S.s];
+    if (t !== S.lb) { S.lb = t; shL.textContent = t; }
+  }
+  function fail() { $('.pcm-lb', box).hidden = true; box.insertAdjacentHTML('beforeend', '<p class="adv4-fb">This browser has no WebGL2, so the point cloud cannot run here.</p>'); }
+  var GL = adv4Gl(x, box, { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }, function (gl) {
+    var P = adv4Prog(gl, VS, FS), vao = gl.createVertexArray(), bufs = SH.pos.map(function (a) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); return b; });
+    var sb = gl.createBuffer(), la = gl.getAttribLocation(P.p, 'aA'), lb = gl.getAttribLocation(P.p, 'aB'), ls = gl.getAttribLocation(P.p, 'aS'), bound = -1;
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, SH.seed, gl.STATIC_DRAW); gl.enableVertexAttribArray(ls); gl.vertexAttribPointer(ls, 1, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(la); gl.enableVertexAttribArray(lb);
+    function bind() { // re-point the two attributes at the from and to shapes (no re-upload)
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs[S.s]); gl.vertexAttribPointer(la, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs[(S.s + 1) % 3]); gl.vertexAttribPointer(lb, 3, gl.FLOAT, false, 0, 0); bound = S.s;
+    }
+    gl.useProgram(P.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+    return {
+      fit: function (pw, ph, w, h, dpr) { gl.viewport(0, 0, pw, ph); S.W = w; S.H = h; S.dpr = dpr; },
+      draw: function () {
+        gl.bindVertexArray(vao); if (bound !== S.s) bind();
+        var m = Math.min(S.W, S.H), u = P.u;
+        gl.uniform2f(u.uK, S.W / m, S.H / m); gl.uniform2f(u.uI, m / S.W, m / S.H);
+        gl.uniform1f(u.uU, S.u); gl.uniform1f(u.uT, S.T); gl.uniform1f(u.uH, S.h); gl.uniform2f(u.uM, S.mx, S.my);
+        gl.uniform1f(u.uSize, 2.1 * S.dpr * clamp(m / 330, .8, 1.7) * (S.n < PCM_N ? 1.45 : 1)); // fewer points are drawn larger
+        gl.uniform1f(u.uYaw, Math.sin(S.T * .32) * .55); gl.uniform1f(u.uPitch, .16 + Math.sin(S.T * .21) * .1);
+        gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, S.n);
+      }
+    };
+  }, fail);
+  function aim(e) { var r = box.getBoundingClientRect(); if (!r.width) return; S.tx = (e.clientX - r.left) / r.width * 2 - 1; S.ty = 1 - (e.clientY - r.top) / r.height * 2; if (!S.ht && S.h < .02) { S.mx = S.tx; S.my = S.ty; } S.ht = 1; } // jump only when the old scatter has closed
+  function off() { S.ht = 0; }
+  x.on(box, 'pointermove', aim); x.on(box, 'pointerdown', aim);
+  x.on(box, 'pointerleave', off); x.on(box, 'pointercancel', off);
+  x.on(box, 'pointerup', function (e) { if (e.pointerType !== 'mouse') off(); });
+  x.on(box, 'click', function () { S.go = true; });
+  x.on(box, 'keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); S.go = true; } });
+  var last = 0;
+  x.loop(function (t) {
+    var raw = last ? t - last : 0, dt = last ? clamp(raw / 1000, 0, .05) : .016; last = t;
+    if (!RM) {
+      S.T += dt;
+      if (S.u === 0) { S.hold += dt; if (S.hold >= 2.2 || S.go) { S.go = false; S.hold = 0; S.u = 1e-4; } }
+      else { S.go = false; S.u = Math.min(1, S.u + dt / 2); if (S.u >= 1) { S.s = (S.s + 1) % 3; S.u = 0; } } // the new from is the old to: no jump. A click in flight is dropped, so each shape still gets its hold
+    } else if (S.go) { S.go = false; S.s = (S.s + 1) % 3; S.u = 0; }
+    var k = RM ? 1 : 1 - Math.exp(-dt * 10);
+    S.mx += (S.tx - S.mx) * k; S.my += (S.ty - S.my) * k; S.h += (S.ht - S.h) * (RM ? 1 : 1 - Math.exp(-dt * 5));
+    label(); GL.draw();
+    // adaptive: if this tile cannot hold 50 fps, draw 8 000 points (average of 60 clean frames, not in the first second)
+    if (S.n === PCM_N && raw > 0 && raw < 250 && GL.age() > 1000) {
+      S.fr.push(Math.min(raw, 50)); // capped, so one hitch cannot trigger it
+      if (S.fr.length >= 60) { var sum = 0; S.fr.forEach(function (f) { sum += f; }); if (sum / S.fr.length > 20) { S.n = PCM_LOW; nL.textContent = '8 000 points'; } S.fr.length = 0; }
+    }
+  });
+};
+CODE['point-cloud-morph'] = '// WebGL2, gl.POINTS. Three target shapes are built once (sphere, torus knot, text sampled\n// from a 2D canvas) and uploaded as buffers; the two attributes point at "from" and "to".\nin vec3 aFrom; in vec3 aTo; in float aSeed;\nuniform float uMorph, uTime, uHover; uniform vec2 uMouse;\nvoid main() {\n  float k = clamp(uMorph * 1.35 - aSeed * .35, 0., 1.);  // each point starts a little later\n  k = k * k * (3. - 2. * k);\n  vec3 p = mix(aFrom, aTo, k);\n  p += sin(p.yzx * 2.3 + uTime) * .3 * sin(3.14159 * k);  // swirl while in flight\n  vec2 n = project(rotate(p));\n  vec2 d = n - uMouse; float l = length(d);\n  n += d / l * uHover * .17 * exp(-l * l / .05);           // scatter away from the pointer\n  gl_Position = vec4(n, 0., 1.);\n  gl_PointSize = 2. * dpr * 3.4 / depth;\n}\n// fragment: soft round dot, premultiplied colour; blendFunc(ONE, ONE) makes it glow\n\n// JS: hold 2.2 s, morph over 2 s, then the old "to" becomes the new "from"\nif (morph >= 1) { shape = (shape + 1) % 3; morph = 0; bindAttribs(shape, (shape + 1) % 3); }';
+
+/* ---------- depth: isometric voxel wave ---------- */
+var IVW_N = 14;
+function ivwPal(t) { // violet floor, cyan mid, mint crest
+  var A = [[42, 30, 96], [124, 92, 255], [61, 224, 255], [77, 255, 176]], f = clamp(t, 0, 1) * 3, i = Math.min(2, Math.floor(f)), u = f - i, a = A[i], b = A[i + 1];
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+}
+demos['isometric-voxel-wave'] = function (st, x) {
+  st.innerHTML = '<div class="ivw" tabindex="0" role="img" aria-label="Isometric voxel wave. A grid of cubes rises and falls in a wave. Move the pointer over it, or use the arrow keys, to move where the wave starts; click or Enter for a splash."><span class="ivw-lb" aria-hidden="true">source <b>7, 7</b></span></div>';
+  var box = st.firstChild, lbB = $('.ivw-lb b', st), N = IVW_N;
+  var COL = [], NC = 40; for (var q = 0; q < NC; q++) { var c = ivwPal(q / (NC - 1)); COL.push(['rgb(' + c.map(Math.round) + ')', 'rgb(' + c.map(function (v) { return Math.round(v * .58); }) + ')', 'rgb(' + c.map(function (v) { return Math.round(v * .36); }) + ')']); }
+  var NOI = []; for (var i0 = 0; i0 < N * N; i0++) NOI.push(Math.random());
+  var tw = 0, th = 0, ox = 0, oy = 0, W = 0, H = 0;
+  var cv = x.canvas(box, function (o) {
+    W = o.w; H = o.h;
+    tw = Math.min(W * .84 / N, H * .82 * 2 / (N + 4.4)); th = tw / 2;
+    ox = W / 2; oy = (H - (N * th + 4.4 * th)) / 2 + 4.4 * th; dirty = true;
+  });
+  var S = { si: 6.5, sj: 6.5, ti: 6.5, tj: 6.5, on: false, kb: false, T: 0, sp: [], lb: '' }, dirty = true;
+  function cell(e) {
+    var r = box.getBoundingClientRect(), mx = e.clientX - r.left - ox, my = e.clientY - r.top - oy + th * 1.4; // read on a plane at mid height
+    var a = mx / (tw / 2), b = my / (th / 2) - 1;
+    return [clamp((a + b) / 2, -1, N), clamp((b - a) / 2, -1, N)];
+  }
+  x.on(box, 'pointermove', function (e) { if (!tw) return; var c = cell(e); S.ti = c[0]; S.tj = c[1]; S.on = true; S.kb = false; dirty = true; });
+  function off() { S.on = false; dirty = true; }
+  x.on(box, 'pointerleave', off); x.on(box, 'pointercancel', off);
+  x.on(box, 'pointerup', function (e) { if (e.pointerType !== 'mouse') off(); });
+  function splash(i, j) { if (RM) return; S.sp.push({ i: i, j: j, t: 0 }); if (S.sp.length > 4) S.sp.shift(); }
+  x.on(box, 'click', function (e) { if (!tw) return; var c = cell(e); splash(c[0], c[1]); });
+  x.on(box, 'keydown', function (e) {
+    var d = { ArrowLeft: [-1, 1], ArrowRight: [1, -1], ArrowUp: [-1, -1], ArrowDown: [1, 1] }[e.key];
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); splash(S.ti, S.tj); return; }
+    if (!d) return; e.preventDefault();
+    if (!S.kb) { S.ti = Math.round(S.si); S.tj = Math.round(S.sj); }
+    S.kb = S.on = true; S.ti = clamp(Math.round(S.ti) + d[0], 0, N - 1); S.tj = clamp(Math.round(S.tj) + d[1], 0, N - 1); dirty = true;
+  });
+  x.on(box, 'blur', function () { if (S.kb) { S.kb = false; S.on = false; } });
+  var last = 0, Z = new Float32Array(N * N);
+  x.loop(function (t) {
+    var dt = last ? clamp((t - last) / 1000, 0, .05) : .016; last = t;
+    if (!W) return;
+    if (!RM) S.T += dt;
+    // wave source: eases toward the pointed cell; with no pointer it drifts slowly round the middle
+    var gi = S.on ? S.ti : 6.5 + Math.cos(S.T * .35) * 3.2, gj = S.on ? S.tj : 6.5 + Math.sin(S.T * .35) * 3.2;
+    var k = RM ? 1 : 1 - Math.exp(-dt * (S.on ? 6 : 1.5));
+    S.si += (gi - S.si) * k; S.sj += (gj - S.sj) * k;
+    if (RM && !dirty) return; dirty = false;
+    var lb = Math.round(clamp(S.si, 0, N - 1)) + ', ' + Math.round(clamp(S.sj, 0, N - 1)); if (lb !== S.lb) { S.lb = lb; lbB.textContent = lb; }
+    for (var s = S.sp.length - 1; s >= 0; s--) { S.sp[s].t += dt; if (S.sp[s].t > 2.2) S.sp.splice(s, 1); }
+    var i, j, idx;
+    for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
+      var d = Math.hypot(i - S.si, j - S.sj), z = .5 + .5 * Math.sin(d * .95 - S.T * 3.1);
+      z = z / (1 + d * .06) + NOI[i * N + j] * .12;
+      for (s = 0; s < S.sp.length; s++) { var P = S.sp[s], dd = Math.hypot(i - P.i, j - P.j) - P.t * 7; z += 1.1 * Math.exp(-dd * dd * .5) * (1 - P.t / 2.2); }
+      Z[i * N + j] = clamp(z, 0, 1.7);
+    }
+    var g = cv.g, hw = tw / 2 * .9, hh = th / 2 * .9;
+    g.clearRect(0, 0, W, H);
+    // soft floor shadow
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.moveTo(ox, oy - th * .2); g.lineTo(ox + N * tw / 2 + 6, oy + N * th / 2); g.lineTo(ox, oy + N * th + th * .2); g.lineTo(ox - N * tw / 2 - 6, oy + N * th / 2); g.fill();
+    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.16)';
+    // painter's order: back to front by diagonal (i + j); cubes on one diagonal never overlap
+    for (var sd = 0; sd <= 2 * (N - 1); sd++) {
+      g.beginPath();
+      for (i = Math.max(0, sd - N + 1); i <= Math.min(N - 1, sd); i++) {
+        j = sd - i; idx = i * N + j;
+        var zz = Z[idx], hz = th * (.4 + zz * 2.3), sx = ox + (i - j) * tw / 2, sy = oy + (i + j + 1) * th / 2, cc = COL[Math.round(clamp(zz / 1.3, 0, 1) * (NC - 1))];
+        g.fillStyle = cc[1]; g.beginPath(); g.moveTo(sx - hw, sy - hz); g.lineTo(sx, sy + hh - hz); g.lineTo(sx, sy + hh); g.lineTo(sx - hw, sy); g.fill();
+        g.fillStyle = cc[2]; g.beginPath(); g.moveTo(sx + hw, sy - hz); g.lineTo(sx, sy + hh - hz); g.lineTo(sx, sy + hh); g.lineTo(sx + hw, sy); g.fill();
+        g.fillStyle = cc[0]; g.beginPath(); g.moveTo(sx, sy - hh - hz); g.lineTo(sx + hw, sy - hz); g.lineTo(sx, sy + hh - hz); g.lineTo(sx - hw, sy - hz); g.closePath(); g.fill(); g.stroke();
+      }
+    }
+  });
+};
+CODE['isometric-voxel-wave'] = '// Canvas 2D. Each cube is three filled rhombi: top (light), left (mid), right (dark).\nconst N = 14, tw = 28, th = tw / 2;          // a tile is twice as wide as it is tall\nfunction cube(g, i, j, h, [top, left, right]) {\n  const x = ox + (i - j) * tw / 2, y = oy + (i + j + 1) * th / 2, w = tw / 2, v = th / 2;\n  g.fillStyle = left;  poly(g, [x - w, y - h], [x, y + v - h], [x, y + v], [x - w, y]);\n  g.fillStyle = right; poly(g, [x + w, y - h], [x, y + v - h], [x, y + v], [x + w, y]);\n  g.fillStyle = top;   poly(g, [x, y - v - h], [x + w, y - h], [x, y + v - h], [x - w, y - h]);\n}\nfunction frame(t) {\n  // painter\'s order: back to front by diagonal; cubes on one diagonal never overlap\n  for (let s = 0; s <= 2 * (N - 1); s++)\n    for (let i = Math.max(0, s - N + 1); i <= Math.min(N - 1, s); i++) {\n      const j = s - i, d = Math.hypot(i - src.i, j - src.j);\n      const z = (.5 + .5 * Math.sin(d * .95 - t * 3.1)) / (1 + d * .06);   // 0..1, lower far from the source\n      cube(g, i, j, th * (.4 + 2.3 * z), colorsFor(z));\n    }\n}\n// pointer to cell (inverse isometric): a = mx / (tw / 2), b = my / (th / 2) - 1\n// i = (a + b) / 2, j = (b - a) / 2; the source eases toward it';
+
+
+/* ===== advanced 5: dotted globe with arcs, god rays, water caustics, bloom glow ===== */
+var ADV5_VS = '#version 300 es\nin vec2 a;\nvoid main() { gl_Position = vec4(a, 0., 1.); }';
+function adv5Prog(gl, fs) {
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, ADV5_VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+  var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); u[nm] = gl.getUniformLocation(p, nm); }
+  return { p: p, u: u };
+}
+function adv5Quad(gl) {
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+}
+function adv5Target(gl, w, h, hdr) { // a texture with a framebuffer: RGBA8, or half float when asked for and the browser can draw to it
+  var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  if (hdr) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  var ok = !hdr || gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  if (!ok) { gl.deleteTexture(t); gl.deleteFramebuffer(f); return adv5Target(gl, w, h, false); }
+  return { t: t, f: f, w: w, h: h, hdr: !!hdr };
+}
+function adv5Free(gl, T) { if (T) { gl.deleteTexture(T.t); gl.deleteFramebuffer(T.f); } }
+/* A WebGL2 canvas that only exists while its tile is near the screen. A page full of tiles would otherwise run out of
+   contexts (the browser drops the oldest). It is built when the stage comes within 240 px of the view, released 1.5 s
+   after it leaves, and rebuilt on return; all state lives in the demo, so nothing jumps. o.make(gl) returns
+   { size(pw, ph, w, h), draw() }; o.fail() shows the stand-in when WebGL2 is missing. o.px caps the pixel count. */
+function adv5Gl(x, host, o) {
+  var cur = null, offT = 0, failed = false, lost = 0, W = 0, H = 0, near = !('IntersectionObserver' in window);
+  function lose(gl) { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+  function fit() {
+    var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; W = w; H = h;
+    if (!cur) return;
+    var s = Math.min(Math.min(2, window.devicePixelRatio || 1), Math.sqrt((o.px || 1.4e6) / (w * h)));
+    var pw = Math.max(1, Math.round(w * s)), ph = Math.max(1, Math.round(h * s));
+    if (cur.cv.width !== pw || cur.cv.height !== ph || !cur.sized) { cur.cv.width = pw; cur.cv.height = ph; cur.sized = true; cur.r.size(pw, ph, w, h); }
+    if (o.onSize) o.onSize(w, h);
+  }
+  function up() {
+    if (cur || failed || !host.isConnected || !glbTake(host, down, again)) return;
+    var cv = document.createElement('canvas'), gl = null, r = null;
+    cv.className = 'adv5-c'; cv.setAttribute('aria-hidden', 'true');
+    try { gl = cv.getContext('webgl2', o.attrs || { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+    if (gl) { try { r = o.make(gl); } catch (e) { r = null; if (window.console) console.warn(e); } }
+    if (!r) { if (gl) lose(gl); glbGive(host); failed = true; o.fail(); return; }
+    host.insertBefore(cv, host.firstChild);
+    var me = cur = { gl: gl, cv: cv, r: r, dead: false, sized: false };
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); me.dead = true; if (o.onUp) o.onUp(); }); // the browser took it: rebuild on the next frame (onUp marks a still tile dirty, so its loop draws again)
+    fit(); if (o.onUp) o.onUp();
+  }
+  function again() { if (near) up(); }
+  function down() { glbGive(host); if (!cur) return; var c = cur; cur = null; if (!c.dead) lose(c.gl); c.cv.remove(); }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      near = en[en.length - 1].isIntersecting;
+      if (near) { clearTimeout(offT); up(); }
+      else { clearTimeout(offT); offT = setTimeout(down, 700); }
+    }, { rootMargin: '120px' });
+    io.observe(x.stage); x.offs.push(function () { io.disconnect(); });
+  } else setTimeout(up, 0);
+  x.offs.push(function () { clearTimeout(offT); failed = true; down(); });
+  return {
+    draw: function () {
+      if (cur && cur.dead) { down(); if (++lost > 4) { failed = true; o.fail(); return false; } up(); }
+      if (!cur && near) up(); // the budget took it, or made it wait
+      if (!cur || !cur.sized) return false;
+      cur.r.draw(); return true;
+    },
+    w: function () { return W; }, h: function () { return H; }
+  };
+}
+
+/* ---------- dotted globe with arcs ---------- */
+/* land mask: Natural Earth 110 m land (public domain), 2 degree cells, 180 x 90 bits from the north-west corner, base64 */
+var ADV5_LAND = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABf+Af/gAAAAAAAAAAAAAAAAAAAAAAA///////AABAAgAADgAAAAAAAAAAACNf+////wAA9AAAAAB8AAAAAAAAAABxCz4f///wAAYAAAEAAHwAAAAAAAAAAOivgAf//wAAAAADgAf/4AHAAAAAAAD+334AP//gAAAAAMBD///8DAAAADwADfy3/gP//gAAA4AMD///////wAAf////zdjwH//AAAP/gJ//////////0P//////h+H/gAAAf/7///////////c//////9l4D8AeAA+/f///////////CP/////xg4B4AAAH9/////////////Af/////gHgA4AAAP5///////////PwAHoP///gH0AAAAAH4//////////yIAADQB///8H+AAAAGDx/////////8A8AAAAA////v/gAAAOCr/////////wA4AAAAAP///v/wAAAbv///////////AwAAAAAP/////wAAAD////////////AAAAAAAD////6YAAAD///////////9AAAAAAAD////8AAAAB///////////5AAAAAAAD////+AAAAB/f4ff//////wAAAAAAAD////gAAAAP5vwPP//////jAAAAAAAD////AAAAAfi/3/n/////+CAAAAAAAD///+AAAAAfCDf/n////+MCAAAAAAAB///8AAAAAOeBP///////mOAAAAAAAA///8AAAAAH+AA///////E8AAAAAAAAf//wAAAAAP/gB///////hgAAAAAAAAP//wAAAAAf/7////////gAAAAAAAAAD/AwAAAAAf////f/////gAAAAAAAAAF/AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAD/////0/////AAAAAAAAAAAeAQAAAAD////f/D///8gAAAAAAAAAAfEEAAAAD////v/B/z/AAAAAAAAAAAAPMBwAAAD////v+A/B+gAAAAAAAAAAAD8AAAAAD////34A+B/AgAAAAAAAAAAAPAAAAAH////3wAcAfggAAAAAAAAAAAHAAAAAH////+AAcAfgQAAAAAAAAAAABDYAAAD////9wAMATAAAAAAAAAAAAAA3/AAAB/////gAKAQAIAAAAAAAAAAAAH/gAAA/////gACAICIAAAAAAAAAAAAH/8AAAfH///AAAAsHAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAD//8AAAAc+yAAAAAAAAAAAAP//gAAAD//4AAAAMeggAAAAAAAAAAAP//8AAAB//wAAAAGdg+AAAAAAAAAAAf///AAAA//wAAAACAQPkAAAAAAAAAAP///gAAA//wAAAABwAHwAAAAAAAAAAP///AAAA//wAAAAABACQIAAAAAAAAAH///AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//4gAAAAABxAAAAAAAAAAAD//+AAAA//wgAAAAAPxgAAAAAAAAAAA//+AAAA//zgAAAAAf/gABAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/4AAAAf/DAAAAAH//4AAAAAAAAAAA//AAAAAf+CAAAAAH//8AAAAAAAAAAA//AAAAAf+AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAAD4f8AAAAAAAAAAA/4AAAAAAAAAAAAACAH4AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB/AAAAAAAAAAAAAAAAAAAGAAAAAAAAB+AAAAAAAAAAAAAAAAAQAMAAAAAAAAB8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAD4AAAAAAAAAAAAAAAAAAAgAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAADwgAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAA/AB/////gAAAAAAAAAAAsAAAAAAADv/+H//////gAAAAAAAAAB+AAAAH/////8////////gAAAAAAGeI/AAAD///////////////gAAB//////8AAAH//////////////+AAB///////gAAP///////////////8AAM//////4ABw////////////////+AAAf///////Hj////////////////wAAAf//////////////////////////A//7///////////////////////////////////////////////////////////////////////////////////////';
+var adv5Globe = null;
+function adv5GlobeDots() { // Fibonacci sphere, kept only over land: unit vectors (x right, y up, z toward lon 0)
+  if (adv5Globe) return adv5Globe;
+  var raw = atob(ADV5_LAND), N = 11000, ga = Math.PI * (3 - Math.sqrt(5)), xs = [], ys = [], zs = [];
+  for (var i = 0; i < N; i++) {
+    var y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = ga * i;
+    var lat = Math.asin(y) * 180 / Math.PI, lon = ((th * 180 / Math.PI) % 360 + 540) % 360 - 180;
+    var row = Math.min(89, Math.floor((90 - lat) / 2)), col = Math.min(179, Math.floor((lon + 180) / 2)), b = row * 180 + col;
+    if (!(raw.charCodeAt(b >> 3) >> (7 - (b & 7)) & 1)) continue;
+    var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+    xs.push(Math.cos(la) * Math.sin(lo)); ys.push(Math.sin(la)); zs.push(Math.cos(la) * Math.cos(lo));
+  }
+  adv5Globe = { x: new Float32Array(xs), y: new Float32Array(ys), z: new Float32Array(zs), n: xs.length };
+  return adv5Globe;
+}
+demos['dotted-globe-with-arcs'] = function (st, x) {
+  st.innerHTML = '<div class="dgl" tabindex="0" role="application" aria-label="A globe of dots turning slowly, with glowing arcs flying between cities. Drag sideways or use the arrow keys to spin it."></div>';
+  var root = st.firstChild, D = adv5GlobeDots(), dirty = true;
+  var cv = x.canvas(root, function () { dirty = true; }), g = cv.g;
+  function v3(lat, lon) { var a = lat * Math.PI / 180, o = lon * Math.PI / 180; return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)]; }
+  var CITY = [[59.9, 10.7], [40.7, -74], [51.5, -.1], [-23.5, -46.6], [35.7, 139.7], [37.8, -122.4], [1.35, 103.8], [-33.9, 151.2], [25.2, 55.3], [19.1, 72.9], [-33.9, 18.4], [48.9, 2.35], [19.4, -99.1], [55.8, 37.6], [6.5, 3.4], [-34.6, -58.4], [31.2, 121.5], [64.1, -21.9], [30, 31.2], [49.3, -123.1]].map(function (c) { return v3(c[0], c[1]); });
+  var IDLE = .16, A = -.35, B = .34, vel = RM ? 0 : IDLE, T = 0, prev = 0, drag = null, arcs = [], rings = [], spawnT = .2;
+  var cosA, sinA, cosB = Math.cos(B), sinB = Math.sin(B), cx, cy, R, grad = null;
+  function rot(p, o) { var x1 = p[0] * cosA + p[2] * sinA, z1 = -p[0] * sinA + p[2] * cosA; o[0] = x1; o[1] = p[1] * cosB - z1 * sinB; o[2] = p[1] * sinB + z1 * cosB; return o; }
+  function geo() {
+    var w = cv.w, h = cv.h; cx = w / 2; cy = h / 2 + h * .02; R = Math.min(w * .4, h * .41);
+    var halo = g.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.4);
+    halo.addColorStop(0, 'rgba(77,255,176,.20)'); halo.addColorStop(.35, 'rgba(77,255,176,.07)'); halo.addColorStop(1, 'rgba(77,255,176,0)');
+    var body = g.createRadialGradient(cx - R * .38, cy - R * .42, R * .05, cx, cy, R * 1.05);
+    body.addColorStop(0, '#15312a'); body.addColorStop(.55, '#0a1714'); body.addColorStop(1, '#050b0a');
+    var rim = g.createRadialGradient(cx, cy, R * .8, cx, cy, R);
+    rim.addColorStop(0, 'rgba(120,255,200,0)'); rim.addColorStop(1, 'rgba(120,255,200,.16)');
+    grad = { halo: halo, body: body, rim: rim, w: w, h: h };
+  }
+  function pickArc() { // two cities both facing the viewer, 25 to 120 degrees apart
+    var t = [0, 0, 0], u = [0, 0, 0];
+    for (var k = 0; k < 24; k++) {
+      var i = Math.random() * CITY.length | 0, j = Math.random() * CITY.length | 0; if (i === j) continue;
+      var a = CITY[i], b = CITY[j], d = Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1));
+      if (d < .45 || d > 2.1) continue;
+      if (rot(a, t)[2] < .2 || rot(b, u)[2] < .05) continue;
+      if (arcs.some(function (q) { return q.a === a && q.b === b; })) continue;
+      return { a: a, b: b, om: d, h: .1 + .22 * d / Math.PI, age: 0, dur: 1.1 + d * .55 };
+    }
+    return null;
+  }
+  function slerp(q, u, o) { var s = Math.sin(q.om), k0 = Math.sin((1 - u) * q.om) / s, k1 = Math.sin(u * q.om) / s, l = 1 + q.h * Math.sin(Math.PI * u); o[0] = (q.a[0] * k0 + q.b[0] * k1) * l; o[1] = (q.a[1] * k0 + q.b[1] * k1) * l; o[2] = (q.a[2] * k0 + q.b[2] * k1) * l; return o; }
+  function hidden(p) { return p[2] < 0 && p[0] * p[0] + p[1] * p[1] < 1; } // behind the sphere and inside its disc
+  if (RM) for (var s0 = 0; s0 < 12 && arcs.length < 4; s0++) { cosA = Math.cos(A); sinA = Math.sin(A); var q0 = pickArc(); if (q0) { q0.age = q0.dur; q0.still = true; arcs.push(q0); } }
+  var P = [0, 0, 0], Q = [0, 0, 0], buckets = [[], [], [], [], [], []];
+  function ringAt(c, rad, alpha, lw) { // a small circle lying on the sphere around point c
+    var t1 = Math.abs(c[1]) < .9 ? [0, 1, 0] : [1, 0, 0], ax = [c[1] * t1[2] - c[2] * t1[1], c[2] * t1[0] - c[0] * t1[2], c[0] * t1[1] - c[1] * t1[0]];
+    var l = Math.hypot(ax[0], ax[1], ax[2]); ax = [ax[0] / l, ax[1] / l, ax[2] / l];
+    var ay = [c[1] * ax[2] - c[2] * ax[1], c[2] * ax[0] - c[0] * ax[2], c[0] * ax[1] - c[1] * ax[0]], cr = Math.cos(rad), sr = Math.sin(rad), first = true;
+    g.beginPath();
+    for (var k = 0; k <= 28; k++) {
+      var th = k / 28 * Math.PI * 2, ct = Math.cos(th) * sr, s2 = Math.sin(th) * sr;
+      rot([c[0] * cr + ax[0] * ct + ay[0] * s2, c[1] * cr + ax[1] * ct + ay[1] * s2, c[2] * cr + ax[2] * ct + ay[2] * s2], P);
+      if (P[2] < 0) { first = true; continue; }
+      var sx = cx + P[0] * R, sy = cy - P[1] * R; if (first) g.moveTo(sx, sy); else g.lineTo(sx, sy); first = false;
+    }
+    g.strokeStyle = 'rgba(160,255,215,' + alpha.toFixed(3) + ')'; g.lineWidth = lw; g.stroke();
+  }
+  function draw() {
+    var w = cv.w, h = cv.h; if (!w || !h) return;
+    if (!grad || grad.w !== w || grad.h !== h) geo();
+    cosA = Math.cos(A); sinA = Math.sin(A);
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = grad.halo; g.fillRect(0, 0, w, h);
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = grad.body; g.fill();
+    // land dots, front half only, brighter and larger toward the viewer; six alpha buckets keep it to six fills
+    var dot = clamp(R / 125, .55, 1.6), b, i, n = D.n;
+    for (b = 0; b < 6; b++) buckets[b].length = 0;
+    for (i = 0; i < n; i++) {
+      var px = D.x[i], py = D.y[i], pz = D.z[i], x1 = px * cosA + pz * sinA, z1 = -px * sinA + pz * cosA, y2 = py * cosB - z1 * sinB, z2 = py * sinB + z1 * cosB;
+      if (z2 <= .02) continue;
+      b = Math.min(5, z2 * 6 | 0); buckets[b].push(cx + x1 * R, cy - y2 * R);
+    }
+    for (b = 0; b < 6; b++) {
+      var L = buckets[b], zf = (b + .5) / 6, r = dot * (.55 + .5 * zf); if (!L.length) continue;
+      g.beginPath();
+      for (i = 0; i < L.length; i += 2) { g.moveTo(L[i] + r, L[i + 1]); g.arc(L[i], L[i + 1], r, 0, 6.2832); }
+      g.fillStyle = 'rgba(' + (150 + 90 * zf | 0) + ',255,' + (200 + 30 * zf | 0) + ',' + (.18 + .78 * zf * zf).toFixed(3) + ')'; g.fill();
+    }
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = grad.rim; g.fill();
+    // arcs: a bright head runs ahead, the tail follows it in; everything adds light
+    g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    var K = 36;
+    for (var a = 0; a < arcs.length; a++) {
+      var q = arcs[a], head = clamp(q.age / q.dur, 0, 1), tail = clamp((q.age - q.dur * .55) / q.dur, 0, 1);
+      head = 1 - Math.pow(1 - head, 2.2); tail = tail * tail * (3 - 2 * tail);
+      if (q.still) { head = 1; tail = 0; }
+      if (head - tail < .002) continue;
+      var prevOk = false, ox = 0, oy = 0;
+      for (var k = 0; k <= K; k++) {
+        var u = tail + (head - tail) * k / K; rot(slerp(q, u, Q), P);
+        var sx = cx + P[0] * R, sy = cy - P[1] * R, ok = !hidden(P);
+        if (ok && prevOk) {
+          var f = k / K; g.beginPath(); g.moveTo(ox, oy); g.lineTo(sx, sy);
+          g.strokeStyle = 'rgba(' + (90 + 165 * f * f | 0) + ',255,' + (190 + 65 * f | 0) + ',' + (.1 + .9 * f * f).toFixed(3) + ')';
+          g.lineWidth = dot * (1.2 + 1.8 * f); g.stroke();
+        }
+        prevOk = ok; ox = sx; oy = sy;
+      }
+      // the head: a small glow while it travels
+      if (head < 1 && prevOk) { var hg = g.createRadialGradient(ox, oy, 0, ox, oy, dot * 7); hg.addColorStop(0, 'rgba(230,255,245,.9)'); hg.addColorStop(1, 'rgba(77,255,176,0)'); g.fillStyle = hg; g.fillRect(ox - dot * 7, oy - dot * 7, dot * 14, dot * 14); }
+      // the two cities
+      [q.a, q.b].forEach(function (c, ci) {
+        rot(c, P); if (P[2] <= 0) return;
+        var on = ci === 0 ? 1 - tail : (head >= 1 ? 1 - tail : 0); if (on <= 0) return;
+        g.beginPath(); g.arc(cx + P[0] * R, cy - P[1] * R, dot * 1.7, 0, 6.2832); g.fillStyle = 'rgba(220,255,240,' + (.9 * on * (.4 + .6 * P[2])).toFixed(3) + ')'; g.fill();
+      });
+    }
+    for (var j = 0; j < rings.length; j++) { var rg = rings[j], e = rg.age; ringAt(rg.c, .015 + e * .09, (1 - e) * (1 - e) * .85, dot * 1.2); }
+    g.globalCompositeOperation = 'source-over';
+  }
+  // drag: the surface follows the pointer sideways; letting go keeps the speed, which eases back to the idle turn
+  var lastX = 0, lastT = 0, vS = 0;
+  x.on(root, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    drag = e.pointerId; lastX = e.clientX; lastT = performance.now(); vS = 0; root.classList.add('dgl-drag');
+    try { root.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  x.on(root, 'pointermove', function (e) {
+    if (drag !== e.pointerId) return;
+    var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(1, now - lastT) / 1000; lastX = e.clientX; lastT = now;
+    var da = dx / Math.max(40, R); A += da; vS += (da / dt - vS) * .45; dirty = true;
+  });
+  function up(e) {
+    if (drag !== e.pointerId) return; drag = null; root.classList.remove('dgl-drag');
+    vel = RM ? 0 : (performance.now() - lastT > 90 ? IDLE : clamp(vS, -7, 7)); // held still before letting go: no flick
+  }
+  x.on(root, 'pointerup', up); x.on(root, 'pointercancel', up);
+  x.on(root, 'keydown', function (e) {
+    var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); if (RM) { A += d * .3; dirty = true; } else vel = clamp(vel + d * 1.4, -7, 7);
+  });
+  x.loop(function (t) {
+    var dt = clamp((t - prev) / 1000, 0, .033); prev = t;
+    if (!RM) {
+      T += dt;
+      if (drag === null) { A += vel * dt; vel += (IDLE - vel) * (1 - Math.exp(-dt * 1.3)); }
+      spawnT -= dt;
+      if (spawnT <= 0 && arcs.length < 5) { cosA = Math.cos(A); sinA = Math.sin(A); var q = pickArc(); if (q) arcs.push(q); spawnT = .55 + Math.random() * .5; }
+      for (var i = arcs.length - 1; i >= 0; i--) {
+        var a = arcs[i], was = a.age; a.age += dt;
+        if (was < a.dur && a.age >= a.dur) rings.push({ c: a.b, age: 0 });
+        if (a.age > a.dur * 1.6) arcs.splice(i, 1);
+      }
+      for (var j = rings.length - 1; j >= 0; j--) { rings[j].age += dt / .9; if (rings[j].age >= 1) rings.splice(j, 1); }
+      draw();
+    } else if (dirty) { dirty = false; draw(); }
+  });
+};
+CODE['dotted-globe-with-arcs'] = [
+  '// Canvas 2D. dots: unit vectors on land (Fibonacci sphere + a land bitmap). A = yaw, B = tilt.',
+  'for (let i = 0; i < dots.length; i++) {',
+  '  const [x, y, z] = dots[i];',
+  '  const x1 = x * cos(A) + z * sin(A), z1 = -x * sin(A) + z * cos(A);',
+  '  const y2 = y * cos(B) - z1 * sin(B), z2 = y * sin(B) + z1 * cos(B);',
+  '  if (z2 <= 0) continue;                              // back side: skip',
+  '  ctx.globalAlpha = 0.2 + 0.8 * z2 * z2;                // brighter toward you',
+  '  ctx.moveTo(cx + x1 * R + r, cy - y2 * R); ctx.arc(cx + x1 * R, cy - y2 * R, r, 0, 7);',
+  '}',
+  '// an arc: great-circle slerp between two cities, lifted in the middle',
+  'function arcPoint(a, b, om, u, h) {',
+  '  const k0 = sin((1 - u) * om) / sin(om), k1 = sin(u * om) / sin(om);',
+  '  const lift = 1 + h * sin(PI * u);',
+  '  return a.map((v, i) => (v * k0 + b[i] * k1) * lift);',
+  '}',
+  '// draw from tail to head with ctx.globalCompositeOperation = "lighter"; hide a point',
+  '// when z < 0 and x*x + y*y < 1 (behind the globe).',
+  '// drag: A += dx / R; on release keep the speed and ease back to the idle turn',
+  'vel += (IDLE - vel) * (1 - Math.exp(-dt * 1.3)); A += vel * dt;'
+].join('\n');
+
+/* ---------- god rays ---------- */
+var ADV5_GDR_SCENE = [
+  'uniform vec2 uRes; uniform vec2 uSun; uniform vec4 uS[12];',
+  'float sdBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }',
+  'float sdTri(vec2 p, float r) { const float k = 1.7320508; p.x = abs(p.x) - r; p.y = p.y + r / k; if (p.x + k * p.y > 0.) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.; p.x -= clamp(p.x, -2. * r, 0.); return -length(p) * sign(p.y); }',
+  'float shapes(vec2 p) {',
+  '  float d = 1e5;',
+  '  for (int i = 0; i < 12; i++) {',
+  '    vec4 s = uS[i]; vec2 q = p - s.xy; float r = s.z, e;',
+  '    if (s.w < .5) e = length(q) - r;',
+  '    else if (s.w < 1.5) e = abs(length(q) - r * .74) - r * .26;',
+  '    else if (s.w < 2.5) e = sdBox(q, vec2(r * 1.45, r * .5), r * .5);',
+  '    else if (s.w < 3.5) e = sdBox(q, vec2(r * .82), r * .26);',
+  '    else e = sdTri(vec2(q.x, -q.y + r * .2), r * .95) - r * .14;',
+  '    d = min(d, e);',
+  '  }',
+  '  return d;',
+  '}',
+  'float ridge(float x) { float u = x / uRes.x; return uRes.y * (.86 - .055 * sin(u * 5.1 + 1.3) - .03 * sin(u * 12.7 + 2.) - .012 * sin(u * 29. + .5)); }',
+  'float occl(vec2 p) { return max(1. - smoothstep(-.8, .8, shapes(p)), smoothstep(-.8, .8, p.y - ridge(p.x))); }',
+  'float sunR() { return min(uRes.x, uRes.y) * .068; }'
+].join('\n');
+demos['god-rays'] = function (st, x) {
+  st.innerHTML = '<div class="gdr" role="img" aria-label="Beams of light stream from a sun through a row of drifting shapes. Move the pointer to steer the sun."></div>';
+  var root = st.firstChild, W = 0, H = 0, T = 0, prev = 0, dirty = true, follow = 0, holdT = 0;
+  var sun = { x: 0, y: 0, set: false }, ptr = { x: 0, y: 0, on: false }, S = new Float32Array(48);
+  var KIND = [1, 0, 3, 2, 4, 0, 3, 1, 0, 2, 4, 3], SIZE = [.075, .042, .05, .04, .062, .036, .046, .058, .05, .036, .052, .04], YOFF = [-.02, .1, -.11, .06, -.05, .14, .02, -.13, .08, -.04, .12, -.09];
+  function idle(t) { var s = Math.sin(t * .17 + 2.2); return [W * (.5 + .32 * s), H * (.3 + .1 * s * s)]; } // a slow arc that keeps passing behind the row
+  function layout(t) { // the row drifts left forever and bobs a little
+    var m = Math.min(W, H), span = W + m * .5, gap = span / 12;
+    for (var i = 0; i < 12; i++) {
+      var px = ((i * gap - t * W * .022) % span + span) % span - m * .25;
+      S[i * 4] = px; S[i * 4 + 1] = H * (.42 + YOFF[i]) + Math.sin(t * .6 + i * 1.7) * H * .018; S[i * 4 + 2] = m * SIZE[i]; S[i * 4 + 3] = KIND[i];
+    }
+  }
+  var occP, cmpP, occ = null;
+  var gl = adv5Gl(x, root, {
+    px: 1.3e6,
+    fail: function () { root.innerHTML = '<div class="gdr-fb"></div><p class="adv5-fbn">WebGL2 is off here: a still stand-in</p>'; },
+    onUp: function () { dirty = true; },
+    onSize: function (w, h) { W = w; H = h; if (!sun.set) { var s = RM ? [W * .6, H * .3] : idle(T); sun.x = s[0]; sun.y = s[1]; sun.set = true; } dirty = true; },
+    make: function (g) {
+      occ = null; // a new context: the old targets died with the old one
+      // pass 1, half size: the light source, and black wherever a shape or the hills block it
+      occP = adv5Prog(g, '#version 300 es\nprecision highp float;\n' + ADV5_GDR_SCENE + '\nuniform vec2 uPx; out vec4 o;\nvoid main() {\n' +
+        '  vec2 p = vec2(gl_FragCoord.x, uPx.y - gl_FragCoord.y) / uPx * uRes;\n' +
+        '  float d = length(p - uSun), r = sunR();\n' +
+        '  float L = smoothstep(r * 1.05, r * .85, d) + .9 * exp(-d * d / (r * r * 6.));\n' +
+        '  o = vec4(vec3(L * (1. - occl(p))), 1.);\n}');
+      // pass 2, full size: radial blur of pass 1 toward the light (GPU Gems 3, ch. 13) over the sky and silhouettes
+      cmpP = adv5Prog(g, '#version 300 es\nprecision highp float;\n' + ADV5_GDR_SCENE + '\nuniform vec2 uPx; uniform sampler2D uOcc; uniform float uDensity, uWeight, uDecay, uExposure; out vec4 o;\n' +
+        'float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n' +
+        '  vec2 uv = gl_FragCoord.xy / uPx, p = vec2(uv.x, 1. - uv.y) * uRes;\n' +
+        '  vec2 L = vec2(uSun.x / uRes.x, 1. - uSun.y / uRes.y);\n' +
+        '  vec2 dl = (uv - L) * uDensity / 40.; vec2 c = uv; float il = 1., acc = 0.;\n' +
+        '  for (int i = 0; i < 40; i++) { c -= dl; acc += texture(uOcc, c).r * il * uWeight; il *= uDecay; }\n' +
+        '  float r = sunR(), d = length(p - uSun), m = min(uRes.x, uRes.y);\n' +
+        '  vec3 col = mix(vec3(.03, .028, .06), vec3(.008, .01, .022), uv.y);\n' +
+        '  col += vec3(.55, .28, .12) * .16 * exp(-d * d / (m * m * .08));\n' +
+        '  col += vec3(1., .93, .78) * smoothstep(r, r * .82, d) + vec3(1., .7, .4) * .5 * exp(-d * d / (r * r * 4.));\n' +
+        '  float sd = shapes(p), hill = smoothstep(-.8, .8, p.y - ridge(p.x)), oc = max(1. - smoothstep(-.8, .8, sd), hill);\n' +
+        '  float face = 0., near = exp(-d / (m * .55));\n' +
+        '  if (sd < 1. && sd > -m * .03) { vec2 e = vec2(1., 0.);\n' +
+        '    vec2 n = normalize(vec2(shapes(p + e.xy) - shapes(p - e.xy), shapes(p + e.yx) - shapes(p - e.yx)) + 1e-5);\n' +
+        '    face = max(dot(n, normalize(uSun - p)), 0.); }\n' +
+        '  vec3 sil = vec3(.02, .02, .035) + vec3(1., .66, .36) * smoothstep(-m * .018, 0., sd) * (.15 + 1.1 * face) * near;\n' +
+        '  sil = mix(sil, vec3(.012, .012, .022) + vec3(.5, .3, .16) * smoothstep(-m * .012, 0., ridge(p.x) - p.y) * near * .6, hill);\n' +
+        '  col = mix(col, sil, oc);\n' +
+        '  float ray = pow(acc * uExposure, 1.7) * 1.25;\n' +
+        '  col += vec3(1., .78, .52) * ray * (1. - .35 * oc);\n' +
+        '  col = 1. - exp(-col * 1.25);\n' +
+        '  o = vec4(col + (hash(gl_FragCoord.xy) - .5) / 255., 1.);\n}');
+      adv5Quad(g);
+      return {
+        size: function (pw, ph) { adv5Free(g, occ); occ = adv5Target(g, Math.ceil(pw / 2), Math.ceil(ph / 2)); },
+        draw: function () {
+          var a = occP.u, b = cmpP.u;
+          g.bindFramebuffer(g.FRAMEBUFFER, occ.f); g.viewport(0, 0, occ.w, occ.h); g.useProgram(occP.p);
+          g.uniform2f(a.uRes, W, H); g.uniform2f(a.uSun, sun.x, sun.y); g.uniform4fv(a.uS, S); g.uniform2f(a.uPx, occ.w, occ.h);
+          g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+          g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight); g.useProgram(cmpP.p);
+          g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, occ.t); g.uniform1i(b.uOcc, 0);
+          g.uniform2f(b.uRes, W, H); g.uniform2f(b.uSun, sun.x, sun.y); g.uniform4fv(b.uS, S); g.uniform2f(b.uPx, g.drawingBufferWidth, g.drawingBufferHeight);
+          g.uniform1f(b.uDensity, 1.); g.uniform1f(b.uWeight, .05); g.uniform1f(b.uDecay, .977); g.uniform1f(b.uExposure, 1.04);
+          g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        }
+      };
+    }
+  });
+  function aim(px, py) { ptr.x = clamp(px, W * .04, W * .96); ptr.y = clamp(py, H * .06, H * .7); ptr.on = true; holdT = 0; dirty = true; }
+  x.pointer(root, {
+    move: function (px, py) { aim(px, py); },
+    enter: function (px, py) { aim(px, py); },
+    leave: function (e) { if (e && e.pointerType === 'touch') { holdT = 2.6; return; } ptr.on = false; dirty = true; } // a finger lifts at once: the sun stays a moment, then drifts back
+  });
+  x.on(root, 'pointerdown', function (e) { var r = root.getBoundingClientRect(); aim(e.clientX - r.left, e.clientY - r.top); });
+  x.loop(function (t) {
+    var dt = clamp((t - prev) / 1000, 0, .033); prev = t;
+    if (!W) return;
+    if (!RM) T += dt;
+    if (holdT > 0) { holdT -= dt; if (holdT <= 0) { ptr.on = false; dirty = true; } }
+    var f0 = follow, sx = sun.x, sy = sun.y;
+    follow += ((ptr.on ? 1 : 0) - follow) * (1 - Math.exp(-dt * (RM ? 30 : 3.2)));
+    var id = RM ? [W * .6, H * .3] : idle(T), tx = id[0] + (ptr.x - id[0]) * follow, ty = id[1] + (ptr.y - id[1]) * follow;
+    var k = RM ? 1 : 1 - Math.exp(-dt * 9); sun.x += (tx - sun.x) * k; sun.y += (ty - sun.y) * k;
+    var moved = Math.abs(sun.x - sx) + Math.abs(sun.y - sy) > .02 || Math.abs(follow - f0) > 1e-4;
+    if (RM && !moved && !dirty) return;
+    layout(RM ? 4 : T);
+    if (gl.draw()) dirty = false;
+  });
+};
+CODE['god-rays'] = [
+  '// WebGL2, two passes (GPU Gems 3, ch. 13: volumetric light scattering)',
+  '// 1. half size: the light (sun disc + halo), black where a shape blocks it',
+  'o = vec4(vec3(sunLight(p) * (1. - occluder(p))), 1.);',
+  '',
+  '// 2. full size: march from each pixel toward the light, adding up the mask',
+  'vec2 L = sunUV;                                // light position, 0..1',
+  'vec2 step = (uv - L) * density / 40.;          // density 1.0',
+  'vec2 c = uv; float illum = 1., rays = 0.;',
+  'for (int i = 0; i < 40; i++) {',
+  '  c -= step;',
+  '  rays += texture(uOcclusion, c).r * illum * weight;   // weight .05',
+  '  illum *= decay;                                       // decay .977',
+  '}',
+  'col = mix(sky(p), silhouette(p), occluder(p));',
+  'col += vec3(1., .78, .52) * pow(rays * exposure, 1.7) * 1.25;  // the power keeps the gaps dark',
+  '',
+  '// JS: the sun eases toward the pointer, and back to its idle arc on leave',
+  'follow += ((hover ? 1 : 0) - follow) * (1 - Math.exp(-dt * 3.2));',
+  'target = lerp(idleArc(t), pointer, follow);',
+  'sun += (target - sun) * (1 - Math.exp(-dt * 9));'
+].join('\n');
+
+/* ---------- water caustics ---------- */
+demos['water-caustics'] = function (st, x) {
+  st.innerHTML = '<div class="wcx" role="img" aria-label="Light patterns from moving water play over a tiled pool floor. Click or tap to drop a ripple."></div>';
+  var root = st.firstChild, T = RM ? 9.5 : 0, prev = 0, dirty = true, RP = new Float32Array(16), rip = [], W = 0, H = 0;
+  var P;
+  var gl = adv5Gl(x, root, {
+    px: 1.2e6,
+    fail: function () { root.innerHTML = '<div class="wcx-fb"></div><p class="adv5-fbn">WebGL2 is off here: a still stand-in</p>'; },
+    onUp: function () { dirty = true; },
+    onSize: function (w, h) { W = w; H = h; dirty = true; },
+    make: function (g) {
+      P = adv5Prog(g, [
+        '#version 300 es', 'precision highp float;',
+        'uniform vec2 uRes, uPx; uniform float uT; uniform vec4 uR[4]; out vec4 o;',
+        'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+        // the classic iterative caustic: 5 rounds of sin/cos domain warp, then a sharp power
+        'float caustic(vec2 uv, float t) {',
+        '  vec2 p = uv * 6.2831853 - 250., i = p; float c = 1., inten = .005;',
+        '  for (int n = 0; n < 5; n++) {',
+        '    float tt = t * (1. - 3.5 / float(n + 1));',
+        '    i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));',
+        '    c += 1. / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));',
+        '  }',
+        '  c /= 5.; c = 1.17 - pow(c, 1.4);',
+        '  return pow(abs(c), 8.);',
+        '}',
+        'void main() {',
+        '  vec2 p = vec2(gl_FragCoord.x, uPx.y - gl_FragCoord.y) / uPx * uRes;',
+        '  float m = min(uRes.x, uRes.y);',
+        // ripples: a ring that runs outward and pushes the warp input for 2 s
+        '  vec2 off = vec2(0.); float ring = 0.;',
+        '  for (int k = 0; k < 4; k++) {',
+        '    vec4 r = uR[k]; if (r.w < .5) continue;',
+        '    vec2 d = p - r.xy; float dist = length(d), rad = r.z * m * .5, fade = 1. - r.z / 2.;',
+        '    float env = exp(-pow((dist - rad) / (m * .085), 2.)) * fade * fade;',
+        '    off += d / (dist + 1e-3) * sin((dist - rad) / (m * .018)) * env;',
+        '    ring += env * max(sin((dist - rad) / (m * .018)), 0.);',
+        '  }',
+        '  vec2 uv = p / m * 1.75;',
+        '  float t = uT * .42 + 23.;',
+        '  vec2 w = uv + off * .045;',
+        '  float c = caustic(w, t), c2 = caustic(w + vec2(.006, .004), t);',
+        // refraction: the tiles wobble a little with the same field
+        '  vec2 tuv = p / (m * .1) + vec2(sin(t * 1.3 + uv.y * 7.), cos(t * 1.1 + uv.x * 6.)) * .05 + off * .32;',
+        '  vec2 f = fract(tuv), id = floor(tuv);',
+        '  float e = min(min(f.x, 1. - f.x), min(f.y, 1. - f.y)), gr = smoothstep(.03, .075, e);',
+        '  float h = hash(id);',
+        '  vec3 tile = mix(vec3(.50, .80, .86), vec3(.60, .87, .90), h);',
+        '  float ly = floor(uRes.y / (m * .1) * .5);',
+        '  float lane = step(abs(id.y - ly), .5);', // a lane line that runs on past both edges
+        '  lane = min(lane, 1.);',
+        '  tile = mix(tile, vec3(.06, .16, .34), lane);',
+        '  vec3 fl = mix(vec3(.30, .52, .58) * (1. - .5 * lane), tile, gr);',
+        '  fl *= .88 + .12 * smoothstep(.0, .5, e);',
+        // light: blue ambient under water, plus the caustic net (green and blue a hair apart)
+        '  vec3 light = vec3(.12, .32, .46) + vec3(c2 * .95, c * 1.08, c * 1.1 + c2 * .2) * 1.7;',
+        '  vec3 col = fl * light;',
+        '  col = mix(col, vec3(.02, .20, .30), .22);',
+        '  col += vec3(.55, .85, .9) * ring * .22;',
+        '  vec2 q = gl_FragCoord.xy / uPx - .5; col *= 1. - dot(q, q) * .9;',
+        '  o = vec4(col + (hash(gl_FragCoord.xy + t) - .5) / 255., 1.);',
+        '}'
+      ].join('\n'));
+      adv5Quad(g);
+      return {
+        size: function () {},
+        draw: function () {
+          var u = P.u; g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight); g.useProgram(P.p);
+          g.uniform2f(u.uRes, W, H); g.uniform2f(u.uPx, g.drawingBufferWidth, g.drawingBufferHeight); g.uniform1f(u.uT, T); g.uniform4fv(u.uR, RP);
+          g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        }
+      };
+    }
+  });
+  function drop(px, py) { if (RM) return; rip.push({ x: px, y: py, a: 0 }); if (rip.length > 4) rip.shift(); }
+  function loc(e) { var r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  var down = null, lastDrop = 0;
+  x.on(root, 'pointerdown', function (e) { var a = loc(e); drop(a[0], a[1]); if (e.pointerType === 'mouse') { down = a; lastDrop = performance.now(); } });
+  x.on(root, 'pointermove', function (e) { // mouse held down: a trail of ripples
+    if (!down || !(e.buttons & 1)) { down = null; return; }
+    var a = loc(e), now = performance.now();
+    if (now - lastDrop > 140 && Math.hypot(a[0] - down[0], a[1] - down[1]) > 18) { drop(a[0], a[1]); down = a; lastDrop = now; }
+  });
+  x.on(root, 'pointerup', function () { down = null; });
+  x.loop(function (t) {
+    var dt = clamp((t - prev) / 1000, 0, .033); prev = t;
+    if (!W) return;
+    if (RM) { if (!dirty) return; if (gl.draw()) dirty = false; return; }
+    T += dt;
+    for (var i = rip.length - 1; i >= 0; i--) { rip[i].a += dt; if (rip[i].a >= 2) rip.splice(i, 1); }
+    for (var k = 0; k < 4; k++) { var r = rip[k]; RP[k * 4] = r ? r.x : 0; RP[k * 4 + 1] = r ? r.y : 0; RP[k * 4 + 2] = r ? r.a : 0; RP[k * 4 + 3] = r ? 1 : 0; }
+    gl.draw();
+  });
+};
+CODE['water-caustics'] = [
+  '// WebGL2, one pass. The caustic net: 5 rounds of sin/cos domain warp.',
+  'float caustic(vec2 uv, float t) {',
+  '  vec2 p = uv * 6.2831853 - 250., i = p; float c = 1.;',
+  '  for (int n = 0; n < 5; n++) {',
+  '    float tt = t * (1. - 3.5 / float(n + 1));',
+  '    i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));',
+  '    c += 1. / length(vec2(p.x / (sin(i.x + tt) / .005), p.y / (cos(i.y + tt) / .005)));',
+  '  }',
+  '  c = 1.17 - pow(c / 5., 1.4);',
+  '  return pow(abs(c), 8.);                       // thin bright lines',
+  '}',
+  'void main() {',
+  '  vec2 off = ripple(p);                            // radial sine from a click, fades over 2 s',
+  '  float c = caustic(uv + off * .045, uTime);',
+  '  vec2 tileUV = p / tileSize + wobble(uTime) + off * .32;   // tiles refract with the water',
+  '  vec3 floorCol = tiles(tileUV);',
+  '  vec3 light = vec3(.12, .32, .46) + vec3(.95, 1.08, 1.1) * c * 1.7;  // blue ambient + net',
+  '  o = vec4(floorCol * light, 1.);',
+  '}'
+].join('\n');
+
+/* ---------- bloom glow ---------- */
+demos['bloom-glow'] = function (st, x) {
+  st.innerHTML = '<div class="blx" role="img" aria-label="Neon signs on a dark brick wall spill soft light. Hover or tap a sign to make it glow brighter."></div>';
+  var root = st.firstChild, T = 0, prev = 0, W = 0, H = 0, dirty = true, hot = -1, tapT = 0;
+  var K = [{ p: .8, v: 0, t: .8 }, { p: .8, v: 0, t: .8 }, { p: .8, v: 0, t: .8 }], FL = [1, 1, 1], flick = { i: -1, t: 0, next: 3 };
+  var SIGN = []; // hit circles in css px: [x, y, r]
+  var cs = getComputedStyle(document.body), FONT = cs.getPropertyValue('--display').trim() || 'system-ui, sans-serif';
+  var mk = document.createElement('canvas'), mtex = null, needMask = true;
+  function layout() {
+    var m = Math.min(W, H);
+    SIGN = [[W * .5, H * .6, m * .34], [W * .2, H * .27, m * .17], [W * .81, H * .27, m * .15]];
+  }
+  function paintMask(pw, ph) { // the neon tubes: sign 1 in red, 2 in green, 3 in blue; soft edge, hot core
+    mk.width = pw; mk.height = ph;
+    var g = mk.getContext('2d'), s = pw / W, m = Math.min(W, H), tw = Math.max(2, m * .016);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, pw, ph);
+    g.setTransform(s, 0, 0, s, 0, 0); g.lineCap = 'round'; g.lineJoin = 'round';
+    function tube(col, fn) {
+      g.globalCompositeOperation = 'lighter'; g.strokeStyle = g.fillStyle = col;
+      g.filter = 'blur(' + (tw * s * .55).toFixed(1) + 'px)'; g.lineWidth = tw * 1.5; fn(); // soft glass edge
+      g.filter = 'none'; g.lineWidth = tw * .7; fn();                                   // hot core
+    }
+    var A = SIGN[0], B = SIGN[1], C = SIGN[2], fs = Math.min(m * .34, W * .2);
+    tube('rgb(255,0,0)', function () {
+      g.font = '500 ' + fs.toFixed(1) + 'px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('glow', A[0], A[1]);
+      g.beginPath(); g.moveTo(A[0] - fs * 1.05, A[1] + fs * .62); g.lineTo(A[0] + fs * 1.05, A[1] + fs * .62); g.stroke();
+    });
+    g.globalCompositeOperation = 'source-over';
+    tube('rgb(0,255,0)', function () { // a ringed planet: the back of the orbit is hidden by the planet
+      var r = B[2] * .55; g.beginPath(); g.ellipse(B[0], B[1], r * 1.75, r * .46, -.32, Math.PI, Math.PI * 2); g.stroke();
+    });
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.filter = 'none';
+    g.beginPath(); g.arc(B[0], B[1], B[2] * .55 - tw * .2, 0, Math.PI * 2); g.fill();
+    tube('rgb(0,255,0)', function () {
+      var r = B[2] * .55; g.beginPath(); g.arc(B[0], B[1], r, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.ellipse(B[0], B[1], r * 1.75, r * .46, -.32, 0, Math.PI); g.stroke();
+    });
+    tube('rgb(0,0,255)', function () {
+      var r = C[2]; g.beginPath();
+      g.moveTo(C[0] + r * .28, C[1] - r * .95); g.lineTo(C[0] - r * .38, C[1] + r * .08); g.lineTo(C[0] + r * .06, C[1] + r * .08); g.lineTo(C[0] - r * .26, C[1] + r * .95);
+      g.lineTo(C[0] + r * .42, C[1] - r * .18); g.lineTo(C[0] - r * .02, C[1] - r * .18); g.closePath(); g.stroke();
+    });
+    g.globalCompositeOperation = 'source-over';
+  }
+  var EMIS = [
+    'uniform sampler2D uMask; uniform vec3 uK;',
+    'const vec3 C0 = vec3(1., .2, .58), C1 = vec3(.16, .82, 1.), C2 = vec3(1., .64, .12);',
+    'vec3 emis(vec2 uv) {',
+    '  vec3 m = texture(uMask, uv).rgb;',
+    '  vec3 e = C0 * m.r * uK.x + C1 * m.g * uK.y + C2 * m.b * uK.z;',
+    '  vec3 h = pow(m, vec3(3.)) * uK;',
+    '  return e + (h.x + h.y + h.z) * .5;',
+    '}'
+  ].join('\n');
+  var HEAD = '#version 300 es\nprecision highp float;\nout vec4 o;\n';
+  var pBright, pDown, pUp, pOut, L = [];
+  var gl = adv5Gl(x, root, {
+    px: 1.4e6,
+    fail: function () {
+      root.innerHTML = '<div class="blx-fb"><i class="blx-r"></i><i class="blx-b"><svg viewBox="0 0 20 40"><path d="M13 2L4 21h7L6 38l11-21h-7z"/></svg></i><i class="blx-w">glow</i></div><p class="adv5-fbn">WebGL2 is off here: CSS drop-shadow stand-in</p>';
+    },
+    onUp: function () { needMask = true; dirty = true; },
+    onSize: function (w, h) { W = w; H = h; layout(); needMask = true; dirty = true; },
+    make: function (g) {
+      L = [];
+      // 1. scene + threshold at half size: only the bright tubes pass
+      pBright = adv5Prog(g, HEAD + EMIS + '\nuniform vec2 uPx;\nvoid main() { vec3 e = emis(gl_FragCoord.xy / uPx); o = vec4(max(e - .06, 0.) * .3, 1.); }');
+      // 2. dual Kawase: down 3 levels (5 taps each), then up (8 taps), mixing in the level of the same size
+      pDown = adv5Prog(g, HEAD + 'uniform sampler2D uSrc; uniform vec2 uPx, uHp;\nvoid main() { vec2 uv = gl_FragCoord.xy / uPx;\n' +
+        '  vec3 s = texture(uSrc, uv).rgb * 4. + texture(uSrc, uv - uHp).rgb + texture(uSrc, uv + uHp).rgb + texture(uSrc, uv + vec2(uHp.x, -uHp.y)).rgb + texture(uSrc, uv - vec2(uHp.x, -uHp.y)).rgb;\n' +
+        '  o = vec4(s / 8., 1.); }');
+      pUp = adv5Prog(g, HEAD + 'uniform sampler2D uSrc, uAdd; uniform vec2 uPx, uHp; uniform float uMix, uDith; float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvoid main() { vec2 uv = gl_FragCoord.xy / uPx, h = uHp;\n' +
+        '  vec3 s = texture(uSrc, uv + vec2(-h.x * 2., 0.)).rgb + texture(uSrc, uv + vec2(h.x * 2., 0.)).rgb + texture(uSrc, uv + vec2(0., h.y * 2.)).rgb + texture(uSrc, uv + vec2(0., -h.y * 2.)).rgb\n' +
+        '    + (texture(uSrc, uv + h).rgb + texture(uSrc, uv - h).rgb + texture(uSrc, uv + vec2(h.x, -h.y)).rgb + texture(uSrc, uv + vec2(-h.x, h.y)).rgb) * 2.;\n' +
+        '  o = vec4(max(mix(s / 12., texture(uAdd, uv).rgb, uMix) + (hash(gl_FragCoord.xy) - .5) / 255. * uDith, 0.), 1.); }');
+      // 3. composite: the wall, lit by the blurred light, plus the sharp tubes, plus the bloom
+      pOut = adv5Prog(g, HEAD + EMIS + '\nuniform sampler2D uBloom; uniform vec2 uPx, uRes; uniform float uGlow, uWall;\n' +
+        'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvoid main() {\n' +
+        '  vec2 uv = gl_FragCoord.xy / uPx, p = vec2(uv.x, 1. - uv.y) * uRes; float m = min(uRes.x, uRes.y);\n' +
+        '  vec2 bs = vec2(m * .12, m * .05), b = p / bs; b.x += .5 * mod(floor(b.y), 2.); vec2 f = fract(b), id = floor(b);\n' +
+        '  float mort = smoothstep(0., .035, f.x) * smoothstep(1., .965, f.x) * smoothstep(0., .09, f.y) * smoothstep(1., .91, f.y);\n' +
+        '  vec3 wall = mix(vec3(.018, .016, .02), vec3(.1, .08, .088) * (.7 + .6 * hash(id)), mort);\n' +
+        '  vec3 bl = texture(uBloom, uv).rgb / .3;\n' +
+        '  vec3 lit = bl * uWall; lit /= 1. + lit * .3; vec3 col = wall * (.4 + lit) + emis(uv) + bl * uGlow;\n' +
+        '  vec2 q = uv - .5; col *= 1. - dot(q, q) * .8;\n' +
+        '  col = 1. - exp(-col * 1.35);\n' +
+        '  o = vec4(col + (hash(gl_FragCoord.xy) - .5) / 255., 1.);\n}');
+      adv5Quad(g);
+      var HDR = !!(g.getExtension('EXT_color_buffer_float') || g.getExtension('EXT_color_buffer_half_float')); // smooth glow falloff; without it 8 bits and a dither
+      mtex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, mtex);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      var PW = 0, PH = 0;
+      function pass(P, T0, w, h) { g.bindFramebuffer(g.FRAMEBUFFER, T0 ? T0.f : null); g.viewport(0, 0, w, h); g.useProgram(P.p); g.uniform2f(P.u.uPx, w, h); }
+      function bind(P, name, unit, t) { g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, t); g.uniform1i(P.u[name], unit); }
+      return {
+        size: function (pw, ph) {
+          PW = pw; PH = ph; L.forEach(function (t) { adv5Free(g, t); }); L = [];
+          for (var i = 1; i <= 4; i++) L.push(adv5Target(g, Math.max(1, Math.ceil(pw / Math.pow(2, i))), Math.max(1, Math.ceil(ph / Math.pow(2, i))), HDR)); // 1/2, 1/4, 1/8, 1/16
+          for (var j = 1; j <= 3; j++) L.push(adv5Target(g, L[j - 1].w, L[j - 1].h, HDR)); // up targets: 1/2, 1/4, 1/8
+          needMask = true;
+        },
+        draw: function () {
+          if (needMask) { paintMask(PW, PH); g.bindTexture(g.TEXTURE_2D, mtex); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, mk); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); needMask = false; }
+          var k = [K[0].p * FL[0], K[1].p * FL[1], K[2].p * FL[2]];
+          pass(pBright, L[0], L[0].w, L[0].h); bind(pBright, 'uMask', 0, mtex); g.uniform3f(pBright.u.uK, k[0], k[1], k[2]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+          for (var i = 1; i < 4; i++) { var s = L[i - 1], d = L[i]; pass(pDown, d, d.w, d.h); bind(pDown, 'uSrc', 0, s.t); g.uniform2f(pDown.u.uHp, 1 / s.w, 1 / s.h); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }
+          var src = L[3];
+          for (var u = 2; u >= 0; u--) { var dst = L[4 + u]; pass(pUp, dst, dst.w, dst.h); bind(pUp, 'uSrc', 0, src.t); bind(pUp, 'uAdd', 1, L[u].t); g.uniform2f(pUp.u.uHp, .5 / src.w, .5 / src.h); g.uniform1f(pUp.u.uMix, u === 0 ? .22 : .2); g.uniform1f(pUp.u.uDith, L[0].hdr ? 0 : 1); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); src = dst; }
+          pass(pOut, null, PW, PH); bind(pOut, 'uMask', 0, mtex); bind(pOut, 'uBloom', 1, src.t);
+          g.uniform3f(pOut.u.uK, k[0], k[1], k[2]); g.uniform2f(pOut.u.uRes, W, H); g.uniform1f(pOut.u.uGlow, 1.4); g.uniform1f(pOut.u.uWall, L[0].hdr ? 50 : 12); // 8 bit targets: less wall gain, or the steps show
+          g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        }
+      };
+    }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { needMask = true; dirty = true; });
+  function pick(px, py) {
+    var best = -1, bd = 1e9;
+    for (var i = 0; i < SIGN.length; i++) { var s = SIGN[i], d = Math.hypot(px - s[0], py - s[1]) / s[2]; if (d < 1.15 && d < bd) { bd = d; best = i; } }
+    return best;
+  }
+  function loc(e) { var r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  x.on(root, 'pointermove', function (e) { if (e.pointerType === 'touch') return; var a = loc(e), h = pick(a[0], a[1]); if (h !== hot) { hot = h; root.style.cursor = h >= 0 ? 'pointer' : ''; } });
+  x.on(root, 'pointerleave', function (e) { if (e.pointerType !== 'touch') hot = -1; });
+  x.on(root, 'pointerdown', function (e) { var a = loc(e); hot = pick(a[0], a[1]); if (e.pointerType !== 'mouse') tapT = hot >= 0 ? 2.6 : 0; });
+  function sp(s, dt) { s.v += (-90 * (s.p - s.t) - 13 * s.v) * dt; s.p += s.v * dt; }
+  x.loop(function (t) {
+    var dt = clamp((t - prev) / 1000, 0, .033); prev = t;
+    if (!W) return;
+    if (tapT > 0) { tapT -= dt; if (tapT <= 0) hot = -1; }
+    for (var i = 0; i < 3; i++) K[i].t = hot < 0 ? .8 : hot === i ? 1.3 : .5;
+    var moving = false;
+    if (RM) { for (var j = 0; j < 3; j++) { if (Math.abs(K[j].p - K[j].t) > .001) { K[j].p += (K[j].t - K[j].p) * Math.min(1, dt * 14); moving = true; } } }
+    else {
+      T += dt; moving = true;
+      for (var k = 0; k < 3; k++) sp(K[k], dt);
+      // now and then one tube stutters like an old transformer (never the one you are pointing at)
+      flick.next -= dt; FL[0] = FL[1] = FL[2] = 1;
+      if (flick.i < 0 && flick.next <= 0) { flick.i = Math.random() * 3 | 0; flick.t = 0; if (flick.i === hot) flick.i = -1; flick.next = 5 + Math.random() * 5; }
+      if (flick.i >= 0) { flick.t += dt; var ph = flick.t; FL[flick.i] = ph < .05 || (ph > .11 && ph < .14) || (ph > .3 && ph < .33) ? .25 : 1; if (ph > .45) flick.i = -1; }
+      var br = 1 + .035 * Math.sin(T * 2.1); FL[0] *= br; FL[1] *= 1 + .03 * Math.sin(T * 1.7 + 1); FL[2] *= 1 + .03 * Math.sin(T * 2.6 + 2);
+    }
+    if (!moving && !dirty && !needMask) return;
+    if (gl.draw()) dirty = false;
+  });
+};
+CODE['bloom-glow'] = [
+  '// WebGL2. Blur targets are RGBA16F when the browser can draw to them, RGBA8 with a dither if not.',
+  '// 1. bright pass at half size: keep only what is brighter than a threshold',
+  'o = vec4(max(scene(uv) - .06, 0.) * .3, 1.);       // scaled down: headroom for 8 bits',
+  '// 2. dual Kawase blur: 3 levels down (5 taps) ...',
+  'vec3 down = (t(uv) * 4. + t(uv - hp) + t(uv + hp) + t(uv + vec2(hp.x, -hp.y)) + t(uv - vec2(hp.x, -hp.y))) / 8.;',
+  '// ... then back up (8 taps), mixing in the level of the same size',
+  'vec3 up = (t(uv + vec2(-2. * hp.x, 0.)) + t(uv + vec2(2. * hp.x, 0.)) + t(uv + vec2(0., 2. * hp.y)) + t(uv + vec2(0., -2. * hp.y))',
+  '        + 2. * (t(uv + hp) + t(uv - hp) + t(uv + vec2(hp.x, -hp.y)) + t(uv + vec2(-hp.x, hp.y)))) / 12.;',
+  '// 3. composite: scene + bloom, then tone map so the cores go white',
+  'vec3 lit = bloom * 50.; lit /= 1. + lit * .3;      // the glow also lights the wall, with a soft cap',
+  'vec3 col = wall * (.4 + lit) + scene(uv) + bloom * intensity;',
+  'o = vec4(1. - exp(-col * 1.35), 1.);',
+  '',
+  '// JS: each sign has its own emission; the hovered one springs up',
+  'k[i].target = hovered === i ? 1.3 : hovered < 0 ? .8 : .5;'
+].join('\n');
