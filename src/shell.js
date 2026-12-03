@@ -17,6 +17,7 @@ var ICON = {
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
+  open: 'M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5',
   hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L8 16'
 };
 
@@ -42,13 +43,13 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   Two zones, Basics and Effects. Each category folds out its subsections. A click jumps (smooth scroll), it never
+   Two zones, Effects and then Basics (the page order). Each category folds out its subsections. A click jumps (smooth scroll), it never
    filters; the scrollspy below keeps the current category and subsection lit and the open fold in step. */
 function navItem(view, label, icon, n, color, key) {
   return '<button class="ni" data-view="' + view + '"' + (color ? ' style="--c:' + color + '"' : '') + ' title="' + esc(label) + (key != null ? '  (' + key + ')' : '') + '">' +
     '<span class="ic">' + svgI(icon) + '</span><span class="lb">' + esc(label) + '</span><span class="ct">' + n + '</span></button>';
 }
-var ZONES = [['Basics', ['essentials', 'micro']], ['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']]];
+var ZONES = [['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']], ['Basics', ['micro', 'essentials']]];
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
   effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
@@ -177,11 +178,13 @@ CATS.forEach(function (c) {
       var card = document.createElement('article');
       card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
       card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
-        '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span><span class="go"><b>Open</b>' + svgI(ICON.go) + '</span></button></div>';
+        '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span></button>' +
+        '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" title="Open details">' + svgI(ICON.open) + '</button></div>';
       var stage = $('.stage', card);
       if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
       else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
       $('.name', card).addEventListener('click', function () { openInsp(e.id); });
+      $('.fx-open', card).addEventListener('click', function () { openInsp(e.id); });
       grid.appendChild(card);
       e.card = card; e.sec = sec; e.box = box; cards.push(e);
     });
@@ -342,14 +345,152 @@ cutEl.addEventListener('click', function (ev) {
 /* ---------- copy + toast ---------- */
 var toastEl = $('#toast'), toastT = 0;
 function toast(msg) { toastEl.innerHTML = svgI(ICON.check) + esc(msg); toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 1600); }
+/* the copy button is an icon: on success the copy icon turns into a check that draws itself, with a short ring; it turns back after 1.4 s */
+var COPY_ICONS = '<svg class="i ci-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON.copy + '"/></svg>' +
+  '<svg class="i ci-check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="24" d="' + ICON.check + '"/></svg>';
 function copyText(txt, msg, btn) {
   function done() {
     toast(msg);
-    if (btn) { btn.classList.add('done'); btn.lastChild.nodeValue = 'Copied'; setTimeout(function () { btn.classList.remove('done'); btn.lastChild.nodeValue = 'Copy'; }, 1400); }
+    if (!btn) return;
+    clearTimeout(btn._t); btn.classList.add('reset'); btn.classList.remove('done'); void btn.offsetWidth; btn.classList.remove('reset');   // a second copy snaps back first, so the whole animation plays again
+    btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied'); btn.title = 'Copied';
+    btn._t = setTimeout(function () { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy code'); btn.title = 'Copy code  (C)'; }, 1400);
   }
   function fallback() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
 }
+
+/* ---------- syntax highlighting ----------
+   A small tokeniser for the code snippets, which mix HTML, CSS and JS (and GLSL) in one text. One pass, left to right.
+   At the start of each top-level line it guesses the language of that line, then each token goes out escaped in a
+   span with a tk- class. Text between tokens is escaped too, so a snippet can never inject markup. */
+var HL = (function () {
+  var JS_KW = /^(?:break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|if|import|in|instanceof|let|new|of|return|static|super|switch|this|throw|try|typeof|var|void|while|yield|async|await|true|false|null|undefined|NaN|Infinity|float|int|uint|bool|vec2|vec3|vec4|ivec2|ivec3|ivec4|mat2|mat3|mat4|sampler2D|uniform|varying|attribute|precision|highp|mediump|lowp|out|inout|discard)$/;
+  var JS_BI = /^(?:document|window|Math|console|Array|Object|JSON|Promise|navigator|performance|globalThis|Number|String|Date|Map|Set|WeakMap|Symbol|Error|Intl|CSS|URL)$/;
+  var NEST = /^(?:media|supports|container|layer|starting-style|document|scope)$/;
+  var R = {
+    bcom: /\/\*[\s\S]*?(?:\*\/|$)/y, lcom: /\/\/[^\n]*/y, hcom: /<!--[\s\S]*?(?:-->|$)/y,
+    str: /"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/y, tpl: /`(?:\\[\s\S]|[^\\`])*`?/y,
+    rx: /\/(?![*\/\s])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^\/\\\n\[])+\/[dgimsuy]*/y,
+    num: /(?:0[xX][\da-fA-F]+|(?:\d[\d_]*\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[a-zA-Z%]*/y,
+    id: /[A-Za-z_$][\w$]*/y, pre: /#[a-z]+/y, ws: /[ \t]+/y,
+    cid: /-?[A-Za-z_][\w-]*/y, cvar: /--[\w-]+/y, cat: /@[\w-]+/y, chex: /#[\da-fA-F]{3,8}(?![\w-])/y,
+    csel: /[.#][\w-]+/y, cpse: /::?[\w-]+/y, cattr: /\[([\w-]+)((?:[~|^$*]?=)?)([^\]\n]*)\]/y, cimp: /!important/y,
+    cnum: /-?(?:\d+\.?\d*|\.\d+)(?:[a-zA-Z]+|%)?/y, nested: /[^;{}]*\{/y,
+    htag: /<\/?(?=[A-Za-z])/y, hname: /[A-Za-z][\w:.-]*/y, hattr: /[^\s"'<>\/=]+/y, hend: /\/?>/y, htext: /[^<\n]+/y
+  };
+  function at(re, s, i) { re.lastIndex = i; var m = re.exec(s); return m && m.index === i ? m : null; }
+  /* which language a top-level line starts: 'js', 'css', 'cssd' (a bare declaration), 'html', or null to keep */
+  function kind(line) {
+    var t = line.trim(); if (!t) return null;
+    if (/^(?:\/\/|\/\*)\s*(?:JS|JavaScript)\b/i.test(t)) return 'js';
+    if (/^\/\*\s*CSS\b/i.test(t)) return 'css';
+    if (/^(?:\/\/|\/\*|\*|<!--)/.test(t)) return null;
+    if (/^<[A-Za-z!\/]/.test(t)) return 'html';
+    if (/^(?:if|else|for|while|do|try|catch|finally|switch|return|function|class|const|let|var|async|await|new|import|export|throw|float|int|void|vec[234]|mat[234]|uniform|precision|in|out|bool|#\w+)\b/.test(t)) return 'js';
+    var pre = t.split('{')[0];   // the selector part; the rule body after the brace may hold var( or calc(
+    if (/^(?:[.#*\[:@&>~+]|[a-z][\w-]*(?=[\s.#:\[,>+~{]))[^;=]*\{/.test(t) && !/=>|\bfunction\b/.test(pre) && (t[0] === '@' || !/(?:^|[^:\w-])[\w$]+\s*\(/.test(pre))) return 'css';
+    if (/^-{0,2}[a-z][\w-]*\s*:\s*[^=]*;\s*(?:\/\*.*)?$/.test(t) && !/^[a-z]+\s*:\s*\/\//.test(t)) return 'cssd';
+    if (/^(?:[\w$.\[\]]+\s*(?:\(|[-+*\/%]?=(?!=)|\.\w)|\(|\[|[\w$]+\s*=>)/.test(t)) return 'js';
+    return null;
+  }
+  function run(s) {
+    var out = '', i = 0, n = s.length, mode = 'js', jd = 0, cs = [], topDecl = false, declStart = true, nestSel = 0, pendAt = '',
+      inTag = false, tagName = '', closing = false, prev = '', m, c;
+    function put(cls, t) { out += cls ? '<span class="tk-' + cls + '">' + esc(t) + '</span>' : esc(t); }
+    function plain(t) { out += esc(t); }
+    while (i < n) {
+      c = s[i];
+      /* top of a line: maybe a new language */
+      if ((i === 0 || s[i - 1] === '\n') && ((mode === 'html' && !inTag) || (mode === 'js' && jd === 0) || (mode === 'css' && !cs.length))) {
+        var eol = s.indexOf('\n', i), k = kind(s.slice(i, eol < 0 ? n : eol));
+        if (k) { topDecl = k === 'cssd'; mode = k === 'cssd' ? 'css' : k; declStart = true; nestSel = 0; pendAt = ''; prev = ''; }
+      }
+      if (c === '\n' || c === ' ' || c === '\t') { m = at(R.ws, s, i); var w = m ? m[0] : c; plain(w); i += w.length; continue; }
+      if (mode === 'html') {
+        if (!inTag) {
+          if ((m = at(R.hcom, s, i))) { put('c', m[0]); i += m[0].length; continue; }
+          /* a CSS or JS comment line that follows markup (the language of the line is unknown, so the mode stays) */
+          if (c === '/' && /(?:^|\n)[ \t]*$/.test(s.slice(Math.max(0, i - 80), i)) && ((m = at(R.bcom, s, i)) || (m = at(R.lcom, s, i)))) { put('c', m[0]); i += m[0].length; continue; }
+          if ((m = at(R.htag, s, i))) {
+            closing = m[0].length === 2; put('pu', m[0]); i += m[0].length;
+            m = at(R.hname, s, i); tagName = m[0].toLowerCase(); put('tag', m[0]); i += m[0].length; inTag = true; continue;
+          }
+          m = at(R.htext, s, i); if (m) { plain(m[0]); i += m[0].length; } else { plain(c); i++; }
+          continue;
+        }
+        if ((m = at(R.hend, s, i))) {
+          put('pu', m[0]); i += m[0].length; inTag = false;
+          if (!closing && tagName === 'style') { mode = 'css'; cs = []; topDecl = false; declStart = true; }
+          else if (!closing && tagName === 'script') { mode = 'js'; jd = 0; }
+          continue;
+        }
+        if ((m = at(R.str, s, i))) { put('s', m[0]); i += m[0].length; continue; }
+        if ((m = at(R.hattr, s, i))) { put('attr', m[0]); i += m[0].length; continue; }
+        plain(c); i++; continue;
+      }
+      if ((m = at(R.bcom, s, i))) { put('c', m[0]); i += m[0].length; continue; }
+      if (mode === 'css') {
+        var ctx = cs.length ? cs[cs.length - 1] : (topDecl ? 'd' : 'r');
+        if (c === '/' && s[i + 1] === '/' && /(?:^|\n)[ \t]*$/.test(s.slice(Math.max(0, i - 80), i))) { m = at(R.lcom, s, i); put('c', m[0]); i += m[0].length; continue; }
+        if (c === '<' && /^<\/style/i.test(s.slice(i, i + 8))) { mode = 'html'; cs = []; continue; }
+        if ((m = at(R.str, s, i))) { put('s', m[0]); i += m[0].length; declStart = false; continue; }
+        if (c === '{') {
+          plain(c); i++;
+          cs.push(ctx === 'd' && !nestSel ? 'd' : pendAt ? (NEST.test(pendAt) || /keyframes$/.test(pendAt) ? 'r' : 'd') : 'd');
+          pendAt = ''; nestSel = 0; declStart = true; continue;
+        }
+        if (c === '}') { plain(c); i++; cs.pop(); declStart = true; nestSel = 0; continue; }
+        if (ctx === 'd' && declStart && !nestSel && (m = at(R.nested, s, i)) && !/^\s*-{0,2}[a-z][\w-]*\s*:\s*[^:]*\{/.test(m[0])) nestSel = 1;
+        if (ctx === 'r' || nestSel) { /* selectors and at-rule preludes */
+          if ((m = at(R.cat, s, i))) { pendAt = m[0].slice(1).toLowerCase(); put('at', m[0]); i += m[0].length; continue; }
+          if ((m = at(R.cvar, s, i))) { put('var', m[0]); i += m[0].length; continue; }
+          if (!pendAt && (m = at(R.csel, s, i))) { put('sel', m[0]); i += m[0].length; continue; }
+          if ((m = at(R.cattr, s, i))) { plain('['); put('attr', m[1]); plain(m[2]); if (m[3]) put(/^["']/.test(m[3]) ? 's' : null, m[3]); plain(']'); i += m[0].length; continue; }
+          if (!pendAt && (m = at(R.cpse, s, i))) { put('pse', m[0]); i += m[0].length; continue; }
+          if ((m = at(R.cnum, s, i))) { put('n', m[0]); i += m[0].length; continue; }
+          if ((m = at(R.cid, s, i))) {
+            var after = s.slice(i + m[0].length).match(/^\s*(.)/);
+            put(pendAt ? (after && after[1] === ':' ? 'p' : after && after[1] === '(' ? 'f' : null) : 'tag', m[0]); i += m[0].length; continue;
+          }
+          plain(c); i++; continue;
+        }
+        /* declarations */
+        if (c === ';') { plain(c); i++; declStart = true; continue; }
+        if ((m = at(R.cvar, s, i))) { put(declStart ? 'p' : 'var', m[0]); i += m[0].length; declStart = false; continue; }
+        if ((m = at(R.cimp, s, i))) { put('k', m[0]); i += m[0].length; continue; }
+        if ((m = at(R.chex, s, i))) { put('n', m[0]); i += m[0].length; declStart = false; continue; }
+        if ((m = at(R.cnum, s, i)) && !/[\w-]/.test(s[i - 1] || '')) { put('n', m[0]); i += m[0].length; declStart = false; continue; }
+        if ((m = at(R.cid, s, i))) {
+          var nx = s.slice(i + m[0].length).match(/^\s*(.)/), nc = nx ? nx[1] : '';
+          put(declStart && nc === ':' ? 'p' : nc === '(' && s[i + m[0].length] === '(' ? 'f' : null, m[0]);
+          i += m[0].length; declStart = false; continue;
+        }
+        plain(c); i++; continue;
+      }
+      /* js (and GLSL) */
+      if ((m = at(R.lcom, s, i))) { put('c', m[0]); i += m[0].length; continue; }
+      if ((m = at(R.str, s, i)) || (m = at(R.tpl, s, i))) { put('s', m[0]); i += m[0].length; prev = 's'; continue; }
+      if (c === '/' && (prev === '' || prev === 'op' || prev === 'kw') && (m = at(R.rx, s, i))) { put('s', m[0]); i += m[0].length; prev = 's'; continue; }
+      if (c === '#' && /(?:^|\n)[ \t]*$/.test(s.slice(Math.max(0, i - 80), i)) && (m = at(R.pre, s, i))) { put('k', m[0]); i += m[0].length; prev = 'kw'; continue; }
+      if ((m = at(R.num, s, i)) && (c !== '.' || /\d/.test(s[i + 1]))) { put('n', m[0]); i += m[0].length; prev = 'v'; continue; }
+      if ((m = at(R.id, s, i))) {
+        var wd = m[0], isProp = s[i - 1] === '.', nn = s.slice(i + wd.length).match(/^\s*(.)/);
+        if (!isProp && JS_KW.test(wd)) { put('k', wd); prev = /^(?:return|typeof|case|in|of|new|delete|void|yield|await|else|do)$/.test(wd) ? 'kw' : 'v'; }
+        else if (nn && nn[1] === '(') { put('f', wd); prev = 'v'; }
+        else if (!isProp && JS_BI.test(wd)) { put('bi', wd); prev = 'v'; }
+        else { plain(wd); prev = 'v'; }
+        i += wd.length; continue;
+      }
+      if (c === '{') jd++;
+      else if (c === '}') jd = Math.max(0, jd - 1);
+      plain(c); i++;
+      prev = /[)\]}]/.test(c) ? 'v' : 'op';
+    }
+    return out;
+  }
+  return run;
+})();
 
 /* ---------- inspector ---------- */
 var insp = $('#insp'), inBody = $('#in-body'), crumb = $('#crumb'), posEl = $('#pos'), scrim = $('#scrim'), drCtx = null, closeT = 0;
@@ -379,19 +520,21 @@ function openInsp(id, keepFocus) {
   S.cur = id; e.card.classList.add('cur');
   insp.style.setProperty('--cat', cat.color);
   crumb.innerHTML = '<i></i>' + esc(cat.title);
-  var code = CODE[id];
+  var code = CODE[id], how = typeof HOW === 'object' && HOW[id];
+  /* order: name and other names, the live demo, then what it is and how it works, then the code */
   inBody.innerHTML = '<h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
-    '<p class="what">' + esc(e.what) + '</p>' +
     '<div class="stw in-stw"><div class="stage in-stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
     (e.live ? '<p class="hint">' + svgI(ICON.hand) + esc((e.meta.hint || 'try it').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p>' : '') +
+    '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
+    (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
-    (code ? '<button class="copy" type="button">' + svgI(ICON.copy) + 'Copy</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div>';
+    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div>';
   var stage = $('.in-stage', inBody);
   if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
   if (code) {
-    $('code', inBody).textContent = code;
+    $('pre code', inBody).innerHTML = HL(code);
     var cb = $('.copy', inBody); cb.addEventListener('click', function () { copyText(code, e.name + ' code copied', cb); });
   }
   inBody.scrollTop = 0;

@@ -13,15 +13,15 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- data ---------- */
 var CATS = [
-  { id: 'essentials', title: 'Essentials', blurb: 'Common UI patterns everyone has seen. Know their names to describe a site precisely.', color: '#c3ccda' },
-  { id: 'micro', title: 'Micro-interactions', blurb: 'Small feedback animations: button states, progress, success bursts, nudges.', color: '#ff9ecf' },
   { id: 'cursor', title: 'Cursor and hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
   { id: 'scroll', title: 'Scroll', blurb: 'Effects driven by how far or how fast you scroll.', color: '#ff7a3d' },
   { id: 'text', title: 'Text', blurb: 'Ways to bring words on screen.', color: '#ff4fa3' },
   { id: 'surface', title: 'Backgrounds and surfaces', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
   { id: 'layout', title: 'Layout', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
   { id: 'motion', title: 'Transitions', blurb: 'Motion between states and screens.', color: '#ffd23a' },
-  { id: 'depth', title: '3D and depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' }
+  { id: 'depth', title: '3D and depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' },
+  { id: 'micro', title: 'Micro-interactions', blurb: 'Small feedback animations: button states, progress, success bursts, nudges.', color: '#ff9ecf' },
+  { id: 'essentials', title: 'Essentials', blurb: 'Common UI patterns everyone has seen. Know their names to describe a site precisely.', color: '#c3ccda' }
 ];
 var E = [
   ['essentials', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
