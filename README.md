@@ -38,9 +38,10 @@ Open `index.html` in a browser. There is no install step, no framework and no bu
 HTML, CSS and JavaScript.
 
 All effects are on one page. Each category has a heading, and each subsection of a category sits in its own box.
-In the sidebar, click a category or a subsection to scroll to it. The sidebar follows the page as you scroll: it
-opens the current category to show its subsections and marks the one you are reading. **Live demos only** and
-**Cut list** under Views are filters: click again to show everything.
+The sidebar is an icon rail. Click a category icon to scroll to it. Hover or focus an icon to open its flyout: the
+category name, its count and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+and the flyout follow the page as you scroll and mark the category and subsection you are reading. On a phone the
+menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
 Click an effect's name, or the expand icon at the end of its card, to open its details in a dialog over the page.
 It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
@@ -54,7 +55,6 @@ button to go back.
 | `C` | Copy the code of the open effect |
 | `1` to `9` | Jump to a category (`0` shows all and goes to the top) |
 | `D` | Toggle compact grid |
-| `[` | Collapse the sidebar |
 | `Esc` | Close the dialog |
 
 While the dialog is open, only `J` / `K`, the arrows, `C` and `Esc` work.
