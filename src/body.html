@@ -5,10 +5,7 @@
 
 <aside class="side" id="side" aria-label="Sections">
   <div class="side-top">
-    <div class="brand"><i class="mark" aria-hidden="true"></i><span>UI Lexicon</span></div>
-    <button class="collapse" id="collapse" aria-label="Collapse sidebar" title="Collapse sidebar  [">
-      <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14M15.5 10l-2 2 2 2"/></svg>
-    </button>
+    <div class="brand" data-tip="UI Lexicon" data-tip-side="right"><i class="mark" aria-hidden="true"></i><span>UI Lexicon</span></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="side-foot"><span><kbd>/</kbd> search</span><span><kbd>J</kbd><kbd>K</kbd> browse</span></div>
@@ -16,18 +13,18 @@
 
 <div class="main" id="main">
   <header class="bar">
-    <button class="menu" id="menu" aria-label="Open sections"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu" id="menu" aria-label="Open sections" data-tip="Sections" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <h1 class="title" id="title">All effects <small class="num" id="count"></small></h1>
     <div class="bar-r">
-      <label class="search">
+      <label class="search" data-tip="Search effects" data-tip-key="/" data-tip-side="bottom">
         <svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
         <input id="q" type="search" placeholder="Search effects" autocomplete="off" spellcheck="false" aria-label="Search effects">
-        <button class="clr" id="clr" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+        <button class="clr" id="clr" type="button" aria-label="Clear search" data-tip="Clear search" data-tip-key="Esc" data-tip-side="bottom" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         <kbd id="qk">/</kbd>
       </label>
       <div class="dens" role="group" aria-label="Card size">
-        <button id="dComfy" aria-pressed="true" title="Comfortable" aria-label="Comfortable cards"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
-        <button id="dCompact" aria-pressed="false" title="Compact" aria-label="Compact cards"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></button>
+        <button id="dComfy" aria-pressed="true" aria-label="Comfortable cards" data-tip="Comfortable cards" data-tip-key="D" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+        <button id="dCompact" aria-pressed="false" aria-label="Compact cards" data-tip="Compact cards" data-tip-key="D" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></button>
       </div>
     </div>
   </header>
@@ -42,9 +39,9 @@
     <div class="crumb" id="crumb"></div>
     <span class="fill"></span>
     <span class="pos" id="pos"></span>
-    <button class="ib" id="prev" aria-label="Previous effect" title="Previous  K"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-    <button class="ib" id="next" aria-label="Next effect" title="Next  J"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    <button class="ib" id="close" aria-label="Close details" title="Close  Esc"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    <button class="ib" id="prev" aria-label="Previous effect" data-tip="Previous" data-tip-key="K" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="ib" id="next" aria-label="Next effect" data-tip="Next" data-tip-key="J" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="ib" id="close" aria-label="Close details" data-tip="Close" data-tip-key="Esc" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
   </div>
   <div class="in-body" id="in-body"></div>
   <div class="in-foot"><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>C</kbd> copy code</span><span><kbd>Esc</kbd> close</span></div>

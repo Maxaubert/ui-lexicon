@@ -43,12 +43,10 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   Two zones, Effects and then Basics (the page order). Each category folds out its subsections. A click jumps (smooth scroll), it never
-   filters; the scrollspy below keeps the current category and subsection lit and the open fold in step. */
-function navItem(view, label, icon, n, color, key) {
-  return '<button class="ni" data-view="' + view + '"' + (color ? ' style="--c:' + color + '"' : '') + ' title="' + esc(label) + (key != null ? '  (' + key + ')' : '') + '">' +
-    '<span class="ic">' + svgI(icon) + '</span><span class="lb">' + esc(label) + '</span><span class="ct">' + n + '</span></button>';
-}
+   Two zones, Effects and then Basics (the page order). Wider than a phone it is an icon rail, and each category's
+   subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
+   (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
+   in the flyout and in the drawer) and the open fold in step. */
 var ZONES = [['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']], ['Basics', ['micro', 'essentials']]];
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
@@ -62,10 +60,11 @@ ZONES.forEach(function (z) {
   z[1].forEach(function (cid) {
     var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
     navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
-      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" title="' + esc(c.title) + '  (' + k + ')">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '" aria-keyshortcuts="' + k + '">' +
       '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
       '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
-      '<div class="ns" id="ns-' + cid + '" inert><div class="ns-in"><div class="ns-rail">' +
+      '<div class="ns" id="ns-' + cid + '" role="group" aria-label="' + esc(c.title) + '" inert><i class="tt-ar" aria-hidden="true"></i><div class="ns-in">' +
+      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k < 10 ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
       subsOf(cid).map(function (sb) {
         var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
@@ -78,8 +77,8 @@ nav.addEventListener('click', function (ev) {
   var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
   if (sb) jumpTo(sb.dataset.cat, sb.dataset.sub);
   else if (b && b.dataset.cat) {
-    /* the arrow, or a click on the category you are already in, folds it open or shut; otherwise it jumps */
-    if (ev.target.closest('.chev') || b.dataset.cat === spyCat) { setFold(foldCat === b.dataset.cat ? null : b.dataset.cat); return; }
+    /* in the drawer, the arrow or a click on the category you are already in folds it open or shut; otherwise (and always on the rail) it jumps */
+    if (!railMode() && (ev.target.closest('.chev') || b.dataset.cat === spyCat)) { setFold(foldCat === b.dataset.cat ? null : b.dataset.cat); return; }
     jumpTo(b.dataset.cat);
   }
   else if (b) setView(S.view === b.dataset.view ? 'all' : b.dataset.view);   // a view is a toggle: click again for everything
@@ -179,7 +178,7 @@ CATS.forEach(function (c) {
       card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
       card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
         '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span></button>' +
-        '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" title="Open details">' + svgI(ICON.open) + '</button></div>';
+        '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" data-tip="Open details">' + svgI(ICON.open) + '</button></div>';
       var stage = $('.stage', card);
       if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
       else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
@@ -269,8 +268,8 @@ function setActive(cid, sb) {
   [].forEach.call(nav.querySelectorAll('.nsi'), function (b) { b.setAttribute('aria-current', b.dataset.cat === cid && b.dataset.sub === sb); });
   keepNavInView();
 }
-function keepNavInView() { /* scroll only the sidebar, never the page */
-  var t = nav.querySelector('.nsi[aria-current="true"]') || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
+function keepNavInView() { /* scroll only the sidebar, never the page (on the rail the subsections live in the flyout) */
+  var t = (!railMode() && nav.querySelector('.nsi[aria-current="true"]')) || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
   var nr = nav.getBoundingClientRect(), r = t.getBoundingClientRect(), head = $('.ni', t.closest('.nc')).getBoundingClientRect();
   if (head.top < nr.top + 8) nav.scrollTo({ top: nav.scrollTop + head.top - nr.top - 8, behavior: RM ? 'auto' : 'smooth' });
   else if (r.bottom > nr.bottom - 8) nav.scrollTo({ top: nav.scrollTop + r.bottom - nr.bottom + 8, behavior: RM ? 'auto' : 'smooth' });
@@ -327,11 +326,11 @@ function renderCut() {
   var h = '<div class="cutbar"><span class="pill num">' + yes + ' cut</span><span class="pill num">' + no + ' kept</span><span class="pill num">' + (CUT.length - yes - no) + ' open</span><button type="button" id="copyDec">Copy decisions</button></div><div class="grid" style="margin-top:12px">';
   CUT.forEach(function (c) {
     var d = decisions[c[0]];
-    h += '<article class="card cutcard' + (d === 'y' ? ' isCut' : '') + '" style="--cat:#ff5a4d" data-n="' + esc(c[0]) + '" title="' + esc(c[1]) + '"><div class="mini">' + MINI[c[2]] + '</div>' +
+    h += '<article class="card cutcard' + (d === 'y' ? ' isCut' : '') + '" style="--cat:#ff5a4d" data-n="' + esc(c[0]) + '" data-tip="' + esc(c[1]) + '"><div class="mini">' + MINI[c[2]] + '</div>' +
       '<div class="foot"><span class="name"><i class="d"></i><span class="t">' + esc(c[0]) + '</span></span>' +
       '<button class="vote y" aria-pressed="' + (d === 'y') + '">Cut</button><button class="vote n" aria-pressed="' + (d === 'n') + '">Keep</button></div></article>';
   });
-  cutEl.innerHTML = h + '</div>';
+  cutEl.innerHTML = h + '</div>'; TT.sync();
 }
 cutEl.addEventListener('click', function (ev) {
   var card = ev.target.closest('.cutcard'), b = ev.target.closest('.vote');
@@ -353,8 +352,8 @@ function copyText(txt, msg, btn) {
     toast(msg);
     if (!btn) return;
     clearTimeout(btn._t); btn.classList.add('reset'); btn.classList.remove('done'); void btn.offsetWidth; btn.classList.remove('reset');   // a second copy snaps back first, so the whole animation plays again
-    btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied'); btn.title = 'Copied';
-    btn._t = setTimeout(function () { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy code'); btn.title = 'Copy code  (C)'; }, 1400);
+    btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied'); btn.setAttribute('data-tip', 'Copied'); btn.removeAttribute('data-tip-key'); TT.update(btn);
+    btn._t = setTimeout(function () { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy code'); btn.setAttribute('data-tip', 'Copy code'); btn.setAttribute('data-tip-key', 'C'); TT.update(btn); }, 1400);
   }
   function fallback() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
@@ -503,6 +502,7 @@ function lockPage(on) {
   if (on) { var sbw = window.innerWidth - de.clientWidth; de.style.overflow = 'hidden'; body.style.paddingRight = sbw > 0 ? sbw + 'px' : ''; }
   else { de.style.overflow = ''; body.style.paddingRight = ''; }
   sideEl.inert = on; mainEl.inert = on;
+  FLY.shut(); TT.hide();
 }
 /* the card behind follows J/K: if it is out of view, the page moves at once (it is blurred, and a smooth scroll would
    fight the next key press); a card already in view does not move. On first open only a card that is wholly off
@@ -532,7 +532,8 @@ function openInsp(id, keepFocus) {
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
     (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
-    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
+    (code ? '<button class="copy" type="button" aria-label="Copy code" data-tip="Copy code" data-tip-key="C">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
+  TT.sync();   // the copy button was replaced: its tooltip goes with it
   var stage = $('.in-stage', inBody);
   if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
@@ -544,7 +545,7 @@ function openInsp(id, keepFocus) {
   if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); }
   updatePos(); writeHash();
   /* focus always lands in the dialog: on open, and when the element that had it was replaced */
-  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) $('#close').focus({ preventScroll: true });
+  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) TT.quiet(function () { $('#close').focus({ preventScroll: true }); });
 }
 function updatePos() { var v = visible(), i = v.indexOf(byId[S.cur]); posEl.textContent = (i + 1) + ' / ' + v.length; }
 function step(d) {
@@ -571,7 +572,7 @@ var downOnBd = false;
 modal.addEventListener('pointerdown', function (ev) { downOnBd = ev.target === mbd; });
 mbd.addEventListener('click', function () { if (downOnBd) closeInsp(); downOnBd = false; });
 
-/* ---------- density + sidebar ---------- */
+/* ---------- density + phone drawer ---------- */
 var dC = $('#dComfy'), dK = $('#dCompact');
 function setDensity(compact) {
   body.classList.toggle('compact', compact); dC.setAttribute('aria-pressed', !compact); dK.setAttribute('aria-pressed', compact);
@@ -579,13 +580,186 @@ function setDensity(compact) {
 }
 dC.addEventListener('click', function () { setDensity(false); });
 dK.addEventListener('click', function () { setDensity(true); });
-function setCollapsed(c) {
-  body.classList.toggle('collapsed', c);
-  $('#collapse').setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar');
-  try { localStorage.setItem('fx-side', c ? '1' : '0'); } catch (err) {}
-}
-$('#collapse').addEventListener('click', function () { setCollapsed(!body.classList.contains('collapsed')); });
 $('#menu').addEventListener('click', function () { body.classList.add('navopen'); });
+
+/* ---------- tooltips ----------
+   One tooltip for the whole shell, after the Tooltip effect (.tt in shell.css). Any element with data-tip gets it:
+   data-tip-key adds key chips, data-tip-side picks the preferred side (default top). TT.place puts it on that side, or
+   flips to the opposite one, or takes the side with the most room; it stays inside the window, and its arrow sits on
+   the edge that faces the anchor with the tip at the anchor's centre. The first one waits a moment; moving on to a
+   neighbour shows the next at once. Keyboard focus shows it at once. Touch gets none: the aria-label is the name.
+   A tooltip goes away with its anchor when the shell re-renders it (TT.sync).
+   The rail flyouts (FLY below) use the same TT.place and arrow. */
+var TT = (function () {
+  var GAP = 11, EDGE = 8, OPP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function place(t, a, pref) {
+    var r = a.getBoundingClientRect(), de = document.documentElement, vw = de.clientWidth, vh = de.clientHeight;
+    t.style.left = '0px'; t.style.top = '0px';   // measure at the origin, so the window edge never squeezes it
+    var w = t.offsetWidth, h = t.offsetHeight, side = OPP[pref] ? pref : 'top';
+    function room(s) { return s === 'top' ? r.top : s === 'bottom' ? vh - r.bottom : s === 'left' ? r.left : vw - r.right; }
+    function need(s) { return (s === 'top' || s === 'bottom' ? h : w) + GAP + EDGE; }
+    var order = [side, OPP[side]].concat(side === 'top' || side === 'bottom' ? ['right', 'left'] : ['bottom', 'top']);
+    var fit = order.filter(function (s) { return room(s) >= need(s); });
+    side = fit.length ? fit[0] : order.slice().sort(function (p, q) { return (room(q) - need(q)) - (room(p) - need(p)); })[0];
+    var x, y, off, cx = r.left + r.width / 2, cy = r.top + r.height / 2, keep = 13;   // keep: the arrow stays clear of the rounded corners
+    if (side === 'top' || side === 'bottom') {
+      x = clamp(cx - w / 2, EDGE, Math.max(EDGE, vw - EDGE - w));
+      x = Math.round(clamp(clamp(x, cx - w + keep, cx - keep), 2, Math.max(2, vw - 2 - w)));   // an anchor in a corner: give up some margin so the arrow still reaches its centre
+      y = Math.round(side === 'top' ? r.top - GAP - h : r.bottom + GAP);
+      off = clamp(cx - x, keep, w - keep);
+    } else {
+      y = clamp(cy - h / 2, EDGE, Math.max(EDGE, vh - EDGE - h));
+      y = Math.round(clamp(clamp(y, cy - h + keep, cy - keep), 2, Math.max(2, vh - 2 - h)));
+      x = Math.round(side === 'left' ? r.left - GAP - w : r.right + GAP);
+      off = clamp(cy - y, keep, h - keep);
+    }
+    t.style.left = x + 'px'; t.style.top = y + 'px'; t.style.setProperty('--tt-a', off.toFixed(1) + 'px'); t.setAttribute('data-tt-side', side);
+  }
+  var tip = el('<div class="tt" id="tt" aria-hidden="true"><i class="tt-ar"></i><span class="tt-c"></span></div>');
+  body.appendChild(tip);
+  var tc = $('.tt-c', tip), hoverMQ = matchMedia('(hover: hover)'), cur = null, pend = null, wait = 0, warm = 0, muted = null, still = false;
+  function anchorOf(n) { return n && n.closest ? n.closest('[data-tip]') : null; }
+  function fill(a) {
+    var k = a.getAttribute('data-tip-key');
+    tc.innerHTML = '<span>' + esc(a.getAttribute('data-tip')) + '</span>' + (k ? k.split(' ').map(function (x) { return '<kbd>' + esc(x) + '</kbd>'; }).join('') : '');
+  }
+  function show(a) {
+    clearTimeout(wait); pend = null;
+    if (!a.isConnected || a.closest('[inert]') || !a.getClientRects().length || !a.getAttribute('data-tip')) return;
+    var was = tip.classList.contains('on');
+    cur = a; fill(a); place(tip, a, a.getAttribute('data-tip-side'));
+    if (!was) void tip.offsetWidth;   // start from the hidden pose of the new side, so it slides out from this anchor
+    tip.classList.add('on');
+  }
+  function hide() { clearTimeout(wait); pend = null; if (cur) { tip.classList.remove('on'); warm = performance.now() + 450; } cur = null; }
+  function want(a, now) {
+    if (a === cur) return;
+    clearTimeout(wait);
+    if (now || cur || performance.now() < warm) show(a);
+    else { pend = a; wait = setTimeout(function () { show(a); }, 420); }
+  }
+  document.addEventListener('pointerover', function (ev) {
+    if (ev.pointerType === 'touch' || !hoverMQ.matches) return;
+    var a = anchorOf(ev.target);
+    if (cur && !cur.isConnected) hide();
+    if (!a) return;
+    if (muted && !muted.isConnected) muted = a;   // the clicked anchor was re-rendered under the pointer (a cut card vote): still no tooltip until it leaves
+    if (a === muted || (a.contains(document.activeElement) && typing(document.activeElement))) { if (cur && cur !== a) hide(); return; }   // not over a search box you are typing in
+    want(a);
+  });
+  document.addEventListener('pointerout', function (ev) {
+    var a = anchorOf(ev.target), to = ev.relatedTarget; if (!a || (to && a.contains(to))) return;
+    if (a === muted) muted = null;
+    if (a === pend) { clearTimeout(wait); pend = null; }
+    if (a === cur && !anchorOf(to)) hide();   // onto another anchor: pointerover takes over without a blink
+  });
+  document.addEventListener('pointerdown', function (ev) { muted = anchorOf(ev.target); hide(); }, true);   // a click puts it away until the pointer leaves
+  document.addEventListener('focusin', function (ev) {
+    var a = anchorOf(ev.target);
+    if (!a || typing(ev.target)) { if (cur && cur !== a) hide(); return; }
+    if (!still && ev.target.matches(':focus-visible')) want(a, true);
+  });
+  document.addEventListener('focusout', function (ev) { if (cur && cur === anchorOf(ev.target) && !(ev.relatedTarget && cur.contains(ev.relatedTarget))) hide(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && cur) hide(); }, true);
+  window.addEventListener('scroll', function (ev) { if (cur && (ev.target === document || (ev.target.contains && ev.target.contains(cur)))) hide(); }, { capture: true, passive: true });
+  window.addEventListener('resize', hide, { passive: true });
+  return {
+    place: place, hide: hide, el: tip,
+    update: function (a) { if (a === cur) show(a); },   // the text of a showing anchor changed (the copy button)
+    sync: function () { if (cur && !cur.isConnected) hide(); },   // the shell replaced some content: a tooltip never outlives its anchor
+    quiet: function (f) { still = true; try { f(); } finally { still = false; } }   // focus moved by code: no tooltip
+  };
+})();
+
+/* ---------- rail flyouts ----------
+   Wider than a phone the sidebar is an icon rail. Hover or keyboard focus on a category opens its flyout: the name, the
+   count, a key chip and the subsection links. It is the category's own .ns fold, restyled as a bubble with an arrow
+   (shell.css) and placed by TT.place, so the scrollspy marks and the nav click handler work in it unchanged. It stays
+   open while the pointer travels from the icon into it (a grace delay, and an invisible bridge over the gap), and
+   switching to a neighbour waits a moment while the pointer heads for the open flyout. Esc or leaving closes it. Tab or
+   the arrow keys reach its links. On touch a tap on an icon only jumps. */
+function railMode() { return matchMedia('(min-width: 601px)').matches; }
+var FLY = (function () {
+  var hoverMQ = matchMedia('(hover: hover)'), open = null, openT = 0, closeT = 0, warm = 0, lx = 0, vx = 0, still = false;
+  function head(nc) { return $('.ni', nc); }
+  function show(nc) {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (!railMode() || body.classList.contains('inspecting')) return;
+    if (open && open !== nc) shut();
+    var b = head(nc), ns = $('.ns', nc);
+    TT.hide();
+    if (open !== nc) {
+      open = nc; ns.inert = false; b.setAttribute('aria-expanded', 'true');
+      TT.place(ns, b, 'right'); void ns.offsetWidth; nc.classList.add('fly');
+    } else TT.place(ns, b, 'right');
+  }
+  function shut() {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (!open) return;
+    var nc = open, ns = $('.ns', nc); open = null;
+    nc.classList.remove('fly'); head(nc).setAttribute('aria-expanded', 'false');
+    if (ns.contains(document.activeElement)) { still = true; head(nc).focus({ preventScroll: true }); still = false; }
+    if (railMode()) ns.inert = true;
+    warm = performance.now() + 450;
+  }
+  function soon() { clearTimeout(closeT); closeT = setTimeout(shut, 320); }
+  nav.addEventListener('pointermove', function (ev) { vx = ev.clientX - lx; lx = ev.clientX; }, { passive: true });
+  nav.addEventListener('pointerover', function (ev) {
+    if (!railMode() || ev.pointerType === 'touch' || !hoverMQ.matches) return;
+    var nc = ev.target.closest('.nc'); if (!nc) return;
+    if (nc === open) { clearTimeout(closeT); clearTimeout(openT); return; }
+    if (!head(nc).contains(ev.target)) return;
+    clearTimeout(openT);
+    if (open && vx > 0) {   // heading right, maybe for the open flyout across this icon: switch only if the pointer stays
+      openT = setTimeout(function () { if (head(nc).matches(':hover')) { clearTimeout(closeT); show(nc); } }, 140);
+    } else if (open || performance.now() < warm) show(nc);
+    else openT = setTimeout(function () { show(nc); }, 280);
+  });
+  nav.addEventListener('pointerout', function (ev) {
+    if (ev.pointerType === 'touch') return;
+    var nc = ev.target.closest('.nc'), to = ev.relatedTarget;
+    if (nc && !(to && nc.contains(to)) && !open) clearTimeout(openT);   // left before the delay ran out
+    if (!open || (to && open.contains(to))) return;
+    var f = document.activeElement;
+    if (open.contains(f) && f.matches(':focus-visible')) return;   // the keyboard is in it: keep it
+    soon();
+  });
+  nav.addEventListener('focusin', function (ev) {
+    if (still || !railMode()) return;
+    var b = ev.target.closest('.nc > .ni');
+    if (b && b.matches(':focus-visible')) show(b.parentNode);
+  });
+  nav.addEventListener('focusout', function (ev) {
+    if (!open || (ev.relatedTarget && open.contains(ev.relatedTarget)) || open.matches(':hover')) return;
+    shut();
+  });
+  nav.addEventListener('keydown', function (ev) {
+    if (!railMode() || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var t = ev.target, nc = t.closest('.nc'), k = ev.key; if (!nc) return;
+    var b = head(nc), links = [].slice.call(nc.querySelectorAll('.nsi')), i = links.indexOf(t);
+    if (k === 'Escape') { if (open) { ev.preventDefault(); shut(); } return; }
+    if (t === b) {
+      var heads = [].slice.call(nav.querySelectorAll('.nc > .ni')), j = heads.indexOf(b);
+      if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); heads[(j + (k === 'ArrowDown' ? 1 : heads.length - 1)) % heads.length].focus(); }
+      else if (k === 'ArrowRight' && links.length) { ev.preventDefault(); show(nc); links[0].focus(); }
+      return;
+    }
+    if (i < 0) return;
+    var to = k === 'ArrowDown' ? links[(i + 1) % links.length] : k === 'ArrowUp' ? links[(i + links.length - 1) % links.length] :
+      k === 'Home' ? links[0] : k === 'End' ? links[links.length - 1] : k === 'ArrowLeft' ? b : null;
+    if (to) { ev.preventDefault(); to.focus(); }
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && open && !ev.defaultPrevented) { ev.preventDefault(); shut(); } });
+  nav.addEventListener('scroll', function () { if (open) TT.place($('.ns', open), head(open), 'right'); }, { passive: true });
+  var wasRail = railMode();
+  window.addEventListener('resize', function () {
+    if (open) TT.place($('.ns', open), head(open), 'right');
+    var r = railMode(); if (r === wasRail) return; wasRail = r;
+    shut(); setFold(null); body.classList.remove('navopen');   // rail and drawer swapped: start both closed
+  }, { passive: true });
+  return { shut: shut };
+})();
 
 /* ---------- keyboard ---------- */
 function typing(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
@@ -634,7 +808,6 @@ document.addEventListener('keydown', function (ev) {
   if (k === 'j' || k === 'J') {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
-  if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
   if (k === '0') { setView('all'); return; }
   if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
@@ -649,7 +822,7 @@ insp.addEventListener('keydown', function (ev) {
 });
 
 /* ---------- start ---------- */
-try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); if (localStorage.getItem('fx-side') === '1') setCollapsed(true); } catch (err) {}
+try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); localStorage.removeItem('fx-side'); } catch (err) {}   // fx-side: the old expanded or collapsed choice; the rail is the only desktop layout now
 var h0 = location.hash.slice(1).split('/');
 S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
 apply();
