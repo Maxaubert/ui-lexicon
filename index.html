@@ -26,7 +26,7 @@
   --ui: "Schibsted Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #0a0a0e; --side: #0d0d12; --hair: rgba(255, 255, 255, .065); --hair2: rgba(255, 255, 255, .11);
   --dim: #8b889b; --hov: rgba(255, 255, 255, .045); --sel: rgba(255, 255, 255, .075);
-  --sw: 274px; --swc: 60px; --top: 52px; /* --sw: room for "Backgrounds and surfaces" plus count and chevron */
+  --sw: 274px; --swc: 60px; --top: 52px; /* --sw: the phone drawer, room for "Backgrounds and surfaces" plus count and chevron; --swc: the rail */
   --cardmin: 340px; --gap: 14px;
 }
 * { box-sizing: border-box; }
@@ -40,13 +40,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-radius: 5px; border: 1px solid var(--hair2); background: rgba(255, 255, 255, .03); min-width: 18px; text-align: center; }
 
-/* ---------- sidebar ---------- */
-.side { position: fixed; inset: 0 auto 0 0; width: var(--sw); background: var(--side); border-right: 1px solid var(--hair); display: flex; flex-direction: column; z-index: 30; transition: width .22s var(--ease); }
+/* ---------- sidebar ----------
+   Wider than a phone it is always an icon rail (below); on a phone it is a drawer with full labels and folds. */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--sw); background: var(--side); border-right: 1px solid var(--hair); display: flex; flex-direction: column; z-index: 30; }
 .side-top { height: var(--top); flex: none; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 16px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; font-size: 14px; letter-spacing: -.01em; white-space: nowrap; }
 .mark { width: 22px; height: 22px; flex: none; display: block; } /* the favicon SVG */
-.collapse { margin-left: auto; width: 28px; height: 28px; border-radius: 7px; border: 0; background: none; color: var(--dim); display: grid; place-items: center; flex: none; transition: background .15s, color .15s; }
-.collapse:hover { background: var(--hov); color: var(--fg); }
 .nav { flex: 1; overflow: auto; padding: 6px 8px 16px; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .grp { margin-top: 20px; padding: 0 10px 6px; font-size: 11.5px; font-weight: 550; color: var(--dim); letter-spacing: .02em; white-space: nowrap; }
@@ -79,21 +78,55 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .side-foot { flex: none; border-top: 1px solid var(--hair); padding: 10px 16px; display: flex; gap: 14px; align-items: center; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; }
 .side-foot span { display: inline-flex; align-items: center; gap: 6px; }
 
-body.collapsed .side { width: var(--swc); }
-body.collapsed .brand span, body.collapsed .ni .lb, body.collapsed .ni .ct, body.collapsed .side-foot { display: none; }
-body.collapsed .grp { height: 1px; padding: 0; margin: 14px 10px; background: var(--hair); color: transparent; overflow: hidden; }
 .nav > .grp:first-child { margin-top: 4px; }
-body.collapsed .side-top { padding: 0 0 0 19px; }
-body.collapsed .side-top .collapse { position: absolute; left: calc(var(--swc) - 14px); top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink3); border: 1px solid var(--hair2); color: var(--fg); }
-body.collapsed .collapse svg { transform: scaleX(-1); }
-body.collapsed .ni { justify-content: center; padding: 0; }
-body.collapsed .ni[data-view] { padding-right: 10px; }
-body.collapsed .ns, body.collapsed .nc .ni .chev { display: none; } /* the collapsed rail shows icons only */
-@media (max-width: 600px) { body.collapsed .ns { display: grid; } body.collapsed .nc .ni .chev { display: grid; } }
+.ns-h, .ns > .tt-ar { display: none; } /* the flyout header and arrow: only on the rail */
+
+/* the rail (every screen wider than a phone): icons only. A category's name, count and subsections open in a flyout:
+   its .ns fold, lifted out as a light bubble with an arrow, like the tooltips (FLY in shell.js places it) */
+@media (min-width: 601px) {
+  .side { width: var(--swc); }
+  .side-top { padding: 0 0 0 19px; }
+  .brand span, .ni .lb, .ni .ct, .side-foot, .nc .ni .chev { display: none; }
+  .grp { height: 1px; padding: 0; margin: 14px 10px; background: var(--hair); color: transparent; overflow: hidden; }
+  .ni { position: relative; justify-content: center; padding: 0; height: 36px; margin-bottom: 2px; }
+  .ni .ic { width: 20px; height: 20px; }
+  .ni .ic svg.i { width: 18px; height: 18px; }
+  /* the current category: a short bar in its colour on the rail edge */
+  .nc .ni::before { content: ''; position: absolute; left: -8px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); transform: scaleY(0); transition: transform .3s var(--ease); }
+  .nc .ni[aria-current="true"]::before { transform: none; }
+  .nc.fly .ni { background: var(--hov); color: var(--fg); }
+  .nc.fly .ni[aria-current="true"] { background: var(--sel); }
+  .ns { display: block; position: fixed; left: 0; top: 0; z-index: 2; width: max-content; min-width: 228px; max-width: 300px; padding: 6px; border-radius: 12px; background: var(--fg); color: var(--ink);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45)) drop-shadow(0 1px 2px rgba(0, 0, 0, .3));
+    opacity: 0; visibility: hidden; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.96); transform-origin: var(--ox, 50%) var(--oy, 50%); transition: opacity .12s ease, transform .16s var(--ease), visibility 0s .16s; }
+  .nc.fly .ns { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .28s var(--ease), visibility 0s; }
+  /* an invisible bridge over the gap, so the pointer can travel from the icon into the flyout */
+  .ns::after { content: ''; position: absolute; }
+  .ns[data-tt-side="right"]::after { right: 100%; top: 0; bottom: 0; width: 14px; }
+  .ns[data-tt-side="left"]::after { left: 100%; top: 0; bottom: 0; width: 14px; }
+  .ns[data-tt-side="bottom"]::after { bottom: 100%; left: 0; right: 0; height: 14px; }
+  .ns[data-tt-side="top"]::after { top: 100%; left: 0; right: 0; height: 14px; }
+  .ns > .tt-ar { display: block; }
+  .ns-in { position: relative; overflow: visible; }
+  .ns-h { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 8px 0 5px; }
+  .ns-ic { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--c); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(13, 12, 18, .08); }
+  .ns-ic svg.i { width: 15px; height: 15px; stroke-width: 2; }
+  .ns-h b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+  .ns-h .ct { font-size: 12px; color: #6c6878; font-variant-numeric: tabular-nums; }
+  .ns-h kbd { color: rgba(13, 12, 18, .58); border-color: rgba(13, 12, 18, .14); background: rgba(13, 12, 18, .045); }
+  .ns-rail { margin: 4px 0 0; padding: 4px 0 0; border-top: 1px solid rgba(13, 12, 18, .09); }
+  .ns-rail::before { display: none; }
+  .nsi { height: 30px; gap: 10px; padding: 0 8px 0 12px; color: #45424f; font-weight: 500; }
+  .nsi::before { position: static; flex: none; margin: 0; transform: none; background: rgba(13, 12, 18, .2); transition: background .2s, box-shadow .2s; }
+  .nsi .ct { color: #6c6878; opacity: 1; }
+  .nsi:hover { background: rgba(13, 12, 18, .06); color: var(--ink); }
+  .nsi[aria-current="true"] { background: color-mix(in srgb, var(--c) 26%, transparent); color: var(--ink); font-weight: 600; }
+  .nsi[aria-current="true"]::before { transform: none; background: color-mix(in srgb, var(--c) 62%, #0d0c12); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--c) 45%, transparent); }
+  .nsi:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+}
 
 /* ---------- main ---------- */
-.main { margin-left: var(--sw); min-width: 0; overflow-x: clip; min-height: 100vh; transition: margin-left .22s var(--ease); }
-body.collapsed .main { margin-left: var(--swc); }
+.main { margin-left: var(--swc); min-width: 0; overflow-x: clip; min-height: 100vh; }
 .bar { position: sticky; top: 0; z-index: 20; height: var(--top); display: flex; align-items: center; gap: 12px; padding: 0 20px 0 24px; background: rgba(10, 10, 14, .86); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--hair); }
 .menu { display: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--fg); place-items: center; }
 .menu:hover { background: var(--hov); }
@@ -140,7 +173,7 @@ body.compact .sec-h + .sbox { margin-top: 0; }
 }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--cardmin), 100%), 1fr)); gap: var(--gap); }
 body.compact { --cardmin: 248px; --gap: 10px; }
-/* the boxes and the wider sidebar take 78px from the grid, so keep two card columns on small laptops */
+/* the subsection boxes take 78px from the grid, so keep two card columns on small laptops */
 @media (min-width: 601px) and (max-width: 1100px) { :root { --cardmin: 300px; } }
 /* demo fitting follows the real card width, not the density setting */
 .card { container: card / inline-size; }
@@ -356,15 +389,33 @@ body.inspecting .insp { opacity: 1; transform: none; transition: opacity .2s, tr
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast svg { color: var(--lime); }
 
+/* ---------- tooltips ----------
+   One tooltip for the whole shell (TT in shell.js), after the Tooltip effect: a light chip with an arrow on the edge
+   that faces its anchor. TT.place picks the side (data-tt-side) and the arrow offset (--tt-a, not --a: that one is a registered angle); it fades in, slides 4px
+   out from the anchor and grows from .96, like the effect. The rail flyouts (.ns above) share the arrow and the motion. */
+.tt { position: fixed; left: 0; top: 0; z-index: 70; max-width: 300px; padding: 7px 10px; border-radius: 9px; background: var(--fg); color: var(--ink); pointer-events: none;
+  font: 600 12.5px/1.3 var(--ui); letter-spacing: -.003em; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .42)) drop-shadow(0 1px 2px rgba(0, 0, 0, .3));
+  opacity: 0; visibility: hidden; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.96); transform-origin: var(--ox, 50%) var(--oy, 50%); transition: opacity .12s ease, transform .16s var(--ease), visibility 0s .16s; }
+.tt.on { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .26s var(--ease), visibility 0s; }
+.tt-c { position: relative; display: flex; align-items: center; gap: 8px; }
+.tt-c > span { text-wrap: pretty; }
+.tt kbd { min-width: 17px; padding: 2px 4px; font-size: 10.5px; color: rgba(13, 12, 18, .6); border-color: rgba(13, 12, 18, .15); background: rgba(13, 12, 18, .05); }
+.tt kbd + kbd { margin-left: -4px; }
+.tt-ar { position: absolute; width: 10px; height: 10px; border-radius: 2px; background: var(--fg); transform: rotate(45deg); pointer-events: none; }
+[data-tt-side="top"] > .tt-ar { top: calc(100% - 5px); left: calc(var(--tt-a, 50%) - 5px); }
+[data-tt-side="bottom"] > .tt-ar { bottom: calc(100% - 5px); left: calc(var(--tt-a, 50%) - 5px); }
+[data-tt-side="right"] > .tt-ar { right: calc(100% - 5px); top: calc(var(--tt-a, 50%) - 5px); }
+[data-tt-side="left"] > .tt-ar { left: calc(100% - 5px); top: calc(var(--tt-a, 50%) - 5px); }
+/* the hidden pose: 4px towards the anchor and a little smaller, growing from the arrow tip (--ox, --oy) */
+[data-tt-side="top"] { --dy: 4px; --ox: var(--tt-a, 50%); --oy: 100%; } [data-tt-side="bottom"] { --dy: -4px; --ox: var(--tt-a, 50%); --oy: 0%; }
+[data-tt-side="right"] { --dx: -4px; --ox: 0%; --oy: var(--tt-a, 50%); } [data-tt-side="left"] { --dx: 4px; --ox: 100%; --oy: var(--tt-a, 50%); }
+@media (prefers-reduced-motion: reduce) { .tt, .nc .ns { transform: none !important; transition-property: opacity, visibility !important; transition-duration: .14s !important; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 600px) {
   .side { width: min(280px, 86vw); transform: translateX(-100%); transition: transform .25s var(--ease); box-shadow: 24px 0 48px rgba(0, 0, 0, .45); }
   body.navopen .side { transform: none; }
-  body.collapsed .side { width: min(280px, 86vw); }
-  body.collapsed .brand span, body.collapsed .ni .lb, body.collapsed .ni .ct { display: revert; }
-  body.collapsed .ni { justify-content: flex-start; padding: 0 10px; }
-  .collapse { display: none; }
-  .main, body.collapsed .main { margin-left: 0; }
+  .main { margin-left: 0; }
   .menu { display: grid; }
   .bar { padding: 0 12px; gap: 8px; }
   .search { width: auto; flex: 1; }
@@ -3115,10 +3166,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 
 <aside class="side" id="side" aria-label="Sections">
   <div class="side-top">
-    <div class="brand"><img class="mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3CclipPath%20id%3D'r'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'10'%2F%3E%3C%2FclipPath%3E%3Cg%20clip-path%3D'url(%23r)'%3E%3Cpath%20d%3D'M16%2016L1.00%2041.98L-1.53%2040.35Z'%20fill%3D'%23c8ff2e'%2F%3E%3Cpath%20d%3D'M16%2016L-1.21%2040.57L-3.58%2038.73Z'%20fill%3D'%23befd3d'%2F%3E%3Cpath%20d%3D'M16%2016L-3.28%2038.98L-5.49%2036.93Z'%20fill%3D'%23b5fb4b'%2F%3E%3Cpath%20d%3D'M16%2016L-5.21%2037.21L-7.23%2034.98Z'%20fill%3D'%23abf95a'%2F%3E%3Cpath%20d%3D'M16%2016L-6.98%2035.28L-8.80%2032.88Z'%20fill%3D'%23a1f668'%2F%3E%3Cpath%20d%3D'M16%2016L-8.57%2033.21L-10.17%2030.66Z'%20fill%3D'%2398f477'%2F%3E%3Cpath%20d%3D'M16%2016L-9.98%2031.00L-11.35%2028.32Z'%20fill%3D'%238ef285'%2F%3E%3Cpath%20d%3D'M16%2016L-11.19%2028.68L-12.32%2025.89Z'%20fill%3D'%2384f094'%2F%3E%3Cpath%20d%3D'M16%2016L-12.19%2026.26L-13.08%2023.38Z'%20fill%3D'%237beea2'%2F%3E%3Cpath%20d%3D'M16%2016L-12.98%2023.76L-13.61%2020.82Z'%20fill%3D'%2371ecb1'%2F%3E%3Cpath%20d%3D'M16%2016L-13.54%2021.21L-13.92%2018.22Z'%20fill%3D'%2367e9bf'%2F%3E%3Cpath%20d%3D'M16%2016L-13.89%2018.61L-14.00%2015.61Z'%20fill%3D'%235ee7ce'%2F%3E%3Cpath%20d%3D'M16%2016L-14.00%2016.00L-13.85%2012.99Z'%20fill%3D'%2354e5dc'%2F%3E%3Cpath%20d%3D'M16%2016L-13.89%2013.39L-13.47%2010.40Z'%20fill%3D'%234be3eb'%2F%3E%3Cpath%20d%3D'M16%2016L-13.54%2010.79L-12.87%207.86Z'%20fill%3D'%2341e1f9'%2F%3E%3Cpath%20d%3D'M16%2016L-12.98%208.24L-12.05%205.37Z'%20fill%3D'%2341dcff'%2F%3E%3Cpath%20d%3D'M16%2016L-12.19%205.74L-11.02%202.97Z'%20fill%3D'%2347d5ff'%2F%3E%3Cpath%20d%3D'M16%2016L-11.19%203.32L-9.78%200.66Z'%20fill%3D'%234eceff'%2F%3E%3Cpath%20d%3D'M16%2016L-9.98%201.00L-8.35%20-1.53Z'%20fill%3D'%2354c7ff'%2F%3E%3Cpath%20d%3D'M16%2016L-8.57%20-1.21L-6.73%20-3.58Z'%20fill%3D'%235bc0ff'%2F%3E%3Cpath%20d%3D'M16%2016L-6.98%20-3.28L-4.93%20-5.49Z'%20fill%3D'%2361b9ff'%2F%3E%3Cpath%20d%3D'M16%2016L-5.21%20-5.21L-2.98%20-7.23Z'%20fill%3D'%2368b2ff'%2F%3E%3Cpath%20d%3D'M16%2016L-3.28%20-6.98L-0.88%20-8.80Z'%20fill%3D'%236eabff'%2F%3E%3Cpath%20d%3D'M16%2016L-1.21%20-8.57L1.34%20-10.17Z'%20fill%3D'%2375a4ff'%2F%3E%3Cpath%20d%3D'M16%2016L1.00%20-9.98L3.68%20-11.35Z'%20fill%3D'%237b9dff'%2F%3E%3Cpath%20d%3D'M16%2016L3.32%20-11.19L6.11%20-12.32Z'%20fill%3D'%238196ff'%2F%3E%3Cpath%20d%3D'M16%2016L5.74%20-12.19L8.62%20-13.08Z'%20fill%3D'%23888fff'%2F%3E%3Cpath%20d%3D'M16%2016L8.24%20-12.98L11.18%20-13.61Z'%20fill%3D'%238e88ff'%2F%3E%3Cpath%20d%3D'M16%2016L10.79%20-13.54L13.78%20-13.92Z'%20fill%3D'%239581ff'%2F%3E%3Cpath%20d%3D'M16%2016L13.39%20-13.89L16.39%20-14.00Z'%20fill%3D'%239b7afe'%2F%3E%3Cpath%20d%3D'M16%2016L16.00%20-14.00L19.01%20-13.85Z'%20fill%3D'%23a277f7'%2F%3E%3Cpath%20d%3D'M16%2016L18.61%20-13.89L21.60%20-13.47Z'%20fill%3D'%23a974f1'%2F%3E%3Cpath%20d%3D'M16%2016L21.21%20-13.54L24.14%20-12.87Z'%20fill%3D'%23b071eb'%2F%3E%3Cpath%20d%3D'M16%2016L23.76%20-12.98L26.63%20-12.05Z'%20fill%3D'%23b76ee4'%2F%3E%3Cpath%20d%3D'M16%2016L26.26%20-12.19L29.03%20-11.02Z'%20fill%3D'%23be6bde'%2F%3E%3Cpath%20d%3D'M16%2016L28.68%20-11.19L31.34%20-9.78Z'%20fill%3D'%23c568d7'%2F%3E%3Cpath%20d%3D'M16%2016L31.00%20-9.98L33.53%20-8.35Z'%20fill%3D'%23cd65d1'%2F%3E%3Cpath%20d%3D'M16%2016L33.21%20-8.57L35.58%20-6.73Z'%20fill%3D'%23d462cb'%2F%3E%3Cpath%20d%3D'M16%2016L35.28%20-6.98L37.49%20-4.93Z'%20fill%3D'%23db5fc4'%2F%3E%3Cpath%20d%3D'M16%2016L37.21%20-5.21L39.23%20-2.98Z'%20fill%3D'%23e25cbe'%2F%3E%3Cpath%20d%3D'M16%2016L38.98%20-3.28L40.80%20-0.88Z'%20fill%3D'%23e959b7'%2F%3E%3Cpath%20d%3D'M16%2016L40.57%20-1.21L42.17%201.34Z'%20fill%3D'%23f056b1'%2F%3E%3Cpath%20d%3D'M16%2016L41.98%201.00L43.35%203.68Z'%20fill%3D'%23f753ab'%2F%3E%3Cpath%20d%3D'M16%2016L43.19%203.32L44.32%206.11Z'%20fill%3D'%23fe50a4'%2F%3E%3Cpath%20d%3D'M16%2016L44.19%205.74L45.08%208.62Z'%20fill%3D'%23ff519d'%2F%3E%3Cpath%20d%3D'M16%2016L44.98%208.24L45.61%2011.18Z'%20fill%3D'%23ff5496'%2F%3E%3Cpath%20d%3D'M16%2016L45.54%2010.79L45.92%2013.78Z'%20fill%3D'%23ff578f'%2F%3E%3Cpath%20d%3D'M16%2016L45.89%2013.39L46.00%2016.39Z'%20fill%3D'%23ff5a88'%2F%3E%3Cpath%20d%3D'M16%2016L46.00%2016.00L45.85%2019.01Z'%20fill%3D'%23ff5d81'%2F%3E%3Cpath%20d%3D'M16%2016L45.89%2018.61L45.47%2021.60Z'%20fill%3D'%23ff607a'%2F%3E%3Cpath%20d%3D'M16%2016L45.54%2021.21L44.87%2024.14Z'%20fill%3D'%23ff6373'%2F%3E%3Cpath%20d%3D'M16%2016L44.98%2023.76L44.05%2026.63Z'%20fill%3D'%23ff666c'%2F%3E%3Cpath%20d%3D'M16%2016L44.19%2026.26L43.02%2029.03Z'%20fill%3D'%23ff6965'%2F%3E%3Cpath%20d%3D'M16%2016L43.19%2028.68L41.78%2031.34Z'%20fill%3D'%23ff6c5e'%2F%3E%3Cpath%20d%3D'M16%2016L41.98%2031.00L40.35%2033.53Z'%20fill%3D'%23ff6f57'%2F%3E%3Cpath%20d%3D'M16%2016L40.57%2033.21L38.73%2035.58Z'%20fill%3D'%23ff724f'%2F%3E%3Cpath%20d%3D'M16%2016L38.98%2035.28L36.93%2037.49Z'%20fill%3D'%23ff7548'%2F%3E%3Cpath%20d%3D'M16%2016L37.21%2037.21L34.98%2039.23Z'%20fill%3D'%23ff7841'%2F%3E%3Cpath%20d%3D'M16%2016L35.28%2038.98L32.88%2040.80Z'%20fill%3D'%23fd7e3d'%2F%3E%3Cpath%20d%3D'M16%2016L33.21%2040.57L30.66%2042.17Z'%20fill%3D'%23fa873c'%2F%3E%3Cpath%20d%3D'M16%2016L31.00%2041.98L28.32%2043.35Z'%20fill%3D'%23f6903a'%2F%3E%3Cpath%20d%3D'M16%2016L28.68%2043.19L25.89%2044.32Z'%20fill%3D'%23f29939'%2F%3E%3Cpath%20d%3D'M16%2016L26.26%2044.19L23.38%2045.08Z'%20fill%3D'%23eea338'%2F%3E%3Cpath%20d%3D'M16%2016L23.76%2044.98L20.82%2045.61Z'%20fill%3D'%23eaac37'%2F%3E%3Cpath%20d%3D'M16%2016L21.21%2045.54L18.22%2045.92Z'%20fill%3D'%23e7b536'%2F%3E%3Cpath%20d%3D'M16%2016L18.61%2045.89L15.61%2046.00Z'%20fill%3D'%23e3be35'%2F%3E%3Cpath%20d%3D'M16%2016L16.00%2046.00L12.99%2045.85Z'%20fill%3D'%23dfc834'%2F%3E%3Cpath%20d%3D'M16%2016L13.39%2045.89L10.40%2045.47Z'%20fill%3D'%23dbd133'%2F%3E%3Cpath%20d%3D'M16%2016L10.79%2045.54L7.86%2044.87Z'%20fill%3D'%23d7da32'%2F%3E%3Cpath%20d%3D'M16%2016L8.24%2044.98L5.37%2044.05Z'%20fill%3D'%23d3e331'%2F%3E%3Cpath%20d%3D'M16%2016L5.74%2044.19L2.97%2043.02Z'%20fill%3D'%23d0ed30'%2F%3E%3Cpath%20d%3D'M16%2016L3.32%2043.19L0.66%2041.78Z'%20fill%3D'%23ccf62f'%2F%3E%3C%2Fg%3E%3Crect%20x%3D'6'%20y%3D'6'%20width%3D'20'%20height%3D'20'%20rx%3D'5'%20fill%3D'%230d0d12'%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true"><span>UI Lexicon</span></div>
-    <button class="collapse" id="collapse" aria-label="Collapse sidebar" title="Collapse sidebar  [">
-      <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14M15.5 10l-2 2 2 2"/></svg>
-    </button>
+    <div class="brand" data-tip="UI Lexicon" data-tip-side="right"><img class="mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3CclipPath%20id%3D'r'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'10'%2F%3E%3C%2FclipPath%3E%3Cg%20clip-path%3D'url(%23r)'%3E%3Cpath%20d%3D'M16%2016L1.00%2041.98L-1.53%2040.35Z'%20fill%3D'%23c8ff2e'%2F%3E%3Cpath%20d%3D'M16%2016L-1.21%2040.57L-3.58%2038.73Z'%20fill%3D'%23befd3d'%2F%3E%3Cpath%20d%3D'M16%2016L-3.28%2038.98L-5.49%2036.93Z'%20fill%3D'%23b5fb4b'%2F%3E%3Cpath%20d%3D'M16%2016L-5.21%2037.21L-7.23%2034.98Z'%20fill%3D'%23abf95a'%2F%3E%3Cpath%20d%3D'M16%2016L-6.98%2035.28L-8.80%2032.88Z'%20fill%3D'%23a1f668'%2F%3E%3Cpath%20d%3D'M16%2016L-8.57%2033.21L-10.17%2030.66Z'%20fill%3D'%2398f477'%2F%3E%3Cpath%20d%3D'M16%2016L-9.98%2031.00L-11.35%2028.32Z'%20fill%3D'%238ef285'%2F%3E%3Cpath%20d%3D'M16%2016L-11.19%2028.68L-12.32%2025.89Z'%20fill%3D'%2384f094'%2F%3E%3Cpath%20d%3D'M16%2016L-12.19%2026.26L-13.08%2023.38Z'%20fill%3D'%237beea2'%2F%3E%3Cpath%20d%3D'M16%2016L-12.98%2023.76L-13.61%2020.82Z'%20fill%3D'%2371ecb1'%2F%3E%3Cpath%20d%3D'M16%2016L-13.54%2021.21L-13.92%2018.22Z'%20fill%3D'%2367e9bf'%2F%3E%3Cpath%20d%3D'M16%2016L-13.89%2018.61L-14.00%2015.61Z'%20fill%3D'%235ee7ce'%2F%3E%3Cpath%20d%3D'M16%2016L-14.00%2016.00L-13.85%2012.99Z'%20fill%3D'%2354e5dc'%2F%3E%3Cpath%20d%3D'M16%2016L-13.89%2013.39L-13.47%2010.40Z'%20fill%3D'%234be3eb'%2F%3E%3Cpath%20d%3D'M16%2016L-13.54%2010.79L-12.87%207.86Z'%20fill%3D'%2341e1f9'%2F%3E%3Cpath%20d%3D'M16%2016L-12.98%208.24L-12.05%205.37Z'%20fill%3D'%2341dcff'%2F%3E%3Cpath%20d%3D'M16%2016L-12.19%205.74L-11.02%202.97Z'%20fill%3D'%2347d5ff'%2F%3E%3Cpath%20d%3D'M16%2016L-11.19%203.32L-9.78%200.66Z'%20fill%3D'%234eceff'%2F%3E%3Cpath%20d%3D'M16%2016L-9.98%201.00L-8.35%20-1.53Z'%20fill%3D'%2354c7ff'%2F%3E%3Cpath%20d%3D'M16%2016L-8.57%20-1.21L-6.73%20-3.58Z'%20fill%3D'%235bc0ff'%2F%3E%3Cpath%20d%3D'M16%2016L-6.98%20-3.28L-4.93%20-5.49Z'%20fill%3D'%2361b9ff'%2F%3E%3Cpath%20d%3D'M16%2016L-5.21%20-5.21L-2.98%20-7.23Z'%20fill%3D'%2368b2ff'%2F%3E%3Cpath%20d%3D'M16%2016L-3.28%20-6.98L-0.88%20-8.80Z'%20fill%3D'%236eabff'%2F%3E%3Cpath%20d%3D'M16%2016L-1.21%20-8.57L1.34%20-10.17Z'%20fill%3D'%2375a4ff'%2F%3E%3Cpath%20d%3D'M16%2016L1.00%20-9.98L3.68%20-11.35Z'%20fill%3D'%237b9dff'%2F%3E%3Cpath%20d%3D'M16%2016L3.32%20-11.19L6.11%20-12.32Z'%20fill%3D'%238196ff'%2F%3E%3Cpath%20d%3D'M16%2016L5.74%20-12.19L8.62%20-13.08Z'%20fill%3D'%23888fff'%2F%3E%3Cpath%20d%3D'M16%2016L8.24%20-12.98L11.18%20-13.61Z'%20fill%3D'%238e88ff'%2F%3E%3Cpath%20d%3D'M16%2016L10.79%20-13.54L13.78%20-13.92Z'%20fill%3D'%239581ff'%2F%3E%3Cpath%20d%3D'M16%2016L13.39%20-13.89L16.39%20-14.00Z'%20fill%3D'%239b7afe'%2F%3E%3Cpath%20d%3D'M16%2016L16.00%20-14.00L19.01%20-13.85Z'%20fill%3D'%23a277f7'%2F%3E%3Cpath%20d%3D'M16%2016L18.61%20-13.89L21.60%20-13.47Z'%20fill%3D'%23a974f1'%2F%3E%3Cpath%20d%3D'M16%2016L21.21%20-13.54L24.14%20-12.87Z'%20fill%3D'%23b071eb'%2F%3E%3Cpath%20d%3D'M16%2016L23.76%20-12.98L26.63%20-12.05Z'%20fill%3D'%23b76ee4'%2F%3E%3Cpath%20d%3D'M16%2016L26.26%20-12.19L29.03%20-11.02Z'%20fill%3D'%23be6bde'%2F%3E%3Cpath%20d%3D'M16%2016L28.68%20-11.19L31.34%20-9.78Z'%20fill%3D'%23c568d7'%2F%3E%3Cpath%20d%3D'M16%2016L31.00%20-9.98L33.53%20-8.35Z'%20fill%3D'%23cd65d1'%2F%3E%3Cpath%20d%3D'M16%2016L33.21%20-8.57L35.58%20-6.73Z'%20fill%3D'%23d462cb'%2F%3E%3Cpath%20d%3D'M16%2016L35.28%20-6.98L37.49%20-4.93Z'%20fill%3D'%23db5fc4'%2F%3E%3Cpath%20d%3D'M16%2016L37.21%20-5.21L39.23%20-2.98Z'%20fill%3D'%23e25cbe'%2F%3E%3Cpath%20d%3D'M16%2016L38.98%20-3.28L40.80%20-0.88Z'%20fill%3D'%23e959b7'%2F%3E%3Cpath%20d%3D'M16%2016L40.57%20-1.21L42.17%201.34Z'%20fill%3D'%23f056b1'%2F%3E%3Cpath%20d%3D'M16%2016L41.98%201.00L43.35%203.68Z'%20fill%3D'%23f753ab'%2F%3E%3Cpath%20d%3D'M16%2016L43.19%203.32L44.32%206.11Z'%20fill%3D'%23fe50a4'%2F%3E%3Cpath%20d%3D'M16%2016L44.19%205.74L45.08%208.62Z'%20fill%3D'%23ff519d'%2F%3E%3Cpath%20d%3D'M16%2016L44.98%208.24L45.61%2011.18Z'%20fill%3D'%23ff5496'%2F%3E%3Cpath%20d%3D'M16%2016L45.54%2010.79L45.92%2013.78Z'%20fill%3D'%23ff578f'%2F%3E%3Cpath%20d%3D'M16%2016L45.89%2013.39L46.00%2016.39Z'%20fill%3D'%23ff5a88'%2F%3E%3Cpath%20d%3D'M16%2016L46.00%2016.00L45.85%2019.01Z'%20fill%3D'%23ff5d81'%2F%3E%3Cpath%20d%3D'M16%2016L45.89%2018.61L45.47%2021.60Z'%20fill%3D'%23ff607a'%2F%3E%3Cpath%20d%3D'M16%2016L45.54%2021.21L44.87%2024.14Z'%20fill%3D'%23ff6373'%2F%3E%3Cpath%20d%3D'M16%2016L44.98%2023.76L44.05%2026.63Z'%20fill%3D'%23ff666c'%2F%3E%3Cpath%20d%3D'M16%2016L44.19%2026.26L43.02%2029.03Z'%20fill%3D'%23ff6965'%2F%3E%3Cpath%20d%3D'M16%2016L43.19%2028.68L41.78%2031.34Z'%20fill%3D'%23ff6c5e'%2F%3E%3Cpath%20d%3D'M16%2016L41.98%2031.00L40.35%2033.53Z'%20fill%3D'%23ff6f57'%2F%3E%3Cpath%20d%3D'M16%2016L40.57%2033.21L38.73%2035.58Z'%20fill%3D'%23ff724f'%2F%3E%3Cpath%20d%3D'M16%2016L38.98%2035.28L36.93%2037.49Z'%20fill%3D'%23ff7548'%2F%3E%3Cpath%20d%3D'M16%2016L37.21%2037.21L34.98%2039.23Z'%20fill%3D'%23ff7841'%2F%3E%3Cpath%20d%3D'M16%2016L35.28%2038.98L32.88%2040.80Z'%20fill%3D'%23fd7e3d'%2F%3E%3Cpath%20d%3D'M16%2016L33.21%2040.57L30.66%2042.17Z'%20fill%3D'%23fa873c'%2F%3E%3Cpath%20d%3D'M16%2016L31.00%2041.98L28.32%2043.35Z'%20fill%3D'%23f6903a'%2F%3E%3Cpath%20d%3D'M16%2016L28.68%2043.19L25.89%2044.32Z'%20fill%3D'%23f29939'%2F%3E%3Cpath%20d%3D'M16%2016L26.26%2044.19L23.38%2045.08Z'%20fill%3D'%23eea338'%2F%3E%3Cpath%20d%3D'M16%2016L23.76%2044.98L20.82%2045.61Z'%20fill%3D'%23eaac37'%2F%3E%3Cpath%20d%3D'M16%2016L21.21%2045.54L18.22%2045.92Z'%20fill%3D'%23e7b536'%2F%3E%3Cpath%20d%3D'M16%2016L18.61%2045.89L15.61%2046.00Z'%20fill%3D'%23e3be35'%2F%3E%3Cpath%20d%3D'M16%2016L16.00%2046.00L12.99%2045.85Z'%20fill%3D'%23dfc834'%2F%3E%3Cpath%20d%3D'M16%2016L13.39%2045.89L10.40%2045.47Z'%20fill%3D'%23dbd133'%2F%3E%3Cpath%20d%3D'M16%2016L10.79%2045.54L7.86%2044.87Z'%20fill%3D'%23d7da32'%2F%3E%3Cpath%20d%3D'M16%2016L8.24%2044.98L5.37%2044.05Z'%20fill%3D'%23d3e331'%2F%3E%3Cpath%20d%3D'M16%2016L5.74%2044.19L2.97%2043.02Z'%20fill%3D'%23d0ed30'%2F%3E%3Cpath%20d%3D'M16%2016L3.32%2043.19L0.66%2041.78Z'%20fill%3D'%23ccf62f'%2F%3E%3C%2Fg%3E%3Crect%20x%3D'6'%20y%3D'6'%20width%3D'20'%20height%3D'20'%20rx%3D'5'%20fill%3D'%230d0d12'%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true"><span>UI Lexicon</span></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="side-foot"><span><kbd>/</kbd> search</span><span><kbd>J</kbd><kbd>K</kbd> browse</span></div>
@@ -3126,18 +3174,18 @@ input.focring-i::placeholder { color: #6d6a7c; }
 
 <div class="main" id="main">
   <header class="bar">
-    <button class="menu" id="menu" aria-label="Open sections"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu" id="menu" aria-label="Open sections" data-tip="Sections" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <h1 class="title" id="title">All effects <small class="num" id="count"></small></h1>
     <div class="bar-r">
-      <label class="search">
+      <label class="search" data-tip="Search effects" data-tip-key="/" data-tip-side="bottom">
         <svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
         <input id="q" type="search" placeholder="Search effects" autocomplete="off" spellcheck="false" aria-label="Search effects">
-        <button class="clr" id="clr" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+        <button class="clr" id="clr" type="button" aria-label="Clear search" data-tip="Clear search" data-tip-key="Esc" data-tip-side="bottom" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         <kbd id="qk">/</kbd>
       </label>
       <div class="dens" role="group" aria-label="Card size">
-        <button id="dComfy" aria-pressed="true" title="Comfortable" aria-label="Comfortable cards"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
-        <button id="dCompact" aria-pressed="false" title="Compact" aria-label="Compact cards"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></button>
+        <button id="dComfy" aria-pressed="true" aria-label="Comfortable cards" data-tip="Comfortable cards" data-tip-key="D" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+        <button id="dCompact" aria-pressed="false" aria-label="Compact cards" data-tip="Compact cards" data-tip-key="D" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></button>
       </div>
     </div>
   </header>
@@ -3152,9 +3200,9 @@ input.focring-i::placeholder { color: #6d6a7c; }
     <div class="crumb" id="crumb"></div>
     <span class="fill"></span>
     <span class="pos" id="pos"></span>
-    <button class="ib" id="prev" aria-label="Previous effect" title="Previous  K"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
-    <button class="ib" id="next" aria-label="Next effect" title="Next  J"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    <button class="ib" id="close" aria-label="Close details" title="Close  Esc"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    <button class="ib" id="prev" aria-label="Previous effect" data-tip="Previous" data-tip-key="K" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="ib" id="next" aria-label="Next effect" data-tip="Next" data-tip-key="J" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="ib" id="close" aria-label="Close details" data-tip="Close" data-tip-key="Esc" data-tip-side="bottom"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
   </div>
   <div class="in-body" id="in-body"></div>
   <div class="in-foot"><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>C</kbd> copy code</span><span><kbd>Esc</kbd> close</span></div>
@@ -12521,12 +12569,10 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   Two zones, Effects and then Basics (the page order). Each category folds out its subsections. A click jumps (smooth scroll), it never
-   filters; the scrollspy below keeps the current category and subsection lit and the open fold in step. */
-function navItem(view, label, icon, n, color, key) {
-  return '<button class="ni" data-view="' + view + '"' + (color ? ' style="--c:' + color + '"' : '') + ' title="' + esc(label) + (key != null ? '  (' + key + ')' : '') + '">' +
-    '<span class="ic">' + svgI(icon) + '</span><span class="lb">' + esc(label) + '</span><span class="ct">' + n + '</span></button>';
-}
+   Two zones, Effects and then Basics (the page order). Wider than a phone it is an icon rail, and each category's
+   subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
+   (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
+   in the flyout and in the drawer) and the open fold in step. */
 var ZONES = [['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']], ['Basics', ['micro', 'essentials']]];
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
@@ -12540,10 +12586,11 @@ ZONES.forEach(function (z) {
   z[1].forEach(function (cid) {
     var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
     navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
-      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" title="' + esc(c.title) + '  (' + k + ')">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '" aria-keyshortcuts="' + k + '">' +
       '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
       '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
-      '<div class="ns" id="ns-' + cid + '" inert><div class="ns-in"><div class="ns-rail">' +
+      '<div class="ns" id="ns-' + cid + '" role="group" aria-label="' + esc(c.title) + '" inert><i class="tt-ar" aria-hidden="true"></i><div class="ns-in">' +
+      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k < 10 ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
       subsOf(cid).map(function (sb) {
         var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
@@ -12556,8 +12603,8 @@ nav.addEventListener('click', function (ev) {
   var sb = ev.target.closest('.nsi'), b = ev.target.closest('.ni');
   if (sb) jumpTo(sb.dataset.cat, sb.dataset.sub);
   else if (b && b.dataset.cat) {
-    /* the arrow, or a click on the category you are already in, folds it open or shut; otherwise it jumps */
-    if (ev.target.closest('.chev') || b.dataset.cat === spyCat) { setFold(foldCat === b.dataset.cat ? null : b.dataset.cat); return; }
+    /* in the drawer, the arrow or a click on the category you are already in folds it open or shut; otherwise (and always on the rail) it jumps */
+    if (!railMode() && (ev.target.closest('.chev') || b.dataset.cat === spyCat)) { setFold(foldCat === b.dataset.cat ? null : b.dataset.cat); return; }
     jumpTo(b.dataset.cat);
   }
   else if (b) setView(S.view === b.dataset.view ? 'all' : b.dataset.view);   // a view is a toggle: click again for everything
@@ -12657,7 +12704,7 @@ CATS.forEach(function (c) {
       card.className = 'card'; card.dataset.id = e.id; card.style.setProperty('--cat', c.color);
       card.innerHTML = '<div class="stw"><div class="stage' + (e.meta.bg ? ' bg-' + e.meta.bg : '') + '"></div></div>' +
         '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span></button>' +
-        '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" title="Open details">' + svgI(ICON.open) + '</button></div>';
+        '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" data-tip="Open details">' + svgI(ICON.open) + '</button></div>';
       var stage = $('.stage', card);
       if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
       else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
@@ -12747,8 +12794,8 @@ function setActive(cid, sb) {
   [].forEach.call(nav.querySelectorAll('.nsi'), function (b) { b.setAttribute('aria-current', b.dataset.cat === cid && b.dataset.sub === sb); });
   keepNavInView();
 }
-function keepNavInView() { /* scroll only the sidebar, never the page */
-  var t = nav.querySelector('.nsi[aria-current="true"]') || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
+function keepNavInView() { /* scroll only the sidebar, never the page (on the rail the subsections live in the flyout) */
+  var t = (!railMode() && nav.querySelector('.nsi[aria-current="true"]')) || nav.querySelector('.nc .ni[aria-current="true"]'); if (!t) return;
   var nr = nav.getBoundingClientRect(), r = t.getBoundingClientRect(), head = $('.ni', t.closest('.nc')).getBoundingClientRect();
   if (head.top < nr.top + 8) nav.scrollTo({ top: nav.scrollTop + head.top - nr.top - 8, behavior: RM ? 'auto' : 'smooth' });
   else if (r.bottom > nr.bottom - 8) nav.scrollTo({ top: nav.scrollTop + r.bottom - nr.bottom + 8, behavior: RM ? 'auto' : 'smooth' });
@@ -12805,11 +12852,11 @@ function renderCut() {
   var h = '<div class="cutbar"><span class="pill num">' + yes + ' cut</span><span class="pill num">' + no + ' kept</span><span class="pill num">' + (CUT.length - yes - no) + ' open</span><button type="button" id="copyDec">Copy decisions</button></div><div class="grid" style="margin-top:12px">';
   CUT.forEach(function (c) {
     var d = decisions[c[0]];
-    h += '<article class="card cutcard' + (d === 'y' ? ' isCut' : '') + '" style="--cat:#ff5a4d" data-n="' + esc(c[0]) + '" title="' + esc(c[1]) + '"><div class="mini">' + MINI[c[2]] + '</div>' +
+    h += '<article class="card cutcard' + (d === 'y' ? ' isCut' : '') + '" style="--cat:#ff5a4d" data-n="' + esc(c[0]) + '" data-tip="' + esc(c[1]) + '"><div class="mini">' + MINI[c[2]] + '</div>' +
       '<div class="foot"><span class="name"><i class="d"></i><span class="t">' + esc(c[0]) + '</span></span>' +
       '<button class="vote y" aria-pressed="' + (d === 'y') + '">Cut</button><button class="vote n" aria-pressed="' + (d === 'n') + '">Keep</button></div></article>';
   });
-  cutEl.innerHTML = h + '</div>';
+  cutEl.innerHTML = h + '</div>'; TT.sync();
 }
 cutEl.addEventListener('click', function (ev) {
   var card = ev.target.closest('.cutcard'), b = ev.target.closest('.vote');
@@ -12831,8 +12878,8 @@ function copyText(txt, msg, btn) {
     toast(msg);
     if (!btn) return;
     clearTimeout(btn._t); btn.classList.add('reset'); btn.classList.remove('done'); void btn.offsetWidth; btn.classList.remove('reset');   // a second copy snaps back first, so the whole animation plays again
-    btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied'); btn.title = 'Copied';
-    btn._t = setTimeout(function () { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy code'); btn.title = 'Copy code  (C)'; }, 1400);
+    btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied'); btn.setAttribute('data-tip', 'Copied'); btn.removeAttribute('data-tip-key'); TT.update(btn);
+    btn._t = setTimeout(function () { btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy code'); btn.setAttribute('data-tip', 'Copy code'); btn.setAttribute('data-tip-key', 'C'); TT.update(btn); }, 1400);
   }
   function fallback() { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
@@ -12981,6 +13028,7 @@ function lockPage(on) {
   if (on) { var sbw = window.innerWidth - de.clientWidth; de.style.overflow = 'hidden'; body.style.paddingRight = sbw > 0 ? sbw + 'px' : ''; }
   else { de.style.overflow = ''; body.style.paddingRight = ''; }
   sideEl.inert = on; mainEl.inert = on;
+  FLY.shut(); TT.hide();
 }
 /* the card behind follows J/K: if it is out of view, the page moves at once (it is blurred, and a smooth scroll would
    fight the next key press); a card already in view does not move. On first open only a card that is wholly off
@@ -13010,7 +13058,8 @@ function openInsp(id, keepFocus) {
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
     (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
-    (code ? '<button class="copy" type="button" aria-label="Copy code" title="Copy code  (C)">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
+    (code ? '<button class="copy" type="button" aria-label="Copy code" data-tip="Copy code" data-tip-key="C">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
+  TT.sync();   // the copy button was replaced: its tooltip goes with it
   var stage = $('.in-stage', inBody);
   if (e.live) { drCtx = new Ctx(stage); demos[id](stage, drCtx); actHint(e, stage, $('.in-stw', inBody), drCtx); }
   else stage.innerHTML = still(e, true);
@@ -13022,7 +13071,7 @@ function openInsp(id, keepFocus) {
   if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); }
   updatePos(); writeHash();
   /* focus always lands in the dialog: on open, and when the element that had it was replaced */
-  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) $('#close').focus({ preventScroll: true });
+  if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) TT.quiet(function () { $('#close').focus({ preventScroll: true }); });
 }
 function updatePos() { var v = visible(), i = v.indexOf(byId[S.cur]); posEl.textContent = (i + 1) + ' / ' + v.length; }
 function step(d) {
@@ -13049,7 +13098,7 @@ var downOnBd = false;
 modal.addEventListener('pointerdown', function (ev) { downOnBd = ev.target === mbd; });
 mbd.addEventListener('click', function () { if (downOnBd) closeInsp(); downOnBd = false; });
 
-/* ---------- density + sidebar ---------- */
+/* ---------- density + phone drawer ---------- */
 var dC = $('#dComfy'), dK = $('#dCompact');
 function setDensity(compact) {
   body.classList.toggle('compact', compact); dC.setAttribute('aria-pressed', !compact); dK.setAttribute('aria-pressed', compact);
@@ -13057,13 +13106,186 @@ function setDensity(compact) {
 }
 dC.addEventListener('click', function () { setDensity(false); });
 dK.addEventListener('click', function () { setDensity(true); });
-function setCollapsed(c) {
-  body.classList.toggle('collapsed', c);
-  $('#collapse').setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar');
-  try { localStorage.setItem('fx-side', c ? '1' : '0'); } catch (err) {}
-}
-$('#collapse').addEventListener('click', function () { setCollapsed(!body.classList.contains('collapsed')); });
 $('#menu').addEventListener('click', function () { body.classList.add('navopen'); });
+
+/* ---------- tooltips ----------
+   One tooltip for the whole shell, after the Tooltip effect (.tt in shell.css). Any element with data-tip gets it:
+   data-tip-key adds key chips, data-tip-side picks the preferred side (default top). TT.place puts it on that side, or
+   flips to the opposite one, or takes the side with the most room; it stays inside the window, and its arrow sits on
+   the edge that faces the anchor with the tip at the anchor's centre. The first one waits a moment; moving on to a
+   neighbour shows the next at once. Keyboard focus shows it at once. Touch gets none: the aria-label is the name.
+   A tooltip goes away with its anchor when the shell re-renders it (TT.sync).
+   The rail flyouts (FLY below) use the same TT.place and arrow. */
+var TT = (function () {
+  var GAP = 11, EDGE = 8, OPP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function place(t, a, pref) {
+    var r = a.getBoundingClientRect(), de = document.documentElement, vw = de.clientWidth, vh = de.clientHeight;
+    t.style.left = '0px'; t.style.top = '0px';   // measure at the origin, so the window edge never squeezes it
+    var w = t.offsetWidth, h = t.offsetHeight, side = OPP[pref] ? pref : 'top';
+    function room(s) { return s === 'top' ? r.top : s === 'bottom' ? vh - r.bottom : s === 'left' ? r.left : vw - r.right; }
+    function need(s) { return (s === 'top' || s === 'bottom' ? h : w) + GAP + EDGE; }
+    var order = [side, OPP[side]].concat(side === 'top' || side === 'bottom' ? ['right', 'left'] : ['bottom', 'top']);
+    var fit = order.filter(function (s) { return room(s) >= need(s); });
+    side = fit.length ? fit[0] : order.slice().sort(function (p, q) { return (room(q) - need(q)) - (room(p) - need(p)); })[0];
+    var x, y, off, cx = r.left + r.width / 2, cy = r.top + r.height / 2, keep = 13;   // keep: the arrow stays clear of the rounded corners
+    if (side === 'top' || side === 'bottom') {
+      x = clamp(cx - w / 2, EDGE, Math.max(EDGE, vw - EDGE - w));
+      x = Math.round(clamp(clamp(x, cx - w + keep, cx - keep), 2, Math.max(2, vw - 2 - w)));   // an anchor in a corner: give up some margin so the arrow still reaches its centre
+      y = Math.round(side === 'top' ? r.top - GAP - h : r.bottom + GAP);
+      off = clamp(cx - x, keep, w - keep);
+    } else {
+      y = clamp(cy - h / 2, EDGE, Math.max(EDGE, vh - EDGE - h));
+      y = Math.round(clamp(clamp(y, cy - h + keep, cy - keep), 2, Math.max(2, vh - 2 - h)));
+      x = Math.round(side === 'left' ? r.left - GAP - w : r.right + GAP);
+      off = clamp(cy - y, keep, h - keep);
+    }
+    t.style.left = x + 'px'; t.style.top = y + 'px'; t.style.setProperty('--tt-a', off.toFixed(1) + 'px'); t.setAttribute('data-tt-side', side);
+  }
+  var tip = el('<div class="tt" id="tt" aria-hidden="true"><i class="tt-ar"></i><span class="tt-c"></span></div>');
+  body.appendChild(tip);
+  var tc = $('.tt-c', tip), hoverMQ = matchMedia('(hover: hover)'), cur = null, pend = null, wait = 0, warm = 0, muted = null, still = false;
+  function anchorOf(n) { return n && n.closest ? n.closest('[data-tip]') : null; }
+  function fill(a) {
+    var k = a.getAttribute('data-tip-key');
+    tc.innerHTML = '<span>' + esc(a.getAttribute('data-tip')) + '</span>' + (k ? k.split(' ').map(function (x) { return '<kbd>' + esc(x) + '</kbd>'; }).join('') : '');
+  }
+  function show(a) {
+    clearTimeout(wait); pend = null;
+    if (!a.isConnected || a.closest('[inert]') || !a.getClientRects().length || !a.getAttribute('data-tip')) return;
+    var was = tip.classList.contains('on');
+    cur = a; fill(a); place(tip, a, a.getAttribute('data-tip-side'));
+    if (!was) void tip.offsetWidth;   // start from the hidden pose of the new side, so it slides out from this anchor
+    tip.classList.add('on');
+  }
+  function hide() { clearTimeout(wait); pend = null; if (cur) { tip.classList.remove('on'); warm = performance.now() + 450; } cur = null; }
+  function want(a, now) {
+    if (a === cur) return;
+    clearTimeout(wait);
+    if (now || cur || performance.now() < warm) show(a);
+    else { pend = a; wait = setTimeout(function () { show(a); }, 420); }
+  }
+  document.addEventListener('pointerover', function (ev) {
+    if (ev.pointerType === 'touch' || !hoverMQ.matches) return;
+    var a = anchorOf(ev.target);
+    if (cur && !cur.isConnected) hide();
+    if (!a) return;
+    if (muted && !muted.isConnected) muted = a;   // the clicked anchor was re-rendered under the pointer (a cut card vote): still no tooltip until it leaves
+    if (a === muted || (a.contains(document.activeElement) && typing(document.activeElement))) { if (cur && cur !== a) hide(); return; }   // not over a search box you are typing in
+    want(a);
+  });
+  document.addEventListener('pointerout', function (ev) {
+    var a = anchorOf(ev.target), to = ev.relatedTarget; if (!a || (to && a.contains(to))) return;
+    if (a === muted) muted = null;
+    if (a === pend) { clearTimeout(wait); pend = null; }
+    if (a === cur && !anchorOf(to)) hide();   // onto another anchor: pointerover takes over without a blink
+  });
+  document.addEventListener('pointerdown', function (ev) { muted = anchorOf(ev.target); hide(); }, true);   // a click puts it away until the pointer leaves
+  document.addEventListener('focusin', function (ev) {
+    var a = anchorOf(ev.target);
+    if (!a || typing(ev.target)) { if (cur && cur !== a) hide(); return; }
+    if (!still && ev.target.matches(':focus-visible')) want(a, true);
+  });
+  document.addEventListener('focusout', function (ev) { if (cur && cur === anchorOf(ev.target) && !(ev.relatedTarget && cur.contains(ev.relatedTarget))) hide(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && cur) hide(); }, true);
+  window.addEventListener('scroll', function (ev) { if (cur && (ev.target === document || (ev.target.contains && ev.target.contains(cur)))) hide(); }, { capture: true, passive: true });
+  window.addEventListener('resize', hide, { passive: true });
+  return {
+    place: place, hide: hide, el: tip,
+    update: function (a) { if (a === cur) show(a); },   // the text of a showing anchor changed (the copy button)
+    sync: function () { if (cur && !cur.isConnected) hide(); },   // the shell replaced some content: a tooltip never outlives its anchor
+    quiet: function (f) { still = true; try { f(); } finally { still = false; } }   // focus moved by code: no tooltip
+  };
+})();
+
+/* ---------- rail flyouts ----------
+   Wider than a phone the sidebar is an icon rail. Hover or keyboard focus on a category opens its flyout: the name, the
+   count, a key chip and the subsection links. It is the category's own .ns fold, restyled as a bubble with an arrow
+   (shell.css) and placed by TT.place, so the scrollspy marks and the nav click handler work in it unchanged. It stays
+   open while the pointer travels from the icon into it (a grace delay, and an invisible bridge over the gap), and
+   switching to a neighbour waits a moment while the pointer heads for the open flyout. Esc or leaving closes it. Tab or
+   the arrow keys reach its links. On touch a tap on an icon only jumps. */
+function railMode() { return matchMedia('(min-width: 601px)').matches; }
+var FLY = (function () {
+  var hoverMQ = matchMedia('(hover: hover)'), open = null, openT = 0, closeT = 0, warm = 0, lx = 0, vx = 0, still = false;
+  function head(nc) { return $('.ni', nc); }
+  function show(nc) {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (!railMode() || body.classList.contains('inspecting')) return;
+    if (open && open !== nc) shut();
+    var b = head(nc), ns = $('.ns', nc);
+    TT.hide();
+    if (open !== nc) {
+      open = nc; ns.inert = false; b.setAttribute('aria-expanded', 'true');
+      TT.place(ns, b, 'right'); void ns.offsetWidth; nc.classList.add('fly');
+    } else TT.place(ns, b, 'right');
+  }
+  function shut() {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (!open) return;
+    var nc = open, ns = $('.ns', nc); open = null;
+    nc.classList.remove('fly'); head(nc).setAttribute('aria-expanded', 'false');
+    if (ns.contains(document.activeElement)) { still = true; head(nc).focus({ preventScroll: true }); still = false; }
+    if (railMode()) ns.inert = true;
+    warm = performance.now() + 450;
+  }
+  function soon() { clearTimeout(closeT); closeT = setTimeout(shut, 320); }
+  nav.addEventListener('pointermove', function (ev) { vx = ev.clientX - lx; lx = ev.clientX; }, { passive: true });
+  nav.addEventListener('pointerover', function (ev) {
+    if (!railMode() || ev.pointerType === 'touch' || !hoverMQ.matches) return;
+    var nc = ev.target.closest('.nc'); if (!nc) return;
+    if (nc === open) { clearTimeout(closeT); clearTimeout(openT); return; }
+    if (!head(nc).contains(ev.target)) return;
+    clearTimeout(openT);
+    if (open && vx > 0) {   // heading right, maybe for the open flyout across this icon: switch only if the pointer stays
+      openT = setTimeout(function () { if (head(nc).matches(':hover')) { clearTimeout(closeT); show(nc); } }, 140);
+    } else if (open || performance.now() < warm) show(nc);
+    else openT = setTimeout(function () { show(nc); }, 280);
+  });
+  nav.addEventListener('pointerout', function (ev) {
+    if (ev.pointerType === 'touch') return;
+    var nc = ev.target.closest('.nc'), to = ev.relatedTarget;
+    if (nc && !(to && nc.contains(to)) && !open) clearTimeout(openT);   // left before the delay ran out
+    if (!open || (to && open.contains(to))) return;
+    var f = document.activeElement;
+    if (open.contains(f) && f.matches(':focus-visible')) return;   // the keyboard is in it: keep it
+    soon();
+  });
+  nav.addEventListener('focusin', function (ev) {
+    if (still || !railMode()) return;
+    var b = ev.target.closest('.nc > .ni');
+    if (b && b.matches(':focus-visible')) show(b.parentNode);
+  });
+  nav.addEventListener('focusout', function (ev) {
+    if (!open || (ev.relatedTarget && open.contains(ev.relatedTarget)) || open.matches(':hover')) return;
+    shut();
+  });
+  nav.addEventListener('keydown', function (ev) {
+    if (!railMode() || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var t = ev.target, nc = t.closest('.nc'), k = ev.key; if (!nc) return;
+    var b = head(nc), links = [].slice.call(nc.querySelectorAll('.nsi')), i = links.indexOf(t);
+    if (k === 'Escape') { if (open) { ev.preventDefault(); shut(); } return; }
+    if (t === b) {
+      var heads = [].slice.call(nav.querySelectorAll('.nc > .ni')), j = heads.indexOf(b);
+      if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); heads[(j + (k === 'ArrowDown' ? 1 : heads.length - 1)) % heads.length].focus(); }
+      else if (k === 'ArrowRight' && links.length) { ev.preventDefault(); show(nc); links[0].focus(); }
+      return;
+    }
+    if (i < 0) return;
+    var to = k === 'ArrowDown' ? links[(i + 1) % links.length] : k === 'ArrowUp' ? links[(i + links.length - 1) % links.length] :
+      k === 'Home' ? links[0] : k === 'End' ? links[links.length - 1] : k === 'ArrowLeft' ? b : null;
+    if (to) { ev.preventDefault(); to.focus(); }
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && open && !ev.defaultPrevented) { ev.preventDefault(); shut(); } });
+  nav.addEventListener('scroll', function () { if (open) TT.place($('.ns', open), head(open), 'right'); }, { passive: true });
+  var wasRail = railMode();
+  window.addEventListener('resize', function () {
+    if (open) TT.place($('.ns', open), head(open), 'right');
+    var r = railMode(); if (r === wasRail) return; wasRail = r;
+    shut(); setFold(null); body.classList.remove('navopen');   // rail and drawer swapped: start both closed
+  }, { passive: true });
+  return { shut: shut };
+})();
 
 /* ---------- keyboard ---------- */
 function typing(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
@@ -13112,7 +13334,6 @@ document.addEventListener('keydown', function (ev) {
   if (k === 'j' || k === 'J') {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
-  if (k === '[') { setCollapsed(!body.classList.contains('collapsed')); return; }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
   if (k === '0') { setView('all'); return; }
   if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
@@ -13127,7 +13348,7 @@ insp.addEventListener('keydown', function (ev) {
 });
 
 /* ---------- start ---------- */
-try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); if (localStorage.getItem('fx-side') === '1') setCollapsed(true); } catch (err) {}
+try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); localStorage.removeItem('fx-side'); } catch (err) {}   // fx-side: the old expanded or collapsed choice; the rail is the only desktop layout now
 var h0 = location.hash.slice(1).split('/');
 S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
 apply();
