@@ -2333,7 +2333,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .ccur-ring.view { border-color: var(--lime); background-color: var(--lime); }
 .ccur-ring span { font-size: 12.5px; font-weight: 750; letter-spacing: -.01em; color: var(--ink); opacity: 0; transform: scale(.5); transition: opacity .25s, transform .45s var(--ease); }
 .ccur-ring.view span { opacity: 1; transform: none; }
-.ccur-dot { position: absolute; left: -3px; top: -3px; z-index: 3; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); pointer-events: none; opacity: 0; will-change: transform; transition: opacity .3s, scale .35s var(--ease); }
+.ccur-dot { position: absolute; left: -3px; top: -3px; z-index: 3; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); pointer-events: none; opacity: 0; will-change: translate; transition: opacity .3s, scale .35s var(--ease); }
 .ccur-dot.hide { scale: 0; }
 .ccur.on .ccur-ring, .ccur.on .ccur-dot { opacity: 1; }
 .ccur.kbf a:focus-visible, .ccur.kbf button:focus-visible { outline: 0; } /* the ring shows focus */
@@ -8893,7 +8893,7 @@ demos['custom-cursor'] = function (st, x) {
     s += (SIZE[mode] * (pressed ? .82 : 1) - s) * ks;
     ring.style.width = ring.style.height = s.toFixed(2) + 'px';
     ring.style.transform = 'translate(' + (rx - s / 2).toFixed(2) + 'px,' + (ry - s / 2).toFixed(2) + 'px)';
-    dot.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px)';
+    dot.style.translate = tx.toFixed(2) + 'px ' + ty.toFixed(2) + 'px'; // the translate property, so the hide scale shrinks the dot in place
   });
 };
 CODE['custom-cursor'] = '/* HTML: <div class="area"> ...links... <div class="ring"></div><div class="dot"></div></div> */\n.area, .area * { cursor: none; } /* hide the system cursor only here */\n.dot, .ring { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; }\n.dot { width: 6px; height: 6px; margin: -3px; background: #c8ff2e; }\n.ring { border: 1.5px solid #f3f1ec99; transition: background-color .35s, border-color .35s; }\n.ring.link { border-color: #c8ff2e; background-color: #c8ff2e1a; }\n\n// JS: the dot sits on the pointer, the ring eases after it and grows over links\nlet tx = 0, ty = 0, x = 0, y = 0, size = 34, target = 34;\narea.addEventListener("pointermove", e => {\n  const r = area.getBoundingClientRect();\n  tx = e.clientX - r.left; ty = e.clientY - r.top;\n  const onLink = !!e.target.closest("a, button");\n  target = onLink ? 58 : 34; ring.classList.toggle("link", onLink);\n  dot.style.transform = "translate(" + tx + "px," + ty + "px)";\n});\n(function frame() {\n  x += (tx - x) * 0.18; y += (ty - y) * 0.18; size += (target - size) * 0.2;\n  ring.style.width = ring.style.height = size + "px";\n  ring.style.transform = "translate(" + (x - size / 2) + "px," + (y - size / 2) + "px)";\n  requestAnimationFrame(frame);\n})();';
@@ -11839,7 +11839,7 @@ function dndList(x, o) {
     if (o.mode === 'line') {
       gap(clamp(Math.round((ly - S.top0 + (S.pitch - S.h) / 2) / S.pitch), 0, S.n));
       var R = root.getBoundingClientRect(), gw = o.ghost.offsetWidth, gh = o.ghost.offsetHeight;
-      o.ghost.style.transform = 'translate(' + clamp(cx - R.left + 14, 4, R.width - gw - 4).toFixed(1) + 'px, ' + clamp(cy - R.top - gh / 2, 4, R.height - gh - 4).toFixed(1) + 'px)';
+      o.ghost.style.translate = clamp(cx - R.left + 14, 4, R.width - gw - 4).toFixed(1) + 'px ' + clamp(cy - R.top - gh / 2, 4, R.height - gh - 4).toFixed(1) + 'px'; // translate property: the .gone scale then shrinks it in place
       return;
     }
     S.y = clamp(ly - S.grab, S.top0 - S.pitch * .4, S.top0 + (S.n - 1) * S.pitch + S.pitch * .4);
