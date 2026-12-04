@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-127 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+132 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
@@ -22,14 +22,14 @@ categories below), then **Basics** (Micro-interactions, then Essentials) at the 
 | Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
 | Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
-| Essentials | 39 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, scroll reveal, command palette |
+| Essentials | 44 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, command palette, drag handle, drop zone |
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges.
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
-They are grouped in Navigation, Menus and overlays, Buttons and actions, Form controls, Feedback and loading,
+They are grouped in Navigation, Menus and overlays, Buttons and actions, Form controls, Drag and drop, Feedback and loading,
 Content blocks, and Page sections.
 
 ## Use it

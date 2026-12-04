@@ -63,6 +63,11 @@ var E = [
   ['essentials', 'Keyboard key hint', 'kbd, shortcut badge, keycap', 'A small keycap-styled label that shows a keyboard shortcut, like Ctrl K.', 'keep'],
   ['essentials', 'Sliding tab indicator', 'shared-layout indicator, moving pill', 'One highlight slides from tab to tab and stretches to fit, instead of each tab lighting up alone.', 'keep'],
   ['essentials', 'Scroll reveal', 'reveal on scroll, fade-in on scroll, scroll-triggered animation', 'Items fade and rise into place as they scroll into view, and fade back out when they leave.', 'keep'],
+  ['essentials', 'Drag handle', 'grip, grabber, six-dot handle, reorder handle', 'A small six-dot grip on a row. Only the grip starts a drag, so you can reorder rows without grabbing the text.', 'new'],
+  ['essentials', 'Drag preview', 'drag ghost, drag image, lifted item', 'The item you pick up lifts off the page: it grows a little, tilts, casts a bigger shadow and trails the pointer, while a faded slot shows where it came from.', 'new'],
+  ['essentials', 'Drop zone', 'drop box, drop target, dropzone, file drop area', 'A dashed area that lights up when you drag something over it and takes the item when you let go, as in file uploads.', 'new'],
+  ['essentials', 'Drag indicator', 'drop indicator, insertion line, drop marker', 'A thin line with a dot at each end shows exactly where a dragged item will land, between two rows.', 'new'],
+  ['essentials', 'Drag autoscroll', 'edge scroll, auto-scroll while dragging, scroll zones', 'While you drag an item near the top or bottom of a list, the list scrolls by itself, faster the closer you get to the edge.', 'new'],
   ['micro', 'Hold-to-confirm button', 'press-and-hold, long-press confirm, hold to delete', 'A button fills while you keep pressing and only fires its action when the fill completes. Letting go early cancels.', 'new'],
   ['micro', 'Confetti burst', 'checkbox explosion, celebrate burst, success confetti', 'A short spray of coloured particles shoots out from the spot you clicked, such as a checkmark.', 'new'],
   ['micro', 'Attention pulse', 'pulsating button, call-to-action pulse, heartbeat button', 'A button sends out a soft ring that grows and fades on a loop to say it needs a click.', 'new'],
@@ -223,6 +228,11 @@ var META = {
   'command-palette': { c: 2, r: 2, bg: 'ink', hint: 'type to filter, Esc closes, click Search to reopen', act: 'Type' },
   'autocomplete': { c: 2, r: 2, hint: 'type a fruit, pick with the arrow keys', act: 'Type', hc: 'bl' },
   'empty-state': { c: 2, r: 2, hint: 'add an item, then clear the list', act: 'Click', hc: 'bl' },
+  'drag-handle': { c: 2, r: 2, bg: 'ink', hint: 'drag a row by its six dots (the text does not move it), or focus the dots, press Space and use the arrow keys', act: 'Drag', hc: 'tl' },
+  'drag-preview': { c: 2, r: 2, bg: 'ink', hint: 'pick up a card and move it to the other column: it lifts, tilts and lags behind, then springs into its slot', act: 'Drag', hc: 'tl' },
+  'drop-zone': { c: 2, r: 2, bg: 'ink', hint: 'drag a file into the dashed box (a real file from your desktop works too), Reset brings them back', act: 'Drag', hc: 'tl' },
+  'drag-indicator': { c: 2, r: 2, bg: 'ink', hint: 'drag a row by its six dots: the line shows where it will land, and the rows move only when you let go', act: 'Drag', hc: 'tl' },
+  'drag-autoscroll': { c: 2, r: 2, bg: 'ink', hint: 'drag a row by its dots to the top or bottom edge: the list scrolls by itself, faster near the edge', act: 'Drag', hc: 'tl' },
   'hero-section': { c: 2, r: 2, bg: 'ink', hint: 'hover or tap each part', act: 'Hover' },
   'call-to-action': { c: 2, r: 2, bg: 'ink', hint: 'hover, press, then Tab', act: 'Hover or click' },
   'focus-ring': { c: 2, r: 2, bg: 'ink', hint: 'press Tab, then click a button', act: 'Tab or click' },
@@ -300,7 +310,7 @@ var META = {
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
-  essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Feedback and loading', 'Content blocks', 'Page sections'],
+  essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
   micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging'],
@@ -344,6 +354,12 @@ var SUB = {
   'radio-button': 'Form controls',
   'segmented-control': 'Form controls',
   'autocomplete': 'Form controls',
+  /* essentials: Drag and drop */
+  'drag-handle': 'Drag and drop',
+  'drag-preview': 'Drag and drop',
+  'drop-zone': 'Drag and drop',
+  'drag-indicator': 'Drag and drop',
+  'drag-autoscroll': 'Drag and drop',
   /* essentials: Feedback and loading */
   'spinner': 'Feedback and loading',
   'skeleton-loader': 'Feedback and loading',
@@ -8511,4 +8527,647 @@ CODE['bloom-glow'] = [
   '',
   '// JS: each sign has its own emission; the hovered one springs up',
   'k[i].target = hovered === i ? 1.3 : hovered < 0 ? .8 : .5;'
+].join('\n');
+
+/* ---------- essentials: drag and drop ----------
+   Five patterns share a few helpers. Every drag uses Pointer Events with the capture on a parent that never moves,
+   so reordering the DOM cannot end a drag. touch-action: none sits only on the grips and the small draggable items:
+   a finger swipe anywhere else still scrolls the page. Keyboard: focus a grip or item, Space picks it up, the arrow
+   keys move it, Space drops it, Esc cancels, and an aria-live line says each step. */
+var DND_GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+var DND_UNDO = 'M4 12a8 8 0 1 0 2.5-5.8M4 4.5V9h4.5';
+function dndBar(title) { return '<div class="dnd-bar"><b>' + title + '</b><button type="button" class="dnd-rst" aria-disabled="true">' + mkIcon(DND_UNDO) + 'Reset</button></div>'; }
+function dndKey(e) { return e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter'; }
+function dndStop(e) { e.preventDefault(); e.stopPropagation(); }
+/* Esc ends a mouse or finger drag too. The focus may be anywhere then, so listen on the document, before the page (the details dialog closes on Esc). */
+function dndEsc(x, live, cancel) { x.on(document, 'keydown', function (e) { if (e.key === 'Escape' && live()) { dndStop(e); cancel(); } }, true); }
+function dndLater(x, fn, ms) { var id = setTimeout(fn, ms); x.offs.push(function () { clearTimeout(id); }); return id; }
+/* FLIP: measure, change the DOM, put each node back where it was with a transform, then let CSS slide it home */
+function dndFlip(nodes, mutate) {
+  var before = nodes.map(function (n) { return n.getBoundingClientRect(); });
+  nodes.forEach(function (n) { n.style.transition = 'none'; });
+  mutate();
+  nodes.forEach(function (n, i) {
+    var r = n.getBoundingClientRect(), dx = before[i].left - r.left, dy = before[i].top - r.top;
+    n.style.translate = dx || dy ? dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px' : '';
+  });
+  void document.body.offsetWidth;
+  nodes.forEach(function (n) { n.style.transition = ''; n.style.translate = ''; });
+}
+function dndRow(d, i, extra) {
+  return '<li class="dnd-r" data-k="' + i + '" data-n="' + esc(d[0]) + '"><button type="button" class="dnd-g" aria-label="Reorder ' + esc(d[0]) + '" aria-roledescription="drag handle">' + DND_GRIP + '</button>' +
+    (extra || '') + '<i style="background:' + d[1] + '"></i><span>' + esc(d[0]) + '</span>' + (d[2] ? '<em>' + d[2] + '</em>' : '') + '</li>';
+}
+/* One list engine for Drag handle, Drag indicator and Drag autoscroll.
+   mode 'shift': the row follows the pointer and the others slide out of its way.
+   mode 'line': rows stay put, a line marks the gap, the move happens on drop. */
+function dndList(x, o) {
+  var root = o.root, list = o.list, S = null, pend = null, tm = 0, home = rows().map(function (r) { return r.dataset.k; }).join();
+  function rows() { return [].slice.call(list.children); }
+  function grip(r) { return r.querySelector('.dnd-g'); }
+  function pos(i, n) { return 'position ' + (i + 1) + ' of ' + n; }
+  function sync() {
+    o.reset.setAttribute('aria-disabled', rows().map(function (r) { return r.dataset.k; }).join() === home);
+    if (o.change) o.change(rows());
+  }
+  function pick(row, cy, kb, id) {
+    var rs = rows(), n = rs.length, from = rs.indexOf(row);
+    clearTimeout(tm); rs.forEach(function (r) { r.classList.remove('settle'); });
+    S = { row: row, rows: rs, n: n, from: from, to: from, g: from, kb: kb, id: id, pitch: n > 1 ? rs[1].offsetTop - rs[0].offsetTop : row.offsetHeight,
+      top0: rs[0].offsetTop, h: row.offsetHeight, home: row.offsetTop, y: row.offsetTop, px: null, py: null, grab: 0 };
+    if (cy != null) S.grab = cy - list.getBoundingClientRect().top - row.offsetTop;
+    root.classList.add('used', 'dragging'); root.classList.toggle('dnd-kb', !!kb); row.classList.add('lift');
+    if (o.mode === 'line') { gap(from); o.line.classList.add('on'); if (!kb) { $('span', o.ghost).textContent = row.dataset.n; o.ghost.classList.add('on'); } }
+    if (kb) o.live.textContent = 'Picked up ' + row.dataset.n + ', ' + pos(from, n) + '. Arrow keys move it, Space drops it, Escape cancels.';
+  }
+  function setTo(k) { // shift mode: the rows between the old and the new spot slide one step
+    k = clamp(k, 0, S.n - 1); if (k === S.to) return; S.to = k;
+    S.rows.forEach(function (r, i) {
+      if (r === S.row) return;
+      var s = S.from < k && i > S.from && i <= k ? -S.pitch : k < S.from && i >= k && i < S.from ? S.pitch : 0;
+      r.style.translate = s ? '0 ' + s + 'px' : '';
+    });
+  }
+  function place() { S.row.style.translate = '0 ' + (S.y - S.home).toFixed(1) + 'px'; } // translate, not transform: the lift scale must not scale the offset
+  function gap(k) { // line mode: k is the gap above row k, 0 to n
+    S.g = k; S.to = k > S.from ? k - 1 : k;
+    var y = list.offsetTop + S.top0 + k * S.pitch - (S.pitch - S.h) / 2;
+    o.line.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+    o.line.classList.toggle('same', S.to === S.from);
+  }
+  function move(cx, cy) {
+    S.px = cx; S.py = cy;
+    var ly = cy - list.getBoundingClientRect().top;
+    if (o.mode === 'line') {
+      gap(clamp(Math.round((ly - S.top0 + (S.pitch - S.h) / 2) / S.pitch), 0, S.n));
+      var R = root.getBoundingClientRect(), gw = o.ghost.offsetWidth, gh = o.ghost.offsetHeight;
+      o.ghost.style.transform = 'translate(' + clamp(cx - R.left + 14, 4, R.width - gw - 4).toFixed(1) + 'px, ' + clamp(cy - R.top - gh / 2, 4, R.height - gh - 4).toFixed(1) + 'px)';
+      return;
+    }
+    S.y = clamp(ly - S.grab, S.top0 - S.pitch * .4, S.top0 + (S.n - 1) * S.pitch + S.pitch * .4);
+    place(); setTo(Math.round((S.y - S.top0) / S.pitch));
+  }
+  function finish(cancel, away) { // away: focus is leaving, so do not pull it back
+    if (!S) return;
+    var s = S, row = s.row, refocus = !away && (s.kb || document.activeElement === grip(row));
+    S = null; pend = null;
+    if (cancel) s.to = s.from;
+    root.classList.remove('dragging', 'dnd-kb');
+    if (o.mode === 'line') { o.line.classList.remove('on'); o.ghost.classList.remove('on'); }
+    row.classList.add('settle');
+    dndFlip(s.rows, function () {
+      s.rows.forEach(function (r) { r.style.translate = ''; });
+      if (s.to !== s.from) { var rest = s.rows.filter(function (r) { return r !== row; }); list.insertBefore(row, rest[s.to] || null); }
+    });
+    row.classList.remove('lift');
+    tm = dndLater(x, function () { row.classList.remove('settle'); }, 600);
+    if (refocus) grip(row).focus({ preventScroll: true });
+    if (s.kb && o.reveal) o.reveal({ y: row.offsetTop, h: s.h }); // a cancelled row may be back outside the visible part
+    o.live.textContent = cancel ? 'Cancelled. ' + row.dataset.n + ' is back at ' + pos(s.from, s.n) + '.' : 'Dropped ' + row.dataset.n + ' at ' + pos(s.to, s.n) + '.';
+    sync();
+  }
+  x.on(list, 'pointerdown', function (e) {
+    if (S || pend || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    var row = e.target.closest('.dnd-r'), g = e.target.closest('.dnd-g');
+    if (!row || (!g && !(o.rowDrag && e.pointerType !== 'touch'))) return; // a finger only drags by the grip
+    e.preventDefault();
+    try { list.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    if (g) { pick(row, e.clientY, false, e.pointerId); move(e.clientX, e.clientY); }
+    else pend = { id: e.pointerId, x: e.clientX, y: e.clientY, row: row };
+  });
+  x.on(list, 'pointermove', function (e) {
+    if (pend && e.pointerId === pend.id) {
+      if (Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 5) return;
+      var p = pend; pend = null; pick(p.row, p.y, false, e.pointerId);
+    }
+    if (S && !S.kb && e.pointerId === S.id) move(e.clientX, e.clientY);
+  });
+  function up(e, cancel) { if (pend && e.pointerId === pend.id) pend = null; if (S && !S.kb && e.pointerId === S.id) finish(cancel); }
+  x.on(list, 'pointerup', function (e) { up(e, false); });
+  x.on(list, 'pointercancel', function (e) { up(e, true); });
+  x.on(list, 'lostpointercapture', function (e) { up(e, false); });
+  x.on(list, 'keydown', function (e) {
+    var g = e.target.closest('.dnd-g'); if (!g) return;
+    var k = e.key;
+    if (!S) { if (dndKey(e)) { dndStop(e); pick(g.closest('.dnd-r'), null, true); } return; }
+    if (!S.kb) return;
+    if (dndKey(e)) { dndStop(e); finish(false); }
+    else if (k === 'Escape') { dndStop(e); finish(true); }
+    else if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'Home' || k === 'End') {
+      dndStop(e);
+      var t = clamp(k === 'Home' ? 0 : k === 'End' ? S.n - 1 : S.to + (k === 'ArrowDown' ? 1 : -1), 0, S.n - 1);
+      if (o.mode === 'line') gap(t > S.from ? t + 1 : t);
+      else { setTo(t); S.y = S.top0 + S.to * S.pitch; place(); }
+      if (o.reveal) o.reveal(S);
+      o.live.textContent = S.row.dataset.n + ', ' + pos(S.to, S.n) + '.';
+    } else if (k === 'Tab') finish(true, true);
+  });
+  x.on(list, 'focusout', function (e) { if (S && S.kb && e.target === grip(S.row)) finish(true, true); });
+  dndEsc(x, function () { return pend || (S && !S.kb); }, function () { pend = null; if (S) finish(true); });
+  x.on(o.reset, 'click', function () {
+    if (S || o.reset.getAttribute('aria-disabled') === 'true') return;
+    var rs = rows(), by = {}; rs.forEach(function (r) { by[r.dataset.k] = r; });
+    dndFlip(rs, function () { home.split(',').forEach(function (k) { list.appendChild(by[k]); }); });
+    sync(); o.live.textContent = 'Order reset.';
+  });
+  x.offs.push(function () { clearTimeout(tm); });
+  return { state: function () { return S; }, move: move };
+}
+
+demos['drag-handle'] = function (st, x) {
+  var D = [['Stretch', '#4dffb0'], ['Coffee', '#ffd23a'], ['Read the news', '#3de0ff'], ['Plan the day', '#ff4fa3']];
+  st.innerHTML = '<div class="dnd dgh">' + dndBar('Morning') + '<div class="dnd-card"><ul class="dnd-l" aria-label="Morning tasks">' + D.map(function (d, i) { return dndRow(d, i); }).join('') + '</ul></div><p class="dnd-sr" aria-live="assertive"></p></div>';
+  dndList(x, { root: $('.dgh', st), list: $('.dnd-l', st), reset: $('.dnd-rst', st), live: $('.dnd-sr', st), mode: 'shift' });
+};
+CODE['drag-handle'] = [
+  '<ul class="list">',
+  '  <li><button class="grip" aria-label="Reorder Coffee"><svg><!-- six dots --></svg></button>Coffee</li>',
+  '  <li><button class="grip" aria-label="Reorder Stretch"><svg><!-- six dots --></svg></button>Stretch</li>',
+  '</ul>',
+  '',
+  '.list li { display: flex; align-items: center; gap: 8px; height: 40px; transition: transform .3s; }',
+  '.grip { cursor: grab; touch-action: none; } /* only the grip blocks page scrolling */',
+  '.grip:hover { background: #ffffff14; color: #c8ff2e; }',
+  'li.lift { position: relative; z-index: 1; transition: none; box-shadow: 0 10px 24px #0008; }',
+  '',
+  '// JS: only a press on the grip starts a drag; the rows between slide out of the way',
+  'let drag = null;',
+  'list.addEventListener("pointerdown", e => {',
+  '  const grip = e.target.closest(".grip"); if (!grip) return; // pressing the text does nothing',
+  '  const rows = [...list.children], row = grip.parentElement, from = rows.indexOf(row);',
+  '  drag = { rows, row, from, to: from, y0: e.clientY, pitch: rows[1].offsetTop - rows[0].offsetTop };',
+  '  row.classList.add("lift"); list.setPointerCapture(e.pointerId); // capture on the list, which never moves',
+  '});',
+  'list.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const { rows, row, from, pitch } = drag, dy = e.clientY - drag.y0;',
+  '  row.style.transform = `translateY(${dy}px)`;',
+  '  drag.to = Math.max(0, Math.min(rows.length - 1, from + Math.round(dy / pitch)));',
+  '  rows.forEach((r, i) => {',
+  '    if (r === row) return;',
+  '    const s = i > from && i <= drag.to ? -pitch : i < from && i >= drag.to ? pitch : 0;',
+  '    r.style.transform = s ? `translateY(${s}px)` : "";',
+  '  });',
+  '});',
+  'list.addEventListener("pointerup", () => {',
+  '  if (!drag) return;',
+  '  const { rows, row, to } = drag; drag = null;',
+  '  rows.forEach(r => { r.style.transition = "none"; r.style.transform = ""; }); // no slide: the DOM move puts them there',
+  '  list.insertBefore(row, rows.filter(r => r !== row)[to] || null);',
+  '  list.offsetHeight; rows.forEach(r => r.style.transition = ""); row.classList.remove("lift");',
+  '});',
+  '// keyboard: Space on a grip picks up, arrows move, Space drops, Esc cancels; say each step in an aria-live region'
+].join('\n');
+
+demos['drag-preview'] = function (st, x) {
+  var D = [['Write copy', '#ff4fa3', 0], ['Pick fonts', '#3de0ff', 0], ['Hero photo', '#ffd23a', 0], ['Price table', '#9a7bff', 1], ['Launch post', '#c8ff2e', 1]], C = ['To do', 'Done'];
+  st.innerHTML = '<div class="dnd dpv">' + dndBar('Board') + '<div class="dpv-b">' + C.map(function (c, ci) {
+    return '<section class="dpv-col" aria-label="' + c + '"><h4><span>' + c + '</span><i class="num"></i></h4><div class="dpv-l" role="list">' + D.map(function (d, i) {
+      return d[2] !== ci ? '' : '<div class="dpv-c" role="listitem" tabindex="0" data-k="' + i + '" data-n="' + d[0] + '" aria-roledescription="draggable card" aria-label="' + d[0] + '"><i style="background:' + d[1] + '"></i><span>' + d[0] + '</span></div>';
+    }).join('') + '</div></section>';
+  }).join('') + '</div><p class="dnd-sr" aria-live="assertive"></p></div>';
+  var root = $('.dpv', st), lists = [].slice.call(st.querySelectorAll('.dpv-l')), cols = [].slice.call(st.querySelectorAll('.dpv-col')), reset = $('.dnd-rst', st), live = $('.dnd-sr', st);
+  var P = null, pend = null, last = 0;
+  function cards() { return [].slice.call(root.querySelectorAll('.dpv-l .dpv-c')); }
+  function key() { return lists.map(function (l) { return [].map.call(l.children, function (c) { return c.dataset.k; }).join(); }).join('|'); }
+  var home = key();
+  function sync() { lists.forEach(function (l, i) { $('i', cols[i].firstChild).textContent = l.children.length; }); reset.setAttribute('aria-disabled', key() === home); }
+  function where(card) { var l = card.parentNode; return C[lists.indexOf(l)] + ', ' + ([].indexOf.call(l.children, card) + 1) + ' of ' + l.children.length; }
+  function rel(card) { var R = root.getBoundingClientRect(), r = card.getBoundingClientRect(); return [r.left - R.left, r.top - R.top]; }
+  function put(list, before) { // move the placeholder; the other cards slide
+    if (P.card.parentNode === list && P.card.nextElementSibling === before) return;
+    var kb = P.kb; P.moving = true;
+    dndFlip(cards(), function () { list.insertBefore(P.card, before); });
+    if (kb && !P.away) P.card.focus({ preventScroll: true });
+    P.moving = false; sync();
+    cols.forEach(function (c, i) { c.classList.toggle('to', lists[i] === list); });
+  }
+  function lift(card, cx, cy, kb, id) {
+    var R = root.getBoundingClientRect(), r = card.getBoundingClientRect(), g = card.cloneNode(true);
+    g.className = 'dpv-c dpv-gh'; g.removeAttribute('tabindex'); g.removeAttribute('role'); g.setAttribute('aria-hidden', 'true');
+    g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+    root.appendChild(g);
+    var x0 = r.left - R.left, y0 = r.top - R.top;
+    P = { card: card, g: g, kb: kb, id: id, phase: 'lift', home: [card.parentNode, card.nextElementSibling], ox: cx == null ? r.width / 2 : cx - r.left, oy: cy == null ? r.height / 2 : cy - r.top,
+      x: { p: x0, v: 0, t: x0 }, y: { p: y0, v: 0, t: y0 }, r: 0, s: 1, t0: 0, moving: false };
+    card.classList.add('ph'); root.classList.add('used', 'dragging'); root.classList.toggle('dnd-kb', !!kb);
+    cols.forEach(function (c) { c.classList.toggle('to', c.contains(card)); });
+    paint();
+    if (kb) live.textContent = 'Picked up ' + card.dataset.n + ', ' + where(card) + '. Arrow keys move it, Space drops it, Escape cancels.';
+  }
+  function follow(cx, cy) { // the ghost aims at the pointer; the placeholder goes to the slot under the ghost
+    var R = root.getBoundingClientRect(), w = P.g.offsetWidth, h = P.g.offsetHeight;
+    P.x.t = clamp(cx - R.left - P.ox, 8, R.width - w - 8); P.y.t = clamp(cy - R.top - P.oy, 8, R.height - h - 8); // room for the scale and tilt
+    var mx = P.x.t + R.left + w / 2, my = P.y.t + R.top + h / 2, best = 0, bd = 1e9;
+    cols.forEach(function (c, i) { var b = c.getBoundingClientRect(), d = Math.abs(mx - (b.left + b.width / 2)); if (d < bd) { bd = d; best = i; } });
+    var l = lists[best], others = [].filter.call(l.children, function (c) { return c !== P.card; });
+    var pitch = P.card.offsetHeight + (parseFloat(getComputedStyle(l).rowGap) || 0), ly = my - l.getBoundingClientRect().top;
+    var slot = clamp(Math.floor((ly + (pitch - P.card.offsetHeight) / 2) / pitch), 0, others.length);
+    put(l, others[slot] || null);
+  }
+  function drop(cancel) {
+    if (!P || P.phase !== 'lift') return;
+    if (cancel) put(P.home[0], P.home[1] && P.home[1].parentNode === P.home[0] ? P.home[1] : null);
+    P.phase = 'settle'; P.t0 = performance.now(); pend = null;
+    cols.forEach(function (c) { c.classList.remove('to'); });
+    root.classList.remove('dragging', 'dnd-kb');
+    live.textContent = cancel ? 'Cancelled. ' + P.card.dataset.n + ' is back in ' + where(P.card) + '.' : 'Dropped ' + P.card.dataset.n + ' in ' + where(P.card) + '.';
+    if (RM) land();
+  }
+  function land() {
+    if (!P) return;
+    var c = P.card; P.g.remove(); c.classList.remove('ph'); P = null;
+    c.classList.remove('land'); void c.offsetWidth; c.classList.add('land');
+  }
+  function paint() { P.g.style.transform = 'translate(' + P.x.p.toFixed(1) + 'px, ' + P.y.p.toFixed(1) + 'px) rotate(' + P.r.toFixed(2) + 'deg) scale(' + P.s.toFixed(3) + ')'; }
+  x.loop(function (t) {
+    var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
+    if (!P) return;
+    if (P.kb && P.phase === 'lift') { var q = rel(P.card); P.x.t = q[0]; P.y.t = q[1]; }
+    if (P.phase === 'settle') { var q2 = rel(P.card); P.x.t = q2[0]; P.y.t = q2[1]; }
+    if (RM) { P.x.p = P.x.t; P.y.p = P.y.t; P.r = 0; P.s = P.phase === 'lift' ? 1.03 : 1; paint(); return; }
+    if (P.phase === 'lift') { // lag: ease toward the pointer, tilt with the sideways speed
+      var k = 1 - Math.exp(-dt * 15), ox = P.x.p;
+      P.x.p += (P.x.t - P.x.p) * k; P.y.p += (P.y.t - P.y.p) * k;
+      P.x.v = (P.x.p - ox) / dt; P.y.v = 0;
+      P.r += (clamp(P.x.v / 70, -9, 9) + 2.5 - P.r) * (1 - Math.exp(-dt * 10));
+      P.s += (1.06 - P.s) * (1 - Math.exp(-dt * 14));
+    } else { // spring into the slot, with a small overshoot
+      [P.x, P.y].forEach(function (s) { var n = 4, h = dt / n; for (var i = 0; i < n; i++) { s.v += (-320 * (s.p - s.t) - 20 * s.v) * h; s.p += s.v * h; } });
+      P.r += -P.r * (1 - Math.exp(-dt * 14)); P.s += (1 - P.s) * (1 - Math.exp(-dt * 14));
+      var done = Math.abs(P.x.p - P.x.t) < .4 && Math.abs(P.y.p - P.y.t) < .4 && Math.abs(P.x.v) + Math.abs(P.y.v) < 30;
+      if (done || t - P.t0 > 1200) { land(); return; }
+    }
+    paint();
+  });
+  x.on(root, 'pointerdown', function (e) {
+    var card = e.target.closest('.dpv-l .dpv-c');
+    if (!card || pend || (P && P.phase === 'lift') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (P) land();
+    e.preventDefault();
+    try { root.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    pend = { id: e.pointerId, x: e.clientX, y: e.clientY, card: card };
+  });
+  x.on(root, 'pointermove', function (e) {
+    if (pend && e.pointerId === pend.id && !P) {
+      if (Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 5) return;
+      lift(pend.card, pend.x, pend.y, false, e.pointerId);
+    }
+    if (P && P.phase === 'lift' && !P.kb && e.pointerId === P.id) follow(e.clientX, e.clientY);
+  });
+  function up(e, cancel) { if (pend && e.pointerId === pend.id) { pend = null; if (P && !P.kb && P.id === e.pointerId) drop(cancel); } }
+  x.on(root, 'pointerup', function (e) { up(e, false); });
+  x.on(root, 'pointercancel', function (e) { up(e, true); });
+  x.on(root, 'lostpointercapture', function (e) { up(e, false); });
+  x.on(root, 'keydown', function (e) {
+    var card = e.target.closest('.dpv-l .dpv-c'); if (!card) return;
+    var k = e.key;
+    if (!P || P.phase !== 'lift') { if (dndKey(e)) { dndStop(e); if (P) land(); lift(card, null, null, true); } return; }
+    if (!P.kb) return;
+    if (dndKey(e)) { dndStop(e); drop(false); return; }
+    if (k === 'Escape') { dndStop(e); drop(true); return; }
+    if (k === 'Tab') { P.away = true; drop(true); return; }
+    var l = card.parentNode, li = lists.indexOf(l), others = [].filter.call(l.children, function (c) { return c !== card; }), i = [].indexOf.call(l.children, card);
+    if (k === 'ArrowUp' || k === 'ArrowDown') { dndStop(e); put(l, others[clamp(i + (k === 'ArrowDown' ? 1 : -1), 0, others.length)] || null); }
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') {
+      dndStop(e);
+      var nl = lists[clamp(li + (k === 'ArrowRight' ? 1 : -1), 0, lists.length - 1)];
+      if (nl !== l) put(nl, nl.children[Math.min(i, nl.children.length)] || null);
+    } else return;
+    live.textContent = card.dataset.n + ', ' + where(card) + '.';
+  });
+  x.on(root, 'focusout', function (e) { if (P && P.kb && P.phase === 'lift' && !P.moving && e.target === P.card) { P.away = true; drop(true); } });
+  dndEsc(x, function () { return pend || (P && !P.kb && P.phase === 'lift'); }, function () { pend = null; drop(true); });
+  x.on(reset, 'click', function () {
+    if (P || reset.getAttribute('aria-disabled') === 'true') return;
+    var by = {}; cards().forEach(function (c) { by[c.dataset.k] = c; });
+    dndFlip(cards(), function () { home.split('|').forEach(function (s, i) { if (s) s.split(',').forEach(function (k) { lists[i].appendChild(by[k]); }); }); });
+    sync(); live.textContent = 'Board reset.';
+  });
+  sync();
+};
+CODE['drag-preview'] = [
+  '.card { touch-action: none; cursor: grab; }',
+  '.card.placeholder { background: none; border: 1.5px dashed #3d3a4c; }',
+  '.card.placeholder > * { opacity: .2; } /* the slot it came from, faded */',
+  '.ghost { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none;',
+  '  box-shadow: 0 18px 34px #0009, 0 4px 10px #0006; }',
+  '',
+  '// JS: a clone follows the pointer with lag and tilts with speed, then springs into its slot',
+  'let g = null;',
+  'board.addEventListener("pointerdown", e => {',
+  '  const card = e.target.closest(".card"); if (!card) return;',
+  '  const r = card.getBoundingClientRect(), ghost = card.cloneNode(true);',
+  '  ghost.classList.add("ghost"); ghost.style.width = r.width + "px"; document.body.append(ghost);',
+  '  card.classList.add("placeholder"); board.setPointerCapture(e.pointerId);',
+  '  g = { card, ghost, ox: e.clientX - r.left, oy: e.clientY - r.top, x: r.left, y: r.top, tx: r.left, ty: r.top, vx: 0, vy: 0, tilt: 0, drop: false };',
+  '  requestAnimationFrame(tick);',
+  '});',
+  'board.addEventListener("pointermove", e => {',
+  '  if (!g || g.drop) return;',
+  '  g.tx = e.clientX - g.ox; g.ty = e.clientY - g.oy;',
+  '  const next = [...board.children].find(c => c !== g.card && e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2) || null;',
+  '  if (next !== g.card.nextElementSibling) board.insertBefore(g.card, next); // the placeholder moves to the slot under the pointer',
+  '});',
+  'board.addEventListener("pointerup", () => { if (g) g.drop = true; });',
+  'function tick() {',
+  '  if (!g) return;',
+  '  if (g.drop) { // spring to the slot, then swap the ghost for the real card',
+  '    const r = g.card.getBoundingClientRect();',
+  '    g.vx = (g.vx + (r.left - g.x) * .2) * .72; g.vy = (g.vy + (r.top - g.y) * .2) * .72;',
+  '    g.x += g.vx; g.y += g.vy; g.tilt *= .8;',
+  '    if (Math.hypot(r.left - g.x, r.top - g.y) < .5 && Math.hypot(g.vx, g.vy) < .3) {',
+  '      g.ghost.remove(); g.card.classList.remove("placeholder"); g = null; return;',
+  '    }',
+  '  } else { // lag behind the pointer and lean into the movement',
+  '    const nx = g.x + (g.tx - g.x) * .25;',
+  '    g.tilt += (Math.max(-9, Math.min(9, (nx - g.x) * .8)) + 2.5 - g.tilt) * .2;',
+  '    g.x = nx; g.y += (g.ty - g.y) * .25;',
+  '  }',
+  '  g.ghost.style.transform = `translate(${g.x}px, ${g.y}px) rotate(${g.tilt}deg) scale(${g.drop ? 1 : 1.06})`;',
+  '  requestAnimationFrame(tick);',
+  '}'
+].join('\n');
+
+demos['drop-zone'] = function (st, x) {
+  var F = [['photo.jpg', '#ff4fa3', 'IMG'], ['notes.pdf', '#ffd23a', 'PDF'], ['song.mp3', '#3de0ff', 'MP3']];
+  var UP = 'M7 17.5h-.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.3A4 4 0 0 1 17 17.5h-1M12 12v8M8.8 14.8L12 11.6l3.2 3.2';
+  st.innerHTML = '<div class="dnd dzn">' + dndBar('Upload') + '<div class="dzn-w"><div class="dzn-tray" role="list" aria-label="Files">' + F.map(function (f, i) {
+    return '<div class="dzn-f" role="listitem" tabindex="0" data-k="' + i + '" aria-roledescription="draggable file" aria-label="' + f[0] + '"><i class="dzn-ic" style="--fc:' + f[1] + '">' + f[2] + '</i><span>' + f[0] + '</span></div>';
+  }).join('') + '</div><div class="dzn-box" role="region" aria-label="Drop zone"><svg class="dzn-ants" aria-hidden="true"><rect x="1" y="1" rx="13" width="100%" height="100%"/></svg>' +
+    '<div class="dzn-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + UP + '"/></svg><b>Drag files here</b></div><div class="dzn-in" role="list" aria-label="Added files"></div></div></div><p class="dnd-sr" aria-live="assertive"></p></div>';
+  var root = $('.dzn', st), box = $('.dzn-box', st), msg = $('.dzn-msg b', st), inn = $('.dzn-in', st), reset = $('.dnd-rst', st), live = $('.dnd-sr', st);
+  var P = null, pend = null, last = 0, more = 0;
+  function files() { return [].slice.call(st.querySelectorAll('.dzn-f')); }
+  function text() { msg.textContent = root.classList.contains('over') ? 'Drop to add' : root.classList.contains('dragging') ? 'Drop it here' : inn.children.length ? 'Drag more here' : 'Drag files here'; }
+  function sync() { reset.setAttribute('aria-disabled', !inn.children.length); text(); }
+  function over(v) { if (root.classList.contains('over') !== v) { root.classList.toggle('over', v); text(); } }
+  function pop(p) { p.classList.remove('dzn-pop'); void p.offsetWidth; p.classList.add('dzn-pop'); }
+  function fit() { // keep every pill inside the box: the oldest ones fold into a +N pill (offsets, so the pop scale does not count)
+    var ps, m = $('.dzn-more', inn);
+    while (inn.children.length && inn.offsetTop + inn.offsetHeight > box.clientHeight - 4 && (ps = [].filter.call(inn.children, function (c) { return c !== m; })).length > 1) {
+      ps[0].remove(); more++;
+      if (!m) { m = el('<span class="dzn-p dzn-more" role="listitem"></span>'); inn.appendChild(m); }
+      m.textContent = '+' + more; pop(m);
+    }
+  }
+  function add(name, color, tag) {
+    var p = el('<span class="dzn-p" role="listitem"><i style="--fc:' + color + '">' + esc(tag) + '</i><span>' + esc(name) + '</span></span>');
+    inn.insertBefore(p, $('.dzn-more', inn)); pop(p); fit();
+  }
+  function lift(f, cx, cy, kb, id) {
+    var R = root.getBoundingClientRect(), r = f.getBoundingClientRect(), g = f.cloneNode(true);
+    g.className = 'dzn-f dzn-gh'; g.removeAttribute('tabindex'); g.removeAttribute('role'); g.setAttribute('aria-hidden', 'true');
+    g.style.width = r.width + 'px'; g.style.height = r.height + 'px'; root.appendChild(g);
+    var x0 = r.left - R.left, y0 = r.top - R.top;
+    P = { f: f, g: g, kb: kb, id: id, ox: cx == null ? r.width / 2 : cx - r.left, oy: cy == null ? r.height / 2 : cy - r.top, x: x0, y: y0, tx: x0, ty: y0 - (kb ? 6 : 0), r: 0, over: false };
+    f.classList.add('ph'); root.classList.add('used', 'dragging'); root.classList.toggle('dnd-kb', !!kb); text();
+    if (kb) live.textContent = 'Picked up ' + f.getAttribute('aria-label') + '. Press the right arrow to move it over the drop zone, Space to drop, Escape to cancel.';
+  }
+  function aim(cx, cy) {
+    var R = root.getBoundingClientRect(), w = P.g.offsetWidth, h = P.g.offsetHeight, b = box.getBoundingClientRect();
+    P.tx = clamp(cx - R.left - P.ox, 8, R.width - w - 8); P.ty = clamp(cy - R.top - P.oy, 8, R.height - h - 8);
+    P.over = cx >= b.left && cx <= b.right && cy >= b.top && cy <= b.bottom; // rect math: a captured pointer sends no :hover
+    over(P.over);
+  }
+  function kbOver(v) {
+    var R = root.getBoundingClientRect(), b = box.getBoundingClientRect(), r = P.f.getBoundingClientRect();
+    P.over = v; over(v);
+    if (v) { P.tx = b.left - R.left + (b.width - P.g.offsetWidth) / 2; P.ty = b.top - R.top + (b.height - P.g.offsetHeight) / 2; }
+    else { P.tx = r.left - R.left; P.ty = r.top - R.top - 6; }
+    live.textContent = v ? 'Over the drop zone. Space drops it.' : 'Back in the list.';
+  }
+  function drop(cancel) {
+    if (!P) return;
+    var p = P, R = root.getBoundingClientRect(), r = p.f.getBoundingClientRect(), kb = p.kb, name = p.f.getAttribute('aria-label');
+    P = null; pend = null; root.classList.remove('dragging', 'dnd-kb'); over(false);
+    if (!cancel && p.over) {
+      var c = F[+p.f.dataset.k];
+      p.g.classList.add('gone'); add(c[0], c[1], c[2]);
+      var nx = p.f.nextElementSibling;
+      while (nx && nx.hidden) nx = nx.nextElementSibling;
+      p.f.classList.add('out');
+      dndLater(x, function () { if (p.f.classList.contains('out')) { p.f.hidden = true; p.f.classList.remove('out', 'ph'); } }, RM ? 0 : 280); // Reset may have brought it back already
+      if (kb) { var to = nx || files().filter(function (f) { return !f.hidden && f !== p.f; })[0] || reset; to.focus({ preventScroll: true }); }
+      live.textContent = 'Added ' + name + '.';
+    } else {
+      p.g.classList.add('back'); p.g.style.transform = 'translate(' + (r.left - R.left) + 'px, ' + (r.top - R.top) + 'px)';
+      dndLater(x, function () { p.f.classList.remove('ph'); }, RM ? 0 : 300);
+      if (kb) live.textContent = 'Cancelled. ' + name + ' is back in the list.';
+    }
+    dndLater(x, function () { p.g.remove(); }, RM ? 0 : 380);
+    sync();
+  }
+  x.loop(function (t) {
+    var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
+    if (!P) return;
+    var k = RM ? 1 : 1 - Math.exp(-dt * 22), ox = P.x;
+    P.x += (P.tx - P.x) * k; P.y += (P.ty - P.y) * k;
+    P.r += ((RM ? 0 : clamp((P.x - ox) / dt / 90, -7, 7)) - P.r) * (RM ? 1 : 1 - Math.exp(-dt * 10));
+    P.g.style.transform = 'translate(' + P.x.toFixed(1) + 'px, ' + P.y.toFixed(1) + 'px) rotate(' + P.r.toFixed(2) + 'deg) scale(' + (P.over ? .94 : 1.05) + ')';
+  });
+  x.on(root, 'pointerdown', function (e) {
+    var f = e.target.closest('.dzn-tray .dzn-f');
+    if (!f || P || pend || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    try { root.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    pend = { id: e.pointerId, x: e.clientX, y: e.clientY, f: f };
+  });
+  x.on(root, 'pointermove', function (e) {
+    if (pend && e.pointerId === pend.id && !P) {
+      if (Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 5) return;
+      lift(pend.f, pend.x, pend.y, false, e.pointerId);
+    }
+    if (P && !P.kb && e.pointerId === P.id) aim(e.clientX, e.clientY);
+  });
+  function up(e, cancel) { if (pend && e.pointerId === pend.id) { pend = null; if (P && !P.kb) drop(cancel); } }
+  x.on(root, 'pointerup', function (e) { up(e, false); });
+  x.on(root, 'pointercancel', function (e) { up(e, true); });
+  x.on(root, 'lostpointercapture', function (e) { up(e, false); });
+  x.on(root, 'keydown', function (e) {
+    var f = e.target.closest('.dzn-tray .dzn-f'); if (!f) return;
+    var k = e.key;
+    if (!P) { if (dndKey(e)) { dndStop(e); lift(f, null, null, true); } return; }
+    if (!P.kb) return;
+    if (dndKey(e)) { dndStop(e); drop(false); }
+    else if (k === 'Escape') { dndStop(e); drop(true); }
+    else if (k === 'ArrowRight' || k === 'ArrowDown') { dndStop(e); kbOver(true); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') { dndStop(e); kbOver(false); }
+    else if (k === 'Tab') drop(true);
+  });
+  x.on(root, 'focusout', function (e) { if (P && P.kb && e.target === P.f) drop(true); });
+  dndEsc(x, function () { return pend || (P && !P.kb); }, function () { pend = null; drop(true); });
+  /* a real file from the desktop: HTML drag and drop events, only on the zone; anywhere else in the tile the drop is refused */
+  x.on(root, 'dragover', function (e) { if (P) return; e.preventDefault(); var inz = box.contains(e.target); if (e.dataTransfer) e.dataTransfer.dropEffect = inz ? 'copy' : 'none'; root.classList.toggle('dragging', inz); over(inz); });
+  x.on(root, 'dragleave', function (e) { if (!P && !root.contains(e.relatedTarget)) { root.classList.remove('dragging'); over(false); } });
+  x.on(root, 'drop', function (e) {
+    e.preventDefault(); if (P) return;
+    var inz = box.contains(e.target), fs = e.dataTransfer && e.dataTransfer.files ? [].slice.call(e.dataTransfer.files) : [];
+    root.classList.remove('dragging'); over(false);
+    if (!inz || !fs.length) { text(); return; }
+    root.classList.add('used');
+    fs.forEach(function (f) { var ext = (f.name.split('.').length > 1 ? f.name.split('.').pop() : 'FILE').slice(0, 4).toUpperCase(); add(f.name, '#c3ccda', ext); });
+    live.textContent = 'Added ' + fs.length + (fs.length === 1 ? ' file: ' + fs[0].name : ' files') + '.';
+    sync();
+  });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
+  x.on(reset, 'click', function () {
+    if (P || reset.getAttribute('aria-disabled') === 'true') return;
+    inn.innerHTML = ''; more = 0;
+    files().forEach(function (f) { if (f.hidden || f.classList.contains('out')) { f.hidden = false; f.classList.remove('out', 'ph', 'back-in'); void f.offsetWidth; f.classList.add('back-in'); } });
+    sync(); live.textContent = 'Upload reset.';
+  });
+  sync();
+};
+CODE['drop-zone'] = [
+  '<div class="file">photo.jpg</div>',
+  '<div class="zone"><svg><!-- cloud --></svg><b>Drag files here</b><div class="added"></div></div>',
+  '',
+  '.file { touch-action: none; cursor: grab; }',
+  '.zone { border: 2px dashed #45425a; border-radius: 14px; transition: background .25s, border-color .25s; }',
+  '.zone.ready { border-color: #8f8aa8; }                      /* something is being dragged */',
+  '.zone.over { border-color: #c8ff2e; background: #c8ff2e14; } /* it is over the zone */',
+  '.zone.over svg { animation: bob .6s ease-in-out infinite alternate; }',
+  '@keyframes bob { to { transform: translateY(-5px); } }',
+  '.pill { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }',
+  '@keyframes pop { from { scale: .4; opacity: 0; } }',
+  '',
+  '// JS: the pointer is captured, so there is no :hover; test the zone rect instead',
+  'const inside = e => { const r = zone.getBoundingClientRect();',
+  '  return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };',
+  'function add(name) { const p = document.createElement("span"); p.className = "pill"; p.textContent = name; zone.querySelector(".added").append(p); }',
+  'let x0 = 0, y0 = 0;',
+  'file.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; file.setPointerCapture(e.pointerId); zone.classList.add("ready"); });',
+  'file.addEventListener("pointermove", e => {',
+  '  if (!file.hasPointerCapture(e.pointerId)) return;',
+  '  file.style.translate = `${e.clientX - x0}px ${e.clientY - y0}px`;',
+  '  zone.classList.toggle("over", inside(e));',
+  '});',
+  'file.addEventListener("pointerup", e => {',
+  '  if (inside(e)) { add(file.textContent); file.remove(); } else file.style.translate = "";',
+  '  zone.classList.remove("ready", "over");',
+  '});',
+  '// real files from the desktop arrive as HTML drag and drop events',
+  'zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("ready", "over"); });',
+  'zone.addEventListener("dragleave", () => zone.classList.remove("ready", "over"));',
+  'zone.addEventListener("drop", e => {',
+  '  e.preventDefault(); zone.classList.remove("ready", "over");',
+  '  for (const f of e.dataTransfer.files) add(f.name);',
+  '});'
+].join('\n');
+
+demos['drag-indicator'] = function (st, x) {
+  var D = [['Header', '#9a7bff'], ['Hero image', '#ff7a3d'], ['Feature grid', '#4dffb0'], ['Footer', '#3de0ff']];
+  st.innerHTML = '<div class="dnd dgi">' + dndBar('Layers') + '<div class="dnd-card"><ul class="dnd-l" aria-label="Layers">' + D.map(function (d, i) { return dndRow(d, i); }).join('') + '</ul><i class="dgi-ln" aria-hidden="true"></i></div>' +
+    '<span class="dgi-gh" aria-hidden="true">' + DND_GRIP + '<span></span></span><p class="dnd-sr" aria-live="assertive"></p></div>';
+  dndList(x, { root: $('.dgi', st), list: $('.dnd-l', st), reset: $('.dnd-rst', st), live: $('.dnd-sr', st), mode: 'line', line: $('.dgi-ln', st), ghost: $('.dgi-gh', st), rowDrag: true });
+};
+CODE['drag-indicator'] = [
+  '<div class="wrap"><ul class="list"><li>Header</li><li>Hero image</li><li>Footer</li></ul><i class="line"></i></div>',
+  '',
+  '.wrap { position: relative; }',
+  '.list li { height: 40px; margin-bottom: 6px; cursor: grab; touch-action: none; } /* or a grip, see Drag handle */',
+  'li.source { opacity: .45; } /* the row being moved stays in place, faded */',
+  '.line { position: absolute; left: 8px; right: 8px; height: 2px; margin-top: -1px; border-radius: 2px;',
+  '  background: #3de0ff; opacity: 0; pointer-events: none; transition: top .12s; }',
+  '.line::before, .line::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px;',
+  '  border-radius: 50%; border: 2px solid #3de0ff; background: #0d0c12; box-sizing: border-box; }',
+  '.line::before { left: -4px; } .line::after { right: -4px; }',
+  '.line.on { opacity: 1; }',
+  '',
+  '// JS: rows stay put while dragging; the line snaps to the nearest gap, the move happens on drop',
+  'let drag = null;',
+  'const rows = () => [...list.children];',
+  'list.addEventListener("pointerdown", e => {',
+  '  const row = e.target.closest("li"); if (!row) return;',
+  '  drag = { row, gap: rows().indexOf(row) }; row.classList.add("source");',
+  '  line.style.top = (row.offsetTop - 3) + "px"; line.classList.add("on"); // start in the gap above the row',
+  '  list.setPointerCapture(e.pointerId);',
+  '});',
+  'list.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const rs = rows(), y = e.clientY - list.getBoundingClientRect().top;',
+  '  drag.gap = rs.filter(r => r.offsetTop + r.offsetHeight / 2 < y).length; // rows above the pointer',
+  '  const ref = rs[drag.gap], end = rs.at(-1);',
+  '  line.style.top = (ref ? ref.offsetTop - 3 : end.offsetTop + end.offsetHeight + 3) + "px"; // middle of the gap',
+  '});',
+  'list.addEventListener("pointerup", () => {',
+  '  if (!drag) return;',
+  '  list.insertBefore(drag.row, rows()[drag.gap] || null);',
+  '  drag.row.classList.remove("source"); line.classList.remove("on"); drag = null;',
+  '});'
+].join('\n');
+
+demos['drag-autoscroll'] = function (st, x) {
+  var T = [['Intro', '1:12'], ['Night drive', '3:41'], ['Glass city', '4:05'], ['Low tide', '2:58'], ['Paper moons', '3:33'], ['Static', '2:21'], ['Northbound', '4:17'], ['Soft focus', '3:02'],
+    ['Signal', '3:49'], ['Afterglow', '4:26'], ['Slow orbit', '3:15'], ['Neon rain', '2:47'], ['Echoes', '3:58'], ['Daybreak', '4:40'], ['Outro', '1:36'], ['Hidden track', '2:09']];
+  var CL = ['#ff4fa3', '#3de0ff', '#ffd23a', '#9a7bff', '#4dffb0', '#ff7a3d', '#c8ff2e', '#c3ccda'];
+  st.innerHTML = '<div class="dnd das">' + dndBar('Queue') + '<div class="das-box"><div class="das-sc"><ul class="dnd-l" aria-label="Queue">' + T.map(function (t, i) { return dndRow([t[0], CL[i % CL.length], t[1]], i, '<b class="das-n num"></b>'); }).join('') + '</ul></div>' +
+    '<i class="das-z das-t" aria-hidden="true">' + mkIcon('M7 14l5-5 5 5') + '</i><i class="das-z das-b" aria-hidden="true">' + mkIcon('M7 10l5 5 5-5') + '</i></div><p class="dnd-sr" aria-live="assertive"></p></div>';
+  var root = $('.das', st), sc = x.scrollArea($('.das-sc', st)), list = $('.dnd-l', st), last = 0, acc = 0, zt = -1, zb = -1;
+  function number(rs) { rs.forEach(function (r, i) { $('.das-n', r).textContent = (i < 9 ? '0' : '') + (i + 1); }); }
+  var api = dndList(x, { root: root, list: list, reset: $('.dnd-rst', st), live: $('.dnd-sr', st), mode: 'shift', rowDrag: true, change: number,
+    reveal: function (s) { // keyboard: keep the carried row in view, with scrollTop math (scrollIntoView would move the page)
+      var top = s.y + list.offsetTop, m = 8;
+      if (top < sc.scrollTop + m) sc.scrollTop = top - m;
+      else if (top + s.h > sc.scrollTop + sc.clientHeight - m) sc.scrollTop = top + s.h - sc.clientHeight + m;
+    } });
+  number([].slice.call(list.children));
+  /* autoscroll: each frame, from the last pointer y (a still pointer sends no pointermove). The speed ramps with the
+     square of the depth into the hot zone, and stays at full speed past the edge. Outside the zones, at an end of
+     the list, or when the drag ends (drop or Esc), it stops. */
+  x.loop(function (t) {
+    var s = api.state(), dt = last ? Math.min(.05, (t - last) / 1000) : .016, a = 0, b = 0; last = t;
+    if (s && !s.kb && s.py != null) {
+      var R = sc.getBoundingClientRect(), z = clamp(R.height * .22, 26, 70);
+      a = clamp((R.top + z - s.py) / z, 0, 1); b = clamp((s.py - (R.bottom - z)) / z, 0, 1);
+      if (sc.scrollTop <= 0) a = 0; if (sc.scrollTop >= sc.scrollHeight - sc.clientHeight - 1) b = 0; // at an end of the list there is nothing left to scroll: the zone goes dark
+      acc += (b * b - a * a) * 900 * dt;
+      var step = acc < 0 ? Math.ceil(acc) : Math.floor(acc);
+      if (step) { acc -= step; var y0 = sc.scrollTop; sc.scrollTop = y0 + step; if (sc.scrollTop !== y0) api.move(s.px, s.py); else acc = 0; }
+    } else acc = 0;
+    a = Math.round(a * 20) / 20; b = Math.round(b * 20) / 20;
+    if (a !== zt || b !== zb) {
+      zt = a; zb = b;
+      root.style.setProperty('--zt', a); root.style.setProperty('--zb', b);
+      root.classList.toggle('hot-t', a > 0); root.classList.toggle('hot-b', b > 0);
+    }
+  });
+  x.on(sc, 'scroll', function () { var s = api.state(); if (s && !s.kb && s.py != null) api.move(s.px, s.py); }, { passive: true }); // a wheel while dragging
+};
+CODE['drag-autoscroll'] = [
+  '<div class="wrap">',
+  '  <div class="box"><ul class="list"><!-- many rows, each with a grip --></ul></div>',
+  '  <i class="edge top"></i><i class="edge bottom"></i>',
+  '</div>',
+  '',
+  '.wrap { position: relative; }',
+  '.box { height: 240px; overflow-y: auto; }',
+  '.grip { display: inline-grid; cursor: grab; touch-action: none; } /* touch-action needs a non-inline box */',
+  '.edge { position: absolute; left: 0; right: 0; height: 48px; pointer-events: none; opacity: 0; }',
+  '.edge.top { top: 0; background: linear-gradient(#3de0ff55, transparent); }',
+  '.edge.bottom { bottom: 0; background: linear-gradient(transparent, #3de0ff55); }',
+  '',
+  '// JS: while a drag is on, scroll every frame; the speed ramps up toward the edge',
+  'const ZONE = 48, MAX = 900; // px, px per second',
+  'const [edgeTop, edgeBottom] = wrap.querySelectorAll(".edge");',
+  'let dragging = false, py = 0, last = 0, acc = 0;',
+  'function frame(t) {',
+  '  const dt = Math.min(.05, (t - last) / 1000), r = box.getBoundingClientRect(); last = t;',
+  '  const up = Math.max(0, Math.min(1, (r.top + ZONE - py) / ZONE));',
+  '  const down = Math.max(0, Math.min(1, (py - (r.bottom - ZONE)) / ZONE));',
+  '  edgeTop.style.opacity = up; edgeBottom.style.opacity = down;',
+  '  acc += (down * down - up * up) * MAX * dt; // squared: gentle at the zone border, fast at the wall',
+  '  const step = Math.trunc(acc); acc -= step; box.scrollTop += step;',
+  '  // the list moved under a still pointer: move the dragged row too (see Drag handle)',
+  '  if (dragging) requestAnimationFrame(frame);',
+  '  else { edgeTop.style.opacity = edgeBottom.style.opacity = 0; acc = 0; }',
+  '}',
+  'box.addEventListener("pointerdown", e => {',
+  '  if (!e.target.closest(".grip")) return;',
+  '  dragging = true; py = e.clientY; last = performance.now();',
+  '  box.setPointerCapture(e.pointerId); requestAnimationFrame(frame);',
+  '});',
+  'box.addEventListener("pointermove", e => { py = e.clientY; });',
+  'box.addEventListener("pointerup", () => { dragging = false; });'
 ].join('\n');
