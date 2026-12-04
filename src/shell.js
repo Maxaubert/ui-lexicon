@@ -20,6 +20,46 @@ var ICON = {
   open: 'M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5',
   hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L8 16'
 };
+/* one line icon per subsection (SUBS in effects.js), shown in the rail flyouts and the phone drawer; SUBICON[''] is the fallback */
+var SUBICON = {
+  /* essentials */
+  'Navigation': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
+  'Menus and overlays': 'M4 4h16v4H4zM7 11h13v9H7zM10 14h7M10 17h4',
+  'Buttons and actions': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM9 12h6',
+  'Form controls': 'M4 4h6v6H4zM5.8 7l1.4 1.4L9.6 6M13 7h7M4 14h16v6H4zM7 17h5',
+  'Drag and drop': 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
+  'Feedback and loading': 'M21 12a9 9 0 1 1-9-9M8 12.5l3 3 5-6',
+  'Content blocks': 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',
+  'Page sections': 'M4 4h16v7H4zM4 15h16M4 19.5h10',
+  /* micro-interactions */
+  'Buttons': 'M10 10l9.5 3.5-4.2 1.6-1.6 4.2zM4.5 4.5l2 2M10 3v2.8M3 10h2.8',
+  'Success and celebration': 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+  'Progress and attention': 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
+  'Icons and text': 'M4 5h6v6H4zM14 6.5h6M14 9.5h4M4 15h16M4 19h11',
+  /* cursor and hover */
+  'Cursor replacements': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  'Trails and physics': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
+  'Hover reactions': 'M5 4v8.5a7 7 0 0 0 14 0V4h-4.5v8.5a2.5 2.5 0 0 1-5 0V4zM5 8.5h4.5M14.5 8.5H19',
+  /* scroll */
+  'Scroll-linked': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
+  'Pinning and paging': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
+  /* text */
+  'Reveals and motion': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
+  /* backgrounds and surfaces */
+  'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
+  'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  /* layout */
+  'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
+  'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',
+  /* transitions */
+  'State and page transitions': 'M3 6h7v12H3zM14 6h7v12h-7zM7 12h10M15 10l2 2-2 2',
+  'Ambient motion': 'M3 9c3-4 6-4 9 0s6 4 9 0M3 15c3-4 6-4 9 0s6 4 9 0',
+  /* 3D and depth */
+  '3D cards': 'M4 6.5l10-2.5v16L4 17.5zM14 4l6 3v10l-6 3',
+  'Spatial scenes': 'M3 20h18l-5-12H8zM12 8v12M5.5 14h13M10 4h4',
+  '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
+};
 
 var catById = {}; CATS.forEach(function (c) { catById[c.id] = c; });
 var effects = E.map(function (r, i) {
@@ -67,7 +107,7 @@ ZONES.forEach(function (z) {
       '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k < 10 ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
       subsOf(cid).map(function (sb) {
         var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
-        return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
+        return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
   });
 });
