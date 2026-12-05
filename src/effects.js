@@ -338,7 +338,7 @@ var META = {
   'water-caustics': { c: 3, r: 2, bg: 'ink', hint: 'click or tap the water to drop a ripple, or drag across it with the mouse', act: 'Click', hc: 'bl' },
   'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' },
   'bottom-sheet': { c: 2, r: 2, bg: 'ink', hint: 'drag the sheet up or down, or tap its handle: it snaps to peek, half or full, a fast flick goes further, and down past peek closes it', act: 'Drag' },
-  'swipe-actions': { c: 2, r: 2, bg: 'ink', hint: 'drag a row left for Archive and Delete, right for Read; a long swipe left deletes it', act: 'Drag' },
+  'swipe-actions': { c: 2, r: 2, bg: 'ink', hint: 'drag a row left for Archive and Delete, right for Read (a quick flick works too); a long swipe left deletes it', act: 'Drag', hc: 'bl' },
   'typing-indicator': { c: 2, r: 2, bg: 'ink', hint: 'plays a chat: the three dots bounce while Hugo writes, then turn into his message', act: 'Watch', hc: 'bl' },
   'password-strength-meter': { c: 2, r: 2, bg: 'ink', hint: 'type a password: the bar fills and changes colour as it gets stronger, the eye shows the text', act: 'Type' },
   'border-beam': { c: 2, r: 2, bg: 'ink', hint: 'the light runs around the card edge and the button by itself', act: 'Watch' },
@@ -9373,6 +9373,7 @@ demos['otp-input'] = function (st, x) {
     var b = el('<input class="otp-b" type="text" inputmode="numeric" maxlength="1" spellcheck="false" aria-label="Digit ' + (i + 1) + ' of ' + N + '" autocomplete="' + (i ? 'off' : 'one-time-code') + '">');
     row.appendChild(b); boxes.push(b);
   }
+  var wrong = false;   // a wrong code is on show and about to clear
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   x.offs.push(clearTimers);
   function code() { return boxes.map(function (b) { return b.value; }).join(''); }
@@ -9386,16 +9387,22 @@ demos['otp-input'] = function (st, x) {
   function check() {
     if (code().length < N) return;
     if (code() === PIN) { row.classList.add('ok'); say('Verified. You are in.', 'ok'); boxes.forEach(function (b) { b.blur(); }); }
-    else { row.classList.remove('err'); void row.offsetWidth; row.classList.add('err'); say('That code is wrong. Try again.', 'err'); }
+    else {
+      row.classList.remove('err'); void row.offsetWidth; row.classList.add('err'); say('That code is wrong. Try again.', 'err');
+      wrong = true;   // after the shake: empty boxes, back to the first; the message stays until you type
+      timers.push(setTimeout(function () { wrong = false; boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); go(0); }, RM ? 0 : 450));
+    }
   }
   function fill(from, digits) {
     for (var k = 0; k < digits.length && from + k < N; k++) put(from + k, digits[k]);
     go(Math.min(from + digits.length, N - 1)); check();
   }
-  function wipe() { clearTimers(); boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); reset(); }
+  function wipe() { wrong = false; clearTimers(); boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); reset(); }
+  function restart(d) { wipe(); put(0, d); go(d ? 1 : 0); }   // typing during the shake starts the new code in box 1
   boxes.forEach(function (b, i) {
     x.on(b, 'focus', function () { b.select(); });
     x.on(b, 'input', function () {   // also covers a phone keyboard and an SMS code suggestion
+      if (wrong) { restart(b.value.replace(/\D/g, '').slice(-1)); return; }
       clearTimers(); if (row.classList.contains('ok') || row.classList.contains('err')) reset();
       var d = b.value.replace(/\D/g, '');
       if (d.length > 1) { fill(i, d.slice(0, N - i)); return; }
@@ -9405,20 +9412,22 @@ demos['otp-input'] = function (st, x) {
     x.on(b, 'keydown', function (e) {
       var k = e.key;
       if (k === 'Escape') { b.blur(); return; }   // Esc leaves the field first; a second Esc closes the dialog
-      if (k === 'Backspace') { reset(); if (b.value) put(i, ''); else if (i > 0) { put(i - 1, ''); go(i - 1); } }
+      if (k === 'Backspace') { wrong = false; clearTimers(); reset(); if (b.value) put(i, ''); else if (i > 0) { put(i - 1, ''); go(i - 1); } }
       else if (k === 'ArrowLeft' || k === 'ArrowRight') { var j = i + (k === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < N) go(j); }
       else if (k === 'Home' || k === 'End') go(k === 'Home' ? 0 : N - 1);
       else if (k.length === 1 && !e.ctrlKey && !e.metaKey) {
         if (!/\d/.test(k)) { e.preventDefault(); return; }   // digits only
-        if (!b.value) return;                             // an empty box: the input event handles it
-        reset(); put(i, k); if (i < N - 1) go(i + 1); check();   // a full box: overwrite and move on
+        if (wrong) restart(k);
+        else if (!b.value) return;                        // an empty box: the input event handles it
+        else {
+        reset(); put(i, k); if (i < N - 1) go(i + 1); check(); }   // a full box: overwrite and move on
       } else return;
       e.preventDefault(); e.stopPropagation();
     });
     x.on(b, 'paste', function (e) {
       var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
       e.preventDefault(); if (!t) return;
-      clearTimers(); reset(); fill(t.length >= N ? 0 : i, t.slice(0, N));
+      wrong = false; clearTimers(); reset(); fill(t.length >= N ? 0 : i, t.slice(0, N));
     });
   });
   x.on($('.otp-x', st), 'click', function () { wipe(); go(0); });
@@ -9623,7 +9632,8 @@ demos['context-menu'] = function (st, x) {
     var a = li.dataset.act; if (!a) return;
     var t = target; close(true);
     if (a === 'Deleted' && t) { t.classList.add('gone'); clearTimeout(goneT); goneT = setTimeout(function () { t.classList.remove('gone'); }, 1600); }
-    show(esc(a.replace(':', '')) + ' <b>' + esc(t ? t.dataset.name : '') + '</b>');
+    var nm = '<b>' + esc(t ? t.dataset.name : '') + '</b>', mv = /^Moved to (.+):$/.exec(a);
+    show(mv ? 'Moved ' + nm + ' to ' + esc(mv[1]) : esc(a) + ' ' + nm);
   }
   function rel(e) { var R = root.getBoundingClientRect(); return [e.clientX - R.left, e.clientY - R.top]; }
   function under(it) { return [it.offsetLeft + it.offsetWidth / 2, it.offsetTop + it.offsetHeight - 6]; }
@@ -9818,6 +9828,7 @@ demos['resizable-split-pane'] = function (st, x) {
     try { div.setPointerCapture(e.pointerId); } catch (err) {}
     div.classList.add('on'); root.classList.add('drag');
     if (e.pointerType === 'mouse') e.preventDefault();
+    div.focus({ preventScroll: true });   // preventDefault also blocks focus: give it back, so the arrow keys work after a click
   });
   x.on(div, 'pointermove', function (e) { if (drag && e.pointerId === drag.id) set(pct(e.clientX - drag.off), false); });
   function end() { if (!drag) return; drag = null; div.classList.remove('on'); root.classList.remove('drag'); }
@@ -9992,6 +10003,7 @@ CODE['bottom-sheet'] = [
   '.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: var(--full);',
   '  transform: translateY(calc(var(--full) - var(--h))); touch-action: none; }',
   '',
+  'const H = sheet.parentElement.clientHeight;          // the box the sheet lives in',
   'const D = { peek: 64, half: H * 0.52, full: H - 14 }; // snap points in px from the bottom',
   'let h = 0, v = 0, target = D.peek, drag = null;',
   'sheet.addEventListener("pointerdown", e => {',
@@ -10080,7 +10092,7 @@ demos['swipe-actions'] = function (st, x) {
     var face = e.target.closest('.swa-face'); if (!face || e.button > 0) return;
     var row = face.parentNode;
     if (open && open !== row) close(open);
-    drag = { row: row, face: face, x0: e.clientX, y0: e.clientY, base: row._x || 0, axis: null, id: e.pointerId, w: row.clientWidth };
+    drag = { row: row, face: face, x0: e.clientX, y0: e.clientY, base: row._x || 0, axis: null, id: e.pointerId, w: row.clientWidth, s: [{ t: e.timeStamp, x: e.clientX }] };
   });
   x.on(list, 'pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
@@ -10092,6 +10104,7 @@ demos['swipe-actions'] = function (st, x) {
       try { drag.face.setPointerCapture(e.pointerId); } catch (err) {}
       drag.row.classList.add('drag'); root.classList.add('used');
     }
+    var now = e.timeStamp; drag.s.push({ t: now, x: e.clientX }); while (drag.s.length > 2 && now - drag.s[0].t > 100) drag.s.shift();   // the last 100 ms, for the release speed
     var px = drag.base + dx;
     if (px > LW) px = LW + (px - LW) * 0.35;                 // resistance past the Read button
     if (px < -RW) px = -RW - (-RW - px) * 0.7;               // lighter resistance on the left, so a long swipe can reach delete
@@ -10105,8 +10118,14 @@ demos['swipe-actions'] = function (st, x) {
     d.row.classList.remove('drag');
     var px = d.row._x || 0;
     if (d.row.classList.contains('full')) { setX(d.row, -d.w, true); remove(d.row); return; }
-    if (px < -RW * 0.4) { setX(d.row, -RW, true); open = d.row; }
-    else if (px > LW * 0.55) { setX(d.row, LW, true); open = d.row; }
+    /* momentum: decide on where the row would be 0.12 s later at the release speed, so a short fast flick opens
+       (or shuts an open row) like a long slow drag; a finger that stopped for 60 ms has no speed */
+    var sm = d.s, a = sm[0], z = sm[sm.length - 1], dt = (z.t - a.t) / 1000, vx = 0;
+    if (e.type === 'pointerup' && dt > 0.01 && e.timeStamp - z.t < 60) vx = clamp((z.x - a.x) / dt, -3000, 3000);
+    var proj = px + vx * 0.12;
+    if (d.base && px * d.base > 0 && proj * d.base < 0) proj = 0;   // a flick back on an open row shuts it, it does not open the other side
+    if (proj < -RW * 0.4) { setX(d.row, -RW, true); open = d.row; }
+    else if (proj > LW * 0.55) { setX(d.row, LW, true); open = d.row; }
     else close(d.row);
   }
   x.on(list, 'pointerup', end); x.on(list, 'pointercancel', end);
@@ -10149,8 +10168,10 @@ CODE['swipe-actions'] = [
   '.row.anim .face { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }',
   '',
   'const W = 128; // width of the action buttons',
-  'let drag = null;',
-  'face.addEventListener("pointerdown", e => { drag = { x0: e.clientX, y0: e.clientY, base: x, axis: null }; });',
+  'let x = 0, drag = null;',
+  'face.addEventListener("pointerdown", e => {',
+  '  drag = { x0: e.clientX, y0: e.clientY, base: x, axis: null, s: [{ t: e.timeStamp, x: e.clientX }] };',
+  '});',
   'face.addEventListener("pointermove", e => {',
   '  if (!drag) return;',
   '  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;',
@@ -10160,14 +10181,19 @@ CODE['swipe-actions'] = [
   '    if (drag.axis === "y") return (drag = null);',
   '    face.setPointerCapture(e.pointerId);',
   '  }',
+  '  const now = e.timeStamp; drag.s.push({ t: now, x: e.clientX });    // samples of the last 100 ms',
+  '  while (drag.s.length > 2 && now - drag.s[0].t > 100) drag.s.shift();',
   '  let p = Math.min(0, drag.base + dx);',
   '  if (p < -W) p = -W - (-W - p) * 0.7; // resistance past the buttons',
   '  set(p, false);',
   '});',
-  'face.addEventListener("pointerup", () => {',
-  '  if (!drag) return; drag = null;',
+  'face.addEventListener("pointerup", e => {',
+  '  if (!drag) return; const s = drag.s, a = s[0], z = s[s.length - 1]; drag = null;',
+  '  const dt = (z.t - a.t) / 1000;                 // release speed; 0 if the finger stopped for 60 ms',
+  '  const vx = dt > 0.01 && e.timeStamp - z.t < 60 ? (z.x - a.x) / dt : 0;',
+  '  const proj = x + vx * 0.12;                      // where a flick would carry it',
   '  if (x < -row.clientWidth * 0.62) remove(row); // a long swipe deletes',
-  '  else set(x < -W * 0.4 ? -W : 0, true);         // snap open or shut',
+  '  else set(proj < -W * 0.4 ? -W : 0, true);      // snap open or shut',
   '});',
   'function set(p, anim) { x = p; row.classList.toggle("anim", anim); row.style.setProperty("--x", p + "px"); }'
 ].join('\n');
@@ -10246,12 +10272,13 @@ demos['password-strength-meter'] = function (st, x) {
     var pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) + (r.num ? 10 : 0) + (r.sym ? 32 : 0);
     var uniq = {}, n = 0; p.split('').forEach(function (ch) { if (!uniq[ch]) { uniq[ch] = 1; n++; } });
     var bits = Math.min(p.length, n * 2) * Math.log2(Math.max(pool, 1));   // repeats count for little
-    if (COMMON.test(p) || /^(.)\1+$/.test(p)) bits = Math.min(bits, 18);
-    return { s: bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4, r: r };
+    var common = COMMON.test(p) || /^(.)\1+$/.test(p);
+    if (common) bits = Math.min(bits, 18);
+    return { s: bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4, r: r, common: common };
   }
   function update() {
     var p = inp.value, res = score(p);
-    root.classList.toggle('empty', !p);
+    root.classList.toggle('psm-empty', !p);
     Object.keys(rules).forEach(function (k) { rules[k].classList.toggle('ok', !!p && res.r[k]); });
     if (!p) {
       root.style.setProperty('--psm-c', '#3a3943');
@@ -10261,7 +10288,7 @@ demos['password-strength-meter'] = function (st, x) {
     var L = LEVELS[res.s];
     root.style.setProperty('--psm-c', L.c);
     [].forEach.call(segs, function (s, i) { s.classList.toggle('on', i < Math.max(1, res.s)); });
-    word.textContent = L.w; tip.textContent = L.t;
+    word.textContent = L.w; tip.textContent = res.common ? 'Too common, pick something else' : L.t;
   }
   x.on(inp, 'input', update);
   x.on(inp, 'keydown', function (e) { if (e.key === 'Escape') inp.blur(); });   // Esc leaves the field first; a second Esc closes the dialog
@@ -10620,12 +10647,14 @@ demos['wheel-picker'] = function (st, x) {
     var from = c.scrollTop, n = c.items.length;
     var t = toIndex == null ? Math.round((from + v * TAU) / IH) : toIndex;
     t = clamp(t, 0, n - 1) * IH;
-    var A = t - from, t0 = performance.now(), tau = toIndex == null && Math.abs(v) < .15 ? 170 : TAU;   // a let-go without a throw just settles
+    var A = t - from, t0 = performance.now(), tau = toIndex != null ? 110 : Math.abs(v) < .15 ? 170 : TAU;   // a key step or a let-go without a throw just settles
     if (toIndex == null && Math.abs(v) >= .15 && A * v > 0) tau = clamp(A / v, 80, TAU);   // a throw stopped by the list end keeps its speed and stops sooner
     if (RM || Math.abs(A) < .5) { c.scrollTop = t; c.classList.remove('drag'); return; }
     c.classList.add('drag');
+    var t1 = 0, r1 = 0, TAIL = 90;   // the last 8 px ease out on a short 90 ms curve, so the row lands instead of crawling in
     (function go(now) {
-      var r = A * Math.exp(-Math.max(0, now - t0) / tau);
+      var r = t1 ? r1 * Math.exp(-Math.max(0, now - t1) / TAIL) : A * Math.exp(-Math.max(0, now - t0) / tau);
+      if (!t1 && tau > TAIL && Math.abs(r) < 8) { t1 = now; r1 = r; }
       if (Math.abs(r) < .4) { c.scrollTop = t; c.classList.remove('drag'); c.gl = 0; return; }
       c.scrollTop = t - r;
       c.gl = requestAnimationFrame(go);
@@ -10730,11 +10759,14 @@ CODE['wheel-picker'] = [
   '    s.style.opacity = Math.max(.15, 1 - Math.abs(d) * .26);',
   '  });',
   '}',
-  '// a mouse throw: coast with exp(-t / 300 ms) from the release speed to the row it would reach',
+  '// a mouse throw: coast with exp(-t / 300 ms) from the release speed to the row it would reach,',
+  '// then ease the last 8 px on a short 90 ms curve so the row lands instead of crawling in',
   'function glide(v) {',
   '  const from = col.scrollTop, to = Math.round((from + v * 300) / IH) * IH, A = to - from, t0 = performance.now();',
+  '  let t1 = 0, r1 = 0;',
   '  (function go(now) {',
-  '    const r = A * Math.exp(-(now - t0) / 300);',
+  '    const r = t1 ? r1 * Math.exp(-(now - t1) / 90) : A * Math.exp(-(now - t0) / 300);',
+  '    if (!t1 && Math.abs(r) < 8) { t1 = now; r1 = r; }',
   '    col.scrollTop = to - r;',
   '    if (Math.abs(r) > .4) requestAnimationFrame(go);',
   '  })(t0);',
@@ -11404,11 +11436,11 @@ demos['verlet-rope'] = function (st, x) {
   st.innerHTML = '<div class="vrp" role="img" aria-label="A rope hangs from a pin. Grab the ball or the rope, swing it and let go."><span class="vrp-hit" aria-hidden="true"></span></div>';
   var root = $('.vrp', st), hit = x.dragArea($('.vrp-hit', st)), cv = null, g = null;   // the ball grip: a finger drags it only after a tap on the tile
   /* units: px and seconds. Fixed 240 Hz steps, so the rope moves the same at 60, 120 or 144 Hz */
-  var DT = 1 / 240, ITER = 12, N = 26, BALLM = 6, BALL = 10;
+  var DT = 1 / 240, ITER = 24, N = 26, BALLM = 16, BALL = 10;   /* the ball weighs about as much as the 24 free links, so a throw carries */
   var KLINK = 0.55, KBALL = 0.16;  /* air drag per second: thin links feel the air more than the heavy ball */
-  var WIND = 330;                  /* breeze strength in px/s */
+  var WIND = 330, SWAY = 1.4;      /* breeze strength in px/s; its slow sway in rope lengths per second, so it swings the same at any size */
   var w = 0, h = 0, P = [], seg = 8, ax = 0, ay = 22, GRAV = 2000;
-  var simT = 0, acc = 0, lastT = 0, drag = null, calm = false, quietSince = 0, GUST = 2600, GEVERY = 6, GLEN = 1, Q = [];
+  var simT = 0, acc = 0, lastT = 0, drag = null, calm = false, relT = -99, Q = [];
 
   function build() {
     ax = w / 2; ay = 22;
@@ -11420,20 +11452,17 @@ demos['verlet-rope'] = function (st, x) {
       if (i) { var u = (i - 1) / (N - 2), a = 0.05 + 1.35 * u * u; px -= Math.cos(a) * seg; py += Math.sin(a) * seg; }
       P.push({ x: px, y: py, px: px, py: py, im: i === 0 ? 0 : i === N - 1 ? 1 / BALLM : 1, k: i === N - 1 ? KBALL : KLINK });
     }
-    simT = 0; acc = 0; quietSince = 0;
+    simT = 0; acc = 0;
   }
-  /* a breeze that changes with time and height: slow gusts plus a ripple that travels down the rope,
-     and every few idle seconds a short puff that bows the middle of the rope and sets it swinging again */
+  /* a breeze that changes with time and height: slow gusts plus a ripple that travels down the rope. On top, a soft
+     sway close to the rope's own swing (about 2 s) that rises and falls a little over about 27 s: it keeps the idle
+     swing going with no sudden kicks */
   function wind(t, y) {
     if (calm || RM) return 0;
     var gust = 0.55 + 0.45 * Math.sin(t * 0.41) * Math.sin(t * 0.17 + 1.3);
     var v = WIND * gust * (0.7 * Math.sin(t * 0.83 + 0.6) + 0.3 * Math.sin(t * 2.7 - y * 0.035));
-    var q = t - quietSince - 3.5;
-    if (!drag && q > 0) {
-      var ph = q % GEVERY, n = Math.floor(q / GEVERY);
-      if (ph < GLEN) { var u = clamp((y - ay) / (seg * (N - 1)), 0, 1); v += (n % 2 ? -1 : 1) * GUST * Math.pow(Math.sin(Math.PI * ph / GLEN), 2) * Math.sin(Math.PI * Math.min(1, u * 1.25)); }
-    }
-    return v;
+    var fade = clamp((t - relT - 8) / 6, 0, 1);   /* after a release the sway waits 8 s and fades in, so it never adds to a throw */
+    return v + fade * SWAY * seg * (N - 1) * (0.85 + 0.15 * Math.sin(t * 0.23)) * Math.sin(t * 3.1);
   }
   function step(dt) {
     simT += dt;
@@ -11461,12 +11490,12 @@ demos['verlet-rope'] = function (st, x) {
         a.x += dx * c * wa; a.y += dy * c * wa; b.x -= dx * c * wb; b.y -= dy * c * wb;
       }
     }
-    for (i = 1; i < N; i++) { /* walls and floor: stop, with a little friction along the surface */
-      p = P[i]; var r = i === N - 1 ? BALL : 2;
+    for (i = 1; i < N; i++) { /* walls and floor: stop, with a little friction along the surface; the ball bounces off the sides and the top */
+      p = P[i]; var r = i === N - 1 ? BALL : 2, bo = i === N - 1 ? 0.45 : 0, v0;
       if (p.y > h - r) { p.y = h - r; p.px = p.x - (p.x - p.px) * 0.7; }
-      if (p.y < r) p.y = r;
-      if (p.x < r) { p.x = r; p.py = p.y - (p.y - p.py) * 0.8; }
-      if (p.x > w - r) { p.x = w - r; p.py = p.y - (p.y - p.py) * 0.8; }
+      if (p.y < r) { v0 = p.y - p.py; p.y = r; p.px = p.x - (p.x - p.px) * 0.8; p.py = r + v0 * bo; }
+      if (p.x < r) { v0 = p.x - p.px; p.x = r; p.py = p.y - (p.y - p.py) * 0.8; p.px = r + v0 * bo; }
+      if (p.x > w - r) { v0 = p.x - p.px; p.x = w - r; p.py = p.y - (p.y - p.py) * 0.8; p.px = w - r + v0 * bo; }
     }
   }
   function path(ox, oy) { /* a smooth curve through the points: quadratic segments between midpoints */
@@ -11538,16 +11567,17 @@ demos['verlet-rope'] = function (st, x) {
     var vx = 0, vy = 0; if (e.type === 'pointerup' && dt > 0.012 && performance.now() - z.t < 60) { vx = (z.x - a.x) / dt; vy = (z.y - a.y) / dt; }
     var sp = Math.sqrt(vx * vx + vy * vy); if (sp > 3000) { vx *= 3000 / sp; vy *= 3000 / sp; }
     p.px = p.x - vx * DT; p.py = p.y - vy * DT;
-    drag = null; quietSince = simT; root.classList.remove('vrp-grab');
+    drag = null; relT = simT; root.classList.remove('vrp-grab');
     if (RM) rest();
   }
   x.on(root, 'pointerup', end); x.on(root, 'pointercancel', end); x.on(root, 'lostpointercapture', end);
 };
 CODE['verlet-rope'] = [
   '// Verlet: each point stores where it is and where it was; the difference is its speed.',
-  'const N = 26, seg = 8, ITER = 12, DT = 1 / 240;     // fixed steps: same feel at 60 or 144 Hz',
+  'const pinX = 160, pinY = 20, GRAVITY = 2000; let held = null; // held: the point under the finger',
+  'const N = 26, seg = 8, ITER = 24, DT = 1 / 240;     // fixed steps: same feel at 60 or 144 Hz',
   'const pts = Array.from({ length: N }, (_, i) => ({ x: pinX, y: pinY + i * seg, px: pinX, py: pinY + i * seg,',
-  '  w: i === 0 ? 0 : i === N - 1 ? 1 / 6 : 1 }));     // w = 1 / mass: the pin never moves, the end ball is heavy',
+  '  w: i === 0 ? 0 : i === N - 1 ? 1 / 16 : 1 }));    // w = 1 / mass: the pin never moves, the end ball is heavy',
   'function step(dt) {',
   '  for (const p of pts) {',
   '    if (!p.w || p === held) continue;',
@@ -11578,7 +11608,7 @@ CODE['verlet-rope'] = [
 demos['boids-flocking'] = function (st, x) {
   st.innerHTML = '<div class="bfk" role="img" aria-label="A flock of small arrows flies together and turns away from the pointer"></div>';
   var root = $('.bfk', st), w = 0, h = 0, g = null, N = 90, B = [], ptr = null, acc = 0, lastT = 0;
-  var VIEW = 34, SEP = 14, MAXV = 2.1, MINV = 1.1;
+  var VIEW = 46, SEP = 21, MAXV = 2.1, MINV = 1.1;
   function seed() {
     B = [];
     for (var i = 0; i < N; i++) {
@@ -11589,35 +11619,41 @@ demos['boids-flocking'] = function (st, x) {
   function step(dt) {
     for (var i = 0; i < B.length; i++) {
       var b = B[i], ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      var bs = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
       for (var j = 0; j < B.length; j++) {
         if (i === j) continue;
         var o = B[j], dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
         if (d2 > VIEW * VIEW) continue;
+        var d = Math.sqrt(d2);
+        if (d2 < SEP * SEP && d2 > 0) { sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }   /* too close: move away, even from a bird behind */
+        if (dx * b.vx + dy * b.vy < -0.6 * d * bs) continue;   /* a blind spot behind: only birds ahead and to the side lead */
         n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;
-        if (d2 < SEP * SEP && d2 > 0) { var d = Math.sqrt(d2); sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }
       }
       var fx = 0, fy = 0;
       if (n) {
-        fx += (ax / n - b.vx) * 0.05; fy += (ay / n - b.vy) * 0.05;   /* alignment */
-        fx += (cx / n - b.x) * 0.0022; fy += (cy / n - b.y) * 0.0022; /* cohesion */
+        fx += (ax / n - b.vx) * 0.03; fy += (ay / n - b.vy) * 0.03;     /* alignment */
+        fx += (cx / n - b.x) * 0.0004; fy += (cy / n - b.y) * 0.0004;     /* cohesion, weak, so the flock can split and merge */
       }
-      fx += sx * 0.22; fy += sy * 0.22;                                /* separation */
-      var m = 40; /* soft walls: steer back before the edge */
-      if (b.x < m) fx += (m - b.x) * 0.012; if (b.x > w - m) fx -= (b.x - w + m) * 0.012;
-      if (b.y < m) fy += (m - b.y) * 0.012; if (b.y > h - m) fy -= (b.y - h + m) * 0.012;
+      b.wa = (b.wa || 0) + (Math.random() - .5) * 0.4;                 /* wander: each bird has its own slowly turning whim */
+      fx += Math.cos(b.wa) * 0.04; fy += Math.sin(b.wa) * 0.04;
       if (ptr) { /* flee the pointer */
         var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py), R = 70;
         if (pd < R && pd > 0.1) { var k = (R - pd) / R; fx += px / pd * k * 0.9; fy += py / pd * k * 0.9; }
       }
       var fm = Math.sqrt(fx * fx + fy * fy), FMAX = ptr ? 0.32 : 0.16; /* a bird can only turn so hard */
       if (fm > FMAX) { fx *= FMAX / fm; fy *= FMAX / fm; }
+      fx += sx * 0.6; fy += sy * 0.6;   /* separation and the walls come after the cap, so they always win */
+      var m = 56; /* soft walls: steer back before the edge, harder the closer it gets */
+      if (b.x < m) fx += (m - b.x) * 0.006; if (b.x > w - m) fx -= (b.x - w + m) * 0.006;
+      if (b.y < m) fy += (m - b.y) * 0.006; if (b.y > h - m) fy -= (b.y - h + m) * 0.006;
       b.vx += fx * dt; b.vy += fy * dt;
       var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
       if (sp > MAXV) { b.vx *= MAXV / sp; b.vy *= MAXV / sp; } else if (sp < MINV && sp > 0) { b.vx *= MINV / sp; b.vy *= MINV / sp; }
     }
     for (var q = 0; q < B.length; q++) {
       var c = B[q]; c.x += c.vx * dt; c.y += c.vy * dt;
-      if (c.x < -10) c.x = w + 10; if (c.x > w + 10) c.x = -10; if (c.y < -10) c.y = h + 10; if (c.y > h + 10) c.y = -10;
+      if (c.x < 2) { c.x = 2; c.vx = Math.abs(c.vx); } if (c.x > w - 2) { c.x = w - 2; c.vx = -Math.abs(c.vx); }   /* a last guard: never leave the box, never jump across */
+      if (c.y < 2) { c.y = 2; c.vy = Math.abs(c.vy); } if (c.y > h - 2) { c.y = h - 2; c.vy = -Math.abs(c.vy); }
     }
   }
   function draw(trail, ah) { /* ah: fraction of a step to draw ahead, so motion is smooth between fixed steps */
@@ -11657,25 +11693,36 @@ demos['boids-flocking'] = function (st, x) {
   });
 };
 CODE['boids-flocking'] = [
-  '// Each boid looks at the others within VIEW px and steers by three rules.',
+  '// Each boid looks at the others within VIEW px (not behind it) and steers by three rules.',
+  'const VIEW = 46, SEP = 21, MIN = 1.1, MAX = 2.1, M = 56; // px, px, px per step, px per step, wall margin',
+  'const W = canvas.width, H = canvas.height;                 // the box, in px',
+  'let pointer = null;                                          // { x, y } while the pointer is over the box',
+  'const boids = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: 1.6, vy: 0, wa: 0 }));',
   'function step() {',
   '  for (const b of boids) {',
   '    let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;',
+  '    const bs = Math.hypot(b.vx, b.vy);',
   '    for (const o of boids) {',
   '      if (o === b) continue;',
   '      const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);',
   '      if (d > VIEW) continue;',
-  '      n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;',
   '      if (d < SEP && d > 0) { sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }',
+  '      if (dx * b.vx + dy * b.vy < -0.6 * d * bs) continue;   // blind spot behind',
+  '      n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;',
   '    }',
-  '    let fx = sx * 0.22, fy = sy * 0.22;                          // separation: do not crowd',
+  '    let fx = 0, fy = 0;',
   '    if (n) {',
-  '      fx += (ax / n - b.vx) * 0.05;   fy += (ay / n - b.vy) * 0.05;   // alignment: fly like the neighbours',
-  '      fx += (cx / n - b.x) * 0.0022;  fy += (cy / n - b.y) * 0.0022;  // cohesion: move to their centre',
+  '      fx += (ax / n - b.vx) * 0.03;  fy += (ay / n - b.vy) * 0.03;   // alignment: fly like the neighbours',
+  '      fx += (cx / n - b.x) * 0.0004; fy += (cy / n - b.y) * 0.0004; // cohesion: a weak pull to their centre',
   '    }',
+  '    b.wa += (Math.random() - 0.5) * 0.4;                         // wander: a slowly turning whim',
+  '    fx += Math.cos(b.wa) * 0.04; fy += Math.sin(b.wa) * 0.04;',
   '    if (pointer) { /* flee: push away from the pointer, harder when close */ }',
   '    const f = Math.hypot(fx, fy);                                 // a bird can only turn so hard',
   '    if (f > 0.16) { fx *= 0.16 / f; fy *= 0.16 / f; }',
+  '    fx += sx * 0.6; fy += sy * 0.6;                               // separation after the cap: never crowd',
+  '    if (b.x < M) fx += (M - b.x) * 0.006; if (b.x > W - M) fx -= (b.x - W + M) * 0.006; // soft walls',
+  '    if (b.y < M) fy += (M - b.y) * 0.006; if (b.y > H - M) fy -= (b.y - H + M) * 0.006;',
   '    b.vx += fx; b.vy += fy;',
   '    const s = Math.hypot(b.vx, b.vy);                             // keep the speed between MIN and MAX',
   '    const k = s > MAX ? MAX / s : s < MIN ? MIN / s : 1; b.vx *= k; b.vy *= k;',
@@ -11702,7 +11749,7 @@ demos['falling-sand'] = function (st, x) {
     [[61, 224, 255], [40, 190, 230], [130, 236, 255], [30, 160, 210]],
     [[160, 130, 255], [130, 100, 240], [190, 170, 255], [110, 80, 220]]
   ];
-  var neck = 1.5, maxW = 27, cy = (R - 1) / 2, capacity = 0, yy, xx;
+  var neck = 0.6, maxW = 27, cy = (R - 1) / 2, capacity = 0, yy, xx;
   function halfW(y) { /* the glass outline: half width per row, -1 outside the bulbs */
     var v = Math.abs(y - cy) / (cy - 3);
     if (v > 1) return -1;
@@ -11800,7 +11847,7 @@ demos['falling-sand'] = function (st, x) {
     if (acc > 3) acc = 0;
     if (!RM) {
       still = moved === 0 ? still + dt : 0;
-      if (still > .5 && !pointer && topCount() === 0) flip();
+      if (still > 1.5 && !pointer && topCount() === 0) flip();   // a calm beat on the full bottom before it turns
     }
     paint();
   });
@@ -11817,6 +11864,7 @@ demos['falling-sand'] = function (st, x) {
 };
 CODE['falling-sand'] = [
   '// A grid of cells: 0 empty, 1 wall, 2+ sand (the value also picks a colour).',
+  'const COLS = 64, ROWS = 96, grid = new Uint8Array(COLS * ROWS);',
   '// Each step sweeps from the bottom row up, so a grain moves at most once.',
   'function step() {',
   '  for (let y = ROWS - 2; y >= 0; y--) {',

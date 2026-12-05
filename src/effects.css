@@ -2964,6 +2964,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .swa-row.isread .swa-act.read { background: #3a3943; color: var(--fg); }
 .swa-hint { margin: 12px 0 0; text-align: center; font-size: 12px; color: #77767f; transition: opacity .3s; }
 .swa.used .swa-hint { opacity: 0; }
+body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the corner says it, so three full rows fit */
 
 /* typing indicator */
 .tyi { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -3007,7 +3008,7 @@ input.focring-i::placeholder { color: #6d6a7c; }
 .psm-bar i.on::after { transform: scaleX(1); }
 .psm-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; min-height: 16px; }
 .psm-word { font-weight: 650; color: var(--psm-c); transition: color .3s; }
-.psm.empty .psm-word { color: #77767f; font-weight: 500; }
+.psm.psm-empty .psm-word { color: #77767f; font-weight: 500; }
 .psm-tip { color: #77767f; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .psm-rules { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 12px; color: #77767f; }
 .psm-rules li { display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .25s; }
