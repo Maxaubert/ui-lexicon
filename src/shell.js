@@ -49,6 +49,7 @@ var SUBICON = {
   /* backgrounds and surfaces */
   'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
   'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  'Animated backgrounds': 'M3 5h18v14H3zM3 12c3-3 5-3 9 0s6 3 9 0M3 16c3-3 5-3 9 0s6 3 9 0',
   /* layout */
   'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
   'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',

@@ -3351,6 +3351,179 @@ input.focring-i::placeholder { color: #6d6a7c; }
   .otp-b.otp-pop, .otp-r.err, .str-s.str-pop svg, .str-s.str-pop::after, .cm-menu.in, .cm-sub { animation: none !important; }
 }
 
+/* ===== new 28: bottom sheet, swipe actions, typing indicator, password strength meter, border beam, animated beam, aurora background ===== */
+/* bottom sheet */
+.bsh { position: absolute; inset: 0; overflow: hidden; overflow: clip; --bsh-h: 0px; --bsh-s: 0; }
+.bsh-map { position: absolute; inset: 0; background: #16161c radial-gradient(#22222a 1px, transparent 1.5px) 0 0 / 14px 14px; }
+.bsh-rd { position: absolute; background: #2a2933; border-radius: 4px; }
+.bsh-rd.r1 { left: -10%; right: -10%; top: 34%; height: 9px; transform: rotate(-8deg); }
+.bsh-rd.r2 { top: -10%; bottom: -10%; left: 58%; width: 8px; transform: rotate(12deg); }
+.bsh-rd.r3 { left: 10%; width: 46%; top: 68%; height: 6px; transform: rotate(18deg); }
+.bsh-park { position: absolute; left: 8%; top: 8%; width: 30%; height: 20%; border-radius: 14px; background: #1c2b22; }
+.bsh-wat { position: absolute; right: -6%; top: 46%; width: 34%; height: 40%; border-radius: 40% 0 0 50%; background: #17222e; }
+.bsh-pin { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 3px rgba(15, 15, 18, .6); }
+.bsh-pin.p1 { left: 30%; top: 22%; background: var(--pink); }
+.bsh-pin.p2 { left: 66%; top: 18%; background: var(--lime); }
+.bsh-pin.p3 { left: 44%; top: 48%; background: var(--cyan); }
+.bsh-open { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 10px 20px; font: 650 14px var(--display); background: var(--fg); color: var(--ink); cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); transition: opacity .2s, transform .3s var(--ease); }
+.bsh-open[hidden] { display: block; opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(12px); }
+.bsh-scr { position: absolute; inset: 0; background: #000; opacity: calc(var(--bsh-s) * .55); pointer-events: none; }
+.bsh.dim .bsh-scr { pointer-events: auto; }
+.bsh-sh { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bsh-full, 240px); margin: 0 auto; width: min(calc(100% - 84px), 420px); box-sizing: border-box; display: flex; flex-direction: column; background: #1d1c23; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06); transform: translateY(calc(var(--bsh-full, 240px) - var(--bsh-h))); will-change: transform; touch-action: none; outline: none; }
+.bsh-sh:focus-visible { box-shadow: 0 -10px 30px rgba(0, 0, 0, .5), inset 0 0 0 2px var(--lime); }
+.bsh-sh::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 40px; background: #1d1c23; pointer-events: none; } /* fills the gap under it when it stretches above full */
+.bsh-grab { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 2px; cursor: grab; }
+.bsh.drag .bsh-grab { cursor: grabbing; }
+.bsh-hd { width: 38px; height: 5px; border-radius: 3px; background: #55545e; }
+.bsh-hint { font-size: 10.5px; color: #8a8993; letter-spacing: .03em; transition: opacity .3s; }
+.bsh.used .bsh-hint { opacity: 0; }
+.bsh-ti { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 2px 16px 8px; font-size: 15px; }
+.bsh-snap { font: 600 11px var(--mono); color: var(--ink); background: var(--lime); padding: 2px 8px; border-radius: 999px; }
+.bsh-list { list-style: none; margin: 0; padding: 0 16px; overflow: hidden; }
+.bsh-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #2a2932; font-size: 13px; }
+.bsh-list b { font-weight: 550; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bsh-list em { font-style: normal; color: #8a8993; font-size: 12px; }
+.bsh-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+/* swipe actions */
+.swa { position: absolute; inset: 0; display: grid; place-items: center; }
+.swa-w { width: min(320px, 90%); }
+.swa-list { list-style: none; margin: 0; padding: 0; border-radius: 14px; overflow: hidden; background: #17171c; border: 1px solid #25242c; }
+.swa-row { position: relative; height: 56px; overflow: hidden; overflow: clip; transition: height .3s var(--ease), opacity .3s; }
+.swa-row + .swa-row { border-top: 1px solid #25242c; }
+.swa-row.gone { height: 0; opacity: 0; border-top-width: 0; }
+.swa-row.new { animation: swa-new .45s var(--ease) both; }
+@keyframes swa-new { from { height: 0; opacity: 0; } to { height: 56px; opacity: 1; } }
+.swa-acts { position: absolute; top: 0; bottom: 0; display: flex; }
+.swa-acts.r { right: 0; }
+.swa-acts.l { left: 0; }
+.swa-row:not(.xl) .swa-acts.l, .swa-row:not(.xr) .swa-acts.r { visibility: hidden; }
+.swa-act { width: 64px; border: 0; margin: 0; padding: 0; font: 650 11px var(--display); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; }
+.swa-act svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.swa-act:focus-visible { outline: 2px solid var(--fg); outline-offset: -3px; }
+.swa-act.read { background: var(--mint); }
+.swa-act.arch { background: var(--cyan); }
+.swa-act.del { background: #ff4f5e; color: #fff; transition: width .2s var(--ease); }
+.swa-row.full .swa-act.del { width: 100vw; }
+.swa-row.full .swa-act.arch { width: 0; overflow: hidden; }
+.swa-acts.r .swa-act { transform: translateX(calc((1 - var(--swa-r, 0)) * 30px)); } /* the buttons slide in a little behind the row */
+.swa-face { position: absolute; inset: 0; display: flex; align-items: center; gap: 11px; padding: 0 14px; background: #17171c; transform: translateX(var(--swa-x, 0px)); touch-action: pan-y; cursor: grab; will-change: transform; outline: none; }
+.swa-face:focus-visible { box-shadow: inset 0 0 0 2px var(--lime); }
+.swa-row.anim .swa-face { transition: transform .35s var(--ease); }
+.swa-row.drag .swa-face { cursor: grabbing; }
+.swa-av { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--ink); }
+.swa-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.swa-txt b { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swa-txt span { font-size: 12px; color: #8a8993; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swa-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--violet); flex: none; transition: transform .25s var(--ease); }
+.swa-row.isread .swa-unread { transform: scale(0); }
+.swa-row.isread .swa-act.read { background: #3a3943; color: var(--fg); }
+.swa-hint { margin: 12px 0 0; text-align: center; font-size: 12px; color: #77767f; transition: opacity .3s; }
+.swa.used .swa-hint { opacity: 0; }
+
+/* typing indicator */
+.tyi { position: absolute; inset: 0; display: grid; place-items: center; }
+.tyi-chat { width: min(300px, 88%); height: 84%; display: flex; flex-direction: column; border: 1px solid #26252e; border-radius: 18px; background: #141419; overflow: hidden; }
+.tyi-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid #222129; font-size: 13px; }
+.tyi-av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); background: linear-gradient(135deg, var(--mint), var(--cyan)); }
+.tyi-name { font-weight: 650; }
+.tyi-st { margin-left: auto; font-size: 11px; color: var(--mint); transition: color .3s; }
+.tyi-st.ty { color: #9a99a3; font-style: italic; }
+.tyi-log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 10px 12px 12px; overflow: hidden; }
+.tyi-m { max-width: 78%; padding: 7px 11px; border-radius: 16px; font-size: 13px; line-height: 1.3; animation: tyi-in .35s var(--ease) both; transform-origin: 0 100%; }
+.tyi-m.me { align-self: flex-end; background: var(--violet); color: var(--ink); border-bottom-right-radius: 5px; transform-origin: 100% 100%; font-weight: 500; }
+.tyi-m.them { align-self: flex-start; background: #23222b; border-bottom-left-radius: 5px; }
+.tyi-m.out { animation: tyi-out .25s ease-in both; }
+.tyi-dots { display: inline-flex; gap: 4px; align-items: center; height: 18px; padding: 0 3px; }
+.tyi-dots i { width: 7px; height: 7px; border-radius: 50%; background: #a9a8b2; animation: tyi-bounce 1.2s ease-in-out infinite; }
+.tyi-dots i:nth-child(2) { animation-delay: .15s; }
+.tyi-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes tyi-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes tyi-fade { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+@keyframes tyi-in { from { opacity: 0; transform: translateY(8px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes tyi-out { to { opacity: 0; transform: scale(.85); } }
+
+/* password strength meter */
+.psm { position: absolute; inset: 0; display: grid; place-items: center; --psm-c: #3a3943; }
+.psm-box { width: min(290px, calc(100% - 48px)); display: flex; flex-direction: column; gap: 8px; }
+.psm-lab { font-size: 12px; color: #9a99a3; font-weight: 600; letter-spacing: .02em; }
+.psm-f { position: relative; }
+.psm-in { box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 44px 0 14px; font: 400 15px var(--display); letter-spacing: .02em; color: var(--fg); background: #17171c; border: 1.5px solid #34333d; border-radius: 12px; outline: none; caret-color: var(--lime); -webkit-user-select: text; user-select: text; transition: border-color .25s, box-shadow .25s; }
+.psm-in::placeholder { color: #66656e; letter-spacing: 0; }
+.psm-in:focus { border-color: var(--psm-c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--psm-c) 22%, transparent); }
+.psm-eye { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; border-radius: 9px; background: none; color: #9a99a3; display: grid; place-items: center; cursor: pointer; }
+.psm-eye:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
+.psm-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.psm-sl { stroke-dasharray: 23; stroke-dashoffset: 0; transition: stroke-dashoffset .25s; }
+.psm-eye[aria-pressed="true"] .psm-sl { stroke-dashoffset: 23; }
+@media (hover: hover) { .psm-eye:hover { color: var(--fg); background: #22222a; } }
+.psm-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; height: 6px; margin-top: 2px; }
+.psm-bar i { position: relative; border-radius: 3px; background: #26252d; overflow: hidden; }
+.psm-bar i::after { content: ''; position: absolute; inset: 0; background: var(--psm-c); transform-origin: 0 50%; transform: scaleX(0); transition: transform .4s var(--ease), background-color .3s; }
+.psm-bar i.on::after { transform: scaleX(1); }
+.psm-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; min-height: 16px; }
+.psm-word { font-weight: 650; color: var(--psm-c); transition: color .3s; }
+.psm.empty .psm-word { color: #77767f; font-weight: 500; }
+.psm-tip { color: #77767f; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psm-rules { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 12px; color: #77767f; }
+.psm-rules li { display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .25s; }
+.psm-rules li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #44434d; box-sizing: border-box; transition: background-color .25s, border-color .25s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.psm-rules li.ok { color: var(--fg); }
+.psm-rules li.ok::before { background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%230d0c12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; border-color: var(--mint); transform: scale(1.1); }
+@container card (max-width: 339px) { .psm-tip { display: none; } }
+
+/* border beam */
+.bbm { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 0%, #1b1b24 0%, transparent 70%); }
+.bbm-card { position: relative; width: min(250px, 78%); padding: 18px 20px; border-radius: 18px; background: linear-gradient(180deg, #18181d, #131317); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -20px rgba(0, 0, 0, .8); }
+.bbm-ring { position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.bbm-glow { inset: -4px; padding: 6px; border-radius: 22px; filter: blur(5px); opacity: .7; }
+.bbm-beam { position: absolute; top: 0; left: 0; width: 140px; height: 40px; border-radius: 50%; background: linear-gradient(90deg, transparent, rgba(200, 255, 46, .45) 30%, var(--lime) 75%, #fff); offset-path: rect(0 100% 100% 0 round 18px); offset-anchor: 100% 50%; offset-rotate: auto; animation: bbm-run 5s linear infinite; }
+.bbm-glow .bbm-beam { offset-path: rect(0 100% 100% 0 round 22px); }
+.bbm-beam.b2 { background: linear-gradient(90deg, transparent, rgba(61, 224, 255, .45) 30%, var(--cyan) 75%, #fff); animation-delay: -2.5s; }
+.bbm-ring.sm .bbm-beam { width: 60px; height: 20px; offset-path: rect(0 100% 100% 0 round 10px); animation-duration: 3.2s; background: linear-gradient(90deg, transparent, rgba(255, 79, 163, .45) 30%, var(--pink) 75%, #fff); }
+@keyframes bbm-run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.bbm-tag { display: inline-block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); background: rgba(200, 255, 46, .1); padding: 3px 8px; border-radius: 999px; }
+.bbm-price { margin-top: 10px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.bbm-price span { font-size: 13px; font-weight: 500; color: #8d8d95; margin-left: 2px; }
+.bbm-text { margin: 4px 0 14px; font-size: 12.5px; color: #a3a3ab; }
+.bbm-btn { position: relative; width: 100%; padding: 9px 0; border: 0; border-radius: 10px; background: #232329; color: var(--fg); font: 600 13px var(--display); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background .2s; }
+@media (hover: hover) { .bbm-btn:hover { background: #2b2b33; } }
+
+/* animated beam */
+.abm { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 50%, #18161f 0%, transparent 75%); }
+.abm-svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); display: block; }
+.abm-tr path { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 2; }
+.abm-pu path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 200; stroke-dashoffset: 34; animation: abm-flow 2.1s linear infinite; animation-delay: var(--d); }
+@keyframes abm-flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -100; } }
+.abm-n circle { fill: #1c1c22; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; }
+.abm-n.hub circle { fill: #221d2e; stroke: rgba(156, 64, 255, .55); }
+.abm-ic { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.abm-n.hub .abm-ic { stroke: #d7b8ff; }
+.abm-l { fill: #8d8d95; font: 11px var(--display); text-anchor: middle; letter-spacing: .04em; }
+
+/* aurora background */
+.aur { position: absolute; inset: 0; overflow: hidden; background: #0b0c10; }
+.aur-sky { position: absolute; inset: -20%; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); }
+.aur-band { position: absolute; inset: 0; opacity: .9; filter: blur(14px) saturate(1.5); background-image: repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%), repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%); background-size: 300% 200%, 200% 100%; background-position: 50% 50%, 50% 50%; animation: aur-drift 22s linear infinite; }
+.aur-band.b2 { opacity: .5; mix-blend-mode: screen; filter: blur(26px); background-size: 200% 100%, 150% 100%; animation-duration: 34s; animation-direction: reverse; }
+@keyframes aur-drift { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }
+.aur-copy { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; }
+.aur-title { font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+.aur-sub { font-size: 12.5px; color: #b5bac4; }
+
+/* the CSS loops pause while their tile is off screen */
+.n28-off .tyi-dots i, .n28-off .tyi-m, .n28-off .bbm-beam, .n28-off .abm-pu path, .n28-off .aur-band { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .swa-row, .swa-row.anim .swa-face, .swa-act.del, .psm-bar i::after, .psm-rules li::before, .psm-sl { transition-duration: .01s !important; }
+  .swa-row.new { animation: none; }
+  .tyi-dots i { animation-name: tyi-fade; }
+  .tyi-m, .tyi-m.out { animation-duration: .01s; }
+  .bbm-beam { animation: none; offset-distance: 30%; }
+  .bbm-beam.b2 { offset-distance: 80%; }
+  .abm-pu path { animation: none; stroke-dasharray: none; stroke-opacity: .6; }
+  .aur-band { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -3451,12 +3624,14 @@ var E = [
   ['essentials', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
   ['essentials', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
   ['essentials', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
+  ['essentials', 'Bottom sheet', 'snap points, detents, draggable sheet, half sheet', 'A panel rises from the bottom and can be dragged to snap at peek, half and full height, or swiped away. A fast flick carries it further.', 'new'],
   ['essentials', 'Backdrop', 'scrim, overlay, dimmer', 'The dark layer behind a modal or drawer that dims the page and catches outside clicks.', 'keep'],
   ['essentials', 'Toast', 'snackbar, notification pop, flash message', 'A short message that pops up at a screen edge, then disappears by itself.', 'keep'],
   ['essentials', 'Badge', 'notification dot, counter bubble, status dot', 'A tiny dot or number on an icon that shows something new or a count.', 'keep'],
   ['essentials', 'Avatar stack', 'avatar group, face pile', 'A row of overlapping profile pictures, often ending with a +N count.', 'keep'],
   ['essentials', 'Skeleton loader', 'skeleton screen, placeholder shimmer, ghost loading', 'Grey placeholder shapes shaped like the content, with a shimmer, shown while data loads.', 'keep'],
   ['essentials', 'Spinner', 'loading circle, activity indicator, throbber', 'A small rotating ring or dots that tells you something is loading.', 'keep'],
+  ['essentials', 'Typing indicator', 'three dots bubble, is typing, chat dots', 'Three dots in a chat bubble bounce in turn to show that someone, or an AI, is writing a reply.', 'new'],
   ['essentials', 'Progress bar', 'loading bar, progress indicator', 'A bar that fills from left to right to show how much of a task is done.', 'keep'],
   ['essentials', 'Stepper', 'wizard steps, multi-step form, step indicator', 'A row of numbered steps that shows where you are in a multi-step flow.', 'keep'],
   ['essentials', 'Pagination', 'page numbers, pager', 'Numbered links and arrows that split a long list into pages.', 'keep'],
@@ -3467,6 +3642,7 @@ var E = [
   ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
   ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
   ['essentials', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
+  ['essentials', 'Password strength meter', 'strength bar, password meter, show password toggle', 'A coloured bar under a password field fills and changes colour as the password gets stronger, with a checklist and an eye button that shows the text.', 'new'],
   ['essentials', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
   ['essentials', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
   ['essentials', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
@@ -3496,6 +3672,7 @@ var E = [
   ['micro', 'Press feedback', 'squish button, tactile push-down, 3D button, active scale', 'On mouse or finger down the button shrinks or sinks onto its shadow, then springs back on release.', 'new'],
   ['micro', 'Text roll', 'swap-on-hover label, slot-machine link text, double text hover', 'On hover each letter of a label rolls up and is replaced by a copy from below with a small stagger.', 'new'],
   ['micro', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
+  ['micro', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
   ['micro', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
   ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
@@ -3539,6 +3716,8 @@ var E = [
   ['surface', 'Gooey filter', 'metaball, goo effect, SVG threshold blur', 'Shapes merge and separate like liquid when they touch. It is an SVG blur plus a threshold.', 'new'],
   ['surface', 'Datamosh', 'pixel bleed, feedback smear, I-frame drop', 'Each frame is built from blocks of the previous output pushed along motion vectors, and only a few blocks get the fresh image back, so pictures smear and tear like a broken video codec.', 'new'],
   ['surface', 'Shine sweep', 'sheen, glint, shimmer button', 'A diagonal band of light sweeps once across a button or card when you hover it.', 'keep'],
+  ['surface', 'Border beam', 'traveling border light, running border, beam border', 'A short bright light runs around the edge of a card or button in a loop, with a soft glow trailing it.', 'new'],
+  ['surface', 'Aurora background', 'northern lights gradient, aurora gradient, aurora hero', 'Soft coloured bands drift slowly across a dark background like the northern lights, often behind a hero title.', 'new'],
   ['layout', 'Bento grid', 'modular tile grid', 'Tiles of different sizes packed into one tidy grid, like a bento box.', 'new'],
   ['layout', 'Layout grid', 'expand-in-place grid, FLIP expand', 'Click an item and it grows in place to a large view while the others move aside.', 'new'],
   ['layout', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
@@ -3550,6 +3729,7 @@ var E = [
   ['motion', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
   ['motion', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
   ['motion', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
+  ['motion', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
   ['motion', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
   ['motion', 'Animated list', 'staggered list insert, notification feed, list enter animation', 'New items slide into a list one after another and push the others down smoothly, and removed items collapse away.', 'new'],
   ['depth', 'Tilt card', '3D tilt, perspective tilt, vanilla-tilt', 'A card tilts in every direction by where the cursor is on it, up to 25 degrees, with a moving glare, layered depth and a spring return.', 'keep'],
@@ -3724,7 +3904,14 @@ var META = {
   'dotted-globe-with-arcs': { c: 3, r: 2, bg: 'ink', hint: 'drag sideways to spin the globe, it coasts and then settles back to its slow turn', act: 'Drag', hc: 'bl' },
   'god-rays': { c: 3, r: 2, bg: 'ink', hint: 'move, or tap and drag sideways, to steer the sun: the beams swing through the gaps between the shapes', act: 'Move', hc: 'bl' },
   'water-caustics': { c: 3, r: 2, bg: 'ink', hint: 'click or tap the water to drop a ripple, or drag across it with the mouse', act: 'Click', hc: 'bl' },
-  'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' }
+  'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' },
+  'bottom-sheet': { c: 2, r: 2, bg: 'ink', hint: 'drag the sheet up or down, or tap its handle: it snaps to peek, half or full, a fast flick goes further, and down past peek closes it', act: 'Drag' },
+  'swipe-actions': { c: 2, r: 2, bg: 'ink', hint: 'drag a row left for Archive and Delete, right for Read; a long swipe left deletes it', act: 'Drag' },
+  'typing-indicator': { c: 2, r: 2, bg: 'ink', hint: 'plays a chat: the three dots bounce while Hugo writes, then turn into his message', act: 'Watch', hc: 'bl' },
+  'password-strength-meter': { c: 2, r: 2, bg: 'ink', hint: 'type a password: the bar fills and changes colour as it gets stronger, the eye shows the text', act: 'Type' },
+  'border-beam': { c: 2, r: 2, bg: 'ink', hint: 'the light runs around the card edge and the button by itself', act: 'Watch' },
+  'animated-beam': { c: 2, r: 2, bg: 'ink', hint: 'pulses flow from the three apps through the hub to you, on a loop', act: 'Watch' },
+  'aurora-background': { c: 2, r: 2, bg: 'ink', hint: 'the coloured bands drift slowly behind the title', act: 'Watch' }
 };
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
@@ -3734,7 +3921,7 @@ var SUBS = {
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging'],
   text: ['Reveals and motion', 'Numbers and boards'],
-  surface: ['Glass and materials', 'Filters'],
+  surface: ['Glass and materials', 'Filters', 'Animated backgrounds'],
   layout: ['Grids', 'Stacks and sliders'],
   motion: ['State and page transitions', 'Ambient motion'],
   depth: ['3D cards', 'Spatial scenes']
@@ -3758,6 +3945,7 @@ var SUB = {
   'context-menu': 'Menus and overlays',
   'modal-dialog': 'Menus and overlays',
   'drawer': 'Menus and overlays',
+  'bottom-sheet': 'Menus and overlays',
   'backdrop': 'Menus and overlays',
   'command-palette': 'Menus and overlays',
   'cookie-banner': 'Menus and overlays',
@@ -3779,6 +3967,7 @@ var SUB = {
   'otp-input': 'Form controls',
   'floating-label-input': 'Form controls',
   'star-rating': 'Form controls',
+  'password-strength-meter': 'Form controls',
   /* essentials: Drag and drop */
   'drag-handle': 'Drag and drop',
   'drag-preview': 'Drag and drop',
@@ -3787,6 +3976,7 @@ var SUB = {
   'drag-autoscroll': 'Drag and drop',
   /* essentials: Feedback and loading */
   'spinner': 'Feedback and loading',
+  'typing-indicator': 'Feedback and loading',
   'skeleton-loader': 'Feedback and loading',
   'progress-bar': 'Feedback and loading',
   'badge': 'Feedback and loading',
@@ -3803,6 +3993,7 @@ var SUB = {
   'stateful-button': 'Buttons',
   'hold-to-confirm-button': 'Buttons',
   'swipe-to-confirm': 'Buttons',
+  'swipe-actions': 'Buttons',
   'copy-to-clipboard-feedback': 'Buttons',
   'error-shake': 'Buttons',
   /* micro: Success and celebration */
@@ -3863,10 +4054,13 @@ var SUB = {
   'holographic-card': 'Glass and materials',
   'metallic-paint': 'Glass and materials',
   'shine-sweep': 'Glass and materials',
+  'border-beam': 'Glass and materials',
   /* surface: Filters */
   'progressive-blur': 'Filters',
   'gooey-filter': 'Filters',
   'datamosh': 'Filters',
+  /* surface: Animated backgrounds */
+  'aurora-background': 'Animated backgrounds',
   /* layout: Grids */
   'bento-grid': 'Grids',
   'layout-grid': 'Grids',
@@ -3882,6 +4076,7 @@ var SUB = {
   'animated-list': 'State and page transitions',
   /* motion: Ambient motion */
   'marquee': 'Ambient motion',
+  'animated-beam': 'Ambient motion',
   'physics-particles': 'Ambient motion',
   'disintegrating-gallery': 'Ambient motion',
   /* depth: 3D cards */
@@ -13216,6 +13411,526 @@ CODE['resizable-split-pane'] = [
   '});'
 ].join('\n');
 
+/* ===== new 28: bottom sheet, swipe actions, typing indicator, password strength meter, border beam, animated beam, aurora background ===== */
+/* CSS-only loops: a class pauses their animations while the tile is off screen */
+function n28Pause(st, x, root) {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (e) { root.classList.toggle('n28-off', !e[0].isIntersecting); }, { rootMargin: '80px' });
+  io.observe(st); x.offs.push(function () { io.disconnect(); });
+}
+
+demos['bottom-sheet'] = function (st, x) {
+  var PL = [['#ff9ecf', 'Kaffebrenneriet', '120 m'], ['#c8ff2e', 'Tim Wendelboe', '350 m'], ['#3de0ff', 'Fuglen', '600 m'], ['#ffd23a', 'Supreme Roastworks', '900 m'], ['#9a7bff', 'Talormade', '1.2 km']], li = '';
+  PL.forEach(function (p) { li += '<li><span class="bsh-dot" style="background:' + p[0] + '"></span><b>' + p[1] + '</b><em>' + p[2] + '</em></li>'; });
+  st.innerHTML = '<div class="bsh"><div class="bsh-map" aria-hidden="true"><i class="bsh-rd r1"></i><i class="bsh-rd r2"></i><i class="bsh-rd r3"></i><i class="bsh-park"></i><i class="bsh-wat"></i>' +
+    '<i class="bsh-pin p1"></i><i class="bsh-pin p2"></i><i class="bsh-pin p3"></i></div>' +
+    '<button class="bsh-open" type="button">Show places</button><div class="bsh-scr"></div>' +
+    '<div class="bsh-sh" role="dialog" aria-label="Nearby places. Arrow up and down move it between peek, half and full" tabindex="0">' +
+    '<div class="bsh-grab"><span class="bsh-hd"></span><span class="bsh-hint">Drag up or down</span></div>' +
+    '<div class="bsh-ti"><b>Nearby coffee</b><span class="bsh-snap">peek</span></div><ul class="bsh-list">' + li + '</ul></div></div>';
+  var root = $('.bsh', st), sheet = $('.bsh-sh', st), openBtn = $('.bsh-open', st), scrim = $('.bsh-scr', st), snapLab = $('.bsh-snap', st);
+  x.dragArea(sheet);   // touch-action:none: a swipe over the sheet scrolls the page until the tile is tapped
+  var H = 260, D = {}, h = 0, v = 0, target = 0, moving = false, drag = null, last = 0, acc = 0, DT = 1 / 120;
+  function measure() {
+    H = root.clientHeight || 260;
+    D = { peek: 64, half: Math.round(H * 0.52), full: H - 14 };
+    root.style.setProperty('--bsh-full', D.full + 'px');
+  }
+  // past the top snap the sheet stretches with iOS rubber-band resistance and can never leave the tile
+  function band(y) { var d = H - D.full; return (1 - 1 / (y * 0.55 / d + 1)) * d; }
+  function shown(y) { return y > D.full ? D.full + band(y - D.full) : Math.max(0, y); }
+  function render(y) {
+    root.style.setProperty('--bsh-h', shown(y == null ? h : y).toFixed(2) + 'px');
+    var s = clamp((h - D.peek) / (D.full - D.peek), 0, 1);
+    root.style.setProperty('--bsh-s', s.toFixed(3));
+    root.classList.toggle('dim', s > 0.25);
+    openBtn.hidden = h > 8 || target > 0;
+  }
+  function name(t) { return t === D.full ? 'full' : t === D.half ? 'half' : t === D.peek ? 'peek' : 'closed'; }
+  function snapTo(t) {
+    var wasIn = sheet.contains(document.activeElement);
+    target = t; snapLab.textContent = name(t);
+    sheet.inert = t === 0;
+    if (t === 0 && wasIn) openBtn.focus({ preventScroll: true });
+    if (RM) { h = t; v = 0; moving = false; render(); return; }
+    moving = true; last = 0;
+  }
+  // a damped spring that starts from the release speed, run in fixed 120 Hz steps (same feel at 60 or 144 Hz)
+  x.loop(function (ts) {
+    if (!moving || drag) { last = 0; return; }
+    acc += last ? Math.min(0.05, (ts - last) / 1000) : DT; last = ts;
+    var k = 420, c = 2 * Math.sqrt(k) * 0.82, done = false, h0 = h;
+    while (acc >= DT && !done) {
+      acc -= DT; h0 = h;
+      v += (k * (target - h) - c * v) * DT; h += v * DT;
+      if (h < 0) { h = 0; v = 0; }   // closing: it lands on the bottom edge, no bounce below it
+      if (Math.abs(target - h) < 0.3 && Math.abs(v) < 4) { h = target; v = 0; done = true; }
+    }
+    if (done) { moving = false; acc = 0; render(); return; }
+    render(h0 + (h - h0) * (acc / DT));   // drawn between the last two steps: smooth at any refresh rate
+  });
+  function pick(pos, vel) {   // where the sheet would coast to in 0.18 s, then the nearest snap point
+    var proj = pos + vel * 0.18;
+    if (proj < D.peek * 0.55) return 0;
+    var best = D.peek;
+    [D.peek, D.half, D.full].forEach(function (o) { if (Math.abs(o - proj) < Math.abs(best - proj)) best = o; });
+    return best;
+  }
+  x.on(sheet, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    moving = false;
+    drag = { id: e.pointerId, onGrab: !!e.target.closest('.bsh-grab'), y: e.clientY, h0: Math.min(h, D.full + 40), t: performance.now(), lastY: e.clientY, vel: 0 };
+    try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+    root.classList.add('drag', 'used');
+  });
+  x.on(sheet, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var now = performance.now(), dy = drag.lastY - e.clientY, dt = Math.max(1, now - drag.t);
+    drag.vel = drag.vel * 0.6 + (dy / dt * 1000) * 0.4;   // px per second, smoothed
+    drag.lastY = e.clientY; drag.t = now;
+    h = Math.max(0, drag.h0 + (drag.y - e.clientY)); v = 0; render();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.type === 'pointercancel') { drag = null; root.classList.remove('drag'); snapTo(target); return; }   // the page took the swipe: no tap, no fling
+    var moved = Math.abs(drag.y - e.clientY) > 4, vel = drag.vel, onGrab = drag.onGrab;   // pointer capture retargets pointerup, so remember where the press began
+    if (performance.now() - drag.t > 90) vel = 0;   // held still before letting go: no fling
+    drag = null; root.classList.remove('drag');
+    if (!moved) {   // a tap on the handle steps up, and from full back to peek
+      if (!onGrab) { snapTo(target); return; }
+      snapTo(target === D.peek ? D.half : target === D.half ? D.full : D.peek); return;
+    }
+    v = RM ? 0 : vel;
+    snapTo(pick(h, vel));
+  }
+  x.on(sheet, 'pointerup', end); x.on(sheet, 'pointercancel', end);
+  x.on(scrim, 'click', function () { snapTo(D.peek); });
+  x.on(openBtn, 'click', function () { snapTo(D.half); sheet.focus({ preventScroll: true }); });
+  x.on(sheet, 'keydown', function (e) {
+    var order = [0, D.peek, D.half, D.full], i = order.indexOf(target);
+    if (e.key === 'ArrowUp' && i < 3) snapTo(order[i + 1]);
+    else if (e.key === 'ArrowDown' && i > 0) snapTo(order[i - 1]);
+    else if (e.key === 'Escape' && target > D.peek) snapTo(D.peek);   // Esc lowers the sheet first; a second Esc closes the dialog
+    else if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () {
+      var was = name(target); measure();
+      target = was === 'closed' ? 0 : D[was]; h = target; v = 0; moving = false; render();
+    });
+    ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  }
+  measure(); h = 0; sheet.inert = true; render();
+  mx4Later(x, function () { snapTo(D.peek); }, 250);   // it rises to peek once, so you can see it is there
+};
+CODE['bottom-sheet'] = [
+  '<div class="sheet" tabindex="0"><div class="grab"></div><!-- content --></div>',
+  '',
+  '.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: var(--full);',
+  '  transform: translateY(calc(var(--full) - var(--h))); touch-action: none; }',
+  '',
+  'const D = { peek: 64, half: H * 0.52, full: H - 14 }; // snap points in px from the bottom',
+  'let h = 0, v = 0, target = D.peek, drag = null;',
+  'sheet.addEventListener("pointerdown", e => {',
+  '  cancelAnimationFrame(raf); last = 0; // a grab stops the spring',
+  '  drag = { y: e.clientY, h0: h, lastY: e.clientY, t: performance.now(), vel: 0 };',
+  '  sheet.setPointerCapture(e.pointerId);',
+  '});',
+  'sheet.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const now = performance.now();',
+  '  drag.vel = drag.vel * 0.6 + (drag.lastY - e.clientY) / Math.max(1, now - drag.t) * 1000 * 0.4;',
+  '  drag.lastY = e.clientY; drag.t = now;',
+  '  h = Math.max(0, drag.h0 + drag.y - e.clientY); draw(h);',
+  '});',
+  'sheet.addEventListener("pointerup", () => {',
+  '  const vel = performance.now() - drag.t > 90 ? 0 : drag.vel; drag = null;',
+  '  const proj = h + vel * 0.18; // where a flick would carry it',
+  '  target = proj < D.peek * 0.55 ? 0 : [D.peek, D.half, D.full]',
+  '    .reduce((a, b) => Math.abs(b - proj) < Math.abs(a - proj) ? b : a);',
+  '  v = vel; raf = requestAnimationFrame(settle); // the spring starts at the release speed',
+  '});',
+  '// a damped spring in fixed 120 Hz steps: the same feel at 60 or 144 Hz',
+  'let raf = 0, last = 0, acc = 0; const DT = 1 / 120, k = 420, c = 2 * Math.sqrt(k) * 0.82;',
+  'function settle(t) {',
+  '  acc += last ? Math.min(0.05, (t - last) / 1000) : DT; last = t;',
+  '  while (acc >= DT) {',
+  '    acc -= DT; v += (k * (target - h) - c * v) * DT; h += v * DT;',
+  '    if (h < 0) { h = 0; v = 0; } // lands on the edge, no bounce below it',
+  '  }',
+  '  draw(h);',
+  '  if (Math.abs(target - h) > 0.3 || Math.abs(v) > 4) raf = requestAnimationFrame(settle);',
+  '  else { h = target; draw(h); last = 0; }',
+  '}',
+  '// above full height it stretches less and less (rubber band)',
+  'function draw(y) {',
+  '  const d = H - D.full, over = Math.max(0, y - D.full);',
+  '  if (over) y = D.full + (1 - 1 / (over * 0.55 / d + 1)) * d;',
+  '  sheet.style.setProperty("--h", y + "px");',
+  '}'
+].join('\n');
+
+demos['swipe-actions'] = function (st, x) {
+  var POOL = [['Ingrid', 'Lunch on Friday?', '#ff9ecf'], ['GitHub', 'Your PR was approved', '#c8ff2e'], ['Lars', 'Photos from the trip', '#ffd23a'], ['Canvas', 'New grade posted', '#3de0ff'], ['Mia', 'Can you call me back?', '#9a7bff']];
+  var I = {
+    read: '<svg viewBox="0 0 24 24"><path d="M4 7l8 6 8-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>',
+    arch: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>',
+    del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg>'
+  };
+  st.innerHTML = '<div class="swa"><div class="swa-w"><ul class="swa-list"></ul><p class="swa-hint">Drag a row left or right</p></div></div>';
+  var root = $('.swa', st), list = $('.swa-list', st), next = 0, open = null, drag = null, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  x.offs.push(function () { timers.forEach(clearTimeout); });
+  function make(isNew) {
+    var d = POOL[next++ % POOL.length];
+    var row = el('<li class="swa-row' + (isNew ? ' new' : '') + '">' +
+      '<div class="swa-acts l"><button type="button" class="swa-act read" tabindex="-1">' + I.read + '<span>Read</span></button></div>' +
+      '<div class="swa-acts r"><button type="button" class="swa-act arch" tabindex="-1">' + I.arch + 'Archive</button>' +
+      '<button type="button" class="swa-act del" tabindex="-1">' + I.del + 'Delete</button></div>' +
+      '<div class="swa-face" tabindex="0" aria-label="' + d[0] + ': ' + d[1] + '. Arrow keys reveal actions">' +
+      '<span class="swa-av" style="background:' + d[2] + '">' + d[0][0] + '</span>' +
+      '<span class="swa-txt"><b>' + d[0] + '</b><span>' + d[1] + '</span></span><i class="swa-unread"></i></div></li>');
+    x.on(row, 'animationend', function () { row.classList.remove('new'); });
+    return row;
+  }
+  for (var k = 0; k < 3; k++) list.appendChild(make(false));
+  var RW = 128, LW = 64;   // widths of the right (two buttons) and left (one button) action layers
+  function setX(row, px, anim) {
+    row.classList.toggle('anim', !!anim);
+    row.style.setProperty('--swa-x', px + 'px');
+    row.style.setProperty('--swa-r', clamp(-px / RW, 0, 1).toFixed(3));
+    row._x = px;
+    clearTimeout(row._hide);
+    if (px === 0) row._hide = setTimeout(function () { if (!row._x) row.classList.remove('xl', 'xr'); }, anim ? 380 : 0);   // hide the layers once it has slid shut
+    else { row.classList.toggle('xl', px > 0); row.classList.toggle('xr', px < 0); }
+    [].forEach.call(row.querySelectorAll('.swa-act'), function (b) {
+      b.tabIndex = (b.parentNode.classList.contains('r') ? px < 0 : px > 0) ? 0 : -1;
+    });
+  }
+  function close(row) { if (row) { setX(row, 0, true); row.classList.remove('full'); if (open === row) open = null; } }
+  function remove(row) {   // the row collapses, then a new message slides in at the bottom so the list never runs out
+    if (open === row) open = null;
+    row.classList.add('gone');
+    later(function () { var f = row.contains(document.activeElement); row.remove(); var n = make(true); list.appendChild(n); setX(n, 0, false); if (f) $('.swa-face', list).focus({ preventScroll: true }); }, RM ? 30 : 320);
+  }
+  x.on(list, 'pointerdown', function (e) {
+    var face = e.target.closest('.swa-face'); if (!face || e.button > 0) return;
+    var row = face.parentNode;
+    if (open && open !== row) close(open);
+    drag = { row: row, face: face, x0: e.clientX, y0: e.clientY, base: row._x || 0, axis: null, id: e.pointerId, w: row.clientWidth };
+  });
+  x.on(list, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis) {   // decide once: sideways is ours, up and down stays the page's
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'y') { drag = null; return; }
+      try { drag.face.setPointerCapture(e.pointerId); } catch (err) {}
+      drag.row.classList.add('drag'); root.classList.add('used');
+    }
+    var px = drag.base + dx;
+    if (px > LW) px = LW + (px - LW) * 0.35;                 // resistance past the Read button
+    if (px < -RW) px = -RW - (-RW - px) * 0.7;               // lighter resistance on the left, so a long swipe can reach delete
+    drag.row.classList.toggle('full', px < -drag.w * 0.62);  // past 62 % the Delete button takes the whole row
+    setX(drag.row, px, false);
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (!d.axis) return;
+    d.row.classList.remove('drag');
+    var px = d.row._x || 0;
+    if (d.row.classList.contains('full')) { setX(d.row, -d.w, true); remove(d.row); return; }
+    if (px < -RW * 0.4) { setX(d.row, -RW, true); open = d.row; }
+    else if (px > LW * 0.55) { setX(d.row, LW, true); open = d.row; }
+    else close(d.row);
+  }
+  x.on(list, 'pointerup', end); x.on(list, 'pointercancel', end);
+  x.on(list, 'click', function (e) {
+    var b = e.target.closest('.swa-act'); if (!b) return;
+    var row = b.closest('.swa-row');
+    if (b.classList.contains('read')) { row.classList.toggle('isread'); close(row); $('.swa-face', row).focus({ preventScroll: true }); }
+    else remove(row);
+  });
+  x.on(list, 'keydown', function (e) {
+    var face = e.target.closest('.swa-face'); if (!face) return;
+    var row = face.parentNode, k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') {
+      var left = k === 'ArrowLeft';
+      if (open && open !== row) close(open);
+      if (left ? (row._x || 0) > 0 : (row._x || 0) < 0) close(row); else { setX(row, left ? -RW : LW, true); open = row; }
+      root.classList.add('used');
+    } else if (k === 'Escape' && open === row) close(row);   // Esc shuts the row first; a second Esc closes the dialog
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  x.on(document, 'pointerdown', function (e) { if (open && !root.contains(e.target)) close(open); });
+  [].forEach.call(list.children, function (r) { setX(r, 0, false); });
+  if (!RM) later(function () {   // one small nudge shows that the rows move
+    var r = list.firstElementChild;
+    if (root.classList.contains('used') || !r) return;
+    setX(r, -70, true); later(function () { if (open !== r) setX(r, 0, true); }, 650);
+  }, 900);
+};
+CODE['swipe-actions'] = [
+  '<li class="row">',
+  '  <div class="acts"><button class="archive">Archive</button><button class="delete">Delete</button></div>',
+  '  <div class="face">Ingrid: Lunch on Friday?</div>',
+  '</li>',
+  '',
+  '.row { position: relative; height: 56px; overflow: hidden; }',
+  '.acts { position: absolute; top: 0; right: 0; bottom: 0; display: flex; } /* under the face */',
+  '.face { position: absolute; inset: 0; background: #17171c; touch-action: pan-y;',
+  '  transform: translateX(var(--x, 0px)); }',
+  '.row.anim .face { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }',
+  '',
+  'const W = 128; // width of the action buttons',
+  'let drag = null;',
+  'face.addEventListener("pointerdown", e => { drag = { x0: e.clientX, y0: e.clientY, base: x, axis: null }; });',
+  'face.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;',
+  '  if (!drag.axis) { // sideways is ours, up and down still scrolls the page',
+  '    if (Math.hypot(dx, dy) < 6) return;',
+  '    drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";',
+  '    if (drag.axis === "y") return (drag = null);',
+  '    face.setPointerCapture(e.pointerId);',
+  '  }',
+  '  let p = Math.min(0, drag.base + dx);',
+  '  if (p < -W) p = -W - (-W - p) * 0.7; // resistance past the buttons',
+  '  set(p, false);',
+  '});',
+  'face.addEventListener("pointerup", () => {',
+  '  if (!drag) return; drag = null;',
+  '  if (x < -row.clientWidth * 0.62) remove(row); // a long swipe deletes',
+  '  else set(x < -W * 0.4 ? -W : 0, true);         // snap open or shut',
+  '});',
+  'function set(p, anim) { x = p; row.classList.toggle("anim", anim); row.style.setProperty("--x", p + "px"); }'
+].join('\n');
+
+demos['typing-indicator'] = function (st, x) {
+  st.innerHTML = '<div class="tyi"><div class="tyi-chat"><div class="tyi-head"><span class="tyi-av">H</span><span class="tyi-name">Hugo</span><span class="tyi-st">online</span></div>' +
+    '<div class="tyi-log"></div></div></div>';
+  var root = $('.tyi', st), log = $('.tyi-log', st), stat = $('.tyi-st', st);
+  var SCRIPT = [['me', 'Are we still on for tonight?', 900], ['typing', 1900], ['them', 'Yes! 7 at the usual place', 1300], ['me', 'Perfect, see you there', 700], ['typing', 1500], ['them', 'See you!', 2400], ['clear', 500]];
+  var step = 0, left = 300, lastT = 0, dots = null;
+  n28Pause(st, x, root);
+  function add(cls, html) {
+    var m = el('<div class="tyi-m ' + cls + '">' + html + '</div>');
+    log.appendChild(m);
+    while (log.children.length > 4) log.removeChild(log.firstChild);
+    return m;
+  }
+  function run() {
+    var s = SCRIPT[step];
+    if (dots) { dots.remove(); dots = null; stat.textContent = 'online'; stat.classList.remove('ty'); }   // the dots give way to the real message
+    if (s[0] === 'typing') {
+      dots = add('them tyi-ty', '<span class="tyi-dots" role="img" aria-label="Hugo is typing"><i></i><i></i><i></i></span>');
+      stat.textContent = 'typing...'; stat.classList.add('ty'); left = s[1];
+    } else if (s[0] === 'clear') {
+      [].forEach.call(log.children, function (c) { c.classList.add('out'); });
+      left = s[1]; mx4Later(x, function () { log.innerHTML = ''; }, 260);
+    } else { add(s[0], s[1]); left = s[2]; }
+    step = (step + 1) % SCRIPT.length;
+  }
+  x.loop(function (t) {   // the frame loop only runs while the tile is on screen, so the script pauses with it
+    var dt = lastT && t - lastT < 200 ? t - lastT : 16; lastT = t;
+    if ((left -= dt) <= 0) run();
+  });
+};
+CODE['typing-indicator'] = [
+  '<div class="bubble" role="img" aria-label="Hugo is typing">',
+  '  <span class="dots"><i></i><i></i><i></i></span>',
+  '</div>',
+  '',
+  '.bubble { display: inline-flex; padding: 9px 12px; border-radius: 16px 16px 16px 5px; background: #23222b; }',
+  '.dots { display: inline-flex; gap: 4px; }',
+  '.dots i { width: 7px; height: 7px; border-radius: 50%; background: #a9a8b2;',
+  '  animation: bounce 1.2s ease-in-out infinite; }',
+  '.dots i:nth-child(2) { animation-delay: .15s; } /* each dot starts a little later */',
+  '.dots i:nth-child(3) { animation-delay: .3s; }',
+  '@keyframes bounce {',
+  '  0%, 60%, 100% { transform: translateY(0); opacity: .45; }',
+  '  30% { transform: translateY(-5px); opacity: 1; }',
+  '}',
+  '@media (prefers-reduced-motion: reduce) { /* fade only, no bounce */',
+  '  .dots i { animation-name: fade; }',
+  '  @keyframes fade { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }',
+  '}'
+].join('\n');
+
+demos['password-strength-meter'] = function (st, x) {
+  var id = ESS3.id('psm');
+  st.innerHTML = '<div class="psm"><div class="psm-box"><label class="psm-lab" for="' + id + '">Create password</label>' +
+    '<div class="psm-f"><input class="psm-in" id="' + id + '" type="password" placeholder="Type a password" autocomplete="new-password" spellcheck="false">' +
+    '<button class="psm-eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="psm-sl" d="M4 4l16 16"/></svg></button></div>' +
+    '<div class="psm-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+    '<div class="psm-meta" aria-live="polite"><span class="psm-word">Start typing</span><span class="psm-tip"></span></div>' +
+    '<ul class="psm-rules"><li data-r="len">8+ characters</li><li data-r="case">Upper and lower</li><li data-r="num">A number</li><li data-r="sym">A symbol</li></ul></div></div>';
+  var root = $('.psm', st), inp = $('.psm-in', st), eye = $('.psm-eye', st), segs = st.querySelectorAll('.psm-bar i'), word = $('.psm-word', st), tip = $('.psm-tip', st), rules = {};
+  [].forEach.call(st.querySelectorAll('.psm-rules li'), function (li) { rules[li.dataset.r] = li; });
+  var LEVELS = [
+    { w: 'Too weak', c: '#ff4f5e', t: 'Add more characters' },
+    { w: 'Weak', c: '#ff7a3d', t: 'Mix in numbers or symbols' },
+    { w: 'Fair', c: '#ffd23a', t: 'Longer is stronger' },
+    { w: 'Good', c: '#c8ff2e', t: 'Almost there' },
+    { w: 'Strong', c: '#4dffb0', t: 'Great password' }
+  ];
+  var COMMON = /^(password|passord|qwerty|123456|letmein|admin|welcome|iloveyou|abc123)/i;
+  function score(p) {   // a rough entropy guess: length times the bits per character of the sets in use
+    var r = { len: p.length >= 8, case: /[a-z]/.test(p) && /[A-Z]/.test(p), num: /\d/.test(p), sym: /[^A-Za-z0-9]/.test(p) };
+    var pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) + (r.num ? 10 : 0) + (r.sym ? 32 : 0);
+    var uniq = {}, n = 0; p.split('').forEach(function (ch) { if (!uniq[ch]) { uniq[ch] = 1; n++; } });
+    var bits = Math.min(p.length, n * 2) * Math.log2(Math.max(pool, 1));   // repeats count for little
+    if (COMMON.test(p) || /^(.)\1+$/.test(p)) bits = Math.min(bits, 18);
+    return { s: bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4, r: r };
+  }
+  function update() {
+    var p = inp.value, res = score(p);
+    root.classList.toggle('empty', !p);
+    Object.keys(rules).forEach(function (k) { rules[k].classList.toggle('ok', !!p && res.r[k]); });
+    if (!p) {
+      root.style.setProperty('--psm-c', '#3a3943');
+      [].forEach.call(segs, function (s) { s.classList.remove('on'); });
+      word.textContent = 'Start typing'; tip.textContent = ''; return;
+    }
+    var L = LEVELS[res.s];
+    root.style.setProperty('--psm-c', L.c);
+    [].forEach.call(segs, function (s, i) { s.classList.toggle('on', i < Math.max(1, res.s)); });
+    word.textContent = L.w; tip.textContent = L.t;
+  }
+  x.on(inp, 'input', update);
+  x.on(inp, 'keydown', function (e) { if (e.key === 'Escape') inp.blur(); });   // Esc leaves the field first; a second Esc closes the dialog
+  x.on(eye, 'click', function () {
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show); eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+  update();
+};
+CODE['password-strength-meter'] = [
+  '<input id="pw" type="password" autocomplete="new-password">',
+  '<button id="eye" aria-pressed="false" aria-label="Show password">eye</button>',
+  '<div class="bar"><i></i><i></i><i></i><i></i></div>',
+  '<span class="word"></span>',
+  '',
+  '.bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; height: 6px; }',
+  '.bar i { position: relative; border-radius: 3px; background: #26252d; overflow: hidden; }',
+  '.bar i::after { content: ""; position: absolute; inset: 0; background: var(--c);',
+  '  transform: scaleX(0); transform-origin: left;',
+  '  transition: transform .4s cubic-bezier(.16, 1, .3, 1), background-color .3s; }',
+  '.bar i.on::after { transform: scaleX(1); }',
+  '.word { color: var(--c); }',
+  '',
+  'const LEVELS = [["Too weak", "#ff4f5e"], ["Weak", "#ff7a3d"], ["Fair", "#ffd23a"],',
+  '  ["Good", "#c8ff2e"], ["Strong", "#4dffb0"]];',
+  'function score(p) { // rough entropy: length x bits per character of the sets in use',
+  '  const pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) +',
+  '    (/\\d/.test(p) ? 10 : 0) + (/[^A-Za-z0-9]/.test(p) ? 32 : 0);',
+  '  const bits = Math.min(p.length, new Set(p).size * 2) * Math.log2(Math.max(pool, 1));',
+  '  return bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4;',
+  '}',
+  'pw.addEventListener("input", () => {',
+  '  const s = score(pw.value), [name, color] = LEVELS[s];',
+  '  box.style.setProperty("--c", color);',
+  '  bar.querySelectorAll("i").forEach((seg, i) => seg.classList.toggle("on", pw.value && i < Math.max(1, s)));',
+  '  word.textContent = pw.value ? name : "";',
+  '});',
+  'eye.addEventListener("click", () => {',
+  '  const show = pw.type === "password";',
+  '  pw.type = show ? "text" : "password";',
+  '  eye.setAttribute("aria-pressed", show);',
+  '});'
+].join('\n');
+
+demos['border-beam'] = function (st, x) {
+  st.innerHTML = '<div class="bbm"><div class="bbm-card">' +
+    '<div class="bbm-ring bbm-glow" aria-hidden="true"><i class="bbm-beam"></i><i class="bbm-beam b2"></i></div><div class="bbm-ring" aria-hidden="true"><i class="bbm-beam"></i><i class="bbm-beam b2"></i></div>' +
+    '<div class="bbm-tag">Pro</div><div class="bbm-price">129 kr<span>/mo</span></div><p class="bbm-text">Everything in Free, plus unlimited projects.</p>' +
+    '<button class="bbm-btn" type="button"><span class="bbm-ring sm" aria-hidden="true"><i class="bbm-beam"></i></span>Get started</button></div></div>';
+  n28Pause(st, x, $('.bbm', st));
+};
+CODE['border-beam'] = [
+  '<div class="card">',
+  '  <div class="ring"><i class="beam"></i></div>',
+  '  <!-- content -->',
+  '</div>',
+  '',
+  '.card { position: relative; border-radius: 18px; }',
+  '/* a 2px frame: the mask cuts out the middle, so only the edge shows */',
+  '.ring { position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;',
+  '  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);',
+  '  -webkit-mask-composite: xor;',
+  '  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }',
+  '/* the beam: a soft streak that rides the rounded edge of the box */',
+  '.beam { position: absolute; top: 0; left: 0; width: 140px; height: 40px; border-radius: 50%;',
+  '  background: linear-gradient(90deg, transparent, #c8ff2e73 30%, #c8ff2e 75%, #fff);',
+  '  offset-path: rect(0 100% 100% 0 round 18px); offset-anchor: 100% 50%; offset-rotate: auto;',
+  '  animation: run 5s linear infinite; }',
+  '@keyframes run { to { offset-distance: 100%; } }',
+  '@media (prefers-reduced-motion: reduce) { .beam { animation: none; offset-distance: 30%; } }'
+].join('\n');
+
+demos['animated-beam'] = function (st, x) {
+  var g = ESS3.id('abg'), f = ESS3.id('abf'), A = 'M62 60 C120 60 120 130 180 130', B = 'M62 130 L180 130', C = 'M62 200 C120 200 120 130 180 130', O = 'M180 130 L298 130';
+  function pulse(d, delay, cls) { return '<path pathLength="100" stroke="url(#' + g + ')"' + (cls ? ' class="' + cls + '"' : '') + ' style="--d:' + delay + 's" d="' + d + '"/>'; }
+  st.innerHTML = '<div class="abm"><svg class="abm-svg" viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three apps send data through a hub to a user">' +
+    '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="298" y2="0"><stop offset="0" stop-color="#ffaa40"/><stop offset=".5" stop-color="#ff5fa0"/><stop offset="1" stop-color="#9c40ff"/></linearGradient>' +
+    '<filter id="' + f + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+    '<g class="abm-tr"><path d="' + A + '"/><path d="' + B + '"/><path d="' + C + '"/><path d="' + O + '"/></g>' +
+    '<g class="abm-pu" filter="url(#' + f + ')">' + pulse(A, 0) + pulse(B, -.7) + pulse(C, -1.4) + pulse(O, -.35) + pulse(O, -1.4) + '</g>' +
+    '<g class="abm-n"><circle cx="62" cy="60" r="20"/><path class="abm-ic" d="M53 55 h18 v12 h-18z M53 55 l9 7 l9 -7"/></g>' +
+    '<g class="abm-n"><circle cx="62" cy="130" r="20"/><path class="abm-ic" d="M54 126 a8 8 0 0 1 16 0 a5 5 0 0 1 -1 10 h-14 a5 5 0 0 1 -1 -10z"/></g>' +
+    '<g class="abm-n"><circle cx="62" cy="200" r="20"/><path class="abm-ic" d="M54 192 h16 v16 h-16z M54 198 h16 M60 192 v16"/></g>' +
+    '<g class="abm-n hub"><circle cx="180" cy="130" r="28"/><path class="abm-ic" d="M180 116 l12 7 v14 l-12 7 l-12 -7 v-14z M180 130 l12 -7 M180 130 l-12 -7 M180 130 v14"/></g>' +
+    '<g class="abm-n"><circle cx="298" cy="130" r="20"/><path class="abm-ic" d="M298 121 a5 5 0 1 1 0.01 0 M288 140 a10 7 0 0 1 20 0"/></g>' +
+    '<text x="62" y="236" class="abm-l">Apps</text><text x="180" y="176" class="abm-l">Hub</text><text x="298" y="166" class="abm-l">You</text></svg></div>';
+  n28Pause(st, x, $('.abm', st));
+};
+CODE['animated-beam'] = [
+  '<svg viewBox="0 0 360 260">',
+  '  <defs><linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="62" x2="298" y1="0" y2="0">',
+  '    <stop offset="0" stop-color="#ffaa40"/><stop offset=".5" stop-color="#ff5fa0"/><stop offset="1" stop-color="#9c40ff"/>',
+  '  </linearGradient></defs>',
+  '  <path class="track" d="M62 60 C120 60 120 130 180 130"/>',
+  '  <!-- the same curve again, as the moving pulse -->',
+  '  <path class="pulse" pathLength="100" stroke="url(#beam)" d="M62 60 C120 60 120 130 180 130"/>',
+  '</svg>',
+  '',
+  '.track { fill: none; stroke: #ffffff1a; stroke-width: 2; }',
+  '/* pathLength="100" makes the dash numbers percent of the curve, whatever its real length */',
+  '.pulse { fill: none; stroke-width: 3; stroke-linecap: round;',
+  '  stroke-dasharray: 34 200;  /* one 34 % dash, then a long gap */',
+  '  animation: flow 2.1s linear infinite; }',
+  '@keyframes flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -100; } }',
+  '@media (prefers-reduced-motion: reduce) { .pulse { animation: none; stroke-dasharray: none; stroke-opacity: .6; } }'
+].join('\n');
+
+demos['aurora-background'] = function (st, x) {
+  st.innerHTML = '<div class="aur"><div class="aur-sky" aria-hidden="true"><div class="aur-band"></div><div class="aur-band b2"></div></div>' +
+    '<div class="aur-copy"><div class="aur-title">Northern lights</div><div class="aur-sub">Soft bands drift behind your hero</div></div></div>';
+  n28Pause(st, x, $('.aur', st));
+};
+CODE['aurora-background'] = [
+  '<section class="hero"><div class="sky"><div class="band"></div></div><h1>Northern lights</h1></section>',
+  '',
+  '.hero { position: relative; overflow: hidden; background: #0b0c10; }',
+  '/* fade the light out toward the edges */',
+  '.sky { position: absolute; inset: -20%;',
+  '  mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); }',
+  '.band { position: absolute; inset: 0; filter: blur(14px) saturate(1.5);',
+  '  /* dark stripes over colour stripes: the gaps between the dark ones become the bands */',
+  '  background-image:',
+  '    repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%),',
+  '    repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%);',
+  '  background-size: 300% 200%, 200% 100%;',
+  '  animation: drift 22s linear infinite; }',
+  '@keyframes drift { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }',
+  '@media (prefers-reduced-motion: reduce) { .band { animation: none; } }'
+].join('\n');
+
 /* ---------- how it works ----------
    One short paragraph per effect, shown in the inspector under "How it works". Key: the effect's slug (slug(name)).
    Plain text; `backticks` become inline code. An effect without an entry shows no paragraph. */
@@ -13359,6 +14074,13 @@ HOW['star-rating'] = 'Five buttons with role radio form a radiogroup. Hover pain
 HOW['context-menu'] = 'The contextmenu event fires on a right-click, the menu key and Shift+F10. preventDefault stops the browser menu, and the custom menu opens at the pointer. Before it shows, JS measures it and flips it left or moves it up so it stays inside the box. On touch a 480 ms timer stands in for the long press. Items use focus for the highlight, and a submenu opens to the side.';
 HOW['tree-view'] = 'Nested lists use role tree, treeitem and group, and each folder has aria-expanded. Its children sit in a grid row that animates from 0fr to 1fr, so they open to their real height. Only the current row has tabindex 0. The arrow keys follow the W3C pattern: up and down walk the visible rows, right opens or goes in, left closes or goes up.';
 HOW['resizable-split-pane'] = 'The left pane has flex-basis set by a CSS variable, and the right pane takes the rest. The divider is a role separator with pointer capture, so the drag keeps going when the pointer leaves it. Each move turns the pointer x into a percentage, clamped between a minimum and a maximum. Arrow keys step it, and a double-click animates it back to the default.';
+HOW['bottom-sheet'] = 'The sheet is a fixed-height panel moved with translateY from a CSS variable. While you drag, it follows the pointer and JS keeps a smoothed speed. On release it adds 0.18 s of that speed to the position and snaps to the nearest of peek, half and full, or closes below peek. A damped spring in fixed 120 Hz steps starts at the release speed, and above full height the sheet stretches less and less, like a rubber band. The scrim\'s opacity follows the height.';
+HOW['swipe-actions'] = 'Each row has the action buttons in a layer underneath, and the face on top moves with translateX. The first 6 px of a drag decide the axis, so a vertical swipe still scrolls the page. Past the buttons the row gets resistance. On release it snaps open past 40 percent of the button width, or shut, with a CSS transition. Past 62 percent of the row, Delete takes the whole width and the row collapses.';
+HOW['typing-indicator'] = 'Three small dots share one keyframe that lifts and brightens them, and animation-delay starts each one 0.15 s after the last, so the bounce runs across them. A short script adds chat bubbles on timers. The dots bubble shows while Hugo writes and is replaced by his message. With reduced motion the dots only fade.';
+HOW['password-strength-meter'] = 'On each input event, JS guesses the entropy: the length times log2 of the character sets in use, with repeats and common passwords capped. The score picks a level, and its colour goes into a CSS variable. The bar\'s four segments fill with scaleX, and the border, the word and the glow use the same variable. The eye button switches the input type between password and text.';
+HOW['border-beam'] = 'A frame layer with 2 px padding sits over the card, and a mask with mask-composite exclude cuts out its middle, so only the edge shows. Inside it, a blurred gradient streak moves along offset-path: rect() round 18px, and offset-distance animates from 0 to 100 percent. A second, blurred copy of the frame gives the glow. With reduced motion the beam stands still.';
+HOW['animated-beam'] = 'Each link is an SVG path drawn twice: a faint track and a pulse on top. The pulse has pathLength 100, so stroke-dasharray 34 200 means one dash of 34 percent of the curve and a long gap. Animating stroke-dashoffset moves that dash along the curve. A gradient stroke in user space colours it from orange to violet across the diagram, and a blur filter adds the glow.';
+HOW['aurora-background'] = 'Two repeating linear gradients are layered: dark stripes on top of colour stripes, so the gaps between the dark stripes become the bands. A blur and extra saturation soften them, and background-position animates slowly to move them sideways. A second, more blurred copy runs the other way with screen blending. A radial mask fades the light out toward the edges.';
 
 
 /* ================= shell ================= */
@@ -13411,6 +14133,7 @@ var SUBICON = {
   /* backgrounds and surfaces */
   'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
   'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  'Animated backgrounds': 'M3 5h18v14H3zM3 12c3-3 5-3 9 0s6 3 9 0M3 16c3-3 5-3 9 0s6 3 9 0',
   /* layout */
   'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
   'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',

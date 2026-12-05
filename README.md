@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-139 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+146 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
@@ -17,12 +17,12 @@ categories below), then **Basics** (Micro-interactions, then Essentials) at the 
 | Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
 | Scroll | 10 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar, scroll fly-through |
 | Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 14 | Glassmorphism, liquid glass, metallic paint, liquid mercury metaballs, god rays, water caustics, bloom glow |
+| Backgrounds and surfaces | 16 | Glassmorphism, liquid glass, metallic paint, border beam, aurora background, god rays, water caustics, bloom glow |
 | Layout | 6 | Bento grid, layout grid, staggered perspective grid, image comparison slider, resizable split pane |
-| Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
+| Transitions | 11 | View transitions, marquee, animated beam, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
-| Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
-| Essentials | 50 | Tab underline, chip, toggle switch, range slider, OTP input, star rating, tree view, context menu, modal, toast, command palette, drop zone |
+| Micro-interactions | 15 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, swipe actions, morphing icon |
+| Essentials | 53 | Tab underline, chip, toggle switch, range slider, OTP input, password strength meter, tree view, context menu, bottom sheet, typing indicator, toast, command palette, drop zone |
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges.
