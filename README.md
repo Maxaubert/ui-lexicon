@@ -10,7 +10,7 @@ lets you search for it, talk about it and build it.
 ## What is in it
 
 195 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
-a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version to
+a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
@@ -39,12 +39,12 @@ HTML, CSS and JavaScript.
 
 All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
 The sidebar is an icon rail with the 12 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
-group name, its count, its key and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+group name, its count, its key (groups 1 to 10; 11 and 12 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
 and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
 Click an effect's name, or the expand icon at the end of its card, to open its details in a dialog over the page.
-It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
+Its heading names the group and subsection. It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
 (or `C`) copies the code. The grid behind does not move. Click outside the dialog, press `Esc` or use the close
 button to go back.
 
@@ -84,6 +84,8 @@ Each effect also needs:
 - Its group: the first field of its row in `E` (a group id from `CATS`).
 - `SUB[slug]`: its subsection inside the group (one box on the page, one row in the sidebar). `SUBS` sets the order of
   the subsections, and the order of the `SUB` map sets the order of the effects inside each one (basic first).
+- A new subsection also needs an icon in `SUBICON` (`src/shell.js`), or it gets a plain dot. A new group needs a row
+  in `CATS` (`src/effects.js`, with an optional search-only `keys` string) and an icon in `ICON` (`src/shell.js`).
 - An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
   `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
   so scrolling the page past a tile never gets stuck.
