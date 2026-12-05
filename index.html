@@ -4047,6 +4047,181 @@ circle.vc-l { fill: #fff; stroke: none; }
 /* a short tile: a smaller dock and window, so the window never covers the dock */
 @container dlb (max-height: 220px) { .dlb-dock { --ic: 34px; } .dlb-win { top: 30px; height: 86px; } }
 
+/* the ghost finger that plays the idle demos of the iOS controls */
+.iosf { position: absolute; left: 0; top: 0; z-index: 6; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 60%, rgba(255, 255, 255, 0) 72%); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .35); opacity: 0; transform: scale(.7); transition: opacity .2s, transform .2s; pointer-events: none; }
+.iosf.on { opacity: 1; transform: scale(1); }
+
+/* stretchy pill slider */
+.sps { position: absolute; inset: 0; overflow: hidden; overflow: clip; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column;
+  background: radial-gradient(90% 70% at 20% 10%, #20304d 0%, rgba(32, 48, 77, 0) 65%), radial-gradient(80% 70% at 90% 100%, #3a2450 0%, rgba(58, 36, 80, 0) 60%), #0f0f12; }
+.sps *, .sps *::before, .sps *::after { box-sizing: border-box; }
+.sps-stage { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; gap: 34px; }
+.sps-slot { position: relative; width: 76px; height: 100%; }
+.sps-pill { position: absolute; left: 7px; top: 44px; width: 62px; height: 140px; border-radius: 19px; overflow: hidden; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; outline: none;
+  background: rgba(255, 255, 255, .13); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14), 0 8px 24px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); will-change: top, left, width, height; }
+.sps-pill.sps-grab { cursor: grabbing; }
+.sps-pill:focus-visible { box-shadow: 0 0 0 2px #8ab4ff, 0 8px 24px rgba(0, 0, 0, .25); }
+.sps-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.sps-fill path { fill: #f5f5f7; }
+.sps-glyph { position: absolute; left: 50%; bottom: 14px; width: 24px; height: 24px; margin-left: -12px; fill: #fff; stroke: #fff; mix-blend-mode: difference; }
+.sps-glyph circle, .sps-glyph > path:first-child { stroke: none; }
+.sps-pct { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+.sps-slot.sps-live .sps-pct { transform: none; }
+.sps-hint { flex: none; height: 30px; margin: 0; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #8b8b93; white-space: nowrap; }
+
+/* detent tick slider */
+.dts { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; padding: 14px 16px 0; }
+.dts *, .dts *::before, .dts *::after { box-sizing: border-box; }
+.dts-card { flex: 1; min-height: 0; border-radius: 14px; background: #1c1c1f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); padding: 14px 16px; overflow: hidden; position: relative; }
+.dts-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(rgba(28, 28, 31, 0), #1c1c1f); }
+.dts-sample { font-size: calc(var(--fs, 15) * 1px); line-height: 1.25; }
+.dts-sample b { display: block; font-weight: 600; margin-bottom: .2em; }
+.dts-sample span { color: #a8a8b0; }
+.dts-row { flex: none; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.dts-aa { flex: none; width: 16px; text-align: center; font-weight: 500; }
+.dts-sm { font-size: 12px; } .dts-lg { font-size: 21px; }
+.dts-track { position: relative; flex: 1; height: 44px; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; outline: none; }
+.dts-track:focus-visible .dts-thumb { box-shadow: 0 0 0 3px #0a84ff, 0 3px 8px rgba(0, 0, 0, .35); }
+.dts-rail { position: absolute; left: 14px; right: 14px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(120, 120, 128, .42); }
+.dts-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: #0a84ff; }
+.dts-ticks { position: absolute; top: 0; bottom: 0; left: 14px; right: 14px; pointer-events: none; }
+.dts-ticks i { position: absolute; top: 50%; width: 2px; height: 12px; margin: -6px 0 0 -1px; border-radius: 1px; background: rgba(160, 160, 168, .7); }
+.dts-ticks i.dts-lit { background: rgba(255, 255, 255, .6); }
+.dts-ticks i.dts-pop { animation: dts-pop .14s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes dts-pop { 0% { transform: scaleY(1); } 40% { transform: scale(1.6, 1.9); opacity: 1; background: #fff; } 100% { transform: scaleY(1); } }
+.dts-thumb { position: absolute; left: 14px; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; box-shadow: 0 .5px 1px rgba(0, 0, 0, .2), 0 3px 8px rgba(0, 0, 0, .35); will-change: transform; }
+.dts-hint { flex: none; height: 28px; margin: -6px 0 0; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #8b8b93; white-space: nowrap; }
+
+/* passcode dot fill */
+.pcd { --k: min(46px, calc((100cqw - 140px) / 3)); container-type: inline-size; position: absolute; inset: 0; overflow: hidden; overflow: clip; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 0 12px; outline: none; -webkit-user-select: none; user-select: none;
+  background: radial-gradient(90% 80% at 10% 0%, #27406b 0%, rgba(39, 64, 107, 0) 60%), radial-gradient(90% 90% at 100% 100%, #4a2a5c 0%, rgba(74, 42, 92, 0) 60%), #0f0f12; }
+.pcd:focus-visible { box-shadow: inset 0 0 0 2px #8ab4ff; }
+.pcd *, .pcd *::before, .pcd *::after { box-sizing: border-box; }
+.pcd-side { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; }
+.pcd-lock { width: 20px; height: 24px; overflow: visible; }
+.pcd-lock rect { fill: #fff; }
+.pcd-shackle { stroke: #fff; transform-origin: 17px 13px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.pcd.pcd-open .pcd-shackle { transform: translateY(-3px) rotate(-28deg); }
+.pcd-title { font-size: 14px; font-weight: 500; line-height: 1.2; }
+.pcd-dots { display: flex; gap: 13px; padding: 4px 0; will-change: transform; }
+.pcd-dots i { position: relative; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.3px #fff; }
+.pcd-dots i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; opacity: 0; transform: scale(.5); transition: opacity .12s, transform .14s ease-in; }
+.pcd-dots i.pcd-on::after { opacity: 1; transform: none; transition: none; animation: pcd-pop .2s cubic-bezier(.3, 1.6, .55, 1); }
+@keyframes pcd-pop { from { transform: scale(.8); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+.pcd-hint { font-size: 11px; color: rgba(255, 255, 255, .55); white-space: nowrap; }
+.pcd-pad { flex: none; display: grid; grid-template-columns: repeat(3, var(--k)); grid-auto-rows: var(--k); gap: 8px 10px; }
+.pcd-key { all: unset; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, .13); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background .5s ease-out; -webkit-tap-highlight-color: transparent; }
+.pcd-key.pcd-down { background: rgba(255, 255, 255, .45); transition: none; }
+.pcd-key:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+.pcd-key b { font-size: calc(var(--k) * .45); font-weight: 400; line-height: 1; }
+.pcd-key small { font-size: calc(var(--k) * .15); font-weight: 600; letter-spacing: .12em; line-height: 1; margin-top: 1px; }
+.pcd-del { all: unset; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; cursor: pointer; opacity: .9; }
+.pcd-del:active { opacity: .45; }
+
+/* tapback reaction picker */
+.tbk { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tbk *, .tbk *::before, .tbk *::after { box-sizing: border-box; }
+.tbk-chat { position: absolute; left: 14px; right: 14px; top: 0; bottom: 30px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding-bottom: 6px; }
+.tbk-msg { max-width: 72%; padding: 7px 12px; border-radius: 17px; font-size: 13.5px; line-height: 1.3; }
+.tbk-me { align-self: flex-end; background: #0a84ff; color: #fff; }
+.tbk-them { position: relative; z-index: 3; align-self: flex-start; background: #26252a; cursor: pointer; touch-action: none; transform-origin: 30% 60%; outline: none; margin-top: 50px; }
+.tbk-them:focus-visible { box-shadow: 0 0 0 2px #8ab4ff; }
+.tbk-dim { position: absolute; inset: 0; z-index: 2; background: rgba(8, 8, 10, .62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; }
+.tbk-rx { position: absolute; left: 0; top: 0; z-index: 4; display: flex; gap: 2px; padding: 5px 6px; border-radius: 24px; background: #2c2c30; box-shadow: 0 8px 26px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(255, 255, 255, .08); transform-origin: 18px 100%; opacity: 0; visibility: hidden; }
+.tbk-rx i { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; outline: none; }
+.tbk-rx i::before { content: ""; position: absolute; inset: 1px; border-radius: 50%; background: transparent; transition: background .15s; }
+.tbk-rx i:focus-visible::before { box-shadow: 0 0 0 2px #8ab4ff; }
+.tbk-rx i.tbk-hot::before { background: rgba(255, 255, 255, .12); }
+.tbk-rx i.tbk-sel::before { background: #0a84ff; }
+.tbk-rx svg { position: relative; width: 22px; height: 22px; fill: #b4b4ba; transition: fill .15s; }
+.tbk-rx i.tbk-hot svg, .tbk-rx i.tbk-sel svg { fill: #fff; }
+.tbk-badge { position: absolute; left: 0; top: 0; z-index: 5; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #0a84ff; box-shadow: 0 0 0 2.5px #0f0f12; display: grid; place-items: center; opacity: 0; will-change: transform; pointer-events: none; }
+.tbk-badge::after { content: ""; position: absolute; right: -1px; bottom: -3px; width: 8px; height: 8px; border-radius: 50%; background: #0a84ff; box-shadow: 0 0 0 2px #0f0f12; z-index: -1; }
+.tbk-badge b, .tbk-badge svg { display: block; width: 18px; height: 18px; }
+.tbk-badge svg { fill: #fff; }
+.tbk-hint { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; margin: 0; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #8b8b93; white-space: nowrap; }
+
+/* index scrubber bubble */
+.ixs { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #0f0f12; color: #ededec; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; }
+.ixs-head { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 34px 6px 16px; }
+.ixs-head b { font-size: 20px; font-weight: 750; letter-spacing: -.01em; }
+.ixs-head span { font-size: 11px; color: #8a8993; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ixs-list { position: relative; flex: 1; min-height: 0; overflow: hidden; padding-right: 26px; } /* the strip drives the list, so a wheel over it scrolls the page */
+.ixs-sec h4 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 3px 16px; font-size: 12px; font-weight: 700; color: #8a8993; background: #18181d; }
+.ixs-sec p { margin: 0 0 0 16px; padding: 7px 0; border-bottom: 1px solid #222228; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ixs-sec p b { font-weight: 650; }
+.ixs-strip { position: absolute; right: 0; top: 10px; bottom: 8px; width: 26px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; touch-action: none; cursor: ns-resize; outline: none; z-index: 2; }
+.ixs-strip:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; border-radius: 8px; }
+.ixs-strip i { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 9px; font-weight: 700; line-height: 1; color: #0a84ff; transform-origin: 100% 50%; will-change: transform; }
+.ixs-strip i.ixs-on { color: #ededec; }
+.ixs-bubble { position: absolute; right: 50px; top: 0; width: 58px; height: 58px; margin-top: -29px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(48, 48, 54, .92); box-shadow: 0 10px 28px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: none; opacity: 0; transform: scale(.6); will-change: transform, opacity; z-index: 3; }
+.ixs-bubble span { font-size: 30px; font-weight: 700; color: #fff; }
+.ixs-fin { position: absolute; right: 13px; top: 0; width: 26px; height: 26px; margin: -13px -13px 0 0; border-radius: 50%; background: rgba(255, 255, 255, .25); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 4; }
+.ixs-fin.ixs-on { opacity: 1; }
+
+/* key magnifier bubble */
+.kmb { position: absolute; inset: 0; overflow: hidden; overflow: clip; container: kmb / size; background: #0f0f12; color: #ededec; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; }
+.kmb-field { position: relative; margin: 38px 12px 0; height: 34px; flex: none; display: flex; align-items: center; justify-content: flex-end; overflow: hidden; padding: 0 12px; border-radius: 17px; background: #1d1c23; box-shadow: inset 0 0 0 1px #2a2932; font-size: 15px; white-space: pre; }
+.kmb-text { overflow: hidden; }
+.kmb-caret { flex: none; width: 2px; height: 18px; margin-left: 1px; border-radius: 1px; background: #0a84ff; animation: kmb-blink 1s steps(1) infinite; }
+.kmb.kmb-off .kmb-caret { animation-play-state: paused; }
+@keyframes kmb-blink { 50% { opacity: 0; } }
+.kmb-ph { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #77767f; font-size: 12.5px; pointer-events: none; transition: opacity .15s; }
+.kmb.kmb-has .kmb-ph { opacity: 0; }
+.kmb-kb { position: relative; margin-top: auto; padding: 7px 3px 6px; background: #252528; display: flex; flex-direction: column; gap: 9px; touch-action: none; cursor: pointer; outline: none; }
+.kmb-kb:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; }
+.kmb-row { display: flex; justify-content: center; gap: 5px; }
+.kmb-k { flex: 0 0 var(--kw); height: 34px; border-radius: 5px; background: #5d5d62; box-shadow: 0 1px 0 #0b0b0d; display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; color: #fff; box-sizing: border-box; }
+.kmb-k.kmb-sp { background: #3b3b3f; font-size: 15px; }
+.kmb-k.kmb-sp.kmb-down, .kmb-k.kmb-space.kmb-down { background: #77777d; }
+.kmb-k.kmb-shift.kmb-on { background: #ededec; color: #111; }
+.kmb-k.kmb-space { flex: 1 1 auto; font-size: 13px; color: #c9c9ce; }
+.kmb-r4 { padding: 0 calc(var(--kw) * .5); }
+.kmb-r4 .kmb-k:not(.kmb-space) { flex-basis: calc(var(--kw) * 1.25); }
+.kmb-row .kmb-shift, .kmb-row .kmb-del { flex-basis: calc(var(--kw) * 1.3); }
+.kmb-k svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.kmb-pop { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 50% 100%; opacity: 0; visibility: hidden; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55)) drop-shadow(0 0 .5px rgba(0, 0, 0, .9)); will-change: transform, opacity; }
+.kmb-pop.kmb-on { opacity: 1; visibility: visible; }
+.kmb-pop-s { position: absolute; left: 0; top: 0; overflow: visible; }
+.kmb-pop-s path { fill: #6a6a70; }
+.kmb-pop-c { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 30px; font-weight: 400; line-height: 1; }
+/* a short tile (compact grid): smaller keys and field, so the space bar stays in view */
+@container kmb (max-height: 262px) { .kmb-field { margin-top: 34px; height: 30px; } .kmb-kb { gap: 7px; padding-top: 5px; } .kmb-k { height: 28px; font-size: 15px; } }
+
+/* sheet recede */
+.shr { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #000; color: #ededec; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+.shr-page { position: absolute; inset: 0; background: #131317; transform-origin: 50% 0; overflow: hidden; overflow: clip; will-change: transform; }
+.shr-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 6px 16px; }
+.shr-bar b { font-size: 24px; font-weight: 750; letter-spacing: -.01em; }
+.shr-pen { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #23232a; color: #0a84ff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.shr-pen svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.shr-list { list-style: none; margin: 0; padding: 0 0 0 16px; }
+.shr-list li { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 0; border-bottom: 1px solid #222228; }
+.shr-list i { flex: none; width: 28px; height: 28px; border-radius: 50%; opacity: .9; }
+.shr-list span { display: flex; flex-direction: column; min-width: 0; }
+.shr-list b { font-size: 13px; font-weight: 600; }
+.shr-list em { font-style: normal; font-size: 11.5px; color: #8a8993; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shr-open { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 9px 20px; background: #0a84ff; color: #fff; font: 600 14px -apple-system, system-ui, "Segoe UI", sans-serif; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+.shr-open:focus-visible, .shr-pen:focus-visible, .shr-cancel:focus-visible { outline: 2px solid #ededec; outline-offset: 2px; }
+.shr-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.shr-sheet { position: absolute; left: 0; right: 0; top: 0; height: 100%; box-sizing: border-box; background: #232327; border-radius: 12px 12px 0 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); transform: translateY(110%); will-change: transform; touch-action: pan-y; cursor: grab; outline: none; }
+.shr-grab, .shr-head { touch-action: none; } /* on touch only the top bar drags the sheet, so the rest of the tile still scrolls the page */
+.shr.shr-drag .shr-sheet { cursor: grabbing; }
+.shr-sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 60px; background: #232327; }
+.shr-grab { display: flex; justify-content: center; padding: 6px 0 2px; }
+.shr-grab span { width: 36px; height: 5px; border-radius: 3px; background: #5a5a60; }
+.shr-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 2px 12px 10px; }
+.shr-head b { font-size: 15px; font-weight: 650; }
+.shr-cancel { justify-self: start; border: 0; background: none; padding: 4px 2px; color: #0a84ff; font: 400 14px -apple-system, system-ui, "Segoe UI", sans-serif; cursor: pointer; }
+.shr-send { justify-self: end; width: 26px; height: 26px; border-radius: 50%; background: #0a84ff; display: flex; align-items: center; justify-content: center; }
+.shr-send svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.shr-f { margin: 0 14px; padding: 8px 0; border-bottom: 1px solid #34343a; font-size: 13px; }
+.shr-f em { font-style: normal; color: #8a8993; margin-right: 4px; }
+.shr-body { margin: 10px 14px; font-size: 12px; color: #8a8993; }
+.shr-fin { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255, 255, 255, .28); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.shr-fin.shr-on { opacity: 1; }
+.pcd-sr, .tbk-sr, .kmb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   .jm-app.jm-run .jm-wig { animation: none; }
   .jm-wig, .jm-ic { transition: none; }
@@ -4057,6 +4232,8 @@ circle.vc-l { fill: #fff; stroke: none; }
   .vc-thumb { transition: none; }
   .lp-menu, .lp.lp-open .lp-menu { transform: none; transition: opacity .15s linear, visibility 0s; }
   .ptr-row, .ptr-fin { transition: none; }
+  .iosf, .sps-pct, .ixs-fin, .shr-fin, .pcd-shackle { transition: none; }
+  .dts-ticks i.dts-pop, .pcd-dots i.pcd-on::after, .kmb-caret { animation: none; }
 }
 
 </style>
@@ -4217,6 +4394,13 @@ var E = [
   ['micro', 'Long-press lift', 'context lift, press-and-hold lift', 'Holding a card makes it sink a little, then rise, scale up slightly and gain a deeper shadow while the background dims and blurs, before the menu opens.', 'new'],
   ['micro', 'Pull-to-refresh spoke spinner', 'iOS refresh control, elastic pull', 'Pulling a list down reveals a 12-spoke spinner one spoke at a time. Past the threshold it spins, then shrinks away when loading ends and the new mail slides in.', 'new'],
   ['micro', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
+  ['micro', 'Stretchy pill slider', 'Control Center slider, elastic volume slider', 'A chunky slider grows a little while you hold it, fills like liquid, and stretches past its ends instead of stopping hard.', 'new'],
+  ['micro', 'Detent tick slider', 'notched slider, haptic detents, stepped slider', 'The thumb snaps from notch to notch, and each new notch gives a small tick pop and, where the device allows, a short vibration.', 'new'],
+  ['micro', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
+  ['micro', 'Tapback reaction picker', 'emoji reaction bar, long-press reactions', 'Holding a message pops a row of reactions that spring in one by one. The one under the finger grows, and the pick lands on the message as a badge.', 'new'],
+  ['micro', 'Index scrubber bubble', 'alphabet scrubber, section index magnifier, A to Z index', 'Sliding a finger along an A to Z strip swells the letters near it, shows a big letter bubble beside it and jumps the list to that section.', 'new'],
+  ['micro', 'Key magnifier bubble', 'keyboard key pop-up, character preview', 'Pressing a key on an on-screen keyboard pops a larger bubble with the letter above it, which fades shortly after you let go.', 'new'],
+  ['micro', 'Sheet recede', 'card-modal depth stack, presenting view shrink', 'When a sheet slides up, the page behind shrinks a little, rounds its corners and dims, and it comes back as you drag the sheet away.', 'new'],
   ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
   ['cursor', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
@@ -4447,6 +4631,13 @@ var META = {
   'long-press-lift': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a photo: it sinks, then lifts while the rest dims and the menu opens; let go early and it springs back. Right-click or Enter lifts at once', act: 'Hold', hc: 'bl' },
   'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list down, the spokes appear one by one; let go past the line and it refreshes', act: 'Drag', hc: 'bl' },
   'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
+  'stretchy-pill-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a pill up or down: it grows while held and fills like liquid; pull past the top or bottom and it stretches, then springs back', act: 'Drag' },
+  'detent-tick-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the thumb or click the track: it snaps from notch to notch and each notch pops; the arrow keys step too', act: 'Drag', hc: 'tr' },
+  'passcode-dot-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap the keypad or type digits: each one fills a dot; 2580 unlocks, any other code shakes the row and clears it', act: 'Click or type' },
+  'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the gray message, slide to a reaction and let go; pick the same one again to remove it. Enter opens it too', act: 'Hold' },
+  'index-scrubber-bubble': { c: 2, r: 2, bg: 'ink', hint: 'press the A to Z strip on the right and slide: the letters swell, a bubble shows the letter and the list jumps to it', act: 'Drag', hc: 'bl' },
+  'key-magnifier-bubble': { c: 2, r: 2, bg: 'ink', hint: 'press a key or slide across the keys: a bubble pops up with the letter, which types when you let go. Your own keyboard works too', act: 'Click or type' },
+  'sheet-recede': { c: 2, r: 2, bg: 'ink', hint: 'press Compose: the sheet slides up and the page behind shrinks, rounds and dims; drag the sheet down or flick it to close', act: 'Click or drag', hc: 'tc' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
   'text-shimmer': { c: 2, r: 2, bg: 'ink', hint: 'click a line to finish it', act: 'Click' },
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
@@ -4494,7 +4685,7 @@ var META = {
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
   essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
-  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'iOS interactions'],
+  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'iOS interactions', 'iOS controls'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging', 'Scroll physics'],
   text: ['Reveals and motion', 'Glow and glitch', 'Numbers and boards'],
@@ -4591,8 +4782,16 @@ var SUB = {
   /* micro: iOS interactions */
   'jiggle-mode': 'iOS interactions',
   'long-press-lift': 'iOS interactions',
+  'tapback-reaction-picker': 'iOS interactions',
   'pull-to-refresh-spoke-spinner': 'iOS interactions',
   'dock-launch-bounce': 'iOS interactions',
+  'sheet-recede': 'iOS interactions',
+  /* micro: iOS controls */
+  'stretchy-pill-slider': 'iOS controls',
+  'detent-tick-slider': 'iOS controls',
+  'passcode-dot-fill': 'iOS controls',
+  'key-magnifier-bubble': 'iOS controls',
+  'index-scrubber-bubble': 'iOS controls',
   /* cursor: Cursor replacements */
   'custom-cursor': 'Cursor replacements',
   'blob-cursor': 'Cursor replacements',
@@ -17381,6 +17580,1279 @@ CODE['dock-launch-bounce'] = [
   '})(0);'
 ].join('\n');
 
+/* ---------- stretchy pill slider: the Control Center volume and brightness pills ---------- */
+demos['stretchy-pill-slider'] = function (st, x) {
+  var SUN = '<svg class="sps-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g></svg>';
+  var VOL = '<svg class="sps-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.4L12 5v14l-4.6-4.2H4z"/><path d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  st.innerHTML = '<div class="sps"><div class="sps-stage">' + [['Brightness', .45, SUN], ['Volume', .6, VOL]].map(function (s) {
+    return '<div class="sps-slot" data-v="' + s[1] + '"><div class="sps-pill" role="slider" tabindex="0" aria-label="' + s[0] + '" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical">' +
+      '<svg class="sps-fill" aria-hidden="true"><path/></svg>' + s[2] + '</div><span class="sps-pct" aria-hidden="true"></span></div>';
+  }).join('') + '<span class="iosf" aria-hidden="true"></span></div><p class="sps-hint">Drag a slider, and pull it past its ends.</p></div>';
+  var root = st.firstChild, stage = $('.sps-stage', root), finger = $('.iosf', root), T = iosLater();
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  var W = 62, H = 140, TOP = 44;
+  function rubber(o) { return 15 * Math.log(1 + o / 24); } // past an end the pill gives less and less: a logarithmic rubber band
+  var S = [].slice.call(root.querySelectorAll('.sps-slot')).map(function (slot) {
+    var v = parseFloat(slot.dataset.v);
+    return { slot: slot, pill: $('.sps-pill', slot), path: $('.sps-fill path', slot), svg: $('.sps-fill', slot), pct: $('.sps-pct', slot),
+      v: v, f: iosSp(.15, .86, v),   // fill level: Apple's interactive spring (response .15, damping .86), so it pours rather than jumps
+      a: iosSp(.4, .58, 0), side: 1, // stretch past an end in px, springs back with a small wobble
+      p: iosSp(.3, .72, 0),          // press growth 0 to 1
+      drag: null };
+  });
+  S.forEach(function (s) { x.dragArea(s.pill); }); // a finger swipe over a pill scrolls the page until the tile is tapped
+  function measure() { // the pills sit in the middle of the tile, with the percentage just above them
+    TOP = Math.max(44, Math.round((stage.clientHeight - H) / 2));
+    S.forEach(function (s) { s.pct.style.top = (TOP - 28) + 'px'; });
+  }
+  function render() {
+    S.forEach(function (s) {
+      var g = Math.max(-.2, s.p.x), a = s.a.x;
+      var w = W * (1 + .07 * g) * (1 - .14 * a / 30), h = H * (1 + .04 * g) + a;
+      var top = TOP - H * .02 * g - (s.side > 0 ? a : 0);
+      s.pill.style.width = w.toFixed(2) + 'px'; s.pill.style.height = h.toFixed(2) + 'px';
+      s.pill.style.left = ((76 - w) / 2).toFixed(2) + 'px'; s.pill.style.top = top.toFixed(2) + 'px';
+      s.pill.style.borderRadius = (19 * (1 + .05 * g) * (1 - .1 * a / 30)).toFixed(2) + 'px';
+      // the liquid keeps its level, and its top bulges with speed like a sloshing surface
+      var lvl = clamp(s.f.x, 0, 1), y = h - lvl * H * (1 + .04 * g) - (s.side > 0 && lvl > .999 ? a : 0);
+      if (s.side < 0 && lvl < .001) y = h;
+      if (s.side > 0 && s.v >= 1 && s.drag) y = 0;
+      var b = clamp(s.f.v * 5, -7, 7) * (lvl > .02 && lvl < .98 ? 1 : 0);
+      s.svg.setAttribute('viewBox', '0 0 ' + w.toFixed(2) + ' ' + h.toFixed(2));
+      s.path.setAttribute('d', 'M0 ' + (h + 2).toFixed(2) + 'V' + y.toFixed(2) + 'Q' + (w / 2).toFixed(2) + ' ' + (y - b).toFixed(2) + ' ' + w.toFixed(2) + ' ' + y.toFixed(2) + 'V' + (h + 2).toFixed(2) + 'Z');
+      var n = Math.round(s.v * 100);
+      s.pct.textContent = n + '%';
+      s.pct.style.opacity = s.drag ? (.9 * clamp(1 - Math.abs(a) / 9, 0, 1)).toFixed(2) : '0'; // steps aside while the pill stretches up into it
+      s.pill.setAttribute('aria-valuenow', n);
+    });
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) { S.forEach(function (s) { s.f.t = s.v; iosStep(s.f, dt); if (!s.drag) iosStep(s.a, dt); iosStep(s.p, dt); }); }
+  function busy() { return S.some(function (s) { return s.drag || !iosStill(s.f, .0005) || !iosStill(s.a, .03) || !iosStill(s.p, .002); }); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  /* a relative drag: the value moves with the finger from where it is, it never jumps to the touch point */
+  function down(s, py) { s.drag = { y0: py, v0: s.v, smp: [{ t: performance.now(), a: s.a.x }] }; s.p.t = 1; s.a.v = 0; s.slot.classList.add('sps-live'); kick(); }
+  function move(s, py) {
+    var d = s.drag; if (!d) return;
+    var r = d.v0 - (py - d.y0) / H, now = performance.now();
+    s.v = clamp(r, 0, 1);
+    var o = r > 1 ? (r - 1) * H : r < 0 ? -r * H : 0;
+    if (o > 0) s.side = r > 1 ? 1 : -1;
+    s.a.x = s.a.t = rubber(o);
+    d.smp.push({ t: now, a: s.a.x }); while (d.smp.length > 2 && now - d.smp[0].t > 90) d.smp.shift();
+  }
+  function up(s) {
+    var d = s.drag; if (!d) return;
+    var m = d.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
+    s.a.v = performance.now() - z.t > 80 || dt < .012 ? 0 : (z.a - a.a) / dt; // the release speed carries into the spring
+    s.a.t = 0; s.p.t = 0; s.drag = null; s.slot.classList.remove('sps-live'); kick();
+  }
+  var idleUntil = 0;
+  S.forEach(function (s) {
+    x.on(s.pill, 'pointerdown', function (e) {
+      if (e.button !== 0) return;
+      stopAuto(); idleUntil = Date.now() + 5000;
+      try { s.pill.setPointerCapture(e.pointerId); } catch (err) {}
+      s.pill.classList.add('sps-grab'); down(s, e.clientY);
+    });
+    x.on(s.pill, 'pointermove', function (e) { if (s.drag && !s.drag.auto) move(s, e.clientY); });
+    function rel() { if (s.drag && !s.drag.auto) { s.pill.classList.remove('sps-grab'); up(s); idleUntil = Date.now() + 5000; arm(5400); } }
+    x.on(s.pill, 'pointerup', rel);
+    x.on(s.pill, 'pointercancel', rel);
+    x.on(s.pill, 'lostpointercapture', rel);
+    x.on(s.pill, 'keydown', function (e) {
+      var k = e.key, d = k === 'ArrowUp' || k === 'ArrowRight' ? .1 : k === 'ArrowDown' || k === 'ArrowLeft' ? -.1 : k === 'Home' ? -1 : k === 'End' ? 1 : 0;
+      if (!d) return;
+      e.preventDefault(); idleUntil = Date.now() + 5000;
+      var want = s.v + d;
+      if ((want > 1 && s.v >= 1) || (want < 0 && s.v <= 0)) { s.side = want > 1 ? 1 : -1; s.a.v += RM ? 0 : 160; } // a bump at the end
+      s.v = clamp(Math.round(want * 10) / 10, 0, 1); kick();
+    });
+  });
+  /* idle: a ghost finger pushes one pill past its top and lets go, then pulls the other one down */
+  var auto = null, autoT = 0, turn = 0;
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || S.some(function (s) { return s.drag; })) { arm(Math.max(400, left)); return; }
+    var plan = [[1, 1.42], [0, .15], [1, .35], [0, -.35]][turn++ % 4]; // [pill, target value]; past 1 or below 0 stretches
+    var s = S[plan[0]], sr = stage.getBoundingClientRect(), pr = s.pill.getBoundingClientRect();
+    var fx = pr.left + pr.width / 2 - sr.left, y0 = pr.top + pr.height * (1 - s.v) - sr.top, y1 = y0 - (plan[1] - s.v) * H;
+    var lo = pr.top - sr.top + 14, hi = pr.bottom - sr.top - 14; // the drag is relative, so start where the whole path stays on the pill
+    if (y1 < lo) { y0 += lo - y1; y1 = lo; } if (y1 > hi) { y0 -= y1 - hi; y1 = hi; }
+    y0 = clamp(y0, lo, hi);
+    auto = {};
+    finger.style.left = fx + 'px'; finger.style.top = y0 + 'px'; finger.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(s, sr.top + y0); s.drag.auto = true;
+      var t0 = performance.now(), ms = Math.abs(y1 - y0) * 5 + 300;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), y = y0 + (y1 - y0) * ease(p);
+        finger.style.top = y + 'px'; move(s, sr.top + y);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); up(s); auto = null; arm(2600); }, 320);
+      })();
+    }, 240);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; }
+    S.forEach(function (s) { if (s.drag && s.drag.auto) up(s); });
+    finger.classList.remove('on');
+    T.clear(autoT); autoT = 0;
+  }
+  measure(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(stage); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['stretchy-pill-slider'] = [
+  '<div class="pill" role="slider" tabindex="0" aria-label="Volume" aria-orientation="vertical">',
+  '  <svg class="fill"><path/></svg>',
+  '</div>',
+  '',
+  '.pill { position: relative; width: 62px; height: 140px; border-radius: 19px; overflow: hidden; touch-action: none;',
+  '  background: rgb(255 255 255 / .13); backdrop-filter: blur(20px) saturate(1.6); }',
+  '.fill { position: absolute; inset: 0; width: 100%; height: 100%; } .fill path { fill: #f5f5f7; }',
+  '',
+  '// Apple-style spring: response (s) and damping ratio, stepped at a fixed rate',
+  'const sp = (resp, zeta, x) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * zeta / resp, x, v: 0, t: x });',
+  'const step = (s, dt) => { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; };',
+  'const W = 62, H = 140, fill = sp(.15, .86, .6), press = sp(.3, .72, 0), over = sp(.4, .58, 0);',
+  'let value = .6, drag = null;',
+  'const rubber = (px) => 15 * Math.log(1 + px / 24);     // past an end it gives less and less',
+  '',
+  'pill.addEventListener("pointerdown", e => { pill.setPointerCapture(e.pointerId); drag = { y: e.clientY, v: value }; press.t = 1; });',
+  'pill.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const raw = drag.v - (e.clientY - drag.y) / H;        // relative: it never jumps to the finger',
+  '  value = Math.min(1, Math.max(0, raw));',
+  '  over.x = over.t = rubber(raw > 1 ? (raw - 1) * H : raw < 0 ? -raw * H : 0);',
+  '});',
+  'pill.addEventListener("pointerup", () => { drag = null; press.t = 0; over.t = 0; }); // springs back with a wobble',
+  '',
+  'function frame() {',
+  '  fill.t = value;',
+  '  for (let i = 0; i < 8; i++) { step(fill, 1 / 480); step(press, 1 / 480); if (!drag) step(over, 1 / 480); }',
+  '  const w = W * (1 + .07 * press.x) * (1 - .14 * over.x / 30), h = H * (1 + .04 * press.x) + over.x;',
+  '  pill.style.width = w + "px"; pill.style.height = h + "px";  // grows while held, stretches past the end',
+  '  const y = h - fill.x * H, bulge = Math.max(-7, Math.min(7, fill.v * 5)); // the top sloshes with speed',
+  '  pill.querySelector("path").setAttribute("d", `M0 ${h}V${y}Q${w / 2} ${y - bulge} ${w} ${y}V${h}Z`);',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'requestAnimationFrame(frame);'
+].join('\n');
+
+/* ---------- detent tick slider: a text size slider that clicks into each notch ---------- */
+demos['detent-tick-slider'] = function (st, x) {
+  st.innerHTML = '<div class="dts"><div class="dts-card" aria-hidden="true"><div class="dts-sample"><b>Larger Text</b><span>Apps that support Dynamic Type will adjust to your preferred reading size.</span></div></div>' +
+    '<div class="dts-row"><span class="dts-aa dts-sm" aria-hidden="true">A</span><div class="dts-track" role="slider" tabindex="0" aria-label="Text size" aria-valuemin="1" aria-valuemax="7">' +
+    '<div class="dts-rail"><i class="dts-bar"></i></div><div class="dts-ticks"></div><span class="dts-thumb"></span></div><span class="dts-aa dts-lg" aria-hidden="true">A</span></div>' +
+    '<p class="dts-hint">Drag the thumb: it clicks into each notch.</p><span class="iosf" aria-hidden="true"></span></div>';
+  var root = st.firstChild, track = $('.dts-track', root), thumb = $('.dts-thumb', root), bar = $('.dts-bar', root);
+  var ticksEl = $('.dts-ticks', root), sample = $('.dts-sample', root), finger = $('.iosf', root), T = iosLater();
+  var N = 7, SIZES = [11, 12.5, 14, 15.5, 17.5, 20, 23], ticks = [];
+  for (var i = 0; i < N; i++) { var tk = document.createElement('i'); tk.style.left = (i / (N - 1) * 100) + '%'; ticksEl.appendChild(tk); ticks.push(tk); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  var step = 3, Wd = 1;
+  var pos = iosSp(.2, .78, step);       // the thumb, in steps: a quick spring with a hint of overshoot into each notch
+  var fs = iosSp(.3, .86, SIZES[step]); // the sample text size follows more softly
+  var press = iosSp(.25, .7, 0), drag = null;
+  function measure() { Wd = Math.max(1, track.clientWidth - 28); } // the thumb centre runs 14 px inside each end
+  function setStep(n, real) {
+    n = clamp(n, 0, N - 1);
+    if (n === step) return; // only a new notch ticks
+    step = n; pos.t = n; fs.t = SIZES[n];
+    var t = ticks[n];
+    t.classList.remove('dts-pop'); void t.offsetWidth; if (!RM) t.classList.add('dts-pop'); // the visible tick
+    // the felt tick: Android only, and only from a real touch (Chrome blocks it otherwise)
+    if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) { try { navigator.vibrate(5); } catch (err) {} }
+    track.setAttribute('aria-valuenow', n + 1);
+    kick();
+  }
+  function render() {
+    var px = pos.x / (N - 1) * Wd;
+    thumb.style.transform = 'translate3d(' + px.toFixed(2) + 'px,0,0) scale(' + (1 + .08 * press.x).toFixed(4) + ')';
+    bar.style.width = Math.max(0, px).toFixed(2) + 'px';
+    for (var j = 0; j < N; j++) ticks[j].classList.toggle('dts-lit', j < pos.x - .02);
+    sample.style.setProperty('--fs', fs.x.toFixed(3));
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) { iosStep(pos, dt); iosStep(fs, dt); iosStep(press, dt); }
+  function busy() { return drag || !iosStill(pos, .001) || !iosStill(fs, .005) || !iosStill(press, .002); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  /* a relative drag from the thumb, or a jump to the nearest notch when you press the bare track */
+  function down(px, onThumb, real) {
+    measure();
+    var r = track.getBoundingClientRect(), at = (px - r.left - 14) / Wd * (N - 1);
+    drag = { x0: px, s0: onThumb ? step : Math.round(at), real: real };
+    if (!onThumb) setStep(Math.round(at), real);
+    press.t = 1; kick();
+  }
+  function move(px) { if (drag) setStep(Math.round(clamp(drag.s0 + (px - drag.x0) / Wd * (N - 1), 0, N - 1)), drag.real); }
+  function up() { drag = null; press.t = 0; kick(); }
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(track, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { track.setPointerCapture(e.pointerId); } catch (err) {}
+    var tb = thumb.getBoundingClientRect();
+    down(e.clientX, Math.abs(e.clientX - (tb.left + tb.width / 2)) < 22, true);
+  });
+  x.on(track, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
+  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 5000; arm(5400); } }
+  x.on(track, 'pointerup', rel);
+  x.on(track, 'pointercancel', rel);
+  x.on(track, 'lostpointercapture', rel);
+  x.on(track, 'keydown', function (e) {
+    var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
+    if (k === 'Home') d = -step; if (k === 'End') d = N - 1 - step;
+    if (!d && k !== 'Home' && k !== 'End') return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; arm(5400); setStep(step + d, false);
+  });
+  /* idle: a ghost finger slides the thumb across a few notches and back */
+  var plan = [5, 2, 6, 3], turn = 0;
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { arm(Math.max(400, left)); return; }
+    measure();
+    var rr = root.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var to = plan[turn++ % plan.length], x0 = tr.left + 14 + step / (N - 1) * Wd, x1 = tr.left + 14 + to / (N - 1) * Wd, fy = tr.top + tr.height / 2 - rr.top;
+    auto = {};
+    finger.style.left = (x0 - rr.left) + 'px'; finger.style.top = fy + 'px'; finger.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(x0, true, false);
+      var t0 = performance.now(), ms = 260 + Math.abs(x1 - x0) * 4;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), px = x0 + (x1 - x0) * ease(p);
+        finger.style.left = (px - rr.left) + 'px'; move(px);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; arm(2400); }, 220);
+      })();
+    }, 240);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(); }
+    finger.classList.remove('on');
+    T.clear(autoT); autoT = 0;
+  }
+  measure(); track.setAttribute('aria-valuenow', step + 1); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(track); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['detent-tick-slider'] = [
+  '<div class="track" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="7">',
+  '  <div class="ticks"></div><span class="thumb"></span>',
+  '</div>',
+  '',
+  '.ticks i { position: absolute; top: 50%; width: 2px; height: 12px; margin: -6px 0 0 -1px; background: #a0a0a8; }',
+  '.ticks i.pop { animation: pop .14s cubic-bezier(.2, .9, .3, 1.3); }',
+  '@keyframes pop { 40% { transform: scale(1.6, 1.9); background: #fff; } }',
+  '',
+  'const N = 7, spring = { x: 3, v: 0, t: 3 };           // the thumb position, in steps',
+  'const k = (2 * Math.PI / .2) ** 2, c = 4 * Math.PI * .78 / .2; // response .2 s, damping .78: a little overshoot',
+  'let step = 3, drag = null;',
+  '',
+  'function setStep(n) {',
+  '  n = Math.max(0, Math.min(N - 1, n));',
+  '  if (n === step) return;                              // fire only when the notch changes',
+  '  step = spring.t = n;',
+  '  const tick = ticks[n];',
+  '  tick.classList.remove("pop"); void tick.offsetWidth; tick.classList.add("pop");',
+  '  navigator.vibrate?.(5);                              // a felt tick on Android; iOS Safari has no vibrate',
+  '  track.setAttribute("aria-valuenow", n + 1);',
+  '}',
+  'track.addEventListener("pointerdown", e => { track.setPointerCapture(e.pointerId); drag = { x: e.clientX, s: step }; });',
+  'track.addEventListener("pointermove", e => {',
+  '  if (drag) setStep(Math.round(drag.s + (e.clientX - drag.x) / track.clientWidth * (N - 1)));',
+  '});',
+  'track.addEventListener("pointerup", () => drag = null);',
+  '',
+  'function frame() {',
+  '  for (let i = 0; i < 8; i++) { spring.v += (-k * (spring.x - spring.t) - c * spring.v) / 480; spring.x += spring.v / 480; }',
+  '  thumb.style.transform = `translateX(${spring.x / (N - 1) * track.clientWidth}px)`;',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'requestAnimationFrame(frame);'
+].join('\n');
+
+/* ---------- passcode dot fill: the lock screen code entry ---------- */
+demos['passcode-dot-fill'] = function (st, x) {
+  var KEYS = [['1', '&nbsp;'], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ']];
+  st.innerHTML = '<div class="pcd" tabindex="0" aria-label="Passcode demo. Type digits or tap the keypad"><div class="pcd-side">' +
+    '<svg class="pcd-lock" viewBox="0 0 24 28" aria-hidden="true"><path class="pcd-shackle" d="M7 13V8.6a5 5 0 0 1 10 0V13" fill="none" stroke-width="2.4" stroke-linecap="round"/><rect x="3.5" y="12.5" width="17" height="13" rx="3"/></svg>' +
+    '<div class="pcd-title">Enter Passcode</div><div class="pcd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pcd-hint">The code is 2580</div></div><div class="pcd-pad">' +
+    KEYS.map(function (k) { return '<button class="pcd-key" type="button" data-k="' + k[0] + '"><b>' + k[0] + '</b><small>' + k[1] + '</small></button>'; }).join('') +
+    '<span></span><button class="pcd-key" type="button" data-k="0"><b>0</b></button><button class="pcd-del" type="button" tabindex="-1">Cancel</button></div><div class="pcd-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, PIN = '2580', T = iosLater();
+  var dotsRow = $('.pcd-dots', root), dots = [].slice.call(dotsRow.children), title = $('.pcd-title', root), del = $('.pcd-del', root), sr = $('.pcd-sr', root);
+  var keys = {}; [].forEach.call(root.querySelectorAll('.pcd-key'), function (k) { keys[k.dataset.k] = k; });
+  var entered = '', locked = false;
+  /* the wrong-code shake is a real spring: one sideways kick, then it rings out (response .2, damping .17) */
+  var sh = { k: Math.pow(2 * Math.PI / .2, 2), c: 4 * Math.PI * .17 / .2, x: 0, v: 0 };
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { sh.v += (-sh.k * sh.x - sh.c * sh.v) * DT; sh.x += sh.v * DT; acc -= DT; }
+    dotsRow.style.transform = 'translate3d(' + sh.x.toFixed(2) + 'px,0,0)';
+    if (Math.abs(sh.x) > .05 || Math.abs(sh.v) > 2) raf = requestAnimationFrame(frame);
+    else { sh.x = sh.v = 0; dotsRow.style.transform = ''; last = 0; acc = 0; }
+  }
+  function paint() {
+    dots.forEach(function (d, i) { d.classList.toggle('pcd-on', i < entered.length); });
+    del.textContent = entered.length ? 'Delete' : 'Cancel';
+  }
+  function press(k) { var el = keys[k]; if (!el) return; el.classList.add('pcd-down'); T.set(function () { el.classList.remove('pcd-down'); }, 90); }
+  function digit(k, real) {
+    if (locked || entered.length >= 4) return;
+    entered += k; paint();
+    if (entered.length === 4) { locked = true; T.set(function () { check(real); }, 140); }
+  }
+  function back() { if (locked || !entered) return; entered = entered.slice(0, -1); paint(); }
+  function check(real) {
+    if (entered === PIN) {
+      root.classList.add('pcd-open'); title.textContent = 'Unlocked'; sr.textContent = 'Unlocked';
+      T.set(function () { root.classList.remove('pcd-open'); title.textContent = 'Enter Passcode'; entered = ''; paint(); locked = false; }, 1700);
+      return;
+    }
+    sr.textContent = 'Wrong passcode';
+    if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) { try { navigator.vibrate([12, 60, 12]); } catch (err) {} }
+    if (!RM) { sh.v = -720; if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+    T.set(function () { entered = ''; paint(); locked = false; }, RM ? 500 : 400); // the dots clear as the shake rings out
+  }
+  var idleUntil = 0;
+  function user() { stopAuto(); idleUntil = Date.now() + 6000; arm(6500); }
+  Object.keys(keys).forEach(function (k) {
+    var el = keys[k];
+    x.on(el, 'pointerdown', function (e) { if (e.button === 0) el.classList.add('pcd-down'); });
+    x.on(el, 'pointerup', function () { el.classList.remove('pcd-down'); });
+    x.on(el, 'pointerleave', function () { el.classList.remove('pcd-down'); });
+    x.on(el, 'click', function () { user(); digit(k, true); });
+  });
+  x.on(del, 'click', function () { user(); back(); });
+  x.on(root, 'keydown', function (e) { // digits stay in the demo: the page uses 1 to 9 to jump between categories
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); user(); press(e.key); digit(e.key, true); }
+    else if (e.key === 'Backspace') { e.preventDefault(); user(); back(); }
+  });
+  x.on(root, 'contextmenu', function (e) { if (e.target.closest('.pcd-key')) e.preventDefault(); });
+  /* idle: a wrong code that shakes, then the right one that opens the lock */
+  var autoT = 0, autoRun = [], turn = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || locked) { arm(Math.max(500, left)); return; }
+    if (entered) { entered = ''; paint(); arm(700); return; } // a half-typed code left alone: clear it, then play again
+    var code = turn++ % 2 ? PIN : '1397';
+    code.split('').forEach(function (k, i) { autoRun.push(T.set(function () { press(k); digit(k, false); }, 260 + i * 300)); });
+    autoRun.push(T.set(function () { autoRun = []; arm(code === PIN ? 3200 : 2000); }, 260 + 4 * 300));
+  }
+  function stopAuto() {
+    var was = autoRun.length > 0;
+    autoRun.forEach(T.clear); autoRun = [];
+    if (was && !locked) { entered = ''; paint(); }
+    T.clear(autoT); autoT = 0;
+  }
+  paint();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { if (!autoT && !autoRun.length) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; sh.x = sh.v = 0; dotsRow.style.transform = ''; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['passcode-dot-fill'] = [
+  '<div class="dots"><i></i><i></i><i></i><i></i></div>',
+  '',
+  '.dots i { position: relative; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.3px #fff; }',
+  '.dots i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff;',
+  '  opacity: 0; transform: scale(.5); transition: opacity .12s, transform .14s ease-in; }',
+  '.dots i.on::after { opacity: 1; transform: none; transition: none; animation: pop .2s cubic-bezier(.3, 1.6, .55, 1); }',
+  '@keyframes pop { from { transform: scale(.8); opacity: .6; } }',
+  '',
+  'const PIN = "2580", dots = [...row.children];',
+  'let code = "", busy = false;',
+  'const paint = () => dots.forEach((d, i) => d.classList.toggle("on", i < code.length));',
+  '',
+  'function digit(k) {',
+  '  if (busy || code.length >= 4) return;',
+  '  code += k; paint();',
+  '  if (code.length === 4) { busy = true; setTimeout(check, 140); }',
+  '}',
+  'function check() {',
+  '  if (code === PIN) return unlock();',
+  '  shake(-720);                                          // a sideways kick into a ringing spring',
+  '  setTimeout(() => { code = ""; paint(); busy = false; }, 400); // the dots clear as it rings out',
+  '}',
+  '',
+  '// the shake: response .2 s, damping .17, so it rocks a few times and stops',
+  'const k = (2 * Math.PI / .2) ** 2, c = 4 * Math.PI * .17 / .2;',
+  'function shake(v0) {',
+  '  let x = 0, v = v0;',
+  '  (function frame() {',
+  '    for (let i = 0; i < 8; i++) { v += (-k * x - c * v) / 480; x += v / 480; }',
+  '    row.style.transform = `translateX(${x}px)`;',
+  '    if (Math.abs(x) > .05 || Math.abs(v) > 2) requestAnimationFrame(frame); else row.style.transform = "";',
+  '  })();',
+  '}'
+].join('\n');
+
+/* ---------- tapback reaction picker: hold a message, slide to a reaction ---------- */
+demos['tapback-reaction-picker'] = function (st, x) {
+  var TH = 'M4 10.4h3v9.2H4zM8.6 19.6h7.9c.9 0 1.6-.6 1.8-1.4l1.5-5.8c.3-1.1-.6-2.2-1.7-2.2h-4.4l.7-3.5c.2-1.1-.6-2-1.7-2h-.3L8.6 10.3z', F = 'font-family="system-ui, -apple-system, sans-serif" font-weight="800"';
+  var RX = [['Heart', '<path d="M12 20.3s-7.6-4.5-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.7-7.6 10.2-7.6 10.2z"/>'], ['Thumbs up', '<path d="' + TH + '"/>'],
+    ['Thumbs down', '<path transform="rotate(180 12 12)" d="' + TH + '"/>'], ['Ha ha', '<g transform="rotate(-14 12 12)" ' + F + ' font-size="8.6" text-anchor="middle"><text x="12" y="11">HA</text><text x="12" y="19.5">HA</text></g>'],
+    ['Exclamation', '<text x="12" y="18.5" ' + F + ' font-size="17" text-anchor="middle" letter-spacing="-1">!!</text>'], ['Question', '<text x="12" y="19" ' + F + ' font-size="18" text-anchor="middle">?</text>']];
+  st.innerHTML = '<div class="tbk"><div class="tbk-chat"><div class="tbk-msg tbk-me">Are you free tonight?</div>' +
+    '<div class="tbk-msg tbk-them" tabindex="0" role="button" aria-haspopup="true" aria-label="Message: Dinner at 7, my place? Press and hold, or press Enter, to react">Dinner at 7, my place?</div>' +
+    '<div class="tbk-msg tbk-me">Should I bring something?</div></div><div class="tbk-dim" aria-hidden="true"></div><div class="tbk-rx" role="menu" aria-label="Reactions">' +
+    RX.map(function (r) { return '<i role="menuitem" aria-label="' + r[0] + '"><svg viewBox="0 0 24 24">' + r[1] + '</svg></i>'; }).join('') +
+    '</div><span class="tbk-badge" aria-hidden="true"><b></b></span><p class="tbk-hint">Press and hold the gray bubble, then slide to a reaction.</p><span class="iosf" aria-hidden="true"></span><div class="tbk-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, bub = $('.tbk-them', root), bar = $('.tbk-rx', root), dimEl = $('.tbk-dim', root), T = iosLater();
+  var badge = $('.tbk-badge', root), badgeIc = $('b', badge), finger = $('.iosf', root), sr = $('.tbk-sr', root);
+  x.dragArea(bub); // a swipe that starts on the message scrolls the page until the tile is tapped; a still long-press works at once
+  var items = [].slice.call(bar.querySelectorAll('i')).map(function (el, i) {
+    return { el: el, i: i, s: iosSp(.34, .62, 0), m: iosSp(.18, .8, 1), cx: 0, cy: 0 }; // s: pops in (bouncy), m: grows under the finger (interactive)
+  });
+  var bs = iosSp(.32, .6, 1);  // bubble scale: sinks while held, springs past 1 when the menu opens
+  var dim = iosSp(.3, 1, 0), op = iosSp(.34, .7, 0);
+  var bx = iosSp(.42, .7, 0), by = iosSp(.42, .7, 0), bsc = iosSp(.36, .55, 0); // the pick flies to its corner and lands with a bounce
+  var state = 'idle', simT = 0, openT = 0, holdT = 0, cur = -1, ptr = null, moved = 0, startPt = null, barX = 0, barY = 0;
+  function rel(cx, cy) { var r = root.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; }
+  function geom() {
+    var r = root.getBoundingClientRect(), b = bub.getBoundingClientRect(), bl = b.left - r.left, bt = b.top - r.top;
+    barX = Math.max(8, Math.min(bl - 4, r.width - bar.offsetWidth - 8)); barY = bt - bar.offsetHeight - 8;
+    bar.style.left = barX + 'px'; bar.style.top = barY + 'px';
+    items.forEach(function (it) { it.cx = barX + it.el.offsetLeft + it.el.offsetWidth / 2; it.cy = barY + it.el.offsetTop + it.el.offsetHeight / 2; });
+    return { x: bl + b.width - 6, y: bt - 4 }; // the badge corner: top right of the bubble
+  }
+  function open() {
+    if (state === 'open' || state === 'menu') return;
+    state = 'open'; openT = simT; moved = 0; geom();
+    bs.t = 1; bs.v += RM ? 0 : 1.2; // a little pop as the menu appears
+    dim.t = 1; op.t = 1;
+    items.forEach(function (it) { it.el.classList.toggle('tbk-sel', it.i === cur); it.el.classList.remove('tbk-hot'); it.m.t = 1; });
+    bar.style.visibility = 'visible'; sr.textContent = 'Reactions open'; kick();
+  }
+  function close() {
+    state = 'idle'; dim.t = 0; op.t = 0; bs.t = 1;
+    items.forEach(function (it) { it.s.t = 0; it.m.t = 1; it.el.classList.remove('tbk-hot'); });
+    kick();
+  }
+  function pick(i) {
+    var it = items[i];
+    if (i === cur) { cur = -1; bsc.t = 0; sr.textContent = 'Reaction removed'; }
+    else {
+      var corner = geom();
+      cur = i; badgeIc.innerHTML = it.el.innerHTML;
+      bx.x = it.cx; by.x = it.cy; bx.v = by.v = 0; // it starts where the reaction sits in the menu, at its grown size
+      bsc.x = Math.max(.6, it.s.x * it.m.x) * 1.2; bsc.v = 0;
+      bx.t = corner.x; by.t = corner.y; bsc.t = 1;
+      sr.textContent = 'Reacted with ' + RX[i][0];
+    }
+    close();
+  }
+  function hover(p) { // the reaction nearest the finger grows, with a falloff to its neighbours
+    var gated = p.y > barY - 46 && p.y < barY + bar.offsetHeight + 40, best = -1, bd = 1e9;
+    items.forEach(function (it) {
+      var dx = p.x - it.cx, f = gated ? Math.max(0, 1 - Math.abs(dx) / 50) : 0;
+      it.m.t = 1 + .6 * f * f;
+      if (gated && Math.abs(dx) < bd) { bd = Math.abs(dx); best = it.i; }
+    });
+    if (bd > 21 || p.y > barY + bar.offsetHeight + 6) best = -1; // only a finger on the bar (or above it) picks; on the bubble it just previews
+    items.forEach(function (it) { it.el.classList.toggle('tbk-hot', it.i === best); });
+    return best;
+  }
+  function tick(dt) {
+    simT += dt;
+    if (state === 'press' && simT - holdT > .42) open(); // the long-press threshold, close to iOS haptic touch
+    if (state === 'open' || state === 'menu') items.forEach(function (it) { if (simT - openT > it.i * .028) it.s.t = 1; }); // staggered pop-in
+    iosStep(bs, dt); iosStep(dim, dt); iosStep(op, dt); iosStep(bx, dt); iosStep(by, dt); iosStep(bsc, dt);
+    items.forEach(function (it) { iosStep(it.s, dt); iosStep(it.m, dt); });
+  }
+  function busy() {
+    if (state === 'press' || ptr !== null) return true;
+    if (!iosStill(bs, .001) || !iosStill(dim, .002) || !iosStill(op, .002) || !iosStill(bx, .05) || !iosStill(by, .05) || !iosStill(bsc, .002)) return true;
+    return items.some(function (it) { return !iosStill(it.s, .002) || !iosStill(it.m, .002); });
+  }
+  function render() {
+    bub.style.transform = 'scale(' + bs.x.toFixed(4) + ')';
+    dimEl.style.opacity = Math.max(0, Math.min(1, dim.x)).toFixed(3);
+    var o = Math.max(0, op.x);
+    bar.style.opacity = Math.min(1, o * 1.8).toFixed(3);
+    bar.style.transform = 'scale(' + (.3 + .7 * o).toFixed(4) + ')';
+    if (state === 'idle' && o < .01) bar.style.visibility = 'hidden';
+    items.forEach(function (it) {
+      var sc = Math.max(0, it.s.x) * it.m.x, lift = (it.m.x - 1) * 16;
+      it.el.style.transform = 'translate3d(0,' + (-lift).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
+      it.el.style.zIndex = it.m.x > 1.05 ? 2 : 1;
+    });
+    var bk = Math.max(0, bsc.x);
+    badge.style.opacity = bk > .01 ? 1 : 0;
+    badge.style.transform = 'translate3d(' + bx.x.toFixed(2) + 'px,' + by.x.toFixed(2) + 'px,0) scale(' + bk.toFixed(4) + ')';
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  /* one gesture, shared by the pointer and the ghost finger: press, hold, slide, release */
+  function pDown(p) {
+    if (state === 'menu') { // the menu is already open: a tap picks or dismisses
+      var hit = -1; items.forEach(function (it) { if (Math.hypot(p.x - it.cx, p.y - it.cy) < 22) hit = it.i; });
+      if (hit >= 0) pick(hit); else close();
+      return false;
+    }
+    state = 'press'; holdT = simT; startPt = p; bs.t = .96; kick();
+    return true;
+  }
+  function pMove(p) {
+    if (state === 'press' && Math.hypot(p.x - startPt.x, p.y - startPt.y) > 10) { state = 'idle'; bs.t = 1; kick(); return; } // moved too soon: not a long press
+    if (state === 'open') { moved = Math.max(moved, Math.hypot(p.x - startPt.x, p.y - startPt.y)); hover(p); }
+  }
+  function pUp(p) {
+    if (state === 'press') { state = 'idle'; bs.t = 1; kick(); return; }
+    if (state !== 'open') return;
+    var h = hover(p);
+    if (h >= 0) pick(h);
+    else if (moved < 12) { state = 'menu'; items.forEach(function (it) { it.m.t = 1; it.el.classList.remove('tbk-hot'); }); } // lifted in place: the menu stays for a tap
+    else close();
+  }
+  var idleUntil = 0;
+  function user() { stopAuto(); idleUntil = Date.now() + 6000; arm(6500); }
+  x.on(root, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var onBub = e.target.closest('.tbk-them');
+    if (state !== 'menu' && !onBub) return;
+    user();
+    if (pDown(rel(e.clientX, e.clientY)) && onBub) { ptr = e.pointerId; try { bub.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  x.on(bub, 'pointermove', function (e) { if (ptr === e.pointerId) pMove(rel(e.clientX, e.clientY)); });
+  x.on(bub, 'pointerup', function (e) { if (ptr !== e.pointerId) return; ptr = null; pUp(rel(e.clientX, e.clientY)); idleUntil = Date.now() + 6000; arm(6500); kick(); });
+  x.on(root, 'pointermove', function (e) { if (state === 'menu' && e.pointerType === 'mouse') { hover(rel(e.clientX, e.clientY)); kick(); } }); // the bar still magnifies under a mouse
+  x.on(bub, 'pointercancel', function (e) { if (ptr === e.pointerId) { ptr = null; if (state === 'press') { state = 'idle'; bs.t = 1; } else if (state === 'open') close(); kick(); } });
+  x.on(root, 'contextmenu', function (e) { e.preventDefault(); });
+  function esc(e) { if (e.key === 'Escape' && state !== 'idle') { e.preventDefault(); e.stopPropagation(); close(); bub.focus({ preventScroll: true }); return true; } } // Esc closes the menu, not the dialog
+  x.on(bub, 'keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); open(); state = 'menu'; items[cur >= 0 ? cur : 0].el.focus({ preventScroll: true }); }
+    else esc(e);
+  });
+  items.forEach(function (it) {
+    it.el.tabIndex = -1;
+    x.on(it.el, 'keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(it.i); bub.focus({ preventScroll: true }); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); items[(it.i + (e.key === 'ArrowRight' ? 1 : 5)) % 6].el.focus({ preventScroll: true }); }
+      else esc(e);
+    });
+  });
+  /* idle: a ghost finger long-presses the bubble, slides across the reactions and lets go on one */
+  var auto = null, autoT = 0, turn = 0;
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || ptr !== null || state === 'press' || state === 'open') { arm(Math.max(500, left)); return; }
+    if (state === 'menu') { close(); arm(900); return; } // a menu left open: put it away, then play again
+    var target = [0, 3, 3, 1][turn++ % 4]; // heart, ha ha, ha ha again (removes it), thumbs up
+    var r = root.getBoundingClientRect(), b = bub.getBoundingClientRect();
+    var p0 = { x: b.left - r.left + b.width * .45, y: b.top - r.top + b.height * .55 };
+    auto = {};
+    finger.style.left = p0.x + 'px'; finger.style.top = p0.y + 'px'; finger.classList.add('on');
+    function glide(from, to, ms, done) {
+      var t0 = performance.now();
+      (function go() {
+        if (!auto) return;
+        var k = Math.min(1, (performance.now() - t0) / ms), q = ease(k), p = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q };
+        finger.style.left = p.x + 'px'; finger.style.top = p.y + 'px'; pMove(p);
+        if (k < 1) auto.raf = requestAnimationFrame(go); else done(p);
+      })();
+    }
+    auto.t = T.set(function () {
+      if (!auto) return;
+      pDown(p0);
+      auto.t = T.set(function () {
+        if (!auto) return;
+        var far = items[Math.min(items.length - 1, target + 2)], it = items[target];
+        glide(p0, { x: far.cx, y: far.cy + 4 }, 520, function (p1) {
+          auto.t = T.set(function () {
+            if (!auto) return;
+            glide(p1, { x: it.cx, y: it.cy + 4 }, 380, function (p2) {
+              auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); pUp(p2); auto = null; kick(); arm(3000); }, 240);
+            });
+          }, 120);
+        });
+      }, 620);
+    }, 300);
+  }
+  function stopAuto() {
+    if (auto) {
+      cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null;
+      if (state === 'press') { state = 'idle'; bs.t = 1; } else if (state === 'open') close();
+      kick();
+    }
+    finger.classList.remove('on');
+    T.clear(autoT); autoT = 0;
+  }
+  geom(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { var c = geom(); if (cur >= 0) { bx.x = bx.t = c.x; by.x = by.t = c.y; } render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['tapback-reaction-picker'] = [
+  '<div class="bubble" tabindex="0" role="button" aria-haspopup="true">Dinner at 7?</div>',
+  '<div class="bar" role="menu"><i role="menuitem" aria-label="Heart">...</i> ...</div>',
+  '',
+  '// Apple-style springs (response, damping ratio), stepped at a fixed rate in one rAF loop',
+  'const sp = (resp, zeta, x) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * zeta / resp, x, v: 0, t: x });',
+  'const items = [...bar.children].map(el => ({ el, pop: sp(.34, .62, 0), grow: sp(.18, .8, 1) }));',
+  'let holdT = 0, opened = false;',
+  '',
+  'bubble.addEventListener("pointerdown", e => {',
+  '  bubble.setPointerCapture(e.pointerId);',
+  '  holdT = setTimeout(() => {                         // held 420 ms: the bar opens',
+  '    opened = true;',
+  '    items.forEach((it, i) => setTimeout(() => it.pop.t = 1, i * 28)); // staggered spring pop-in',
+  '  }, 420);',
+  '});',
+  'bubble.addEventListener("pointermove", e => {      // the reaction under the finger grows, neighbours less',
+  '  if (!opened) return;',
+  '  items.forEach(it => {',
+  '    const r = it.el.getBoundingClientRect(), f = Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / 50);',
+  '    it.grow.t = 1 + .6 * f * f;',
+  '  });',
+  '});',
+  'bubble.addEventListener("pointerup", () => {',
+  '  clearTimeout(holdT);',
+  '  const pick = items.reduce((a, b) => b.grow.x > a.grow.x ? b : a);',
+  '  if (opened && pick.grow.x > 1.3) flyToCorner(pick); // a spring with a bounce carries it to the badge',
+  '  items.forEach(it => { it.pop.t = 0; it.grow.t = 1; }); opened = false;',
+  '});',
+  '',
+  'function frame() {',
+  '  for (const it of items) {',
+  '    for (const s of [it.pop, it.grow]) for (let i = 0; i < 8; i++) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) / 480; s.x += s.v / 480; }',
+  '    it.el.style.transform = `translateY(${-(it.grow.x - 1) * 16}px) scale(${Math.max(0, it.pop.x) * it.grow.x})`;',
+  '  }',
+  '  requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- index scrubber bubble: the A to Z strip with a letter bubble ---------- */
+demos['index-scrubber-bubble'] = function (st, x) {
+  st.innerHTML = '<div class="ixs"><div class="ixs-head"><b>Contacts</b><span>Slide along A to Z</span></div><div class="ixs-list"></div>' +
+    '<div class="ixs-strip" role="slider" aria-label="Section index" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" aria-valuetext="A" tabindex="0"></div>' +
+    '<div class="ixs-bubble" aria-hidden="true"><span></span></div><i class="ixs-fin" aria-hidden="true"></i></div>';
+  var root = st.firstChild, list = $('.ixs-list', root), strip = $('.ixs-strip', root), bubble = $('.ixs-bubble', root), bl = $('span', bubble), finger = $('.ixs-fin', root), T = iosLater();
+  var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  var people = 'Ada Lovelace,Alan Kay,Anita Borg,Barbara Liskov,Bjarne Stroustrup,Charles Babbage,Claude Shannon,Dennis Ritchie,Donald Knuth,Edsger Dijkstra,Evelyn Berezin,Frances Allen,Fred Brooks,Grace Hopper,Guido van Rossum,Hedy Lamarr,Ivan Sutherland,Jean Sammet,John McCarthy,Ken Thompson,Katherine Johnson,Linus Torvalds,Lynn Conway,Margaret Hamilton,Mary Kenneth Keller,Niklaus Wirth,Olga Ladyzhenskaya,Peter Naur,Radia Perlman,Richard Hamming,Shafi Goldwasser,Sophie Wilson,Tim Berners-Lee,Tony Hoare,Vint Cerf,Whitfield Diffie,Yukihiro Matsumoto,Zhores Alferov'.split(',');
+  var secs = {}, html = '';
+  people.forEach(function (n) { (secs[n[0]] = secs[n[0]] || []).push(n); });
+  AZ.forEach(function (L) {
+    if (!secs[L]) return;
+    html += '<div class="ixs-sec" data-l="' + L + '"><h4>' + L + '</h4>' + secs[L].map(function (n) { var i = n.indexOf(' '); return '<p>' + n.slice(0, i) + ' <b>' + n.slice(i + 1) + '</b></p>'; }).join('') + '</div>';
+  });
+  list.innerHTML = html;
+  strip.innerHTML = AZ.map(function (L) { return '<i>' + L + '</i>'; }).join('');
+  x.dragArea(strip);
+  var letters = strip.querySelectorAll('i'), secEls = {};
+  [].forEach.call(list.querySelectorAll('.ixs-sec'), function (s) { secEls[s.getAttribute('data-l')] = s; });
+  function sectionFor(i) { // a letter with no contacts goes to the next section that exists, like iOS
+    for (var j = i; j < 26; j++) if (secEls[AZ[j]]) return secEls[AZ[j]];
+    for (j = i; j >= 0; j--) if (secEls[AZ[j]]) return secEls[AZ[j]];
+    return null;
+  }
+  /* springs: Apple-style response and damping ratio, fixed 240 Hz steps, drawn between steps */
+  function spr(resp, zeta) { var w = 2 * Math.PI / resp; return { k: w * w, c: 2 * zeta * w }; }
+  var MAG = spr(.28, .86), POP = spr(.3, .62), BUMP = spr(.16, .5), FOL = spr(.12, 1);
+  var m = { x: 0, v: 0, t: 0, p: 0 }, bs = { x: 0, v: 0, t: 0, p: 0 }, bu = { x: 0, v: 0, t: 0, p: 0 }, fy = { x: 0, v: 0, t: 0, p: 0 };
+  var active = -1, down = false, DT = 1 / 240, acc = 0, last = 0, raf = 0, visible = true, lastUser = -1e9, keyT = 0;
+  function stepS(s, sp) { s.p = s.x; s.v += (sp.k * (s.t - s.x) - sp.c * s.v) * DT; s.x += s.v * DT; }
+  function lerp(s, a) { return s.p + (s.x - s.p) * a; }
+  function geo() { var h = strip.offsetHeight; return { top: strip.offsetTop, h: h, row: h / 26 }; }
+  function draw(a) {
+    var mag = lerp(m, a), sc = lerp(bs, a), bump = lerp(bu, a), pos = lerp(fy, a), g = geo();
+    for (var i = 0; i < 26; i++) { // the letters near the finger swell and lean out, falling off with distance
+      var d = Math.abs(i - pos), w = Math.max(0, 1 - d / 2.6), s = 1 + .75 * w * w * mag;
+      letters[i].style.transform = s > 1.001 ? 'translateX(' + (-(s - 1) * 13).toFixed(2) + 'px) scale(' + s.toFixed(3) + ')' : '';
+    }
+    var y = g.top + (pos + .5) * g.row, half = 31;
+    y = Math.max(half + 2, Math.min(root.clientHeight - half - 2, y)); // the bubble never clips at A or Z
+    bubble.style.top = y.toFixed(2) + 'px';
+    bubble.style.opacity = Math.max(0, Math.min(1, sc * 1.6 - .4)).toFixed(3);
+    bubble.style.transform = 'scale(' + (Math.max(0, .6 + .4 * sc) * (1 + bump)).toFixed(4) + ')';
+  }
+  function tick(ts) {
+    raf = 0;
+    acc += last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts;
+    while (acc >= DT) { acc -= DT; stepS(m, MAG); stepS(bs, POP); stepS(bu, BUMP); stepS(fy, FOL); }
+    draw(acc / DT);
+    var calm = [m, bs, bu, fy].every(function (s) { return Math.abs(s.x - s.t) < .0008 && Math.abs(s.v) < .004; });
+    if (calm && !down) { [m, bs, bu, fy].forEach(function (s) { s.x = s.p = s.t; s.v = 0; }); draw(1); last = 0; acc = 0; return; }
+    if (visible) raf = requestAnimationFrame(tick); else { last = 0; acc = 0; }
+  }
+  function run() { if (!raf && visible) { last = 0; acc = 0; raf = requestAnimationFrame(tick); } }
+  function setActive(i) {
+    if (i === active) return;
+    if (active >= 0) letters[active].classList.remove('ixs-on');
+    active = i; letters[i].classList.add('ixs-on');
+    bl.textContent = AZ[i];
+    strip.setAttribute('aria-valuenow', i); strip.setAttribute('aria-valuetext', AZ[i]);
+    var s = sectionFor(i);
+    if (s) list.scrollTop = s.offsetTop; // it jumps straight there, as the iOS index does
+    if (!RM) bu.v += 1.6;                // a small bump on every new letter
+  }
+  function at(ly) {
+    var g = geo(), f = Math.max(0, Math.min(25, (ly - g.top) / g.row - .5));
+    fy.t = f; if (RM) fy.x = fy.p = f;
+    setActive(Math.round(f));
+  }
+  function begin(ly) {
+    down = true; m.t = 1; bs.t = 1;
+    var g = geo(); fy.x = fy.p = fy.t = Math.max(0, Math.min(25, (ly - g.top) / g.row - .5)); fy.v = 0;
+    at(ly);
+    if (RM) { m.x = m.p = 1; bs.x = bs.p = 1; draw(1); return; }
+    run();
+  }
+  function end() {
+    if (!down) return;
+    down = false; m.t = 0; bs.t = 0;
+    if (active >= 0) letters[active].classList.remove('ixs-on');
+    active = -1;
+    if (RM) { m.x = m.p = 0; bs.x = bs.p = 0; draw(1); return; }
+    run();
+  }
+  function localY(e) { var r = root.getBoundingClientRect(), s = r.height / root.offsetHeight || 1; return (e.clientY - r.top) / s; }
+  var pid = null;
+  x.on(strip, 'pointerdown', function (e) {
+    if (e.button) return;
+    stopAuto(); lastUser = performance.now(); pid = e.pointerId;
+    try { strip.setPointerCapture(e.pointerId); } catch (err) {}
+    begin(localY(e));
+  });
+  x.on(strip, 'pointermove', function (e) { if (e.pointerId === pid && down) { at(localY(e)); run(); } });
+  function up(e) { if (e.pointerId !== pid) return; pid = null; lastUser = performance.now(); end(); }
+  x.on(strip, 'pointerup', up);
+  x.on(strip, 'pointercancel', up);
+  x.on(strip, 'keydown', function (e) {
+    var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : e.key === 'Home' ? -26 : e.key === 'End' ? 26 : 0;
+    if (!d) return;
+    e.preventDefault(); stopAuto(); lastUser = performance.now();
+    var i = Math.max(0, Math.min(25, (active < 0 ? 0 : active) + d)), g = geo();
+    if (!down) begin(g.top + (i + .5) * g.row); else at(g.top + (i + .5) * g.row);
+    run();
+    T.clear(keyT); keyT = T.set(end, 700);
+  });
+  x.on(strip, 'blur', end);
+  x.on(list, 'pointerdown', function () { stopAuto(); lastUser = performance.now(); });
+  /* idle: a ghost finger scrubs the strip through the same begin, at and end */
+  var autoRaf = 0, autoBusy = false;
+  function stopAuto() { if (autoRaf) cancelAnimationFrame(autoRaf); autoRaf = 0; finger.classList.remove('ixs-on'); if (autoBusy) { autoBusy = false; if (pid === null) end(); } }
+  function autoRun() {
+    autoBusy = true;
+    if (RM) { // reduced motion: a few jumps, no gliding finger
+      var gg = geo(), yy = function (i) { return gg.top + (i + .5) * gg.row; };
+      begin(yy(0));
+      [[700, 18], [1400, 7]].forEach(function (s) { T.set(function () { if (autoBusy) { at(yy(s[1])); draw(1); } }, s[0]); });
+      T.set(function () { if (autoBusy) { end(); autoBusy = false; } }, 2100);
+      return;
+    }
+    var g = geo(), keys = [[0, 0], [620, 18.2], [980, 18], [1500, 7], [1800, 7]], t0 = 0;
+    function yAt(i) { return g.top + (i + .5) * g.row; }
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    finger.style.top = yAt(0) + 'px'; finger.classList.add('ixs-on');
+    T.set(function () {
+      if (!autoBusy) return;
+      begin(yAt(0));
+      (function fr(ts) {
+        if (!autoBusy) return;
+        if (!t0) t0 = ts;
+        var t = ts - t0, i = 1;
+        while (i < keys.length - 1 && t > keys[i][0]) i++;
+        var a = keys[i - 1], b = keys[i], u = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))), y = yAt(a[1] + (b[1] - a[1]) * ease(u));
+        finger.style.top = y.toFixed(2) + 'px';
+        at(y); run();
+        if (t < keys[keys.length - 1][0]) autoRaf = requestAnimationFrame(fr);
+        else {
+          autoRaf = 0; end(); finger.classList.remove('ixs-on'); autoBusy = false;
+          T.set(function () { if (!down && performance.now() - lastUser > 5000) list.scrollTo({ top: 0, behavior: 'smooth' }); }, 900); // back to the top for the next round
+        }
+      })(performance.now());
+    }, 250);
+  }
+  x.timer(function () {
+    if (autoBusy || down || !visible || document.hidden || performance.now() - lastUser < 5000) return;
+    autoRun();
+  }, 4800);
+  n28Vis(st, x, function (on) {
+    visible = on;
+    if (!on) { if (raf) { cancelAnimationFrame(raf); raf = 0; } stopAuto(); } else run();
+  });
+  draw(1);
+  T.set(function () { if (!autoBusy && visible && performance.now() - lastUser > 5000) autoRun(); }, 700);
+  x.offs.push(function () { visible = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['index-scrubber-bubble'] = [
+  '<div class="list">...sections with an h4 each...</div>',
+  '<div class="strip" role="slider" aria-label="Section index"><i>A</i><i>B</i> ... <i>Z</i></div>',
+  '<div class="bubble"><span></span></div>',
+  '',
+  '.strip { position: absolute; right: 0; top: 10px; bottom: 8px; width: 26px; display: flex; flex-direction: column; touch-action: none; }',
+  '.strip i { flex: 1; display: grid; place-items: center; font: 700 9px system-ui; color: #0a84ff; transform-origin: 100% 50%; }',
+  '.bubble { position: absolute; right: 50px; width: 58px; height: 58px; margin-top: -29px; border-radius: 50%;',
+  '  display: grid; place-items: center; background: rgb(48 48 54 / .92); opacity: 0; transform: scale(.6); }',
+  '',
+  'const AZ = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], letters = strip.children;',
+  'let active = -1;',
+  '',
+  'function scrub(clientY) {',
+  '  const r = strip.getBoundingClientRect(), row = r.height / 26;',
+  '  const f = Math.max(0, Math.min(25, (clientY - r.top) / row - .5)); // a smooth index for the magnifier',
+  '  for (let i = 0; i < 26; i++) {                         // letters swell near the finger, less with distance',
+  '    const w = Math.max(0, 1 - Math.abs(i - f) / 2.6), s = 1 + .75 * w * w;',
+  '    letters[i].style.transform = `translateX(${-(s - 1) * 13}px) scale(${s})`;',
+  '  }',
+  '  bubble.style.top = strip.offsetTop + (f + .5) * row + "px";',
+  '  const i = Math.round(f);',
+  '  if (i !== active) {                                    // a new letter: jump the list, bump the bubble',
+  '    active = i; bubble.firstChild.textContent = AZ[i];',
+  '    const sec = list.querySelector(`[data-l="${AZ[i]}"]`); // (iOS takes the next letter that has a section)',
+  '    if (sec) list.scrollTop = sec.offsetTop;',
+  '    bubble.animate([{ scale: 1.12 }, { scale: 1 }], { duration: 160 });',
+  '  }',
+  '}',
+  'strip.addEventListener("pointerdown", e => { strip.setPointerCapture(e.pointerId); bubble.style.opacity = 1; bubble.style.transform = "none"; scrub(e.clientY); });',
+  'strip.addEventListener("pointermove", e => { if (strip.hasPointerCapture(e.pointerId)) scrub(e.clientY); });',
+  'strip.addEventListener("pointerup", () => { bubble.style.opacity = 0; [...letters].forEach(l => l.style.transform = ""); active = -1; });'
+].join('\n');
+
+/* ---------- key magnifier bubble: the on-screen keyboard key pop-up ---------- */
+demos['key-magnifier-bubble'] = function (st, x) {
+  st.innerHTML = '<div class="kmb"><div class="kmb-field" aria-hidden="true"><span class="kmb-text"></span><i class="kmb-caret"></i><span class="kmb-ph">Tap or slide across the keys</span></div>' +
+    '<div class="kmb-kb" role="group" aria-label="On-screen keyboard. Type on your keyboard or press the keys" tabindex="0"><div class="kmb-row"></div><div class="kmb-row"></div><div class="kmb-row"></div><div class="kmb-row kmb-r4"></div>' +
+    '<div class="kmb-pop" aria-hidden="true"><svg class="kmb-pop-s"><path/></svg><span class="kmb-pop-c"></span></div></div><span class="kmb-live" role="status" aria-live="polite"></span></div>';
+  var root = st.firstChild, kb = $('.kmb-kb', root), rows = kb.querySelectorAll('.kmb-row'), pop = $('.kmb-pop', root), T = iosLater();
+  var popPath = $('path', pop), popSvg = $('svg', pop), popC = $('.kmb-pop-c', pop), textEl = $('.kmb-text', root), live = $('.kmb-live', root);
+  var DEL = '<svg viewBox="0 0 24 24"><path d="M8.5 5.5H20a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H8.5L2.5 12z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg>';
+  var SHIFT = '<svg viewBox="0 0 24 24"><path d="M12 3.5l8 8.5h-4.5v7.5h-7V12H4z"/></svg>';
+  var keys = [];
+  ['qwertyuiop', 'asdfghjkl', '#zxcvbnm<', ', .'].forEach(function (r, i) {
+    r.split('').forEach(function (ch) {
+      var k = document.createElement('div'), o = { el: k, ch: ch, row: i };
+      k.className = 'kmb-k';
+      if (ch === '#') { k.className += ' kmb-sp kmb-shift'; k.innerHTML = SHIFT; o.kind = 'shift'; }
+      else if (ch === '<') { k.className += ' kmb-sp kmb-del'; k.innerHTML = DEL; o.kind = 'del'; }
+      else if (ch === ' ') { k.className += ' kmb-space'; k.textContent = 'space'; o.kind = 'space'; }
+      else { k.textContent = ch; o.kind = 'char'; }
+      rows[i].appendChild(k); keys.push(o);
+    });
+  });
+  x.dragArea(kb); // a finger slides across the keys; before the tile is tapped a swipe still scrolls the page
+  var shiftKey = $('.kmb-shift', kb), shift = false, text = '', cur = null, hideT = 0, lastUser = -1e9, visible = true;
+  function setText(t) { text = t; textEl.textContent = t; root.classList.toggle('kmb-has', t.length > 0); }
+  function setShift(on) {
+    shift = on; shiftKey.classList.toggle('kmb-on', on);
+    keys.forEach(function (o) { if (o.kind === 'char' && /[a-z]/.test(o.ch)) o.el.textContent = on ? o.ch.toUpperCase() : o.ch; });
+  }
+  function sizeKeys() { kb.style.setProperty('--kw', Math.max(18, (kb.clientWidth - 6 - 9 * 5) / 10).toFixed(2) + 'px'); }
+  /* an Apple-style spring (response, damping ratio) turned into a CSS linear() easing, so the pop is a real spring curve */
+  function springEase(resp, zeta) {
+    var w = 2 * Math.PI / resp, k = w * w, c = 2 * zeta * w, p = 0, v = 0, dt = 1 / 600, pts = [], t = 0, dur = 0;
+    for (var i = 0; i < 600; i++) {
+      if (i % 6 === 0) pts.push(p);
+      v += (k * (1 - p) - c * v) * dt; p += v * dt; t += dt;
+      if (Math.abs(1 - p) < .002 && Math.abs(v) < .05) { dur = t; break; }
+    }
+    pts.push(1);
+    var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+    return { ease: ok ? 'linear(' + pts.map(function (q) { return q.toFixed(4); }).join(', ') + ')' : 'cubic-bezier(.3, 1.4, .5, 1)', ms: Math.round((dur || 1) * 1000) };
+  }
+  var POP = springEase(.2, .62), popAnim = null; // snappy with a small overshoot, about as long as one key press
+  /* the bubble: the key itself plus a wider rounded head above it, joined by an S-curve neck, like iOS */
+  function showPop(o, fresh) {
+    T.clear(hideT);
+    var kr = o.el, kw = kr.offsetWidth, kh = kr.offsetHeight, kx = kr.offsetLeft, ky = kr.offsetTop;
+    var e = Math.round(Math.min(14, kw * .36 + 2)), W = kw + 2 * e, Tp = Math.round(kh * 1.18), n = Math.round(kh * .42), H = Tp + n + kh;
+    var left = Math.max(2, Math.min(kb.clientWidth - 2 - W, kx - e)); // at the edges the head shifts inward
+    var eL = kx - left, r = 8, rb = 5, x2 = eL + kw;
+    var d = 'M' + (eL + rb) + ' ' + H + 'H' + (x2 - rb) + 'Q' + x2 + ' ' + H + ' ' + x2 + ' ' + (H - rb) + 'V' + (Tp + n) +
+      'C' + x2 + ' ' + (Tp + n * .45) + ' ' + W + ' ' + (Tp + n * .55) + ' ' + W + ' ' + Tp + 'V' + r + 'Q' + W + ' 0 ' + (W - r) + ' 0' +
+      'H' + r + 'Q0 0 0 ' + r + 'V' + Tp + 'C0 ' + (Tp + n * .55) + ' ' + eL + ' ' + (Tp + n * .45) + ' ' + eL + ' ' + (Tp + n) +
+      'V' + (H - rb) + 'Q' + eL + ' ' + H + ' ' + (eL + rb) + ' ' + H + 'Z';
+    popSvg.setAttribute('width', W); popSvg.setAttribute('height', H); popSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    popPath.setAttribute('d', d);
+    pop.style.width = W + 'px'; pop.style.height = H + 'px';
+    pop.style.left = left + 'px'; pop.style.top = (ky + kh - H) + 'px';
+    pop.style.transformOrigin = (eL + kw / 2) + 'px ' + H + 'px';
+    popC.style.width = W + 'px'; popC.style.height = (Tp + 2) + 'px';
+    popC.textContent = shift ? o.ch.toUpperCase() : o.ch;
+    pop.classList.add('kmb-on');
+    if (popAnim) popAnim.cancel();
+    popAnim = null;
+    if (!RM && pop.animate) popAnim = pop.animate([{ transform: 'scale(' + (fresh ? .6 : .9) + ')' }, { transform: 'scale(1)' }], { duration: POP.ms, easing: POP.ease });
+  }
+  function hidePop() {
+    T.clear(hideT);
+    hideT = T.set(function () { // it stays about 150 ms after the release
+      if (popAnim) popAnim.cancel();
+      popAnim = null;
+      if (!RM && pop.animate) {
+        popAnim = pop.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 90, easing: 'cubic-bezier(.4, 0, 1, 1)' });
+        popAnim.onfinish = function () { pop.classList.remove('kmb-on'); popAnim = null; };
+      } else pop.classList.remove('kmb-on');
+    }, 150);
+  }
+  function hover(o) {
+    if (o === cur) return;
+    var was = cur;
+    if (cur) cur.el.classList.remove('kmb-down');
+    cur = o;
+    if (!o) { hidePop(); return; }
+    o.el.classList.add('kmb-down');
+    if (o.kind === 'char') showPop(o, !was || was.kind !== 'char' || !pop.classList.contains('kmb-on'));
+    else hidePop();
+  }
+  function commit() {
+    var o = cur;
+    hover(null);
+    if (!o) return;
+    if (o.kind === 'char') { setText(text + (shift ? o.ch.toUpperCase() : o.ch)); if (shift) setShift(false); }
+    else if (o.kind === 'space') setText(text + ' ');
+    else if (o.kind === 'del') setText(text.slice(0, -1));
+    else if (o.kind === 'shift') setShift(!shift);
+    if (text.length > 40) setText(text.slice(-40));
+    live.textContent = o.kind === 'char' ? text.slice(-1) : o.kind;
+  }
+  function keyAt(cx, cy) { // the nearest key; far above the keyboard means no key (lift there to cancel)
+    var r = kb.getBoundingClientRect(), s = r.width / kb.offsetWidth || 1, px = (cx - r.left) / s, py = (cy - r.top) / s;
+    if (py < -40 || py > kb.offsetHeight + 30 || px < -30 || px > kb.offsetWidth + 30) return null;
+    var best = null, bd = 1e9;
+    keys.forEach(function (o) {
+      var el = o.el, kx = el.offsetLeft, ky = el.offsetTop;
+      var dx = Math.max(kx - px, 0, px - (kx + el.offsetWidth)), dy = Math.max(ky - py, 0, py - (ky + el.offsetHeight)), d = dx * dx + dy * dy * 1.6;
+      if (d < bd) { bd = d; best = o; }
+    });
+    return best;
+  }
+  var dragId = null;
+  x.on(kb, 'pointerdown', function (e) {
+    if (e.button) return;
+    stopAuto(); lastUser = performance.now(); dragId = e.pointerId;
+    try { kb.setPointerCapture(e.pointerId); } catch (err) {}
+    hover(keyAt(e.clientX, e.clientY));
+  });
+  x.on(kb, 'pointermove', function (e) { if (e.pointerId === dragId) hover(keyAt(e.clientX, e.clientY)); });
+  x.on(kb, 'pointerup', function (e) { if (e.pointerId !== dragId) return; dragId = null; lastUser = performance.now(); commit(); });
+  x.on(kb, 'pointercancel', function () { dragId = null; hover(null); });
+  /* a real keyboard drives the same press and release while the on-screen one has focus */
+  var held = {};
+  function findKey(ev) {
+    var kind = ev.key === 'Backspace' ? 'del' : ev.key === ' ' ? 'space' : ev.key === 'Shift' ? 'shift' : '', c = ev.key.length === 1 ? ev.key.toLowerCase() : '';
+    for (var i = 0; i < keys.length; i++) if (kind ? keys[i].kind === kind : keys[i].kind === 'char' && keys[i].ch === c) return keys[i];
+    return null;
+  }
+  x.on(kb, 'keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var o = findKey(e);
+    if (!o) { if (e.key.length === 1) e.preventDefault(); return; } // every typed character stays here: the page uses digits, /, J, K, C and D as shortcuts
+    e.preventDefault(); stopAuto(); lastUser = performance.now();
+    if (e.repeat) return;
+    held[e.key.toLowerCase()] = o;
+    if (e.key.length === 1 && e.key !== e.key.toLowerCase() && !shift) setShift(true);
+    if (cur && cur !== o) commit();
+    hover(o);
+  });
+  x.on(kb, 'keyup', function (e) { var o = held[e.key.toLowerCase()]; delete held[e.key.toLowerCase()]; if (o && cur === o) commit(); });
+  x.on(kb, 'blur', function () { if (cur) hover(null); });
+  /* idle: a ghost thumb types a word through the same hover and commit, then deletes it */
+  var words = ['hello', 'hi there', 'nice', 'ok cool'], wi = 0, autoQ = [], autoT = 0, autoOn = false;
+  function stopAuto() { autoOn = false; T.clear(autoT); autoQ = []; if (cur && dragId === null) hover(null); }
+  function plan() {
+    var w = words[wi++ % words.length], q = w.split('');
+    q.push('wait');
+    for (var i = 0; i < w.length; i++) q.push('<');
+    return q;
+  }
+  function autoStep() {
+    if (!autoOn) return;
+    if (!autoQ.length) { autoOn = false; return; }
+    var c = autoQ.shift();
+    if (c === 'wait') { autoT = T.set(autoStep, 900); return; }
+    for (var i = 0; i < keys.length; i++) if (keys[i].ch === c) { hover(keys[i]); break; }
+    autoT = T.set(function () { if (!autoOn) return; commit(); autoT = T.set(autoStep, c === '<' ? 70 : 110 + Math.random() * 80); }, c === '<' ? 90 : 120);
+  }
+  x.timer(function () {
+    if (autoOn || dragId !== null || !visible || document.hidden || performance.now() - lastUser < 5000) return;
+    if (text) setText('');
+    autoOn = true; autoQ = plan(); autoStep();
+  }, 1500);
+  n28Vis(st, x, function (on) { visible = on; root.classList.toggle('kmb-off', !on); if (!on && autoOn) stopAuto(); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(sizeKeys); ro.observe(kb); x.offs.push(function () { ro.disconnect(); }); }
+  sizeKeys(); setText('');
+  x.offs.push(function () { visible = false; stopAuto(); T.all(); if (popAnim) popAnim.cancel(); });
+};
+CODE['key-magnifier-bubble'] = [
+  '<div class="kb"> ...keys... <div class="pop"><span></span></div></div>',
+  '',
+  '.pop { position: absolute; pointer-events: none; transform-origin: 50% 100%; visibility: hidden;',
+  '  border-radius: 8px 8px 5px 5px; background: #6a6a70; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .55)); }',
+  '.pop.on { visibility: visible; }',
+  '.pop span { display: grid; place-items: center; height: 54%; font-size: 30px; color: #fff; }',
+  '',
+  '// turn a spring (response .2 s, damping .62) into a CSS linear() easing: a real spring curve, no JS loop',
+  'function springEase(resp, zeta) {',
+  '  const w = 2 * Math.PI / resp; let x = 0, v = 0; const pts = [];',
+  '  for (let i = 0; i < 600; i++) {',
+  '    if (i % 6 === 0) pts.push(x.toFixed(4));',
+  '    v += (w * w * (1 - x) - 2 * zeta * w * v) / 600; x += v / 600;',
+  '    if (Math.abs(1 - x) < .002 && Math.abs(v) < .05) return { easing: `linear(${pts}, 1)`, duration: i / .6 };',
+  '  }',
+  '}',
+  'const POP = springEase(.2, .62);',
+  'let hideT;',
+  '',
+  'function press(key) {                       // the bubble sits on the key: wider head above, same width below',
+  '  clearTimeout(hideT);',
+  '  const w = key.offsetWidth + 20, h = key.offsetHeight * 2.6;',
+  '  Object.assign(pop.style, { width: w + "px", height: h + "px",',
+  '    left: key.offsetLeft - 10 + "px", top: key.offsetTop + key.offsetHeight - h + "px" });',
+  '  pop.firstElementChild.textContent = key.textContent;',
+  '  pop.classList.add("on");',
+  '  pop.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], POP);',
+  '}',
+  'function release() {                         // it stays 150 ms, then fades in 90 ms',
+  '  hideT = setTimeout(() => pop.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.92)" }], 90)',
+  '    .onfinish = () => pop.classList.remove("on"), 150);',
+  '}'
+].join('\n');
+
+/* ---------- sheet recede: the page behind a sheet shrinks, rounds and dims ---------- */
+demos['sheet-recede'] = function (st, x) {
+  st.innerHTML = '<div class="shr"><div class="shr-page"><div class="shr-bar"><b>Inbox</b><button class="shr-pen" type="button" aria-label="Compose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>' +
+    '<ul class="shr-list"><li><i style="background:#ff9ecf"></i><span><b>Ada Lovelace</b><em>Notes on the engine, part two</em></span></li><li><i style="background:#3de0ff"></i><span><b>Grace Hopper</b><em>Found the bug. It was a moth.</em></span></li>' +
+    '<li><i style="background:#c8ff2e"></i><span><b>Alan Kay</b><em>The best way to predict the future</em></span></li></ul><button class="shr-open" type="button">Compose</button><i class="shr-dim"></i></div>' +
+    '<div class="shr-sheet" role="dialog" aria-label="New message" aria-hidden="true"><div class="shr-grab"><span></span></div>' +
+    '<div class="shr-head"><button class="shr-cancel" type="button">Cancel</button><b>New Message</b><span class="shr-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>' +
+    '<div class="shr-f"><em>To:</em> Grace Hopper</div><div class="shr-f"><em>Subject:</em> Moths</div><p class="shr-body">Drag the top of the sheet down to close it.</p></div><i class="shr-fin" aria-hidden="true"></i></div>';
+  var root = st.firstChild, page = $('.shr-page', root), dim = $('.shr-dim', root), sheet = $('.shr-sheet', root), T = iosLater();
+  var openBtn = $('.shr-open', root), pen = $('.shr-pen', root), cancel = $('.shr-cancel', root), finger = $('.shr-fin', root);
+  x.dragArea($('.shr-grab', root)); x.dragArea($('.shr-head', root)); // touch-action:none bars: a swipe on them scrolls the page until the tile is tapped
+  /* UIKit sheets present and dismiss on a critically damped spring of about .5 s (SwiftUI .smooth: response .5, bounce 0).
+     A release keeps the finger speed; where it lands uses the UIScrollView deceleration (.998) projection. */
+  var RESP = .5, ZETA = 1, W0 = 2 * Math.PI / RESP, K = W0 * W0, C = 2 * ZETA * W0;
+  var H = 260, TOP = 22, y = 0, v = 0, target = 0, py = 0, raf = 0, visible = true, drag = null, lastUser = -1e9, isOpen = false;
+  var DT = 1 / 240, acc = 0, last = 0;
+  function measure() { H = root.clientHeight || 260; TOP = Math.round(Math.max(60, H * .3)); } // a lower stop than full height, so the receded page stays in view
+  function closedY() { return H + 8; }
+  function band(d) { var lim = 18; return (1 - 1 / (d * .55 / lim + 1)) * lim; } // a rubber band above the open stop
+  function render(yy) {
+    var shown = yy < TOP ? TOP - band(TOP - yy) : yy;
+    var p = Math.max(0, Math.min(1, (closedY() - shown) / (closedY() - TOP)));
+    sheet.style.transform = 'translate3d(0,' + shown.toFixed(2) + 'px,0)';
+    // the page behind follows the same number: scale, corner radius, a nudge down and a dim, all from one progress value
+    page.style.transform = 'translate3d(0,' + (p * 12).toFixed(2) + 'px,0) scale(' + (1 - .1 * p).toFixed(4) + ')';
+    page.style.borderRadius = (p * 14).toFixed(2) + 'px';
+    dim.style.opacity = (p * .32).toFixed(3);
+  }
+  function tick(ts) {
+    raf = 0;
+    acc += last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts;
+    var done = false;
+    while (acc >= DT && !done) {
+      acc -= DT; py = y;
+      v += (K * (target - y) - C * v) * DT; y += v * DT;
+      if (Math.abs(target - y) < .25 && Math.abs(v) < 3) { y = py = target; v = 0; done = true; }
+    }
+    if (done) { render(y); last = 0; acc = 0; settled(); return; }
+    render(py + (y - py) * (acc / DT));
+    if (visible) raf = requestAnimationFrame(tick); else { last = 0; acc = 0; }
+  }
+  function run() { if (!raf && visible) { last = 0; acc = 0; raf = requestAnimationFrame(tick); } }
+  function settled() { if (!isOpen && !drag) { sheet.setAttribute('aria-hidden', 'true'); sheet.style.visibility = 'hidden'; } }
+  function go(open, vel) {
+    isOpen = open; target = open ? TOP : closedY();
+    sheet.style.visibility = '';
+    sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+    openBtn.tabIndex = pen.tabIndex = open ? -1 : 0;
+    if (typeof vel === 'number') v = vel;
+    if (RM) { y = py = target; v = 0; render(y); settled(); return; }
+    run();
+  }
+  /* dragging: grab the sheet even mid-flight; it starts from where it is drawn now, so it never jumps */
+  function begin(cy, id) {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    y = py = Math.max(y, TOP - 30); v = 0;
+    drag = { y0: cy, base: y, samples: [[performance.now(), cy]], id: id };
+    root.classList.add('shr-drag');
+  }
+  function move(cy) {
+    if (!drag) return;
+    var now = performance.now();
+    drag.samples.push([now, cy]); while (drag.samples.length > 2 && now - drag.samples[0][0] > 90) drag.samples.shift();
+    y = py = Math.max(TOP - 60, drag.base + (cy - drag.y0)); render(y);
+  }
+  function end() {
+    if (!drag) return;
+    var s = drag.samples, a = s[0], b = s[s.length - 1], dt = (b[0] - a[0]) / 1000;
+    var vel = dt > .008 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / dt : 0;
+    drag = null; root.classList.remove('shr-drag');
+    var proj = y + vel * .998 / (1 - .998) / 1000;
+    go(proj < TOP + (closedY() - TOP) * .5, RM ? 0 : vel);
+  }
+  function scale() { var r = root.getBoundingClientRect(); return (r.height / root.offsetHeight) || 1; }
+  x.on(sheet, 'pointerdown', function (e) {
+    if (e.button || e.target.closest('.shr-cancel') || y > closedY() - 4) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.shr-grab, .shr-head')) return; // on touch only the top bar drags, so the body still scrolls the page
+    stopAuto(); lastUser = performance.now();
+    try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+    begin(e.clientY / scale(), e.pointerId);
+  });
+  x.on(sheet, 'pointermove', function (e) { if (drag && drag.id === e.pointerId) move(e.clientY / scale()); });
+  x.on(sheet, 'pointerup', function (e) { if (drag && drag.id === e.pointerId) { lastUser = performance.now(); end(); } });
+  x.on(sheet, 'pointercancel', function () { if (!drag) return; drag = null; root.classList.remove('shr-drag'); go(isOpen); }); // the browser took it as a page scroll: settle, no fling
+  function openIt() { stopAuto(); lastUser = performance.now(); go(true); T.set(function () { if (isOpen) sheet.focus({ preventScroll: true }); }, 50); }
+  x.on(openBtn, 'click', openIt);
+  x.on(pen, 'click', openIt);
+  x.on(cancel, 'click', function () { stopAuto(); lastUser = performance.now(); go(false); openBtn.focus({ preventScroll: true }); });
+  sheet.tabIndex = -1;
+  x.on(sheet, 'keydown', function (e) { // Esc closes the sheet, not the details dialog
+    if (e.key === 'Escape' && isOpen) { e.preventDefault(); e.stopPropagation(); stopAuto(); lastUser = performance.now(); go(false); openBtn.focus({ preventScroll: true }); }
+  });
+  /* idle: present, then a ghost finger pulls the sheet down and flicks it away, through begin, move and end */
+  var autoT = [], autoRaf = 0, autoBusy = false;
+  function later(fn, ms) { autoT.push(T.set(fn, ms)); }
+  function stopAuto() {
+    autoBusy = false;
+    autoT.forEach(T.clear); autoT = []; if (autoRaf) cancelAnimationFrame(autoRaf); autoRaf = 0;
+    finger.classList.remove('shr-on');
+    if (drag && drag.id === 'auto') { drag = null; root.classList.remove('shr-drag'); go(isOpen); }
+  }
+  function autoRun() {
+    autoBusy = true; go(true);
+    if (RM) { later(function () { go(false); later(function () { autoBusy = false; }, 600); }, 2200); return; } // reduced motion: open and close, no ghost drag
+    later(function () {
+      var fx = root.clientWidth * .5, y0 = TOP + 60, t0 = 0, dur = 620;
+      finger.style.transform = 'translate(' + fx + 'px,' + y0 + 'px)'; finger.classList.add('shr-on');
+      later(function () {
+        begin(y0, 'auto');
+        (function f(ts) {
+          if (!autoBusy) return;
+          if (!t0) t0 = ts;
+          var t = Math.min(1, (ts - t0) / dur), e = t * t * (3 - 2 * t) * .6 + t * t * .4, cy = y0 + e * (H * .42);
+          finger.style.transform = 'translate(' + fx + 'px,' + cy + 'px)';
+          move(cy);
+          if (t < 1) autoRaf = requestAnimationFrame(f); else { autoRaf = 0; end(); finger.classList.remove('shr-on'); later(function () { autoBusy = false; }, 900); }
+        })(performance.now());
+      }, 260);
+    }, 1500);
+  }
+  x.timer(function () {
+    if (autoBusy || !visible || document.hidden || drag || raf || performance.now() - lastUser < 5000) return;
+    autoT = []; autoRun();
+  }, 4200);
+  n28Vis(st, x, function (on) {
+    visible = on;
+    if (!on) { if (raf) { cancelAnimationFrame(raf); raf = 0; } stopAuto(); }
+    else if (y !== target) run();
+  });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { measure(); target = isOpen ? TOP : closedY(); if (!raf && !drag) { y = py = target; render(y); } });
+    ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  }
+  measure(); y = py = target = closedY(); render(y); sheet.style.visibility = 'hidden';
+  later(function () { if (visible && performance.now() - lastUser > 5000) autoRun(); }, 700);
+  x.offs.push(function () { visible = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['sheet-recede'] = [
+  '<div class="page">...the screen behind...<i class="dim"></i></div>',
+  '<div class="sheet" role="dialog">...</div>',
+  '',
+  '.page { position: absolute; inset: 0; transform-origin: 50% 0; overflow: hidden; }',
+  '.dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }',
+  '.sheet { position: absolute; inset: 0; border-radius: 12px 12px 0 0; touch-action: none; }',
+  '',
+  '// one spring moves the sheet; the page behind reads the same progress, so both stay in sync',
+  'const K = (2 * Math.PI / .5) ** 2, C = 4 * Math.PI / .5;  // response .5 s, no bounce (critically damped)',
+  'let y = H, v = 0, target = H, drag = null;              // H: closed, TOP: open',
+  '',
+  'function render() {',
+  '  const p = Math.max(0, Math.min(1, (H - y) / (H - TOP)));  // 0 closed, 1 open',
+  '  sheet.style.transform = `translateY(${y}px)`;',
+  '  page.style.transform = `translateY(${12 * p}px) scale(${1 - .1 * p})`;',
+  '  page.style.borderRadius = 14 * p + "px";',
+  '  dim.style.opacity = .32 * p;',
+  '}',
+  'sheet.addEventListener("pointerdown", e => { sheet.setPointerCapture(e.pointerId); drag = { y0: e.clientY - y, t: e.timeStamp, last: e.clientY }; });',
+  'sheet.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  v = (e.clientY - drag.last) / ((e.timeStamp - drag.t) / 1000 || 1); drag.t = e.timeStamp; drag.last = e.clientY;',
+  '  y = Math.max(TOP - 18, e.clientY - drag.y0); render();',
+  '});',
+  'sheet.addEventListener("pointerup", () => {',
+  '  drag = null;',
+  '  const landing = y + v * .998 / (1 - .998) / 1000;     // where a flick would coast to',
+  '  target = landing < (TOP + H) / 2 ? TOP : H;            // the spring keeps the finger speed',
+  '});',
+  '',
+  'function frame() {',
+  '  if (!drag) for (let i = 0; i < 4; i++) { v += (K * (target - y) - C * v) / 240; y += v / 240; }',
+  '  render(); requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
 /* ---------- how it works ----------
    One short paragraph per effect, shown in the inspector under "How it works". Key: the effect's slug (slug(name)).
    Plain text; `backticks` become inline code. An effect without an entry shows no paragraph. */
@@ -17552,6 +19024,13 @@ HOW['variable-color-fill'] = 'The icon is drawn as separate SVG layers, such as 
 HOW['long-press-lift'] = 'Pointerdown starts a 350 ms timer, and a slow spring sinks the card to scale 0.965. If the finger moves 8 px or lets go first, it springs back and nothing else happens. When the timer fires, a springier spring (response 0.38 s, damping 0.68) pops the card to scale 1.06, its shadow deepens and a blurred dim layer (`backdrop-filter`) fades in behind it, then the menu opens beside it. A card near an edge slides inward as it lifts. The springs run in fixed 1/240 s steps and keep their speed when the target changes. This is only the lift: Context menu and Drag preview are what can follow it.';
 HOW['pull-to-refresh-spoke-spinner'] = 'The list moves with translateY. The pull goes through the iOS rubber-band curve (1 - 1 / (x x 0.55 / D + 1)) x D, so it starts at about half the finger distance and gets stiffer. About every 4 px of pull shows one more of the 12 spokes. Crossing 58 px starts the refresh at once, with a small pop of the spinner in place of the haptic tick. While it loads, the list rests 46 px down and the spinner steps 12 times a second with a fading tail, like UIActivityIndicatorView. When loading ends, the spinner shrinks, the list springs back (response 0.4 s, no bounce) and the new row slides in on top.';
 HOW['dock-launch-bounce'] = 'Each hop is real gravity in fixed time steps: the takeoff speed lifts the icon half its height, and gravity is set so one hop up and down takes about 0.65 s. While the app loads, every landing launches the same hop again, so the height stays steady. When the app is ready, the icon finishes the hop it is in and stays down, with no decaying bounces. The icon is nearly rigid: a soft spring adds only a few percent of stretch at takeoff and squash at landing, from its base. Unlike Symbol bounce, the whole icon leaves its place. Terminal is the slow app here, so it hops longer.';
+HOW['stretchy-pill-slider'] = 'JS writes each pill\'s width, height and top every frame from three Apple-style springs: press growth (response 0.3 s, damping 0.72), the fill level (0.15 s, 0.86) and the stretch past an end (0.4 s, 0.58). The drag is relative, so the value moves with the finger and never jumps to it. Past 0 or 100 % the extra pull goes through a log curve, `15 * ln(1 + px / 24)`, so the pill gives less and less, and on release the stretch springs back with the finger\'s speed. The fill is an SVG path whose top bows with the speed of the fill spring, like liquid that sloshes. It is Range slider with the rubber band of Rubber-band overscroll on the track itself.';
+HOW['detent-tick-slider'] = 'The value is rounded to the nearest of 7 steps, and work happens only when the step changes. Then the thumb spring (response 0.2 s, damping 0.78) gets the new notch as its target, so the thumb slides in with a hint of overshoot, and that tick mark replays a 140 ms scale pop. On Android, `navigator.vibrate(5)` adds a felt tick after a real touch; iOS Safari has no vibrate, so the pop is the tick you see. The sample text size follows on a softer spring. Unlike Range slider, the thumb moves from notch to notch and never stops between them.';
+HOW['passcode-dot-fill'] = 'Four empty circles each hold a filled `::after`. A digit adds a class that fills the next dot with a 0.2 s scale pop from 0.8 to 1. At four digits the code is checked after 140 ms. A wrong code kicks a spring (response 0.2 s, damping 0.17) sideways, so the row rocks a few times and stops, and the dots clear 400 ms later as the shake rings out. The right code swings the lock shackle open. It is OTP input and Error shake joined in the lock screen form: dots instead of digits, and the shake clears the row.';
+HOW['tapback-reaction-picker'] = 'A press on the message sinks it to scale 0.96. After 420 ms the bar opens: the message pops back past 1, a blurred dim layer fades in, and each reaction springs in (response 0.34 s, damping 0.62), 28 ms after the one before. While the finger moves, each reaction scales up to 1.6 with a 50 px falloff from the finger, so the nearest one grows most and its neighbours a little. Letting go on one picks it: a badge starts at that reaction\'s place and size and springs to the corner of the message with a bounce. Lifting in place keeps the bar open for a tap, and Enter opens it from the keyboard.';
+HOW['index-scrubber-bubble'] = 'The pointer position on the strip maps to a smooth index from 0 to 25. Each letter scales by `1 + 0.75 * w * w`, where w falls from 1 to 0 over 2.6 letters, so the letters near the finger swell and lean out. A bubble follows the finger on a fast spring (response 0.12 s) and shows the nearest letter. When the letter changes, the list jumps to that section with `scrollTop` (an empty letter takes the next section), and the bubble gets a small bump. Pointer capture keeps the scrub going off the strip. The bubble is the Android and older iOS style; current iOS Contacts shows no bubble.';
+HOW['key-magnifier-bubble'] = 'One bubble is placed over the pressed key: an SVG path with the key\'s width at the bottom, a wider rounded head above, and an S-curve neck between them. At the edges of the keyboard the head shifts inward. It pops from scale 0.6 to 1 with the Web Animations API, on a spring (response 0.2 s, damping 0.62) turned into a CSS `linear()` easing. Sliding to the next key moves the bubble and pops it from 0.9, and the letter is typed on release. 150 ms after release the bubble fades out in 90 ms. Unlike Keyboard key hint, which is a static label, this is feedback for each press.';
+HOW['sheet-recede'] = 'One spring (response 0.5 s, critically damped, like UIKit sheets) moves the sheet, and each frame turns its position into one progress value from 0 (closed) to 1 (open). The page behind reads the same value: it scales to 0.9, moves 12 px down, rounds its corners to 14 px and dims to 32 %, so both always move together. While you drag, the sheet follows the finger, with a rubber band above the open stop. On release a flick is projected with the 0.998 deceleration of a scroll view, and the sheet opens or closes from where it would land, keeping the finger\'s speed. Bottom sheet is about snap points; this effect is about the page behind.';
 
 
 /* ================= shell ================= */
@@ -17592,6 +19071,7 @@ var SUBICON = {
   'Progress and attention': 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   'Icons and text': 'M4 5h6v6H4zM14 6.5h6M14 9.5h4M4 15h16M4 19h11',
   'iOS interactions': 'M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5zM10.5 5.5h3M10 18.5h4',
+  'iOS controls': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   /* cursor and hover */
   'Cursor replacements': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   'Trails and physics': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
