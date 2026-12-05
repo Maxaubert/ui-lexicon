@@ -107,6 +107,7 @@ var E = [
   ['cursor', 'Canvas reveal', 'dot expansion, dot-field reveal', 'A field of dots grows and fills the card on hover.', 'new'],
   ['cursor', 'Ripple distortion', 'water ripple warp, shockwave displacement', 'Clicks and movement send expanding rings that bend the image beneath like water.', 'new'],
   ['cursor', 'Inertia flick', 'momentum drag, fling, throw physics', 'Drag the block and let go. It keeps your release speed, slows smoothly, bounces off the edges and settles into the nearest slot when it slows down.', 'new'],
+  ['cursor', 'Verlet rope', 'physics cable, hanging string, rope simulation', 'A rope hangs from a pin and sways in a breeze. Grab it, swing it and let go: it keeps your throw and settles with small wobbles.', 'new'],
   ['cursor', 'Custom cursor', 'cursor follower, cursor trail, ring cursor', 'A small dot replaces the pointer and a ring follows it with a slight lag, growing over links and buttons.', 'keep'],
   ['scroll', 'Parallax scrolling', 'counter-scroll columns, opposing parallax', 'Layers or columns move at different speeds, or in opposite directions, as you scroll, which adds depth.', 'new'],
   ['scroll', 'Sticky scroll reveal', 'scrollytelling, pinned scroll', 'A visual stays pinned while text sections scroll past, and the visual changes with each section.', 'new'],
@@ -141,6 +142,9 @@ var E = [
   ['surface', 'Shine sweep', 'sheen, glint, shimmer button', 'A diagonal band of light sweeps once across a button or card when you hover it.', 'keep'],
   ['surface', 'Border beam', 'traveling border light, running border, beam border', 'A short bright light runs around the edge of a card or button in a loop, with a soft glow trailing it.', 'new'],
   ['surface', 'Aurora background', 'northern lights gradient, aurora gradient, aurora hero', 'Soft coloured bands drift slowly across a dark background like the northern lights, often behind a hero title.', 'new'],
+  ['surface', 'Retro grid', 'synthwave grid, outrun floor, neon horizon grid', 'A neon grid floor runs toward the viewer under a striped sunset sun, like a synthwave album cover.', 'new'],
+  ['surface', 'Cloud shader', 'procedural clouds, noise sky, fBm clouds', 'Soft clouds drift across a sky that a shader draws from noise alone, lit on the sun side, in day, dusk or night colours.', 'new'],
+  ['surface', 'Procedural flame', 'FBM fire, shader fire band, noise flame', 'A band of fire licks up from the bottom edge behind a heading, drawn from noise with no image, and burns higher when you stoke it.', 'new'],
   ['layout', 'Bento grid', 'modular tile grid', 'Tiles of different sizes packed into one tidy grid, like a bento box.', 'new'],
   ['layout', 'Layout grid', 'expand-in-place grid, FLIP expand', 'Click an item and it grows in place to a large view while the others move aside.', 'new'],
   ['layout', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
@@ -151,6 +155,9 @@ var E = [
   ['motion', 'View transitions', 'shared element transition, page morph, parallel page transition', 'Old and new pages animate together, with shared elements carried across so it looks like one object moving.', 'new'],
   ['motion', 'Disintegrating gallery', 'pixel dissolve, shatter carousel', 'Images break into squares at the screen edges and rebuild as they move back in.', 'new'],
   ['motion', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
+  ['motion', 'Boids flocking', 'murmuration, swarm simulation, flocking', 'Many small arrows fly like a flock of birds: each one matches its neighbours, keeps a little space and turns away from the pointer.', 'new'],
+  ['motion', 'Falling sand', 'sand hourglass, cellular automaton sand, powder toy', 'Grains pour through the neck of an hourglass and pile up in slopes. You can pour more, and the glass flips itself when the top runs empty.', 'new'],
+  ['motion', 'Reaction-diffusion', 'Turing patterns, Gray-Scott, coral growth', 'Coral-like spots and stripes grow, branch and fill the surface from two simulated chemicals, and paths you cut through them grow back.', 'new'],
   ['motion', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
   ['motion', 'Dynamic Island morph', 'pill-to-expanded island, live activity pill', 'A black pill grows and shrinks to show a status or an alert, animating its width and corner radius between compact and expanded states.', 'new'],
   ['motion', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
@@ -343,7 +350,14 @@ var META = {
   'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'plays by itself: the pill grows for music and a timer; click it to expand or collapse', act: 'Click' },
   'wheel-picker': { c: 2, r: 2, bg: 'ink', hint: 'spins by itself until you take over: drag or scroll a column, or use the arrow keys', act: 'Drag or scroll', hc: 'bl' },
   'rubber-band-overscroll': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list past either end and let go, it stretches and springs back', act: 'Drag', hc: 'bl' },
-  'swipeable-card-stack': { c: 2, r: 2, bg: 'ink', hint: 'drag the top card left or right and let go, or use the buttons; it plays by itself when idle', act: 'Drag' }
+  'swipeable-card-stack': { c: 2, r: 2, bg: 'ink', hint: 'drag the top card left or right and let go, or use the buttons; it plays by itself when idle', act: 'Drag' },
+  'retro-grid': { c: 3, r: 2, bg: 'ink', hint: 'the floor runs by itself; move the pointer sideways to steer toward the sun', act: 'Move' },
+  'cloud-shader': { c: 3, r: 2, bg: 'ink', hint: 'the clouds drift by themselves; pick day, dusk or night, and tap Wind for a faster or slower sky', act: 'Click' },
+  'procedural-flame': { c: 3, r: 2, bg: 'ink', hint: 'hover to stoke the fire, hold to make it roar; it leans toward the pointer', act: 'Hover or hold' },
+  'verlet-rope': { c: 2, r: 2, bg: 'ink', hint: 'grab the ball or the rope, swing it and let go; the breeze keeps it moving', act: 'Drag' },
+  'boids-flocking': { c: 3, r: 2, bg: 'ink', hint: 'the flock flies by itself; move the pointer into it and the birds scatter', act: 'Move' },
+  'falling-sand': { c: 2, r: 2, bg: 'ink', hint: 'hold on the glass to pour coloured sand; the glass flips itself when the top is empty', act: 'Hold' },
+  'reaction-diffusion': { c: 3, r: 2, bg: 'ink', hint: 'the coral grows by itself; drag to cut paths that grow back, or press Restart', act: 'Drag', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
@@ -451,6 +465,7 @@ var SUB = {
   'fluid-cursor': 'Trails and physics',
   'ripple-distortion': 'Trails and physics',
   'inertia-flick': 'Trails and physics',
+  'verlet-rope': 'Trails and physics',
   /* cursor: Hover reactions */
   'cursor-glow-border': 'Hover reactions',
   'magnetic-button': 'Hover reactions',
@@ -500,6 +515,9 @@ var SUB = {
   'crt-scanlines': 'Filters',
   /* surface: Animated backgrounds */
   'aurora-background': 'Animated backgrounds',
+  'retro-grid': 'Animated backgrounds',
+  'cloud-shader': 'Animated backgrounds',
+  'procedural-flame': 'Animated backgrounds',
   /* layout: Grids */
   'bento-grid': 'Grids',
   'layout-grid': 'Grids',
@@ -519,6 +537,9 @@ var SUB = {
   'marquee': 'Ambient motion',
   'animated-beam': 'Ambient motion',
   'physics-particles': 'Ambient motion',
+  'boids-flocking': 'Ambient motion',
+  'falling-sand': 'Ambient motion',
+  'reaction-diffusion': 'Ambient motion',
   'disintegrating-gallery': 'Ambient motion',
   /* depth: 3D cards */
   'tilt-card': '3D cards',
@@ -11100,4 +11121,849 @@ CODE['swipeable-card-stack'] = [
   '  if (!p.fly && Math.hypot(p.x, p.y) < .25 && Math.hypot(p.vx, p.vy) < 4) { pose(0, 0); return; }',
   '  requestAnimationFrame(t2 => frame(t2, p));',
   '}'
+].join('\n');
+/* ===== new 28: retro grid, cloud shader, procedural flame, verlet rope, boids flocking, falling sand, reaction-diffusion ===== */
+demos['retro-grid'] = function (st, x) {
+  st.innerHTML = '<div class="rgd" role="img" aria-label="A neon grid floor runs toward a striped sunset sun. Move the pointer to steer.">' +
+    '<div class="rgd-sky" aria-hidden="true"><span class="rgd-stars"></span><span class="rgd-sun"></span><span class="rgd-hills"></span></div>' +
+    '<div class="rgd-floor" aria-hidden="true"><div class="rgd-plane"><div class="rgd-lines"></div></div></div>' +
+    '<div class="rgd-glow" aria-hidden="true"></div><div class="rgd-title" aria-hidden="true">NIGHT DRIVE</div></div>';
+  var root = $('.rgd', st), cur = 50, target = 50;
+  // steering: the vanishing point eases toward the pointer, and the sun drifts the other way
+  x.on(root, 'pointermove', function (e) { var r = root.getBoundingClientRect(); target = 50 + ((e.clientX - r.left) / r.width - .5) * 70; });
+  x.on(root, 'pointerleave', function () { target = 50; });
+  x.loop(function () {
+    if (Math.abs(target - cur) < .05) return;
+    cur += (target - cur) * (RM ? 1 : .08);
+    root.style.setProperty('--px', cur.toFixed(2) + '%');
+    root.style.setProperty('--sx', (50 - (cur - 50) * .35).toFixed(2) + '%');
+  });
+  n28Pause(st, x, root);
+};
+CODE['retro-grid'] = [
+  '<div class="retro">',
+  '  <div class="sky"><span class="sun"></span></div>',
+  '  <div class="floor"><div class="plane"><div class="lines"></div></div></div>',
+  '</div>',
+  '',
+  '.retro { position: relative; height: 320px; overflow: hidden; background: #0f0f12; --hz: 52%; }',
+  '.sky { position: absolute; inset: 0 0 auto; height: var(--hz); overflow: hidden;',
+  '  background: linear-gradient(#0f0f12, #1a0f2e 45%, #4a1450 80%, #ff3d8b); }',
+  '/* a striped sun: a gradient disc with a stepped mask cutting the gaps */',
+  '.sun { position: absolute; left: 50%; bottom: -34px; width: 116px; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;',
+  '  background: linear-gradient(#ffe66d, #ff9a3d 45%, #ff2d8b 85%);',
+  '  mask: linear-gradient(#000 48%, transparent 48% 53%, #000 53% 60%, transparent 60% 66%, #000 66% 72%, transparent 72% 79%, #000 79%); }',
+  '/* the floor: a big grid plane laid back with rotateX, seen through a low perspective */',
+  '.floor { position: absolute; inset: var(--hz) 0 0; perspective: 200px; overflow: hidden; }',
+  '.plane { position: absolute; left: -150%; right: -150%; top: 0; height: 300%;',
+  '  transform-origin: 50% 0; transform: rotateX(78deg); overflow: hidden;',
+  '  mask: linear-gradient(transparent, #000 22%); }   /* fades into the horizon */',
+  '.lines { position: absolute; inset: -26px 0 0;',
+  '  background-image: linear-gradient(to right, #ff3dc8 1.2px, transparent 1.2px),',
+  '    linear-gradient(to bottom, #3de0ff 1.2px, transparent 1.2px);',
+  '  background-size: 26px 26px; animation: run .55s linear infinite; }',
+  '/* moving by exactly one cell and jumping back makes an endless loop */',
+  '@keyframes run { to { transform: translateY(26px); } }',
+  '@media (prefers-reduced-motion: reduce) { .lines { animation: none; } }',
+  '',
+  '// optional steering: move the vanishing point with the pointer',
+  'retro.addEventListener("pointermove", e => {',
+  '  const r = retro.getBoundingClientRect();',
+  '  floor.style.perspectiveOrigin = 50 + ((e.clientX - r.left) / r.width - 0.5) * 70 + "% 0";',
+  '});'
+].join('\n');
+
+/* ---------- surface: cloud shader (WebGL2 through adv1Gl) ---------- */
+var CLD_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT, uStar; uniform vec3 uTop, uBot, uLit, uSh, uSun;',
+  'out vec4 o;',
+  'float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+  'float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);',
+  '  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }',
+  'float fbm(vec2 p) { float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);',
+  '  for (int i = 0; i < 5; i++) { v += a * n(p); p = m * p; a *= .5; } return v; }',
+  'float dens(vec2 p, float t) { vec2 w = vec2(fbm(p * .7 + vec2(t * .05, 0.)), fbm(p * .7 + 4.3)); return fbm(p + w * .9 + vec2(-t * .12, t * .015)); }',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR;',
+  '  vec2 p = gl_FragCoord.xy / uR.y;',
+  '  vec3 sky = mix(uBot, uTop, pow(uv.y, .8));',
+  '  vec2 sp = vec2(.78 * uR.x / uR.y, .62);',
+  '  float sd = length(p - sp);',
+  '  sky += uSun * (exp(-sd * 9.) * .7 + exp(-sd * 2.5) * .25);',
+  '  vec2 sg = floor(uv * vec2(uR.x / uR.y, 1.) * 260.);',
+  '  float st = step(.997, h(sg)) * (.5 + .5 * sin(uT * 2. + h(sg + 3.) * 40.));',
+  '  sky += uStar * st * smoothstep(.2, .8, uv.y);',
+  '  vec3 col = sky;',
+  '  for (int L = 0; L < 2; L++) {',
+  '    float fl = float(L);',
+  '    float sc = 2.2 - fl * .8;',
+  '    vec2 q = p * sc * vec2(1., 1.6) + vec2(fl * 7.3, 0.);',
+  '    float t = uT * (.6 + fl * .7);',
+  '    float d = dens(q, t);',
+  '    float d2 = dens(q + normalize(sp - p) * .12, t);',
+  '    float cov = mix(.5, .44, fl) + .08 * (1. - uv.y);',
+  '    float a = smoothstep(cov, cov + .22, d);',
+  '    float lit = clamp(.55 + (d - d2) * 5., 0., 1.);',
+  '    vec3 cc = mix(uSh, uLit, lit);',
+  '    cc += uSun * pow(clamp(1. - a, 0., 1.), 3.) * a * exp(-sd * 2.) * 1.2;',
+  '    col = mix(col, cc, a * (.82 + fl * .18));',
+  '  }',
+  '  col *= 1. - .25 * pow(length(uv - .5) * 1.3, 2.);',
+  '  o = vec4(pow(col, vec3(.95)), 1.);',
+  '}'
+].join('\n');
+var CLD_PAL = [
+  { top: [.16, .4, .82], bot: [.62, .8, .97], lit: [1, 1, 1], sh: [.6, .67, .8], sun: [1, .95, .8], star: 0 },
+  { top: [.16, .12, .36], bot: [1, .55, .4], lit: [1, .82, .68], sh: [.4, .24, .42], sun: [1, .6, .3], star: .15 },
+  { top: [.015, .02, .06], bot: [.07, .09, .2], lit: [.5, .56, .74], sh: [.07, .08, .15], sun: [.35, .4, .6], star: 1 }
+];
+demos['cloud-shader'] = function (st, x) {
+  st.innerHTML = '<div class="cld"><p class="cld-fb">WebGL2 is off here, so the clouds cannot be drawn.</p>' +
+    '<div class="cld-bar" role="group" aria-label="Sky controls">' +
+    '<button type="button" class="cld-p" data-p="0" aria-pressed="false">Day</button>' +
+    '<button type="button" class="cld-p" data-p="1" aria-pressed="true">Dusk</button>' +
+    '<button type="button" class="cld-p" data-p="2" aria-pressed="false">Night</button>' +
+    '<button type="button" class="cld-s" aria-label="Change wind speed">Wind <b>1x</b></button></div></div>';
+  var host = $('.cld', st), pb = [].slice.call(st.querySelectorAll('.cld-p')), sb = $('.cld-s', st);
+  var cur = JSON.parse(JSON.stringify(CLD_PAL[1])), tgt = CLD_PAL[1], T = 12, speeds = [1, 2.5, .4], si = 0, q = 1, moved = true;
+  pb.forEach(function (b) {
+    x.on(b, 'click', function () {
+      tgt = CLD_PAL[+b.getAttribute('data-p')]; moved = true;
+      pb.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+  x.on(sb, 'click', function () { si = (si + 1) % speeds.length; $('b', sb).textContent = speeds[si] + 'x'; });
+  function lerpPal(k) {
+    var d = 0;
+    ['top', 'bot', 'lit', 'sh', 'sun'].forEach(function (key) { for (var i = 0; i < 3; i++) { var v = (tgt[key][i] - cur[key][i]) * k; cur[key][i] += v; d += Math.abs(v); } });
+    var s = (tgt.star - cur.star) * k; cur.star += s;
+    return d + Math.abs(s) > 1e-4;
+  }
+  adv1Gl(x, host, {
+    cls: 'cld',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, CLD_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform1f(p.U.uStar, cur.star);
+        gl.uniform3fv(p.U.uTop, cur.top); gl.uniform3fv(p.U.uBot, cur.bot); gl.uniform3fv(p.U.uLit, cur.lit); gl.uniform3fv(p.U.uSh, cur.sh); gl.uniform3fv(p.U.uSun, cur.sun);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      var ch = moved; moved = false;
+      if (RM) return lerpPal(1) || ch;   // reduced motion: a still sky that jumps to the chosen colours
+      T += dt * speeds[si]; lerpPal(1 - Math.exp(-dt * 3));
+      return true;
+    }
+  });
+};
+CODE['cloud-shader'] = [
+  '// WebGL2 fragment shader on one full-screen triangle. No textures: the clouds are fractal noise (fBm).',
+  'float fbm(vec2 p) {                                   // 5 octaves, each turned and twice as fine',
+  '  float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);',
+  '  for (int i = 0; i < 5; i++) { v += a * noise(p); p = m * p; a *= .5; }',
+  '  return v;',
+  '}',
+  'float density(vec2 p, float t) {                       // domain warp: noise bends the noise, so it billows',
+  '  vec2 w = vec2(fbm(p * .7 + vec2(t * .05, 0.)), fbm(p * .7 + 4.3));',
+  '  return fbm(p + w * .9 + vec2(-t * .12, t * .015));    // and the whole field drifts with the wind',
+  '}',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR, p = gl_FragCoord.xy / uR.y;',
+  '  vec3 col = mix(uBottom, uTop, pow(uv.y, .8));         // sky gradient',
+  '  for (int L = 0; L < 2; L++) {                         // a far and a near layer, the near one faster',
+  '    float fl = float(L), t = uTime * (.6 + fl * .7);',
+  '    vec2 q = p * (2.2 - fl * .8) * vec2(1., 1.6) + fl * 7.3;',
+  '    float d = density(q, t);',
+  '    float d2 = density(q + normalize(uSunPos - p) * .12, t);  // one step toward the sun',
+  '    float a = smoothstep(.5, .72, d);                     // coverage: where the clouds are',
+  '    float lit = clamp(.55 + (d - d2) * 5., 0., 1.);       // thinner toward the sun = lit side',
+  '    col = mix(col, mix(uShadow, uLit, lit), a);',
+  '  }',
+  '  o = vec4(col, 1.);',
+  '}',
+  '',
+  '// JS: advance uTime by dt * wind each frame; ease the colour uniforms toward a preset for day, dusk or night'
+].join('\n');
+
+/* ---------- surface: procedural flame (WebGL2 through adv1Gl) ---------- */
+var PFL_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT, uHeat, uMx;',
+  'out vec4 o;',
+  'float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+  'float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);',
+  '  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }',
+  'float fbm(vec2 p) { float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * n(p); p = p * 2.03 + 1.7; a *= .5; } return v; }',
+  'vec3 ramp(float t) {',
+  '  vec3 c = mix(vec3(0.), vec3(.55, .05, .02), smoothstep(.0, .25, t));',
+  '  c = mix(c, vec3(1., .38, .05), smoothstep(.2, .5, t));',
+  '  c = mix(c, vec3(1., .78, .28), smoothstep(.45, .75, t));',
+  '  return mix(c, vec3(1., .97, .85), smoothstep(.75, 1., t)); }',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR;',
+  '  float asp = uR.x / uR.y;',
+  '  vec2 p = vec2(uv.x * asp, uv.y);',
+  '  float t = uT;',
+  '  float lean = (uMx - .5) * .5 * uv.y;',
+  '  vec2 q = vec2((p.x - lean) * 3.2, p.y * 2.4 - t * 1.9);',
+  '  q.x += (fbm(q * .6 + vec2(0., t * .3)) - .5) * 1.4;',
+  '  float nz = fbm(q);',
+  '  float nz2 = fbm(q * 2.1 + 5.2 - vec2(0., t));',
+  '  float bump = .75 + .25 * sin(uv.x * 9. + t * 1.3) * sin(uv.x * 4.3 - t * .7);',
+  '  float top = (.34 + .26 * uHeat) * bump;',
+  '  float f = 1. - (uv.y + abs(nz2 - .5) * .2) / top;',
+  '  f += (nz - .5) * 1.25;',
+  '  f = clamp(f, 0., 1.);',
+  '  float fl = pow(f, 1.4) * (.92 + .18 * uHeat);',
+  '  vec3 col = ramp(clamp(fl, 0., 1.));',
+  '  col += vec3(1., .35, .06) * exp(-uv.y * 5.5) * (.18 + .22 * uHeat);',
+  '  vec2 eg = vec2(p.x * 18., p.y * 9. - t * 3.2 * (1. + uHeat * .5));',
+  '  eg.x += sin(eg.y * .7 + t) * .6;',
+  '  vec2 ei = floor(eg), ef = fract(eg) - .5;',
+  '  float er = h(ei);',
+  '  float em = step(.93 - uHeat * .04, er) * (1. - smoothstep(.04, .13, length(ef + (vec2(h(ei + 2.), h(ei + 5.)) - .5) * .6)));',
+  '  em *= smoothstep(.85, .2, uv.y) * smoothstep(top * .6, top * 1.1, uv.y);',
+  '  col += vec3(1., .6, .2) * em * 1.3;',
+  '  col = max(col, vec3(.059, .059, .071));',
+  '  o = vec4(col, 1.);',
+  '}'
+].join('\n');
+demos['procedural-flame'] = function (st, x) {
+  st.innerHTML = '<div class="pfl" role="img" aria-label="A band of fire burns under a heading. Hover or hold to stoke it.">' +
+    '<div class="pfl-fb" aria-hidden="true"></div>' +
+    '<div class="pfl-copy" aria-hidden="true"><span class="pfl-k">No image file. Just noise.</span><p class="pfl-h">Burn bright</p></div></div>';
+  var host = $('.pfl', st), T = RM ? 3.3 : 0, heat = .35, hover = false, down = false, mx = .5, mxT = .5, q = 1, moved = true, shown = -1;
+  function at(e) { var b = host.getBoundingClientRect(); mxT = clamp((e.clientX - b.left) / b.width, 0, 1); moved = true; }
+  x.on(host, 'pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; at(e); } });
+  x.on(host, 'pointermove', function (e) { if (e.pointerType === 'mouse' || down) { hover = true; at(e); } });
+  x.on(host, 'pointerdown', function (e) { down = true; hover = true; at(e); });
+  x.on(host, 'pointerup', function (e) { down = false; if (e.pointerType !== 'mouse') { hover = false; mxT = .5; } moved = true; });
+  x.on(host, 'pointercancel', function () { down = false; hover = false; mxT = .5; moved = true; });   // the page took the finger: calm down
+  x.on(host, 'pointerleave', function () { hover = false; down = false; mxT = .5; moved = true; });
+  adv1Gl(x, host, {
+    cls: 'pfl',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, PFL_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform1f(p.U.uHeat, heat); gl.uniform1f(p.U.uMx, mx);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      var ht = down ? 1 : hover ? .8 : .35, ch = moved; moved = false;
+      if (RM) { heat = ht; mx = mxT; }
+      else {
+        T += dt; ch = true;
+        heat += (ht - heat) * (1 - Math.exp(-dt * (ht > heat ? 4 : 1.5)));   // flares up fast, dies down slowly
+        mx += (mxT - mx) * (1 - Math.exp(-dt * 3));
+      }
+      if (Math.abs(heat - shown) > .002) { shown = heat; host.style.setProperty('--pfl-heat', heat.toFixed(3)); }   // the title glows with the fire
+      return ch;
+    }
+  });
+};
+CODE['procedural-flame'] = [
+  '// WebGL2 fragment shader on one full-screen triangle: fire from noise, no image.',
+  'vec3 ramp(float t) {                                   // black, deep red, orange, yellow, white-hot',
+  '  vec3 c = mix(vec3(0.), vec3(.55, .05, .02), smoothstep(0., .25, t));',
+  '  c = mix(c, vec3(1., .38, .05), smoothstep(.2, .5, t));',
+  '  c = mix(c, vec3(1., .78, .28), smoothstep(.45, .75, t));',
+  '  return mix(c, vec3(1., .97, .85), smoothstep(.75, 1., t));',
+  '}',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR, p = vec2(uv.x * uR.x / uR.y, uv.y);',
+  '  vec2 q = vec2(p.x * 3.2, p.y * 2.4 - uTime * 1.9);     // noise space scrolls up: the fire rises',
+  '  q.x += (fbm(q * .6 + vec2(0., uTime * .3)) - .5) * 1.4; // warp sideways so tongues sway',
+  '  float top = .34 + .26 * uHeat;                        // flame height, more when stoked',
+  '  float f = 1. - uv.y / top;                            // 1 at the bottom edge, 0 at the top',
+  '  f += (fbm(q) - .5) * 1.25;                             // noise breaks the edge into tongues',
+  '  f = pow(clamp(f, 0., 1.), 1.4);',
+  '  vec3 col = ramp(f);',
+  '  col += vec3(1., .35, .06) * exp(-uv.y * 5.5) * .3;     // warm glow along the base',
+  '  o = vec4(col, 1.);',
+  '}',
+  '',
+  '// JS: uHeat eases toward 1 while held, .8 on hover and .35 at rest (fast up, slow down)',
+  'heat += (target - heat) * (1 - Math.exp(-dt * (target > heat ? 4 : 1.5)));'
+].join('\n');
+
+/* ---------- cursor: verlet rope ---------- */
+demos['verlet-rope'] = function (st, x) {
+  st.innerHTML = '<div class="vrp" role="img" aria-label="A rope hangs from a pin. Grab the ball or the rope, swing it and let go."><span class="vrp-hit" aria-hidden="true"></span></div>';
+  var root = $('.vrp', st), hit = x.dragArea($('.vrp-hit', st)), cv = null, g = null;   // the ball grip: a finger drags it only after a tap on the tile
+  /* units: px and seconds. Fixed 240 Hz steps, so the rope moves the same at 60, 120 or 144 Hz */
+  var DT = 1 / 240, ITER = 12, N = 26, BALLM = 6, BALL = 10;
+  var KLINK = 0.55, KBALL = 0.16;  /* air drag per second: thin links feel the air more than the heavy ball */
+  var WIND = 330;                  /* breeze strength in px/s */
+  var w = 0, h = 0, P = [], seg = 8, ax = 0, ay = 22, GRAV = 2000;
+  var simT = 0, acc = 0, lastT = 0, drag = null, calm = false, quietSince = 0, GUST = 2600, GEVERY = 6, GLEN = 1, Q = [];
+
+  function build() {
+    ax = w / 2; ay = 22;
+    var L = Math.min(h * 0.68, h - ay - 26); seg = L / (N - 1);
+    GRAV = L * Math.pow(2 * Math.PI / 1.9, 2);  /* the rope swings with a period of about 2 s at any tile size */
+    /* start slack and off to one side, curling down: it falls, whips and swings, then the breeze keeps it alive */
+    P = []; var px = ax, py = ay;
+    for (var i = 0; i < N; i++) {
+      if (i) { var u = (i - 1) / (N - 2), a = 0.05 + 1.35 * u * u; px -= Math.cos(a) * seg; py += Math.sin(a) * seg; }
+      P.push({ x: px, y: py, px: px, py: py, im: i === 0 ? 0 : i === N - 1 ? 1 / BALLM : 1, k: i === N - 1 ? KBALL : KLINK });
+    }
+    simT = 0; acc = 0; quietSince = 0;
+  }
+  /* a breeze that changes with time and height: slow gusts plus a ripple that travels down the rope,
+     and every few idle seconds a short puff that bows the middle of the rope and sets it swinging again */
+  function wind(t, y) {
+    if (calm || RM) return 0;
+    var gust = 0.55 + 0.45 * Math.sin(t * 0.41) * Math.sin(t * 0.17 + 1.3);
+    var v = WIND * gust * (0.7 * Math.sin(t * 0.83 + 0.6) + 0.3 * Math.sin(t * 2.7 - y * 0.035));
+    var q = t - quietSince - 3.5;
+    if (!drag && q > 0) {
+      var ph = q % GEVERY, n = Math.floor(q / GEVERY);
+      if (ph < GLEN) { var u = clamp((y - ay) / (seg * (N - 1)), 0, 1); v += (n % 2 ? -1 : 1) * GUST * Math.pow(Math.sin(Math.PI * ph / GLEN), 2) * Math.sin(Math.PI * Math.min(1, u * 1.25)); }
+    }
+    return v;
+  }
+  function step(dt) {
+    simT += dt;
+    var d2 = dt * dt, i, p;
+    if (drag) { /* the held point follows the finger through a short smoothing, so its own motion is the throw speed */
+      p = P[drag.i]; var f = 1 - Math.exp(-dt * 55);
+      p.px = p.x; p.py = p.y; p.x += (drag.x - p.x) * f; p.y += (drag.y - p.y) * f;
+    }
+    for (i = 1; i < N; i++) {
+      p = P[i]; if (drag && drag.i === i) continue;
+      var k = calm ? 9 : p.k, e = Math.exp(-k * dt);
+      /* velocity relaxes toward the moving air (drag), gravity pulls down */
+      var vx = (p.x - p.px) * e + wind(simT, p.y) * dt * (1 - e), vy = (p.y - p.py) * e + GRAV * d2;
+      var sp = Math.sqrt(vx * vx + vy * vy), cap = 3200 * dt; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;
+    }
+    for (var it = 0; it < ITER; it++) { /* distance constraints, alternating direction so no end is favoured */
+      var fw = it % 2 === 0;
+      for (var n = 0; n < N - 1; n++) {
+        var j = fw ? n : N - 2 - n, a = P[j], b = P[j + 1];
+        var wa = (drag && drag.i === j) ? 0 : a.im, wb = (drag && drag.i === j + 1) ? 0 : b.im, ws = wa + wb;
+        if (!ws) continue;
+        var dx = b.x - a.x, dy = b.y - a.y, dd = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+        var c = (dd - seg) / (dd * ws);
+        a.x += dx * c * wa; a.y += dy * c * wa; b.x -= dx * c * wb; b.y -= dy * c * wb;
+      }
+    }
+    for (i = 1; i < N; i++) { /* walls and floor: stop, with a little friction along the surface */
+      p = P[i]; var r = i === N - 1 ? BALL : 2;
+      if (p.y > h - r) { p.y = h - r; p.px = p.x - (p.x - p.px) * 0.7; }
+      if (p.y < r) p.y = r;
+      if (p.x < r) { p.x = r; p.py = p.y - (p.y - p.py) * 0.8; }
+      if (p.x > w - r) { p.x = w - r; p.py = p.y - (p.y - p.py) * 0.8; }
+    }
+  }
+  function path(ox, oy) { /* a smooth curve through the points: quadratic segments between midpoints */
+    g.beginPath(); g.moveTo(Q[0].x + ox, Q[0].y + oy);
+    for (var i = 1; i < N - 1; i++) { var mx = (Q[i].x + Q[i + 1].x) / 2, my = (Q[i].y + Q[i + 1].y) / 2; g.quadraticCurveTo(Q[i].x + ox, Q[i].y + oy, mx + ox, my + oy); }
+    g.lineTo(Q[N - 1].x + ox, Q[N - 1].y + oy);
+  }
+  function draw(al) { /* al: how far between the last two steps to draw, so motion is smooth at any refresh rate */
+    if (!P.length) return;
+    for (var i = 0; i < N; i++) { var p = P[i]; Q[i] = { x: p.px + (p.x - p.px) * al, y: p.py + (p.y - p.py) * al }; }
+    g.fillStyle = '#0f0f12'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(237,237,236,0.10)'; g.fillRect(ax - 40, ay - 10, 80, 3);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 5; path(3, 5); g.stroke();
+    var grd = g.createLinearGradient(0, ay, 0, ay + seg * (N - 1));
+    grd.addColorStop(0, '#9a7bff'); grd.addColorStop(1, '#3de0ff');
+    g.strokeStyle = grd; g.lineWidth = 3.6; path(0, 0); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 1; path(-0.7, -0.7); g.stroke();
+    g.fillStyle = '#ededec'; g.beginPath(); g.arc(ax, ay, 4, 0, 6.283); g.fill();
+    var e = Q[N - 1];
+    g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(e.x + 3, e.y + 5, BALL, 0, 6.283); g.fill();
+    var bg = g.createRadialGradient(e.x - 3, e.y - 3, 1, e.x, e.y, BALL);
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.35, '#c8ff2e'); bg.addColorStop(1, '#5c8a00');
+    g.fillStyle = bg; g.beginPath(); g.arc(e.x, e.y, BALL, 0, 6.283); g.fill();
+    hit.style.transform = 'translate(' + (e.x - 24) + 'px,' + (e.y - 24) + 'px)';
+    if (drag) { var q = Q[drag.i]; g.strokeStyle = 'rgba(200,255,46,0.45)'; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, 15, 0, 6.283); g.stroke(); }
+  }
+  function rest() { /* reduced motion: settle straight to rest without swinging */
+    calm = true; for (var i = 0; i < 1200; i++) step(DT); calm = false;
+    for (var j = 0; j < N; j++) { P[j].px = P[j].x; P[j].py = P[j].y; } draw(1);
+  }
+  var o = x.canvas(root, function (c) {   // x.canvas sizes it right away, before it returns
+    var sized = Math.abs(c.w - w) >= 1 || Math.abs(c.h - h) >= 1;
+    g = c.g; w = c.w; h = c.h; if (sized) build();
+    if (RM && sized) rest(); else draw(1);   // the canvas was cleared by the resize: paint it again
+  });
+  cv = o.c; cv.className = 'vrp-cv';
+  x.loop(function (t) {
+    if (!P.length || (RM && !drag)) { lastT = 0; return; }   // not sized yet, or reduced motion at rest
+    var d = lastT ? (t - lastT) / 1000 : DT; lastT = t;
+    acc += Math.min(0.05, Math.max(0, d));
+    var n = 0; while (acc >= DT && n < 15) { step(DT); acc -= DT; n++; }
+    if (n === 15) acc = 0;
+    draw(acc / DT);
+  });
+
+  function local(e) { var r = root.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  x.on(root, 'pointerdown', function (e) {
+    if (e.button) return;
+    var m = local(e), best = -1, bd = 1e9;
+    for (var i = 1; i < N; i++) { var dx = P[i].x - m.x, dy = P[i].y - m.y, d = dx * dx + dy * dy - (i === N - 1 ? 400 : 0); if (d < bd) { bd = d; best = i; } }
+    if (best < 0 || bd > 34 * 34) return;
+    drag = { i: best, x: m.x, y: m.y, id: e.pointerId, s: [{ t: performance.now(), x: m.x, y: m.y }] }; root.classList.add('vrp-grab');
+    try { root.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  x.on(root, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var m = local(e), px = clamp(m.x, 4, w - 4), py = clamp(m.y, 4, h - 4);
+    var dx = px - ax, dy = py - ay, d = Math.sqrt(dx * dx + dy * dy), reach = drag.i * seg; /* a rope does not stretch: the held point stays within reach of the pin */
+    if (d > reach) { px = ax + dx / d * reach; py = ay + dy / d * reach; }
+    drag.x = px; drag.y = py;
+    var now = performance.now(); drag.s.push({ t: now, x: px, y: py }); while (drag.s.length > 2 && now - drag.s[0].t > 80) drag.s.shift();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    /* fling: the held point leaves with the finger's speed over the last 80 ms (zero if the finger had stopped,
+       or if the page took the touch) */
+    var sm = drag.s, a = sm[0], z = sm[sm.length - 1], dt = (z.t - a.t) / 1000, p = P[drag.i];
+    var vx = 0, vy = 0; if (e.type === 'pointerup' && dt > 0.012 && performance.now() - z.t < 60) { vx = (z.x - a.x) / dt; vy = (z.y - a.y) / dt; }
+    var sp = Math.sqrt(vx * vx + vy * vy); if (sp > 3000) { vx *= 3000 / sp; vy *= 3000 / sp; }
+    p.px = p.x - vx * DT; p.py = p.y - vy * DT;
+    drag = null; quietSince = simT; root.classList.remove('vrp-grab');
+    if (RM) rest();
+  }
+  x.on(root, 'pointerup', end); x.on(root, 'pointercancel', end); x.on(root, 'lostpointercapture', end);
+};
+CODE['verlet-rope'] = [
+  '// Verlet: each point stores where it is and where it was; the difference is its speed.',
+  'const N = 26, seg = 8, ITER = 12, DT = 1 / 240;     // fixed steps: same feel at 60 or 144 Hz',
+  'const pts = Array.from({ length: N }, (_, i) => ({ x: pinX, y: pinY + i * seg, px: pinX, py: pinY + i * seg,',
+  '  w: i === 0 ? 0 : i === N - 1 ? 1 / 6 : 1 }));     // w = 1 / mass: the pin never moves, the end ball is heavy',
+  'function step(dt) {',
+  '  for (const p of pts) {',
+  '    if (!p.w || p === held) continue;',
+  '    const k = Math.exp(-0.55 * dt);                   // air drag',
+  '    const vx = (p.x - p.px) * k, vy = (p.y - p.py) * k + GRAVITY * dt * dt;',
+  '    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;',
+  '  }',
+  '  for (let it = 0; it < ITER; it++)                     // pull each link back to its length',
+  '    for (let i = 0; i < N - 1; i++) {',
+  '      const a = pts[i], b = pts[i + 1], wa = a === held ? 0 : a.w, wb = b === held ? 0 : b.w;',
+  '      if (!(wa + wb)) continue;',
+  '      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);',
+  '      const c = (d - seg) / (d * (wa + wb));             // the lighter point moves more',
+  '      a.x += dx * c * wa; a.y += dy * c * wa; b.x -= dx * c * wb; b.y -= dy * c * wb;',
+  '    }',
+  '}',
+  'let acc = 0, last = 0;',
+  'function frame(t) {',
+  '  acc += Math.min(0.05, (t - (last || t)) / 1000); last = t;',
+  '  while (acc >= DT) { step(DT); acc -= DT; }',
+  '  draw();                                               // a quadratic curve through the points',
+  '  requestAnimationFrame(frame);',
+  '}',
+  '// throw: on release, set p.px = p.x - vx * DT from the pointer speed over the last 80 ms'
+].join('\n');
+
+/* ---------- motion: boids flocking ---------- */
+demos['boids-flocking'] = function (st, x) {
+  st.innerHTML = '<div class="bfk" role="img" aria-label="A flock of small arrows flies together and turns away from the pointer"></div>';
+  var root = $('.bfk', st), w = 0, h = 0, g = null, N = 90, B = [], ptr = null, acc = 0, lastT = 0;
+  var VIEW = 34, SEP = 14, MAXV = 2.1, MINV = 1.1;
+  function seed() {
+    B = [];
+    for (var i = 0; i < N; i++) {
+      var a = Math.random() * 6.283;
+      B.push({ x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a) * 1.6, vy: Math.sin(a) * 1.6, hue: 175 + Math.random() * 60 });
+    }
+  }
+  function step(dt) {
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      for (var j = 0; j < B.length; j++) {
+        if (i === j) continue;
+        var o = B[j], dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 > VIEW * VIEW) continue;
+        n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;
+        if (d2 < SEP * SEP && d2 > 0) { var d = Math.sqrt(d2); sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }
+      }
+      var fx = 0, fy = 0;
+      if (n) {
+        fx += (ax / n - b.vx) * 0.05; fy += (ay / n - b.vy) * 0.05;   /* alignment */
+        fx += (cx / n - b.x) * 0.0022; fy += (cy / n - b.y) * 0.0022; /* cohesion */
+      }
+      fx += sx * 0.22; fy += sy * 0.22;                                /* separation */
+      var m = 40; /* soft walls: steer back before the edge */
+      if (b.x < m) fx += (m - b.x) * 0.012; if (b.x > w - m) fx -= (b.x - w + m) * 0.012;
+      if (b.y < m) fy += (m - b.y) * 0.012; if (b.y > h - m) fy -= (b.y - h + m) * 0.012;
+      if (ptr) { /* flee the pointer */
+        var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py), R = 70;
+        if (pd < R && pd > 0.1) { var k = (R - pd) / R; fx += px / pd * k * 0.9; fy += py / pd * k * 0.9; }
+      }
+      var fm = Math.sqrt(fx * fx + fy * fy), FMAX = ptr ? 0.32 : 0.16; /* a bird can only turn so hard */
+      if (fm > FMAX) { fx *= FMAX / fm; fy *= FMAX / fm; }
+      b.vx += fx * dt; b.vy += fy * dt;
+      var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+      if (sp > MAXV) { b.vx *= MAXV / sp; b.vy *= MAXV / sp; } else if (sp < MINV && sp > 0) { b.vx *= MINV / sp; b.vy *= MINV / sp; }
+    }
+    for (var q = 0; q < B.length; q++) {
+      var c = B[q]; c.x += c.vx * dt; c.y += c.vy * dt;
+      if (c.x < -10) c.x = w + 10; if (c.x > w + 10) c.x = -10; if (c.y < -10) c.y = h + 10; if (c.y > h + 10) c.y = -10;
+    }
+  }
+  function draw(trail, ah) { /* ah: fraction of a step to draw ahead, so motion is smooth between fixed steps */
+    ah = ah || 0; /* trail: how much of the old frame to wipe, scaled by frame time so trails match at any refresh rate */
+    g.fillStyle = trail ? 'rgba(15,15,18,' + trail.toFixed(3) + ')' : '#0f0f12'; g.fillRect(0, 0, w, h);
+    if (ptr) {
+      var gr = g.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 70);
+      gr.addColorStop(0, 'rgba(255,122,61,0.10)'); gr.addColorStop(1, 'rgba(255,122,61,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(ptr.x, ptr.y, 70, 0, 6.283); g.fill();
+    }
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], a = Math.atan2(b.vy, b.vx), ca = Math.cos(a), sa = Math.sin(a), L = 6.5, W = 2.6, bx = b.x + b.vx * ah, by = b.y + b.vy * ah;
+      g.fillStyle = 'hsl(' + b.hue + ',85%,68%)';
+      g.beginPath();
+      g.moveTo(bx + ca * L, by + sa * L);
+      g.lineTo(bx - ca * L * 0.6 - sa * W, by - sa * L * 0.6 + ca * W);
+      g.lineTo(bx - ca * L * 0.6 + sa * W, by - sa * L * 0.6 - ca * W);
+      g.closePath(); g.fill();
+    }
+  }
+  x.canvas(root, function (c) {   // x.canvas sizes it right away, before it returns
+    var first = !w; g = c.g; w = c.w; h = c.h; var n = w < 320 ? 70 : 90;
+    if (first || n !== N) { N = n; seed(); if (RM) for (var k = 0; k < 120; k++) step(1); }
+    draw(false);
+  });
+  x.pointer(root, {
+    move: function (px, py) { ptr = { x: px, y: py }; if (RM) { for (var k = 0; k < 4; k++) step(1); draw(false); } }, /* reduced motion: a small nudge per move, no loop */
+    leave: function () { ptr = null; if (RM) draw(false); }
+  });
+  x.on(root, 'pointercancel', function () { ptr = null; });
+  /* fixed steps of 1/60 s, so the flock flies the same at 60 and 144 Hz */
+  x.loop(function (t) {
+    if (RM || !w) return;
+    var d = lastT && t - lastT < 400 ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+    acc += d * 60; while (acc >= 1) { step(1); acc -= 1; }
+    draw(1 - Math.pow(1 - 0.28, d * 60), acc);
+  });
+};
+CODE['boids-flocking'] = [
+  '// Each boid looks at the others within VIEW px and steers by three rules.',
+  'function step() {',
+  '  for (const b of boids) {',
+  '    let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;',
+  '    for (const o of boids) {',
+  '      if (o === b) continue;',
+  '      const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);',
+  '      if (d > VIEW) continue;',
+  '      n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;',
+  '      if (d < SEP && d > 0) { sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }',
+  '    }',
+  '    let fx = sx * 0.22, fy = sy * 0.22;                          // separation: do not crowd',
+  '    if (n) {',
+  '      fx += (ax / n - b.vx) * 0.05;   fy += (ay / n - b.vy) * 0.05;   // alignment: fly like the neighbours',
+  '      fx += (cx / n - b.x) * 0.0022;  fy += (cy / n - b.y) * 0.0022;  // cohesion: move to their centre',
+  '    }',
+  '    if (pointer) { /* flee: push away from the pointer, harder when close */ }',
+  '    const f = Math.hypot(fx, fy);                                 // a bird can only turn so hard',
+  '    if (f > 0.16) { fx *= 0.16 / f; fy *= 0.16 / f; }',
+  '    b.vx += fx; b.vy += fy;',
+  '    const s = Math.hypot(b.vx, b.vy);                             // keep the speed between MIN and MAX',
+  '    const k = s > MAX ? MAX / s : s < MIN ? MIN / s : 1; b.vx *= k; b.vy *= k;',
+  '  }',
+  '  for (const b of boids) { b.x += b.vx; b.y += b.vy; }           // move all at once, after steering',
+  '}',
+  '// draw each one as a small triangle turned by Math.atan2(b.vy, b.vx);',
+  '// fill the canvas with a see-through dark colour each frame for short trails'
+].join('\n');
+
+/* ---------- motion: falling sand ---------- */
+demos['falling-sand'] = function (st, x) {
+  st.innerHTML = '<div class="fsd"><div class="fsd-glass"><canvas role="img" aria-label="Sand falling through an hourglass. Hold on the glass to pour more."></canvas></div>' +
+    '<span class="fsd-n" aria-hidden="true"><b>0</b><span class="fsd-l">grains</span><i class="fsd-full" hidden>full</i></span></div>';
+  var root = $('.fsd', st), glass = x.dragArea($('.fsd-glass', st)), cv = $('canvas', st), ctx = cv.getContext('2d');
+  var nOut = $('.fsd-n b', st), fullOut = $('.fsd-full', st), lblOut = $('.fsd-l', st);
+  var C = 64, R = 96, EMPTY = 0, WALL = 1, CAP = 255;
+  cv.width = C; cv.height = R;
+  var g = new Uint8Array(C * R), inside = new Uint8Array(C * R), img = ctx.createImageData(C, R);
+  var PAL = [
+    [[232, 192, 122], [217, 169, 95], [240, 207, 143], [201, 149, 78]],
+    [[200, 255, 46], [168, 222, 30], [218, 255, 120], [150, 200, 20]],
+    [[255, 79, 163], [235, 60, 140], [255, 130, 190], [210, 50, 120]],
+    [[61, 224, 255], [40, 190, 230], [130, 236, 255], [30, 160, 210]],
+    [[160, 130, 255], [130, 100, 240], [190, 170, 255], [110, 80, 220]]
+  ];
+  var neck = 1.5, maxW = 27, cy = (R - 1) / 2, capacity = 0, yy, xx;
+  function halfW(y) { /* the glass outline: half width per row, -1 outside the bulbs */
+    var v = Math.abs(y - cy) / (cy - 3);
+    if (v > 1) return -1;
+    var u = Math.min(1, v * 1.2), hw = neck + (maxW - neck) * (u < .8 ? u : .8 + .2 * Math.sin((u - .8) / .2 * Math.PI / 2));
+    if (v > .82) hw *= Math.sqrt(Math.max(0, 1 - Math.pow((v - .82) / .18, 2)));
+    return hw;
+  }
+  for (yy = 0; yy < R; yy++) {
+    var hw = halfW(yy);
+    for (xx = 0; xx < C; xx++) {
+      var ii = yy * C + xx;
+      if (yy < 3 || yy >= R - 3) { g[ii] = CAP; continue; }
+      if (hw >= 0 && Math.abs(xx - (C - 1) / 2) <= hw) { inside[ii] = 1; g[ii] = EMPTY; if (yy < cy) capacity++; }
+      else g[ii] = WALL;
+    }
+  }
+  var limit = Math.floor(capacity * .9), count = 0, pourCol = 0, startN = Math.floor(capacity * .72);
+  function fillTop(n) {
+    for (var y = Math.floor(cy) - 1; y >= 3 && n > 0; y--) for (var x2 = 0; x2 < C && n > 0; x2++) { var i = y * C + x2; if (inside[i] && g[i] === EMPTY) { g[i] = 2 + ((Math.random() * 4) | 0); n--; count++; } }
+  }
+  fillTop(startN);
+  var moved = 1, flipping = false, flipT = 0, still = 0;
+  /* each grain keeps a fall speed (cells per step) that grows with gravity, so the stream through the neck
+     speeds up as it falls; a grain that lands loses its speed and then slides off sideways like sand */
+  var vel = new Float32Array(C * R), GS = .09, VMAX = 4;
+  function step() {
+    moved = 0;
+    for (var y = R - 2; y >= 0; y--) {   // bottom up, so a grain moves at most once per step
+      var ltr = Math.random() < .5;      // alternate the sweep direction, or piles lean one way
+      for (var k = 0; k < C; k++) {
+        var x2 = ltr ? k : C - 1 - k, i = y * C + x2, v = g[i];
+        if (v < 2 || v === CAP) continue;
+        var b = i + C;
+        if (g[b] === EMPTY) {
+          var sp = Math.min(VMAX, vel[i] + GS), n = Math.max(1, sp | 0), j = i;
+          while (n-- > 0 && j + C < C * R && g[j + C] === EMPTY) j += C;
+          g[j] = v; vel[j] = j + C < C * R && g[j + C] === EMPTY ? sp : sp * .4; g[i] = EMPTY; vel[i] = 0; moved++; continue;
+        }
+        vel[i] = 0;
+        var d = Math.random() < .5 ? -1 : 1;
+        if (x2 + d >= 0 && x2 + d < C && g[b + d] === EMPTY) { g[b + d] = v; vel[b + d] = 0; g[i] = EMPTY; moved++; continue; }
+        if (x2 - d >= 0 && x2 - d < C && g[b - d] === EMPTY) { g[b - d] = v; vel[b - d] = 0; g[i] = EMPTY; moved++; }
+      }
+    }
+  }
+  function topCount() { var n = 0; for (var i = 0; i < C * Math.floor(cy); i++) if (g[i] >= 2 && g[i] !== CAP) n++; return n; }
+  function paint() {
+    var d = img.data;
+    for (var i = 0; i < C * R; i++) {
+      var v = g[i], o = i * 4, x2 = i % C, y = (i / C) | 0;
+      if (v === EMPTY) { d[o] = 255; d[o + 1] = 255; d[o + 2] = 255; d[o + 3] = 10 + (x2 % 64 < 20 && x2 > 14 ? 8 : 0); }
+      else if (v === WALL) {
+        var edge = (x2 > 0 && inside[i - 1]) || (x2 < C - 1 && inside[i + 1]) || (y > 0 && inside[i - C]) || (y < R - 1 && inside[i + C]);
+        if (edge) { d[o] = 205; d[o + 1] = 220; d[o + 2] = 255; d[o + 3] = 120; } else d[o + 3] = 0;
+      }
+      else if (v === CAP) { var t = (y === 2 || y === R - 3) ? 70 : 48; d[o] = t; d[o + 1] = t - 4; d[o + 2] = t + 10; d[o + 3] = 255; }
+      else { var c = PAL[((v - 2) >> 2) % PAL.length][(v - 2) & 3]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+    }
+    ctx.putImageData(img, 0, 0);
+    nOut.textContent = count.toLocaleString('en-US'); fullOut.hidden = count < limit; lblOut.hidden = !fullOut.hidden;
+  }
+  var pointer = null;
+  function pour() {
+    if (!pointer || flipping) return;
+    var b = cv.getBoundingClientRect();
+    var px = Math.floor((pointer.x - b.left) / b.width * C), py = Math.floor((pointer.y - b.top) / b.height * R);
+    for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+      if (count >= limit) return;
+      var x2 = px + dx, y = py + dy; if (x2 < 0 || y < 0 || x2 >= C || y >= R) continue;
+      var i = y * C + x2;
+      if (inside[i] && g[i] === EMPTY && Math.random() < .35) { g[i] = 2 + pourCol * 4 + ((Math.random() * 4) | 0); count++; }
+    }
+  }
+  function flip() { /* the top ran empty: turn the glass over, then swap the grid end for end and trim the extra grains */
+    flipping = true;
+    glass.style.transform = 'rotate(180deg)';
+    flipT = setTimeout(function () {
+      for (var a = 0, z = C * R - 1; a < z; a++, z--) { var t = g[a]; g[a] = g[z]; g[z] = t; }
+      vel.fill(0);
+      for (var e = 0; e < C * R && count > startN; e++) if (g[e] >= 2 && g[e] !== CAP) { g[e] = EMPTY; count--; }
+      glass.classList.add('fsd-snap'); glass.style.transform = '';
+      paint(); void glass.offsetWidth; glass.classList.remove('fsd-snap');
+      flipping = false; still = 0; moved = 1;
+    }, 950);
+  }
+  x.offs.push(function () { clearTimeout(flipT); });
+  var last = 0, acc = 0;
+  x.loop(function (now) {
+    if (RM && !pointer && !moved) { last = 0; return; }   // reduced motion: runs only while sand moves, never flips by itself
+    var dt = last && now - last < 400 ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+    if (flipping) return;
+    pour();
+    acc += dt * 60;
+    var n = 0; while (acc >= 1 && n < 3) { step(); acc--; n++; }   // 60 steps a second at any refresh rate
+    if (acc > 3) acc = 0;
+    if (!RM) {
+      still = moved === 0 ? still + dt : 0;
+      if (still > .5 && !pointer && topCount() === 0) flip();
+    }
+    paint();
+  });
+  x.on(glass, 'pointerdown', function (e) {
+    if (e.button) return;
+    pointer = { x: e.clientX, y: e.clientY, id: e.pointerId }; pourCol = 1 + (pourCol % (PAL.length - 1));   // each pour gets the next colour
+    try { glass.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  x.on(glass, 'pointermove', function (e) { if (pointer && e.pointerId === pointer.id) { pointer.x = e.clientX; pointer.y = e.clientY; } });
+  function release() { pointer = null; moved = 1; }
+  x.on(glass, 'pointerup', release); x.on(glass, 'pointercancel', release); x.on(glass, 'lostpointercapture', release);
+  if (RM) { for (var s = 0; s < 160; s++) step(); }
+  paint();
+};
+CODE['falling-sand'] = [
+  '// A grid of cells: 0 empty, 1 wall, 2+ sand (the value also picks a colour).',
+  '// Each step sweeps from the bottom row up, so a grain moves at most once.',
+  'function step() {',
+  '  for (let y = ROWS - 2; y >= 0; y--) {',
+  '    const ltr = Math.random() < 0.5;                // alternate the sweep, or piles lean one way',
+  '    for (let k = 0; k < COLS; k++) {',
+  '      const x = ltr ? k : COLS - 1 - k, i = y * COLS + x;',
+  '      if (grid[i] < 2) continue;                       // only sand moves',
+  '      const below = i + COLS, d = Math.random() < 0.5 ? -1 : 1;',
+  '      if (grid[below] === 0) move(i, below);           // fall straight down',
+  '      else if (grid[below + d] === 0) move(i, below + d);   // or slide off a pile, random side first',
+  '      else if (grid[below - d] === 0) move(i, below - d);',
+  '    }',
+  '  }',
+  '}',
+  'function move(a, b) { grid[b] = grid[a]; grid[a] = 0; }',
+  '// Extra: a falling grain keeps a speed (vel += 0.09 per step, up to 4 cells), so the stream speeds up.',
+  '// Draw: one canvas pixel per cell through putImageData, scaled up with image-rendering: pixelated.',
+  '// Hourglass: walls outside a waist-shaped outline. When the top is empty, rotate the glass 180deg with CSS,',
+  '// then reverse the array (grid.reverse()) and drop the rotation in the same frame.'
+].join('\n');
+
+/* ---------- motion: reaction-diffusion ---------- */
+demos['reaction-diffusion'] = function (st, x) {
+  st.innerHTML = '<div class="rdf"><canvas class="rdf-cv" role="img" aria-label="Coral-like pattern that grows by itself. Drag to cut paths through it."></canvas>' +
+    '<button type="button" class="rdf-btn">Restart</button></div>';
+  var root = $('.rdf', st), cv = x.dragArea($('.rdf-cv', st)), g = cv.getContext('2d'), btn = $('.rdf-btn', st);
+  var GW = 240, GH = 174, S = 0, U, V, U2, V2, img, D;
+  function alloc() { /* the grid is 240 cells wide; its height follows the tile shape */
+    var rw = root.clientWidth || 360, rh = root.clientHeight || 260;
+    var gh = clamp(Math.round(GW * rh / rw), 120, 220);
+    if (S && gh === GH) return false;
+    GH = gh; S = GW * GH; cv.width = GW; cv.height = GH;
+    U = new Float32Array(S); V = new Float32Array(S); U2 = new Float32Array(S); V2 = new Float32Array(S);
+    img = g.createImageData(GW, GH); D = img.data;
+    for (var p = 0; p < S; p++) D[p * 4 + 3] = 255;
+    return true;
+  }
+  var F = 0.0545, K = 0.062, DU = 0.7, DV = 0.35, ITERS = 14;
+  var paint = null, born = 0, fading = false, fadeT = 0, now = performance.now(), lastT = 0;
+  /* colour ramp: ink -> violet -> cyan -> cream */
+  var LUT = new Uint8ClampedArray(256 * 3), stops = [[0, 15, 15, 18], [0.35, 60, 36, 107], [0.7, 61, 224, 255], [1, 237, 237, 236]];
+  for (var i = 0; i < 256; i++) {
+    var xv = i / 255, s = 0; while (s < stops.length - 2 && xv > stops[s + 1][0]) s++;
+    var a = stops[s], b = stops[s + 1], k = (xv - a[0]) / (b[0] - a[0]);
+    for (var c = 0; c < 3; c++) LUT[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * k;
+  }
+  function dab(cx, cy, r) {
+    for (var y = -r; y <= r; y++) for (var x2 = -r; x2 <= r; x2++) {
+      if (x2 * x2 + y * y > r * r) continue;
+      var j = ((cx + x2 + GW) % GW) + ((cy + y + GH) % GH) * GW;
+      U[j] = 0.5; V[j] = 0.25 + Math.random() * 0.02;
+    }
+  }
+  function seed() {
+    U.fill(1); V.fill(0);
+    for (var n = 0; n < 26; n++) dab(8 + Math.floor(Math.random() * (GW - 16)), 8 + Math.floor(Math.random() * (GH - 16)), 3 + Math.floor(Math.random() * 4));
+    born = now;
+  }
+  /* brush: clear a hole so the stroke shows on a full field, and seed a thin ring so it also grows on an empty one */
+  function brush(cx, cy) {
+    var R = 8;
+    for (var y = -R - 2; y <= R + 2; y++) for (var x2 = -R - 2; x2 <= R + 2; x2++) {
+      var d2 = x2 * x2 + y * y; if (d2 > (R + 2) * (R + 2)) continue;
+      var j = ((cx + x2 + GW) % GW) + ((cy + y + GH) % GH) * GW;
+      if (d2 <= R * R) { U[j] = 1; V[j] = 0; } else if (Math.random() < 0.5) { U[j] = 0.5; V[j] = 0.25; }
+    }
+  }
+  function step() { /* one Gray-Scott step: 9-point Laplacian, wrapping at the edges */
+    for (var y = 0; y < GH; y++) {
+      var ym = ((y - 1 + GH) % GH) * GW, y0 = y * GW, yp = ((y + 1) % GH) * GW;
+      for (var x2 = 0; x2 < GW; x2++) {
+        var xm = (x2 - 1 + GW) % GW, xp = (x2 + 1) % GW, i = y0 + x2;
+        var u = U[i], v = V[i];
+        var lu = 0.2 * (U[y0 + xm] + U[y0 + xp] + U[ym + x2] + U[yp + x2]) + 0.05 * (U[ym + xm] + U[ym + xp] + U[yp + xm] + U[yp + xp]) - u;
+        var lv = 0.2 * (V[y0 + xm] + V[y0 + xp] + V[ym + x2] + V[yp + x2]) + 0.05 * (V[ym + xm] + V[ym + xp] + V[yp + xm] + V[yp + xp]) - v;
+        var uvv = u * v * v;
+        U2[i] = u + DU * lu - uvv + F * (1 - u);
+        V2[i] = v + DV * lv + uvv - (K + F) * v;
+      }
+    }
+    var t = U; U = U2; U2 = t; t = V; V = V2; V2 = t;
+  }
+  function render() {
+    for (var i = 0; i < S; i++) {
+      var z = clamp((V[i] - 0.03) / 0.36, 0, 1); z = z * z * (3 - 2 * z); var q = (z * 255) | 0, o = i * 4, l = q * 3;
+      D[o] = LUT[l]; D[o + 1] = LUT[l + 1]; D[o + 2] = LUT[l + 2];
+    }
+    g.putImageData(img, 0, 0);
+  }
+  function restart() {
+    if (!S) return;
+    if (RM) { seed(); for (var n = 0; n < 1400; n++) step(); render(); return; }
+    if (fading) return; fading = true; cv.classList.add('rdf-fade');
+    fadeT = setTimeout(function () { seed(); for (var n = 0; n < 220; n++) step(); render(); cv.classList.remove('rdf-fade'); fading = false; }, 600);
+  }
+  x.offs.push(function () { clearTimeout(fadeT); });
+  function boot() { seed(); for (var n = 0; n < (RM ? 1400 : 260); n++) step(); render(); }
+  if (root.clientWidth) { alloc(); boot(); }   // a tile not laid out yet waits for its first size, so it boots once
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { if (alloc()) boot(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+
+  x.loop(function (t) {
+    var gap = lastT ? t - lastT : 16; lastT = t;
+    if (gap > 400) born += gap;   // it was off screen: the clock does not run on, so it never restarts the moment it returns
+    now = t;
+    if (!S || (RM && !paint)) return;
+    if (paint) {
+      var lx = paint.lx == null ? paint.x : paint.lx, ly = paint.ly == null ? paint.y : paint.ly, nn = Math.max(1, Math.ceil(Math.hypot(paint.x - lx, paint.y - ly) / 4));
+      for (var q = 1; q <= nn; q++) brush(Math.round(lx + (paint.x - lx) * q / nn), Math.round(ly + (paint.y - ly) * q / nn));
+      paint.lx = paint.x; paint.ly = paint.y;
+    }
+    for (var n = 0; n < ITERS; n++) step();
+    render();
+    if (!paint && !fading && now - born > 26000) restart();   // endless loop: grow for 26 s, then start fresh
+  });
+  function cell(e) { var r = cv.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - r.left) / r.width * GW), 0, GW - 1), y: clamp(Math.floor((e.clientY - r.top) / r.height * GH), 0, GH - 1) }; }
+  x.on(cv, 'pointerdown', function (e) {
+    if (e.button || !S) return;
+    paint = cell(e); paint.id = e.pointerId; born = now;
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  x.on(cv, 'pointermove', function (e) {
+    if (!paint || e.pointerId !== paint.id) return;
+    var c2 = cell(e); paint.x = c2.x; paint.y = c2.y;
+  });
+  function end(e) {
+    if (!paint || e.pointerId !== paint.id) return;
+    paint = null; born = now;
+    if (RM) { for (var n = 0; n < 200; n++) step(); render(); }
+  }
+  x.on(cv, 'pointerup', end); x.on(cv, 'pointercancel', end); x.on(cv, 'lostpointercapture', end);
+  x.on(btn, 'click', restart);
+};
+CODE['reaction-diffusion'] = [
+  '// Gray-Scott: two chemicals U and V on a grid. V eats U to make more V (u * v * v),',
+  '// U is fed in at rate F and V is removed at rate K + F. Both spread out (diffuse), U twice as fast.',
+  'const F = 0.0545, K = 0.062, DU = 0.7, DV = 0.35;   // these two numbers pick the pattern: coral',
+  'function step() {',
+  '  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {',
+  '    const i = y * W + x, u = U[i], v = V[i];',
+  '    const lu = laplace(U, x, y), lv = laplace(V, x, y);  // 0.2 x the 4 sides + 0.05 x the 4 corners - centre',
+  '    const uvv = u * v * v;',
+  '    U2[i] = u + DU * lu - uvv + F * (1 - u);',
+  '    V2[i] = v + DV * lv + uvv - (K + F) * v;',
+  '  }',
+  '  [U, U2] = [U2, U]; [V, V2] = [V2, V];                // swap buffers',
+  '}',
+  '// start: U = 1, V = 0 everywhere, plus a few small dots of V = 0.25',
+  '// each frame: 14 steps, then colour each cell from V through a ramp and putImageData',
+  '// painting: set U = 1, V = 0 under the pointer to cut a path that grows back'
 ].join('\n');

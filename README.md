@@ -9,17 +9,17 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-153 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+160 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
 |---|---|---|
-| Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
+| Cursor and hover | 16 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick, verlet rope |
 | Scroll | 11 | Parallax, sticky scroll reveal, scroll stack, section hijack, rubber-band overscroll, scroll progress bar, scroll fly-through |
 | Text | 11 | Text scramble, glitch text, neon text glow, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 17 | Glassmorphism, liquid glass, metallic paint, border beam, aurora background, CRT scanlines, god rays, water caustics, bloom glow |
+| Backgrounds and surfaces | 20 | Glassmorphism, liquid glass, metallic paint, border beam, aurora background, retro grid, cloud shader, procedural flame, CRT scanlines, god rays, water caustics, bloom glow |
 | Layout | 7 | Bento grid, layout grid, staggered perspective grid, swipeable card stack, image comparison slider, resizable split pane |
-| Transitions | 12 | View transitions, Dynamic Island morph, marquee, animated beam, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
+| Transitions | 15 | View transitions, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
 | Micro-interactions | 15 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, swipe actions, morphing icon |
 | Essentials | 54 | Tab underline, chip, toggle switch, range slider, wheel picker, OTP input, password strength meter, tree view, context menu, bottom sheet, typing indicator, toast, command palette, drop zone |
