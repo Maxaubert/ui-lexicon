@@ -43,12 +43,15 @@ var SUBICON = {
   /* scroll */
   'Scroll-linked': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
   'Pinning and paging': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
+  'Scroll physics': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
   /* text */
   'Reveals and motion': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Glow and glitch': 'M13 2L4 14h7l-1 8 9-12h-7z',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
   /* backgrounds and surfaces */
   'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
   'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  'Animated backgrounds': 'M3 5h18v14H3zM3 12c3-3 5-3 9 0s6 3 9 0M3 16c3-3 5-3 9 0s6 3 9 0',
   /* layout */
   'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
   'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',
@@ -158,6 +161,7 @@ var VERB = { // verb: [mouse label, touch label, icon]
   Type: ['Type', 'Type', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'], Keys: ['Press keys', 'Press keys', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
   Tab: ['Press Tab', 'Tap', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
   Swipe: ['Swipe', 'Swipe', 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'],
+  'Right-click': ['Right-click', 'Long-press', 'M9 11.5V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L4.5 16a1.6 1.6 0 0 1 2.4-2.1L9 16'],
   Watch: ['Watch', 'Watch', 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']
 };
 var HINT_CORNER = 'tl'; // the corner that covers the least demo content across all tiles (measured); META hc overrides it per tile

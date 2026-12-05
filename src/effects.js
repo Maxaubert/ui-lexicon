@@ -34,24 +34,34 @@ var E = [
   ['essentials', 'Hamburger menu', 'menu icon, three-line icon, nav toggle', 'A button with three stacked lines that opens the navigation, mostly on small screens.', 'keep'],
   ['essentials', 'Mega menu', 'big dropdown, rich nav panel', 'A wide dropdown panel under a nav item that shows many links in columns, often with icons.', 'keep'],
   ['essentials', 'Breadcrumb', 'breadcrumb trail, path nav', 'A row of links showing where you are in the site, like Home / Shop / Shoes.', 'keep'],
+  ['essentials', 'Tree view', 'file tree, nested list, outline tree, folder tree', 'A nested list where each folder opens or closes to show what is inside, and the arrow keys walk through it.', 'new'],
   ['essentials', 'Accordion', 'collapsible, expandable section, FAQ list', 'A stack of headings where clicking one opens its content and often closes the others.', 'keep'],
   ['essentials', 'Tooltip', 'hint bubble, hover label', 'A small text bubble that appears near an element on hover or focus to explain it.', 'keep'],
   ['essentials', 'Popover', 'popup panel, flyout, floating card', 'A small floating panel with richer content that opens next to a button and closes when you click away.', 'keep'],
   ['essentials', 'Dropdown menu', 'select menu, overflow menu, kebab menu', 'A list of actions or options that drops down from a button when you click it.', 'keep'],
+  ['essentials', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
   ['essentials', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
   ['essentials', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
+  ['essentials', 'Bottom sheet', 'snap points, detents, draggable sheet, half sheet', 'A panel rises from the bottom and can be dragged to snap at peek, half and full height, or swiped away. A fast flick carries it further.', 'new'],
   ['essentials', 'Backdrop', 'scrim, overlay, dimmer', 'The dark layer behind a modal or drawer that dims the page and catches outside clicks.', 'keep'],
   ['essentials', 'Toast', 'snackbar, notification pop, flash message', 'A short message that pops up at a screen edge, then disappears by itself.', 'keep'],
   ['essentials', 'Badge', 'notification dot, counter bubble, status dot', 'A tiny dot or number on an icon that shows something new or a count.', 'keep'],
   ['essentials', 'Avatar stack', 'avatar group, face pile', 'A row of overlapping profile pictures, often ending with a +N count.', 'keep'],
   ['essentials', 'Skeleton loader', 'skeleton screen, placeholder shimmer, ghost loading', 'Grey placeholder shapes shaped like the content, with a shimmer, shown while data loads.', 'keep'],
   ['essentials', 'Spinner', 'loading circle, activity indicator, throbber', 'A small rotating ring or dots that tells you something is loading.', 'keep'],
+  ['essentials', 'Typing indicator', 'three dots bubble, is typing, chat dots', 'Three dots in a chat bubble bounce in turn to show that someone, or an AI, is writing a reply.', 'new'],
   ['essentials', 'Progress bar', 'loading bar, progress indicator', 'A bar that fills from left to right to show how much of a task is done.', 'keep'],
   ['essentials', 'Stepper', 'wizard steps, multi-step form, step indicator', 'A row of numbered steps that shows where you are in a multi-step flow.', 'keep'],
   ['essentials', 'Pagination', 'page numbers, pager', 'Numbered links and arrows that split a long list into pages.', 'keep'],
   ['essentials', 'Carousel', 'slider, slideshow, image rotator', 'A row of slides you move through with arrows, dots, or swipe, one view at a time.', 'keep'],
   ['essentials', 'Command palette', 'command bar, Cmd+K menu, quick switcher', 'A search box that opens over the page with a key shortcut and lets you jump to any action.', 'keep'],
   ['essentials', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
+  ['essentials', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
+  ['essentials', 'Wheel picker', 'drum picker, iOS time picker, scroll picker', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum.', 'new'],
+  ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
+  ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
+  ['essentials', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
+  ['essentials', 'Password strength meter', 'strength bar, password meter, show password toggle', 'A coloured bar under a password field fills and changes colour as the password gets stronger, with a checklist and an eye button that shows the text.', 'new'],
   ['essentials', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
   ['essentials', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
   ['essentials', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
@@ -81,6 +91,7 @@ var E = [
   ['micro', 'Press feedback', 'squish button, tactile push-down, 3D button, active scale', 'On mouse or finger down the button shrinks or sinks onto its shadow, then springs back on release.', 'new'],
   ['micro', 'Text roll', 'swap-on-hover label, slot-machine link text, double text hover', 'On hover each letter of a label rolls up and is replaced by a copy from below with a small stagger.', 'new'],
   ['micro', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
+  ['micro', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
   ['micro', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
   ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
@@ -96,6 +107,7 @@ var E = [
   ['cursor', 'Canvas reveal', 'dot expansion, dot-field reveal', 'A field of dots grows and fills the card on hover.', 'new'],
   ['cursor', 'Ripple distortion', 'water ripple warp, shockwave displacement', 'Clicks and movement send expanding rings that bend the image beneath like water.', 'new'],
   ['cursor', 'Inertia flick', 'momentum drag, fling, throw physics', 'Drag the block and let go. It keeps your release speed, slows smoothly, bounces off the edges and settles into the nearest slot when it slows down.', 'new'],
+  ['cursor', 'Verlet rope', 'physics cable, hanging string, rope simulation', 'A rope hangs from a pin and sways in a breeze. Grab it, swing it and let go: it keeps your throw and settles with small wobbles.', 'new'],
   ['cursor', 'Custom cursor', 'cursor follower, cursor trail, ring cursor', 'A small dot replaces the pointer and a ring follows it with a slight lag, growing over links and buttons.', 'keep'],
   ['scroll', 'Parallax scrolling', 'counter-scroll columns, opposing parallax', 'Layers or columns move at different speeds, or in opposite directions, as you scroll, which adds depth.', 'new'],
   ['scroll', 'Sticky scroll reveal', 'scrollytelling, pinned scroll', 'A visual stays pinned while text sections scroll past, and the visual changes with each section.', 'new'],
@@ -105,6 +117,7 @@ var E = [
   ['scroll', 'Kinetic typography on scroll', 'scroll-driven type, scroll-choreographed text', 'Large type moves, scales or rotates in step with scroll for the whole page, not just once.', 'new'],
   ['scroll', 'Thread unravel', 'image strips, ribbon peel, loom effect', 'An image is cut into many horizontal bands that each slide out at their own speed and flutter, like threads pulled loose.', 'new'],
   ['scroll', 'Section hijack', 'observer paging, fullpage scroll, wheel and swipe snap', 'One wheel tick, swipe or arrow key moves exactly one full panel with a timed wipe. Extra input is ignored until the move ends.', 'new'],
+  ['scroll', 'Rubber-band overscroll', 'elastic overscroll, iOS bounce, bounce scroll', 'Dragging past the end of a list stretches it with growing resistance, then it springs back.', 'new'],
   ['scroll', 'Scroll progress bar', 'reading progress indicator, page progress line', 'A thin bar at the top grows as you scroll down the page or container.', 'new'],
   ['text', 'Text scramble', 'decode effect, encrypted text, hyper text', 'Text starts as random characters and resolves letter by letter into the real words.', 'keep'],
   ['text', 'Split text animation', 'scroll float, letter stagger, kinetic reveal', 'Words or letters animate in one by one, in an order like start, centre-out or edges-in.', 'keep'],
@@ -115,6 +128,8 @@ var E = [
   ['text', 'Typewriter', 'typing effect, typed text', 'Words type out one letter at a time behind a blinking caret, then delete and make room for the next word.', 'keep'],
   ['text', 'Odometer number', 'rolling digits, sliding number, slot-machine counter', 'Each digit rolls up or down to its new value when a number changes.', 'new'],
   ['text', 'Text shimmer', 'thinking shimmer, working indicator, loading text sweep', 'A bright band sweeps across a line of text again and again to show that something is running.', 'new'],
+  ['text', 'Glitch text', 'RGB split text, cyberpunk glitch, chromatic glitch', 'Text flickers with offset red and cyan copies and sliced jitter, like a broken signal.', 'new'],
+  ['text', 'Neon text glow', 'neon sign text, flicker neon, glowing text', 'Letters glow like a neon tube with a bright core, a soft halo and one loose letter that flickers.', 'new'],
   ['surface', 'Glassmorphism', 'frosted glass, backdrop blur', 'A translucent panel that blurs what is behind it, with a thin light border.', 'keep'],
   ['surface', 'Neumorphism', 'soft UI', 'Soft shapes that look pressed out of or into the background, using a light and a dark shadow.', 'keep'],
   ['surface', 'Holographic card', 'foil card, iridescent card', 'A rainbow foil sheen that shifts as the card or the pointer moves.', 'keep'],
@@ -123,17 +138,30 @@ var E = [
   ['surface', 'Progressive blur', 'variable blur, graduated blur', 'Blur that ramps up toward an edge, so content fades out softly and not on a hard line.', 'new'],
   ['surface', 'Gooey filter', 'metaball, goo effect, SVG threshold blur', 'Shapes merge and separate like liquid when they touch. It is an SVG blur plus a threshold.', 'new'],
   ['surface', 'Datamosh', 'pixel bleed, feedback smear, I-frame drop', 'Each frame is built from blocks of the previous output pushed along motion vectors, and only a few blocks get the fresh image back, so pictures smear and tear like a broken video codec.', 'new'],
+  ['surface', 'CRT scanlines', 'retro monitor effect, old TV screen, phosphor glow', 'Horizontal lines, a slight flicker and a curved glow make the screen look like an old tube monitor.', 'new'],
   ['surface', 'Shine sweep', 'sheen, glint, shimmer button', 'A diagonal band of light sweeps once across a button or card when you hover it.', 'keep'],
+  ['surface', 'Border beam', 'traveling border light, running border, beam border', 'A short bright light runs around the edge of a card or button in a loop, with a soft glow trailing it.', 'new'],
+  ['surface', 'Aurora background', 'northern lights gradient, aurora gradient, aurora hero', 'Soft coloured bands drift slowly across a dark background like the northern lights, often behind a hero title.', 'new'],
+  ['surface', 'Retro grid', 'synthwave grid, outrun floor, neon horizon grid', 'A neon grid floor runs toward the viewer under a striped sunset sun, like a synthwave album cover.', 'new'],
+  ['surface', 'Cloud shader', 'procedural clouds, noise sky, fBm clouds', 'Soft clouds drift across a sky that a shader draws from noise alone, lit on the sun side, in day, dusk or night colours.', 'new'],
+  ['surface', 'Procedural flame', 'FBM fire, shader fire band, noise flame', 'A band of fire licks up from the bottom edge behind a heading, drawn from noise with no image, and burns higher when you stoke it.', 'new'],
   ['layout', 'Bento grid', 'modular tile grid', 'Tiles of different sizes packed into one tidy grid, like a bento box.', 'new'],
   ['layout', 'Layout grid', 'expand-in-place grid, FLIP expand', 'Click an item and it grows in place to a large view while the others move aside.', 'new'],
   ['layout', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
+  ['layout', 'Swipeable card stack', 'Tinder swipe, swipe deck, swipe cards', 'Drag the top card left or right: it turns and flies off to like or dismiss, and the next card rises.', 'new'],
   ['layout', 'Staggered perspective grid', '3D grid scroll, tilted card wall, stagger from origin', 'Cards on a tilted 3D plane rise, turn and fade in with a delay set by their distance from an origin card, so a wave crosses the grid. Click any card to start the wave there.', 'new'],
   ['layout', 'Image comparison slider', 'before and after slider, split reveal, compare handle', 'A draggable handle splits two images so you can wipe between before and after.', 'new'],
+  ['layout', 'Resizable split pane', 'splitter, resizable panels, split view, pane divider', 'A divider between two panels that you drag to share the space between them, and it lights up on hover and drag.', 'new'],
   ['motion', 'View transitions', 'shared element transition, page morph, parallel page transition', 'Old and new pages animate together, with shared elements carried across so it looks like one object moving.', 'new'],
   ['motion', 'Disintegrating gallery', 'pixel dissolve, shatter carousel', 'Images break into squares at the screen edges and rebuild as they move back in.', 'new'],
   ['motion', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
+  ['motion', 'Boids flocking', 'murmuration, swarm simulation, flocking', 'Many small arrows fly like a flock of birds: each one matches its neighbours, keeps a little space and turns away from the pointer.', 'new'],
+  ['motion', 'Falling sand', 'sand hourglass, cellular automaton sand, powder toy', 'Grains pour through the neck of an hourglass and pile up in slopes. You can pour more, and the glass flips itself when the top runs empty.', 'new'],
+  ['motion', 'Reaction-diffusion', 'Turing patterns, Gray-Scott, coral growth', 'Coral-like spots and stripes grow, branch and fill the surface from two simulated chemicals, and paths you cut through them grow back.', 'new'],
   ['motion', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
+  ['motion', 'Dynamic Island morph', 'pill-to-expanded island, live activity pill', 'A black pill grows and shrinks to show a status or an alert, animating its width and corner radius between compact and expanded states.', 'new'],
   ['motion', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
+  ['motion', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
   ['motion', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
   ['motion', 'Animated list', 'staggered list insert, notification feed, list enter animation', 'New items slide into a list one after another and push the others down smoothly, and removed items collapse away.', 'new'],
   ['depth', 'Tilt card', '3D tilt, perspective tilt, vanilla-tilt', 'A card tilts in every direction by where the cursor is on it, up to 25 degrees, with a moving glare, layered depth and a spring return.', 'keep'],
@@ -158,16 +186,12 @@ var E = [
   ['surface', 'Bloom glow', 'HDR glow, light bleed', 'Neon shapes and text spill soft light into the dark around them, and the glow swells when the pointer hovers a sign.', 'new']
 ];
 var CUT = [
-  ['Aurora background', 'Soft blurred colour blobs; everywhere and no special name.', 'aur'],
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
-  ['Border beam', 'Animated border; basic and overused (your call).', 'bm'],
   ['Morphing blob', 'Border-radius blob; generic decoration. Gooey filter is the better, named version.', 'bl'],
   ['Grain overlay', 'Noise texture layer; just a PNG or SVG filter on top.', 'gr']
 ];
 var MINI = {
-  aur: '<div class="m-aur"><i style="background:#6d5bff;left:12%;top:8%"></i><i style="background:#ff4fa3;left:44%;top:30%;animation-delay:-2s"></i><i style="background:#3de0ff;left:62%;top:0;animation-delay:-3.5s"></i></div>',
   gt: '<b class="m-gt">Gradient</b>',
-  bm: '<div class="m-bm"><div></div></div>',
   bl: '<div class="m-bl"></div>',
   gr: '<div class="m-gr"></div>'
 };
@@ -209,10 +233,12 @@ var META = {
   'hamburger-menu': { c: 2, r: 2, hint: 'tap the menu icon', act: 'Click', hc: 'bl' },
   'mega-menu': { c: 4, r: 2, bg: 'ink', hint: 'hover or click Products', act: 'Hover or click', hc: 'bl' },
   'breadcrumb': { c: 2, r: 1, hint: 'go back up, then down again', act: 'Click' },
+  'tree-view': { c: 2, r: 2, bg: 'ink', hint: 'click a folder to open it, or click a row and use the arrow keys', act: 'Click', hc: 'tr' },
   'accordion': { c: 2, r: 2, bg: 'ink', hint: 'open a question', act: 'Click', hc: 'bl' },
   'tooltip': { c: 2, r: 2, bg: 'ink', hint: 'hover, focus or tap a button', act: 'Hover' },
   'popover': { c: 2, r: 2, bg: 'ink', hint: 'click outside to close, click the name to open', act: 'Click' },
   'dropdown-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the dots, or use the arrow keys', act: 'Click', hc: 'bl' },
+  'context-menu': { c: 2, r: 2, bg: 'ink', hint: 'right-click a file (long-press on touch, Shift+F10 on the keyboard), then pick an action', act: 'Right-click' },
   'modal-dialog': { c: 2, r: 2, hint: 'click the backdrop, then press Esc', act: 'Click' },
   'drawer': { c: 2, r: 2, hint: 'switch edges, drag the header to close', act: 'Click or drag' },
   'backdrop': { c: 2, r: 2, hint: 'drag the sliders, click outside to close', act: 'Click or drag' },
@@ -227,6 +253,10 @@ var META = {
   'carousel': { c: 2, r: 2, hint: 'swipe, drag or use the arrows', act: 'Drag or click' },
   'command-palette': { c: 2, r: 2, bg: 'ink', hint: 'type to filter, Esc closes, click Search to reopen', act: 'Type' },
   'autocomplete': { c: 2, r: 2, hint: 'type a fruit, pick with the arrow keys', act: 'Type', hc: 'bl' },
+  'range-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a thumb or click the track, then use the arrow keys', act: 'Drag' },
+  'otp-input': { c: 2, r: 2, bg: 'ink', hint: 'type the code from the line under the boxes (a wrong one shakes), Backspace goes back, or press Paste', act: 'Type' },
+  'floating-label-input': { c: 2, r: 2, bg: 'ink', hint: 'click a field and type: the label glides up out of the way and stays there', act: 'Click or type' },
+  'star-rating': { c: 2, r: 2, bg: 'ink', hint: 'hover the stars, click to rate, or use the arrow keys', act: 'Hover or click' },
   'empty-state': { c: 2, r: 2, hint: 'add an item, then clear the list', act: 'Click', hc: 'bl' },
   'drag-handle': { c: 2, r: 2, bg: 'ink', hint: 'drag a row by its six dots (the text does not move it), or focus the dots, press Space and use the arrow keys', act: 'Drag', hc: 'tl' },
   'drag-preview': { c: 2, r: 2, bg: 'ink', hint: 'pick up a card and move it to the other column: it lifts, tilts and lags behind, then springs into its slot', act: 'Drag', hc: 'tl' },
@@ -291,6 +321,7 @@ var META = {
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
   'theme-toggle-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the sun or moon', act: 'Click', hc: 'bc' },
   'image-comparison-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle, or use the arrow keys', act: 'Drag', hc: 'bl' },
+  'resizable-split-pane': { c: 2, r: 2, bg: 'ink', hint: 'drag the divider, use the arrow keys, double-click to reset', act: 'Drag', hc: 'bc' },
   'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' },
   'raymarched-sdf-scene': { c: 2, r: 2, bg: 'ink', hint: 'drag to orbit the camera, or use the arrow keys', act: 'Drag' },
   'liquid-mercury-metaballs': { c: 2, r: 2, bg: 'ink', hint: 'move to pull the fifth drop around', act: 'Move' },
@@ -305,7 +336,28 @@ var META = {
   'dotted-globe-with-arcs': { c: 3, r: 2, bg: 'ink', hint: 'drag sideways to spin the globe, it coasts and then settles back to its slow turn', act: 'Drag', hc: 'bl' },
   'god-rays': { c: 3, r: 2, bg: 'ink', hint: 'move, or tap and drag sideways, to steer the sun: the beams swing through the gaps between the shapes', act: 'Move', hc: 'bl' },
   'water-caustics': { c: 3, r: 2, bg: 'ink', hint: 'click or tap the water to drop a ripple, or drag across it with the mouse', act: 'Click', hc: 'bl' },
-  'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' }
+  'bloom-glow': { c: 3, r: 2, bg: 'ink', hint: 'hover or tap a sign: its glow swells and lights the wall', act: 'Hover', hc: 'bl' },
+  'bottom-sheet': { c: 2, r: 2, bg: 'ink', hint: 'drag the sheet up or down, or tap its handle: it snaps to peek, half or full, a fast flick goes further, and down past peek closes it', act: 'Drag' },
+  'swipe-actions': { c: 2, r: 2, bg: 'ink', hint: 'drag a row left for Archive and Delete, right for Read (a quick flick works too); a long swipe left deletes it', act: 'Drag', hc: 'bl' },
+  'typing-indicator': { c: 2, r: 2, bg: 'ink', hint: 'plays a chat: the three dots bounce while Hugo writes, then turn into his message', act: 'Watch', hc: 'bl' },
+  'password-strength-meter': { c: 2, r: 2, bg: 'ink', hint: 'type a password: the bar fills and changes colour as it gets stronger, the eye shows the text', act: 'Type' },
+  'border-beam': { c: 2, r: 2, bg: 'ink', hint: 'the light runs around the card edge and the button by itself', act: 'Watch' },
+  'animated-beam': { c: 2, r: 2, bg: 'ink', hint: 'pulses flow from the three apps through the hub to you, on a loop', act: 'Watch' },
+  'aurora-background': { c: 2, r: 2, bg: 'ink', hint: 'the coloured bands drift slowly behind the title', act: 'Watch' },
+  'glitch-text': { c: 2, r: 2, bg: 'ink', hint: 'it glitches every few seconds by itself; hover or tap it for a full glitch', act: 'Hover or click' },
+  'neon-text-glow': { c: 2, r: 2, bg: 'ink', hint: 'click the sign to switch the tube off and on: it stutters as it lights', act: 'Click' },
+  'crt-scanlines': { c: 2, r: 2, bg: 'ink', hint: 'the screen types by itself; click it to change the phosphor colour', act: 'Click', hc: 'bl' },
+  'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'plays by itself: the pill grows for music and a timer; click it to expand or collapse', act: 'Click' },
+  'wheel-picker': { c: 2, r: 2, bg: 'ink', hint: 'spins by itself until you take over: drag or scroll a column, or use the arrow keys', act: 'Drag or scroll', hc: 'bl' },
+  'rubber-band-overscroll': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list past either end and let go, it stretches and springs back', act: 'Drag', hc: 'bl' },
+  'swipeable-card-stack': { c: 2, r: 2, bg: 'ink', hint: 'drag the top card left or right and let go, or use the buttons; it plays by itself when idle', act: 'Drag' },
+  'retro-grid': { c: 3, r: 2, bg: 'ink', hint: 'the floor runs by itself; move the pointer sideways to steer toward the sun', act: 'Move' },
+  'cloud-shader': { c: 3, r: 2, bg: 'ink', hint: 'the clouds drift by themselves; pick day, dusk or night, and tap Wind for a faster or slower sky', act: 'Click' },
+  'procedural-flame': { c: 3, r: 2, bg: 'ink', hint: 'hover to stoke the fire, hold to make it roar; it leans toward the pointer', act: 'Hover or hold' },
+  'verlet-rope': { c: 2, r: 2, bg: 'ink', hint: 'grab the ball or the rope, swing it and let go; the breeze keeps it moving', act: 'Drag' },
+  'boids-flocking': { c: 3, r: 2, bg: 'ink', hint: 'the flock flies by itself; move the pointer into it and the birds scatter', act: 'Move' },
+  'falling-sand': { c: 2, r: 2, bg: 'ink', hint: 'hold on the glass to pour coloured sand; the glass flips itself when the top is empty', act: 'Hold' },
+  'reaction-diffusion': { c: 3, r: 2, bg: 'ink', hint: 'the coral grows by itself; drag to cut paths that grow back, or press Restart', act: 'Drag', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
@@ -313,9 +365,9 @@ var SUBS = {
   essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
   micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
-  scroll: ['Scroll-linked', 'Pinning and paging'],
-  text: ['Reveals and motion', 'Numbers and boards'],
-  surface: ['Glass and materials', 'Filters'],
+  scroll: ['Scroll-linked', 'Pinning and paging', 'Scroll physics'],
+  text: ['Reveals and motion', 'Glow and glitch', 'Numbers and boards'],
+  surface: ['Glass and materials', 'Filters', 'Animated backgrounds'],
   layout: ['Grids', 'Stacks and sliders'],
   motion: ['State and page transitions', 'Ambient motion'],
   depth: ['3D cards', 'Spatial scenes']
@@ -328,6 +380,7 @@ var SUB = {
   'hamburger-menu': 'Navigation',
   'mega-menu': 'Navigation',
   'breadcrumb': 'Navigation',
+  'tree-view': 'Navigation',
   'pagination': 'Navigation',
   'stepper': 'Navigation',
   'scroll-to-top-button': 'Navigation',
@@ -335,8 +388,10 @@ var SUB = {
   'tooltip': 'Menus and overlays',
   'popover': 'Menus and overlays',
   'dropdown-menu': 'Menus and overlays',
+  'context-menu': 'Menus and overlays',
   'modal-dialog': 'Menus and overlays',
   'drawer': 'Menus and overlays',
+  'bottom-sheet': 'Menus and overlays',
   'backdrop': 'Menus and overlays',
   'command-palette': 'Menus and overlays',
   'cookie-banner': 'Menus and overlays',
@@ -354,6 +409,12 @@ var SUB = {
   'radio-button': 'Form controls',
   'segmented-control': 'Form controls',
   'autocomplete': 'Form controls',
+  'range-slider': 'Form controls',
+  'wheel-picker': 'Form controls',
+  'otp-input': 'Form controls',
+  'floating-label-input': 'Form controls',
+  'star-rating': 'Form controls',
+  'password-strength-meter': 'Form controls',
   /* essentials: Drag and drop */
   'drag-handle': 'Drag and drop',
   'drag-preview': 'Drag and drop',
@@ -362,6 +423,7 @@ var SUB = {
   'drag-autoscroll': 'Drag and drop',
   /* essentials: Feedback and loading */
   'spinner': 'Feedback and loading',
+  'typing-indicator': 'Feedback and loading',
   'skeleton-loader': 'Feedback and loading',
   'progress-bar': 'Feedback and loading',
   'badge': 'Feedback and loading',
@@ -378,6 +440,7 @@ var SUB = {
   'stateful-button': 'Buttons',
   'hold-to-confirm-button': 'Buttons',
   'swipe-to-confirm': 'Buttons',
+  'swipe-actions': 'Buttons',
   'copy-to-clipboard-feedback': 'Buttons',
   'error-shake': 'Buttons',
   /* micro: Success and celebration */
@@ -402,6 +465,7 @@ var SUB = {
   'fluid-cursor': 'Trails and physics',
   'ripple-distortion': 'Trails and physics',
   'inertia-flick': 'Trails and physics',
+  'verlet-rope': 'Trails and physics',
   /* cursor: Hover reactions */
   'cursor-glow-border': 'Hover reactions',
   'magnetic-button': 'Hover reactions',
@@ -420,6 +484,8 @@ var SUB = {
   'sticky-scroll-reveal': 'Pinning and paging',
   'scroll-stack': 'Pinning and paging',
   'section-hijack': 'Pinning and paging',
+  /* scroll: Scroll physics */
+  'rubber-band-overscroll': 'Scroll physics',
   /* text: Reveals and motion */
   'text-scramble': 'Reveals and motion',
   'split-text-animation': 'Reveals and motion',
@@ -431,6 +497,9 @@ var SUB = {
   'count-up-number': 'Numbers and boards',
   'odometer-number': 'Numbers and boards',
   'split-flap-board': 'Numbers and boards',
+  /* text: Glow and glitch */
+  'glitch-text': 'Glow and glitch',
+  'neon-text-glow': 'Glow and glitch',
   /* surface: Glass and materials */
   'glassmorphism': 'Glass and materials',
   'liquid-glass': 'Glass and materials',
@@ -438,25 +507,39 @@ var SUB = {
   'holographic-card': 'Glass and materials',
   'metallic-paint': 'Glass and materials',
   'shine-sweep': 'Glass and materials',
+  'border-beam': 'Glass and materials',
   /* surface: Filters */
   'progressive-blur': 'Filters',
   'gooey-filter': 'Filters',
   'datamosh': 'Filters',
+  'crt-scanlines': 'Filters',
+  /* surface: Animated backgrounds */
+  'aurora-background': 'Animated backgrounds',
+  'retro-grid': 'Animated backgrounds',
+  'cloud-shader': 'Animated backgrounds',
+  'procedural-flame': 'Animated backgrounds',
   /* layout: Grids */
   'bento-grid': 'Grids',
   'layout-grid': 'Grids',
   'staggered-perspective-grid': 'Grids',
   /* layout: Stacks and sliders */
   'card-stack': 'Stacks and sliders',
+  'swipeable-card-stack': 'Stacks and sliders',
   'image-comparison-slider': 'Stacks and sliders',
+  'resizable-split-pane': 'Stacks and sliders',
   /* motion: State and page transitions */
   'view-transitions': 'State and page transitions',
   'clip-path-polygon-reveal': 'State and page transitions',
+  'dynamic-island-morph': 'State and page transitions',
   'theme-toggle-reveal': 'State and page transitions',
   'animated-list': 'State and page transitions',
   /* motion: Ambient motion */
   'marquee': 'Ambient motion',
+  'animated-beam': 'Ambient motion',
   'physics-particles': 'Ambient motion',
+  'boids-flocking': 'Ambient motion',
+  'falling-sand': 'Ambient motion',
+  'reaction-diffusion': 'Ambient motion',
   'disintegrating-gallery': 'Ambient motion',
   /* depth: 3D cards */
   'tilt-card': '3D cards',
@@ -9170,4 +9253,2765 @@ CODE['drag-autoscroll'] = [
   '});',
   'box.addEventListener("pointermove", e => { py = e.clientY; });',
   'box.addEventListener("pointerup", () => { dragging = false; });'
+].join('\n');
+
+/* ===== new 28: range slider, OTP input, floating label input, star rating, context menu, tree view, resizable split pane ===== */
+demos['range-slider'] = function (st, x) {
+  function thumb(t, label) { return '<div class="rsl-th" role="slider" tabindex="0" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="100" data-t="' + t + '"><span class="rsl-tip"></span></div>'; }
+  st.innerHTML = '<div class="rsl"><div class="rsl-in">' +
+    '<div class="rsl-b"><div class="rsl-h"><span>Volume</span><output class="rsl-o"></output></div>' +
+    '<div class="rsl-t" data-k="one"><div class="rsl-f"></div>' + thumb('b', 'Volume') + '</div></div>' +
+    '<div class="rsl-b"><div class="rsl-h"><span>Price</span><output class="rsl-o"></output></div>' +
+    '<div class="rsl-t" data-k="range"><div class="rsl-f"></div>' + thumb('a', 'Minimum price') + thumb('b', 'Maximum price') +
+    '<div class="rsl-tk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>';
+  function kr(n) { return String(n * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  [].forEach.call(st.querySelectorAll('.rsl-t'), function (tr) {
+    var range = tr.dataset.k === 'range', th = [].slice.call(tr.querySelectorAll('.rsl-th')), out = tr.parentNode.querySelector('.rsl-o');
+    var v = range ? { a: 20, b: 75 } : { a: 0, b: 60 }, GAP = range ? 5 : 0, drag = null;
+    function fmt(n) { return range ? kr(n) : String(n); }
+    function render() {
+      tr.style.setProperty('--rsl-a', v.a); tr.style.setProperty('--rsl-b', v.b);
+      th.forEach(function (t) {
+        var n = v[t.dataset.t];
+        t.setAttribute('aria-valuenow', n); t.setAttribute('aria-valuetext', range ? fmt(n) + ' kr' : n + ' percent');
+        t.firstChild.textContent = fmt(n);
+      });
+      out.textContent = range ? fmt(v.a) + ' - ' + fmt(v.b) + ' kr' : v.b + '%';
+    }
+    function set(k, n) {   // whole steps, and the two thumbs of a range never cross
+      n = Math.round(clamp(n, 0, 100));
+      if (range) n = k === 'a' ? Math.min(n, v.b - GAP) : Math.max(n, v.a + GAP);
+      v[k] = n; render();
+    }
+    function pct(e) { var r = tr.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    function pick(e) {   // the thumb under the pointer, or the nearest one when the track itself is pressed
+      var t = e.target.closest('.rsl-th'); if (t || !range) return t || th[0];
+      var p = pct(e); return Math.abs(p - v.a) <= Math.abs(p - v.b) ? th[0] : th[1];
+    }
+    function live(e) {
+      drag.live = true; drag.t.classList.add('on');
+      try { tr.setPointerCapture(e.pointerId); } catch (err) {}
+      set(drag.t.dataset.t, pct(e));
+    }
+    x.on(tr, 'pointerdown', function (e) {
+      if (e.button > 0) return;
+      drag = { id: e.pointerId, x: e.clientX, t: pick(e), live: false };
+      drag.t.focus({ preventScroll: true });
+      if (e.pointerType === 'mouse') { e.preventDefault(); live(e); }   // a finger waits for a sideways move, so a vertical swipe still scrolls the page
+    });
+    x.on(tr, 'pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live) { if (Math.abs(e.clientX - drag.x) >= 4) live(e); return; }
+      set(drag.t.dataset.t, pct(e));
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live && e.type === 'pointerup') set(drag.t.dataset.t, pct(e));   // a tap jumps the thumb there
+      drag.t.classList.remove('on'); drag = null;
+    }
+    x.on(tr, 'pointerup', end); x.on(tr, 'pointercancel', end);
+    th.forEach(function (t) {
+      x.on(t, 'keydown', function (e) {
+        var k = t.dataset.t, d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+        if (e.key === 'Home') set(k, 0); else if (e.key === 'End') set(k, 100);
+        else if (d) set(k, v[k] + d * (e.shiftKey ? 10 : 1));
+        else return;
+        e.preventDefault(); e.stopPropagation();
+      });
+    });
+    render();
+  });
+};
+CODE['range-slider'] = [
+  '<div class="range" style="--a: 20; --b: 75">',
+  '  <div class="fill"></div>',
+  '  <div class="thumb" data-t="a" role="slider" tabindex="0" aria-label="Minimum price"',
+  '    aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"></div>',
+  '  <div class="thumb" data-t="b" role="slider" tabindex="0" aria-label="Maximum price"',
+  '    aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"></div>',
+  '</div>',
+  '',
+  '.range { position: relative; height: 6px; border-radius: 99px; background: #26262d;',
+  '  touch-action: pan-y; } /* sideways drags are ours, vertical swipes scroll the page */',
+  '.fill { position: absolute; inset: 0 calc(100% - var(--b) * 1%) 0 calc(var(--a) * 1%);',
+  '  border-radius: inherit; background: #c8ff2e; }',
+  '.thumb { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;',
+  '  border-radius: 50%; background: #fff; border: 4px solid #c8ff2e; cursor: grab; }',
+  '.thumb[data-t=a] { left: calc(var(--a) * 1%); }',
+  '.thumb[data-t=b] { left: calc(var(--b) * 1%); }',
+  '',
+  'const range = document.querySelector(".range"), v = { a: 20, b: 75 }, GAP = 5;',
+  'function set(k, n) {',
+  '  n = Math.round(Math.min(100, Math.max(0, n)));',
+  '  v[k] = k === "a" ? Math.min(n, v.b - GAP) : Math.max(n, v.a + GAP); // never cross',
+  '  range.style.setProperty("--" + k, v[k]);',
+  '  range.querySelector("[data-t=" + k + "]").setAttribute("aria-valuenow", v[k]);',
+  '}',
+  'const pct = e => { const r = range.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };',
+  'let key = null;',
+  'range.addEventListener("pointerdown", e => {',
+  '  const p = pct(e); // grab the thumb nearest to the press',
+  '  key = Math.abs(p - v.a) <= Math.abs(p - v.b) ? "a" : "b";',
+  '  range.setPointerCapture(e.pointerId); set(key, p);',
+  '});',
+  'range.addEventListener("pointermove", e => { if (key) set(key, pct(e)); });',
+  'range.addEventListener("pointerup", () => { key = null; });',
+  'range.querySelectorAll(".thumb").forEach(t => t.addEventListener("keydown", e => {',
+  '  const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];',
+  '  if (d) { e.preventDefault(); set(t.dataset.t, v[t.dataset.t] + d * (e.shiftKey ? 10 : 1)); }',
+  '}));'
+].join('\n');
+
+demos['otp-input'] = function (st, x) {
+  var N = 6, PIN = '428193', timers = [], boxes = [];
+  st.innerHTML = '<div class="otp"><div class="otp-c"><b class="otp-t">Enter verification code</b><span class="otp-s">We sent 6 digits to ••• 42</span>' +
+    '<div class="otp-r" role="group" aria-label="Verification code"></div><div class="otp-m" aria-live="polite"></div>' +
+    '<div class="otp-a"><button type="button" class="otp-p">Paste demo code</button><button type="button" class="otp-x">Clear</button></div></div></div>';
+  var row = $('.otp-r', st), msg = $('.otp-m', st);
+  for (var i = 0; i < N; i++) {
+    if (i === 3) row.appendChild(el('<span class="otp-sep" aria-hidden="true"></span>'));
+    var b = el('<input class="otp-b" type="text" inputmode="numeric" maxlength="1" spellcheck="false" aria-label="Digit ' + (i + 1) + ' of ' + N + '" autocomplete="' + (i ? 'off' : 'one-time-code') + '">');
+    row.appendChild(b); boxes.push(b);
+  }
+  var wrong = false;   // a wrong code is on show and about to clear
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  x.offs.push(clearTimers);
+  function code() { return boxes.map(function (b) { return b.value; }).join(''); }
+  function say(t, cls) { msg.textContent = t; msg.className = 'otp-m' + (cls ? ' ' + cls : ''); }
+  function reset() { row.classList.remove('ok', 'err'); say('The demo code is ' + PIN.slice(0, 3) + ' ' + PIN.slice(3)); }
+  function go(i) { boxes[i].focus({ preventScroll: true }); }
+  function put(i, d) {
+    var b = boxes[i]; b.value = d; b.classList.toggle('full', !!d);
+    if (d) { b.classList.remove('otp-pop'); void b.offsetWidth; b.classList.add('otp-pop'); }
+  }
+  function check() {
+    if (code().length < N) return;
+    if (code() === PIN) { row.classList.add('ok'); say('Verified. You are in.', 'ok'); boxes.forEach(function (b) { b.blur(); }); }
+    else {
+      row.classList.remove('err'); void row.offsetWidth; row.classList.add('err'); say('That code is wrong. Try again.', 'err');
+      wrong = true;   // after the shake: empty boxes, back to the first; the message stays until you type
+      timers.push(setTimeout(function () { wrong = false; boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); go(0); }, RM ? 0 : 450));
+    }
+  }
+  function fill(from, digits) {
+    for (var k = 0; k < digits.length && from + k < N; k++) put(from + k, digits[k]);
+    go(Math.min(from + digits.length, N - 1)); check();
+  }
+  function wipe() { wrong = false; clearTimers(); boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); reset(); }
+  function restart(d) { wipe(); put(0, d); go(d ? 1 : 0); }   // typing during the shake starts the new code in box 1
+  boxes.forEach(function (b, i) {
+    x.on(b, 'focus', function () { b.select(); });
+    x.on(b, 'input', function () {   // also covers a phone keyboard and an SMS code suggestion
+      if (wrong) { restart(b.value.replace(/\D/g, '').slice(-1)); return; }
+      clearTimers(); if (row.classList.contains('ok') || row.classList.contains('err')) reset();
+      var d = b.value.replace(/\D/g, '');
+      if (d.length > 1) { fill(i, d.slice(0, N - i)); return; }
+      put(i, d); if (d && i < N - 1) go(i + 1);
+      check();
+    });
+    x.on(b, 'keydown', function (e) {
+      var k = e.key;
+      if (k === 'Escape') { b.blur(); return; }   // Esc leaves the field first; a second Esc closes the dialog
+      if (k === 'Backspace') { wrong = false; clearTimers(); reset(); if (b.value) put(i, ''); else if (i > 0) { put(i - 1, ''); go(i - 1); } }
+      else if (k === 'ArrowLeft' || k === 'ArrowRight') { var j = i + (k === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < N) go(j); }
+      else if (k === 'Home' || k === 'End') go(k === 'Home' ? 0 : N - 1);
+      else if (k.length === 1 && !e.ctrlKey && !e.metaKey) {
+        if (!/\d/.test(k)) { e.preventDefault(); return; }   // digits only
+        if (wrong) restart(k);
+        else if (!b.value) return;                        // an empty box: the input event handles it
+        else {
+        reset(); put(i, k); if (i < N - 1) go(i + 1); check(); }   // a full box: overwrite and move on
+      } else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    x.on(b, 'paste', function (e) {
+      var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+      e.preventDefault(); if (!t) return;
+      wrong = false; clearTimers(); reset(); fill(t.length >= N ? 0 : i, t.slice(0, N));
+    });
+  });
+  x.on($('.otp-x', st), 'click', function () { wipe(); go(0); });
+  x.on($('.otp-p', st), 'click', function () {   // what a real paste does, typed in one digit at a time so you can see it
+    wipe();
+    if (RM) { fill(0, PIN); return; }
+    PIN.split('').forEach(function (d, k) { timers.push(setTimeout(function () { put(k, d); if (k === N - 1) check(); }, k * 60)); });
+  });
+  reset();
+};
+CODE['otp-input'] = [
+  '<div class="otp" role="group" aria-label="Verification code">',
+  '  <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1 of 6">',
+  '  <input inputmode="numeric" maxlength="1" aria-label="Digit 2 of 6">',
+  '  <!-- ...four more -->',
+  '</div>',
+  '',
+  '.otp { display: flex; gap: 6px; }',
+  '.otp input { width: 38px; height: 46px; text-align: center; font: 650 21px ui-monospace, monospace;',
+  '  border: 1px solid #ffffff1a; border-radius: 10px; background: #18181d; color: inherit; }',
+  '.otp input:focus { outline: none; border-color: #c8ff2e; box-shadow: 0 0 0 3px #c8ff2e29; }',
+  '',
+  'const boxes = [...document.querySelectorAll(".otp input")];',
+  'function fill(from, digits) { // a paste or an SMS suggestion spreads over the boxes',
+  '  [...digits].forEach((d, k) => { if (boxes[from + k]) boxes[from + k].value = d; });',
+  '  boxes[Math.min(from + digits.length, boxes.length - 1)].focus();',
+  '}',
+  'boxes.forEach((b, i) => {',
+  '  b.addEventListener("focus", () => b.select());',
+  '  b.addEventListener("input", () => {',
+  '    const d = b.value.replace(/\\D/g, "");',
+  '    if (d.length > 1) return fill(i, d);',
+  '    b.value = d;',
+  '    if (d && boxes[i + 1]) boxes[i + 1].focus(); // jump forward',
+  '  });',
+  '  b.addEventListener("keydown", e => {',
+  '    if (e.key === "Backspace" && !b.value && boxes[i - 1]) { // jump back and clear',
+  '      e.preventDefault(); boxes[i - 1].value = ""; boxes[i - 1].focus();',
+  '    }',
+  '  });',
+  '  b.addEventListener("paste", e => {',
+  '    e.preventDefault();',
+  '    const t = e.clipboardData.getData("text").replace(/\\D/g, "");',
+  '    fill(t.length >= boxes.length ? 0 : i, t);',
+  '  });',
+  '});'
+].join('\n');
+
+demos['floating-label-input'] = function (st, x) {
+  st.innerHTML = '<div class="fli"><div class="fli-w">' +
+    '<label class="fli-f fli-o"><input class="fli-in" type="text" placeholder=" " autocomplete="off" spellcheck="false"><span class="fli-l">Full name</span></label>' +
+    '<label class="fli-f fli-d"><input class="fli-in" type="email" placeholder=" " autocomplete="off" spellcheck="false"><span class="fli-l">Email address</span><i class="fli-bar"></i></label>' +
+    '</div></div>';
+  [].forEach.call(st.querySelectorAll('.fli-in'), function (inp) {
+    x.on(inp, 'keydown', function (e) { if (e.key === 'Escape') inp.blur(); });   // Esc leaves the field first; a second Esc closes the dialog
+  });
+};
+CODE['floating-label-input'] = [
+  '<label class="field">',
+  '  <input placeholder=" ">  <!-- one space: :placeholder-shown now means "empty" -->',
+  '  <span>Full name</span>',
+  '</label>',
+  '',
+  '.field { position: relative; display: block; height: 52px; }',
+  '.field input { width: 100%; height: 100%; padding: 4px 14px 0; border: 1.5px solid #3a3943;',
+  '  border-radius: 12px; background: none; color: inherit; font-size: 15px; outline: none; }',
+  '.field input:focus { border-color: #c8ff2e; }',
+  '.field span { position: absolute; left: 12px; top: 50%; padding: 0 4px; color: #9a99a3;',
+  '  pointer-events: none; transform-origin: 0 50%; translate: 0 -50%;',
+  '  transition: transform .32s cubic-bezier(.16, 1, .3, 1), color .25s; }',
+  '/* focused or filled: the label glides up onto the border and shrinks */',
+  '.field input:focus + span,',
+  '.field input:not(:placeholder-shown) + span {',
+  '  transform: translateY(-26px) scale(.78);',
+  '  background: #0a090e; /* the page colour, so the label cuts the border */',
+  '}',
+  '.field input:focus + span { color: #c8ff2e; }'
+].join('\n');
+
+demos['star-rating'] = function (st, x) {
+  var WORDS = ['Terrible', 'Poor', 'Okay', 'Good', 'Excellent'], value = 0, stars = [];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.8-4.75 4.45 1.2 6.4L12 17.1l-5.75 3.05 1.2-6.4L2.7 9.3l6.45-.8z"/></svg>';
+  st.innerHTML = '<div class="str"><div class="str-c"><b class="str-q">How was your stay?</b><div class="str-r" role="radiogroup" aria-label="Rating"></div><div class="str-l" aria-live="polite"></div></div></div>';
+  var row = $('.str-r', st), lab = $('.str-l', st);
+  WORDS.forEach(function (w, i) {
+    var b = el('<button type="button" class="str-s" role="radio" aria-checked="false" tabindex="' + (i ? -1 : 0) + '" aria-label="' + (i + 1) + ' star' + (i ? 's' : '') + ', ' + w + '" data-i="' + (i + 1) + '">' + STAR + '</button>');
+    row.appendChild(b); stars.push(b);
+  });
+  function paint(n, hover) {
+    row.classList.toggle('hov', !!hover);
+    stars.forEach(function (s, k) { s.classList.toggle('on', k < n); s.classList.toggle('cur', !!hover && k === n - 1); });
+  }
+  function rest() {
+    paint(value, false);
+    lab.textContent = value ? WORDS[value - 1] + ', ' + value + ' of 5' : 'Not rated yet';
+    lab.classList.toggle('set', !!value);
+  }
+  function choose(n) {
+    value = n;
+    stars.forEach(function (s, k) { s.setAttribute('aria-checked', k === n - 1); s.tabIndex = k === n - 1 ? 0 : -1; s.classList.remove('str-pop'); });
+    void row.offsetWidth;   // restart the pop on every star up to the choice, one after another
+    stars.forEach(function (s, k) { if (k < n) { s.style.setProperty('--str-d', k * .05 + 's'); s.classList.add('str-pop'); } });
+    rest();
+  }
+  x.on(row, 'pointerover', function (e) {
+    var s = e.target.closest('.str-s'); if (!s || e.pointerType === 'touch') return;
+    var n = +s.dataset.i; paint(n, true); lab.textContent = WORDS[n - 1]; lab.classList.remove('set');
+  });
+  x.on(row, 'pointerleave', rest);
+  x.on(row, 'click', function (e) { var s = e.target.closest('.str-s'); if (s) choose(+s.dataset.i); });
+  x.on(row, 'keydown', function (e) {
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!d && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault(); e.stopPropagation();
+    var n = e.key === 'Home' ? 1 : e.key === 'End' ? 5 : clamp((value || (d > 0 ? 0 : 2)) + d, 1, 5);
+    choose(n); stars[n - 1].focus({ preventScroll: true });
+  });
+  rest();
+};
+CODE['star-rating'] = [
+  '<div class="stars" role="radiogroup" aria-label="Rating">',
+  '  <button role="radio" aria-checked="false" aria-label="1 star"><svg>...</svg></button>',
+  '  <!-- ...four more -->',
+  '</div>',
+  '',
+  '.stars path { fill: #2a2933; stroke: #4a4955; transition: fill .18s; }',
+  '.stars .on path { fill: #ffd23a; stroke: #ffe37a; }',
+  '.stars .pop svg { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--d, 0s) both; }',
+  '@keyframes pop { 35% { transform: scale(1.38) rotate(-8deg); } }',
+  '',
+  'const stars = [...document.querySelectorAll(".stars button")];',
+  'let value = 0;',
+  'const paint = n => stars.forEach((s, k) => s.classList.toggle("on", k < n));',
+  'stars.forEach((s, i) => {',
+  '  s.addEventListener("pointerenter", () => paint(i + 1)); // preview up to the hovered star',
+  '  s.addEventListener("click", () => {',
+  '    value = i + 1;',
+  '    stars.forEach((t, k) => {',
+  '      t.setAttribute("aria-checked", k === i);',
+  '      t.classList.remove("pop"); void t.offsetWidth; // restart the animation',
+  '      if (k <= i) { t.style.setProperty("--d", k * .05 + "s"); t.classList.add("pop"); }',
+  '    });',
+  '    paint(value);',
+  '  });',
+  '});',
+  'stars[0].parentNode.addEventListener("pointerleave", () => paint(value)); // back to the choice'
+].join('\n');
+
+demos['context-menu'] = function (st, x) {
+  var FILES = [['Holiday.jpg', 'img'], ['Budget.xlsx', 'xls'], ['Notes.md', 'doc'], ['Demo.mp4', 'vid']];
+  st.innerHTML = '<div class="cm"><div class="cm-g">' + FILES.map(function (f) {
+    return '<div class="cm-it" tabindex="0" data-name="' + f[0] + '"><span class="cm-ic cm-' + f[1] + '"></span><span class="cm-n">' + f[0] + '</span></div>';
+  }).join('') + '</div><div class="cm-toast" aria-live="polite"></div>' +
+    '<ul class="cm-menu" role="menu" aria-label="File actions" hidden>' +
+    '<li role="menuitem" tabindex="-1" data-act="Opened">Open<kbd>Enter</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Renamed">Rename<kbd>F2</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Duplicated">Duplicate<kbd>Ctrl D</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" aria-haspopup="menu" aria-expanded="false" class="cm-has">Move to<span class="cm-chev"></span></li>' +
+    '<li class="cm-sep" role="separator"></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Deleted" class="cm-del">Delete<kbd>Del</kbd></li></ul>' +
+    '<ul class="cm-menu cm-sub" role="menu" aria-label="Move to" hidden>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Desktop:">Desktop</li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Documents:">Documents</li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Archive:">Archive</li></ul></div>';
+  var root = $('.cm', st), menu = $('.cm-menu', st), sub = $('.cm-sub', st), has = $('.cm-has', st), toast = $('.cm-toast', st);
+  var files = [].slice.call(st.querySelectorAll('.cm-it')), target = null, toastT = 0, lpT = 0, subT = 0, goneT = 0;
+  x.offs.push(function () { clearTimeout(toastT); clearTimeout(lpT); clearTimeout(subT); clearTimeout(goneT); });
+  function items(m) { return [].slice.call(m.querySelectorAll('[role=menuitem]')); }
+  function go(n) { n.focus({ preventScroll: true }); }
+  function place(m, px, py, flipX) {   // keep the menu inside the box: flip left at the right edge, slide up at the bottom
+    var W = root.clientWidth, H = root.clientHeight, w = m.offsetWidth, h = m.offsetHeight, pad = 6, ox = 'left', oy = 'top';
+    if (px + w > W - pad) { px = (flipX != null ? flipX : px) - w; ox = 'right'; }
+    if (py + h > H - pad) { py = Math.max(pad, H - pad - h); oy = 'bottom'; }
+    m.style.left = Math.max(pad, px) + 'px'; m.style.top = py + 'px';
+    m.style.transformOrigin = ox + ' ' + oy;
+  }
+  function closeSub() { sub.hidden = true; has.classList.remove('open'); has.setAttribute('aria-expanded', 'false'); }
+  function openSub(first) {
+    clearTimeout(subT);
+    if (sub.hidden) {
+      sub.hidden = false; has.classList.add('open'); has.setAttribute('aria-expanded', 'true');
+      var W = root.clientWidth, sw = sub.offsetWidth, mx = menu.offsetLeft, mw = menu.offsetWidth, hy = menu.offsetTop + has.offsetTop - 4;
+      // to the right of the menu, else to the left, else (a narrow box) over the menu, shifted down a little so both read
+      var px = mx + mw + 2 + sw <= W - 6 ? mx + mw + 2 : mx - 2 - sw >= 6 ? mx - 2 - sw : Math.max(6, W - 6 - sw);
+      place(sub, px, px < mx + mw && px + sw > mx ? hy + 14 : hy);
+    }
+    if (first) go(items(sub)[0]);
+  }
+  function close(back) {
+    if (menu.hidden) return;
+    closeSub(); menu.hidden = true;
+    if (target) { target.classList.remove('tgt'); if (back) go(target); }
+  }
+  function open(it, px, py) {
+    close(false);
+    target = it; it.classList.add('tgt');
+    menu.hidden = false; menu.classList.remove('in'); void menu.offsetWidth; menu.classList.add('in');
+    place(menu, px, py); go(items(menu)[0]);
+  }
+  function show(html) { toast.innerHTML = html; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('on'); }, 1700); }
+  function act(li) {
+    var a = li.dataset.act; if (!a) return;
+    var t = target; close(true);
+    if (a === 'Deleted' && t) { t.classList.add('gone'); clearTimeout(goneT); goneT = setTimeout(function () { t.classList.remove('gone'); }, 1600); }
+    var nm = '<b>' + esc(t ? t.dataset.name : '') + '</b>', mv = /^Moved to (.+):$/.exec(a);
+    show(mv ? 'Moved ' + nm + ' to ' + esc(mv[1]) : esc(a) + ' ' + nm);
+  }
+  function rel(e) { var R = root.getBoundingClientRect(); return [e.clientX - R.left, e.clientY - R.top]; }
+  function under(it) { return [it.offsetLeft + it.offsetWidth / 2, it.offsetTop + it.offsetHeight - 6]; }
+  files.forEach(function (it, i) {
+    x.on(it, 'contextmenu', function (e) {
+      e.preventDefault(); clearTimeout(lpT);
+      var p = e.clientX || e.clientY ? rel(e) : under(it);   // the menu key sends 0, 0: open under the file
+      open(it, p[0], p[1]);
+    });
+    x.on(it, 'click', function () { if (menu.hidden) show('Right-click or long-press a file for its menu'); });
+    x.on(it, 'keydown', function (e) {
+      if ((e.key === 'F10' && e.shiftKey) || e.key === 'ContextMenu') { var p = under(it); open(it, p[0], p[1]); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') go(files[(i + (e.key === 'ArrowLeft' ? files.length - 1 : 1)) % files.length]);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    x.on(it, 'pointerdown', function (e) {   // touch: a long press opens the menu (iOS sends no contextmenu event)
+      if (e.pointerType !== 'touch') return;
+      var p = rel(e); clearTimeout(lpT); lpT = setTimeout(function () { open(it, p[0], p[1]); }, 480);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { x.on(it, t, function () { clearTimeout(lpT); }); });
+  });
+  x.on(root, 'contextmenu', function (e) { if (e.target.closest('.cm-menu')) e.preventDefault(); });
+  [menu, sub].forEach(function (m) {
+    x.on(m, 'pointerover', function (e) {   // hover and keyboard share one highlight: hovering an item focuses it
+      var li = e.target.closest('[role=menuitem]'); if (!li) return;
+      go(li); clearTimeout(subT);
+      if (m === menu) subT = setTimeout(li === has ? function () { openSub(false); } : closeSub, li === has ? 120 : 220);
+    });
+    x.on(m, 'click', function (e) { var li = e.target.closest('[role=menuitem]'); if (!li) return; if (li === has) openSub(true); else act(li); });
+    x.on(m, 'keydown', function (e) {
+      var list = items(m), i = list.indexOf(document.activeElement), k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') go(list[(i + (k === 'ArrowDown' ? 1 : list.length - 1)) % list.length]);
+      else if (k === 'Home' || k === 'End') go(list[k === 'Home' ? 0 : list.length - 1]);
+      else if (k === 'ArrowRight') { if (m === menu && document.activeElement === has) openSub(true); }
+      else if (k === 'ArrowLeft') { if (m === sub) { closeSub(); go(has); } }
+      else if (k === 'Enter' || k === ' ') { if (document.activeElement === has) openSub(true); else act(document.activeElement); }
+      else if (k === 'Escape') { if (m === sub) { closeSub(); go(has); } else close(true); }
+      else if (k === 'Tab') close(true);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+  });
+  x.on(root, 'pointerdown', function (e) { if (!menu.hidden && !e.target.closest('.cm-menu')) close(false); });
+  x.on(root, 'focusout', function (e) { if (!menu.hidden && e.relatedTarget && !root.contains(e.relatedTarget)) close(false); });
+};
+CODE['context-menu'] = [
+  '<div class="file" tabindex="0">Holiday.jpg</div>',
+  '<ul class="ctx" role="menu" hidden>',
+  '  <li role="menuitem" tabindex="-1">Open</li>',
+  '  <li role="menuitem" tabindex="-1">Rename</li>',
+  '  <li role="menuitem" tabindex="-1">Delete</li>',
+  '</ul>',
+  '',
+  '.ctx { position: fixed; min-width: 150px; padding: 4px; border-radius: 10px; background: #1c1c22;',
+  '  box-shadow: 0 16px 36px #0009; animation: ctx-in .13s ease-out; }',
+  '@keyframes ctx-in { from { opacity: 0; transform: scale(.94); } }',
+  '.ctx [role=menuitem]:focus { background: #c8ff2e; color: #0f0f12; outline: none; }',
+  '',
+  'const menu = document.querySelector(".ctx"), items = [...menu.children];',
+  'function open(x, y) {',
+  '  menu.hidden = false;',
+  '  const w = menu.offsetWidth, h = menu.offsetHeight, flip = x + w > innerWidth;',
+  '  if (flip) x -= w;                                    // flip at the right edge',
+  '  if (y + h > innerHeight) y = innerHeight - h - 6;    // and slide up at the bottom',
+  '  menu.style.left = x + "px"; menu.style.top = y + "px";',
+  '  menu.style.transformOrigin = (flip ? "right" : "left") + " top"; // grow out of the pointer',
+  '  items[0].focus();',
+  '}',
+  'document.querySelectorAll(".file").forEach(f => f.addEventListener("contextmenu", e => {',
+  '  e.preventDefault(); // no browser menu here',
+  '  open(e.clientX, e.clientY);',
+  '}));',
+  'document.addEventListener("pointerdown", e => { if (!menu.contains(e.target)) menu.hidden = true; });',
+  'menu.addEventListener("keydown", e => {',
+  '  const i = items.indexOf(document.activeElement);',
+  '  if (e.key === "ArrowDown") items[(i + 1) % items.length].focus();',
+  '  else if (e.key === "ArrowUp") items[(i - 1 + items.length) % items.length].focus();',
+  '  else if (e.key === "Escape") menu.hidden = true;',
+  '});'
+].join('\n');
+
+demos['tree-view'] = function (st, x) {
+  var DATA = [['src', [['components', [['Button.tsx'], ['Tree.tsx']]], ['styles', [['theme.css'], ['reset.css']]], ['main.ts']], true],
+    ['public', [['logo.png'], ['favicon.png']]], ['docs', [['guide.md'], ['api.md']]], ['README.md']];
+  function kind(n) { return /\.tsx?$/.test(n) ? 'ts' : /\.css$/.test(n) ? 'css' : /\.md$/.test(n) ? 'md' : /\.png$/.test(n) ? 'img' : ''; }
+  function build(nodes, d) {
+    return nodes.map(function (n) {
+      var dir = !!n[1];
+      return '<li role="treeitem" tabindex="-1" aria-selected="false"' + (dir ? ' aria-expanded="' + !!n[2] + '"' : '') + '>' +
+        '<div class="tv-row" style="--tv-d:' + d + '"><span class="tv-chev"' + (dir ? '' : ' hidden') + '></span><span class="tv-ic ' + (dir ? 'tv-dir' : 'tv-file tv-' + kind(n[0])) + '"></span>' +
+        '<span class="tv-nm">' + esc(n[0]) + '</span>' + (dir ? '<span class="tv-ct">' + n[1].length + '</span>' : '') + '</div>' +
+        (dir ? '<div class="tv-kids"><ul role="group" style="--tv-d:' + (d + 1) + '">' + build(n[1], d + 1) + '</ul></div>' : '') + '</li>';
+    }).join('');
+  }
+  st.innerHTML = '<div class="tv"><div class="tv-p"><div class="tv-bar">Explorer</div><div class="tv-box"><ul class="tv-tree" role="tree" aria-label="Project files">' + build(DATA, 0) + '</ul></div></div></div>';
+  var box = x.scrollArea($('.tv-box', st)), tree = $('.tv-tree', st), all = [].slice.call(tree.querySelectorAll('[role=treeitem]')), cur = all[0];
+  function parentOf(li) { return li.parentNode.closest('[role=treeitem]'); }
+  function shown() { return all.filter(function (li) { for (var p = parentOf(li); p; p = parentOf(p)) if (p.getAttribute('aria-expanded') !== 'true') return false; return true; }); }
+  function focusItem(li) {   // roving tabindex: only the current row is in the Tab order
+    cur = li; all.forEach(function (n) { n.tabIndex = n === li ? 0 : -1; }); li.focus({ preventScroll: true });
+    var row = li.firstChild, top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    if (top < box.scrollTop + 4) box.scrollTop = top - 4;
+    else if (top + row.offsetHeight > box.scrollTop + box.clientHeight - 4) box.scrollTop = top + row.offsetHeight - box.clientHeight + 4;
+  }
+  function select(li) { all.forEach(function (n) { n.setAttribute('aria-selected', n === li); }); }
+  function toggle(li, on) {
+    if (!li.hasAttribute('aria-expanded')) return;
+    li.setAttribute('aria-expanded', on != null ? on : li.getAttribute('aria-expanded') !== 'true');
+  }
+  x.on(tree, 'click', function (e) {
+    var row = e.target.closest('.tv-row'); if (!row) return;
+    var li = row.parentNode; if (li.hasAttribute('aria-expanded')) toggle(li); else select(li);
+    focusItem(li);
+  });
+  x.on(tree, 'keydown', function (e) {
+    var vis = shown(), i = vis.indexOf(cur), k = e.key, dir = cur.hasAttribute('aria-expanded'), open = cur.getAttribute('aria-expanded') === 'true';
+    if (k === 'ArrowDown') { if (i < vis.length - 1) focusItem(vis[i + 1]); }
+    else if (k === 'ArrowUp') { if (i > 0) focusItem(vis[i - 1]); }
+    else if (k === 'ArrowRight') { if (dir && !open) toggle(cur, true); else if (dir) focusItem(cur.querySelector('[role=treeitem]')); }
+    else if (k === 'ArrowLeft') { if (dir && open) toggle(cur, false); else if (parentOf(cur)) focusItem(parentOf(cur)); }
+    else if (k === 'Home' || k === 'End') focusItem(vis[k === 'Home' ? 0 : vis.length - 1]);
+    else if (k === 'Enter' || k === ' ') { if (dir) toggle(cur); else select(cur); }
+    else if (k === '*') [].forEach.call(cur.parentNode.children, function (s) { toggle(s, true); });   // open every sibling folder
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  all[0].tabIndex = 0;
+};
+CODE['tree-view'] = [
+  '<ul role="tree" aria-label="Project files">',
+  '  <li role="treeitem" aria-expanded="true" tabindex="0">',
+  '    <div class="row"><i class="chev"></i>src</div>',
+  '    <div class="kids"><ul role="group">',
+  '      <li role="treeitem" tabindex="-1"><div class="row">main.ts</div></li>',
+  '    </ul></div>',
+  '  </li>',
+  '</ul>',
+  '',
+  '/* the children animate to their real height: a grid row from 0fr to 1fr */',
+  '.kids { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }',
+  '.kids > ul { min-height: 0; overflow: hidden; }',
+  '[aria-expanded=true] > .kids { grid-template-rows: 1fr; }',
+  '.chev { transition: transform .2s; }',
+  '[aria-expanded=true] > .row .chev { transform: rotate(90deg); }',
+  '',
+  'const tree = document.querySelector("[role=tree]");',
+  'const all = [...tree.querySelectorAll("[role=treeitem]")];',
+  'const parent = li => li.parentNode.closest("[role=treeitem]");',
+  'const visible = () => all.filter(li => { // every ancestor folder is open',
+  '  for (let p = parent(li); p; p = parent(p)) if (p.ariaExpanded !== "true") return false;',
+  '  return true;',
+  '});',
+  'function focus(li) { all.forEach(n => n.tabIndex = n === li ? 0 : -1); li.focus(); } // roving tabindex',
+  'tree.addEventListener("click", e => {',
+  '  const li = e.target.closest("[role=treeitem]");',
+  '  if (li.ariaExpanded) li.ariaExpanded = li.ariaExpanded !== "true";',
+  '  focus(li);',
+  '});',
+  'tree.addEventListener("keydown", e => {',
+  '  const li = document.activeElement, v = visible(), i = v.indexOf(li), open = li.ariaExpanded === "true";',
+  '  if (e.key === "ArrowDown" && v[i + 1]) focus(v[i + 1]);',
+  '  else if (e.key === "ArrowUp" && v[i - 1]) focus(v[i - 1]);',
+  '  else if (e.key === "ArrowRight" && li.ariaExpanded) open ? focus(li.querySelector("[role=treeitem]")) : li.ariaExpanded = "true";',
+  '  else if (e.key === "ArrowLeft") open ? li.ariaExpanded = "false" : parent(li) && focus(parent(li));',
+  '  else return;',
+  '  e.preventDefault();',
+  '});'
+].join('\n');
+
+demos['resizable-split-pane'] = function (st, x) {
+  st.innerHTML = '<div class="spl"><div class="spl-fr">' +
+    '<div class="spl-p spl-l"><div class="spl-bar">Files</div><ul class="spl-files"><li class="dir">src</li><li class="on">app.ts</li><li>routes.ts</li><li>theme.css</li><li class="dir">tests</li><li>README.md</li></ul></div>' +
+    '<div class="spl-d" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize panels" aria-valuemin="20" aria-valuemax="75"><span class="spl-g"></span><span class="spl-v"></span></div>' +
+    '<div class="spl-p spl-r"><div class="spl-bar">app.ts</div><pre class="spl-code">' +
+    '<b>1</b><i class="k">import</i> nav <i class="k">from</i> <i class="s">\'./nav\'</i>\n<b>2</b>\n' +
+    '<b>3</b><i class="k">export function</i> <i class="f">go</i>(el) {\n<b>4</b>  <i class="k">const</i> app = nav(el)\n' +
+    '<b>5</b>  app.<i class="f">mount</i>(<i class="s">\'#root\'</i>)\n<b>6</b>  <i class="k">return</i> app\n<b>7</b>}</pre></div></div></div>';
+  var root = $('.spl', st), fr = $('.spl-fr', st), div = $('.spl-d', st), badge = $('.spl-v', st);
+  var MIN = 20, MAX = 75, DEF = 38, val = DEF, drag = null;
+  function set(v, anim) {
+    var fw = fr.clientWidth, lo = fw ? Math.max(MIN, Math.ceil(96 / fw * 100)) : MIN;   // the file pane never gets narrower than 96 px
+    val = Math.round(clamp(v, lo, MAX));
+    root.classList.toggle('anim', !!anim);
+    root.style.setProperty('--spl-x', val + '%');
+    div.setAttribute('aria-valuenow', val); badge.textContent = val + '%';
+  }
+  function pct(cx) { var r = fr.getBoundingClientRect(); return (cx - r.left) / r.width * 100; }
+  x.on(div, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    drag = { id: e.pointerId, off: e.clientX - div.getBoundingClientRect().left };   // keep the grab point under the pointer
+    try { div.setPointerCapture(e.pointerId); } catch (err) {}
+    div.classList.add('on'); root.classList.add('drag');
+    if (e.pointerType === 'mouse') e.preventDefault();
+    div.focus({ preventScroll: true });   // preventDefault also blocks focus: give it back, so the arrow keys work after a click
+  });
+  x.on(div, 'pointermove', function (e) { if (drag && e.pointerId === drag.id) set(pct(e.clientX - drag.off), false); });
+  function end() { if (!drag) return; drag = null; div.classList.remove('on'); root.classList.remove('drag'); }
+  x.on(div, 'pointerup', end); x.on(div, 'pointercancel', end); x.on(div, 'lostpointercapture', end);
+  x.on(div, 'dblclick', function () { set(DEF, true); });
+  x.on(div, 'keydown', function (e) {
+    var k = e.key, step = e.shiftKey ? 10 : 2;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') set(val + (k === 'ArrowLeft' ? -step : step), true);
+    else if (k === 'Home' || k === 'End') set(k === 'Home' ? MIN : MAX, true);
+    else if (k === 'Enter') set(DEF, true);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  set(DEF, false);
+};
+CODE['resizable-split-pane'] = [
+  '<div class="split" style="--x: 38%">',
+  '  <aside class="left">Files</aside>',
+  '  <div class="divider" role="separator" tabindex="0" aria-orientation="vertical"',
+  '    aria-valuemin="20" aria-valuemax="75" aria-valuenow="38"></div>',
+  '  <main class="right">Editor</main>',
+  '</div>',
+  '',
+  '.split { display: flex; }',
+  '.left { flex: 0 0 var(--x); min-width: 96px; }',
+  '.right { flex: 1; min-width: 0; }',
+  '.divider { flex: 0 0 9px; cursor: col-resize; touch-action: pan-y; position: relative; }',
+  '.divider::before { content: ""; position: absolute; inset: 0 4px; background: #ffffff1a;',
+  '  transition: inset .15s, background .15s; }',
+  '.divider:hover::before, .divider:focus-visible::before, .divider.on::before {',
+  '  inset: 0 3px; background: #c8ff2e; } /* the line thickens and lights up */',
+  '',
+  'const split = document.querySelector(".split"), div = split.querySelector(".divider");',
+  'let val = 38, off = null;',
+  'function set(v) {',
+  '  val = Math.round(Math.min(75, Math.max(20, v)));',
+  '  split.style.setProperty("--x", val + "%"); div.setAttribute("aria-valuenow", val);',
+  '}',
+  'div.addEventListener("pointerdown", e => {',
+  '  off = e.clientX - div.getBoundingClientRect().left; // keep the grab point under the pointer',
+  '  div.setPointerCapture(e.pointerId); div.classList.add("on");',
+  '});',
+  'div.addEventListener("pointermove", e => {',
+  '  if (off === null) return;',
+  '  const r = split.getBoundingClientRect();',
+  '  set((e.clientX - off - r.left) / r.width * 100);',
+  '});',
+  'div.addEventListener("pointerup", () => { off = null; div.classList.remove("on"); });',
+  'div.addEventListener("dblclick", () => set(38)); // back to the default',
+  'div.addEventListener("keydown", e => {',
+  '  if (e.key === "ArrowLeft") set(val - 2); else if (e.key === "ArrowRight") set(val + 2); else return;',
+  '  e.preventDefault();',
+  '});'
+].join('\n');
+
+/* ===== new 28: bottom sheet, swipe actions, typing indicator, password strength meter, border beam, animated beam, aurora background ===== */
+/* CSS-only loops: a class pauses their animations while the tile is off screen */
+function n28Pause(st, x, root) {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (e) { root.classList.toggle('n28-off', !e[0].isIntersecting); }, { rootMargin: '80px' });
+  io.observe(st); x.offs.push(function () { io.disconnect(); });
+}
+
+demos['bottom-sheet'] = function (st, x) {
+  var PL = [['#ff9ecf', 'Kaffebrenneriet', '120 m'], ['#c8ff2e', 'Tim Wendelboe', '350 m'], ['#3de0ff', 'Fuglen', '600 m'], ['#ffd23a', 'Supreme Roastworks', '900 m'], ['#9a7bff', 'Talormade', '1.2 km']], li = '';
+  PL.forEach(function (p) { li += '<li><span class="bsh-dot" style="background:' + p[0] + '"></span><b>' + p[1] + '</b><em>' + p[2] + '</em></li>'; });
+  st.innerHTML = '<div class="bsh"><div class="bsh-map" aria-hidden="true"><i class="bsh-rd r1"></i><i class="bsh-rd r2"></i><i class="bsh-rd r3"></i><i class="bsh-park"></i><i class="bsh-wat"></i>' +
+    '<i class="bsh-pin p1"></i><i class="bsh-pin p2"></i><i class="bsh-pin p3"></i></div>' +
+    '<button class="bsh-open" type="button">Show places</button><div class="bsh-scr"></div>' +
+    '<div class="bsh-sh" role="dialog" aria-label="Nearby places. Arrow up and down move it between peek, half and full" tabindex="0">' +
+    '<div class="bsh-grab"><span class="bsh-hd"></span><span class="bsh-hint">Drag up or down</span></div>' +
+    '<div class="bsh-ti"><b>Nearby coffee</b><span class="bsh-snap">peek</span></div><ul class="bsh-list">' + li + '</ul></div></div>';
+  var root = $('.bsh', st), sheet = $('.bsh-sh', st), openBtn = $('.bsh-open', st), scrim = $('.bsh-scr', st), snapLab = $('.bsh-snap', st);
+  x.dragArea(sheet);   // touch-action:none: a swipe over the sheet scrolls the page until the tile is tapped
+  var H = 260, D = {}, h = 0, v = 0, target = 0, moving = false, drag = null, last = 0, acc = 0, DT = 1 / 120;
+  function measure() {
+    H = root.clientHeight || 260;
+    D = { peek: 64, half: Math.round(H * 0.52), full: H - 14 };
+    root.style.setProperty('--bsh-full', D.full + 'px');
+  }
+  // past the top snap the sheet stretches with iOS rubber-band resistance and can never leave the tile
+  function band(y) { var d = H - D.full; return (1 - 1 / (y * 0.55 / d + 1)) * d; }
+  function shown(y) { return y > D.full ? D.full + band(y - D.full) : Math.max(0, y); }
+  function render(y) {
+    root.style.setProperty('--bsh-h', shown(y == null ? h : y).toFixed(2) + 'px');
+    var s = clamp((h - D.peek) / (D.full - D.peek), 0, 1);
+    root.style.setProperty('--bsh-s', s.toFixed(3));
+    root.classList.toggle('dim', s > 0.25);
+    openBtn.hidden = h > 8 || target > 0;
+  }
+  function name(t) { return t === D.full ? 'full' : t === D.half ? 'half' : t === D.peek ? 'peek' : 'closed'; }
+  function snapTo(t) {
+    var wasIn = sheet.contains(document.activeElement);
+    target = t; snapLab.textContent = name(t);
+    sheet.inert = t === 0;
+    if (t === 0 && wasIn) openBtn.focus({ preventScroll: true });
+    if (RM) { h = t; v = 0; moving = false; render(); return; }
+    moving = true; last = 0;
+  }
+  // a damped spring that starts from the release speed, run in fixed 120 Hz steps (same feel at 60 or 144 Hz)
+  x.loop(function (ts) {
+    if (!moving || drag) { last = 0; return; }
+    acc += last ? Math.min(0.05, (ts - last) / 1000) : DT; last = ts;
+    var k = 420, c = 2 * Math.sqrt(k) * 0.82, done = false, h0 = h;
+    while (acc >= DT && !done) {
+      acc -= DT; h0 = h;
+      v += (k * (target - h) - c * v) * DT; h += v * DT;
+      if (h < 0) { h = 0; v = 0; }   // closing: it lands on the bottom edge, no bounce below it
+      if (Math.abs(target - h) < 0.3 && Math.abs(v) < 4) { h = target; v = 0; done = true; }
+    }
+    if (done) { moving = false; acc = 0; render(); return; }
+    render(h0 + (h - h0) * (acc / DT));   // drawn between the last two steps: smooth at any refresh rate
+  });
+  function pick(pos, vel) {   // where the sheet would coast to in 0.18 s, then the nearest snap point
+    var proj = pos + vel * 0.18;
+    if (proj < D.peek * 0.55) return 0;
+    var best = D.peek;
+    [D.peek, D.half, D.full].forEach(function (o) { if (Math.abs(o - proj) < Math.abs(best - proj)) best = o; });
+    return best;
+  }
+  x.on(sheet, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    moving = false;
+    drag = { id: e.pointerId, onGrab: !!e.target.closest('.bsh-grab'), y: e.clientY, h0: Math.min(h, D.full + 40), t: performance.now(), lastY: e.clientY, vel: 0 };
+    try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+    root.classList.add('drag', 'used');
+  });
+  x.on(sheet, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var now = performance.now(), dy = drag.lastY - e.clientY, dt = Math.max(1, now - drag.t);
+    drag.vel = drag.vel * 0.6 + (dy / dt * 1000) * 0.4;   // px per second, smoothed
+    drag.lastY = e.clientY; drag.t = now;
+    h = Math.max(0, drag.h0 + (drag.y - e.clientY)); v = 0; render();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.type === 'pointercancel') { drag = null; root.classList.remove('drag'); snapTo(target); return; }   // the page took the swipe: no tap, no fling
+    var moved = Math.abs(drag.y - e.clientY) > 4, vel = drag.vel, onGrab = drag.onGrab;   // pointer capture retargets pointerup, so remember where the press began
+    if (performance.now() - drag.t > 90) vel = 0;   // held still before letting go: no fling
+    drag = null; root.classList.remove('drag');
+    if (!moved) {   // a tap on the handle steps up, and from full back to peek
+      if (!onGrab) { snapTo(target); return; }
+      snapTo(target === D.peek ? D.half : target === D.half ? D.full : D.peek); return;
+    }
+    v = RM ? 0 : vel;
+    snapTo(pick(h, vel));
+  }
+  x.on(sheet, 'pointerup', end); x.on(sheet, 'pointercancel', end);
+  x.on(scrim, 'click', function () { snapTo(D.peek); });
+  x.on(openBtn, 'click', function () { snapTo(D.half); sheet.focus({ preventScroll: true }); });
+  x.on(sheet, 'keydown', function (e) {
+    var order = [0, D.peek, D.half, D.full], i = order.indexOf(target);
+    if (e.key === 'ArrowUp' && i < 3) snapTo(order[i + 1]);
+    else if (e.key === 'ArrowDown' && i > 0) snapTo(order[i - 1]);
+    else if (e.key === 'Escape' && target > D.peek) snapTo(D.peek);   // Esc lowers the sheet first; a second Esc closes the dialog
+    else if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () {
+      var was = name(target); measure();
+      target = was === 'closed' ? 0 : D[was]; h = target; v = 0; moving = false; render();
+    });
+    ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  }
+  measure(); h = 0; sheet.inert = true; render();
+  mx4Later(x, function () { snapTo(D.peek); }, 250);   // it rises to peek once, so you can see it is there
+};
+CODE['bottom-sheet'] = [
+  '<div class="sheet" tabindex="0"><div class="grab"></div><!-- content --></div>',
+  '',
+  '.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: var(--full);',
+  '  transform: translateY(calc(var(--full) - var(--h))); touch-action: none; }',
+  '',
+  'const H = sheet.parentElement.clientHeight;          // the box the sheet lives in',
+  'const D = { peek: 64, half: H * 0.52, full: H - 14 }; // snap points in px from the bottom',
+  'let h = 0, v = 0, target = D.peek, drag = null;',
+  'sheet.addEventListener("pointerdown", e => {',
+  '  cancelAnimationFrame(raf); last = 0; // a grab stops the spring',
+  '  drag = { y: e.clientY, h0: h, lastY: e.clientY, t: performance.now(), vel: 0 };',
+  '  sheet.setPointerCapture(e.pointerId);',
+  '});',
+  'sheet.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const now = performance.now();',
+  '  drag.vel = drag.vel * 0.6 + (drag.lastY - e.clientY) / Math.max(1, now - drag.t) * 1000 * 0.4;',
+  '  drag.lastY = e.clientY; drag.t = now;',
+  '  h = Math.max(0, drag.h0 + drag.y - e.clientY); draw(h);',
+  '});',
+  'sheet.addEventListener("pointerup", () => {',
+  '  const vel = performance.now() - drag.t > 90 ? 0 : drag.vel; drag = null;',
+  '  const proj = h + vel * 0.18; // where a flick would carry it',
+  '  target = proj < D.peek * 0.55 ? 0 : [D.peek, D.half, D.full]',
+  '    .reduce((a, b) => Math.abs(b - proj) < Math.abs(a - proj) ? b : a);',
+  '  v = vel; raf = requestAnimationFrame(settle); // the spring starts at the release speed',
+  '});',
+  '// a damped spring in fixed 120 Hz steps: the same feel at 60 or 144 Hz',
+  'let raf = 0, last = 0, acc = 0; const DT = 1 / 120, k = 420, c = 2 * Math.sqrt(k) * 0.82;',
+  'function settle(t) {',
+  '  acc += last ? Math.min(0.05, (t - last) / 1000) : DT; last = t;',
+  '  while (acc >= DT) {',
+  '    acc -= DT; v += (k * (target - h) - c * v) * DT; h += v * DT;',
+  '    if (h < 0) { h = 0; v = 0; } // lands on the edge, no bounce below it',
+  '  }',
+  '  draw(h);',
+  '  if (Math.abs(target - h) > 0.3 || Math.abs(v) > 4) raf = requestAnimationFrame(settle);',
+  '  else { h = target; draw(h); last = 0; }',
+  '}',
+  '// above full height it stretches less and less (rubber band)',
+  'function draw(y) {',
+  '  const d = H - D.full, over = Math.max(0, y - D.full);',
+  '  if (over) y = D.full + (1 - 1 / (over * 0.55 / d + 1)) * d;',
+  '  sheet.style.setProperty("--h", y + "px");',
+  '}'
+].join('\n');
+
+demos['swipe-actions'] = function (st, x) {
+  var POOL = [['Ingrid', 'Lunch on Friday?', '#ff9ecf'], ['GitHub', 'Your PR was approved', '#c8ff2e'], ['Lars', 'Photos from the trip', '#ffd23a'], ['Canvas', 'New grade posted', '#3de0ff'], ['Mia', 'Can you call me back?', '#9a7bff']];
+  var I = {
+    read: '<svg viewBox="0 0 24 24"><path d="M4 7l8 6 8-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>',
+    arch: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>',
+    del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg>'
+  };
+  st.innerHTML = '<div class="swa"><div class="swa-w"><ul class="swa-list"></ul><p class="swa-hint">Drag a row left or right</p></div></div>';
+  var root = $('.swa', st), list = $('.swa-list', st), next = 0, open = null, drag = null, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  x.offs.push(function () { timers.forEach(clearTimeout); });
+  function make(isNew) {
+    var d = POOL[next++ % POOL.length];
+    var row = el('<li class="swa-row' + (isNew ? ' new' : '') + '">' +
+      '<div class="swa-acts l"><button type="button" class="swa-act read" tabindex="-1">' + I.read + '<span>Read</span></button></div>' +
+      '<div class="swa-acts r"><button type="button" class="swa-act arch" tabindex="-1">' + I.arch + 'Archive</button>' +
+      '<button type="button" class="swa-act del" tabindex="-1">' + I.del + 'Delete</button></div>' +
+      '<div class="swa-face" tabindex="0" aria-label="' + d[0] + ': ' + d[1] + '. Arrow keys reveal actions">' +
+      '<span class="swa-av" style="background:' + d[2] + '">' + d[0][0] + '</span>' +
+      '<span class="swa-txt"><b>' + d[0] + '</b><span>' + d[1] + '</span></span><i class="swa-unread"></i></div></li>');
+    x.on(row, 'animationend', function () { row.classList.remove('new'); });
+    return row;
+  }
+  for (var k = 0; k < 3; k++) list.appendChild(make(false));
+  var RW = 128, LW = 64;   // widths of the right (two buttons) and left (one button) action layers
+  function setX(row, px, anim) {
+    row.classList.toggle('anim', !!anim);
+    row.style.setProperty('--swa-x', px + 'px');
+    row.style.setProperty('--swa-r', clamp(-px / RW, 0, 1).toFixed(3));
+    row._x = px;
+    clearTimeout(row._hide);
+    if (px === 0) row._hide = setTimeout(function () { if (!row._x) row.classList.remove('xl', 'xr'); }, anim ? 380 : 0);   // hide the layers once it has slid shut
+    else { row.classList.toggle('xl', px > 0); row.classList.toggle('xr', px < 0); }
+    [].forEach.call(row.querySelectorAll('.swa-act'), function (b) {
+      b.tabIndex = (b.parentNode.classList.contains('r') ? px < 0 : px > 0) ? 0 : -1;
+    });
+  }
+  function close(row) { if (row) { setX(row, 0, true); row.classList.remove('full'); if (open === row) open = null; } }
+  function remove(row) {   // the row collapses, then a new message slides in at the bottom so the list never runs out
+    if (open === row) open = null;
+    row.classList.add('gone');
+    later(function () { var f = row.contains(document.activeElement); row.remove(); var n = make(true); list.appendChild(n); setX(n, 0, false); if (f) $('.swa-face', list).focus({ preventScroll: true }); }, RM ? 30 : 320);
+  }
+  x.on(list, 'pointerdown', function (e) {
+    var face = e.target.closest('.swa-face'); if (!face || e.button > 0) return;
+    var row = face.parentNode;
+    if (open && open !== row) close(open);
+    drag = { row: row, face: face, x0: e.clientX, y0: e.clientY, base: row._x || 0, axis: null, id: e.pointerId, w: row.clientWidth, s: [{ t: e.timeStamp, x: e.clientX }] };
+  });
+  x.on(list, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis) {   // decide once: sideways is ours, up and down stays the page's
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'y') { drag = null; return; }
+      try { drag.face.setPointerCapture(e.pointerId); } catch (err) {}
+      drag.row.classList.add('drag'); root.classList.add('used');
+    }
+    var now = e.timeStamp; drag.s.push({ t: now, x: e.clientX }); while (drag.s.length > 2 && now - drag.s[0].t > 100) drag.s.shift();   // the last 100 ms, for the release speed
+    var px = drag.base + dx;
+    if (px > LW) px = LW + (px - LW) * 0.35;                 // resistance past the Read button
+    if (px < -RW) px = -RW - (-RW - px) * 0.7;               // lighter resistance on the left, so a long swipe can reach delete
+    drag.row.classList.toggle('full', px < -drag.w * 0.62);  // past 62 % the Delete button takes the whole row
+    setX(drag.row, px, false);
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (!d.axis) return;
+    d.row.classList.remove('drag');
+    var px = d.row._x || 0;
+    if (d.row.classList.contains('full')) { setX(d.row, -d.w, true); remove(d.row); return; }
+    /* momentum: decide on where the row would be 0.12 s later at the release speed, so a short fast flick opens
+       (or shuts an open row) like a long slow drag; a finger that stopped for 60 ms has no speed */
+    var sm = d.s, a = sm[0], z = sm[sm.length - 1], dt = (z.t - a.t) / 1000, vx = 0;
+    if (e.type === 'pointerup' && dt > 0.01 && e.timeStamp - z.t < 60) vx = clamp((z.x - a.x) / dt, -3000, 3000);
+    var proj = px + vx * 0.12;
+    if (d.base && px * d.base > 0 && proj * d.base < 0) proj = 0;   // a flick back on an open row shuts it, it does not open the other side
+    if (proj < -RW * 0.4) { setX(d.row, -RW, true); open = d.row; }
+    else if (proj > LW * 0.55) { setX(d.row, LW, true); open = d.row; }
+    else close(d.row);
+  }
+  x.on(list, 'pointerup', end); x.on(list, 'pointercancel', end);
+  x.on(list, 'click', function (e) {
+    var b = e.target.closest('.swa-act'); if (!b) return;
+    var row = b.closest('.swa-row');
+    if (b.classList.contains('read')) { row.classList.toggle('isread'); close(row); $('.swa-face', row).focus({ preventScroll: true }); }
+    else remove(row);
+  });
+  x.on(list, 'keydown', function (e) {
+    var face = e.target.closest('.swa-face'); if (!face) return;
+    var row = face.parentNode, k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') {
+      var left = k === 'ArrowLeft';
+      if (open && open !== row) close(open);
+      if (left ? (row._x || 0) > 0 : (row._x || 0) < 0) close(row); else { setX(row, left ? -RW : LW, true); open = row; }
+      root.classList.add('used');
+    } else if (k === 'Escape' && open === row) close(row);   // Esc shuts the row first; a second Esc closes the dialog
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  x.on(document, 'pointerdown', function (e) { if (open && !root.contains(e.target)) close(open); });
+  [].forEach.call(list.children, function (r) { setX(r, 0, false); });
+  if (!RM) later(function () {   // one small nudge shows that the rows move
+    var r = list.firstElementChild;
+    if (root.classList.contains('used') || !r) return;
+    setX(r, -70, true); later(function () { if (open !== r) setX(r, 0, true); }, 650);
+  }, 900);
+};
+CODE['swipe-actions'] = [
+  '<li class="row">',
+  '  <div class="acts"><button class="archive">Archive</button><button class="delete">Delete</button></div>',
+  '  <div class="face">Ingrid: Lunch on Friday?</div>',
+  '</li>',
+  '',
+  '.row { position: relative; height: 56px; overflow: hidden; }',
+  '.acts { position: absolute; top: 0; right: 0; bottom: 0; display: flex; } /* under the face */',
+  '.face { position: absolute; inset: 0; background: #17171c; touch-action: pan-y;',
+  '  transform: translateX(var(--x, 0px)); }',
+  '.row.anim .face { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }',
+  '',
+  'const W = 128; // width of the action buttons',
+  'let x = 0, drag = null;',
+  'face.addEventListener("pointerdown", e => {',
+  '  drag = { x0: e.clientX, y0: e.clientY, base: x, axis: null, s: [{ t: e.timeStamp, x: e.clientX }] };',
+  '});',
+  'face.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;',
+  '  if (!drag.axis) { // sideways is ours, up and down still scrolls the page',
+  '    if (Math.hypot(dx, dy) < 6) return;',
+  '    drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";',
+  '    if (drag.axis === "y") return (drag = null);',
+  '    face.setPointerCapture(e.pointerId);',
+  '  }',
+  '  const now = e.timeStamp; drag.s.push({ t: now, x: e.clientX });    // samples of the last 100 ms',
+  '  while (drag.s.length > 2 && now - drag.s[0].t > 100) drag.s.shift();',
+  '  let p = Math.min(0, drag.base + dx);',
+  '  if (p < -W) p = -W - (-W - p) * 0.7; // resistance past the buttons',
+  '  set(p, false);',
+  '});',
+  'face.addEventListener("pointerup", e => {',
+  '  if (!drag) return; const s = drag.s, a = s[0], z = s[s.length - 1]; drag = null;',
+  '  const dt = (z.t - a.t) / 1000;                 // release speed; 0 if the finger stopped for 60 ms',
+  '  const vx = dt > 0.01 && e.timeStamp - z.t < 60 ? (z.x - a.x) / dt : 0;',
+  '  const proj = x + vx * 0.12;                      // where a flick would carry it',
+  '  if (x < -row.clientWidth * 0.62) remove(row); // a long swipe deletes',
+  '  else set(proj < -W * 0.4 ? -W : 0, true);      // snap open or shut',
+  '});',
+  'function set(p, anim) { x = p; row.classList.toggle("anim", anim); row.style.setProperty("--x", p + "px"); }'
+].join('\n');
+
+demos['typing-indicator'] = function (st, x) {
+  st.innerHTML = '<div class="tyi"><div class="tyi-chat"><div class="tyi-head"><span class="tyi-av">H</span><span class="tyi-name">Hugo</span><span class="tyi-st">online</span></div>' +
+    '<div class="tyi-log"></div></div></div>';
+  var root = $('.tyi', st), log = $('.tyi-log', st), stat = $('.tyi-st', st);
+  var SCRIPT = [['me', 'Are we still on for tonight?', 900], ['typing', 1900], ['them', 'Yes! 7 at the usual place', 1300], ['me', 'Perfect, see you there', 700], ['typing', 1500], ['them', 'See you!', 2400], ['clear', 500]];
+  var step = 0, left = 300, lastT = 0, dots = null;
+  n28Pause(st, x, root);
+  function add(cls, html) {
+    var m = el('<div class="tyi-m ' + cls + '">' + html + '</div>');
+    log.appendChild(m);
+    while (log.children.length > 4) log.removeChild(log.firstChild);
+    return m;
+  }
+  function run() {
+    var s = SCRIPT[step];
+    if (dots) { dots.remove(); dots = null; stat.textContent = 'online'; stat.classList.remove('ty'); }   // the dots give way to the real message
+    if (s[0] === 'typing') {
+      dots = add('them tyi-ty', '<span class="tyi-dots" role="img" aria-label="Hugo is typing"><i></i><i></i><i></i></span>');
+      stat.textContent = 'typing...'; stat.classList.add('ty'); left = s[1];
+    } else if (s[0] === 'clear') {
+      [].forEach.call(log.children, function (c) { c.classList.add('out'); });
+      left = s[1]; mx4Later(x, function () { log.innerHTML = ''; }, 260);
+    } else { add(s[0], s[1]); left = s[2]; }
+    step = (step + 1) % SCRIPT.length;
+  }
+  x.loop(function (t) {   // the frame loop only runs while the tile is on screen, so the script pauses with it
+    var dt = lastT && t - lastT < 200 ? t - lastT : 16; lastT = t;
+    if ((left -= dt) <= 0) run();
+  });
+};
+CODE['typing-indicator'] = [
+  '<div class="bubble" role="img" aria-label="Hugo is typing">',
+  '  <span class="dots"><i></i><i></i><i></i></span>',
+  '</div>',
+  '',
+  '.bubble { display: inline-flex; padding: 9px 12px; border-radius: 16px 16px 16px 5px; background: #23222b; }',
+  '.dots { display: inline-flex; gap: 4px; }',
+  '.dots i { width: 7px; height: 7px; border-radius: 50%; background: #a9a8b2;',
+  '  animation: bounce 1.2s ease-in-out infinite; }',
+  '.dots i:nth-child(2) { animation-delay: .15s; } /* each dot starts a little later */',
+  '.dots i:nth-child(3) { animation-delay: .3s; }',
+  '@keyframes bounce {',
+  '  0%, 60%, 100% { transform: translateY(0); opacity: .45; }',
+  '  30% { transform: translateY(-5px); opacity: 1; }',
+  '}',
+  '@media (prefers-reduced-motion: reduce) { /* fade only, no bounce */',
+  '  .dots i { animation-name: fade; }',
+  '  @keyframes fade { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }',
+  '}'
+].join('\n');
+
+demos['password-strength-meter'] = function (st, x) {
+  var id = ESS3.id('psm');
+  st.innerHTML = '<div class="psm"><div class="psm-box"><label class="psm-lab" for="' + id + '">Create password</label>' +
+    '<div class="psm-f"><input class="psm-in" id="' + id + '" type="password" placeholder="Type a password" autocomplete="new-password" spellcheck="false">' +
+    '<button class="psm-eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="psm-sl" d="M4 4l16 16"/></svg></button></div>' +
+    '<div class="psm-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+    '<div class="psm-meta" aria-live="polite"><span class="psm-word">Start typing</span><span class="psm-tip"></span></div>' +
+    '<ul class="psm-rules"><li data-r="len">8+ characters</li><li data-r="case">Upper and lower</li><li data-r="num">A number</li><li data-r="sym">A symbol</li></ul></div></div>';
+  var root = $('.psm', st), inp = $('.psm-in', st), eye = $('.psm-eye', st), segs = st.querySelectorAll('.psm-bar i'), word = $('.psm-word', st), tip = $('.psm-tip', st), rules = {};
+  [].forEach.call(st.querySelectorAll('.psm-rules li'), function (li) { rules[li.dataset.r] = li; });
+  var LEVELS = [
+    { w: 'Too weak', c: '#ff4f5e', t: 'Add more characters' },
+    { w: 'Weak', c: '#ff7a3d', t: 'Mix in numbers or symbols' },
+    { w: 'Fair', c: '#ffd23a', t: 'Longer is stronger' },
+    { w: 'Good', c: '#c8ff2e', t: 'Almost there' },
+    { w: 'Strong', c: '#4dffb0', t: 'Great password' }
+  ];
+  var COMMON = /^(password|passord|qwerty|123456|letmein|admin|welcome|iloveyou|abc123)/i;
+  function score(p) {   // a rough entropy guess: length times the bits per character of the sets in use
+    var r = { len: p.length >= 8, case: /[a-z]/.test(p) && /[A-Z]/.test(p), num: /\d/.test(p), sym: /[^A-Za-z0-9]/.test(p) };
+    var pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) + (r.num ? 10 : 0) + (r.sym ? 32 : 0);
+    var uniq = {}, n = 0; p.split('').forEach(function (ch) { if (!uniq[ch]) { uniq[ch] = 1; n++; } });
+    var bits = Math.min(p.length, n * 2) * Math.log2(Math.max(pool, 1));   // repeats count for little
+    var common = COMMON.test(p) || /^(.)\1+$/.test(p);
+    if (common) bits = Math.min(bits, 18);
+    return { s: bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4, r: r, common: common };
+  }
+  function update() {
+    var p = inp.value, res = score(p);
+    root.classList.toggle('psm-empty', !p);
+    Object.keys(rules).forEach(function (k) { rules[k].classList.toggle('ok', !!p && res.r[k]); });
+    if (!p) {
+      root.style.setProperty('--psm-c', '#3a3943');
+      [].forEach.call(segs, function (s) { s.classList.remove('on'); });
+      word.textContent = 'Start typing'; tip.textContent = ''; return;
+    }
+    var L = LEVELS[res.s];
+    root.style.setProperty('--psm-c', L.c);
+    [].forEach.call(segs, function (s, i) { s.classList.toggle('on', i < Math.max(1, res.s)); });
+    word.textContent = L.w; tip.textContent = res.common ? 'Too common, pick something else' : L.t;
+  }
+  x.on(inp, 'input', update);
+  x.on(inp, 'keydown', function (e) { if (e.key === 'Escape') inp.blur(); });   // Esc leaves the field first; a second Esc closes the dialog
+  x.on(eye, 'click', function () {
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show); eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+  update();
+};
+CODE['password-strength-meter'] = [
+  '<input id="pw" type="password" autocomplete="new-password">',
+  '<button id="eye" aria-pressed="false" aria-label="Show password">eye</button>',
+  '<div class="bar"><i></i><i></i><i></i><i></i></div>',
+  '<span class="word"></span>',
+  '',
+  '.bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; height: 6px; }',
+  '.bar i { position: relative; border-radius: 3px; background: #26252d; overflow: hidden; }',
+  '.bar i::after { content: ""; position: absolute; inset: 0; background: var(--c);',
+  '  transform: scaleX(0); transform-origin: left;',
+  '  transition: transform .4s cubic-bezier(.16, 1, .3, 1), background-color .3s; }',
+  '.bar i.on::after { transform: scaleX(1); }',
+  '.word { color: var(--c); }',
+  '',
+  'const LEVELS = [["Too weak", "#ff4f5e"], ["Weak", "#ff7a3d"], ["Fair", "#ffd23a"],',
+  '  ["Good", "#c8ff2e"], ["Strong", "#4dffb0"]];',
+  'function score(p) { // rough entropy: length x bits per character of the sets in use',
+  '  const pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) +',
+  '    (/\\d/.test(p) ? 10 : 0) + (/[^A-Za-z0-9]/.test(p) ? 32 : 0);',
+  '  const bits = Math.min(p.length, new Set(p).size * 2) * Math.log2(Math.max(pool, 1));',
+  '  return bits < 28 ? 0 : bits < 40 ? 1 : bits < 56 ? 2 : bits < 72 ? 3 : 4;',
+  '}',
+  'pw.addEventListener("input", () => {',
+  '  const s = score(pw.value), [name, color] = LEVELS[s];',
+  '  box.style.setProperty("--c", color);',
+  '  bar.querySelectorAll("i").forEach((seg, i) => seg.classList.toggle("on", pw.value && i < Math.max(1, s)));',
+  '  word.textContent = pw.value ? name : "";',
+  '});',
+  'eye.addEventListener("click", () => {',
+  '  const show = pw.type === "password";',
+  '  pw.type = show ? "text" : "password";',
+  '  eye.setAttribute("aria-pressed", show);',
+  '});'
+].join('\n');
+
+demos['border-beam'] = function (st, x) {
+  st.innerHTML = '<div class="bbm"><div class="bbm-card">' +
+    '<div class="bbm-ring bbm-glow" aria-hidden="true"><i class="bbm-beam"></i><i class="bbm-beam b2"></i></div><div class="bbm-ring" aria-hidden="true"><i class="bbm-beam"></i><i class="bbm-beam b2"></i></div>' +
+    '<div class="bbm-tag">Pro</div><div class="bbm-price">129 kr<span>/mo</span></div><p class="bbm-text">Everything in Free, plus unlimited projects.</p>' +
+    '<button class="bbm-btn" type="button"><span class="bbm-ring sm" aria-hidden="true"><i class="bbm-beam"></i></span>Get started</button></div></div>';
+  n28Pause(st, x, $('.bbm', st));
+};
+CODE['border-beam'] = [
+  '<div class="card">',
+  '  <div class="ring"><i class="beam"></i></div>',
+  '  <!-- content -->',
+  '</div>',
+  '',
+  '.card { position: relative; border-radius: 18px; }',
+  '/* a 2px frame: the mask cuts out the middle, so only the edge shows */',
+  '.ring { position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;',
+  '  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);',
+  '  -webkit-mask-composite: xor;',
+  '  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }',
+  '/* the beam: a soft streak that rides the rounded edge of the box */',
+  '.beam { position: absolute; top: 0; left: 0; width: 140px; height: 40px; border-radius: 50%;',
+  '  background: linear-gradient(90deg, transparent, #c8ff2e73 30%, #c8ff2e 75%, #fff);',
+  '  offset-path: rect(0 100% 100% 0 round 18px); offset-anchor: 100% 50%; offset-rotate: auto;',
+  '  animation: run 5s linear infinite; }',
+  '@keyframes run { to { offset-distance: 100%; } }',
+  '@media (prefers-reduced-motion: reduce) { .beam { animation: none; offset-distance: 30%; } }'
+].join('\n');
+
+demos['animated-beam'] = function (st, x) {
+  var g = ESS3.id('abg'), f = ESS3.id('abf'), A = 'M62 60 C120 60 120 130 180 130', B = 'M62 130 L180 130', C = 'M62 200 C120 200 120 130 180 130', O = 'M180 130 L298 130';
+  function pulse(d, delay, cls) { return '<path pathLength="100" stroke="url(#' + g + ')"' + (cls ? ' class="' + cls + '"' : '') + ' style="--d:' + delay + 's" d="' + d + '"/>'; }
+  st.innerHTML = '<div class="abm"><svg class="abm-svg" viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three apps send data through a hub to a user">' +
+    '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="298" y2="0"><stop offset="0" stop-color="#ffaa40"/><stop offset=".5" stop-color="#ff5fa0"/><stop offset="1" stop-color="#9c40ff"/></linearGradient>' +
+    '<filter id="' + f + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+    '<g class="abm-tr"><path d="' + A + '"/><path d="' + B + '"/><path d="' + C + '"/><path d="' + O + '"/></g>' +
+    '<g class="abm-pu" filter="url(#' + f + ')">' + pulse(A, 0) + pulse(B, -.7) + pulse(C, -1.4) + pulse(O, -.35) + pulse(O, -1.4) + '</g>' +
+    '<g class="abm-n"><circle cx="62" cy="60" r="20"/><path class="abm-ic" d="M53 55 h18 v12 h-18z M53 55 l9 7 l9 -7"/></g>' +
+    '<g class="abm-n"><circle cx="62" cy="130" r="20"/><path class="abm-ic" d="M54 126 a8 8 0 0 1 16 0 a5 5 0 0 1 -1 10 h-14 a5 5 0 0 1 -1 -10z"/></g>' +
+    '<g class="abm-n"><circle cx="62" cy="200" r="20"/><path class="abm-ic" d="M54 192 h16 v16 h-16z M54 198 h16 M60 192 v16"/></g>' +
+    '<g class="abm-n hub"><circle cx="180" cy="130" r="28"/><path class="abm-ic" d="M180 116 l12 7 v14 l-12 7 l-12 -7 v-14z M180 130 l12 -7 M180 130 l-12 -7 M180 130 v14"/></g>' +
+    '<g class="abm-n"><circle cx="298" cy="130" r="20"/><path class="abm-ic" d="M298 121 a5 5 0 1 1 0.01 0 M288 140 a10 7 0 0 1 20 0"/></g>' +
+    '<text x="62" y="236" class="abm-l">Apps</text><text x="180" y="176" class="abm-l">Hub</text><text x="298" y="166" class="abm-l">You</text></svg></div>';
+  n28Pause(st, x, $('.abm', st));
+};
+CODE['animated-beam'] = [
+  '<svg viewBox="0 0 360 260">',
+  '  <defs><linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="62" x2="298" y1="0" y2="0">',
+  '    <stop offset="0" stop-color="#ffaa40"/><stop offset=".5" stop-color="#ff5fa0"/><stop offset="1" stop-color="#9c40ff"/>',
+  '  </linearGradient></defs>',
+  '  <path class="track" d="M62 60 C120 60 120 130 180 130"/>',
+  '  <!-- the same curve again, as the moving pulse -->',
+  '  <path class="pulse" pathLength="100" stroke="url(#beam)" d="M62 60 C120 60 120 130 180 130"/>',
+  '</svg>',
+  '',
+  '.track { fill: none; stroke: #ffffff1a; stroke-width: 2; }',
+  '/* pathLength="100" makes the dash numbers percent of the curve, whatever its real length */',
+  '.pulse { fill: none; stroke-width: 3; stroke-linecap: round;',
+  '  stroke-dasharray: 34 200;  /* one 34 % dash, then a long gap */',
+  '  animation: flow 2.1s linear infinite; }',
+  '@keyframes flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -100; } }',
+  '@media (prefers-reduced-motion: reduce) { .pulse { animation: none; stroke-dasharray: none; stroke-opacity: .6; } }'
+].join('\n');
+
+demos['aurora-background'] = function (st, x) {
+  st.innerHTML = '<div class="aur"><div class="aur-sky" aria-hidden="true"><div class="aur-band"></div><div class="aur-band b2"></div></div>' +
+    '<div class="aur-copy"><div class="aur-title">Northern lights</div><div class="aur-sub">Soft bands drift behind your hero</div></div></div>';
+  n28Pause(st, x, $('.aur', st));
+};
+CODE['aurora-background'] = [
+  '<section class="hero"><div class="sky"><div class="band"></div></div><h1>Northern lights</h1></section>',
+  '',
+  '.hero { position: relative; overflow: hidden; background: #0b0c10; }',
+  '/* fade the light out toward the edges */',
+  '.sky { position: absolute; inset: -20%;',
+  '  mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); }',
+  '.band { position: absolute; inset: 0; filter: blur(14px) saturate(1.5);',
+  '  /* dark stripes over colour stripes: the gaps between the dark ones become the bands */',
+  '  background-image:',
+  '    repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%),',
+  '    repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%);',
+  '  background-size: 300% 200%, 200% 100%;',
+  '  animation: drift 22s linear infinite; }',
+  '@keyframes drift { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }',
+  '@media (prefers-reduced-motion: reduce) { .band { animation: none; } }'
+].join('\n');
+/* ===== new 28: glitch text, neon text glow, CRT scanlines, Dynamic Island morph, wheel picker, rubber-band overscroll, swipeable card stack ===== */
+/* calls fn(true or false) when the tile comes on or goes off screen; the observer goes with the demo */
+function n28Vis(st, x, fn) {
+  if (!('IntersectionObserver' in window)) { fn(true); return; }
+  var io = new IntersectionObserver(function (e) { fn(e[0].isIntersecting); }, { rootMargin: '80px' });
+  io.observe(st); x.offs.push(function () { io.disconnect(); });
+}
+
+demos['glitch-text'] = function (st, x) {
+  st.innerHTML = '<div class="glt"><div class="glt-scan" aria-hidden="true"></div><div class="glt-word" data-text="SIGNAL LOST">SIGNAL LOST</div></div>';
+  var root = $('.glt', st), t = 0;
+  function hot(ms) { root.classList.add('hot'); clearTimeout(t); if (ms) t = setTimeout(function () { root.classList.remove('hot'); }, ms); }
+  x.on(root, 'pointerenter', function (e) { if (e.pointerType === 'mouse') hot(0); });
+  x.on(root, 'pointerleave', function (e) { if (e.pointerType === 'mouse') root.classList.remove('hot'); });
+  x.on(root, 'click', function () { hot(1400); });   // a tap gives a short full glitch
+  x.offs.push(function () { clearTimeout(t); });
+  n28Pause(st, x, root);
+};
+CODE['glitch-text'] = [
+  '<h1 class="glitch" data-text="SIGNAL LOST">SIGNAL LOST</h1>',
+  '',
+  '.glitch { position: relative; font: 800 44px/1 ui-monospace, monospace; animation: shake 3s steps(1) infinite; }',
+  '/* two copies of the text from data-text, one red and one cyan */',
+  '.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0;',
+  '  mix-blend-mode: screen; pointer-events: none; }',
+  '.glitch::before { color: #ff2e5b; transform: translateX(-2px); animation: slice-a 3s steps(1) infinite; }',
+  '.glitch::after { color: #2ef2ff; transform: translateX(2px); animation: slice-b 3s steps(1) infinite; }',
+  '/* steps(1): each keyframe jumps, no easing. Calm for 70 %, then a burst of slices */',
+  '@keyframes slice-a {',
+  '  0% { clip-path: inset(0); transform: translateX(-2px); }',
+  '  70% { clip-path: inset(10% 0 70% 0); transform: translate(-7px, -1px); }',
+  '  74% { clip-path: inset(55% 0 20% 0); transform: translate(6px, 1px); }',
+  '  78% { clip-path: inset(30% 0 50% 0); transform: translate(-4px, 0); }',
+  '  82% { clip-path: inset(80% 0 2% 0); transform: translate(8px, -1px); }',
+  '  86% { clip-path: inset(0); transform: translateX(-2px); }',
+  '}',
+  '@keyframes slice-b { /* other slices, the opposite shifts */',
+  '  0% { clip-path: inset(0); transform: translateX(2px); }',
+  '  70% { clip-path: inset(65% 0 10% 0); transform: translate(7px, 1px); }',
+  '  74% { clip-path: inset(15% 0 60% 0); transform: translate(-6px, 0); }',
+  '  78% { clip-path: inset(45% 0 35% 0); transform: translate(5px, -1px); }',
+  '  82% { clip-path: inset(5% 0 85% 0); transform: translate(-8px, 1px); }',
+  '  86% { clip-path: inset(0); transform: translateX(2px); }',
+  '}',
+  '@keyframes shake { 0%, 84% { transform: none; } 72% { transform: translate(2px, 0) skewX(-6deg); }',
+  '  76% { transform: translate(-2px, 1px); } 80% { transform: translate(1px, -1px) skewX(4deg); } }',
+  '@media (prefers-reduced-motion: reduce) { .glitch, .glitch::before, .glitch::after { animation: none; } }'
+].join('\n');
+
+demos['neon-text-glow'] = function (st, x) {
+  st.innerHTML = '<div class="nen on"><button class="nen-sign" type="button" aria-pressed="true" aria-label="Neon sign, click to switch it on or off">' +
+    '<span class="nen-l1">Open</span><span class="nen-l2">late <span class="nen-fl">n</span>ight</span></button></div>';
+  var root = $('.nen', st), sign = $('.nen-sign', st), t = 0;
+  x.on(sign, 'click', function () {
+    var on = !root.classList.contains('on');
+    root.classList.toggle('on', on);
+    sign.setAttribute('aria-pressed', on ? 'true' : 'false');
+    root.classList.remove('boot'); clearTimeout(t);
+    if (on) { void root.offsetWidth; root.classList.add('boot'); t = setTimeout(function () { root.classList.remove('boot'); }, 950); }   // the tube stutters on
+  });
+  x.offs.push(function () { clearTimeout(t); });
+  n28Pause(st, x, root);
+};
+CODE['neon-text-glow'] = [
+  '<h1 class="neon">Open</h1>',
+  '',
+  '/* a white-hot core, then wider and wider halos of the tube colour */',
+  '.neon { color: #fff0fa;',
+  '  text-shadow: 0 0 2px #fff, 0 0 6px #ff4fd8, 0 0 14px #ff3cb4,',
+  '    0 0 28px #ff2e9b, 0 0 52px #ff2e9b, 0 0 80px #ff2e9b;',
+  '  animation: hum 4s ease-in-out infinite; }',
+  '.neon.off { color: #3a2a35; text-shadow: none; animation: none; }',
+  '@keyframes hum { 50% { opacity: .92; } }',
+  '/* one letter with a loose contact: steps(1) makes it blink off and on */',
+  '.neon .flicker { animation: flick 5s steps(1) infinite; }',
+  '@keyframes flick { 62%, 65%, 88% { opacity: .2; text-shadow: none; } 0%, 63%, 66%, 89% { opacity: 1; } }',
+  '@media (prefers-reduced-motion: reduce) { .neon, .neon .flicker { animation: none; } }'
+].join('\n');
+
+demos['crt-scanlines'] = function (st, x) {
+  st.innerHTML = '<div class="crt"><div class="crt-bez"><button class="crt-scr" type="button" aria-label="Old monitor. Click to change the phosphor colour">' +
+    '<span class="crt-gl"><span class="crt-out"></span><span class="crt-cur">&#9608;</span></span>' +
+    '<span class="crt-roll" aria-hidden="true"></span><span class="crt-lines" aria-hidden="true"></span><span class="crt-vig" aria-hidden="true"></span></button></div>' +
+    '<div class="crt-cap">phosphor <b class="crt-name">P1 green</b></div></div>';
+  var root = $('.crt', st), scr = $('.crt-scr', st), out = $('.crt-out', st), name = $('.crt-name', st);
+  var TEXT = 'LEXICON BIOS v1.02\nMEMORY TEST  640K OK\n\n> RUN SCANLINES.EXE\nHELLO, WORLD.\n> ';
+  var PH = [['green', 'P1 green'], ['amber', 'P3 amber'], ['white', 'P4 white']], ph = 0, i = 0, timer = 0, vis = true;
+  function step() {   // types one character, then holds the full screen and starts again
+    timer = 0;
+    if (!vis) return;
+    if (i <= TEXT.length) {
+      out.textContent = TEXT.slice(0, i);
+      var ch = TEXT.charAt(i - 1); i++;
+      timer = setTimeout(step, ch === '\n' ? 260 : 38 + Math.random() * 55);
+    } else timer = setTimeout(function () { i = 0; step(); }, 2600);
+  }
+  x.on(scr, 'click', function () {
+    ph = (ph + 1) % PH.length;
+    if (PH[ph][0] === 'green') root.removeAttribute('data-ph'); else root.setAttribute('data-ph', PH[ph][0]);
+    name.textContent = PH[ph][1];
+    scr.classList.remove('zap'); void scr.offsetWidth; scr.classList.add('zap');   // the picture collapses to a line and springs open
+  });
+  x.on(scr, 'animationend', function (e) { if (e.animationName === 'crt-on') scr.classList.remove('zap'); });   // then flicker and jitter take over again
+  x.offs.push(function () { clearTimeout(timer); });
+  n28Pause(st, x, root);
+  if (RM) { out.textContent = TEXT; return; }   // reduced motion: the whole text at once, no typing loop
+  n28Vis(st, x, function (v) { vis = v; if (v) { if (!timer) step(); } else if (timer) { clearTimeout(timer); timer = 0; } });
+};
+CODE['crt-scanlines'] = [
+  '<div class="screen"><div class="text">HELLO, WORLD.</div><i class="lines"></i><i class="vignette"></i></div>',
+  '',
+  '.screen { position: relative; overflow: hidden; border-radius: 26px / 34px; --ph: 125, 255, 160;',
+  '  background: radial-gradient(ellipse at 50% 45%, #0b1f12, #020604 85%);',
+  '  box-shadow: inset 0 0 28px #000e, 0 0 18px rgba(var(--ph), .12); }',
+  '/* phosphor glow plus a slight red and blue fringe, and a faint flicker */',
+  '.text { color: rgb(var(--ph)); font: 600 13px/1.45 ui-monospace, monospace;',
+  '  text-shadow: 0 0 5px rgba(var(--ph), .75), 0 0 14px rgba(var(--ph), .35),',
+  '    1.2px 0 0 #ff285a73, -1.2px 0 0 #28aaff73;',
+  '  animation: flicker 3.2s steps(1) infinite; }',
+  '/* the scanlines: 1 px dark, 2 px clear, repeated down the screen */',
+  '.lines { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;',
+  '  background: repeating-linear-gradient(to bottom, #00000080 0 1px, transparent 1px 3px); }',
+  '/* darker toward the curved edges, like a tube */',
+  '.vignette { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;',
+  '  background: radial-gradient(ellipse, transparent 55%, #0008 85%, #000e 100%); }',
+  '@keyframes flicker { 31% { opacity: .93; } 0%, 32%, 65%, 89% { opacity: 1; } 64% { opacity: .96; } 88% { opacity: .9; } }',
+  '@media (prefers-reduced-motion: reduce) { .text { animation: none; } }'
+].join('\n');
+
+demos['dynamic-island-morph'] = function (st, x) {
+  st.innerHTML = '<div class="dyi" data-state="idle"><div class="dyi-wall" aria-hidden="true">' +
+    '<div class="dyi-sb"><span class="dyi-ic"><i></i><i></i><i></i><b></b></span></div>' +
+    '<div class="dyi-clock">9:41</div><div class="dyi-date">Saturday 5 December</div></div>' +
+    '<button class="dyi-is" type="button" aria-label="Dynamic Island. Click to expand or collapse">' +
+    '<span class="dyi-c dyi-music"><span class="dyi-art"></span><span class="dyi-eq"><i></i><i></i><i></i><i></i></span></span>' +
+    '<span class="dyi-c dyi-timer"><span class="dyi-tmi"></span><span class="dyi-tmt">12:04</span></span>' +
+    '<span class="dyi-c dyi-full"><span class="dyi-row"><span class="dyi-art big"></span><span class="dyi-meta"><b>Midnight City</b><small>M83</small></span>' +
+    '<span class="dyi-eq lg"><i></i><i></i><i></i><i></i></span></span><span class="dyi-bar"><span class="dyi-fill"></span></span>' +
+    '<span class="dyi-ctl"><i class="prev"></i><i class="pause"></i><i class="next"></i></span></span></button>' +
+    '<div class="dyi-cap"><span class="dyi-st">idle</span></div></div>';
+  var root = $('.dyi', st), island = $('.dyi-is', st), stEl = $('.dyi-st', st), tmT = $('.dyi-tmt', st), tmIc = $('.dyi-tmi', st), fill = $('.dyi-fill', st);
+  var NAMES = { idle: 'idle', music: 'compact', timer: 'compact', full: 'expanded' };
+  // the tour: idle, compact music, expanded, back to compact, idle, compact timer
+  var TOUR = [['idle', 1400], ['music', 1800], ['full', 2600], ['music', 1300], ['idle', 1200], ['timer', 2200]];
+  var k = 0, tourT = 0, tickT = 0, vis = true, userUntil = 0, compact = 'music', secs = 724, prog = 38;
+  function set(s) {
+    root.setAttribute('data-state', s);
+    stEl.textContent = NAMES[s];
+    if (s === 'music' || s === 'timer') compact = s;
+  }
+  function tour() {
+    clearTimeout(tourT); tourT = 0;
+    if (!vis || RM) return;
+    var wait = userUntil - Date.now();
+    if (wait > 0) { tourT = setTimeout(tour, wait); return; }
+    var s = TOUR[k % TOUR.length]; k++;
+    set(s[0]);
+    tourT = setTimeout(tour, s[1]);
+  }
+  function tick() {   // the timer counts down and the song plays on, once a second
+    clearTimeout(tickT); tickT = 0;
+    if (!vis) return;
+    secs = secs > 0 ? secs - 1 : 900;
+    tmT.textContent = Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2);
+    tmIc.style.setProperty('--p', Math.round(secs / 900 * 100) + '%');
+    prog = prog >= 100 ? 0 : prog + .6;
+    fill.style.width = prog + '%';
+    tickT = setTimeout(tick, 1000);
+  }
+  x.on(island, 'click', function () {
+    var s = root.getAttribute('data-state');
+    set(s === 'full' ? compact : s === 'idle' ? compact : 'full');
+    userUntil = Date.now() + 6000; k = 0;   // you drive for a while, then the tour goes on
+    if (!RM) tour();
+  });
+  x.offs.push(function () { clearTimeout(tourT); clearTimeout(tickT); });
+  n28Pause(st, x, root);
+  n28Vis(st, x, function (v) {
+    vis = v;
+    if (v) { tour(); tick(); } else { clearTimeout(tourT); clearTimeout(tickT); tourT = tickT = 0; }
+  });
+};
+CODE['dynamic-island-morph'] = [
+  '<button class="island" data-state="idle">',
+  '  <span class="c compact"><!-- album art, equaliser --></span>',
+  '  <span class="c full"><!-- title, progress, controls --></span>',
+  '</button>',
+  '',
+  '/* an overshooting curve gives the springy settle */',
+  '.island { --spring: cubic-bezier(.3, 1.45, .45, 1); position: absolute; left: 50%; top: 9px;',
+  '  translate: -50% 0; width: 92px; height: 26px; border-radius: 13px; background: #000; overflow: hidden;',
+  '  transition: width .6s var(--spring), height .6s var(--spring), border-radius .6s var(--spring); }',
+  '.island[data-state="compact"] { width: 140px; height: 30px; border-radius: 15px; }',
+  '.island[data-state="full"] { width: 310px; height: 132px; border-radius: 36px; }',
+  '/* content leaves fast and blurred, then the new content fades in after the shape has grown */',
+  '.c { position: absolute; inset: 0; opacity: 0; filter: blur(6px); scale: .92;',
+  '  transition: opacity .22s, filter .22s, scale .3s; }',
+  '.island[data-state="compact"] .compact, .island[data-state="full"] .full { opacity: 1; filter: none; scale: 1;',
+  '  transition: opacity .3s .16s, filter .3s .16s, scale .5s .12s var(--spring); }',
+  '',
+  'island.addEventListener("click", () => {',
+  '  island.dataset.state = island.dataset.state === "full" ? "compact" : "full";',
+  '});'
+].join('\n');
+
+demos['wheel-picker'] = function (st, x) {
+  st.innerHTML = '<div class="whp"><div class="whp-head"><span class="whp-lbl">Alarm</span><span class="whp-val">7:30 AM</span></div>' +
+    '<div class="whp-wheel"><div class="whp-band" aria-hidden="true"></div>' +
+    '<div class="whp-col" data-k="h" tabindex="0" aria-label="Hour, arrow up and down change it"></div><div class="whp-sep" aria-hidden="true">:</div>' +
+    '<div class="whp-col" data-k="m" tabindex="0" aria-label="Minute, arrow up and down change it"></div>' +
+    '<div class="whp-col" data-k="p" tabindex="0" aria-label="AM or PM, arrow up and down change it"></div></div></div>';
+  var IH = 34, STEP = 21, R = IH / (STEP * Math.PI / 180), val = $('.whp-val', st);
+  var DATA = { h: [], m: [], p: ['AM', 'PM'] }, i;
+  for (i = 1; i <= 12; i++) DATA.h.push(String(i));
+  for (i = 0; i < 60; i += 5) DATA.m.push(('0' + i).slice(-2));
+  var START = { h: 6, m: 6, p: 0 };   // 7:30 AM
+  var cols = [].slice.call(st.querySelectorAll('.whp-col')), vis = true, raf = 0, auto = 0, touched = false, PAD = 73;
+  function idx(c) { return clamp(Math.round(c.scrollTop / IH), 0, c.items.length - 1); }
+  function user() { touched = true; if (auto) { clearTimeout(auto); auto = 0; } }   // the demo spin stops once you take over, so your time stays
+  function stopGlide(c) { if (c.gl) { cancelAnimationFrame(c.gl); c.gl = 0; c.classList.remove('drag'); } }
+  // momentum: position(t) = target - A * exp(-t / TAU). It starts at the throw speed and eases out onto a row,
+  // a function of time only, so it looks the same at any refresh rate (like iOS)
+  var TAU = 300;
+  function glide(c, v, toIndex) {
+    stopGlide(c);
+    var from = c.scrollTop, n = c.items.length;
+    var t = toIndex == null ? Math.round((from + v * TAU) / IH) : toIndex;
+    t = clamp(t, 0, n - 1) * IH;
+    var A = t - from, t0 = performance.now(), tau = toIndex != null ? 110 : Math.abs(v) < .15 ? 170 : TAU;   // a key step or a let-go without a throw just settles
+    if (toIndex == null && Math.abs(v) >= .15 && A * v > 0) tau = clamp(A / v, 80, TAU);   // a throw stopped by the list end keeps its speed and stops sooner
+    if (RM || Math.abs(A) < .5) { c.scrollTop = t; c.classList.remove('drag'); return; }
+    c.classList.add('drag');
+    var t1 = 0, r1 = 0, TAIL = 90;   // the last 8 px ease out on a short 90 ms curve, so the row lands instead of crawling in
+    (function go(now) {
+      var r = t1 ? r1 * Math.exp(-Math.max(0, now - t1) / TAIL) : A * Math.exp(-Math.max(0, now - t0) / tau);
+      if (!t1 && tau > TAIL && Math.abs(r) < 8) { t1 = now; r1 = r; }
+      if (Math.abs(r) < .4) { c.scrollTop = t; c.classList.remove('drag'); c.gl = 0; return; }
+      c.scrollTop = t - r;
+      c.gl = requestAnimationFrame(go);
+    })(t0);
+  }
+  function paint() { if (!raf) raf = requestAnimationFrame(draw); }
+  function draw() {   // each row sits on a drum: its angle from the centre row, minus the flat layout offset
+    raf = 0;
+    cols.forEach(function (c) {
+      var mid = c.scrollTop + c.clientHeight / 2;
+      c.items.forEach(function (it, n) {
+        var d = (PAD + n * IH + IH / 2 - mid) / IH;   // rows from the centre
+        var th = clamp(d * STEP, -88, 88) * Math.PI / 180;
+        var y = R * Math.sin(th) - d * IH, z = R * (Math.cos(th) - 1);
+        it.style.transform = 'translateY(' + y.toFixed(2) + 'px) translateZ(' + z.toFixed(2) + 'px) rotateX(' + (-th * 180 / Math.PI).toFixed(2) + 'deg)';
+        it.style.opacity = Math.abs(d) > 4.2 ? 0 : Math.max(.15, 1 - Math.abs(d) * .26).toFixed(3);
+        it.style.color = Math.abs(d) < .5 ? '#fff' : '#a6a6ae';
+      });
+    });
+    val.textContent = DATA.h[idx(cols[0])] + ':' + DATA.m[idx(cols[1])] + ' ' + DATA.p[idx(cols[2])];
+  }
+  function fit() {   // the centre row sits in the middle at any height
+    var h = cols[0].clientHeight; if (!h) return;
+    PAD = (h - IH) / 2;
+    cols.forEach(function (c) { var at = c.at != null ? c.at : idx(c); c.style.padding = PAD + 'px 0'; c.scrollTop = at * IH; c.at = null; });
+    draw();
+  }
+  cols.forEach(function (c) {
+    var k = c.dataset.k;
+    c.innerHTML = DATA[k].map(function (v) { return '<div class="whp-it"><span>' + v + '</span></div>'; }).join('');
+    c.items = [].slice.call(c.children).map(function (d) { return d.firstChild; });   // the inner span turns, so the snap points stay put
+    c.at = START[k];
+    x.scrollArea(c);   // the page keeps the wheel until the tile is engaged
+    x.on(c, 'scroll', paint, { passive: true });
+    x.on(c, 'wheel', function () { if (x.engaged()) { user(); stopGlide(c); } }, { passive: true });
+    x.on(c, 'touchstart', function () { if (x.engaged()) { user(); stopGlide(c); } }, { passive: true });
+    x.on(c, 'keydown', function (e) {
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation(); user(); stopGlide(c);
+      glide(c, 0, idx(c) + d);
+    });
+    // mouse drag: snapping is off while dragging and gliding; the column then coasts with the throw speed
+    x.on(c, 'pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      user(); stopGlide(c);
+      var y0 = e.clientY, s0 = c.scrollTop, smp = [{ t: performance.now(), y: e.clientY }];
+      c.classList.add('drag');
+      try { c.setPointerCapture(e.pointerId); } catch (err) {}
+      function mv(ev) {
+        var now = performance.now();
+        smp.push({ t: now, y: ev.clientY }); while (smp.length > 2 && now - smp[0].t > 100) smp.shift();   // the last 100 ms
+        c.scrollTop = s0 + (y0 - ev.clientY);
+      }
+      function up(ev) {
+        c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
+        var a = smp[0], z = smp[smp.length - 1], dt = z.t - a.t, v = 0;   // px per ms
+        if (ev.type === 'pointerup' && dt > 12 && performance.now() - z.t < 60) v = (a.y - z.y) / dt;
+        glide(c, v, null);
+      }
+      c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    });
+  });
+  function spin() {   // the demo: now and then one column is flicked to a new value
+    auto = 0;
+    if (!vis || touched) return;
+    var c = cols[Math.random() < .45 ? 0 : Math.random() < .75 ? 1 : 2], n = c.items.length, cur = idx(c), t;
+    do { t = Math.floor(Math.random() * n); } while (n > 2 && Math.abs(t - cur) < 2);
+    if (n === 2) t = 1 - cur;
+    glide(c, 0, t);
+    auto = setTimeout(spin, 1700);
+  }
+  x.offs.push(function () { clearTimeout(auto); cancelAnimationFrame(raf); cols.forEach(stopGlide); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(cols[0]); x.offs.push(function () { ro.disconnect(); }); }
+  fit();
+  if (RM) return;   // reduced motion: no demo spin, the picker still works by hand
+  n28Vis(st, x, function (v) {
+    vis = v;
+    if (v && !auto && !touched) auto = setTimeout(spin, 900);
+    if (!v && auto) { clearTimeout(auto); auto = 0; }
+  });
+};
+CODE['wheel-picker'] = [
+  '<div class="col"><div class="it"><span>1</span></div><!-- one row per value --></div>',
+  '',
+  '.col { height: 180px; overflow-y: scroll; scroll-snap-type: y mandatory; perspective: 420px;',
+  '  padding: 73px 0; scrollbar-width: none; } /* (180 - 34) / 2: the first row can reach the middle */',
+  '.it { height: 34px; scroll-snap-align: center; }',
+  '/* fade the top and bottom like the curve of a drum */',
+  '.wheel { mask: linear-gradient(transparent, #000 26%, #000 74%, transparent); }',
+  '',
+  'const IH = 34, STEP = 21, R = IH / (STEP * Math.PI / 180); // drum radius: one row = 21 degrees',
+  'col.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });',
+  'function draw() {',
+  '  const mid = col.scrollTop + col.clientHeight / 2;',
+  '  col.querySelectorAll(".it span").forEach((s, n) => {',
+  '    const d = (73 + n * IH + IH / 2 - mid) / IH; // rows from the centre',
+  '    const th = Math.max(-88, Math.min(88, d * STEP)) * Math.PI / 180;',
+  '    // put the row on the drum, then take away its flat position',
+  '    const y = R * Math.sin(th) - d * IH, z = R * (Math.cos(th) - 1);',
+  '    s.style.transform = `translateY(${y}px) translateZ(${z}px) rotateX(${-th}rad)`;',
+  '    s.style.opacity = Math.max(.15, 1 - Math.abs(d) * .26);',
+  '  });',
+  '}',
+  '// a mouse throw: coast with exp(-t / 300 ms) from the release speed to the row it would reach,',
+  '// then ease the last 8 px on a short 90 ms curve so the row lands instead of crawling in',
+  'function glide(v) {',
+  '  const from = col.scrollTop, to = Math.round((from + v * 300) / IH) * IH, A = to - from, t0 = performance.now();',
+  '  let t1 = 0, r1 = 0;',
+  '  (function go(now) {',
+  '    const r = t1 ? r1 * Math.exp(-(now - t1) / 90) : A * Math.exp(-(now - t0) / 300);',
+  '    if (!t1 && Math.abs(r) < 8) { t1 = now; r1 = r; }',
+  '    col.scrollTop = to - r;',
+  '    if (Math.abs(r) > .4) requestAnimationFrame(go);',
+  '  })(t0);',
+  '}'
+].join('\n');
+
+demos['rubber-band-overscroll'] = function (st, x) {
+  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Bjarne', '#ffd23a'], ['Hedy', '#ff7a3d'], ['Tim', '#c8ff2e'], ['Edsger', '#9a7bff'], ['Frances', '#ff4fa3'], ['Guido', '#4dffb0'], ['Joan', '#3de0ff']];
+  st.innerHTML = '<div class="rbo"><div class="rbo-ph"><div class="rbo-bar"><b>Inbox</b><span class="rbo-meter" aria-hidden="true"><i></i></span></div>' +
+    '<div class="rbo-vp"><div class="rbo-list">' + PEOPLE.map(function (p, i) {
+      return '<div class="rbo-row"><span class="rbo-av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="rbo-tx"><b>' + p[0] + '</b><span style="width:' + (50 + (i * 37) % 45) + '%"></span></span><span class="rbo-tm">' + (9 + i) % 24 + ':0' + (i % 6) + '</span></div>';
+    }).join('') + '</div><span class="rbo-fin" aria-hidden="true"></span></div></div></div>';
+  var vp = $('.rbo-vp', st), list = $('.rbo-list', st), finger = $('.rbo-fin', st), meter = $('.rbo-meter i', st);
+  x.dragArea(vp);   // touch-action:none: a finger drags the list only after a tap, before that a swipe scrolls the page
+  var C = .55;   // Apple's rubber-band constant
+  var s = 0, v = 0, drag = null, raf = 0, last = 0, vis = true, idleUntil = 0, H = 1, max = 0;   // s: the shown offset, may sit outside 0..max
+  function measure() { H = vp.clientHeight || 1; max = Math.max(0, list.offsetHeight - H); }
+  function band(d) { return (1 - 1 / (d * C / H + 1)) * H; }   // overscroll d shown as a damped distance
+  function unband(y) { y = Math.min(y, H * .98); return (H / C) * (y / (H - y)); }
+  function rawFromShown(y) { return y < 0 ? -unband(-y) : y > max ? max + unband(y - max) : y; }
+  function shownFromRaw(r) { return r < 0 ? -band(-r) : r > max ? max + band(r - max) : r; }
+  function render(y) {
+    if (y == null) y = s;
+    list.style.transform = 'translate3d(0,' + (-y).toFixed(2) + 'px,0)';
+    var over = y < 0 ? -y : y > max ? y - max : 0;
+    meter.style.width = Math.min(100, over / (H * .45) * 100) + '%';
+  }
+  // after release, in fixed 120 Hz steps so it feels the same at 60 and 144 Hz:
+  // iOS-style friction inside the bounds (speed x 0.998 per ms), a damped spring outside them
+  var DT = 1 / 120, acc = 0;
+  function phys(dt) {
+    if (s < 0 || s > max) {
+      var b = s < 0 ? 0 : max, k = 170, c = 2 * Math.sqrt(k) * .95;
+      v += (-k * (s - b) - c * v) * dt; s += v * dt;
+      if (Math.abs(s - b) < .3 && Math.abs(v) < 8) { s = b; v = 0; }
+    } else {
+      v *= Math.pow(.998, dt * 1000); s += v * dt;
+      if (Math.abs(v) < 6) v = 0;
+    }
+  }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    if (!drag) {
+      acc += d;
+      var s0 = s;
+      while (acc >= DT) { s0 = s; phys(DT); acc -= DT; }
+      render(s0 + (s - s0) * (acc / DT));   // drawn between the last two steps: smooth at any refresh rate
+      if (v === 0 && s >= 0 && s <= max) { last = 0; acc = 0; return; }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  // one drag, shared by the pointer and the demo finger. The release speed is the speed of what you see, from the
+  // last 100 ms: past the edge the list moves slower than the finger, so a flick while stretched carries less, as on iOS
+  function down(y) { measure(); drag = { y0: y, r0: rawFromShown(s), smp: [{ t: performance.now(), s: s }] }; v = 0; acc = 0; }
+  function move(y) {
+    if (!drag) return;
+    var now = performance.now(), m = drag.smp;
+    s = shownFromRaw(drag.r0 + (drag.y0 - y));
+    m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 100) m.shift();
+    render();
+  }
+  function up(cancel) {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
+    v = cancel || performance.now() - z.t > 80 || dt < .012 ? 0 : (z.s - a.s) / dt;   // held still, or the page took the swipe: no fling
+    drag = null;
+    if (RM) { v = 0; s = clamp(s, 0, max); render(); return; }   // reduced motion: no glide and no bounce, it just lets go
+    kick();
+  }
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+    vp.classList.add('grab');
+    down(e.clientY);
+  });
+  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
+  function release(e) { if (drag && !drag.auto) { vp.classList.remove('grab'); idleUntil = Date.now() + 5000; up(e.type === 'pointercancel'); } }
+  x.on(vp, 'pointerup', release); x.on(vp, 'pointercancel', release);
+  // the demo: a ghost finger pulls past the top, flings to the end, stretches the bottom, flings back, and again
+  var auto = null, autoT = 0;
+  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function gesture(from, to, ms, lin, done) {
+    var base = vp.getBoundingClientRect().top, t0 = performance.now();
+    finger.style.top = from + 'px'; finger.classList.add('on');
+    down(base + from); drag.auto = true;
+    (function go() {
+      if (!auto) return;
+      var p = Math.min(1, (performance.now() - t0) / ms), y = from + (to - from) * (lin ? p : ease(p));
+      finger.style.top = y + 'px';
+      move(base + y);
+      if (p < 1) auto.raf = requestAnimationFrame(go);
+      else { finger.classList.remove('on'); up(); auto.t = setTimeout(done, 0); }
+    })();
+  }
+  function wait(ms, fn) { return function () { if (auto) auto.t = setTimeout(fn, ms); }; }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { autoT = setTimeout(runAuto, Math.max(300, left)); return; }
+    measure();
+    auto = {};
+    var h = H, i = 0, steps = [
+      function (n) { gesture(h * .2, h * .95, 1100, false, n); },   // pull down past the top
+      function (n) { gesture(h * .92, h * .15, 90, true, n); },     // a fast flick to the end: it overshoots and bounces
+      function (n) { gesture(h * .85, h * .1, 1100, false, n); },   // stretch past the bottom
+      function (n) { gesture(h * .08, h * .85, 90, true, n); }      // flick back to the top
+    ];
+    (function next() {
+      if (!auto) return;
+      if (i >= steps.length) { auto = null; autoT = setTimeout(runAuto, 1400); return; }
+      steps[i++](wait(1500, next));
+    })();
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.t); auto = null; }
+    if (drag && drag.auto) { drag = null; kick(); }
+    finger.classList.remove('on');
+    clearTimeout(autoT); autoT = 0;
+  }
+  x.offs.push(function () { stopAuto(); cancelAnimationFrame(raf); raf = 0; });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(vp); x.offs.push(function () { ro.disconnect(); }); }
+  measure(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) autoT = setTimeout(runAuto, 700); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+};
+CODE['rubber-band-overscroll'] = [
+  '<div class="view"><div class="list"><!-- rows --></div></div>',
+  '',
+  '.view { position: relative; overflow: hidden; touch-action: none; }',
+  '.list { position: absolute; left: 0; right: 0; top: 0; }',
+  '',
+  'const C = 0.55; // the rubber-band constant iOS uses',
+  'const H = view.clientHeight, max = Math.max(0, list.offsetHeight - H);',
+  '// past an edge, a pull of d px shows as less and less: never more than H',
+  'const band = d => (1 - 1 / (d * C / H + 1)) * H;',
+  'const unband = y => (H / C) * (Math.min(y, H * .98) / (H - Math.min(y, H * .98)));',
+  'const shown = r => r < 0 ? -band(-r) : r > max ? max + band(r - max) : r;',
+  'const raw = y => y < 0 ? -unband(-y) : y > max ? max + unband(y - max) : y;',
+  'const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;',
+  '',
+  'let s = 0, v = 0, drag = null, raf = 0, last = 0, acc = 0; // s: what you see, may sit past 0 or max',
+  'view.addEventListener("pointerdown", e => {',
+  '  cancelAnimationFrame(raf); v = 0;',
+  '  drag = { y0: e.clientY, r0: raw(s), smp: [{ t: performance.now(), s }] };',
+  '  view.setPointerCapture(e.pointerId);',
+  '});',
+  'view.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const now = performance.now();',
+  '  s = shown(drag.r0 + drag.y0 - e.clientY);',
+  '  drag.smp.push({ t: now, s });',
+  '  while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift(); // keep the last 100 ms',
+  '  draw(s);',
+  '});',
+  'view.addEventListener("pointerup", () => {',
+  '  const a = drag.smp[0], z = drag.smp.at(-1), dt = (z.t - a.t) / 1000;',
+  '  // the speed of what you see: past an edge a flick carries less, as on iOS',
+  '  v = performance.now() - z.t > 80 || dt < .012 ? 0 : (z.s - a.s) / dt;',
+  '  drag = null;',
+  '  if (RM) { v = 0; s = Math.min(max, Math.max(0, s)); draw(s); return; }',
+  '  last = 0; acc = 0; raf = requestAnimationFrame(frame);',
+  '});',
+  '// fixed 120 Hz steps: iOS friction inside the list, a damped spring past either end',
+  'const DT = 1 / 120;',
+  'function frame(t) {',
+  '  acc += last ? Math.min(.05, (t - last) / 1000) : DT; last = t;',
+  '  while (acc >= DT) {',
+  '    acc -= DT;',
+  '    if (s < 0 || s > max) {',
+  '      const b = s < 0 ? 0 : max, k = 170, c = 2 * Math.sqrt(k) * .95;',
+  '      v += (-k * (s - b) - c * v) * DT; s += v * DT;',
+  '      if (Math.abs(s - b) < .3 && Math.abs(v) < 8) { s = b; v = 0; }',
+  '    } else {',
+  '      v *= Math.pow(.998, DT * 1000); s += v * DT;',
+  '      if (Math.abs(v) < 6) v = 0;',
+  '    }',
+  '  }',
+  '  draw(s);',
+  '  if (v || s < 0 || s > max) raf = requestAnimationFrame(frame);',
+  '}',
+  'function draw(y) { list.style.transform = `translateY(${-y}px)`; }'
+].join('\n');
+
+demos['swipeable-card-stack'] = function (st, x) {
+  var CARDS = [
+    ['Lofoten', 'Norway, 2 nights', '#1d3b6e', '#6fb3ff', '#ffd9a0', '#0e2440'],
+    ['Kyoto', 'Japan, 5 nights', '#5a1d3a', '#ff7aa8', '#ffe3a0', '#2a0f22'],
+    ['Lisbon', 'Portugal, 3 nights', '#6a3a12', '#ffb35c', '#fff1c4', '#3a1c08'],
+    ['Reykjavik', 'Iceland, 4 nights', '#173d3a', '#4dffb0', '#e8fff5', '#0b2220'],
+    ['Marrakech', 'Morocco, 3 nights', '#5c2410', '#ff7a3d', '#ffe0b0', '#2e1006']
+  ];
+  st.innerHTML = '<div class="scs"><div class="scs-deck" aria-label="Card stack. Drag the top card left or right, or use the buttons"></div>' +
+    '<div class="scs-btns"><button type="button" class="scs-b nope" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="scs-b like" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div></div>';
+  var root = $('.scs', st), deck = $('.scs-deck', st);
+  var order = CARDS.map(function (c) {   // order[0] is the top card
+    var e = el('<div class="scs-card"><div class="scs-art" style="background:linear-gradient(170deg,' + c[3] + ',' + c[2] + ' 70%)">' +
+      '<span class="scs-sun" style="background:radial-gradient(circle,' + c[4] + ',' + c[3] + ' 70%,transparent 72%)"></span>' +
+      '<span class="scs-hill" style="background:' + c[5] + '"></span></div>' +
+      '<span class="scs-stamp yes">LIKE</span><span class="scs-stamp no">NOPE</span><div class="scs-cap"><b>' + c[0] + '</b><small>' + c[1] + '</small></div></div>');
+    e.yes = $('.yes', e); e.no = $('.no', e);
+    deck.appendChild(e); return e;
+  });
+  var busy = false, idleUntil = 0, autoT = 0, vis = true, dir = 1, tilt = 1;   // tilt -1: held in the bottom half, it turns the other way, like a card pivoting under the finger
+  function layout(pull) {   // pull 0..1: how far the top card is on its way out, so the next one rises to meet it
+    order.forEach(function (c, i) {
+      c.style.zIndex = 10 - i;
+      if (i === 0) return;
+      var k = Math.min(Math.max(0, i - pull), 2);
+      c.style.transform = 'translateY(calc(' + (k * 13) + 'px + ' + (k * 3) + '%)) scale(' + (1 - k * .06) + ')';   // the 3 % undoes the shrink at the bottom edge, so each card peeks out 13 px
+      c.style.opacity = i > 2 ? 0 : 1;
+      c.style.filter = 'brightness(' + (1 - k * .12) + ')';
+    });
+  }
+  function pose(c, px, py) {
+    c.style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + (px * .08 * tilt).toFixed(2) + 'deg)';
+    c.yes.style.opacity = clamp(px / 70, 0, 1);
+    c.no.style.opacity = clamp(-px / 70, 0, 1);
+  }
+  function setTr(on) { var t = on ? (RM ? 'none' : 'filter .35s, opacity .3s') : 'none'; order.forEach(function (c) { c.style.transition = t; }); }
+  // physics in fixed 120 Hz steps, so a throw looks the same at 60 and 144 Hz.
+  // 'spring': a slightly bouncy spring pulls the card home, starting from the release speed;
+  // 'fly': the card keeps the throw speed (with a floor) until it is off the tile, then goes to the back
+  var DT = 1 / 120, K = 260, ZETA = .62, ph = null, praf = 0, plast = 0, pacc = 0;
+  function sim(t) {
+    praf = 0;
+    var d = plast ? Math.min(.05, (t - plast) / 1000) : DT; plast = t; pacc += d;
+    while (ph && pacc >= DT) { ph.ox = ph.x; ph.oy = ph.y; integrate(ph, DT); pacc -= DT; }
+    if (ph) {   // drawn between the last two steps
+      var a = pacc / DT, px = ph.ox + (ph.x - ph.ox) * a, py = ph.oy + (ph.y - ph.oy) * a;
+      pose(ph.c, px, py); layout(Math.min(1, Math.abs(px) / 120)); praf = requestAnimationFrame(sim);
+    }
+  }
+  function integrate(p, dt) {
+    if (p.mode === 'spring') {
+      var c = 2 * Math.sqrt(K) * ZETA;
+      p.vx += (-K * p.x - c * p.vx) * dt; p.vy += (-K * p.y - c * p.vy) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (Math.abs(p.x) < .25 && Math.abs(p.y) < .25 && Math.abs(p.vx) < 4 && Math.abs(p.vy) < 4) { ph = null; pose(p.c, 0, 0); layout(0); busy = false; }
+    } else {
+      if (p.vx * p.side < p.vt) p.vx = p.side * Math.min(p.vt, p.vx * p.side + 7000 * dt);   // a slow card picks up speed like a toss
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (Math.abs(p.x) > root.clientWidth / 2 + 240) { ph = null; recycle(p.c); }
+    }
+  }
+  function startSim(p) { p.ox = p.x; p.oy = p.y; ph = p; busy = true; if (!praf) { plast = 0; pacc = 0; praf = requestAnimationFrame(sim); } }
+  function recycle(c) {   // the card goes to the back of the deck, so the stack never runs out
+    order.push(order.shift());
+    c.style.transition = 'none'; c.style.opacity = 0;
+    tilt = 1; pose(c, 0, 0); c.yes.style.opacity = c.no.style.opacity = 0;
+    layout(0);
+    void c.offsetWidth;
+    setTr(true);
+    busy = false;
+  }
+  var rmT = 0;
+  function fly(c, side, px, py, vx, vy) {
+    if (RM) { busy = true; c.style.transition = 'opacity .2s'; c.style.opacity = 0; rmT = setTimeout(function () { recycle(c); }, 220); return; }
+    vx = vx * side > 0 ? vx : 0;   // keep the throw speed; a gentle push speeds up to a confident toss
+    startSim({ c: c, mode: 'fly', side: side, vt: Math.max(1100, Math.abs(vx)), x: px || 0, y: py || 0, vx: vx, vy: clamp(vy || 0, -700, 700) });
+  }
+  function home(c, px, py, vx, vy) {
+    if (RM) { pose(c, 0, 0); layout(0); return; }
+    startSim({ c: c, mode: 'spring', x: px, y: py, vx: vx, vy: vy });
+  }
+  // drag: the speed comes from the last 100 ms of pointer samples, and is zero if the pointer stopped
+  var drag = null;
+  x.on(deck, 'pointerdown', function (e) {
+    var c = order[0];
+    if (e.button > 0 || !c.contains(e.target)) return;
+    if (ph && ph.mode === 'fly') return;
+    stopAuto();
+    var px = ph ? ph.x : 0, py = ph ? ph.y : 0; ph = null; busy = false;   // catch a card that is still springing home
+    var r = c.getBoundingClientRect();
+    if (!px && !py) tilt = e.clientY < r.top + r.height / 2 ? 1 : -1;
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    c.classList.add('grab'); setTr(false);
+    drag = { c: c, x0: e.clientX - px, y0: e.clientY - py, x: px, y: py, s: [{ t: performance.now(), x: e.clientX, y: e.clientY }] };
+  });
+  x.on(deck, 'pointermove', function (e) {
+    if (!drag) return;
+    var now = performance.now(), s = drag.s;
+    s.push({ t: now, x: e.clientX, y: e.clientY });
+    while (s.length > 2 && now - s[0].t > 100) s.shift();
+    drag.x = e.clientX - drag.x0; drag.y = e.clientY - drag.y0;
+    pose(drag.c, drag.x, drag.y);
+    layout(Math.min(1, Math.abs(drag.x) / 120));
+  });
+  function velocity(d) {
+    var s = d.s, a = s[0], b = s[s.length - 1], dt = (b.t - a.t) / 1000;
+    if (performance.now() - b.t > 60 || dt < .012) return { x: 0, y: 0 };
+    return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt };
+  }
+  function end(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    d.c.classList.remove('grab');
+    idleUntil = Date.now() + 6000; schedule();
+    if (e.type === 'pointercancel') { home(d.c, d.x, d.y, 0, 0); return; }   // the page took the swipe: back home, no throw
+    var v = velocity(d), proj = d.x + v.x * .16;   // where the throw would carry it
+    if (Math.abs(proj) > 110) fly(d.c, proj > 0 ? 1 : -1, d.x, d.y, v.x, v.y);
+    else home(d.c, d.x, d.y, v.x, v.y);   // not far enough: spring back from the release speed
+  }
+  x.on(deck, 'pointerup', end); x.on(deck, 'pointercancel', end);
+  function btn(side) { if (!busy && !drag) { stopAuto(); idleUntil = Date.now() + 6000; schedule(); tilt = 1; fly(order[0], side, 0, 0, 0, -60); } }
+  x.on($('.like', st), 'click', function () { btn(1); });
+  x.on($('.nope', st), 'click', function () { btn(-1); });
+  // the demo: the top card leans out, then is thrown away, alternating sides
+  var anim = 0;
+  function demo() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || busy) { autoT = setTimeout(demo, Math.max(400, left)); return; }
+    var c = order[0], t0 = performance.now(), side = dir; dir = -dir;
+    setTr(false); tilt = 1;
+    (function go() {
+      anim = 0;
+      if (!vis || drag) { pose(c, 0, 0); layout(0); return; }
+      var p = Math.min(1, (performance.now() - t0) / 600), q = p * p, px = side * 80 * q;   // the lean speeds up, then hands its speed to the throw
+      pose(c, px, -4 * q); layout(q * .8);
+      if (p < 1) anim = requestAnimationFrame(go);
+      else { fly(c, side, px, -4 * q, side * 267, -60); autoT = setTimeout(demo, 1900); }
+    })();
+  }
+  function stopAuto() { if (anim) { cancelAnimationFrame(anim); anim = 0; if (!busy) { pose(order[0], 0, 0); layout(0); } } clearTimeout(autoT); autoT = 0; }
+  function schedule() { if (!autoT && !RM && vis) autoT = setTimeout(demo, Math.max(1200, idleUntil - Date.now())); }
+  x.offs.push(function () { stopAuto(); cancelAnimationFrame(praf); clearTimeout(rmT); });
+  layout(0);
+  n28Vis(st, x, function (v) { vis = v; if (v) schedule(); else stopAuto(); });
+};
+CODE['swipeable-card-stack'] = [
+  '.card { touch-action: pan-y; } /* a sideways drag is the card, an up-down swipe still scrolls the page */',
+  '',
+  'let card = deck.lastElementChild, drag = null; // the top card is the last child',
+  'deck.addEventListener("pointerdown", e => {',
+  '  if (!card.contains(e.target)) return;',
+  '  drag = { x0: e.clientX, y0: e.clientY, x: 0, y: 0, smp: [] };',
+  '  card.setPointerCapture(e.pointerId);',
+  '});',
+  'deck.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const now = performance.now();',
+  '  drag.x = e.clientX - drag.x0; drag.y = e.clientY - drag.y0;',
+  '  drag.smp.push({ t: now, x: e.clientX, y: e.clientY });',
+  '  while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift(); // keep the last 100 ms',
+  '  pose(drag.x, drag.y);',
+  '});',
+  'deck.addEventListener("pointerup", () => {',
+  '  if (!drag) return;',
+  '  const a = drag.smp[0], z = drag.smp.at(-1), dt = z ? (z.t - a.t) / 1000 : 0;',
+  '  const moving = z && performance.now() - z.t < 60 && dt > .012; // no throw if the pointer had stopped',
+  '  const p = { x: drag.x, y: drag.y, vx: moving ? (z.x - a.x) / dt : 0, vy: moving ? (z.y - a.y) / dt : 0 };',
+  '  const proj = p.x + p.vx * .16; // where the throw would carry it',
+  '  p.fly = Math.abs(proj) > 110 ? Math.sign(proj) : 0; // far enough: off it goes, if not it springs home',
+  '  drag = null; last = 0; acc = 0;',
+  '  requestAnimationFrame(t => frame(t, p));',
+  '});',
+  'function pose(x, y) {',
+  '  card.style.transform = `translate(${x}px, ${y}px) rotate(${x * .08}deg)`;',
+  '  card.querySelector(".like").style.opacity = Math.min(1, Math.max(0, x / 70));',
+  '}',
+  '// fixed 120 Hz steps: a damped spring home from the release speed, or a throw that keeps its speed',
+  'const DT = 1 / 120, K = 260, C = 2 * Math.sqrt(K) * .62;',
+  'let last = 0, acc = 0;',
+  'function frame(t, p) {',
+  '  acc += last ? Math.min(.05, (t - last) / 1000) : DT; last = t;',
+  '  while (acc >= DT) {',
+  '    acc -= DT;',
+  '    if (p.fly) { if (p.vx * p.fly < 1100) p.vx = p.fly * Math.min(1100, p.vx * p.fly + 7000 * DT); } // a soft push speeds up to a toss',
+  '    else { p.vx += (-K * p.x - C * p.vx) * DT; p.vy += (-K * p.y - C * p.vy) * DT; }',
+  '    p.x += p.vx * DT; p.y += p.vy * DT;',
+  '  }',
+  '  pose(p.x, p.y);',
+  '  if (p.fly && Math.abs(p.x) > innerWidth) { pose(0, 0); deck.prepend(card); card = deck.lastElementChild; return; } // to the back',
+  '  if (!p.fly && Math.hypot(p.x, p.y) < .25 && Math.hypot(p.vx, p.vy) < 4) { pose(0, 0); return; }',
+  '  requestAnimationFrame(t2 => frame(t2, p));',
+  '}'
+].join('\n');
+/* ===== new 28: retro grid, cloud shader, procedural flame, verlet rope, boids flocking, falling sand, reaction-diffusion ===== */
+demos['retro-grid'] = function (st, x) {
+  st.innerHTML = '<div class="rgd" role="img" aria-label="A neon grid floor runs toward a striped sunset sun. Move the pointer to steer.">' +
+    '<div class="rgd-sky" aria-hidden="true"><span class="rgd-stars"></span><span class="rgd-sun"></span><span class="rgd-hills"></span></div>' +
+    '<div class="rgd-floor" aria-hidden="true"><div class="rgd-plane"><div class="rgd-lines"></div></div></div>' +
+    '<div class="rgd-glow" aria-hidden="true"></div><div class="rgd-title" aria-hidden="true">NIGHT DRIVE</div></div>';
+  var root = $('.rgd', st), cur = 50, target = 50;
+  // steering: the vanishing point eases toward the pointer, and the sun drifts the other way
+  x.on(root, 'pointermove', function (e) { var r = root.getBoundingClientRect(); target = 50 + ((e.clientX - r.left) / r.width - .5) * 70; });
+  x.on(root, 'pointerleave', function () { target = 50; });
+  x.loop(function () {
+    if (Math.abs(target - cur) < .05) return;
+    cur += (target - cur) * (RM ? 1 : .08);
+    root.style.setProperty('--px', cur.toFixed(2) + '%');
+    root.style.setProperty('--sx', (50 - (cur - 50) * .35).toFixed(2) + '%');
+  });
+  n28Pause(st, x, root);
+};
+CODE['retro-grid'] = [
+  '<div class="retro">',
+  '  <div class="sky"><span class="sun"></span></div>',
+  '  <div class="floor"><div class="plane"><div class="lines"></div></div></div>',
+  '</div>',
+  '',
+  '.retro { position: relative; height: 320px; overflow: hidden; background: #0f0f12; --hz: 52%; }',
+  '.sky { position: absolute; inset: 0 0 auto; height: var(--hz); overflow: hidden;',
+  '  background: linear-gradient(#0f0f12, #1a0f2e 45%, #4a1450 80%, #ff3d8b); }',
+  '/* a striped sun: a gradient disc with a stepped mask cutting the gaps */',
+  '.sun { position: absolute; left: 50%; bottom: -34px; width: 116px; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;',
+  '  background: linear-gradient(#ffe66d, #ff9a3d 45%, #ff2d8b 85%);',
+  '  mask: linear-gradient(#000 48%, transparent 48% 53%, #000 53% 60%, transparent 60% 66%, #000 66% 72%, transparent 72% 79%, #000 79%); }',
+  '/* the floor: a big grid plane laid back with rotateX, seen through a low perspective */',
+  '.floor { position: absolute; inset: var(--hz) 0 0; perspective: 200px; overflow: hidden; }',
+  '.plane { position: absolute; left: -150%; right: -150%; top: 0; height: 300%;',
+  '  transform-origin: 50% 0; transform: rotateX(78deg); overflow: hidden;',
+  '  mask: linear-gradient(transparent, #000 22%); }   /* fades into the horizon */',
+  '.lines { position: absolute; inset: -26px 0 0;',
+  '  background-image: linear-gradient(to right, #ff3dc8 1.2px, transparent 1.2px),',
+  '    linear-gradient(to bottom, #3de0ff 1.2px, transparent 1.2px);',
+  '  background-size: 26px 26px; animation: run .55s linear infinite; }',
+  '/* moving by exactly one cell and jumping back makes an endless loop */',
+  '@keyframes run { to { transform: translateY(26px); } }',
+  '@media (prefers-reduced-motion: reduce) { .lines { animation: none; } }',
+  '',
+  '// optional steering: move the vanishing point with the pointer',
+  'retro.addEventListener("pointermove", e => {',
+  '  const r = retro.getBoundingClientRect();',
+  '  floor.style.perspectiveOrigin = 50 + ((e.clientX - r.left) / r.width - 0.5) * 70 + "% 0";',
+  '});'
+].join('\n');
+
+/* ---------- surface: cloud shader (WebGL2 through adv1Gl) ---------- */
+var CLD_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT, uStar; uniform vec3 uTop, uBot, uLit, uSh, uSun;',
+  'out vec4 o;',
+  'float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+  'float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);',
+  '  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }',
+  'float fbm(vec2 p) { float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);',
+  '  for (int i = 0; i < 5; i++) { v += a * n(p); p = m * p; a *= .5; } return v; }',
+  'float dens(vec2 p, float t) { vec2 w = vec2(fbm(p * .7 + vec2(t * .05, 0.)), fbm(p * .7 + 4.3)); return fbm(p + w * .9 + vec2(-t * .12, t * .015)); }',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR;',
+  '  vec2 p = gl_FragCoord.xy / uR.y;',
+  '  vec3 sky = mix(uBot, uTop, pow(uv.y, .8));',
+  '  vec2 sp = vec2(.78 * uR.x / uR.y, .62);',
+  '  float sd = length(p - sp);',
+  '  sky += uSun * (exp(-sd * 9.) * .7 + exp(-sd * 2.5) * .25);',
+  '  vec2 sg = floor(uv * vec2(uR.x / uR.y, 1.) * 260.);',
+  '  float st = step(.997, h(sg)) * (.5 + .5 * sin(uT * 2. + h(sg + 3.) * 40.));',
+  '  sky += uStar * st * smoothstep(.2, .8, uv.y);',
+  '  vec3 col = sky;',
+  '  for (int L = 0; L < 2; L++) {',
+  '    float fl = float(L);',
+  '    float sc = 2.2 - fl * .8;',
+  '    vec2 q = p * sc * vec2(1., 1.6) + vec2(fl * 7.3, 0.);',
+  '    float t = uT * (.6 + fl * .7);',
+  '    float d = dens(q, t);',
+  '    float d2 = dens(q + normalize(sp - p) * .12, t);',
+  '    float cov = mix(.5, .44, fl) + .08 * (1. - uv.y);',
+  '    float a = smoothstep(cov, cov + .22, d);',
+  '    float lit = clamp(.55 + (d - d2) * 5., 0., 1.);',
+  '    vec3 cc = mix(uSh, uLit, lit);',
+  '    cc += uSun * pow(clamp(1. - a, 0., 1.), 3.) * a * exp(-sd * 2.) * 1.2;',
+  '    col = mix(col, cc, a * (.82 + fl * .18));',
+  '  }',
+  '  col *= 1. - .25 * pow(length(uv - .5) * 1.3, 2.);',
+  '  o = vec4(pow(col, vec3(.95)), 1.);',
+  '}'
+].join('\n');
+var CLD_PAL = [
+  { top: [.16, .4, .82], bot: [.62, .8, .97], lit: [1, 1, 1], sh: [.6, .67, .8], sun: [1, .95, .8], star: 0 },
+  { top: [.16, .12, .36], bot: [1, .55, .4], lit: [1, .82, .68], sh: [.4, .24, .42], sun: [1, .6, .3], star: .15 },
+  { top: [.015, .02, .06], bot: [.07, .09, .2], lit: [.5, .56, .74], sh: [.07, .08, .15], sun: [.35, .4, .6], star: 1 }
+];
+demos['cloud-shader'] = function (st, x) {
+  st.innerHTML = '<div class="cld"><p class="cld-fb">WebGL2 is off here, so the clouds cannot be drawn.</p>' +
+    '<div class="cld-bar" role="group" aria-label="Sky controls">' +
+    '<button type="button" class="cld-p" data-p="0" aria-pressed="false">Day</button>' +
+    '<button type="button" class="cld-p" data-p="1" aria-pressed="true">Dusk</button>' +
+    '<button type="button" class="cld-p" data-p="2" aria-pressed="false">Night</button>' +
+    '<button type="button" class="cld-s" aria-label="Change wind speed">Wind <b>1x</b></button></div></div>';
+  var host = $('.cld', st), pb = [].slice.call(st.querySelectorAll('.cld-p')), sb = $('.cld-s', st);
+  var cur = JSON.parse(JSON.stringify(CLD_PAL[1])), tgt = CLD_PAL[1], T = 12, speeds = [1, 2.5, .4], si = 0, q = 1, moved = true;
+  pb.forEach(function (b) {
+    x.on(b, 'click', function () {
+      tgt = CLD_PAL[+b.getAttribute('data-p')]; moved = true;
+      pb.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+  x.on(sb, 'click', function () { si = (si + 1) % speeds.length; $('b', sb).textContent = speeds[si] + 'x'; });
+  function lerpPal(k) {
+    var d = 0;
+    ['top', 'bot', 'lit', 'sh', 'sun'].forEach(function (key) { for (var i = 0; i < 3; i++) { var v = (tgt[key][i] - cur[key][i]) * k; cur[key][i] += v; d += Math.abs(v); } });
+    var s = (tgt.star - cur.star) * k; cur.star += s;
+    return d + Math.abs(s) > 1e-4;
+  }
+  adv1Gl(x, host, {
+    cls: 'cld',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, CLD_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform1f(p.U.uStar, cur.star);
+        gl.uniform3fv(p.U.uTop, cur.top); gl.uniform3fv(p.U.uBot, cur.bot); gl.uniform3fv(p.U.uLit, cur.lit); gl.uniform3fv(p.U.uSh, cur.sh); gl.uniform3fv(p.U.uSun, cur.sun);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      var ch = moved; moved = false;
+      if (RM) return lerpPal(1) || ch;   // reduced motion: a still sky that jumps to the chosen colours
+      T += dt * speeds[si]; lerpPal(1 - Math.exp(-dt * 3));
+      return true;
+    }
+  });
+};
+CODE['cloud-shader'] = [
+  '// WebGL2 fragment shader on one full-screen triangle. No textures: the clouds are fractal noise (fBm).',
+  'float fbm(vec2 p) {                                   // 5 octaves, each turned and twice as fine',
+  '  float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);',
+  '  for (int i = 0; i < 5; i++) { v += a * noise(p); p = m * p; a *= .5; }',
+  '  return v;',
+  '}',
+  'float density(vec2 p, float t) {                       // domain warp: noise bends the noise, so it billows',
+  '  vec2 w = vec2(fbm(p * .7 + vec2(t * .05, 0.)), fbm(p * .7 + 4.3));',
+  '  return fbm(p + w * .9 + vec2(-t * .12, t * .015));    // and the whole field drifts with the wind',
+  '}',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR, p = gl_FragCoord.xy / uR.y;',
+  '  vec3 col = mix(uBottom, uTop, pow(uv.y, .8));         // sky gradient',
+  '  for (int L = 0; L < 2; L++) {                         // a far and a near layer, the near one faster',
+  '    float fl = float(L), t = uTime * (.6 + fl * .7);',
+  '    vec2 q = p * (2.2 - fl * .8) * vec2(1., 1.6) + fl * 7.3;',
+  '    float d = density(q, t);',
+  '    float d2 = density(q + normalize(uSunPos - p) * .12, t);  // one step toward the sun',
+  '    float a = smoothstep(.5, .72, d);                     // coverage: where the clouds are',
+  '    float lit = clamp(.55 + (d - d2) * 5., 0., 1.);       // thinner toward the sun = lit side',
+  '    col = mix(col, mix(uShadow, uLit, lit), a);',
+  '  }',
+  '  o = vec4(col, 1.);',
+  '}',
+  '',
+  '// JS: advance uTime by dt * wind each frame; ease the colour uniforms toward a preset for day, dusk or night'
+].join('\n');
+
+/* ---------- surface: procedural flame (WebGL2 through adv1Gl) ---------- */
+var PFL_FS = [
+  '#version 300 es',
+  'precision highp float;',
+  'uniform vec2 uR; uniform float uT, uHeat, uMx;',
+  'out vec4 o;',
+  'float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+  'float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);',
+  '  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }',
+  'float fbm(vec2 p) { float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * n(p); p = p * 2.03 + 1.7; a *= .5; } return v; }',
+  'vec3 ramp(float t) {',
+  '  vec3 c = mix(vec3(0.), vec3(.55, .05, .02), smoothstep(.0, .25, t));',
+  '  c = mix(c, vec3(1., .38, .05), smoothstep(.2, .5, t));',
+  '  c = mix(c, vec3(1., .78, .28), smoothstep(.45, .75, t));',
+  '  return mix(c, vec3(1., .97, .85), smoothstep(.75, 1., t)); }',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR;',
+  '  float asp = uR.x / uR.y;',
+  '  vec2 p = vec2(uv.x * asp, uv.y);',
+  '  float t = uT;',
+  '  float lean = (uMx - .5) * .5 * uv.y;',
+  '  vec2 q = vec2((p.x - lean) * 3.2, p.y * 2.4 - t * 1.9);',
+  '  q.x += (fbm(q * .6 + vec2(0., t * .3)) - .5) * 1.4;',
+  '  float nz = fbm(q);',
+  '  float nz2 = fbm(q * 2.1 + 5.2 - vec2(0., t));',
+  '  float bump = .75 + .25 * sin(uv.x * 9. + t * 1.3) * sin(uv.x * 4.3 - t * .7);',
+  '  float top = (.34 + .26 * uHeat) * bump;',
+  '  float f = 1. - (uv.y + abs(nz2 - .5) * .2) / top;',
+  '  f += (nz - .5) * 1.25;',
+  '  f = clamp(f, 0., 1.);',
+  '  float fl = pow(f, 1.4) * (.92 + .18 * uHeat);',
+  '  vec3 col = ramp(clamp(fl, 0., 1.));',
+  '  col += vec3(1., .35, .06) * exp(-uv.y * 5.5) * (.18 + .22 * uHeat);',
+  '  vec2 eg = vec2(p.x * 18., p.y * 9. - t * 3.2 * (1. + uHeat * .5));',
+  '  eg.x += sin(eg.y * .7 + t) * .6;',
+  '  vec2 ei = floor(eg), ef = fract(eg) - .5;',
+  '  float er = h(ei);',
+  '  float em = step(.93 - uHeat * .04, er) * (1. - smoothstep(.04, .13, length(ef + (vec2(h(ei + 2.), h(ei + 5.)) - .5) * .6)));',
+  '  em *= smoothstep(.85, .2, uv.y) * smoothstep(top * .6, top * 1.1, uv.y);',
+  '  col += vec3(1., .6, .2) * em * 1.3;',
+  '  col = max(col, vec3(.059, .059, .071));',
+  '  o = vec4(col, 1.);',
+  '}'
+].join('\n');
+demos['procedural-flame'] = function (st, x) {
+  st.innerHTML = '<div class="pfl" role="img" aria-label="A band of fire burns under a heading. Hover or hold to stoke it.">' +
+    '<div class="pfl-fb" aria-hidden="true"></div>' +
+    '<div class="pfl-copy" aria-hidden="true"><span class="pfl-k">No image file. Just noise.</span><p class="pfl-h">Burn bright</p></div></div>';
+  var host = $('.pfl', st), T = RM ? 3.3 : 0, heat = .35, hover = false, down = false, mx = .5, mxT = .5, q = 1, moved = true, shown = -1;
+  function at(e) { var b = host.getBoundingClientRect(); mxT = clamp((e.clientX - b.left) / b.width, 0, 1); moved = true; }
+  x.on(host, 'pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; at(e); } });
+  x.on(host, 'pointermove', function (e) { if (e.pointerType === 'mouse' || down) { hover = true; at(e); } });
+  x.on(host, 'pointerdown', function (e) { down = true; hover = true; at(e); });
+  x.on(host, 'pointerup', function (e) { down = false; if (e.pointerType !== 'mouse') { hover = false; mxT = .5; } moved = true; });
+  x.on(host, 'pointercancel', function () { down = false; hover = false; mxT = .5; moved = true; });   // the page took the finger: calm down
+  x.on(host, 'pointerleave', function () { hover = false; down = false; mxT = .5; moved = true; });
+  adv1Gl(x, host, {
+    cls: 'pfl',
+    size: function (w, h) { return adv1Size(w, h, q); },
+    slow: function (r) { if (q <= .3) return false; q = adv1Step(q, r); return true; },
+    build: function (gl) { return { p: adv1Prog(gl, PFL_FS) }; },
+    setup: function (gl, P) {
+      var p = P.p, cv = gl.canvas;
+      return { draw: function () {
+        gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(p);
+        gl.uniform2f(p.U.uR, cv.width, cv.height); gl.uniform1f(p.U.uT, T); gl.uniform1f(p.U.uHeat, heat); gl.uniform1f(p.U.uMx, mx);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } };
+    },
+    tick: function (dt) {
+      var ht = down ? 1 : hover ? .8 : .35, ch = moved; moved = false;
+      if (RM) { heat = ht; mx = mxT; }
+      else {
+        T += dt; ch = true;
+        heat += (ht - heat) * (1 - Math.exp(-dt * (ht > heat ? 4 : 1.5)));   // flares up fast, dies down slowly
+        mx += (mxT - mx) * (1 - Math.exp(-dt * 3));
+      }
+      if (Math.abs(heat - shown) > .002) { shown = heat; host.style.setProperty('--pfl-heat', heat.toFixed(3)); }   // the title glows with the fire
+      return ch;
+    }
+  });
+};
+CODE['procedural-flame'] = [
+  '// WebGL2 fragment shader on one full-screen triangle: fire from noise, no image.',
+  'vec3 ramp(float t) {                                   // black, deep red, orange, yellow, white-hot',
+  '  vec3 c = mix(vec3(0.), vec3(.55, .05, .02), smoothstep(0., .25, t));',
+  '  c = mix(c, vec3(1., .38, .05), smoothstep(.2, .5, t));',
+  '  c = mix(c, vec3(1., .78, .28), smoothstep(.45, .75, t));',
+  '  return mix(c, vec3(1., .97, .85), smoothstep(.75, 1., t));',
+  '}',
+  'void main() {',
+  '  vec2 uv = gl_FragCoord.xy / uR, p = vec2(uv.x * uR.x / uR.y, uv.y);',
+  '  vec2 q = vec2(p.x * 3.2, p.y * 2.4 - uTime * 1.9);     // noise space scrolls up: the fire rises',
+  '  q.x += (fbm(q * .6 + vec2(0., uTime * .3)) - .5) * 1.4; // warp sideways so tongues sway',
+  '  float top = .34 + .26 * uHeat;                        // flame height, more when stoked',
+  '  float f = 1. - uv.y / top;                            // 1 at the bottom edge, 0 at the top',
+  '  f += (fbm(q) - .5) * 1.25;                             // noise breaks the edge into tongues',
+  '  f = pow(clamp(f, 0., 1.), 1.4);',
+  '  vec3 col = ramp(f);',
+  '  col += vec3(1., .35, .06) * exp(-uv.y * 5.5) * .3;     // warm glow along the base',
+  '  o = vec4(col, 1.);',
+  '}',
+  '',
+  '// JS: uHeat eases toward 1 while held, .8 on hover and .35 at rest (fast up, slow down)',
+  'heat += (target - heat) * (1 - Math.exp(-dt * (target > heat ? 4 : 1.5)));'
+].join('\n');
+
+/* ---------- cursor: verlet rope ---------- */
+demos['verlet-rope'] = function (st, x) {
+  st.innerHTML = '<div class="vrp" role="img" aria-label="A rope hangs from a pin. Grab the ball or the rope, swing it and let go."><span class="vrp-hit" aria-hidden="true"></span></div>';
+  var root = $('.vrp', st), hit = x.dragArea($('.vrp-hit', st)), cv = null, g = null;   // the ball grip: a finger drags it only after a tap on the tile
+  /* units: px and seconds. Fixed 240 Hz steps, so the rope moves the same at 60, 120 or 144 Hz */
+  var DT = 1 / 240, ITER = 24, N = 26, BALLM = 16, BALL = 10;   /* the ball weighs about as much as the 24 free links, so a throw carries */
+  var KLINK = 0.55, KBALL = 0.16;  /* air drag per second: thin links feel the air more than the heavy ball */
+  var WIND = 330, SWAY = 1.4;      /* breeze strength in px/s; its slow sway in rope lengths per second, so it swings the same at any size */
+  var w = 0, h = 0, P = [], seg = 8, ax = 0, ay = 22, GRAV = 2000;
+  var simT = 0, acc = 0, lastT = 0, drag = null, calm = false, relT = -99, Q = [];
+
+  function build() {
+    ax = w / 2; ay = 22;
+    var L = Math.min(h * 0.68, h - ay - 26); seg = L / (N - 1);
+    GRAV = L * Math.pow(2 * Math.PI / 1.9, 2);  /* the rope swings with a period of about 2 s at any tile size */
+    /* start slack and off to one side, curling down: it falls, whips and swings, then the breeze keeps it alive */
+    P = []; var px = ax, py = ay;
+    for (var i = 0; i < N; i++) {
+      if (i) { var u = (i - 1) / (N - 2), a = 0.05 + 1.35 * u * u; px -= Math.cos(a) * seg; py += Math.sin(a) * seg; }
+      P.push({ x: px, y: py, px: px, py: py, im: i === 0 ? 0 : i === N - 1 ? 1 / BALLM : 1, k: i === N - 1 ? KBALL : KLINK });
+    }
+    simT = 0; acc = 0;
+  }
+  /* a breeze that changes with time and height: slow gusts plus a ripple that travels down the rope. On top, a soft
+     sway close to the rope's own swing (about 2 s) that rises and falls a little over about 27 s: it keeps the idle
+     swing going with no sudden kicks */
+  function wind(t, y) {
+    if (calm || RM) return 0;
+    var gust = 0.55 + 0.45 * Math.sin(t * 0.41) * Math.sin(t * 0.17 + 1.3);
+    var v = WIND * gust * (0.7 * Math.sin(t * 0.83 + 0.6) + 0.3 * Math.sin(t * 2.7 - y * 0.035));
+    var fade = clamp((t - relT - 8) / 6, 0, 1);   /* after a release the sway waits 8 s and fades in, so it never adds to a throw */
+    return v + fade * SWAY * seg * (N - 1) * (0.85 + 0.15 * Math.sin(t * 0.23)) * Math.sin(t * 3.1);
+  }
+  function step(dt) {
+    simT += dt;
+    var d2 = dt * dt, i, p;
+    if (drag) { /* the held point follows the finger through a short smoothing, so its own motion is the throw speed */
+      p = P[drag.i]; var f = 1 - Math.exp(-dt * 55);
+      p.px = p.x; p.py = p.y; p.x += (drag.x - p.x) * f; p.y += (drag.y - p.y) * f;
+    }
+    for (i = 1; i < N; i++) {
+      p = P[i]; if (drag && drag.i === i) continue;
+      var k = calm ? 9 : p.k, e = Math.exp(-k * dt);
+      /* velocity relaxes toward the moving air (drag), gravity pulls down */
+      var vx = (p.x - p.px) * e + wind(simT, p.y) * dt * (1 - e), vy = (p.y - p.py) * e + GRAV * d2;
+      var sp = Math.sqrt(vx * vx + vy * vy), cap = 3200 * dt; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;
+    }
+    for (var it = 0; it < ITER; it++) { /* distance constraints, alternating direction so no end is favoured */
+      var fw = it % 2 === 0;
+      for (var n = 0; n < N - 1; n++) {
+        var j = fw ? n : N - 2 - n, a = P[j], b = P[j + 1];
+        var wa = (drag && drag.i === j) ? 0 : a.im, wb = (drag && drag.i === j + 1) ? 0 : b.im, ws = wa + wb;
+        if (!ws) continue;
+        var dx = b.x - a.x, dy = b.y - a.y, dd = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+        var c = (dd - seg) / (dd * ws);
+        a.x += dx * c * wa; a.y += dy * c * wa; b.x -= dx * c * wb; b.y -= dy * c * wb;
+      }
+    }
+    for (i = 1; i < N; i++) { /* walls and floor: stop, with a little friction along the surface; the ball bounces off the sides and the top */
+      p = P[i]; var r = i === N - 1 ? BALL : 2, bo = i === N - 1 ? 0.45 : 0, v0;
+      if (p.y > h - r) { p.y = h - r; p.px = p.x - (p.x - p.px) * 0.7; }
+      if (p.y < r) { v0 = p.y - p.py; p.y = r; p.px = p.x - (p.x - p.px) * 0.8; p.py = r + v0 * bo; }
+      if (p.x < r) { v0 = p.x - p.px; p.x = r; p.py = p.y - (p.y - p.py) * 0.8; p.px = r + v0 * bo; }
+      if (p.x > w - r) { v0 = p.x - p.px; p.x = w - r; p.py = p.y - (p.y - p.py) * 0.8; p.px = w - r + v0 * bo; }
+    }
+  }
+  function path(ox, oy) { /* a smooth curve through the points: quadratic segments between midpoints */
+    g.beginPath(); g.moveTo(Q[0].x + ox, Q[0].y + oy);
+    for (var i = 1; i < N - 1; i++) { var mx = (Q[i].x + Q[i + 1].x) / 2, my = (Q[i].y + Q[i + 1].y) / 2; g.quadraticCurveTo(Q[i].x + ox, Q[i].y + oy, mx + ox, my + oy); }
+    g.lineTo(Q[N - 1].x + ox, Q[N - 1].y + oy);
+  }
+  function draw(al) { /* al: how far between the last two steps to draw, so motion is smooth at any refresh rate */
+    if (!P.length) return;
+    for (var i = 0; i < N; i++) { var p = P[i]; Q[i] = { x: p.px + (p.x - p.px) * al, y: p.py + (p.y - p.py) * al }; }
+    g.fillStyle = '#0f0f12'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(237,237,236,0.10)'; g.fillRect(ax - 40, ay - 10, 80, 3);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 5; path(3, 5); g.stroke();
+    var grd = g.createLinearGradient(0, ay, 0, ay + seg * (N - 1));
+    grd.addColorStop(0, '#9a7bff'); grd.addColorStop(1, '#3de0ff');
+    g.strokeStyle = grd; g.lineWidth = 3.6; path(0, 0); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 1; path(-0.7, -0.7); g.stroke();
+    g.fillStyle = '#ededec'; g.beginPath(); g.arc(ax, ay, 4, 0, 6.283); g.fill();
+    var e = Q[N - 1];
+    g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(e.x + 3, e.y + 5, BALL, 0, 6.283); g.fill();
+    var bg = g.createRadialGradient(e.x - 3, e.y - 3, 1, e.x, e.y, BALL);
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.35, '#c8ff2e'); bg.addColorStop(1, '#5c8a00');
+    g.fillStyle = bg; g.beginPath(); g.arc(e.x, e.y, BALL, 0, 6.283); g.fill();
+    hit.style.transform = 'translate(' + (e.x - 24) + 'px,' + (e.y - 24) + 'px)';
+    if (drag) { var q = Q[drag.i]; g.strokeStyle = 'rgba(200,255,46,0.45)'; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, 15, 0, 6.283); g.stroke(); }
+  }
+  function rest() { /* reduced motion: settle straight to rest without swinging */
+    calm = true; for (var i = 0; i < 1200; i++) step(DT); calm = false;
+    for (var j = 0; j < N; j++) { P[j].px = P[j].x; P[j].py = P[j].y; } draw(1);
+  }
+  var o = x.canvas(root, function (c) {   // x.canvas sizes it right away, before it returns
+    var sized = Math.abs(c.w - w) >= 1 || Math.abs(c.h - h) >= 1;
+    g = c.g; w = c.w; h = c.h; if (sized) build();
+    if (RM && sized) rest(); else draw(1);   // the canvas was cleared by the resize: paint it again
+  });
+  cv = o.c; cv.className = 'vrp-cv';
+  x.loop(function (t) {
+    if (!P.length || (RM && !drag)) { lastT = 0; return; }   // not sized yet, or reduced motion at rest
+    var d = lastT ? (t - lastT) / 1000 : DT; lastT = t;
+    acc += Math.min(0.05, Math.max(0, d));
+    var n = 0; while (acc >= DT && n < 15) { step(DT); acc -= DT; n++; }
+    if (n === 15) acc = 0;
+    draw(acc / DT);
+  });
+
+  function local(e) { var r = root.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  x.on(root, 'pointerdown', function (e) {
+    if (e.button) return;
+    var m = local(e), best = -1, bd = 1e9;
+    for (var i = 1; i < N; i++) { var dx = P[i].x - m.x, dy = P[i].y - m.y, d = dx * dx + dy * dy - (i === N - 1 ? 400 : 0); if (d < bd) { bd = d; best = i; } }
+    if (best < 0 || bd > 34 * 34) return;
+    drag = { i: best, x: m.x, y: m.y, id: e.pointerId, s: [{ t: performance.now(), x: m.x, y: m.y }] }; root.classList.add('vrp-grab');
+    try { root.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  x.on(root, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var m = local(e), px = clamp(m.x, 4, w - 4), py = clamp(m.y, 4, h - 4);
+    var dx = px - ax, dy = py - ay, d = Math.sqrt(dx * dx + dy * dy), reach = drag.i * seg; /* a rope does not stretch: the held point stays within reach of the pin */
+    if (d > reach) { px = ax + dx / d * reach; py = ay + dy / d * reach; }
+    drag.x = px; drag.y = py;
+    var now = performance.now(); drag.s.push({ t: now, x: px, y: py }); while (drag.s.length > 2 && now - drag.s[0].t > 80) drag.s.shift();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    /* fling: the held point leaves with the finger's speed over the last 80 ms (zero if the finger had stopped,
+       or if the page took the touch) */
+    var sm = drag.s, a = sm[0], z = sm[sm.length - 1], dt = (z.t - a.t) / 1000, p = P[drag.i];
+    var vx = 0, vy = 0; if (e.type === 'pointerup' && dt > 0.012 && performance.now() - z.t < 60) { vx = (z.x - a.x) / dt; vy = (z.y - a.y) / dt; }
+    var sp = Math.sqrt(vx * vx + vy * vy); if (sp > 3000) { vx *= 3000 / sp; vy *= 3000 / sp; }
+    p.px = p.x - vx * DT; p.py = p.y - vy * DT;
+    drag = null; relT = simT; root.classList.remove('vrp-grab');
+    if (RM) rest();
+  }
+  x.on(root, 'pointerup', end); x.on(root, 'pointercancel', end); x.on(root, 'lostpointercapture', end);
+};
+CODE['verlet-rope'] = [
+  '// Verlet: each point stores where it is and where it was; the difference is its speed.',
+  'const pinX = 160, pinY = 20, GRAVITY = 2000; let held = null; // held: the point under the finger',
+  'const N = 26, seg = 8, ITER = 24, DT = 1 / 240;     // fixed steps: same feel at 60 or 144 Hz',
+  'const pts = Array.from({ length: N }, (_, i) => ({ x: pinX, y: pinY + i * seg, px: pinX, py: pinY + i * seg,',
+  '  w: i === 0 ? 0 : i === N - 1 ? 1 / 16 : 1 }));    // w = 1 / mass: the pin never moves, the end ball is heavy',
+  'function step(dt) {',
+  '  for (const p of pts) {',
+  '    if (!p.w || p === held) continue;',
+  '    const k = Math.exp(-0.55 * dt);                   // air drag',
+  '    const vx = (p.x - p.px) * k, vy = (p.y - p.py) * k + GRAVITY * dt * dt;',
+  '    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;',
+  '  }',
+  '  for (let it = 0; it < ITER; it++)                     // pull each link back to its length',
+  '    for (let i = 0; i < N - 1; i++) {',
+  '      const a = pts[i], b = pts[i + 1], wa = a === held ? 0 : a.w, wb = b === held ? 0 : b.w;',
+  '      if (!(wa + wb)) continue;',
+  '      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);',
+  '      const c = (d - seg) / (d * (wa + wb));             // the lighter point moves more',
+  '      a.x += dx * c * wa; a.y += dy * c * wa; b.x -= dx * c * wb; b.y -= dy * c * wb;',
+  '    }',
+  '}',
+  'let acc = 0, last = 0;',
+  'function frame(t) {',
+  '  acc += Math.min(0.05, (t - (last || t)) / 1000); last = t;',
+  '  while (acc >= DT) { step(DT); acc -= DT; }',
+  '  draw();                                               // a quadratic curve through the points',
+  '  requestAnimationFrame(frame);',
+  '}',
+  '// throw: on release, set p.px = p.x - vx * DT from the pointer speed over the last 80 ms'
+].join('\n');
+
+/* ---------- motion: boids flocking ---------- */
+demos['boids-flocking'] = function (st, x) {
+  st.innerHTML = '<div class="bfk" role="img" aria-label="A flock of small arrows flies together and turns away from the pointer"></div>';
+  var root = $('.bfk', st), w = 0, h = 0, g = null, N = 90, B = [], ptr = null, acc = 0, lastT = 0;
+  var VIEW = 46, SEP = 21, MAXV = 2.1, MINV = 1.1;
+  function seed() {
+    B = [];
+    for (var i = 0; i < N; i++) {
+      var a = Math.random() * 6.283;
+      B.push({ x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a) * 1.6, vy: Math.sin(a) * 1.6, hue: 175 + Math.random() * 60 });
+    }
+  }
+  function step(dt) {
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      var bs = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+      for (var j = 0; j < B.length; j++) {
+        if (i === j) continue;
+        var o = B[j], dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 > VIEW * VIEW) continue;
+        var d = Math.sqrt(d2);
+        if (d2 < SEP * SEP && d2 > 0) { sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }   /* too close: move away, even from a bird behind */
+        if (dx * b.vx + dy * b.vy < -0.6 * d * bs) continue;   /* a blind spot behind: only birds ahead and to the side lead */
+        n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;
+      }
+      var fx = 0, fy = 0;
+      if (n) {
+        fx += (ax / n - b.vx) * 0.03; fy += (ay / n - b.vy) * 0.03;     /* alignment */
+        fx += (cx / n - b.x) * 0.0004; fy += (cy / n - b.y) * 0.0004;     /* cohesion, weak, so the flock can split and merge */
+      }
+      b.wa = (b.wa || 0) + (Math.random() - .5) * 0.4;                 /* wander: each bird has its own slowly turning whim */
+      fx += Math.cos(b.wa) * 0.04; fy += Math.sin(b.wa) * 0.04;
+      if (ptr) { /* flee the pointer */
+        var px = b.x - ptr.x, py = b.y - ptr.y, pd = Math.sqrt(px * px + py * py), R = 70;
+        if (pd < R && pd > 0.1) { var k = (R - pd) / R; fx += px / pd * k * 0.9; fy += py / pd * k * 0.9; }
+      }
+      var fm = Math.sqrt(fx * fx + fy * fy), FMAX = ptr ? 0.32 : 0.16; /* a bird can only turn so hard */
+      if (fm > FMAX) { fx *= FMAX / fm; fy *= FMAX / fm; }
+      fx += sx * 0.6; fy += sy * 0.6;   /* separation and the walls come after the cap, so they always win */
+      var m = 56; /* soft walls: steer back before the edge, harder the closer it gets */
+      if (b.x < m) fx += (m - b.x) * 0.006; if (b.x > w - m) fx -= (b.x - w + m) * 0.006;
+      if (b.y < m) fy += (m - b.y) * 0.006; if (b.y > h - m) fy -= (b.y - h + m) * 0.006;
+      b.vx += fx * dt; b.vy += fy * dt;
+      var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+      if (sp > MAXV) { b.vx *= MAXV / sp; b.vy *= MAXV / sp; } else if (sp < MINV && sp > 0) { b.vx *= MINV / sp; b.vy *= MINV / sp; }
+    }
+    for (var q = 0; q < B.length; q++) {
+      var c = B[q]; c.x += c.vx * dt; c.y += c.vy * dt;
+      if (c.x < 2) { c.x = 2; c.vx = Math.abs(c.vx); } if (c.x > w - 2) { c.x = w - 2; c.vx = -Math.abs(c.vx); }   /* a last guard: never leave the box, never jump across */
+      if (c.y < 2) { c.y = 2; c.vy = Math.abs(c.vy); } if (c.y > h - 2) { c.y = h - 2; c.vy = -Math.abs(c.vy); }
+    }
+  }
+  function draw(trail, ah) { /* ah: fraction of a step to draw ahead, so motion is smooth between fixed steps */
+    ah = ah || 0; /* trail: how much of the old frame to wipe, scaled by frame time so trails match at any refresh rate */
+    g.fillStyle = trail ? 'rgba(15,15,18,' + trail.toFixed(3) + ')' : '#0f0f12'; g.fillRect(0, 0, w, h);
+    if (ptr) {
+      var gr = g.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 70);
+      gr.addColorStop(0, 'rgba(255,122,61,0.10)'); gr.addColorStop(1, 'rgba(255,122,61,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(ptr.x, ptr.y, 70, 0, 6.283); g.fill();
+    }
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], a = Math.atan2(b.vy, b.vx), ca = Math.cos(a), sa = Math.sin(a), L = 6.5, W = 2.6, bx = b.x + b.vx * ah, by = b.y + b.vy * ah;
+      g.fillStyle = 'hsl(' + b.hue + ',85%,68%)';
+      g.beginPath();
+      g.moveTo(bx + ca * L, by + sa * L);
+      g.lineTo(bx - ca * L * 0.6 - sa * W, by - sa * L * 0.6 + ca * W);
+      g.lineTo(bx - ca * L * 0.6 + sa * W, by - sa * L * 0.6 - ca * W);
+      g.closePath(); g.fill();
+    }
+  }
+  x.canvas(root, function (c) {   // x.canvas sizes it right away, before it returns
+    var first = !w; g = c.g; w = c.w; h = c.h; var n = w < 320 ? 70 : 90;
+    if (first || n !== N) { N = n; seed(); if (RM) for (var k = 0; k < 120; k++) step(1); }
+    draw(false);
+  });
+  x.pointer(root, {
+    move: function (px, py) { ptr = { x: px, y: py }; if (RM) { for (var k = 0; k < 4; k++) step(1); draw(false); } }, /* reduced motion: a small nudge per move, no loop */
+    leave: function () { ptr = null; if (RM) draw(false); }
+  });
+  x.on(root, 'pointercancel', function () { ptr = null; });
+  /* fixed steps of 1/60 s, so the flock flies the same at 60 and 144 Hz */
+  x.loop(function (t) {
+    if (RM || !w) return;
+    var d = lastT && t - lastT < 400 ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+    acc += d * 60; while (acc >= 1) { step(1); acc -= 1; }
+    draw(1 - Math.pow(1 - 0.28, d * 60), acc);
+  });
+};
+CODE['boids-flocking'] = [
+  '// Each boid looks at the others within VIEW px (not behind it) and steers by three rules.',
+  'const VIEW = 46, SEP = 21, MIN = 1.1, MAX = 2.1, M = 56; // px, px, px per step, px per step, wall margin',
+  'const W = canvas.width, H = canvas.height;                 // the box, in px',
+  'let pointer = null;                                          // { x, y } while the pointer is over the box',
+  'const boids = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: 1.6, vy: 0, wa: 0 }));',
+  'function step() {',
+  '  for (const b of boids) {',
+  '    let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;',
+  '    const bs = Math.hypot(b.vx, b.vy);',
+  '    for (const o of boids) {',
+  '      if (o === b) continue;',
+  '      const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);',
+  '      if (d > VIEW) continue;',
+  '      if (d < SEP && d > 0) { sx -= dx / d * (SEP - d) / SEP; sy -= dy / d * (SEP - d) / SEP; }',
+  '      if (dx * b.vx + dy * b.vy < -0.6 * d * bs) continue;   // blind spot behind',
+  '      n++; ax += o.vx; ay += o.vy; cx += o.x; cy += o.y;',
+  '    }',
+  '    let fx = 0, fy = 0;',
+  '    if (n) {',
+  '      fx += (ax / n - b.vx) * 0.03;  fy += (ay / n - b.vy) * 0.03;   // alignment: fly like the neighbours',
+  '      fx += (cx / n - b.x) * 0.0004; fy += (cy / n - b.y) * 0.0004; // cohesion: a weak pull to their centre',
+  '    }',
+  '    b.wa += (Math.random() - 0.5) * 0.4;                         // wander: a slowly turning whim',
+  '    fx += Math.cos(b.wa) * 0.04; fy += Math.sin(b.wa) * 0.04;',
+  '    if (pointer) { /* flee: push away from the pointer, harder when close */ }',
+  '    const f = Math.hypot(fx, fy);                                 // a bird can only turn so hard',
+  '    if (f > 0.16) { fx *= 0.16 / f; fy *= 0.16 / f; }',
+  '    fx += sx * 0.6; fy += sy * 0.6;                               // separation after the cap: never crowd',
+  '    if (b.x < M) fx += (M - b.x) * 0.006; if (b.x > W - M) fx -= (b.x - W + M) * 0.006; // soft walls',
+  '    if (b.y < M) fy += (M - b.y) * 0.006; if (b.y > H - M) fy -= (b.y - H + M) * 0.006;',
+  '    b.vx += fx; b.vy += fy;',
+  '    const s = Math.hypot(b.vx, b.vy);                             // keep the speed between MIN and MAX',
+  '    const k = s > MAX ? MAX / s : s < MIN ? MIN / s : 1; b.vx *= k; b.vy *= k;',
+  '  }',
+  '  for (const b of boids) { b.x += b.vx; b.y += b.vy; }           // move all at once, after steering',
+  '}',
+  '// draw each one as a small triangle turned by Math.atan2(b.vy, b.vx);',
+  '// fill the canvas with a see-through dark colour each frame for short trails'
+].join('\n');
+
+/* ---------- motion: falling sand ---------- */
+demos['falling-sand'] = function (st, x) {
+  st.innerHTML = '<div class="fsd"><div class="fsd-glass"><canvas role="img" aria-label="Sand falling through an hourglass. Hold on the glass to pour more."></canvas></div>' +
+    '<span class="fsd-n" aria-hidden="true"><b>0</b><span class="fsd-l">grains</span><i class="fsd-full" hidden>full</i></span></div>';
+  var root = $('.fsd', st), glass = x.dragArea($('.fsd-glass', st)), cv = $('canvas', st), ctx = cv.getContext('2d');
+  var nOut = $('.fsd-n b', st), fullOut = $('.fsd-full', st), lblOut = $('.fsd-l', st);
+  var C = 64, R = 96, EMPTY = 0, WALL = 1, CAP = 255;
+  cv.width = C; cv.height = R;
+  var g = new Uint8Array(C * R), inside = new Uint8Array(C * R), img = ctx.createImageData(C, R);
+  var PAL = [
+    [[232, 192, 122], [217, 169, 95], [240, 207, 143], [201, 149, 78]],
+    [[200, 255, 46], [168, 222, 30], [218, 255, 120], [150, 200, 20]],
+    [[255, 79, 163], [235, 60, 140], [255, 130, 190], [210, 50, 120]],
+    [[61, 224, 255], [40, 190, 230], [130, 236, 255], [30, 160, 210]],
+    [[160, 130, 255], [130, 100, 240], [190, 170, 255], [110, 80, 220]]
+  ];
+  var neck = 0.6, maxW = 27, cy = (R - 1) / 2, capacity = 0, yy, xx;
+  function halfW(y) { /* the glass outline: half width per row, -1 outside the bulbs */
+    var v = Math.abs(y - cy) / (cy - 3);
+    if (v > 1) return -1;
+    var u = Math.min(1, v * 1.2), hw = neck + (maxW - neck) * (u < .8 ? u : .8 + .2 * Math.sin((u - .8) / .2 * Math.PI / 2));
+    if (v > .82) hw *= Math.sqrt(Math.max(0, 1 - Math.pow((v - .82) / .18, 2)));
+    return hw;
+  }
+  for (yy = 0; yy < R; yy++) {
+    var hw = halfW(yy);
+    for (xx = 0; xx < C; xx++) {
+      var ii = yy * C + xx;
+      if (yy < 3 || yy >= R - 3) { g[ii] = CAP; continue; }
+      if (hw >= 0 && Math.abs(xx - (C - 1) / 2) <= hw) { inside[ii] = 1; g[ii] = EMPTY; if (yy < cy) capacity++; }
+      else g[ii] = WALL;
+    }
+  }
+  var limit = Math.floor(capacity * .9), count = 0, pourCol = 0, startN = Math.floor(capacity * .72);
+  function fillTop(n) {
+    for (var y = Math.floor(cy) - 1; y >= 3 && n > 0; y--) for (var x2 = 0; x2 < C && n > 0; x2++) { var i = y * C + x2; if (inside[i] && g[i] === EMPTY) { g[i] = 2 + ((Math.random() * 4) | 0); n--; count++; } }
+  }
+  fillTop(startN);
+  var moved = 1, flipping = false, flipT = 0, still = 0;
+  /* each grain keeps a fall speed (cells per step) that grows with gravity, so the stream through the neck
+     speeds up as it falls; a grain that lands loses its speed and then slides off sideways like sand */
+  var vel = new Float32Array(C * R), GS = .09, VMAX = 4;
+  function step() {
+    moved = 0;
+    for (var y = R - 2; y >= 0; y--) {   // bottom up, so a grain moves at most once per step
+      var ltr = Math.random() < .5;      // alternate the sweep direction, or piles lean one way
+      for (var k = 0; k < C; k++) {
+        var x2 = ltr ? k : C - 1 - k, i = y * C + x2, v = g[i];
+        if (v < 2 || v === CAP) continue;
+        var b = i + C;
+        if (g[b] === EMPTY) {
+          var sp = Math.min(VMAX, vel[i] + GS), n = Math.max(1, sp | 0), j = i;
+          while (n-- > 0 && j + C < C * R && g[j + C] === EMPTY) j += C;
+          g[j] = v; vel[j] = j + C < C * R && g[j + C] === EMPTY ? sp : sp * .4; g[i] = EMPTY; vel[i] = 0; moved++; continue;
+        }
+        vel[i] = 0;
+        var d = Math.random() < .5 ? -1 : 1;
+        if (x2 + d >= 0 && x2 + d < C && g[b + d] === EMPTY) { g[b + d] = v; vel[b + d] = 0; g[i] = EMPTY; moved++; continue; }
+        if (x2 - d >= 0 && x2 - d < C && g[b - d] === EMPTY) { g[b - d] = v; vel[b - d] = 0; g[i] = EMPTY; moved++; }
+      }
+    }
+  }
+  function topCount() { var n = 0; for (var i = 0; i < C * Math.floor(cy); i++) if (g[i] >= 2 && g[i] !== CAP) n++; return n; }
+  function paint() {
+    var d = img.data;
+    for (var i = 0; i < C * R; i++) {
+      var v = g[i], o = i * 4, x2 = i % C, y = (i / C) | 0;
+      if (v === EMPTY) { d[o] = 255; d[o + 1] = 255; d[o + 2] = 255; d[o + 3] = 10 + (x2 % 64 < 20 && x2 > 14 ? 8 : 0); }
+      else if (v === WALL) {
+        var edge = (x2 > 0 && inside[i - 1]) || (x2 < C - 1 && inside[i + 1]) || (y > 0 && inside[i - C]) || (y < R - 1 && inside[i + C]);
+        if (edge) { d[o] = 205; d[o + 1] = 220; d[o + 2] = 255; d[o + 3] = 120; } else d[o + 3] = 0;
+      }
+      else if (v === CAP) { var t = (y === 2 || y === R - 3) ? 70 : 48; d[o] = t; d[o + 1] = t - 4; d[o + 2] = t + 10; d[o + 3] = 255; }
+      else { var c = PAL[((v - 2) >> 2) % PAL.length][(v - 2) & 3]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+    }
+    ctx.putImageData(img, 0, 0);
+    nOut.textContent = count.toLocaleString('en-US'); fullOut.hidden = count < limit; lblOut.hidden = !fullOut.hidden;
+  }
+  var pointer = null;
+  function pour() {
+    if (!pointer || flipping) return;
+    var b = cv.getBoundingClientRect();
+    var px = Math.floor((pointer.x - b.left) / b.width * C), py = Math.floor((pointer.y - b.top) / b.height * R);
+    for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+      if (count >= limit) return;
+      var x2 = px + dx, y = py + dy; if (x2 < 0 || y < 0 || x2 >= C || y >= R) continue;
+      var i = y * C + x2;
+      if (inside[i] && g[i] === EMPTY && Math.random() < .35) { g[i] = 2 + pourCol * 4 + ((Math.random() * 4) | 0); count++; }
+    }
+  }
+  function flip() { /* the top ran empty: turn the glass over, then swap the grid end for end and trim the extra grains */
+    flipping = true;
+    glass.style.transform = 'rotate(180deg)';
+    flipT = setTimeout(function () {
+      for (var a = 0, z = C * R - 1; a < z; a++, z--) { var t = g[a]; g[a] = g[z]; g[z] = t; }
+      vel.fill(0);
+      for (var e = 0; e < C * R && count > startN; e++) if (g[e] >= 2 && g[e] !== CAP) { g[e] = EMPTY; count--; }
+      glass.classList.add('fsd-snap'); glass.style.transform = '';
+      paint(); void glass.offsetWidth; glass.classList.remove('fsd-snap');
+      flipping = false; still = 0; moved = 1;
+    }, 950);
+  }
+  x.offs.push(function () { clearTimeout(flipT); });
+  var last = 0, acc = 0;
+  x.loop(function (now) {
+    if (RM && !pointer && !moved) { last = 0; return; }   // reduced motion: runs only while sand moves, never flips by itself
+    var dt = last && now - last < 400 ? Math.min(.05, (now - last) / 1000) : .016; last = now;
+    if (flipping) return;
+    pour();
+    acc += dt * 60;
+    var n = 0; while (acc >= 1 && n < 3) { step(); acc--; n++; }   // 60 steps a second at any refresh rate
+    if (acc > 3) acc = 0;
+    if (!RM) {
+      still = moved === 0 ? still + dt : 0;
+      if (still > 1.5 && !pointer && topCount() === 0) flip();   // a calm beat on the full bottom before it turns
+    }
+    paint();
+  });
+  x.on(glass, 'pointerdown', function (e) {
+    if (e.button) return;
+    pointer = { x: e.clientX, y: e.clientY, id: e.pointerId }; pourCol = 1 + (pourCol % (PAL.length - 1));   // each pour gets the next colour
+    try { glass.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  x.on(glass, 'pointermove', function (e) { if (pointer && e.pointerId === pointer.id) { pointer.x = e.clientX; pointer.y = e.clientY; } });
+  function release() { pointer = null; moved = 1; }
+  x.on(glass, 'pointerup', release); x.on(glass, 'pointercancel', release); x.on(glass, 'lostpointercapture', release);
+  if (RM) { for (var s = 0; s < 160; s++) step(); }
+  paint();
+};
+CODE['falling-sand'] = [
+  '// A grid of cells: 0 empty, 1 wall, 2+ sand (the value also picks a colour).',
+  'const COLS = 64, ROWS = 96, grid = new Uint8Array(COLS * ROWS);',
+  '// Each step sweeps from the bottom row up, so a grain moves at most once.',
+  'function step() {',
+  '  for (let y = ROWS - 2; y >= 0; y--) {',
+  '    const ltr = Math.random() < 0.5;                // alternate the sweep, or piles lean one way',
+  '    for (let k = 0; k < COLS; k++) {',
+  '      const x = ltr ? k : COLS - 1 - k, i = y * COLS + x;',
+  '      if (grid[i] < 2) continue;                       // only sand moves',
+  '      const below = i + COLS, d = Math.random() < 0.5 ? -1 : 1;',
+  '      if (grid[below] === 0) move(i, below);           // fall straight down',
+  '      else if (grid[below + d] === 0) move(i, below + d);   // or slide off a pile, random side first',
+  '      else if (grid[below - d] === 0) move(i, below - d);',
+  '    }',
+  '  }',
+  '}',
+  'function move(a, b) { grid[b] = grid[a]; grid[a] = 0; }',
+  '// Extra: a falling grain keeps a speed (vel += 0.09 per step, up to 4 cells), so the stream speeds up.',
+  '// Draw: one canvas pixel per cell through putImageData, scaled up with image-rendering: pixelated.',
+  '// Hourglass: walls outside a waist-shaped outline. When the top is empty, rotate the glass 180deg with CSS,',
+  '// then reverse the array (grid.reverse()) and drop the rotation in the same frame.'
+].join('\n');
+
+/* ---------- motion: reaction-diffusion ---------- */
+demos['reaction-diffusion'] = function (st, x) {
+  st.innerHTML = '<div class="rdf"><canvas class="rdf-cv" role="img" aria-label="Coral-like pattern that grows by itself. Drag to cut paths through it."></canvas>' +
+    '<button type="button" class="rdf-btn">Restart</button></div>';
+  var root = $('.rdf', st), cv = x.dragArea($('.rdf-cv', st)), g = cv.getContext('2d'), btn = $('.rdf-btn', st);
+  var GW = 240, GH = 174, S = 0, U, V, U2, V2, img, D;
+  function alloc() { /* the grid is 240 cells wide; its height follows the tile shape */
+    var rw = root.clientWidth || 360, rh = root.clientHeight || 260;
+    var gh = clamp(Math.round(GW * rh / rw), 120, 220);
+    if (S && gh === GH) return false;
+    GH = gh; S = GW * GH; cv.width = GW; cv.height = GH;
+    U = new Float32Array(S); V = new Float32Array(S); U2 = new Float32Array(S); V2 = new Float32Array(S);
+    img = g.createImageData(GW, GH); D = img.data;
+    for (var p = 0; p < S; p++) D[p * 4 + 3] = 255;
+    return true;
+  }
+  var F = 0.0545, K = 0.062, DU = 0.7, DV = 0.35, ITERS = 14;
+  var paint = null, born = 0, fading = false, fadeT = 0, now = performance.now(), lastT = 0;
+  /* colour ramp: ink -> violet -> cyan -> cream */
+  var LUT = new Uint8ClampedArray(256 * 3), stops = [[0, 15, 15, 18], [0.35, 60, 36, 107], [0.7, 61, 224, 255], [1, 237, 237, 236]];
+  for (var i = 0; i < 256; i++) {
+    var xv = i / 255, s = 0; while (s < stops.length - 2 && xv > stops[s + 1][0]) s++;
+    var a = stops[s], b = stops[s + 1], k = (xv - a[0]) / (b[0] - a[0]);
+    for (var c = 0; c < 3; c++) LUT[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * k;
+  }
+  function dab(cx, cy, r) {
+    for (var y = -r; y <= r; y++) for (var x2 = -r; x2 <= r; x2++) {
+      if (x2 * x2 + y * y > r * r) continue;
+      var j = ((cx + x2 + GW) % GW) + ((cy + y + GH) % GH) * GW;
+      U[j] = 0.5; V[j] = 0.25 + Math.random() * 0.02;
+    }
+  }
+  function seed() {
+    U.fill(1); V.fill(0);
+    for (var n = 0; n < 26; n++) dab(8 + Math.floor(Math.random() * (GW - 16)), 8 + Math.floor(Math.random() * (GH - 16)), 3 + Math.floor(Math.random() * 4));
+    born = now;
+  }
+  /* brush: clear a hole so the stroke shows on a full field, and seed a thin ring so it also grows on an empty one */
+  function brush(cx, cy) {
+    var R = 8;
+    for (var y = -R - 2; y <= R + 2; y++) for (var x2 = -R - 2; x2 <= R + 2; x2++) {
+      var d2 = x2 * x2 + y * y; if (d2 > (R + 2) * (R + 2)) continue;
+      var j = ((cx + x2 + GW) % GW) + ((cy + y + GH) % GH) * GW;
+      if (d2 <= R * R) { U[j] = 1; V[j] = 0; } else if (Math.random() < 0.5) { U[j] = 0.5; V[j] = 0.25; }
+    }
+  }
+  function step() { /* one Gray-Scott step: 9-point Laplacian, wrapping at the edges */
+    for (var y = 0; y < GH; y++) {
+      var ym = ((y - 1 + GH) % GH) * GW, y0 = y * GW, yp = ((y + 1) % GH) * GW;
+      for (var x2 = 0; x2 < GW; x2++) {
+        var xm = (x2 - 1 + GW) % GW, xp = (x2 + 1) % GW, i = y0 + x2;
+        var u = U[i], v = V[i];
+        var lu = 0.2 * (U[y0 + xm] + U[y0 + xp] + U[ym + x2] + U[yp + x2]) + 0.05 * (U[ym + xm] + U[ym + xp] + U[yp + xm] + U[yp + xp]) - u;
+        var lv = 0.2 * (V[y0 + xm] + V[y0 + xp] + V[ym + x2] + V[yp + x2]) + 0.05 * (V[ym + xm] + V[ym + xp] + V[yp + xm] + V[yp + xp]) - v;
+        var uvv = u * v * v;
+        U2[i] = u + DU * lu - uvv + F * (1 - u);
+        V2[i] = v + DV * lv + uvv - (K + F) * v;
+      }
+    }
+    var t = U; U = U2; U2 = t; t = V; V = V2; V2 = t;
+  }
+  function render() {
+    for (var i = 0; i < S; i++) {
+      var z = clamp((V[i] - 0.03) / 0.36, 0, 1); z = z * z * (3 - 2 * z); var q = (z * 255) | 0, o = i * 4, l = q * 3;
+      D[o] = LUT[l]; D[o + 1] = LUT[l + 1]; D[o + 2] = LUT[l + 2];
+    }
+    g.putImageData(img, 0, 0);
+  }
+  function restart() {
+    if (!S) return;
+    if (RM) { seed(); for (var n = 0; n < 1400; n++) step(); render(); return; }
+    if (fading) return; fading = true; cv.classList.add('rdf-fade');
+    fadeT = setTimeout(function () { seed(); for (var n = 0; n < 220; n++) step(); render(); cv.classList.remove('rdf-fade'); fading = false; }, 600);
+  }
+  x.offs.push(function () { clearTimeout(fadeT); });
+  function boot() { seed(); for (var n = 0; n < (RM ? 1400 : 260); n++) step(); render(); }
+  if (root.clientWidth) { alloc(); boot(); }   // a tile not laid out yet waits for its first size, so it boots once
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { if (alloc()) boot(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+
+  x.loop(function (t) {
+    var gap = lastT ? t - lastT : 16; lastT = t;
+    if (gap > 400) born += gap;   // it was off screen: the clock does not run on, so it never restarts the moment it returns
+    now = t;
+    if (!S || (RM && !paint)) return;
+    if (paint) {
+      var lx = paint.lx == null ? paint.x : paint.lx, ly = paint.ly == null ? paint.y : paint.ly, nn = Math.max(1, Math.ceil(Math.hypot(paint.x - lx, paint.y - ly) / 4));
+      for (var q = 1; q <= nn; q++) brush(Math.round(lx + (paint.x - lx) * q / nn), Math.round(ly + (paint.y - ly) * q / nn));
+      paint.lx = paint.x; paint.ly = paint.y;
+    }
+    for (var n = 0; n < ITERS; n++) step();
+    render();
+    if (!paint && !fading && now - born > 26000) restart();   // endless loop: grow for 26 s, then start fresh
+  });
+  function cell(e) { var r = cv.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - r.left) / r.width * GW), 0, GW - 1), y: clamp(Math.floor((e.clientY - r.top) / r.height * GH), 0, GH - 1) }; }
+  x.on(cv, 'pointerdown', function (e) {
+    if (e.button || !S) return;
+    paint = cell(e); paint.id = e.pointerId; born = now;
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  x.on(cv, 'pointermove', function (e) {
+    if (!paint || e.pointerId !== paint.id) return;
+    var c2 = cell(e); paint.x = c2.x; paint.y = c2.y;
+  });
+  function end(e) {
+    if (!paint || e.pointerId !== paint.id) return;
+    paint = null; born = now;
+    if (RM) { for (var n = 0; n < 200; n++) step(); render(); }
+  }
+  x.on(cv, 'pointerup', end); x.on(cv, 'pointercancel', end); x.on(cv, 'lostpointercapture', end);
+  x.on(btn, 'click', restart);
+};
+CODE['reaction-diffusion'] = [
+  '// Gray-Scott: two chemicals U and V on a grid. V eats U to make more V (u * v * v),',
+  '// U is fed in at rate F and V is removed at rate K + F. Both spread out (diffuse), U twice as fast.',
+  'const F = 0.0545, K = 0.062, DU = 0.7, DV = 0.35;   // these two numbers pick the pattern: coral',
+  'function step() {',
+  '  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {',
+  '    const i = y * W + x, u = U[i], v = V[i];',
+  '    const lu = laplace(U, x, y), lv = laplace(V, x, y);  // 0.2 x the 4 sides + 0.05 x the 4 corners - centre',
+  '    const uvv = u * v * v;',
+  '    U2[i] = u + DU * lu - uvv + F * (1 - u);',
+  '    V2[i] = v + DV * lv + uvv - (K + F) * v;',
+  '  }',
+  '  [U, U2] = [U2, U]; [V, V2] = [V2, V];                // swap buffers',
+  '}',
+  '// start: U = 1, V = 0 everywhere, plus a few small dots of V = 0.25',
+  '// each frame: 14 steps, then colour each cell from V through a ramp and putImageData',
+  '// painting: set U = 1, V = 0 under the pointer to cut a path that grows back'
 ].join('\n');

@@ -9,20 +9,20 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-132 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+160 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
 |---|---|---|
-| Cursor and hover | 15 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick |
-| Scroll | 10 | Parallax, sticky scroll reveal, scroll stack, section hijack, scroll progress bar, scroll fly-through |
-| Text | 9 | Text scramble, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 14 | Glassmorphism, liquid glass, metallic paint, liquid mercury metaballs, god rays, water caustics, bloom glow |
-| Layout | 5 | Bento grid, layout grid, staggered perspective grid, image comparison slider |
-| Transitions | 10 | View transitions, marquee, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
+| Cursor and hover | 16 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick, verlet rope |
+| Scroll | 11 | Parallax, sticky scroll reveal, scroll stack, section hijack, rubber-band overscroll, scroll progress bar, scroll fly-through |
+| Text | 11 | Text scramble, glitch text, neon text glow, split-flap board, typewriter, count-up number, odometer number, ghost trails |
+| Backgrounds and surfaces | 20 | Glassmorphism, liquid glass, metallic paint, border beam, aurora background, retro grid, cloud shader, procedural flame, CRT scanlines, god rays, water caustics, bloom glow |
+| Layout | 7 | Bento grid, layout grid, staggered perspective grid, swipeable card stack, image comparison slider, resizable split pane |
+| Transitions | 15 | View transitions, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
-| Micro-interactions | 14 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, morphing icon |
-| Essentials | 44 | Tab underline, chip, toggle switch, sticky header, modal, toast, skeleton loader, command palette, drag handle, drop zone |
+| Micro-interactions | 15 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, swipe actions, morphing icon |
+| Essentials | 54 | Tab underline, chip, toggle switch, range slider, wheel picker, OTP input, password strength meter, tree view, context menu, bottom sheet, typing indicator, toast, command palette, drop zone |
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges.
@@ -78,8 +78,8 @@ The build fails if any text contains an em-dash.
 
 Each effect also needs:
 
-- `META[slug].act`: the action chip on its tile (`Hover`, `Move`, `Drag`, `Click`, `Hold`, `Scroll`, `Type`, `Keys`,
-  `Watch`, or two joined with ` or `). `hc` moves the chip to another corner (`tl`, `tr`, `bl`, `br`, `tc`, `bc`).
+- `META[slug].act`: the action chip on its tile (`Hover`, `Move`, `Drag`, `Click`, `Right-click`, `Hold`, `Scroll`, `Type`,
+  `Keys`, `Watch`, or two joined with ` or `). `hc` moves the chip to another corner (`tl`, `tr`, `bl`, `br`, `tc`, `bc`).
 - `SUB[slug]`: its subsection inside the category (one box on the page, one row in the sidebar). `SUBS` sets their order.
 - An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
   `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
