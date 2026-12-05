@@ -27,7 +27,7 @@ categories below), then **Basics** (Micro-interactions, then Essentials) at the 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges. They are grouped in Buttons (with squash and stretch press, the liquid wave fill button and the pull-cord switch),
 Success and celebration (with the bookmark ribbon fill), Progress and attention, Icons and text (with the trash lid delete,
-the lock shackle unlock, boop and the SF Symbol effects: bounce, wiggle and variable color), iOS interactions (jiggle mode, long-press lift,
+the lock shackle unlock, boop and the SF Symbol effects: bounce, wiggle and variable color), Apple interactions (jiggle mode, long-press lift,
 the tapback reaction picker, pull to refresh, the Dock launch bounce and sheet recede), and iOS controls (the stretchy
 pill slider, the detent tick slider, passcode dots, the key magnifier bubble and the A to Z index scrubber).
 

@@ -236,7 +236,7 @@ var META = {
   'tilt-card': { c: 3, r: 3, bg: 'violet', hint: 'move across the card', act: 'Move' },
   'cursor-glow-border': { c: 3, r: 3, bg: 'ink', hint: 'hover the cards', act: 'Move', hc: 'tr' },
   'magnetic-button': { c: 2, r: 2, hint: 'come near', act: 'Move' },
-  'evasive-dodge-button': { c: 2, r: 2, bg: 'ink', hint: 'try to click the button: it runs from the pointer and taunts you, and gives up after a few tries (on a phone, tap near it)', act: 'Move' },
+  'evasive-dodge-button': { c: 2, r: 2, bg: 'ink', hint: 'try to click the button: it runs from the pointer and taunts you, and gives up after a few tries (on a phone, tap near it)', act: 'Move', hc: 'bl' },
   'spotlight-reveal': { c: 2, r: 2, hint: 'sweep the dark', act: 'Move' },
   'dock-magnification': { c: 2, r: 1, bg: 'ink', hint: 'slide across', act: 'Move' },
   'blob-cursor': { c: 2, r: 2, bg: 'ink', hint: 'move, then hover a button', act: 'Move' },
@@ -275,7 +275,7 @@ var META = {
   'popover': { c: 2, r: 2, bg: 'ink', hint: 'click outside to close, click the name to open', act: 'Click' },
   'dropdown-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the dots, or use the arrow keys', act: 'Click', hc: 'bl' },
   'context-menu': { c: 2, r: 2, bg: 'ink', hint: 'right-click a file (long-press on touch, Shift+F10 on the keyboard), then pick an action', act: 'Right-click' },
-  'radial-menu': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the + button, slide toward an action and let go; a quick tap leaves the menu open', act: 'Hold' },
+  'radial-menu': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the + button, slide toward an action and let go; a quick tap leaves the menu open', act: 'Hold', hc: 'bl' },
   'modal-dialog': { c: 2, r: 2, hint: 'click the backdrop, then press Esc', act: 'Click' },
   'drawer': { c: 2, r: 2, hint: 'switch edges, drag the header to close', act: 'Click or drag' },
   'backdrop': { c: 2, r: 2, hint: 'drag the sliders, click outside to close', act: 'Click or drag' },
@@ -368,13 +368,13 @@ var META = {
   'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again, switch Iterative and Cumulative, drag the volume', act: 'Click or drag', hc: 'bl' },
   'jiggle-mode': { c: 2, r: 2, bg: 'ink', hint: 'hold an icon until they all wiggle, then drag it to a new place; tap a minus to remove one, Done to stop. It plays by itself when idle', act: 'Hold', hc: 'tc' },
   'long-press-lift': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a photo: it sinks, then lifts while the rest dims and the menu opens; let go early and it springs back. Right-click or Enter lifts at once', act: 'Hold', hc: 'bl' },
-  'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list down, the spokes appear one by one; let go past the line and it refreshes', act: 'Drag', hc: 'bl' },
+  'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list down, the spokes appear one by one; let go past the line and it refreshes', act: 'Drag', hc: 'br' },
   'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
   'stretchy-pill-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a pill up or down: it grows while held and fills like liquid; pull past the top or bottom and it stretches, then springs back', act: 'Drag' },
   'detent-tick-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the thumb or click the track: it snaps from notch to notch and each notch pops; the arrow keys step too', act: 'Drag', hc: 'tr' },
   'passcode-dot-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap the keypad or type digits: each one fills a dot; 2580 unlocks, any other code shakes the row and clears it', act: 'Click or type' },
   'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the gray message, slide to a reaction and let go; pick the same one again to remove it. Enter opens it too', act: 'Hold' },
-  'index-scrubber-bubble': { c: 2, r: 2, bg: 'ink', hint: 'press the A to Z strip on the right and slide: the letters swell, a bubble shows the letter and the list jumps to it', act: 'Drag', hc: 'bl' },
+  'index-scrubber-bubble': { c: 2, r: 2, bg: 'ink', hint: 'press the A to Z strip on the right and slide: the letters swell, a bubble shows the letter and the list jumps to it', act: 'Drag', hc: 'bc' },
   'key-magnifier-bubble': { c: 2, r: 2, bg: 'ink', hint: 'press a key or slide across the keys: a bubble pops up with the letter, which types when you let go. Your own keyboard works too', act: 'Click or type' },
   'sheet-recede': { c: 2, r: 2, bg: 'ink', hint: 'press Compose: the sheet slides up and the page behind shrinks, rounds and dims; drag the sheet down or flick it to close', act: 'Click or drag', hc: 'tc' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
@@ -424,16 +424,16 @@ var META = {
   'slingshot-drag': { c: 2, r: 2, bg: 'ink', hint: 'pull the ball back and let go: it flies, banks off the walls and scores on the target; it fires by itself when idle', act: 'Drag' },
   'finger-smudge': { c: 2, r: 2, bg: 'ink', hint: 'drag across the paint to smear it, or flick; it settles back by itself, double-click resets (on a phone, drag sideways)', act: 'Drag' },
   'pull-cord-switch': { c: 2, r: 2, bg: 'ink', hint: 'pull the bead down past the click and let go: the theme flips and the cord recoils', act: 'Drag' },
-  'notification-stack-expand': { c: 2, r: 2, bg: 'ink', hint: 'tap the stack to fan it out into a list, then Show less to fold it back', act: 'Click' },
-  'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to send it into the dock, then click its slot in the dock to pour it back out', act: 'Click' },
-  'siri-edge-glow': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen to wake the assistant: the light runs in around the edge and swells with the voice; tap again to stop', act: 'Click' },
+  'notification-stack-expand': { c: 2, r: 2, bg: 'ink', hint: 'tap the stack to fan it out into a list, then Show less to fold it back or X to clear it', act: 'Click' },
+  'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to send it into the dock, then click its slot in the dock to pour it back out', act: 'Click', hc: 'bl' },
+  'siri-edge-glow': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen to wake the assistant: the light runs in around the edge and swells with the voice; tap again to stop', act: 'Click', hc: 'tc' },
   'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' }
 };
 /* ---------- subgroups ----------
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
   essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
-  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'iOS interactions', 'iOS controls'],
+  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'Apple interactions', 'iOS controls'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging', 'Scroll physics'],
   text: ['Reveals and motion', 'Glow and glitch', 'Numbers and boards'],
@@ -538,13 +538,13 @@ var SUB = {
   'symbol-wiggle': 'Icons and text',
   'variable-color-fill': 'Icons and text',
   'text-roll': 'Icons and text',
-  /* micro: iOS interactions */
-  'jiggle-mode': 'iOS interactions',
-  'long-press-lift': 'iOS interactions',
-  'tapback-reaction-picker': 'iOS interactions',
-  'pull-to-refresh-spoke-spinner': 'iOS interactions',
-  'dock-launch-bounce': 'iOS interactions',
-  'sheet-recede': 'iOS interactions',
+  /* micro: Apple interactions (iOS, plus the macOS Dock bounce) */
+  'jiggle-mode': 'Apple interactions',
+  'long-press-lift': 'Apple interactions',
+  'tapback-reaction-picker': 'Apple interactions',
+  'pull-to-refresh-spoke-spinner': 'Apple interactions',
+  'dock-launch-bounce': 'Apple interactions',
+  'sheet-recede': 'Apple interactions',
   /* micro: iOS controls */
   'stretchy-pill-slider': 'iOS controls',
   'detent-tick-slider': 'iOS controls',
@@ -12409,10 +12409,14 @@ demos['jiggle-mode'] = function (st, x) {
 
   apps.forEach(function (a) {
     x.on(a.el, 'contextmenu', function (e) { e.preventDefault(); });
-    x.on($('.jm-del', a.el), 'click', function (e) { e.stopPropagation(); lastUser = now(); remove(a); });
+    /* a touch on the icon body can be retargeted to the minus by the browser's touch adjustment:
+       only a point on the badge itself (or its hit area up and to the left) counts as a delete */
+    var del = $('.jm-del', a.el);
+    function onDel(e) { var r = del.getBoundingClientRect(); return e.clientX >= r.left - 10 && e.clientX <= r.right && e.clientY >= r.top - 10 && e.clientY <= r.bottom; }
+    x.on(del, 'click', function (e) { e.stopPropagation(); if (e.detail && !onDel(e)) return; lastUser = now(); remove(a); });
     x.on(a.el, 'pointerdown', function (e) {
       lastUser = now();
-      if (e.button !== 0 || hold || press || (drag && !drag.demo) || a.gone || a.rmT || e.target.closest('.jm-del')) return;
+      if (e.button !== 0 || hold || press || (drag && !drag.demo) || a.gone || a.rmT || (e.target.closest('.jm-del') && onDel(e))) return;
       if (drag) drop(false);  // a running demo drag lets go
       if (!editing) {
         hold = { a: a, id: e.pointerId, x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, t: T.set(held, HOLD_MS) };
@@ -12649,7 +12653,7 @@ var SW_NUDGE = [
   { offset: 1, transform: 'translateX(0)' }
 ];
 demos['symbol-wiggle'] = function (st, x) {
-  st.innerHTML = '<div class="sw"><div class="sw-row">' +
+  st.innerHTML = '<div class="swg"><div class="sw-row">' +
     '<button type="button" class="sw-btn" data-kind="mail" aria-label="Mail: new message"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><rect x="4.5" y="8" width="23" height="16.5" rx="3" fill="#ededec"/><path d="M5.6 9.6L16 17.4l10.4-7.8" fill="none" stroke="#1d1d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b class="sw-badge" aria-hidden="true"></b></span><span class="sw-l">Mail</span></button>' +
     '<button type="button" class="sw-btn" data-kind="arrow" aria-label="Forward"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M5.5 16h19M17.5 8.5L25 16l-7.5 7.5" fill="none" stroke="#ededec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sw-l">Next</span></button>' +
     '<button type="button" class="sw-btn" data-kind="phone" aria-label="Incoming call"><span class="sw-ic sw-green"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M10.6 5.5l2.6 4.9c.4.8.2 1.7-.5 2.2l-1.6 1.3c1 2.6 3.2 4.9 5.9 6l1.3-1.6c.5-.7 1.4-.9 2.2-.5l4.9 2.6c.8.4 1.1 1.3.8 2.1l-.8 2c-.6 1.5-2.2 2.4-3.8 2C14.5 25.3 6.7 17.5 5.5 10.4c-.3-1.6.5-3.2 2-3.8l2-.8c.4-.2.8-.3 1.1-.3z" fill="#fff"/></g></svg></span><span class="sw-l">Call</span></button>' +
@@ -12755,6 +12759,13 @@ demos['variable-color-fill'] = function (st, x) {
     } else startLoop();
   }
   x.on(seg, 'click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.mode, true); });
+  /* radio group keys: any arrow picks the other mode; the key is used here, so the dialog does not step to another effect */
+  x.on(seg, 'keydown', function (e) {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    e.preventDefault(); e.stopPropagation();
+    var next = mode === 'iterative' ? 'cumulative' : 'iterative';
+    setMode(next, true); $('[data-mode="' + next + '"]', seg).focus({ preventScroll: true });
+  });
   x.on(wifi, 'click', function () { lastUser = performance.now(); setConnected(!connected); });
   /* volume: cumulative by value, a layer lights when the level passes its threshold (1/3, 2/3, 3/3) */
   function paint() {
@@ -13948,6 +13959,8 @@ demos['tapback-reaction-picker'] = function (st, x) {
   x.on(bub, 'pointerup', function (e) { if (ptr !== e.pointerId) return; ptr = null; pUp(rel(e.clientX, e.clientY)); idleUntil = Date.now() + 6000; arm(6500); kick(); });
   x.on(root, 'pointermove', function (e) { if (state === 'menu' && e.pointerType === 'mouse') { hover(rel(e.clientX, e.clientY)); kick(); } }); // the bar still magnifies under a mouse
   x.on(bub, 'pointercancel', function (e) { if (ptr === e.pointerId) { ptr = null; if (state === 'press') { state = 'idle'; bs.t = 1; } else if (state === 'open') close(); kick(); } });
+  /* once the long-press has opened the bar, the slide picks a reaction instead of scrolling the page; a swipe before that still scrolls */
+  x.on(bub, 'touchmove', function (e) { if (state === 'open' && e.cancelable) e.preventDefault(); }, { passive: false });
   x.on(root, 'contextmenu', function (e) { e.preventDefault(); });
   function esc(e) { if (e.key === 'Escape' && state !== 'idle') { e.preventDefault(); e.stopPropagation(); close(); bub.focus({ preventScroll: true }); return true; } } // Esc closes the menu, not the dialog
   x.on(bub, 'keydown', function (e) {
@@ -14157,9 +14170,9 @@ demos['index-scrubber-bubble'] = function (st, x) {
   x.on(strip, 'pointerup', up);
   x.on(strip, 'pointercancel', up);
   x.on(strip, 'keydown', function (e) {
-    var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : e.key === 'Home' ? -26 : e.key === 'End' ? 26 : 0;
+    var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : e.key === 'Home' ? -26 : e.key === 'End' ? 26 : 0;
     if (!d) return;
-    e.preventDefault(); stopAuto(); lastUser = performance.now();
+    e.preventDefault(); e.stopPropagation(); stopAuto(); lastUser = performance.now(); // Left and Right step the strip too, not the dialog
     var i = Math.max(0, Math.min(25, (active < 0 ? 0 : active) + d)), g = geo();
     if (!down) begin(g.top + (i + .5) * g.row); else at(g.top + (i + .5) * g.row);
     run();
@@ -14761,7 +14774,7 @@ demos['liquid-wave-fill-button'] = function (st, x) {
     '<defs><clipPath id="' + cid + '"><path class="lwf-cp"/></clipPath><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#2f7cf6"/></linearGradient></defs>' +
     '<text class="lwf-t lwf-t0" text-anchor="middle" dominant-baseline="central">Fill me up</text><path class="lwf-back"/><path class="lwf-front" fill="url(#' + gid + ')"/>' +
     '<g clip-path="url(#' + cid + ')"><text class="lwf-t lwf-t1" text-anchor="middle" dominant-baseline="central">Fill me up</text></g></svg>' +
-    '<span class="lwf-sr">Fill me up</span></button><p class="lwf-hint">Hover the button</p></div>';
+    '<span class="lwf-sr">Fill me up</span></button><p class="lwf-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Hover') + ' the button</p></div>';
   var root = st.firstChild, btn = $('.lwf-btn', root), svg = $('.lwf-svg', root), T = iosLater();
   var front = $('.lwf-front', root), back = $('.lwf-back', root), cp = $('.lwf-cp', root), texts = [].slice.call(root.querySelectorAll('.lwf-t'));
   var W = 220, H = 60, L = 0, V = 0, TG = 0, ph1 = 0, ph2 = 1.7, splash = 0;
@@ -14875,7 +14888,7 @@ demos['trash-lid-delete'] = function (st, x) {
     '<g class="tld-body"><path class="tld-can" d="M11 24h42l-3.6 43.2a5 5 0 0 1-5 4.6H19.6a5 5 0 0 1-5-4.6z"/><path class="tld-rib" d="M24.5 33v28M32 33v28M39.5 33v28"/></g>' +
     '<g class="tld-lid"><path class="tld-handle" d="M24 14.5v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><rect class="tld-bar" x="6" y="14.5" width="52" height="6" rx="3"/></g>' +
     '</svg><span class="tld-count" aria-hidden="true">0</span></div></div>' +
-    '<div class="tld-foot"><span class="tld-hint">Click a bin icon on a row</span><button type="button" class="tld-undo" tabindex="-1">Undo</button></div>' +
+    '<div class="tld-foot"><span class="tld-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' a bin icon on a row</span><button type="button" class="tld-undo" tabindex="-1">Undo</button></div>' +
     '<span class="tld-sr" aria-live="polite"></span></div>';
   var root = st.firstChild, list = $('.tld-list', root), rows = [].slice.call(root.querySelectorAll('.tld-row'));
   var binbox = $('.tld-binbox', root), bin = $('.tld-bin', root), lid = $('.tld-lid', root), body = $('.tld-body', root);
@@ -14900,7 +14913,7 @@ demos['trash-lid-delete'] = function (st, x) {
     binbox.classList.toggle('tld-full', deleted.length > 0);
     undoBtn.classList.toggle('tld-on', deleted.length > 0);
     undoBtn.tabIndex = deleted.length ? 0 : -1;
-    hint.textContent = deleted.length === rows.length ? 'All gone, putting them back' : deleted.length ? 'Undo pulls it back out' : 'Click a bin icon on a row';
+    hint.textContent = deleted.length === rows.length ? 'All gone, putting them back' : deleted.length ? 'Undo pulls it back out' : (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' a bin icon on a row';
   }
   function rel(n) { var a = n.getBoundingClientRect(), r = root.getBoundingClientRect(); return { x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }; }
   function mouth() { var b = rel(bin), s = b.w / 64; return { x: b.x + 30 * s, y: b.y + 22 * s, s: s }; } // the bin opening, in tile coordinates
@@ -15039,7 +15052,7 @@ demos['lock-shackle-unlock'] = function (st, x) {
     '<g class="lsu-body"><rect class="lsu-case" x="11" y="46" width="58" height="46" rx="13"/><rect class="lsu-shine" x="17" y="51" width="46" height="3" rx="1.5"/>' +
     '<g class="lsu-key"><circle cx="40" cy="66" r="5.2"/><rect x="37.8" y="68" width="4.4" height="11" rx="2.2"/></g></g></svg></button>' +
     '<div class="lsu-state" aria-live="polite"><span class="lsu-s0">Locked</span><span class="lsu-s1">Unlocked</span></div>' +
-    '<p class="lsu-hint">Click the lock to open or close it</p></div>';
+    '<p class="lsu-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the lock to open or close it</p></div>';
   var root = st.firstChild, btn = $('.lsu-btn', root), lift = $('.lsu-lift', root), swing = $('.lsu-swing', root), body = $('.lsu-body', root), T = iosLater();
   var LIFT = slLin(.55, .3), SWING = slLin(.5, .42), BACK = slLin(.9, .22); // pops up with a little overshoot, swings open and rocks once, swings home with almost no bounce
   var open = false, anims = [];
@@ -15143,7 +15156,7 @@ demos['bookmark-ribbon-fill'] = function (st, x) {
     '<defs><clipPath id="' + cid + '"><path d="' + RIB + '"/></clipPath><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs>' +
     '<g clip-path="url(#' + cid + ')"><g class="brf-level"><path class="brf-wave" d="M-24 1.2 q3 -2.4 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 V40 H-24z" fill="url(#' + gid + ')"/></g></g>' +
     '<path class="brf-line" d="' + RIB + '"/></svg></button></div>' +
-    '<p class="brf-hint">Click the bookmark to save, again to remove</p></div>';
+    '<p class="brf-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the bookmark to save, again to remove</p></div>';
   var root = st.firstChild, btn = $('.brf-btn', root), svg = $('svg', btn), T = iosLater();
   var on = false, pop = null, moveT = 0;
   function set(v) {
@@ -15221,7 +15234,7 @@ demos['password-eye-blink'] = function (st, x) {
     '<button type="button" class="peb-eye peb-hidden" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true">' +
     '<path class="peb-low" d="M2 12C6 18.5 18 18.5 22 12"/><g class="peb-iris"><circle cx="12" cy="12" r="3.1"/><circle class="peb-glint" cx="13.1" cy="10.9" r=".9"/></g>' +
     '<path class="peb-lid" d="M2 12C6 5.5 18 5.5 22 12"/><g class="peb-lash"><path d="M7.2 15.6 6 17.8"/><path d="M12 16.9V19.4"/><path d="M16.8 15.6 18 17.8"/></g></svg></button></div>' +
-    '<p class="peb-hint">Click the eye to show or hide</p></div></div>';
+    '<p class="peb-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the eye to show or hide</p></div></div>';
   var root = st.firstChild, inp = $('.peb-in', root), btn = $('.peb-eye', root), T = iosLater();
   var lastUser = -1e9, vis = true, autoT = 0, pressT = 0, hideT = 0;
   function shown() { return inp.type === 'text'; }
@@ -15293,7 +15306,7 @@ demos['search-pill-expand'] = function (st, x) {
     '<button type="button" class="spx-clear" tabindex="-1" aria-label="Clear text"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.3 7.3l5.4 5.4M12.7 7.3l-5.4 5.4"/></svg></button>' +
     '<button type="button" class="spx-go" aria-label="Search"></button></div><button type="button" class="spx-cancel" tabindex="-1">Cancel</button></div>' +
     '<div class="spx-list">' + PLACES.map(function (p) { return '<div class="spx-it"><div><i style="--c:' + p[0] + '"></i><span class="spx-nm">' + p[1] + '</span><span class="spx-co">' + p[2] + '</span></div></div>'; }).join('') + '</div>' +
-    '<p class="spx-none">No results</p><p class="spx-hint">Click the search button, then type</p></div>';
+    '<p class="spx-none">No results</p><p class="spx-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the search button, then type</p></div>';
   var root = st.firstChild, input = $('.spx-in', root), go = $('.spx-go', root), cancel = $('.spx-cancel', root), clear = $('.spx-clear', root), T = iosLater();
   var items = [].slice.call(root.querySelectorAll('.spx-it')), names = PLACES.map(function (p) { return p[1]; });
   var SP = slLin(.86, .38); // iOS search bars move critically damped, with a touch of bounce at most
@@ -15406,7 +15419,7 @@ demos['boop'] = function (st, x) {
   };
   st.innerHTML = '<div class="boo"><div class="boo-row">' + Object.keys(IC).map(function (k) {
     return '<button type="button" class="boo-b" data-k="' + k + '" aria-label="' + IC[k][0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k][1] + '</svg></button>';
-  }).join('') + '</div><p class="boo-hint">Hover an icon and stay there.<br>It nudges, then settles by itself.</p></div>';
+  }).join('') + '</div><p class="boo-hint">' + (matchMedia('(hover: none)').matches ? 'Tap an icon.' : 'Hover an icon and stay there.') + '<br>It nudges, then settles by itself.</p></div>';
   var root = st.firstChild, T = iosLater();
   /* Josh Comeau's boop: jump to an override, release it after 150 ms, and a soft spring (tension 300, friction 10) brings it home */
   var BOOP = { star: { r: 22, s: 1.12, x: 0, y: 0 }, bell: { r: -20, s: 1, x: 0, y: 0 }, heart: { r: 0, s: 1.22, x: 0, y: 0 }, send: { r: 0, s: 1, x: 4, y: -4 } };
@@ -15670,6 +15683,7 @@ demos['scrubbable-number'] = function (st, x) {
   var root = st.firstChild, box = $('.scn-box', root), dim = $('.scn-dim', root), ghost = $('.scn-ghost', root);
   // per pixel step, range and unit for each field
   var F = { w: { v: 120, min: 40, max: 190, step: 1, unit: '' }, r: { v: 12, min: 0, max: 32, step: .25, unit: '' }, a: { v: 0, min: -180, max: 180, step: 1, unit: '°' } };
+  for (var fk in F) F[fk].raw = F[fk].v; // raw: the unrounded value, so slow fine drags add up
   var els = {};
   [].forEach.call(root.querySelectorAll('.scn-f'), function (f) { els[f.getAttribute('data-k')] = f; });
   function fmt(k, v, fine) { var d = fine || F[k].step < 1 ? 1 : 0, s = (Math.round(v * 10) / 10).toFixed(d); return s.replace(/\.0$/, fine ? '.0' : '') + F[k].unit; }
@@ -15683,11 +15697,13 @@ demos['scrubbable-number'] = function (st, x) {
       els[k].setAttribute('aria-valuemin', F[k].min); els[k].setAttribute('aria-valuemax', F[k].max);
     }
   }
-  // incremental: a modifier pressed mid drag changes the rate from here on, the value never jumps
+  // incremental: a modifier pressed mid drag changes the rate from here on, the value never jumps.
+  // The raw value keeps every fraction; only the shown value is rounded (0.1 with Alt, else 0.25 or 1)
   function nudge(k, dx, mods) {
-    var f = F[k], mult = mods.shift ? 5 : mods.alt ? .1 : 1, nv = f.v + dx * f.step * mult, c = Math.max(f.min, Math.min(f.max, nv));
+    var f = F[k], mult = mods.shift ? 5 : mods.alt ? .1 : 1, nv = f.raw + dx * f.step * mult, c = Math.max(f.min, Math.min(f.max, nv));
     els[k].classList.toggle('scn-edge', c !== nv);
-    f.v = mods.alt ? Math.round(c * 10) / 10 : (f.step < 1 ? Math.round(c * 4) / 4 : c);
+    f.raw = c;
+    f.v = mods.alt ? Math.round(c * 10) / 10 : (f.step < 1 ? Math.round(c * 4) / 4 : Math.round(c));
     render(mods.alt ? k : null);
   }
   var drag = null, lastUser = -1e9;
@@ -15711,7 +15727,7 @@ demos['scrubbable-number'] = function (st, x) {
     x.on(f, 'keydown', function (e) {
       var d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
       if (!d) return; e.preventDefault(); stopDemo(); lastUser = performance.now();
-      nudge(k, d * (e.shiftKey ? 2 : 1) * (F[k].step < 1 ? 4 : 1), { shift: e.shiftKey, alt: e.altKey });
+      nudge(k, d * (F[k].step < 1 ? 4 : 1), { shift: e.shiftKey, alt: e.altKey }); // one unit a press, Shift five, Alt a tenth
       f.classList.remove('scn-edge');
     });
   });
@@ -15744,7 +15760,7 @@ demos['scrubbable-number'] = function (st, x) {
       dx = off * d.amp - d.lastDx; d.lastDx = off * d.amp;
       if (Math.abs(dx) > 0) nudge(d.k, dx, {});
       place({ x: d.p0.x + d.lastDx * (Math.abs(d.amp) > 50 ? .55 : .9), y: d.p0.y });
-      if (t >= 2450 && !d.reset) { d.reset = 1; F[d.k].v = d.base; render(); }
+      if (t >= 2450 && !d.reset) { d.reset = 1; F[d.k].v = F[d.k].raw = d.base; render(); }
       if (t > 2800) { ghost.style.opacity = 0; demo = null; return; }
     }
     rq = requestAnimationFrame(tick);
@@ -15764,7 +15780,7 @@ CODE['scrubbable-number'] = [
   '',
   '.field { cursor: ew-resize; touch-action: pan-y; }   /* the resize cursor says: drag sideways */',
   '',
-  'const f = { v: 120, min: 40, max: 190, step: 1 };     // value change per pixel moved',
+  'const f = { v: 120, raw: 120, min: 40, max: 190, step: 1 }; // step: value change per pixel moved',
   'let drag = null;',
   'field.addEventListener("pointerdown", e => {',
   '  drag = { x: e.clientX };',
@@ -15775,12 +15791,13 @@ CODE['scrubbable-number'] = [
   '  if (!drag) return;',
   '  const dx = e.clientX - drag.x; drag.x = e.clientX;  // incremental, so Shift or Alt mid drag never jumps',
   '  const mult = e.shiftKey ? 5 : e.altKey ? .1 : 1;',
-  '  f.v = Math.max(f.min, Math.min(f.max, f.v + dx * f.step * mult));',
-  '  value.textContent = e.altKey ? f.v.toFixed(1) : Math.round(f.v);',
+  '  f.raw = Math.max(f.min, Math.min(f.max, f.raw + dx * f.step * mult)); // keep the fractions, so slow fine drags add up',
+  '  f.v = e.altKey ? Math.round(f.raw * 10) / 10 : Math.round(f.raw);        // round only what is shown',
+  '  value.textContent = e.altKey ? f.v.toFixed(1) : f.v;',
   '  field.setAttribute("aria-valuenow", f.v);',
   '});',
   'field.addEventListener("pointerup", () => { drag = null; });',
-  '// arrow keys: plus or minus one step, Shift for two'
+  '// arrow keys: plus or minus one unit, Shift for five, Alt for a tenth (the same multipliers as the drag)'
 ].join('\n');
 
 /* ---------- radial menu: press and hold, the actions fan out in an arc, slide to one and let go ---------- */
@@ -16392,8 +16409,12 @@ CODE['fog-wipe'] = [
   'const rate = noise(cols, rows).map(v => .6 + v * .8);  // each cell returns at its own speed, so it fogs back in patches',
   '',
   'function stamp(x, y, R, val) {                     // a peaked disc: high in the middle, 0 at the rim',
-  '  for each cell (i, j) within R: const d = dist(i * CELL, j * CELL, x, y);',
-  '    const v = (1 - Math.pow(d / R, 2.2)) * val; grid[k] = Math.max(grid[k], v);',
+  '  const i0 = Math.max(0, Math.floor((x - R) / CELL)), i1 = Math.min(cols - 1, Math.ceil((x + R) / CELL));',
+  '  const j0 = Math.max(0, Math.floor((y - R) / CELL)), j1 = Math.min(rows - 1, Math.ceil((y + R) / CELL));',
+  '  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {',
+  '    const k = j * cols + i, d = Math.hypot(i * CELL - x, j * CELL - y);',
+  '    if (d < R) grid[k] = Math.max(grid[k], (1 - Math.pow(d / R, 2.2)) * val);',
+  '  }',
   '}',
   'fog.addEventListener("pointermove", e => { if (down) stampLine(prev, local(e), 20, 1 + HOLD / FADE); });',
   '',
@@ -16402,7 +16423,8 @@ CODE['fog-wipe'] = [
   '  diffuse(1.6 * dt);   // a cell can only be as clear as the average of its 4 neighbours allows: fog bleeds in from the edges',
   '}',
   'function render() {',
-  '  maskData[k * 4 + 3] = 255 * .9 * (1 - Math.pow(1 - Math.min(1, grid[k]), 1.5));  // a 10 % film always stays',
+  '  for (let k = 0; k < grid.length; k++)',
+  '    maskData[k * 4 + 3] = 255 * .9 * (1 - Math.pow(1 - Math.min(1, grid[k]), 1.5));  // a 10 % film always stays',
   '  maskCtx.putImageData(maskData, 0, 0);',
   '  g.globalCompositeOperation = "copy"; g.drawImage(fogFull, 0, 0);',
   '  g.globalCompositeOperation = "destination-out";',
@@ -17154,8 +17176,8 @@ demos['pull-cord-switch'] = function (st, x) {
     '<rect class="pcs-pl2" x="222" y="118" width="84" height="6" rx="3"/><rect class="pcs-pl2" x="222" y="130" width="66" height="6" rx="3"/>' +
     '<text class="pcs-t2" x="212" y="176">Theme</text><text class="pcs-val" x="322" y="176" text-anchor="end">Dark</text>' +
     '<line class="pcs-sep" x1="212" y1="188" x2="322" y2="188"/><text class="pcs-t3" x="212" y="206">pull the cord</text></g></svg>' +
-    '<button type="button" class="pcs-sr" aria-pressed="false">Light theme</button></div>';
-  var root = st.firstChild, svg = $('.pcs-svg', root), rope = $('.pcs-rope', root), handle = $('.pcs-handle', root);
+    '<div class="pcs-grab" aria-hidden="true"></div><button type="button" class="pcs-sr" aria-pressed="false">Light theme</button></div>';
+  var root = st.firstChild, svg = $('.pcs-svg', root), rope = $('.pcs-rope', root), handle = $('.pcs-handle', root), grab = $('.pcs-grab', root);
   var tick = $('.pcs-tick', root), val = $('.pcs-val', root), sr = $('.pcs-sr', root), T = iosLater();
   var AX = 146, AY = 100, L = 64, TH = 34, MAXE = 74; // anchor on the shade rim, rope length, click point, pull limit
   /* springs from Apple's (response, damping ratio) pair, mass 1: k = (2 pi / response)^2, c = 4 pi ratio / response */
@@ -17163,7 +17185,7 @@ demos['pull-cord-switch'] = function (st, x) {
   var SY = RM ? sp(.3, 1) : sp(.42, .36), SX = RM ? sp(.3, 1) : sp(.75, .16), SB = sp(.28, .45);
   var cs = { x: 0, y: 0, vx: 0, vy: 0, ox: 0, oy: 0, b: 1, bv: 0, tk: 0 }; // y: stretch past rest, x: sideways swing, b: bead scale
   var on = false, dragging = false, flipped = false, raf = 0, last = 0, acc = 0, DT = 1 / 240, vis = true, idleT = 0, auto = null;
-  var gx = 0, gy = 0, samples = [];
+  var gx = 0, gy = 0, samples = [], tap = null;
   function flip() {
     on = !on; root.classList.toggle('pcs-on', on);
     val.textContent = on ? 'Light' : 'Dark';
@@ -17200,6 +17222,11 @@ demos['pull-cord-switch'] = function (st, x) {
     var ang = Math.atan2(hx - AX, hy - AY) * -57.3; // the bead hangs along the rope
     handle.setAttribute('transform', 'translate(' + hx.toFixed(2) + ' ' + hy.toFixed(2) + ') rotate(' + ang.toFixed(2) + ') scale(' + (2 - cs.b).toFixed(4) + ' ' + cs.b.toFixed(4) + ')');
     tick.style.opacity = cs.tk * .9; tick.setAttribute('r', (10 + (1 - cs.tk) * 14).toFixed(2));
+    /* the HTML grab follows the bead: map the viewBox point to tile pixels (preserveAspectRatio meet, centred) */
+    var w = root.clientWidth, h = root.clientHeight, sc = Math.min(w / 360, h / 270), sz = Math.max(50, 52 * sc);
+    var px = (w - 360 * sc) / 2 + hx * sc, py = (h - 270 * sc) / 2 + (hy + 11) * sc;
+    grab.style.width = grab.style.height = sz.toFixed(1) + 'px';
+    grab.style.transform = 'translate(' + (px - sz / 2).toFixed(1) + 'px,' + (py - sz / 2).toFixed(1) + 'px)';
   }
   function setPull(rawX, rawY) { // a soft stop at the limit, little give upward, a stiff rope sideways
     cs.y = rawY >= 0 ? MAXE * Math.tanh(rawY / MAXE) : Math.max(-L * .45, rawY * .4);
@@ -17207,10 +17234,11 @@ demos['pull-cord-switch'] = function (st, x) {
     if (!flipped && cs.y > TH) { flipped = true; flip(); }
   }
   function svgPt(e) { var m = svg.getScreenCTM().inverse(), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(m); }
-  x.on(handle, 'pointerdown', function (e) {
+  x.on(grab, 'pointerdown', function (e) {
     if (e.button !== 0) return;
     auto = null; T.clear(idleT);
-    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    try { grab.setPointerCapture(e.pointerId); } catch (err) {}
+    tap = { x: e.clientX, y: e.clientY, t: performance.now() }; // a plain tap on the bead also flips the theme
     dragging = true; flipped = cs.y > TH; // a re-grab past the click point does not flip twice
     root.classList.add('pcs-drag');
     var p = svgPt(e); // grab mid-swing without a jump: start from the raw offset that maps to where the bead is now
@@ -17218,8 +17246,9 @@ demos['pull-cord-switch'] = function (st, x) {
     gy = p.y - (cs.y >= 0 ? MAXE * Math.atanh(Math.min(.99, cs.y / MAXE)) : cs.y / .4);
     cs.vx = cs.vy = 0; samples = [[performance.now(), cs.x, cs.y]]; kick();
   });
-  x.on(handle, 'pointermove', function (e) {
+  x.on(grab, 'pointermove', function (e) {
     if (!dragging) return;
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 6) tap = null;
     var p = svgPt(e);
     setPull(p.x - gx, p.y - gy);
     cs.ox = cs.x; cs.oy = cs.y;
@@ -17227,15 +17256,17 @@ demos['pull-cord-switch'] = function (st, x) {
     while (samples.length > 2 && now - samples[0][0] > 80) samples.shift();
     kick();
   });
-  function up() {
+  function up(e) {
     if (!dragging) return;
     dragging = false; root.classList.remove('pcs-drag');
+    var tp = tap; tap = null;
+    if (tp && e && e.type === 'pointerup' && performance.now() - tp.t < 400 && !(flipped && cs.y > TH)) { flip(); cs.vy = RM ? 0 : 260; kick(); return; }
     var now = performance.now(), s = samples[0];
     if (s && now - s[0] > 8 && now - s[0] < 120) { var dt = (now - s[0]) / 1000; cs.vx = (cs.x - s[1]) / dt; cs.vy = (cs.y - s[2]) / dt; }
     cs.vx = clamp(cs.vx, -900, 900); cs.vy = clamp(cs.vy, -1400, 1400);
     kick();
   }
-  x.on(handle, 'pointerup', up); x.on(handle, 'pointercancel', up); x.on(handle, 'lostpointercapture', up);
+  x.on(grab, 'pointerup', up); x.on(grab, 'pointercancel', up); x.on(grab, 'lostpointercapture', up);
   x.on(sr, 'click', function () { auto = null; T.clear(idleT); flip(); cs.vy = RM ? 0 : 260; kick(); });
   /* idle: a ghost hand pulls the cord, the theme flips, the cord recoils */
   function startAuto() { if (dragging) return; auto = { t: 0, side: Math.random() < .5 ? -1 : 1, x0: cs.x, y0: cs.y }; flipped = false; kick(); }
@@ -17253,6 +17284,7 @@ demos['pull-cord-switch'] = function (st, x) {
   }
   n28Vis(st, x, function (v) { vis = v; if (!v) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { kick(); schedule(); } });
   x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+  x.on(window, 'resize', function () { if (!raf) render(0, 0); }); // keep the grab on the bead when the tile changes size
   render(0, 0); schedule();
 };
 CODE['pull-cord-switch'] = [
@@ -17300,7 +17332,7 @@ demos['notification-stack-expand'] = function (st, x) {
   /* SwiftUI .snappy: response 0.5 s, bounce 0.15 (damping ratio 0.85). Mass 1: k = (2 pi / response)^2, c = 4 pi ratio / response */
   var RESP = .5, ZETA = .85, K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * ZETA / RESP;
   var S = cards.map(function () { return { p: 0, v: 0, t: 0, at: 0 }; }); // p: 0 collapsed, 1 expanded
-  var open = false, DT = 1 / 240, raf = 0, last = 0, acc = 0, simT = 0, vis = true, idleT = 0, autoBack = 0;
+  var open = false, DT = 1 / 240, raf = 0, last = 0, acc = 0, simT = 0, vis = true, idleT = 0, autoBack = 0, cleared = false, clearT = 0;
   function set(o) {
     if (o === open) return;
     open = o; root.classList.toggle('nse-open', o);
@@ -17351,18 +17383,34 @@ demos['notification-stack-expand'] = function (st, x) {
     var w = root.clientWidth || 360, h = root.clientHeight || 270, s = Math.min(w / 360, h / 270);
     stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 270 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
   }
-  function userToggle(o) { T.clear(autoBack); set(o); }
+  function userToggle(o) { if (cleared) return; T.clear(autoBack); set(o); }
   x.on(group, 'click', function () { userToggle(!open); });
   x.on(group, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); userToggle(!open); } });
   x.on($('.nse-less', root), 'click', function () { userToggle(false); });
-  x.on($('.nse-x', root), 'click', function () { userToggle(false); });
+  /* the X clears the group, as on iOS; a new pile arrives 1.5 s later so the demo can be used again */
+  x.on($('.nse-x', root), 'click', function () {
+    if (cleared) return;
+    cleared = true; T.clear(autoBack); T.clear(idleT); T.clear(clearT);
+    root.classList.remove('nse-refill'); root.classList.add('nse-cleared');
+    if (root.contains(document.activeElement)) group.focus({ preventScroll: true });
+    clearT = T.set(function () {
+      open = false; root.classList.remove('nse-open'); // fold the empty group out of sight, no animation
+      group.setAttribute('aria-expanded', 'false'); group.setAttribute('aria-label', 'Three messages. Tap to show all');
+      S.forEach(function (s) { s.p = s.t = 0; s.v = 0; s.at = simT; }); render();
+      clearT = T.set(function () {
+        cleared = false; root.classList.remove('nse-cleared'); root.classList.add('nse-refill');
+        clearT = T.set(function () { root.classList.remove('nse-refill'); }, 450);
+        schedule();
+      }, 1250);
+    }, RM ? 0 : 250);
+  });
   x.on(root, 'pointerdown', function () { T.clear(autoBack); schedule(); }); // any touch restarts the idle clock
   /* idle: expand, hold, fold back */
   function schedule() {
     T.clear(idleT);
     if (RM || !vis) return;
     idleT = T.set(function () {
-      if (!vis) return;
+      if (!vis || cleared) return;
       set(!open);
       if (open) autoBack = T.set(function () { set(false); }, 2200);
     }, open ? 3600 : 2600);
@@ -17397,7 +17445,7 @@ CODE['notification-stack-expand'] = [
 
 /* ---------- genie effect: the window is drawn once to a bitmap, then warped row by row into the dock slot ---------- */
 demos['genie-effect'] = function (st, x) {
-  st.innerHTML = '<div class="gne"><div class="gne-bar"><b>Notes</b><span>File</span><span>Edit</span><em class="gne-hint">Click the window, then the dock</em></div>' +
+  st.innerHTML = '<div class="gne"><div class="gne-bar"><b>Notes</b><span>File</span><span>Edit</span><em class="gne-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the window, then the dock</em></div>' +
     '<div class="gne-dock"><i style="--c1:#5ac8fa;--c2:#007aff"></i><i style="--c1:#ffd60a;--c2:#ff9f0a"></i><i style="--c1:#ff6482;--c2:#ff2d55"></i><i style="--c1:#64d2ff;--c2:#30b0c7"></i><span class="gne-sep"></span><span class="gne-slot"></span></div>' +
     '<canvas class="gne-cv" aria-hidden="true"></canvas><button type="button" class="gne-sr">Minimise or restore the window</button></div>';
   var root = st.firstChild, cv = $('.gne-cv', root), ctx = cv.getContext('2d'), slot = $('.gne-slot', root), sr = $('.gne-sr', root), T = iosLater();
