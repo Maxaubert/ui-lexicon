@@ -93,6 +93,13 @@ var E = [
   ['micro', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
   ['micro', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
   ['micro', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
+  ['micro', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon scales up once in place and settles with one small undershoot to confirm a tap.', 'new'],
+  ['micro', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
+  ['micro', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
+  ['micro', 'Jiggle mode', 'iOS edit-mode wiggle, home screen wobble', 'Icons in an edit state rock a degree or two, each out of phase, to show they can be moved or deleted. A small delete badge pops in on each corner, and you drag an icon to a new place.', 'new'],
+  ['micro', 'Long-press lift', 'context lift, press-and-hold lift', 'Holding a card makes it sink a little, then rise, scale up slightly and gain a deeper shadow while the background dims and blurs, before the menu opens.', 'new'],
+  ['micro', 'Pull-to-refresh spoke spinner', 'iOS refresh control, elastic pull', 'Pulling a list down reveals a 12-spoke spinner one spoke at a time. Past the threshold it spins, then shrinks away when loading ends and the new mail slides in.', 'new'],
+  ['micro', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
   ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
   ['cursor', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
@@ -316,6 +323,13 @@ var META = {
   'text-roll': { c: 2, r: 2, bg: 'ink', hint: 'hover or tab to a link', act: 'Hover' },
   'swipe-to-confirm': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle all the way', act: 'Drag' },
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
+  'symbol-bounce': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: it fills and bounces once in place, tap again to undo', act: 'Click' },
+  'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: Mail rocks and counts up, the arrow nudges forward, the phone rocks', act: 'Click' },
+  'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again, switch Iterative and Cumulative, drag the volume', act: 'Click or drag', hc: 'bl' },
+  'jiggle-mode': { c: 2, r: 2, bg: 'ink', hint: 'hold an icon until they all wiggle, then drag it to a new place; tap a minus to remove one, Done to stop. It plays by itself when idle', act: 'Hold', hc: 'tc' },
+  'long-press-lift': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a photo: it sinks, then lifts while the rest dims and the menu opens; let go early and it springs back. Right-click or Enter lifts at once', act: 'Hold', hc: 'bl' },
+  'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list down, the spokes appear one by one; let go past the line and it refreshes', act: 'Drag', hc: 'bl' },
+  'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
   'text-shimmer': { c: 2, r: 2, bg: 'ink', hint: 'click a line to finish it', act: 'Click' },
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
@@ -363,7 +377,7 @@ var META = {
    Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
 var SUBS = {
   essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
-  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text'],
+  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'iOS interactions'],
   cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
   scroll: ['Scroll-linked', 'Pinning and paging', 'Scroll physics'],
   text: ['Reveals and motion', 'Glow and glitch', 'Numbers and boards'],
@@ -453,7 +467,15 @@ var SUB = {
   'ping-notification-dot': 'Progress and attention',
   /* micro: Icons and text */
   'morphing-icon': 'Icons and text',
+  'symbol-bounce': 'Icons and text',
+  'symbol-wiggle': 'Icons and text',
+  'variable-color-fill': 'Icons and text',
   'text-roll': 'Icons and text',
+  /* micro: iOS interactions */
+  'jiggle-mode': 'iOS interactions',
+  'long-press-lift': 'iOS interactions',
+  'pull-to-refresh-spoke-spinner': 'iOS interactions',
+  'dock-launch-bounce': 'iOS interactions',
   /* cursor: Cursor replacements */
   'custom-cursor': 'Cursor replacements',
   'blob-cursor': 'Cursor replacements',
@@ -12014,4 +12036,1230 @@ CODE['reaction-diffusion'] = [
   '// start: U = 1, V = 0 everywhere, plus a few small dots of V = 0.25',
   '// each frame: 14 steps, then colour each cell from V through a ramp and putImageData',
   '// painting: set U = 1, V = 0 under the pointer to cut a path that grows back'
+].join('\n');
+
+/* ===== iOS interactions and SF Symbol effects ===== */
+function iosLater(T) { // timers a demo can clear all at once on destroy: T.set(fn, ms), T.clear(id), T.all()
+  var ids = [];
+  return {
+    set: function (fn, ms) { var id = setTimeout(function () { var i = ids.indexOf(id); if (i >= 0) ids.splice(i, 1); fn(); }, ms); ids.push(id); return id; },
+    clear: function (id) { clearTimeout(id); var i = ids.indexOf(id); if (i >= 0) ids.splice(i, 1); },
+    all: function () { ids.forEach(clearTimeout); ids = []; }
+  };
+}
+
+/* ---------- jiggle mode: the HMS dashboard wiggle (LayoutGrid.svelte), hold to edit, drag to reorder ---------- */
+var JM_G = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+var JM_APPS = [
+  ['Messages', 'linear-gradient(#67f57d,#0bbd2a)', '<path d="M15 6.5c-5.2 0-9.3 3.4-9.3 7.6 0 2.4 1.3 4.5 3.4 5.9-.2 1.6-1 3-2.2 4 2.3 0 4.2-.9 5.6-2.1.8.2 1.6.3 2.5.3 5.2 0 9.3-3.4 9.3-7.6S20.2 6.5 15 6.5z" fill="#fff"/>'],
+  ['Weather', 'linear-gradient(#4aa8ff,#1d5fe0)', '<circle cx="12" cy="12" r="4.4" fill="#ffd23a"/><path d="M11 23.5h10.5a4 4 0 0 0 .3-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 11 23.5z" fill="#fff"/>'],
+  ['Music', 'linear-gradient(#ff6b85,#fa2d48)', '<path d="M12 21V8.5l10-2.3V19" ' + JM_G + '/><circle cx="9.6" cy="21" r="2.6" fill="#fff"/><circle cx="19.6" cy="19" r="2.6" fill="#fff"/>'],
+  ['Notes', 'linear-gradient(#fff 0 26%,#ffd60a 26% 30%,#fffbe8 30%)', '<path d="M8 15h14M8 19.5h14M8 24h9" stroke="#c9c2a6" stroke-width="1.6" stroke-linecap="round"/>'],
+  ['Camera', 'linear-gradient(#e4e4e8,#9c9ca3)', '<rect x="5" y="9" width="20" height="14" rx="3" fill="#3a3a3f"/><circle cx="15" cy="16" r="4.2" fill="#9c9ca3" stroke="#1c1c1e" stroke-width="1.6"/><rect x="11" y="6.5" width="8" height="3.5" rx="1" fill="#3a3a3f"/>'],
+  ['Maps', 'linear-gradient(135deg,#9ce59a 0 45%,#f2f0e8 45% 55%,#7ec7ff 55%)', '<path d="M15 6c-3.6 0-6 2.6-6 5.8 0 4.3 6 11.2 6 11.2s6-6.9 6-11.2C21 8.6 18.6 6 15 6z" fill="#ff3b30"/><circle cx="15" cy="12" r="2.2" fill="#fff"/>'],
+  ['Photos', '#fff', '<g transform="translate(15 15)"><ellipse rx="3.2" ry="6" cy="-5" fill="#ffb800" opacity=".9"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff7a00" opacity=".85" transform="rotate(45)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff3b6b" opacity=".85" transform="rotate(90)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#c44dff" opacity=".85" transform="rotate(135)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#4f6bff" opacity=".85" transform="rotate(180)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#22b8ff" opacity=".85" transform="rotate(225)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#2dd36f" opacity=".85" transform="rotate(270)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#b8e000" opacity=".85" transform="rotate(315)"/></g>'],
+  ['Settings', 'linear-gradient(#a8a8ae,#6c6c72)', '<circle cx="15" cy="15" r="7.2" ' + JM_G.replace('#fff', '#2c2c2e').replace('2.2', '3.4') + ' stroke-dasharray="2.4 2.2"/><circle cx="15" cy="15" r="5.2" fill="#d8d8dc"/><circle cx="15" cy="15" r="2" fill="#6c6c72"/>']
+];
+/* Same hash as jiggle() in LayoutGrid.svelte: each icon's own start in the wiggle, 0 to 0.99 s in. */
+function jmPhase(id) {
+  var h = 2166136261;
+  for (var i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;
+  return (-(h % 100) / 100).toFixed(2) + 's';
+}
+demos['jiggle-mode'] = function (st, x) {
+  st.innerHTML = '<div class="jm"><div class="jm-bar"><span class="jm-plus" aria-hidden="true">+</span><button type="button" class="jm-btn">Edit</button></div>' +
+    '<div class="jm-grid" role="list" aria-label="Home screen"></div><p class="jm-hint">Hold an icon, then drag to rearrange.</p></div>';
+  var root = st.firstChild, grid = $('.jm-grid', root), btn = $('.jm-btn', root), hint = $('.jm-hint', root), T = iosLater();
+  var HINT_IDLE = 'Hold an icon, then drag to rearrange.', HINT_EDIT = 'Drag to rearrange. Tap a minus to remove.';
+  var HOLD_MS = 450, PRESS_MS = 150, SLOP = 8, PICK = 3, DWELL = 180;
+  /* Apple-style spring: response 0.35 s, damping ratio 0.8 (unit mass) */
+  var RESP = 0.35, DAMP = 0.8, K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * DAMP / RESP;
+  var now = function () { return performance.now(); };
+  var apps = JM_APPS.map(function (d, i) {
+    var a = document.createElement('div');
+    a.className = 'jm-app'; a.setAttribute('role', 'listitem'); a.setAttribute('aria-label', d[0]);
+    a.style.setProperty('--jiggle-at', jmPhase(d[0]));
+    a.style.setProperty('--jm-badge', (i * 0.018).toFixed(3) + 's');
+    a.innerHTML = '<div class="jm-wig"><div class="jm-icw"><button type="button" class="jm-del" tabindex="-1" aria-label="Remove ' + d[0] + '"></button>' +
+      '<span class="jm-ic" style="background:' + d[1] + '"><svg viewBox="0 0 30 30" aria-hidden="true">' + d[2] + '</svg></span></div><span class="jm-name">' + d[0] + '</span></div>';
+    grid.appendChild(a);
+    return { el: a, icw: $('.jm-icw', a), nm: $('.jm-name', a), name: d[0], x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, gone: false, rmT: 0 };
+  });
+  var order = apps.slice();  // reading order, removed apps keep their place in it
+  function shown() { return order.filter(function (a) { return !a.gone; }); }
+
+  /* ---------- layout: 4 x 2 slots that fill the tile ---------- */
+  var L = { cell: 80, icon: 56, pitch: 90, top: 0, w: 320, h: 180 };
+  function layout() {
+    var W = grid.clientWidth, H = grid.clientHeight;
+    if (!W || !H) return;
+    var cell = W / 4, lab = 20;  // 5 px gap + 15 px label
+    var icon = Math.round(Math.max(40, Math.min(62, cell * 0.7, (H - 2 * lab - 12) / 2)));
+    var row = icon + lab, gap = Math.max(8, Math.min(26, H - 2 * row - 10));
+    L = { cell: cell, icon: icon, pitch: row + gap, top: Math.max(0, (H - 2 * row - gap) / 2) - 2, w: W, h: H };
+    root.style.setProperty('--jm-cell', cell + 'px');
+    root.style.setProperty('--jm-icon', icon + 'px');
+    retarget(true);
+  }
+  function slot(i) { return [(i % 4) * L.cell, L.top + Math.floor(i / 4) * L.pitch]; }
+  function place(a) { a.el.style.transform = 'translate3d(' + a.x.toFixed(2) + 'px,' + a.y.toFixed(2) + 'px,0)'; }
+  function snapTo(a) { a.x = a.tx; a.y = a.ty; a.vx = a.vy = 0; place(a); a.settle = false; a.el.classList.remove('jm-settling'); }
+  function retarget(snap) {
+    shown().forEach(function (a, i) {
+      var p = slot(i); a.tx = p[0]; a.ty = p[1];
+      if ((snap || RM) && !(drag && drag.a === a)) snapTo(a);
+    });
+    kick();
+  }
+
+  /* ---------- springs: frame-rate independent (fixed 1/240 s substeps), interruptible, keep velocity ---------- */
+  var raf = 0, last = 0, inView = true;
+  function kick() { if (!raf && inView) { last = 0; raf = requestAnimationFrame(tick); } }
+  function step(a, dt) {
+    var n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (var i = 0; i < n; i++) {
+      a.vx += (-K * (a.x - a.tx) - C * a.vx) * h; a.x += a.vx * h;
+      a.vy += (-K * (a.y - a.ty) - C * a.vy) * h; a.y += a.vy * h;
+    }
+    if (Math.abs(a.x - a.tx) < 0.05 && Math.abs(a.y - a.ty) < 0.05 && Math.abs(a.vx) < 3 && Math.abs(a.vy) < 3) { snapTo(a); return false; }
+    place(a);
+    return true;
+  }
+  function tick(t) {
+    raf = 0;
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
+    var busy = false;
+    apps.forEach(function (a) {
+      if (drag && drag.a === a) return;
+      if (a.settle || a.x !== a.tx || a.y !== a.ty || a.vx || a.vy) busy = step(a, dt) || busy;
+    });
+    if (drag) { busy = true; dwell(); }
+    if (busy) raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- drag: follows the pointer 1:1, others make room after a short dwell ---------- */
+  var drag = null, relayout = false;
+  function gridPt(cx, cy) { var r = grid.getBoundingClientRect(); return [cx - r.left, cy - r.top]; }
+  function lift(a, gx, gy, id, demo) {
+    if (drag) drop(false);  // one drag at a time, so no icon is ever left lifted
+    a.el.classList.remove('jm-holding', 'jm-settling');
+    drag = { a: a, id: id, gx: gx - a.x, gy: gy - a.y, s: [], before: order.slice(), pend: -1, pendT: 0, demo: !!demo };
+    a.vx = a.vy = 0;
+    a.el.classList.add('jm-lifted'); root.classList.add('jm-dragging');
+    sample(gx, gy); kick();
+  }
+  function follow(gx, gy) {
+    var a = drag.a;
+    var m = (L.cell - L.icon) / 2;  // the icon sits centred in its cell
+    a.x = Math.max(-m - 6, Math.min(L.w - L.cell + m + 6, gx - drag.gx));
+    a.y = Math.max(-L.icon * 0.15, Math.min(L.h - L.icon - 6, gy - drag.gy));
+    place(a); sample(gx, gy);
+  }
+  function sample(gx, gy) {
+    var t = now(), s = drag.s; s.push([t, gx, gy]);
+    while (s.length > 2 && t - s[0][0] > 100) s.shift();
+  }
+  function releaseV(d) {
+    var s = d.s, t = now(); if (s.length < 2) return [0, 0];
+    var b = s[s.length - 1]; if (t - b[0] > 60) return [0, 0];
+    var a = s[0], dt = (b[0] - a[0]) / 1000; if (dt < 0.008) return [0, 0];
+    var cl = function (v) { return Math.max(-2500, Math.min(2500, v)); };
+    return [cl((b[1] - a[1]) / dt), cl((b[2] - a[2]) / dt)];
+  }
+  function hovered() {
+    var a = drag.a, cx = a.x + L.cell / 2, cy = a.y + L.icon / 2, n = shown().length, best = -1, bd = 1e9;
+    for (var i = 0; i < n; i++) {
+      var p = slot(i), d = Math.hypot(p[0] + L.cell / 2 - cx, p[1] + L.icon / 2 - cy);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+  function dwell() {
+    var cur = shown().indexOf(drag.a), s = hovered(), t = now();
+    if (s < 0 || s === cur) { drag.pend = -1; return; }
+    if (s !== drag.pend) { drag.pend = s; drag.pendT = t; return; }
+    if (t - drag.pendT >= DWELL) { moveSlot(drag.a, s); drag.pend = -1; }
+  }
+  function moveSlot(a, to) {
+    var vis = shown(), k = 0;
+    vis.splice(vis.indexOf(a), 1); vis.splice(to, 0, a);
+    order = order.map(function (o) { return o.gone ? o : vis[k++]; });
+    retarget(false);
+  }
+  function drop(cancel) {
+    if (!drag) return;
+    var d = drag, a = d.a;
+    if (!cancel) { var s = hovered(), cur = shown().indexOf(a); if (s >= 0 && s !== cur) moveSlot(a, s); }  // a quick flick still lands where it was let go
+    drag = null;
+    if (cancel) order = d.before;
+    if (!d.demo) lastUser = now();
+    var v = releaseV(d); a.vx = v[0]; a.vy = v[1];
+    a.el.classList.remove('jm-lifted'); a.el.classList.add('jm-settling'); a.settle = true;
+    root.classList.remove('jm-dragging');
+    if (d.demo) stopDemoPath();
+    retarget(false);
+    unlisten();
+    if (relayout) { relayout = false; layout(); }
+  }
+
+  /* ---------- editing ---------- */
+  /* userEditing: the person, not the idle demo, owns edit mode; the demo never touches it then */
+  var editing = false, userEditing = false, stopT = 0, lastUser = -1e9;
+  function own() { if (editing && !userEditing) { userEditing = true; root.classList.add('jm-user'); } }
+  function setEditing(on, user) {
+    if (user) lastUser = now();
+    if (on && user) { userEditing = true; root.classList.add('jm-user'); }
+    if (on === editing) return;
+    if (!on) {
+      stopHold(); clearPress(); drop(false); unlisten();
+      if (userEditing) lastUser = now() + 3000;  // after a real edit session the demo waits 8 s, not 5
+      userEditing = false; root.classList.remove('jm-user');
+    }
+    editing = on;
+    T.clear(stopT);
+    btn.textContent = on ? 'Done' : 'Edit'; btn.classList.toggle('jm-done', on);
+    hint.textContent = on ? HINT_EDIT : HINT_IDLE;
+    apps.forEach(function (a) { $('.jm-del', a.el).tabIndex = on ? 0 : -1; a.el.tabIndex = on ? 0 : -1; });
+    if (on) {
+      if (!RM) apps.forEach(function (a) { a.el.classList.add('jm-run'); });
+      void root.offsetWidth;  // start the clocks at amp 0, then ease the amp in
+      root.classList.add('jm-editing');
+    } else {
+      root.classList.remove('jm-editing');
+      // the amp eases to zero first (0.25 s), then the clocks stop, so nothing jumps
+      stopT = T.set(function () { apps.forEach(function (a) { a.el.classList.remove('jm-run'); }); }, 300);
+      restoreAll();
+    }
+  }
+  x.on(btn, 'click', function () { setEditing(!editing, true); });
+
+  function remove(a) {
+    if (!editing || a.gone || a.rmT || (drag && drag.a === a)) return;
+    a.el.classList.add('jm-gone');
+    var opt = { duration: RM ? 120 : 220, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' };
+    a.icw.animate([{ transform: 'none', opacity: 1 }, { transform: RM ? 'none' : 'scale(.2)', opacity: 0 }], opt);
+    a.nm.animate([{ opacity: 1 }, { opacity: 0 }], opt);
+    a.rmT = T.set(function () { a.rmT = 0; a.gone = true; a.el.style.visibility = 'hidden'; retarget(false); }, opt.duration);
+  }
+  function restoreAll() {
+    var back = apps.filter(function (a) { return a.gone || a.rmT; });
+    if (!back.length) return;
+    back.forEach(function (a) {
+      T.clear(a.rmT); a.rmT = 0; a.pop = a.gone; a.gone = false;
+      a.el.classList.remove('jm-gone'); a.el.style.visibility = '';
+      a.icw.getAnimations().forEach(function (n) { n.cancel(); });
+      a.nm.getAnimations().forEach(function (n) { n.cancel(); });
+    });
+    retarget(false);
+    back.forEach(function (a, i) {
+      if (!a.pop) return;
+      snapTo(a);
+      if (RM) return;
+      var d = { duration: 420, delay: 120 + i * 40, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' };
+      a.icw.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], d);
+      a.nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d.delay, fill: 'backwards' });
+    });
+  }
+
+  /* ---------- pointer input: mouse, pen and touch ---------- */
+  var hold = null, press = null, listening = false;
+  function listen() {
+    if (listening) return; listening = true;
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('keydown', onKey, true); window.addEventListener('blur', onBlur);
+  }
+  function unlisten(force) {
+    if (!listening || (!force && (hold || press || (drag && !drag.demo)))) return; listening = false;
+    window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('keydown', onKey, true); window.removeEventListener('blur', onBlur);
+  }
+  function capture(a, id) { try { a.el.setPointerCapture(id); } catch (_) {} }
+  function clearPress() { if (press) { T.clear(press.t); press = null; } }
+  function stopHold() {
+    if (!hold) return;
+    T.clear(hold.t); hold.a.el.classList.remove('jm-holding'); hold = null; unlisten();
+  }
+  /* held still for 450 ms (HOLD_MS in the dashboard): edit mode starts and the icon is already in the hand */
+  function held() {
+    var h = hold; if (!h) return;
+    hold = null;
+    setEditing(true, true);
+    var p = gridPt(h.cx, h.cy);
+    lift(h.a, p[0], p[1], h.id);
+    capture(h.a, h.id);
+  }
+  function onMove(e) {
+    if (hold && e.pointerId === hold.id) {
+      lastUser = now();
+      if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > SLOP) {
+        if (e.pointerType !== 'mouse') return stopHold();  // a finger that moves is scrolling the page
+        // a mouse has no scroll to protect: press and drag picks the icon up at once
+        var h = hold; T.clear(h.t); hold = null;
+        setEditing(true, true);
+        var q = gridPt(h.x, h.y); lift(h.a, q[0], q[1], h.id); capture(h.a, h.id);
+      } else { hold.cx = e.clientX; hold.cy = e.clientY; return; }
+    }
+    if (press && e.pointerId === press.id) {
+      lastUser = now();
+      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < PICK) return;
+      var pa = press.a, p0 = gridPt(press.x, press.y); clearPress();
+      lift(pa, p0[0], p0[1], e.pointerId);
+    }
+    if (drag && !drag.demo && e.pointerId === drag.id) {
+      lastUser = now();
+      if (e.pointerType === 'mouse' && e.buttons === 0) return drop(false);
+      var p = gridPt(e.clientX, e.clientY); follow(p[0], p[1]);
+    }
+  }
+  function onUp(e) {
+    if ((hold && e.pointerId === hold.id) || (press && e.pointerId === press.id) || (drag && !drag.demo && e.pointerId === drag.id)) lastUser = now();
+    if (hold && e.pointerId === hold.id) stopHold();
+    if (press && e.pointerId === press.id) { clearPress(); unlisten(); }
+    if (drag && !drag.demo && e.pointerId === drag.id) drop(false);
+  }
+  function onCancel(e) { onUp(e); }
+  function onBlur() { stopHold(); clearPress(); if (drag && !drag.demo) drop(true); unlisten(); }
+  function onKey(e) { if (e.key === 'Escape' && drag && !drag.demo) { e.preventDefault(); e.stopPropagation(); drop(true); } } // Esc puts the icon back, and keeps the dialog open
+
+  apps.forEach(function (a) {
+    x.on(a.el, 'contextmenu', function (e) { e.preventDefault(); });
+    x.on($('.jm-del', a.el), 'click', function (e) { e.stopPropagation(); lastUser = now(); remove(a); });
+    x.on(a.el, 'pointerdown', function (e) {
+      lastUser = now();
+      if (e.button !== 0 || hold || press || (drag && !drag.demo) || a.gone || a.rmT || e.target.closest('.jm-del')) return;
+      if (drag) drop(false);  // a running demo drag lets go
+      if (!editing) {
+        hold = { a: a, id: e.pointerId, x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, t: T.set(held, HOLD_MS) };
+        a.el.classList.add('jm-holding');
+      } else {
+        // in edit mode the icon lifts as soon as it moves, or after a short still press, as on the phone
+        press = { a: a, id: e.pointerId, x: e.clientX, y: e.clientY };
+        press.t = T.set(function () { var pr = press; if (!pr || pr.a !== a || drag) return; press = null; var q = gridPt(pr.x, pr.y); lift(a, q[0], q[1], pr.id); }, PRESS_MS);
+        capture(a, e.pointerId);
+      }
+      listen();
+    });
+    /* outside edit mode the page still scrolls from a tile; once an icon is in the hand the finger drags it instead */
+    x.on(a.el, 'touchmove', function (e) { if (((drag && !drag.demo) || press || userEditing) && e.cancelable) e.preventDefault(); }, { passive: false });
+    /* keyboard: in edit mode an app takes focus and the arrow keys move it one slot */
+    x.on(a.el, 'keydown', function (e) {
+      if (!editing || drag || a.gone || a.rmT || e.target !== a.el) return;
+      var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 }[e.key]; if (!d) return;
+      e.preventDefault();
+      var n = shown().length, i = shown().indexOf(a), to = i + d;
+      if (to < 0 || to >= n) return;
+      moveSlot(a, to);
+    });
+  });
+  /* tap on empty space ends editing, as on the phone */
+  x.on(root, 'click', function (e) { if (editing && !drag && !e.target.closest('.jm-app, .jm-btn')) setEditing(false, true); });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && editing && !drag) { e.preventDefault(); e.stopPropagation(); setEditing(false, true); btn.focus({ preventScroll: true }); } });
+  /* any touch of the tile stops the demo. If the demo was editing: a finger ends that edit mode (so a swipe that
+     starts on an icon scrolls, or becomes a normal hold), a mouse, pen or a tap on a minus takes it over */
+  x.on(root, 'pointerdown', function (e) {
+    lastUser = now(); resetDemo();
+    if (!editing || userEditing || e.target.closest('.jm-btn')) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.jm-del')) setEditing(false); else own();
+  }, true);
+  x.on(root, 'keydown', function () { lastUser = now(); resetDemo(); own(); }, true);
+
+  /* ---------- auto-demo when idle: hold, lift, drag across the grid, drop, remove one, Done ---------- */
+  var demoStep = 0, demoT = 0, demoA = null, demoRaf = 0, demoFrom = 1, demoTo = 6;
+  function center(i) { var p = slot(i); return [p[0] + L.cell / 2, p[1] + L.icon / 2]; }
+  function stopDemoPath() { cancelAnimationFrame(demoRaf); demoRaf = 0; }
+  function demoPath(ms) {
+    var a = center(demoFrom), b = center(demoTo), t0 = now();
+    (function f() {
+      if (!drag || !drag.demo) return;
+      var k = Math.min(1, (now() - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      var up = Math.sin(Math.PI * e) * L.icon * 0.35;
+      follow(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - up);
+      if (k < 1) demoRaf = requestAnimationFrame(f);
+    })();
+  }
+  function resetDemo() {
+    if (demoA) demoA.el.classList.remove('jm-holding');
+    if (drag && drag.demo) drop(false);
+    demoStep = 0;
+  }
+  /* the demo runs only when nobody is using the tile: no hold, press or drag, no edit mode of their own, 5 s idle */
+  function demo() {
+    demoT = 0;
+    if (!inView) return;
+    if (hold || press || (drag && !drag.demo) || userEditing || now() - lastUser < 5000) {
+      if (demoStep) { resetDemo(); if (editing && !userEditing) setEditing(false); }
+      return schedule(1200);
+    }
+    var steps = [
+      function () {
+        if (editing) { setEditing(false); return -1; }
+        var n = shown().length; if (n < 2) return -1;
+        demoFrom = Math.min(demoFrom, n - 1); demoTo = Math.min(demoTo, n - 1);
+        if (demoFrom === demoTo) demoTo = demoFrom ? 0 : n - 1;
+        demoA = shown()[demoFrom]; demoA.el.classList.add('jm-holding'); return HOLD_MS;
+      },
+      function () { if (!demoA || demoA.gone || demoA.rmT) return -1; setEditing(true); var c = center(demoFrom); lift(demoA, c[0], c[1], -1, true); return 260; },
+      function () {
+        if (!drag || !drag.demo) return -1;
+        if (RM) { var c = center(demoTo); follow(c[0], c[1]); return 1420; }  // reduced motion: no glide, it lands in one step
+        demoPath(1000); return 1000 + 420;
+      },
+      function () { if (drag && drag.demo) drop(false); return 1300; },
+      function () { var c = shown().filter(function (o) { return o !== demoA; }); if (c.length > 1) remove(c[Math.floor(Math.random() * c.length)]); return 1600; },
+      function () { setEditing(false); var t = demoFrom; demoFrom = demoTo; demoTo = t; return 3200; }
+    ];
+    var wait;
+    try { wait = steps[demoStep](); } catch (_) { wait = -1; }
+    if (wait < 0) { resetDemo(); if (editing && !userEditing) setEditing(false); return schedule(3000); }
+    demoStep = (demoStep + 1) % steps.length;
+    schedule(wait);
+  }
+  function schedule(ms) { T.clear(demoT); demoT = T.set(demo, ms); }
+
+  layout();
+  schedule(1400);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { if (drag) { relayout = true; return; } layout(); }); ro.observe(grid); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    inView = on;
+    root.classList.toggle('jm-paused', !on);
+    if (!on) {
+      if (drag && drag.demo) drop(false);
+      cancelAnimationFrame(raf); raf = 0;
+      apps.forEach(function (a) { if (!(drag && drag.a === a)) snapTo(a); });
+    } else {
+      kick();
+      if (!demoT) schedule(800);
+    }
+  });
+  x.offs.push(function () { T.all(); hold = press = null; drag = null; unlisten(true); cancelAnimationFrame(raf); raf = 0; stopDemoPath(); });
+};
+CODE['jiggle-mode'] = [
+  '<div class="grid"><div class="app" style="--jiggle-at: -0.37s"><div class="wig"><button class="del"></button><span class="icon"></span></div></div>...</div>',
+  '',
+  '/* three clocks of about 1/8 s, so the motion never reads as one loop (HMS dashboard values) */',
+  '@property --amp { syntax: "<angle>"; inherits: false; initial-value: 0deg; }',
+  '@property --shift { syntax: "<length>"; inherits: false; initial-value: 0px; }',
+  '.wig { transform-origin: 50% 40%; transition: --amp .25s ease, --shift .25s ease; }',
+  '.editing .wig {',
+  '  --amp: 1.72deg; --shift: .4px;     /* eases in through the registered properties */',
+  '  animation:',
+  '    wig-x .134s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate,',
+  '    wig-y .142s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate,',
+  '    wig-r .128s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate;',
+  '  animation-composition: replace, add, replace;',
+  '}',
+  '@keyframes wig-x { from { translate: calc(var(--shift) * -1) 0; } to { translate: var(--shift) 0; } }',
+  '@keyframes wig-y { from { translate: 0 calc(var(--shift) * -1); } to { translate: 0 var(--shift); } }',
+  '@keyframes wig-r { from { rotate: calc(var(--amp) * -1); } to { rotate: var(--amp); } }',
+  '.editing .lifted .wig { --amp: 0deg; --shift: 0px; scale: 1.13; }  /* still in the hand */',
+  '@media (prefers-reduced-motion: reduce) { .editing .wig { animation: none; } }',
+  '',
+  '// each icon starts at its own point of the wiggle: a hash of its id, 0 to -0.99 s',
+  'function jiggleAt(id) {',
+  '  let h = 2166136261;',
+  '  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);',
+  '  h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;',
+  '  return -(h % 100) / 100 + "s";',
+  '}',
+  '',
+  '// hold 450 ms to start editing; moving more than 8 px first cancels (the finger is scrolling)',
+  'app.addEventListener("pointerdown", e => {',
+  '  const x0 = e.clientX, y0 = e.clientY;',
+  '  const t = setTimeout(() => { grid.classList.add("editing"); pickUp(app, e); }, 450);',
+  '  const move = m => { if (Math.hypot(m.clientX - x0, m.clientY - y0) > 8) end(); };',
+  '  const end = () => { clearTimeout(t); removeEventListener("pointermove", move); removeEventListener("pointerup", end); };',
+  '  addEventListener("pointermove", move); addEventListener("pointerup", end);',
+  '});',
+  '',
+  '// while dragging: the icon follows 1:1; after 180 ms over another slot the others',
+  '// spring to their new places (response .35 s, damping .8), and the drop lands in the nearest slot'
+].join('\n');
+
+/* ---------- SF Symbol effects: bounce, wiggle, variable color ---------- */
+/* SF Symbols bounce: no travel, the glyph swells and springs back in place. A velocity kick into an Apple-style
+   spring (response .3 s, damping ratio .5, mass 1) peaks near 1.25 after about 60 ms, dips once near .96 and rests
+   by about 450 ms. Integrated once at a fixed 1/600 s step and baked into keyframes: the same at any refresh rate. */
+var SB_BOUNCE = (function () {
+  var w = 2 * Math.PI / .3, k = w * w, c = 2 * .5 * w, p = 0, v = 9.6, dt = 1 / 600, out = [], T = .46;
+  for (var i = 0, n = Math.round(T / dt); i <= n; i++) {
+    if (i % 10 === 0) out.push({ offset: i / n, transform: 'scale(' + (1 + p).toFixed(4) + ')' });
+    v += (-k * p - c * v) * dt; p += v * dt;
+  }
+  out[out.length - 1].transform = 'scale(1)';
+  return out;
+})();
+demos['symbol-bounce'] = function (st, x) {
+  var B = [['#ff375f', 'Like', '<path class="sb-shape" d="M16 27.2S4.2 20.3 4.2 11.9A6.6 6.6 0 0 1 16 8a6.6 6.6 0 0 1 11.8 3.9C27.8 20.3 16 27.2 16 27.2z"/>'],
+    ['#ffd60a', 'Favourite', '<path class="sb-shape" d="M16 4.2l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.8l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/>'],
+    ['#0a84ff', 'Save', '<path class="sb-shape" d="M9 4.5h14a1.6 1.6 0 0 1 1.6 1.6v21.1L16 21.6l-8.6 5.6V6.1A1.6 1.6 0 0 1 9 4.5z"/>'],
+    ['#30d158', 'Done', '<circle class="sb-shape" cx="16" cy="16" r="11.6"/><path class="sb-tick" d="M10.8 16.4l3.6 3.6 7-7.4"/>']];
+  st.innerHTML = '<div class="sb"><div class="sb-card">' + B.map(function (b) {
+    return '<button type="button" class="sb-btn" style="--sb-c:' + b[0] + '" aria-pressed="false" aria-label="' + b[1] + '"><svg viewBox="0 0 32 32" aria-hidden="true">' + b[2] + '</svg><span>' + b[1] + '</span></button>';
+  }).join('') + '</div><p class="sb-hint">Tap an icon: it bounces once to confirm.</p></div>';
+  var btns = [].slice.call(st.querySelectorAll('.sb-btn')), T = iosLater(), lastUser = -1e9, i = 0, timer = 0, vis = true;
+  function bounce(b) {
+    var svg = $('svg', b);
+    svg.getAnimations().forEach(function (a) { a.cancel(); });
+    if (RM) { svg.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }); return; }
+    svg.animate(SB_BOUNCE, { duration: 460, easing: 'linear' });
+    // layers follow 30 ms late, as SF Symbols do "by layer": the tick inside Done lands a beat after its ring
+    var tick = $('.sb-tick', svg);
+    if (tick) { tick.getAnimations().forEach(function (a) { a.cancel(); }); tick.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 260, delay: 30, easing: 'cubic-bezier(.3,.7,.4,1)' }); }
+  }
+  function toggle(b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); bounce(b); }
+  btns.forEach(function (b) { x.on(b, 'click', function () { lastUser = performance.now(); toggle(b); }); });
+  /* idle: tap the icons in turn, so each fills and then empties again */
+  function tick() {
+    timer = 0;
+    if (!vis) return;
+    if (performance.now() - lastUser > 4000) { toggle(btns[i % btns.length]); i++; }
+    timer = T.set(tick, i % btns.length === 0 ? 2200 : 900);
+  }
+  n28Vis(st, x, function (on) { vis = on; if (on && !timer) timer = T.set(tick, 700); });
+  x.offs.push(T.all);
+};
+CODE['symbol-bounce'] = [
+  '<button class="sym" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 32 32">...</svg></button>',
+  '',
+  '// bake an Apple-style spring (response .3 s, damping ratio .5) into keyframes once:',
+  '// a velocity kick peaks near scale 1.25, dips once to about .96, rests by 450 ms',
+  'const BOUNCE = (() => {',
+  '  const w = 2 * Math.PI / .3, k = w * w, c = 2 * .5 * w, dt = 1 / 600, n = Math.round(.46 / dt), out = [];',
+  '  let x = 0, v = 9.6;',
+  '  for (let i = 0; i <= n; i++) {',
+  '    if (i % 10 === 0) out.push({ offset: i / n, transform: `scale(${1 + x})` });',
+  '    v += (-k * x - c * v) * dt; x += v * dt;',
+  '  }',
+  '  out.at(-1).transform = "scale(1)";',
+  '  return out;',
+  '})();',
+  '',
+  'btn.addEventListener("click", () => {',
+  '  btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") !== "true");',
+  '  const svg = btn.querySelector("svg");',
+  '  svg.getAnimations().forEach(a => a.cancel()); // a fast re-tap starts over',
+  '  svg.animate(BOUNCE, { duration: 460, easing: "linear" }); // no travel: it swells in place',
+  '});'
+].join('\n');
+
+/* a decaying rock about the centre, played once; an arrow nudges along its direction instead */
+var SW_S = 'cubic-bezier(.37, 0, .63, 1)';
+function swRock(a) {
+  return [
+    { offset: 0, transform: 'rotate(0deg)', easing: 'cubic-bezier(.3, 0, .5, 1)' },
+    { offset: .16, transform: 'rotate(' + (-a) + 'deg)', easing: SW_S },
+    { offset: .38, transform: 'rotate(' + (a * .83) + 'deg)', easing: SW_S },
+    { offset: .58, transform: 'rotate(' + (-a * .5) + 'deg)', easing: SW_S },
+    { offset: .78, transform: 'rotate(' + (a * .22) + 'deg)', easing: SW_S },
+    { offset: 1, transform: 'rotate(0deg)' }
+  ];
+}
+var SW_NUDGE = [
+  { offset: 0, transform: 'translateX(0)', easing: 'cubic-bezier(.3, 0, .5, 1)' },
+  { offset: .18, transform: 'translateX(5px)', easing: SW_S },
+  { offset: .4, transform: 'translateX(-2.5px)', easing: SW_S },
+  { offset: .62, transform: 'translateX(2.5px)', easing: SW_S },
+  { offset: .82, transform: 'translateX(-.8px)', easing: SW_S },
+  { offset: 1, transform: 'translateX(0)' }
+];
+demos['symbol-wiggle'] = function (st, x) {
+  st.innerHTML = '<div class="sw"><div class="sw-row">' +
+    '<button type="button" class="sw-btn" data-kind="mail" aria-label="Mail: new message"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><rect x="4.5" y="8" width="23" height="16.5" rx="3" fill="#ededec"/><path d="M5.6 9.6L16 17.4l10.4-7.8" fill="none" stroke="#1d1d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b class="sw-badge" aria-hidden="true"></b></span><span class="sw-l">Mail</span></button>' +
+    '<button type="button" class="sw-btn" data-kind="arrow" aria-label="Forward"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M5.5 16h19M17.5 8.5L25 16l-7.5 7.5" fill="none" stroke="#ededec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sw-l">Next</span></button>' +
+    '<button type="button" class="sw-btn" data-kind="phone" aria-label="Incoming call"><span class="sw-ic sw-green"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M10.6 5.5l2.6 4.9c.4.8.2 1.7-.5 2.2l-1.6 1.3c1 2.6 3.2 4.9 5.9 6l1.3-1.6c.5-.7 1.4-.9 2.2-.5l4.9 2.6c.8.4 1.1 1.3.8 2.1l-.8 2c-.6 1.5-2.2 2.4-3.8 2C14.5 25.3 6.7 17.5 5.5 10.4c-.3-1.6.5-3.2 2-3.8l2-.8c.4-.2.8-.3 1.1-.3z" fill="#fff"/></g></svg></span><span class="sw-l">Call</span></button>' +
+    '</div><p class="sw-hint">Tap an icon: it wiggles once to catch your eye.</p></div>';
+  var btns = [].slice.call(st.querySelectorAll('.sw-btn')), badge = $('.sw-badge', st), T = iosLater();
+  var count = 0, lastUser = -1e9, i = 0, timer = 0, vis = true;
+  function wiggle(b) {
+    var g = $('.sw-g', b), k = b.dataset.kind;
+    g.getAnimations().forEach(function (a) { a.cancel(); });
+    if (k === 'mail') {
+      count = count >= 3 ? 0 : count + 1;   // the fourth tap clears the badge again
+      if (count) { badge.textContent = count; badge.classList.add('sw-on'); } else badge.classList.remove('sw-on');
+      if (count) { badge.getAnimations().forEach(function (a) { a.cancel(); }); if (!RM && count > 1) badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }
+    }
+    if (RM) { g.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }
+    if (k === 'arrow') g.animate(SW_NUDGE, { duration: 560 });
+    else g.animate(swRock(12), { duration: 600 });
+  }
+  btns.forEach(function (b) { x.on(b, 'click', function () { lastUser = performance.now(); wiggle(b); }); });
+  function tick() {
+    timer = 0;
+    if (!vis) return;
+    if (performance.now() - lastUser > 4000) { wiggle(btns[i % 3]); i++; }
+    timer = T.set(tick, i % 3 === 0 ? 2400 : 1300);
+  }
+  n28Vis(st, x, function (on) { vis = on; if (on && !timer) timer = T.set(tick, 700); });
+  x.offs.push(T.all);
+};
+CODE['symbol-wiggle'] = [
+  '<button class="sym" aria-label="Mail"><svg viewBox="0 0 32 32"><g class="glyph">...</g></svg></button>',
+  '',
+  '.glyph { transform-box: view-box; transform-origin: 50% 50%; } /* rock about the centre */',
+  '',
+  '// each swing is smaller than the last, sine eased between them, about 0.6 s in all',
+  'const S = "cubic-bezier(.37, 0, .63, 1)";',
+  'const rock = a => [0, -a, a * .83, -a * .5, a * .22, 0].map((d, i) =>',
+  '  ({ offset: [0, .16, .38, .58, .78, 1][i], transform: `rotate(${d}deg)`, easing: S }));',
+  '// a directional symbol nudges along its direction instead',
+  'const nudge = [0, 5, -2.5, 2.5, -.8, 0].map((d, i) =>',
+  '  ({ offset: [0, .18, .4, .62, .82, 1][i], transform: `translateX(${d}px)`, easing: S }));',
+  '',
+  'function wiggle(glyph, isArrow) {',
+  '  glyph.getAnimations().forEach(a => a.cancel());',
+  '  if (matchMedia("(prefers-reduced-motion: reduce)").matches)',
+  '    return glyph.animate([{ opacity: .4 }, { opacity: 1 }], 220);',
+  '  glyph.animate(isArrow ? nudge : rock(12), isArrow ? 560 : 600);',
+  '}',
+  '// play it once on a state change, such as a new message arriving'
+].join('\n');
+
+demos['variable-color-fill'] = function (st, x) {
+  st.innerHTML = '<div class="vc"><div class="vc-seg" role="radiogroup" aria-label="Fill mode"><span class="vc-thumb" aria-hidden="true"></span>' +
+    '<button type="button" role="radio" aria-checked="true" data-mode="iterative">Iterative</button><button type="button" role="radio" aria-checked="false" data-mode="cumulative">Cumulative</button></div>' +
+    '<div class="vc-cards"><button type="button" class="vc-card vc-wifi" aria-label="Wi-Fi, searching. Tap to connect"><svg viewBox="0 0 40 32" aria-hidden="true">' +
+    '<circle class="vc-l" cx="20" cy="26" r="2.9"/><path class="vc-l" d="M14.6 20.6a7.6 7.6 0 0 1 10.8 0"/><path class="vc-l" d="M10.4 16.4a13.6 13.6 0 0 1 19.2 0"/><path class="vc-l" d="M6.2 12.2a19.6 19.6 0 0 1 27.6 0"/></svg>' +
+    '<span class="vc-t">Searching</span></button><div class="vc-card vc-vol"><svg viewBox="0 0 40 32" aria-hidden="true">' +
+    '<path class="vc-base" d="M5 12.4h4.6L15.8 7v18l-6.2-5.4H5a1.2 1.2 0 0 1-1.2-1.2v-4.8A1.2 1.2 0 0 1 5 12.4z"/><path class="vc-l" d="M20.2 12.6a4.6 4.6 0 0 1 0 6.8"/><path class="vc-l" d="M24.2 9.2a9.6 9.6 0 0 1 0 13.6"/><path class="vc-l" d="M28.2 5.8a14.6 14.6 0 0 1 0 20.4"/></svg>' +
+    '<input class="vc-range" type="range" min="0" max="100" value="60" aria-label="Volume"></div></div></div>';
+  var root = st.firstChild, seg = $('.vc-seg', root), wifi = $('.vc-wifi', root), wl = [].slice.call(wifi.querySelectorAll('.vc-l'));
+  var label = $('.vc-t', wifi), range = $('.vc-range', root), vl = [].slice.call(root.querySelectorAll('.vc-vol .vc-l')), T = iosLater();
+  var OFF = .28, mode = 'iterative', connected = false, visible = true, anims = [], lastUser = -1e9;
+  /* Searching: one shared clock. Iterative lights one layer at a time, inside out, each fading up fast and down
+     slower (1.2 s). Cumulative adds layer after layer, holds all, then clears (1.5 s). */
+  function stopLoop() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+  function startLoop() {
+    stopLoop();
+    if (connected) return;
+    if (RM) { wl.forEach(function (l, i) { l.style.opacity = i < 2 ? 1 : OFF; }); return; }
+    wl.forEach(function (l) { l.style.opacity = ''; });
+    var n = wl.length, D = mode === 'iterative' ? 1200 : 1500;
+    wl.forEach(function (l, i) {
+      var k;
+      if (mode === 'iterative') {
+        var s = i / n * .8, p = s + .14, e = s + .42;
+        k = [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF, easing: 'cubic-bezier(.3,0,.2,1)' }, { offset: p, opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' }, { offset: Math.min(e, .99), opacity: OFF }, { offset: 1, opacity: OFF }];
+      } else {
+        var on = i / n * .6;
+        k = [{ offset: 0, opacity: OFF }, { offset: on, opacity: OFF, easing: 'cubic-bezier(.3,0,.2,1)' }, { offset: on + .08, opacity: 1 }, { offset: .78, opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' }, { offset: .92, opacity: OFF }, { offset: 1, opacity: OFF }];
+      }
+      var a = l.animate(k, { duration: D, iterations: Infinity });
+      if (!visible) a.pause();
+      anims.push(a);
+    });
+  }
+  function setMode(m, user) {
+    if (user) lastUser = performance.now();
+    if (m === mode) return;
+    mode = m;
+    seg.classList.toggle('vc-c', m === 'cumulative');
+    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.mode === m ? 'true' : 'false'); });
+    if (connected) setConnected(false); else startLoop();
+  }
+  function setConnected(on) {
+    connected = on;
+    wifi.classList.toggle('vc-on', on);
+    label.textContent = on ? 'Connected' : 'Searching';
+    wifi.setAttribute('aria-label', on ? 'Wi-Fi, connected. Tap to search again' : 'Wi-Fi, searching. Tap to connect');
+    if (on) { // hand over from the running loop without a jump: freeze each layer where it is, then fade to full
+      wl.forEach(function (l) { l.style.opacity = getComputedStyle(l).opacity; });
+      stopLoop();
+      void wifi.offsetWidth;
+      wl.forEach(function (l) { l.style.opacity = ''; });
+    } else startLoop();
+  }
+  x.on(seg, 'click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.mode, true); });
+  x.on(wifi, 'click', function () { lastUser = performance.now(); setConnected(!connected); });
+  /* volume: cumulative by value, a layer lights when the level passes its threshold (1/3, 2/3, 3/3) */
+  function paint() {
+    var v = +range.value / 100;
+    range.style.setProperty('--vc-p', range.value + '%');
+    vl.forEach(function (l, i) { l.classList.toggle('vc-lit', v > i / vl.length + .001); });
+  }
+  x.on(range, 'input', function () { lastUser = performance.now(); tween = null; paint(); });
+  paint();
+  /* idle: the volume glides to a new level now and then; Wi-Fi connects and drops again */
+  var tween = null, raf = 0, timer = 0, step = 0, LEVELS = [10, 45, 100, 72, 28, 60];
+  function frame(t) {
+    raf = 0;
+    if (!tween || !visible) return;
+    var k = Math.min(1, (t - tween.t0) / tween.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    range.value = Math.round(tween.a + (tween.b - tween.a) * e); paint();
+    if (k < 1) raf = requestAnimationFrame(frame); else tween = null;
+  }
+  function glide(to) {
+    if (RM) { range.value = to; paint(); return; }
+    tween = { a: +range.value, b: to, t0: performance.now(), d: 700 };
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function tick() {
+    timer = 0;
+    if (!visible) return;
+    if (performance.now() - lastUser > 5000 && document.activeElement !== range) {
+      glide(LEVELS[step % LEVELS.length]);
+      if (step % 6 === 2) setConnected(true);
+      if (step % 6 === 4) setConnected(false);
+      if (step % 12 === 5) setMode(mode === 'iterative' ? 'cumulative' : 'iterative');
+      step++;
+    }
+    timer = T.set(tick, 1700);
+  }
+  startLoop();
+  n28Vis(st, x, function (on) {
+    visible = on;
+    anims.forEach(function (a) { if (on) a.play(); else a.pause(); });
+    if (on) { if (!timer) timer = T.set(tick, 800); if (tween && !raf) { tween.t0 = performance.now(); tween.a = +range.value; raf = requestAnimationFrame(frame); } }
+  });
+  x.offs.push(function () { T.all(); stopLoop(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['variable-color-fill'] = [
+  '<svg viewBox="0 0 40 32"><!-- one element per layer, inside out -->',
+  '  <circle class="layer" cx="20" cy="26" r="2.9"/>',
+  '  <path class="layer" d="M14.6 20.6a7.6 7.6 0 0 1 10.8 0"/>',
+  '  <path class="layer" d="M10.4 16.4a13.6 13.6 0 0 1 19.2 0"/>',
+  '  <path class="layer" d="M6.2 12.2a19.6 19.6 0 0 1 27.6 0"/>',
+  '</svg>',
+  '',
+  '.layer { opacity: .28; } /* iOS draws inactive layers at about 30 % */',
+  '.layer.lit { opacity: 1; transition: opacity .18s ease-out; }',
+  '',
+  '// searching: one shared clock, each layer offset along it',
+  'function search(layers, mode) {',
+  '  const n = layers.length, OFF = .28;',
+  '  return layers.map((l, i) => {',
+  '    const s = i / n * (mode === "iterative" ? .8 : .6);',
+  '    const k = mode === "iterative"',
+  '      ? [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF }, { offset: s + .14, opacity: 1 },',
+  '         { offset: Math.min(s + .42, .99), opacity: OFF }, { offset: 1, opacity: OFF }]  // one at a time',
+  '      : [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF }, { offset: s + .08, opacity: 1 },',
+  '         { offset: .78, opacity: 1 }, { offset: .92, opacity: OFF }, { offset: 1, opacity: OFF }]; // build up, hold, clear',
+  '    return l.animate(k, { duration: mode === "iterative" ? 1200 : 1500, iterations: Infinity });',
+  '  });',
+  '}',
+  '',
+  '// a level: a layer lights once the value passes its share',
+  'range.addEventListener("input", () => {',
+  '  const v = range.value / 100;',
+  '  volLayers.forEach((l, i) => l.classList.toggle("lit", v > i / volLayers.length + .001));',
+  '});'
+].join('\n');
+
+/* ---------- long-press lift ---------- */
+/* Springs set the way Apple sets them: response (seconds per swing) and damping ratio. stiffness = (2 pi / response)^2,
+   damping = 4 pi zeta / response, mass 1. Fixed 1/240 s steps, and a retarget keeps the velocity. */
+function IosSpring(p) { this.x = p; this.v = 0; this.to = p; this.k = 0; this.c = 0; }
+IosSpring.prototype.set = function (to, response, zeta) { this.to = to; this.k = Math.pow(2 * Math.PI / response, 2); this.c = 4 * Math.PI * zeta / response; };
+IosSpring.prototype.step = function (dt) { var a = -this.k * (this.x - this.to) - this.c * this.v; this.v += a * dt; this.x += this.v * dt; };
+IosSpring.prototype.rest = function () { return Math.abs(this.x - this.to) < 1e-4 && Math.abs(this.v) < 1e-3; };
+demos['long-press-lift'] = function (st, x) {
+  var PH = [['Dawn', '#ffb36b', '#ff6f91', '#5b2a6e'], ['Fjord', '#8fd3ff', '#3f7fd9', '#1f3b5c'], ['Meadow', '#ffe28a', '#9be15d', '#2f6b3a'],
+    ['Night', '#5b4bd6', '#1b1a4a', '#0d0c22'], ['Desert', '#ffd0a1', '#f08a4b', '#8a3b1e'], ['Glacier', '#e8f6ff', '#9fc9e8', '#4a6f8c']];
+  st.innerHTML = '<div class="lp"><div class="lp-grid">' + PH.map(function (p) {
+    return '<div class="lp-card" tabindex="0" role="button" aria-haspopup="menu" aria-label="Photo: ' + p[0] + '" style="--lp-a:' + p[1] + ';--lp-b:' + p[2] + ';--lp-h:' + p[3] + '"></div>';
+  }).join('') + '</div><div class="lp-dim" aria-hidden="true"></div><ul class="lp-menu" role="menu" aria-label="Photo actions">' +
+    '<li role="menuitem" tabindex="-1">Copy<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="9" height="10" rx="2"/><path d="M4.5 13V5.5a2 2 0 0 1 2-2H12"/></svg></li>' +
+    '<li role="menuitem" tabindex="-1">Share<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3M6.8 6.2L10 3l3.2 3.2M6.5 9H5.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 14.5 9h-1"/></svg></li>' +
+    '<li role="menuitem" tabindex="-1" class="lp-red">Delete<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M8 5.5V4h4v1.5M5.5 5.5l.8 10.2a1.5 1.5 0 0 0 1.5 1.3h4.4a1.5 1.5 0 0 0 1.5-1.3l.8-10.2"/></svg></li>' +
+    '</ul><p class="lp-hint">Press and hold a photo.</p></div>';
+  var root = st.firstChild, cards = [].slice.call(root.querySelectorAll('.lp-card')), dim = $('.lp-dim', root), menu = $('.lp-menu', root);
+  var items = [].slice.call(menu.querySelectorAll('li')), T = iosLater();
+  var S = {
+    press: [.965, .5, 1],     // slow, critically damped sink while the finger holds (anticipation)
+    lift: [1.06, .38, .68],   // the pop up: a short response with a little overshoot
+    drop: [1, .34, .86],      // back into the grid
+    pIn: [1, .32, 1],         // shadow and dim in
+    pOut: [0, .3, 1]          // shadow and dim out
+  };
+  var HOLD_MS = 350;
+  var active = null, scale = new IosSpring(1), p = new IosSpring(0), state = 'idle', holdT = 0, start = null;
+  var raf = 0, last = 0, acc = 0, visible = true, lastUser = -1e9, nudge = { x: 0, y: 0 };
+  /* like iOS, a preview near an edge slides inward as it lifts, so it never touches the frame */
+  function measureNudge(card) {
+    if (RM) { nudge.x = nudge.y = 0; return; }
+    var R = root.getBoundingClientRect(), c = card.getBoundingClientRect(), m = 10, g = .03;
+    var l = c.left - R.left - c.width * g, r = c.right - R.left + c.width * g, t = c.top - R.top - c.height * g - 3, b = c.bottom - R.top + c.height * g;
+    nudge.x = l < m ? m - l : r > R.width - m ? R.width - m - r : 0;
+    nudge.y = t < m ? m - t + 3 : b > R.height - m ? R.height - m - b : 0;
+  }
+  function render() {
+    if (!active) return;
+    var s = RM ? 1 : scale.x, q = Math.max(0, Math.min(1, p.x));
+    active.style.transform = RM || (s === 1 && q === 0) ? '' : 'translate(' + (nudge.x * q).toFixed(2) + 'px,' + ((nudge.y - 3) * q).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+    active.style.boxShadow = '0 ' + (1 + 17 * q).toFixed(1) + 'px ' + (2 + 38 * q).toFixed(1) + 'px rgba(0,0,0,' + (.3 + .3 * q).toFixed(3) + ')';
+    dim.style.opacity = q.toFixed(3);
+  }
+  function loop(t) {
+    raf = 0;
+    if (!visible) { last = 0; return; }
+    var dt = last ? Math.min(.064, (t - last) / 1000) : 1 / 60;
+    last = t; acc += dt;
+    var h = 1 / 240;
+    while (acc >= h) { scale.step(h); p.step(h); acc -= h; }
+    render();
+    if (scale.rest() && p.rest()) {
+      scale.x = scale.to; scale.v = 0; p.x = p.to; p.v = 0; render(); last = 0; acc = 0;
+      if (state === 'idle' && active) { active.classList.remove('lp-up'); active.style.transform = ''; active.style.boxShadow = ''; active = null; }
+      return;
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function go() { if (!raf && visible) raf = requestAnimationFrame(loop); }
+  function use(card) {
+    if (active && active !== card) { active.classList.remove('lp-up'); active.style.transform = ''; active.style.boxShadow = ''; scale.x = 1; scale.v = 0; p.x = 0; p.v = 0; }
+    active = card;
+  }
+  function placeMenu() {
+    var R = root.getBoundingClientRect(), c = active.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight, pad = 8, gap = 8;
+    // where the card will sit once lifted (scaled about its centre)
+    var cx = c.left - R.left + c.width / 2 + nudge.x, cy = c.top - R.top + c.height / 2 + nudge.y - 3, w = c.width * 1.06, hh = c.height * 1.06;
+    var Lf = cx - w / 2, Rt = cx + w / 2, Tp = cy - hh / 2, B = cy + hh / 2, mx, my, ox, oy;
+    if (Rt + gap + mw <= R.width - pad) { mx = Rt + gap; my = Tp; ox = 'left'; oy = 'top'; }
+    else if (Lf - gap - mw >= pad) { mx = Lf - gap - mw; my = Tp; ox = 'right'; oy = 'top'; }
+    else if (B + gap + mh <= R.height - pad) { mx = cx - mw / 2; my = B + gap; ox = 'center'; oy = 'top'; }
+    else { mx = cx - mw / 2; my = Tp - gap - mh; ox = 'center'; oy = 'bottom'; }
+    mx = Math.max(pad, Math.min(R.width - pad - mw, mx)); my = Math.max(pad, Math.min(R.height - pad - mh, my));
+    menu.style.left = mx + 'px'; menu.style.top = my + 'px'; menu.style.transformOrigin = ox + ' ' + oy;
+  }
+  function press(card) {
+    use(card);
+    state = 'pressing';
+    card.classList.add('lp-up');
+    scale.set.apply(scale, S.press);
+    go();
+    T.clear(holdT);
+    holdT = T.set(lift, HOLD_MS);
+  }
+  function lift() {
+    if (state !== 'pressing') return;
+    state = 'lifted';
+    var tf = active.style.transform; active.style.transform = ''; measureNudge(active); active.style.transform = tf;
+    scale.set.apply(scale, S.lift);
+    p.set.apply(p, S.pIn);
+    placeMenu();
+    root.classList.add('lp-open');
+    go();
+  }
+  function release() { // let go before the lift: spring back, nothing else happens
+    T.clear(holdT);
+    if (state !== 'pressing') return;
+    state = 'idle';
+    scale.set.apply(scale, S.drop);
+    p.set.apply(p, S.pOut);
+    go();
+  }
+  function dismiss(refocus) {
+    if (state !== 'lifted') return false;
+    state = 'idle';
+    root.classList.remove('lp-open');
+    scale.set.apply(scale, S.drop);
+    p.set.apply(p, S.pOut);
+    if (refocus && active) active.focus({ preventScroll: true });
+    go();
+    return true;
+  }
+  function stopTrack() { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); start = null; }
+  function onMove(e) { if (start && e.pointerId === start.id && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) { stopTrack(); release(); } } // a finger that moves is scrolling
+  function onUp(e) { if (start && e.pointerId === start.id) { stopTrack(); release(); } }
+  cards.forEach(function (card) {
+    x.on(card, 'pointerdown', function (e) {
+      lastUser = performance.now();
+      if (e.button !== 0 || state === 'lifted') return;
+      stopTrack();
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      press(card);
+      window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+    });
+    x.on(card, 'contextmenu', function (e) { // a right click lifts at once
+      e.preventDefault(); lastUser = performance.now();
+      if (state === 'lifted') return;
+      stopTrack(); press(card); T.clear(holdT); lift();
+    });
+    x.on(card, 'keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && state !== 'lifted') {
+        e.preventDefault(); lastUser = performance.now(); press(card); T.clear(holdT); lift();
+        T.set(function () { items[0].focus({ preventScroll: true }); }, 60);
+      }
+    });
+  });
+  x.on(dim, 'pointerdown', function () { lastUser = performance.now(); dismiss(false); });
+  items.forEach(function (li, i) {
+    x.on(li, 'click', function () { lastUser = performance.now(); dismiss(false); });
+    x.on(li, 'keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismiss(true); }
+    });
+  });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && dismiss(true)) { e.preventDefault(); e.stopPropagation(); } }); // Esc closes the menu, not the dialog
+  /* idle: a photo is pressed, it lifts, the menu shows, then it settles back */
+  var timer = 0, n = 0;
+  function tick() {
+    timer = 0;
+    if (!visible) return;
+    if (performance.now() - lastUser > 5000 && state === 'idle') {
+      press(cards[[4, 0, 2, 3, 1, 5][n++ % 6]]);
+      T.set(function () { if (state === 'lifted' && performance.now() - lastUser > 5000) dismiss(false); }, HOLD_MS + 1700);
+    }
+    timer = T.set(tick, 4200);
+  }
+  n28Vis(st, x, function (on) { visible = on; if (on) { go(); if (!timer) timer = T.set(tick, 1200); } });
+  x.offs.push(function () { T.all(); stopTrack(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['long-press-lift'] = [
+  '<div class="card" tabindex="0" role="button" aria-haspopup="menu"></div>',
+  '<div class="dim"></div>',
+  '',
+  '.dim { position: absolute; inset: 0; background: rgb(8 8 10 / .42); backdrop-filter: blur(9px); opacity: 0; pointer-events: none; }',
+  '.card.up { z-index: 3; } /* above the dim layer */',
+  '',
+  '// Apple-style spring: response (s) and damping ratio; fixed steps, so any refresh rate looks the same',
+  'const spring = (x) => ({ x, v: 0, to: x, k: 0, c: 0 });',
+  'const set = (s, to, resp, zeta) => { s.to = to; s.k = (2 * Math.PI / resp) ** 2; s.c = 4 * Math.PI * zeta / resp; };',
+  'const step = (s, dt) => { s.v += (-s.k * (s.x - s.to) - s.c * s.v) * dt; s.x += s.v * dt; };',
+  'const scale = spring(1), lift = spring(0); // lift: 0 flat, 1 shadow and dim at full',
+  '',
+  'card.addEventListener("pointerdown", e => {',
+  '  card.classList.add("up");',
+  '  set(scale, .965, .5, 1);                         // anticipation: a slow sink while held',
+  '  const t = setTimeout(() => {                    // held 350 ms: it lifts',
+  '    set(scale, 1.06, .38, .68); set(lift, 1, .32, 1); openMenu();',
+  '  }, 350);',
+  '  const cancel = () => { clearTimeout(t); set(scale, 1, .34, .86); set(lift, 0, .3, 1); };',
+  '  card.addEventListener("pointerup", cancel, { once: true }); // early release springs back',
+  '});',
+  '',
+  'function frame() {',
+  '  for (let i = 0; i < 4; i++) { step(scale, 1 / 240); step(lift, 1 / 240); }',
+  '  card.style.transform = `translateY(${-3 * lift.x}px) scale(${scale.x})`;',
+  '  card.style.boxShadow = `0 ${1 + 17 * lift.x}px ${2 + 38 * lift.x}px rgb(0 0 0 / ${.3 + .3 * lift.x})`;',
+  '  dim.style.opacity = lift.x;',
+  '  requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- pull-to-refresh spoke spinner ---------- */
+/* Apple-style springs (response, damping ratio), mass 1 */
+function iosSp(resp, zeta, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: p, v: 0, t: p }; }
+function iosStep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+function iosStill(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+demos['pull-to-refresh-spoke-spinner'] = function (st, x) {
+  st.innerHTML = '<div class="ptr"><div class="ptr-ph"><div class="ptr-bar"><b>Inbox</b><span class="ptr-st">Updated just now</span></div>' +
+    '<div class="ptr-vp" aria-label="Message list. Pull down to refresh"><div class="ptr-spin" aria-hidden="true"></div><div class="ptr-list"></div><span class="ptr-fin" aria-hidden="true"></span></div></div>' +
+    '<div class="ptr-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, vp = $('.ptr-vp', root), list = $('.ptr-list', root), spin = $('.ptr-spin', root);
+  var finger = $('.ptr-fin', root), stamp = $('.ptr-st', root), sr = $('.ptr-sr', root), Tm = iosLater();
+  x.dragArea(vp);   // touch-action:none: a finger pulls the list only after a tap, before that a swipe scrolls the page
+  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Edsger', '#ff7a3d']];
+  var next = 5, clock = 9 * 60 + 41;
+  function rowHtml(p, i, t) {
+    return '<div><div class="ptr-in"><span class="ptr-dot"></span><span class="ptr-av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="ptr-tx"><b>' + p[0] + '</b><span style="width:' + (48 + (i * 37) % 45) + '%"></span></span><span class="ptr-tm">' + t + '</span></div></div>';
+  }
+  function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+  for (var r = 0; r < 5; r++) { var d = document.createElement('div'); d.className = 'ptr-row'; d.innerHTML = rowHtml(PEOPLE[r], r, hm(clock - 7 - r * 11)); list.appendChild(d); }
+  var spokes = [];
+  for (var k = 0; k < 12; k++) { var s = document.createElement('i'); s.style.transform = 'rotate(' + k * 30 + 'deg)'; spin.appendChild(s); spokes.push(s); }
+  var T = 58;    // pull past this (shown px) and the refresh starts
+  var L = 46;    // the list rests this far down while it loads
+  var C = .55;   // Apple's rubber-band constant: y = (1 - 1 / (x C / D + 1)) D, about x times .55 at first
+  var D = 1;
+  var y = iosSp(.4, 1, 0);       // list offset: smooth spring (response .4, no bounce), like a scroll view settling
+  var sc = iosSp(.3, .8, 1);     // spinner scale
+  var state = 'idle', simT = 0, spinT0 = 0, loadT = 0, endReady = false, drag = null;
+  function measure() { D = Math.max(260, vp.clientHeight * 2); }
+  function band(v) { return v <= 0 ? 0 : (1 - 1 / (v * C / D + 1)) * D; }
+  function unband(v) { v = Math.min(Math.max(0, v), D * .98); return (D / C) * (v / (D - v)); }
+  function render() {
+    var yy = Math.max(0, y.x);
+    list.style.transform = 'translate3d(0,' + yy.toFixed(2) + 'px,0)';
+    if (state === 'idle') {
+      var n = Math.max(0, Math.min(12, Math.ceil((yy - 10) / (T - 10) * 12)));   // one spoke per step of pull
+      for (var i = 0; i < 12; i++) spokes[i].style.opacity = i < n ? .55 : 0;
+      spin.style.transform = 'scale(' + (0.86 + 0.14 * Math.min(1, yy / T)).toFixed(3) + ')';
+      spin.style.opacity = '1';
+    } else {
+      var head = Math.floor((simT - spinT0) * 12) % 12;   // 12 discrete steps a second, like UIActivityIndicatorView
+      for (var j = 0; j < 12; j++) { var behind = (head - j + 12) % 12; spokes[j].style.opacity = (.22 + .78 * Math.max(0, 1 - behind / 9)).toFixed(3); }
+      spin.style.transform = 'scale(' + Math.max(0, sc.x).toFixed(3) + ')';
+      spin.style.opacity = Math.max(0, Math.min(1, sc.x * 1.4)).toFixed(3);
+    }
+  }
+  function finish() { // loading done: shrink the spinner, put the list back, add the new mail on top
+    state = 'ending'; sc.t = 0; y.t = 0; endReady = false;
+    var p = PEOPLE[next % PEOPLE.length], row = document.createElement('div');
+    row.className = 'ptr-row ptr-enter ptr-unread'; clock += 1;
+    row.innerHTML = rowHtml(p, next, hm(clock)); next++;
+    list.insertBefore(row, list.firstChild);
+    void row.offsetHeight; row.classList.remove('ptr-enter');
+    var rows = list.querySelectorAll('.ptr-row'); if (rows.length > 7) list.removeChild(rows[rows.length - 1]);
+    Tm.set(function () { row.classList.remove('ptr-unread'); }, 2600);
+    stamp.textContent = '1 new message'; stamp.classList.add('ptr-new');
+    Tm.set(function () { stamp.textContent = 'Updated just now'; stamp.classList.remove('ptr-new'); }, 2200);
+    sr.textContent = 'Refreshed, 1 new message';
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    simT += dt;
+    if (!drag) { y.t = state === 'refreshing' ? L : 0; iosStep(y, dt); }
+    iosStep(sc, dt);
+    if (state === 'refreshing' && simT >= loadT) endReady = true;
+    if (state === 'refreshing' && endReady && !drag) finish();
+    if (state === 'ending' && sc.x < .02 && Math.abs(y.x) < .4 && Math.abs(y.v) < 8) { state = 'idle'; y.x = 0; y.v = 0; sc.x = sc.t = 1; sc.v = 0; }
+  }
+  function busy() { return drag || state !== 'idle' || !iosStill(y, .05); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  // one drag, shared by the pointer and the ghost finger
+  function down(py) { measure(); drag = { y0: py, r0: unband(y.x), smp: [{ t: performance.now(), y: y.x }] }; y.v = 0; kick(); }
+  function move(py) {
+    if (!drag) return;
+    var now = performance.now(), m = drag.smp;
+    y.x = band(drag.r0 + (py - drag.y0)); y.t = y.x;
+    m.push({ t: now, y: y.x }); while (m.length > 2 && now - m[0].t > 90) m.shift();
+    if (state === 'idle' && y.x >= T) {   // threshold crossed while still pulling: start now
+      state = 'refreshing'; spinT0 = simT; loadT = simT + 1.5; endReady = false;
+      sc.x = 1; sc.v = RM ? 0 : 4; sc.t = 1;   // a small pop, the visual stand-in for the haptic tick
+      sr.textContent = 'Refreshing';
+    }
+  }
+  function up() {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
+    y.v = performance.now() - z.t > 80 || dt < .012 ? 0 : (z.y - a.y) / dt;   // release speed of what you see
+    drag = null; kick();
+  }
+  var idleUntil = 0, auto = null, autoT = 0;
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+    vp.classList.add('grab'); down(e.clientY);
+  });
+  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
+  function release() { if (drag && !drag.auto) { vp.classList.remove('grab'); idleUntil = Date.now() + 5000; up(); Tm.clear(autoT); autoT = Tm.set(runAuto, 5200); } }
+  x.on(vp, 'pointerup', release); x.on(vp, 'pointercancel', release); x.on(vp, 'lostpointercapture', release);
+  // auto-demo: a ghost finger pulls the list just past the threshold, holds a moment, lets go
+  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || state !== 'idle') { autoT = Tm.set(runAuto, Math.max(400, left)); return; }
+    measure();
+    var h = vp.clientHeight, base = vp.getBoundingClientRect().top, from = h * .16, to = Math.min(h - 8, from + unband(T) + 22);
+    auto = {};
+    finger.style.top = from + 'px'; finger.classList.add('on');
+    auto.t = Tm.set(function () {
+      if (!auto) return;
+      down(base + from); drag.auto = true;
+      var t0 = performance.now();
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / 900), py = from + (to - from) * ease(p);
+        finger.style.top = py + 'px'; move(base + py);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = Tm.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; autoT = Tm.set(runAuto, 5200); }, 260);
+      })();
+    }, 220);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); Tm.clear(auto.t); auto = null; }
+    if (drag && drag.auto) up();
+    finger.classList.remove('on');
+    Tm.clear(autoT); autoT = 0;
+  }
+  x.offs.push(function () { stopAuto(); Tm.all(); cancelAnimationFrame(raf); raf = 0; });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(vp); x.offs.push(function () { ro.disconnect(); }); }
+  measure(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) autoT = Tm.set(runAuto, 900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+};
+CODE['pull-to-refresh-spoke-spinner'] = [
+  '<div class="view"><div class="spinner"><!-- 12 <i> spokes --></div><div class="list">...</div></div>',
+  '',
+  '.view { position: relative; overflow: hidden; touch-action: none; }',
+  '.spinner i { position: absolute; width: 2.6px; height: 7.4px; border-radius: 1.3px;',
+  '  background: #a1a1a8; transform-origin: 50% 12.4px; } /* rotate(k * 30deg) each */',
+  '',
+  'const T = 58, LOAD_Y = 46, C = .55;            // threshold, resting offset while loading, rubber band',
+  'const D = view.clientHeight * 2;',
+  'const band = x => x <= 0 ? 0 : (1 - 1 / (x * C / D + 1)) * D; // about x * .55 at first, then stiffer',
+  'let y = 0, state = "idle", y0 = 0;',
+  '',
+  'view.addEventListener("pointerdown", e => { y0 = e.clientY; view.setPointerCapture(e.pointerId); });',
+  'view.addEventListener("pointermove", e => {',
+  '  if (!e.buttons) return;',
+  '  y = band(e.clientY - y0);',
+  '  list.style.transform = `translateY(${y}px)`;',
+  '  if (state === "idle") {',
+  '    const n = Math.min(12, Math.ceil((y - 10) / (T - 10) * 12)); // one spoke per step of pull',
+  '    spokes.forEach((s, i) => s.style.opacity = i < n ? .55 : 0);',
+  '    if (y >= T) { state = "refreshing"; load().then(done); }   // crossing the line starts it',
+  '  }',
+  '});',
+  'view.addEventListener("pointerup", () => springTo(state === "refreshing" ? LOAD_Y : 0));',
+  '',
+  '// while refreshing: 12 steps a second, a fading tail behind the bright spoke',
+  'function spinFrame(t) {',
+  '  const head = Math.floor(t / 1000 * 12) % 12;',
+  '  spokes.forEach((s, j) => s.style.opacity = .22 + .78 * Math.max(0, 1 - ((head - j + 12) % 12) / 9));',
+  '}',
+  'function done() { state = "idle"; springTo(0); /* shrink the spinner, insert the new rows */ }'
+].join('\n');
+
+/* ---------- dock launch bounce ---------- */
+demos['dock-launch-bounce'] = function (st, x) {
+  var APPS = [['notes', 'Notes', '<rect x="9" y="13" width="22" height="2.4" rx="1.2"/><rect x="9" y="19" width="22" height="2.4" rx="1.2"/><rect x="9" y="25" width="15" height="2.4" rx="1.2"/>'],
+    ['music', 'Music', '<path d="M16 27.5V13.2l12-2.7v14.3"/><circle cx="13.2" cy="27.6" r="3.2"/><circle cx="25.2" cy="24.9" r="3.2"/>'],
+    ['maps', 'Maps', '<path d="M20 9c-4.4 0-7.6 3.3-7.6 7.4 0 5.4 7.6 13.6 7.6 13.6s7.6-8.2 7.6-13.6C27.6 12.3 24.4 9 20 9z"/><circle cx="20" cy="16.6" r="2.9"/>'],
+    ['photos', 'Photos', '<g transform="translate(20 20)"><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff9f0a"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ffd60a" transform="rotate(45)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#30d158" transform="rotate(90)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#64d2ff" transform="rotate(135)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#0a84ff" transform="rotate(180)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#bf5af2" transform="rotate(225)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff375f" transform="rotate(270)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff453a" transform="rotate(315)"/></g>'],
+    ['term', 'Terminal, a slow app', '<path d="M11 15l5.5 4.5L11 24"/><rect x="18.5" y="23" width="9" height="2.4" rx="1.2"/>']];
+  st.innerHTML = '<div class="dlb"><div class="dlb-win" aria-hidden="true"><div class="dlb-tb"><i></i><i></i><i></i><span class="dlb-wt">Notes</span></div><div class="dlb-wb"><span></span><span></span><span></span></div></div>' +
+    '<div class="dlb-dock" role="toolbar" aria-label="Dock">' + APPS.map(function (a) {
+      return '<button class="dlb-app" type="button" data-app="' + a[0] + '" aria-label="' + a[1] + '"><span class="dlb-ic"><svg viewBox="0 0 40 40" aria-hidden="true">' + a[2] + '</svg></span><b class="dlb-run"></b></button>';
+    }).join('') + '</div><div class="dlb-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, win = $('.dlb-win', root), wt = $('.dlb-wt', root), sr = $('.dlb-sr', root), Tm = iosLater();
+  var NAMES = { notes: 'Notes', music: 'Music', maps: 'Maps', photos: 'Photos', term: 'Terminal' };
+  var COLORS = { notes: '#ffd84a', music: '#ff5a72', maps: '#7fc9ff', photos: '#bf5af2', term: '#e6e6e6' };
+  var LOAD = { notes: .3, music: .4, maps: 1.2, photos: .35, term: 2.6 };   // seconds until the app is "ready"
+  var G = 400;   // px/s^2, set from the icon size in H0(): one hop of half an icon takes about .65 s up and down, the slow Dock beat
+  var apps = [].slice.call(root.querySelectorAll('.dlb-app')).map(function (b) {
+    return { b: b, ic: $('.dlb-ic', b), id: b.dataset.app, y: 0, vy: 0, air: false, crouch: 0, loading: false, ready: 0, on: false,
+      q: iosSp(.22, .42, 0) };   // q: squash (minus) and stretch (plus), a soft jelly spring
+  });
+  var front = null, ws = iosSp(.42, .82, 0), simT = 0;   // ws: window open amount, a quick spring with a hint of overshoot
+  function H0() { var h = apps[0].b.offsetHeight * .5; G = 8 * h / (.65 * .65); return h; }
+  function takeoff(a) { var h = H0(); a.vy = Math.sqrt(2 * G * h); a.air = true; a.q.v += .45; }   // nearly rigid: only a hint of stretch
+  function launch(a) {
+    a.loading = true; a.ready = simT + LOAD[a.id]; a.on = true; a.b.classList.add('on');
+    sr.textContent = 'Opening ' + NAMES[a.id];
+    if (RM) { a.loading = false; open(a); return; }
+    a.crouch = .07; a.q.t = -.03;   // anticipation: sink a little before the first hop
+  }
+  function open(a) {
+    front = a; wt.textContent = NAMES[a.id]; win.style.setProperty('--wc', COLORS[a.id]);
+    var r = root.getBoundingClientRect(), ib = a.b.getBoundingClientRect();
+    win.style.transformOrigin = (ib.left + ib.width / 2 - r.left - win.offsetLeft) + 'px ' + (ib.top - r.top - win.offsetTop) + 'px';
+    ws.t = 1; sr.textContent = NAMES[a.id] + ' is open';
+  }
+  function quit(a) {
+    a.on = false; a.loading = false; a.b.classList.remove('on');
+    if (front === a) {
+      var other = apps.filter(function (o) { return o.on && !o.loading; })[0];
+      ws.t = 0; front = null;
+      if (other) Tm.set(function () { if (other.on && !front) { open(other); kick(); } }, 260);
+    }
+    sr.textContent = NAMES[a.id] + ' quit';
+  }
+  function tap(a) { if (a.on) { if (!a.loading) quit(a); return; } launch(a); }
+  function hop(a, dt) {
+    if (a.crouch > 0) { a.crouch -= dt; if (a.crouch <= 0) { a.q.t = 0; takeoff(a); } }
+    if (a.loading && simT >= a.ready) { a.loading = false; open(a); }   // done: finish the hop in the air, then settle
+    if (a.air) {
+      a.vy -= G * dt; a.y += a.vy * dt;
+      if (a.y <= 0) {
+        var hit = -a.vy; a.y = 0;
+        a.q.v -= hit * .0016;               // landing: a squash of only a few percent
+        if (a.loading) takeoff(a);          // still loading: hop again at the same height
+        else { a.air = false; a.vy = 0; }   // ready: it lands from its last hop and stays down
+      }
+    }
+    iosStep(a.q, dt);
+  }
+  function tick(dt) { simT += dt; for (var i = 0; i < apps.length; i++) hop(apps[i], dt); iosStep(ws, dt); }
+  function busy() {
+    if (!iosStill(ws, .002)) return true;
+    for (var i = 0; i < apps.length; i++) { var a = apps[i]; if (a.air || a.crouch > 0 || a.loading || !iosStill(a.q, .002)) return true; }
+    return false;
+  }
+  function render() {
+    for (var i = 0; i < apps.length; i++) {
+      var a = apps[i], q = Math.max(-.3, Math.min(.3, a.q.x));
+      a.ic.style.transform = 'translate3d(0,' + (-a.y).toFixed(2) + 'px,0) scale(' + (1 - q * .55).toFixed(4) + ',' + (1 + q).toFixed(4) + ')';
+    }
+    var o = Math.max(0, ws.x);
+    win.style.opacity = Math.min(1, o * 1.6).toFixed(3);
+    win.style.transform = 'scale(' + (.2 + .8 * o).toFixed(4) + ')';
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  var idleUntil = 0, autoT = 0, turn = 0;
+  apps.forEach(function (a) {
+    x.on(a.b, 'pointerdown', function (e) { if (e.button === 0) a.b.classList.add('press'); });
+    x.on(a.b, 'pointerup', function () { a.b.classList.remove('press'); });
+    x.on(a.b, 'pointerleave', function () { a.b.classList.remove('press'); });
+    x.on(a.b, 'click', function () { idleUntil = Date.now() + 6000; tap(a); kick(); arm(6000); });
+  });
+  // auto-demo: open an app, let it settle, quit it, move on to the next
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(left + 200); return; }
+    var running = apps.filter(function (a) { return a.on; });
+    if (running.length) { running.forEach(function (a) { if (!a.loading) quit(a); }); kick(); arm(1400); return; }
+    var a = apps[[1, 3, 0, 2, 4][turn++ % 5]];
+    a.b.classList.add('press'); Tm.set(function () { a.b.classList.remove('press'); }, 140);
+    tap(a); kick(); arm(a.id === 'term' ? 5200 : 3400);
+  }
+  function arm(ms) { Tm.clear(autoT); autoT = Tm.set(runAuto, ms); }
+  render();
+  x.offs.push(function () { Tm.all(); cancelAnimationFrame(raf); raf = 0; });
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT) arm(800); }
+    else { Tm.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+};
+CODE['dock-launch-bounce'] = [
+  '<button class="app"><span class="icon">...</span></button>',
+  '.icon { display: block; transform-origin: 50% 100%; } /* squash and stretch from the base */',
+  '',
+  '// gravity hop: half an icon high, about .65 s up and down, the slow Dock beat',
+  'const h = app.offsetHeight * .5, G = 8 * h / (.65 * .65), DT = 1 / 480;',
+  'let y = 0, vy = 0, air = false, loading = false, sq = 0, sqv = 0;',
+  'const takeoff = () => { vy = Math.sqrt(2 * G * h); air = true; sqv += .45; };',
+  '',
+  'function launch() {',
+  '  loading = true; takeoff();',
+  '  openApp().then(() => { loading = false; }); // the hop in the air finishes, then it stays down',
+  '}',
+  'function step(dt) {',
+  '  if (air) {',
+  '    vy -= G * dt; y += vy * dt;',
+  '    if (y <= 0) {',
+  '      y = 0; sqv -= -vy * .0016;               // a squash of only a few percent on landing',
+  '      if (loading) takeoff(); else air = false; // same height every hop while loading, no decaying bounces',
+  '    }',
+  '  }',
+  '  // a soft spring for squash (minus) and stretch (plus): response .22 s, damping .42',
+  '  const k = (2 * Math.PI / .22) ** 2, c = 4 * Math.PI * .42 / .22;',
+  '  sqv += (-k * sq - c * sqv) * dt; sq += sqv * dt;',
+  '}',
+  'let acc = 0, last = 0;',
+  '(function frame(t) {',
+  '  acc += Math.min(.05, (t - (last || t)) / 1000); last = t;',
+  '  while (acc >= DT) { step(DT); acc -= DT; }  // fixed steps: the same at any refresh rate',
+  '  icon.style.transform = `translateY(${-y}px) scale(${1 - sq * .55}, ${1 + sq})`;',
+  '  requestAnimationFrame(frame);',
+  '})(0);'
 ].join('\n');

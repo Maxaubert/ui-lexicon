@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-160 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+167 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
@@ -21,11 +21,13 @@ categories below), then **Basics** (Micro-interactions, then Essentials) at the 
 | Layout | 7 | Bento grid, layout grid, staggered perspective grid, swipeable card stack, image comparison slider, resizable split pane |
 | Transitions | 15 | View transitions, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
-| Micro-interactions | 15 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, swipe actions, morphing icon |
+| Micro-interactions | 22 | Hold-to-confirm button, stateful button, confetti burst, like heart burst, swipe to confirm, swipe actions, morphing icon, symbol bounce, variable color fill, jiggle mode, long-press lift, pull-to-refresh spoke spinner, Dock launch bounce |
 | Essentials | 54 | Tab underline, chip, toggle switch, range slider, wheel picker, OTP input, password strength meter, tree view, context menu, bottom sheet, typing indicator, toast, command palette, drop zone |
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
-progress, bursts and nudges.
+progress, bursts and nudges. They are grouped in Buttons, Success and celebration, Progress and attention, Icons and text
+(with the SF Symbol effects: bounce, wiggle and variable color), and iOS interactions (jiggle mode, long-press lift,
+pull to refresh and the Dock launch bounce).
 
 **Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
 They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.

@@ -36,6 +36,7 @@ var SUBICON = {
   'Success and celebration': 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
   'Progress and attention': 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   'Icons and text': 'M4 5h6v6H4zM14 6.5h6M14 9.5h4M4 15h16M4 19h11',
+  'iOS interactions': 'M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5zM10.5 5.5h3M10 18.5h4',
   /* cursor and hover */
   'Cursor replacements': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   'Trails and physics': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
