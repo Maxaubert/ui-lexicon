@@ -9,25 +9,25 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-181 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
+188 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
 categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
 
 | Category | Effects | Examples |
 |---|---|---|
-| Cursor and hover | 16 | Cursor glow border, magnetic button, custom cursor, fluid cursor, ripple distortion, inertia flick, verlet rope |
+| Cursor and hover | 17 | Cursor glow border, magnetic button, evasive dodge button, custom cursor, fluid cursor, ripple distortion, inertia flick, verlet rope |
 | Scroll | 11 | Parallax, sticky scroll reveal, scroll stack, section hijack, rubber-band overscroll, scroll progress bar, scroll fly-through |
 | Text | 11 | Text scramble, glitch text, neon text glow, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 20 | Glassmorphism, liquid glass, metallic paint, border beam, aurora background, retro grid, cloud shader, procedural flame, CRT scanlines, god rays, water caustics, bloom glow |
+| Backgrounds and surfaces | 22 | Glassmorphism, liquid glass, fog wipe, scratch-off card, metallic paint, border beam, aurora background, retro grid, cloud shader, procedural flame, CRT scanlines, god rays, water caustics, bloom glow |
 | Layout | 7 | Bento grid, layout grid, staggered perspective grid, swipeable card stack, image comparison slider, resizable split pane |
-| Transitions | 15 | View transitions, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
+| Transitions | 16 | View transitions, fly to cart arc, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
 | 3D and depth | 11 | Tilt card, card flip, sticker peel, raymarched SDF scene, reflective floor, dotted globe with arcs |
-| Micro-interactions | 34 | Hold-to-confirm button, stateful button, squash and stretch press, liquid wave fill button, confetti burst, like heart burst, bookmark ribbon fill, swipe to confirm, swipe actions, morphing icon, trash lid delete, lock shackle unlock, symbol bounce, variable color fill, jiggle mode, long-press lift, tapback reaction picker, sheet recede, Dock launch bounce, stretchy pill slider, passcode dot fill, key magnifier bubble |
-| Essentials | 56 | Tab underline, chip, toggle switch, range slider, wheel picker, OTP input, password strength meter, password eye blink, search pill expand, tree view, context menu, bottom sheet, typing indicator, toast, command palette, drop zone |
+| Micro-interactions | 35 | Hold-to-confirm button, stateful button, squash and stretch press, liquid wave fill button, confetti burst, like heart burst, bookmark ribbon fill, swipe to confirm, swipe actions, morphing icon, trash lid delete, lock shackle unlock, boop, symbol bounce, variable color fill, jiggle mode, long-press lift, tapback reaction picker, sheet recede, Dock launch bounce, stretchy pill slider, passcode dot fill, key magnifier bubble |
+| Essentials | 58 | Tab underline, chip, toggle switch, range slider, scrubbable number, wheel picker, OTP input, password strength meter, password eye blink, search pill expand, tree view, context menu, radial menu, bottom sheet, typing indicator, toast, command palette, drop zone |
 
 **Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
 progress, bursts and nudges. They are grouped in Buttons (with squash and stretch press and the liquid wave fill button),
 Success and celebration (with the bookmark ribbon fill), Progress and attention, Icons and text (with the trash lid delete,
-the lock shackle unlock and the SF Symbol effects: bounce, wiggle and variable color), iOS interactions (jiggle mode, long-press lift,
+the lock shackle unlock, boop and the SF Symbol effects: bounce, wiggle and variable color), iOS interactions (jiggle mode, long-press lift,
 the tapback reaction picker, pull to refresh, the Dock launch bounce and sheet recede), and iOS controls (the stretchy
 pill slider, the detent tick slider, passcode dots, the key magnifier bubble and the A to Z index scrubber).
 

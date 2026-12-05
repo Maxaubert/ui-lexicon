@@ -40,6 +40,7 @@ var E = [
   ['essentials', 'Popover', 'popup panel, flyout, floating card', 'A small floating panel with richer content that opens next to a button and closes when you click away.', 'keep'],
   ['essentials', 'Dropdown menu', 'select menu, overflow menu, kebab menu', 'A list of actions or options that drops down from a button when you click it.', 'keep'],
   ['essentials', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
+  ['essentials', 'Radial menu', 'pie menu, fan-out menu, marking menu', 'Pressing and holding a button fans action buttons around it in an arc with a stagger. Sliding toward one highlights it, and letting go picks it.', 'new'],
   ['essentials', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
   ['essentials', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
   ['essentials', 'Bottom sheet', 'snap points, detents, draggable sheet, half sheet', 'A panel rises from the bottom and can be dragged to snap at peek, half and full height, or swiped away. A fast flick carries it further.', 'new'],
@@ -58,6 +59,7 @@ var E = [
   ['essentials', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
   ['essentials', 'Search pill expand', 'expanding search field, icon-to-input, search morph', 'A round search button widens into a full text field and a Cancel button slides in. Cancel, Esc, or leaving it empty folds it back.', 'new'],
   ['essentials', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
+  ['essentials', 'Scrubbable number', 'drag-to-adjust label, scrub field, number scrubbing', 'Dragging sideways on a number field changes its value live, with a resize cursor, and Shift or Alt for big or fine steps, as in Figma.', 'new'],
   ['essentials', 'Wheel picker', 'drum picker, iOS time picker, scroll picker', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum.', 'new'],
   ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
   ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
@@ -102,6 +104,7 @@ var E = [
   ['micro', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
   ['micro', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon scales up once in place and settles with one small undershoot to confirm a tap.', 'new'],
   ['micro', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
+  ['micro', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
   ['micro', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
   ['micro', 'Jiggle mode', 'iOS edit-mode wiggle, home screen wobble', 'Icons in an edit state rock a degree or two, each out of phase, to show they can be moved or deleted. A small delete badge pops in on each corner, and you drag an icon to a new place.', 'new'],
   ['micro', 'Long-press lift', 'context lift, press-and-hold lift', 'Holding a card makes it sink a little, then rise, scale up slightly and gain a deeper shadow while the background dims and blurs, before the menu opens.', 'new'],
@@ -116,6 +119,7 @@ var E = [
   ['micro', 'Sheet recede', 'card-modal depth stack, presenting view shrink', 'When a sheet slides up, the page behind shrinks a little, rounds its corners and dims, and it comes back as you drag the sheet away.', 'new'],
   ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
+  ['cursor', 'Evasive dodge button', 'catch-me button, cursor-fleeing button, runaway button', 'A button runs away as the pointer comes near, shows taunts like Catch me, and springs back home when the pointer leaves. After enough tries it gives up and can be clicked.', 'new'],
   ['cursor', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
   ['cursor', 'Dock magnification', 'macOS dock zoom', 'Icons grow as the cursor nears them, and their neighbours grow a little too.', 'keep'],
   ['cursor', 'Blob cursor', 'lagging blob, liquid cursor, goo cursor', 'The cursor is a soft blob that lags behind and stretches toward things you can click.', 'new'],
@@ -155,6 +159,8 @@ var E = [
   ['surface', 'Neumorphism', 'soft UI', 'Soft shapes that look pressed out of or into the background, using a light and a dark shadow.', 'keep'],
   ['surface', 'Holographic card', 'foil card, iridescent card', 'A rainbow foil sheen that shifts as the card or the pointer moves.', 'keep'],
   ['surface', 'Liquid glass', 'refractive glass, lensed glass, Apple-style glass', 'Glass that bends the content behind it, with a curved rim and colour fringing at the edges.', 'new'],
+  ['surface', 'Fog wipe', 'condensation wipe, steamed glass, breath on glass', 'A fogged glass pane clears where the pointer drags, then the fog slowly creeps back in from the edges, and beads of water run down. The cleared area does not stay clear.', 'new'],
+  ['surface', 'Scratch-off card', 'scratch to reveal, scratch card, lottery scratch', 'Rubbing a foil layer off with the pointer uncovers a prize underneath, and the card finishes by itself once about 60 percent is cleared.', 'new'],
   ['surface', 'Metallic paint', 'liquid metal shader, chrome shader', 'A shader gives an image or shape a moving liquid-metal sheen that reacts to the pointer.', 'new'],
   ['surface', 'Progressive blur', 'variable blur, graduated blur', 'Blur that ramps up toward an edge, so content fades out softly and not on a hard line.', 'new'],
   ['surface', 'Gooey filter', 'metaball, goo effect, SVG threshold blur', 'Shapes merge and separate like liquid when they touch. It is an SVG blur plus a threshold.', 'new'],
@@ -185,6 +191,7 @@ var E = [
   ['motion', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
   ['motion', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
   ['motion', 'Animated list', 'staggered list insert, notification feed, list enter animation', 'New items slide into a list one after another and push the others down smoothly, and removed items collapse away.', 'new'],
+  ['motion', 'Fly to cart arc', 'add-to-cart flight, item toss, add to basket animation', 'A copy of the product shrinks and arcs along a curve into the cart icon, which then bumps and ticks up its count.', 'new'],
   ['depth', 'Tilt card', '3D tilt, perspective tilt, vanilla-tilt', 'A card tilts in every direction by where the cursor is on it, up to 25 degrees, with a moving glare, layered depth and a spring return.', 'keep'],
   ['depth', 'Orbital gallery', 'ring gallery, orbit carousel', 'Images sit on a ring around a centre and rotate as a set, with depth shown by scale and fade.', 'new'],
   ['depth', 'Magnet lines', 'interactive dot field, deforming line grid', 'A grid of lines or dots bends and lights up around the cursor.', 'new'],
@@ -222,6 +229,7 @@ var META = {
   'tilt-card': { c: 3, r: 3, bg: 'violet', hint: 'move across the card', act: 'Move' },
   'cursor-glow-border': { c: 3, r: 3, bg: 'ink', hint: 'hover the cards', act: 'Move', hc: 'tr' },
   'magnetic-button': { c: 2, r: 2, hint: 'come near', act: 'Move' },
+  'evasive-dodge-button': { c: 2, r: 2, bg: 'ink', hint: 'try to click the button: it runs from the pointer and taunts you, and gives up after a few tries (on a phone, tap near it)', act: 'Move' },
   'spotlight-reveal': { c: 2, r: 2, hint: 'sweep the dark', act: 'Move' },
   'dock-magnification': { c: 2, r: 1, bg: 'ink', hint: 'slide across', act: 'Move' },
   'blob-cursor': { c: 2, r: 2, bg: 'ink', hint: 'move, then hover a button', act: 'Move' },
@@ -260,6 +268,7 @@ var META = {
   'popover': { c: 2, r: 2, bg: 'ink', hint: 'click outside to close, click the name to open', act: 'Click' },
   'dropdown-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the dots, or use the arrow keys', act: 'Click', hc: 'bl' },
   'context-menu': { c: 2, r: 2, bg: 'ink', hint: 'right-click a file (long-press on touch, Shift+F10 on the keyboard), then pick an action', act: 'Right-click' },
+  'radial-menu': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the + button, slide toward an action and let go; a quick tap leaves the menu open', act: 'Hold' },
   'modal-dialog': { c: 2, r: 2, hint: 'click the backdrop, then press Esc', act: 'Click' },
   'drawer': { c: 2, r: 2, hint: 'switch edges, drag the header to close', act: 'Click or drag' },
   'backdrop': { c: 2, r: 2, hint: 'drag the sliders, click outside to close', act: 'Click or drag' },
@@ -276,6 +285,7 @@ var META = {
   'autocomplete': { c: 2, r: 2, hint: 'type a fruit, pick with the arrow keys', act: 'Type', hc: 'bl' },
   'search-pill-expand': { c: 2, r: 2, bg: 'ink', hint: 'click the round search button: it widens into a field; type to filter, then Cancel or Esc folds it back', act: 'Click or type', hc: 'bl' },
   'range-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a thumb or click the track, then use the arrow keys', act: 'Drag' },
+  'scrubbable-number': { c: 2, r: 2, bg: 'ink', hint: 'drag a number field sideways to change it; hold Shift for big steps or Alt for fine ones, or use the arrow keys', act: 'Drag' },
   'otp-input': { c: 2, r: 2, bg: 'ink', hint: 'type the code from the line under the boxes (a wrong one shakes), Backspace goes back, or press Paste', act: 'Type' },
   'floating-label-input': { c: 2, r: 2, bg: 'ink', hint: 'click a field and type: the label glides up out of the way and stays there', act: 'Click or type' },
   'star-rating': { c: 2, r: 2, bg: 'ink', hint: 'hover the stars, click to rate, or use the arrow keys', act: 'Hover or click' },
@@ -302,6 +312,8 @@ var META = {
   'kinetic-typography-on-scroll': { c: 3, r: 3, bg: 'ink', hint: 'auto scrolls the story: the type grows, slides and rises in step with the scroll', act: 'Watch' },
   'split-flap-board': { c: 4, r: 2, bg: 'ink', hint: 'click, or type a message', act: 'Click or type' },
   'liquid-glass': { c: 3, r: 2, bg: 'ink', hint: 'drag the glass', act: 'Drag' },
+  'fog-wipe': { c: 2, r: 2, bg: 'ink', hint: 'drag across the fogged glass to wipe it; the fog creeps back in from the edges (on a phone, drag sideways)', act: 'Drag' },
+  'scratch-off-card': { c: 2, r: 2, bg: 'ink', hint: 'rub the foil off with the pointer; past 60 percent the rest falls away by itself (on a phone, tap the card first)', act: 'Drag' },
   'metallic-paint': { c: 2, r: 2, bg: 'ink', hint: 'move over the metal', act: 'Move', hc: 'tr' },
   'bento-grid': { c: 4, r: 2, bg: 'ink', hint: 'hover a tile, flip the switch', act: 'Hover or click' },
   'layout-grid': { c: 3, r: 3, bg: 'ink', hint: 'click a photo', act: 'Click' },
@@ -345,6 +357,7 @@ var META = {
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
   'symbol-bounce': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: it fills and bounces once in place, tap again to undo', act: 'Click' },
   'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: Mail rocks and counts up, the arrow nudges forward, the phone rocks', act: 'Click' },
+  'boop': { c: 2, r: 2, bg: 'ink', hint: 'hover an icon and keep the pointer on it: it nudges, then settles back by itself (on a phone, tap it)', act: 'Hover' },
   'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again, switch Iterative and Cumulative, drag the volume', act: 'Click or drag', hc: 'bl' },
   'jiggle-mode': { c: 2, r: 2, bg: 'ink', hint: 'hold an icon until they all wiggle, then drag it to a new place; tap a minus to remove one, Done to stop. It plays by itself when idle', act: 'Hold', hc: 'tc' },
   'long-press-lift': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a photo: it sinks, then lifts while the rest dims and the menu opens; let go early and it springs back. Right-click or Enter lifts at once', act: 'Hold', hc: 'bl' },
@@ -364,6 +377,7 @@ var META = {
   'image-comparison-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle, or use the arrow keys', act: 'Drag', hc: 'bl' },
   'resizable-split-pane': { c: 2, r: 2, bg: 'ink', hint: 'drag the divider, use the arrow keys, double-click to reset', act: 'Drag', hc: 'bc' },
   'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' },
+  'fly-to-cart-arc': { c: 2, r: 2, bg: 'ink', hint: 'tap + on a product: a copy arcs into the cart, which bumps and counts up; tap the cart to empty it', act: 'Click', hc: 'bl' },
   'raymarched-sdf-scene': { c: 2, r: 2, bg: 'ink', hint: 'drag to orbit the camera, or use the arrow keys', act: 'Drag' },
   'liquid-mercury-metaballs': { c: 2, r: 2, bg: 'ink', hint: 'move to pull the fifth drop around', act: 'Move' },
   'refractive-glass-sphere': { c: 2, r: 2, bg: 'ink', hint: 'move to steer the glass ball over the pattern', act: 'Move' },
@@ -431,6 +445,7 @@ var SUB = {
   'popover': 'Menus and overlays',
   'dropdown-menu': 'Menus and overlays',
   'context-menu': 'Menus and overlays',
+  'radial-menu': 'Menus and overlays',
   'modal-dialog': 'Menus and overlays',
   'drawer': 'Menus and overlays',
   'bottom-sheet': 'Menus and overlays',
@@ -453,6 +468,7 @@ var SUB = {
   'autocomplete': 'Form controls',
   'search-pill-expand': 'Form controls',
   'range-slider': 'Form controls',
+  'scrubbable-number': 'Form controls',
   'wheel-picker': 'Form controls',
   'otp-input': 'Form controls',
   'floating-label-input': 'Form controls',
@@ -502,6 +518,7 @@ var SUB = {
   'morphing-icon': 'Icons and text',
   'trash-lid-delete': 'Icons and text',
   'lock-shackle-unlock': 'Icons and text',
+  'boop': 'Icons and text',
   'symbol-bounce': 'Icons and text',
   'symbol-wiggle': 'Icons and text',
   'variable-color-fill': 'Icons and text',
@@ -534,6 +551,7 @@ var SUB = {
   /* cursor: Hover reactions */
   'cursor-glow-border': 'Hover reactions',
   'magnetic-button': 'Hover reactions',
+  'evasive-dodge-button': 'Hover reactions',
   'dock-magnification': 'Hover reactions',
   'direction-aware-hover': 'Hover reactions',
   'focus-cards': 'Hover reactions',
@@ -568,6 +586,8 @@ var SUB = {
   /* surface: Glass and materials */
   'glassmorphism': 'Glass and materials',
   'liquid-glass': 'Glass and materials',
+  'fog-wipe': 'Glass and materials',
+  'scratch-off-card': 'Glass and materials',
   'neumorphism': 'Glass and materials',
   'holographic-card': 'Glass and materials',
   'metallic-paint': 'Glass and materials',
@@ -598,6 +618,7 @@ var SUB = {
   'dynamic-island-morph': 'State and page transitions',
   'theme-toggle-reveal': 'State and page transitions',
   'animated-list': 'State and page transitions',
+  'fly-to-cart-arc': 'State and page transitions',
   /* motion: Ambient motion */
   'marquee': 'Ambient motion',
   'animated-beam': 'Ambient motion',
@@ -15350,4 +15371,1207 @@ CODE['search-pill-expand'] = [
   'cancel.addEventListener("click", close);',
   'input.addEventListener("keydown", e => { if (e.key === "Escape") close(); });',
   'input.addEventListener("blur", () => { if (!input.value) close(); });   // empty and left: fold back'
+].join('\n');
+
+/* ===== boop, evasive dodge button, scrubbable number, radial menu, fly to cart arc, fog wipe, scratch-off card ===== */
+
+/* ---------- boop: an override pose on hover, released after 150 ms, so a spring brings it home while you still hover ---------- */
+demos['boop'] = function (st, x) {
+  var IC = {
+    star: ['Favourite', '<path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/>'],
+    bell: ['Notifications', '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.2 2.2 0 0 0 4 0"/>'],
+    heart: ['Like', '<path d="M12 20.3s-7.8-4.6-7.8-10.2A4.4 4.4 0 0 1 12 7.5a4.4 4.4 0 0 1 7.8 2.6c0 5.6-7.8 10.2-7.8 10.2z"/>'],
+    send: ['Send', '<path d="M21 3 10.2 13.8"/><path d="M21 3l-6.8 18-4-7.2-7.2-4z"/>']
+  };
+  st.innerHTML = '<div class="boo"><div class="boo-row">' + Object.keys(IC).map(function (k) {
+    return '<button type="button" class="boo-b" data-k="' + k + '" aria-label="' + IC[k][0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k][1] + '</svg></button>';
+  }).join('') + '</div><p class="boo-hint">Hover an icon and stay there.<br>It nudges, then settles by itself.</p></div>';
+  var root = st.firstChild, T = iosLater();
+  /* Josh Comeau's boop: jump to an override, release it after 150 ms, and a soft spring (tension 300, friction 10) brings it home */
+  var BOOP = { star: { r: 22, s: 1.12, x: 0, y: 0 }, bell: { r: -20, s: 1, x: 0, y: 0 }, heart: { r: 0, s: 1.22, x: 0, y: 0 }, send: { r: 0, s: 1, x: 4, y: -4 } };
+  var REST = { r: 0, s: 1, x: 0, y: 0 }, KEYS = ['r', 's', 'x', 'y'];
+  var TENSION = 300, FRICTION = 10, STEP = 1 / 120, TIMING = 150;
+  var items = [].map.call(root.querySelectorAll('.boo-b'), function (b) {
+    return { el: b, svg: $('svg', b), k: b.getAttribute('data-k'), c: { r: 0, s: 1, x: 0, y: 0 }, v: { r: 0, s: 0, x: 0, y: 0 }, t: REST, timer: 0 };
+  });
+  var raf = 0, last = 0, acc = 0, vis = true, lastUser = -1e9, n = 0;
+  function boop(it) {
+    if (RM) return;
+    it.t = BOOP[it.k];
+    T.clear(it.timer); it.timer = T.set(function () { it.t = REST; kick(); }, TIMING); // released on a timer, not on pointerleave
+    kick();
+  }
+  function step(it, dt) {
+    KEYS.forEach(function (k) {
+      var v = it.v[k] + (-TENSION * (it.c[k] - it.t[k]) - FRICTION * it.v[k]) * dt;
+      it.v[k] = v; it.c[k] += v * dt;
+    });
+  }
+  function paint(it) { it.svg.style.transform = 'translate(' + it.c.x.toFixed(2) + 'px,' + it.c.y.toFixed(2) + 'px) rotate(' + it.c.r.toFixed(2) + 'deg) scale(' + it.c.s.toFixed(4) + ')'; }
+  function frame(now) {
+    raf = 0;
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; acc += dt;
+    while (acc >= STEP) { items.forEach(function (it) { step(it, STEP); }); acc -= STEP; } // a fixed step: the same wobble at any refresh rate
+    var moving = false;
+    items.forEach(function (it) {
+      var still = it.t === REST && Math.abs(it.c.r) < .02 && Math.abs(it.c.s - 1) < .0005 && Math.abs(it.c.x) < .01 && Math.abs(it.c.y) < .01 && Math.abs(it.v.r) < .1 && Math.abs(it.v.s) < .003 && Math.abs(it.v.x) < .05 && Math.abs(it.v.y) < .05;
+      if (still) { it.c = { r: 0, s: 1, x: 0, y: 0 }; it.v = { r: 0, s: 0, x: 0, y: 0 }; } else moving = true;
+      paint(it);
+    });
+    if (moving) kick();
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = STEP; raf = requestAnimationFrame(frame); } }
+  items.forEach(function (it) {
+    x.on(it.el, 'pointerenter', function (e) { if (e.pointerType !== 'touch') { lastUser = performance.now(); boop(it); } });
+    x.on(it.el, 'click', function () { lastUser = performance.now(); boop(it); });
+    x.on(it.el, 'focus', function () { if (it.el.matches(':focus-visible')) { lastUser = performance.now(); boop(it); } });
+  });
+  x.on(root, 'pointermove', function () { lastUser = performance.now(); });
+  /* idle: boop each icon in turn and light it like a hover */
+  x.timer(function () {
+    if (!vis || RM || document.hidden || performance.now() - lastUser < 3500) return;
+    var it = items[n++ % items.length];
+    it.el.classList.add('boo-on'); boop(it);
+    T.set(function () { it.el.classList.remove('boo-on'); }, 700);
+  }, 1100);
+  n28Vis(st, x, function (v) { vis = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['boop'] = [
+  '<button class="boop" aria-label="Favourite"><svg viewBox="0 0 24 24">...</svg></button>',
+  '',
+  '// Boop: jump to a pose on hover, let go of it after 150 ms, and a spring brings the icon home',
+  '// by itself, even while the pointer stays on it. No stuck hover state.',
+  'const POSE = { r: 22, s: 1.12 };            // rotate 22deg, scale 1.12 (a bell: r -20, a heart: s 1.22)',
+  'const REST = { r: 0, s: 1 };',
+  'const TENSION = 300, FRICTION = 10, STEP = 1 / 120;',
+  'let c = { r: 0, s: 1 }, v = { r: 0, s: 0 }, target = REST, timer = 0, raf = 0, last = 0, acc = 0;',
+  '',
+  'btn.addEventListener("pointerenter", boop);',
+  'btn.addEventListener("click", boop);',
+  'function boop() {',
+  '  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;',
+  '  target = POSE;',
+  '  clearTimeout(timer);',
+  '  timer = setTimeout(() => { target = REST; }, 150);   // released on a timer, not on pointerleave',
+  '  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }',
+  '}',
+  'function frame(now) {',
+  '  acc += Math.min(.05, (now - last) / 1000); last = now;',
+  '  while (acc >= STEP) {                                // fixed step: the same wobble at 60 and 144 Hz',
+  '    for (const k in c) { v[k] += (-TENSION * (c[k] - target[k]) - FRICTION * v[k]) * STEP; c[k] += v[k] * STEP; }',
+  '    acc -= STEP;',
+  '  }',
+  '  svg.style.transform = `rotate(${c.r}deg) scale(${c.s})`;',
+  '  const still = target === REST && Math.abs(c.r) < .02 && Math.abs(c.s - 1) < .0005 && Math.abs(v.r) < .1;',
+  '  raf = still ? 0 : requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- evasive dodge button: the button flees the pointer inside a reach radius, taunts, gives up after a few tries ---------- */
+demos['evasive-dodge-button'] = function (st, x) {
+  st.innerHTML = '<div class="edb"><div class="edb-hint">Try to click the button</div>' +
+    '<button type="button" class="edb-btn"><span class="edb-lab">Click me</span></button>' +
+    '<svg class="edb-ghost" viewBox="0 0 16 20" aria-hidden="true"><path d="M1.5 1.5v14.2l3.9-3.6 2.5 5.8 2.6-1.1-2.5-5.7h5.4z"/></svg></div>';
+  var root = st.firstChild, btn = $('.edb-btn', root), lab = $('.edb-lab', root), ghost = $('.edb-ghost', root), T = iosLater();
+  var TAUNTS = ['Click me', 'Nope', 'Catch me', 'Too slow', 'Missed me', 'Almost!', 'So close', 'Okay, you win'];
+  var GIVE_UP = TAUNTS.length - 1, STEP = 1 / 120;
+  var W = 360, H = 260, bw = 118, bh = 42, R = 100;
+  var px = 0, py = 0, vx = 0, vy = 0; // offset of the button from home, px and px/s
+  var ptr = null, inReach = false, count = 0, tired = false, won = false;
+  var raf = 0, last = 0, acc = 0, vis = true, lastUser = -1e9, resetT = 0;
+  var userTaunted = false, g = null, ghostEnd = -1e9, lastA = 0, lastTaunt = -1e9, ox = 0, oy = 0; // g: the idle ghost cursor
+  var touchDodges = 0, noClickUntil = 0;
+  function fit() { if (!root.clientWidth) return; W = root.clientWidth; H = root.clientHeight; bw = btn.offsetWidth; bh = btn.offsetHeight; R = Math.max(44, Math.min(62, W * .17)); render(); }
+  function homeX() { return W / 2; }
+  function homeY() { return H / 2 + 10; }
+  function say(i) {
+    lab.textContent = TAUNTS[i]; bw = btn.offsetWidth;
+    if (!RM) { lab.classList.remove('edb-pop'); void lab.offsetWidth; lab.classList.add('edb-pop'); }
+  }
+  function spr(resp, zeta) { var w = 2 * Math.PI / resp; return [w * w, 2 * zeta * w]; } // Apple style (response, damping) to stiffness and damping
+  var FLEE = spr(.9, .9), BACK = spr(.55, .42);
+  // distance from the pointer to the button's edge, not its centre, so wide labels behave the same
+  function edgeDist(dx, dy) { return Math.hypot(Math.max(0, Math.abs(dx) - bw / 2), Math.max(0, Math.abs(dy) - bh / 2)); }
+  function step(dt) {
+    var cx = homeX() + px, cy = homeY() + py, ax = 0, ay = 0, sp = BACK;
+    if (ptr && !tired && !won) {
+      var dx = cx - ptr.x, dy = cy - ptr.y, dc = Math.hypot(dx, dy) || .001, d = edgeDist(dx, dy);
+      if (d < R) {
+        sp = FLEE;
+        var f = 1 - d / R, push = 9000 * f * f * (3 - 2 * f); // smoothstep falloff, px/s^2
+        ax += dx / dc * push; ay += dy / dc * push;
+        // cornered: turn the push that hits a wall into a slide along it
+        var nL = cx < bw / 2 + 16, nR = cx > W - bw / 2 - 16, nT = cy < bh / 2 + 42, nB = cy > H - bh / 2 - 16, sgn;
+        if ((nL && ax < 0) || (nR && ax > 0)) { sgn = dy >= 0 ? 1 : -1; if ((sgn > 0 && nB) || (sgn < 0 && nT)) sgn = -sgn; ay += sgn * Math.abs(ax) * .9; ax *= .1; }
+        if ((nT && ay < 0) || (nB && ay > 0)) { sgn = dx >= 0 ? 1 : -1; if ((sgn > 0 && nR) || (sgn < 0 && nL)) sgn = -sgn; ax += sgn * Math.abs(ay) * .9; ay *= .1; }
+      }
+    }
+    ax += -sp[0] * px - sp[1] * vx; ay += -sp[0] * py - sp[1] * vy;
+    lastA = Math.hypot(ax, ay);
+    vx += ax * dt; vy += ay * dt; px += vx * dt; py += vy * dt;
+    // walls: clamp and bounce off with lost energy
+    var minX = bw / 2 + 10 - homeX(), maxX = W - bw / 2 - 10 - homeX(), minY = bh / 2 + 36 - homeY(), maxY = H - bh / 2 - 10 - homeY();
+    if (px < minX) { px = minX; if (vx < 0) vx *= -.35; } else if (px > maxX) { px = maxX; if (vx > 0) vx *= -.35; }
+    if (py < minY) { py = minY; if (vy < 0) vy *= -.35; } else if (py > maxY) { py = maxY; if (vy > 0) vy *= -.35; }
+  }
+  function patience() { // a counter of near misses picks the taunt
+    if (!ptr || tired || won) return;
+    var d = edgeDist(homeX() + px - ptr.x, homeY() + py - ptr.y), now = performance.now(), hit = false;
+    if (!inReach && d < R * .85 && now - lastTaunt > 700) { inReach = true; hit = true; }
+    else if (inReach && d < R * .5 && now - lastTaunt > 1100) hit = true; // still pressing in close: keep taunting
+    else if (inReach && d > R * 1.4) inReach = false;
+    if (hit) { if (!g) userTaunted = true; lastTaunt = now; count++; say(Math.min(count, GIVE_UP)); if (count >= GIVE_UP) { tired = true; btn.classList.add('edb-tired'); } }
+  }
+  function render(a) { // drawn between the last two physics states, so 144 Hz screens get smooth motion from the 120 Hz step
+    a = a == null ? 1 : a;
+    var rx = ox + (px - ox) * a, ry = oy + (py - oy) * a, rot = Math.max(-14, Math.min(14, vx * .018));
+    btn.style.transform = 'translate(' + (homeX() + rx - bw / 2).toFixed(2) + 'px,' + (homeY() + ry - bh / 2).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+  }
+  function ghostStep(dt) {
+    g.t += dt;
+    var tx, ty;
+    if (g.t < 2.8) { tx = homeX() + px; ty = homeY() + py; } else { tx = g.ex; ty = g.ey; }
+    var dx = tx - g.x, dy = ty - g.y, d = Math.hypot(dx, dy) || 1, want = g.t < 2.8 ? 230 : 320;
+    // steer toward the target with a bit of lag, like a hand
+    g.vx += ((dx / d) * want - g.vx) * Math.min(1, dt * 5); g.vy += ((dy / d) * want - g.vy) * Math.min(1, dt * 5);
+    g.x += g.vx * dt; g.y += g.vy * dt;
+    ptr = { x: g.x, y: g.y };
+    if (g.t > 4.4) { g = null; ghostEnd = performance.now(); ptr = null; ghost.classList.remove('edb-on'); inReach = false; T.set(function () { if (!g && !userTaunted && !won) reset(); }, 900); }
+  }
+  function frame(now) {
+    raf = 0;
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; acc += dt;
+    while (acc >= STEP) { ox = px; oy = py; if (g) ghostStep(STEP); step(STEP); acc -= STEP; }
+    patience(); render(acc / STEP);
+    if (g) ghost.style.transform = 'translate(' + (g.x - 2).toFixed(1) + 'px,' + (g.y - 2).toFixed(1) + 'px)';
+    var slow = Math.abs(vx) < .4 && Math.abs(vy) < .4;
+    if (!g && slow && !ptr && Math.abs(px) < .05 && Math.abs(py) < .05) { px = py = vx = vy = ox = oy = 0; render(); return; }
+    if (!g && slow && ptr && lastA < 3) return; // holding still at the edge of reach; the next pointermove wakes it
+    kick();
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = STEP; raf = requestAnimationFrame(frame); } }
+  function reset() { T.clear(resetT); userTaunted = false; count = 0; touchDodges = 0; tired = false; won = false; inReach = false; btn.classList.remove('edb-tired', 'edb-won'); say(0); kick(); }
+  function local(e) { var r = root.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  function dropGhost() { if (g) { g = null; ghost.classList.remove('edb-on'); reset(); } }
+  x.on(root, 'pointermove', function (e) {
+    if (!e.isPrimary || e.pointerType === 'touch') return;
+    dropGhost(); lastUser = performance.now(); T.clear(resetT);
+    if (RM) return;
+    ptr = local(e); kick();
+  });
+  // touch has no hover to flee from, so the tap itself is the threat: the first few taps make it jump clear, then it gives up
+  x.on(root, 'pointerdown', function (e) {
+    lastUser = performance.now();
+    if (RM || e.pointerType !== 'touch') return;
+    dropGhost();
+    ptr = local(e);
+    if (!tired && !won) {
+      var dx = homeX() + px - ptr.x, dy = homeY() + py - ptr.y, dc = Math.hypot(dx, dy);
+      if (edgeDist(dx, dy) < R) {
+        if (dc < 4) { dx = Math.random() - .5; dy = -.6; dc = Math.hypot(dx, dy); }
+        vx += dx / dc * 1300; vy += dy / dc * 1300; // a jump away from the finger, carried by the same springs
+        noClickUntil = performance.now() + 450;
+        touchDodges++; lastTaunt = performance.now(); userTaunted = true; count = Math.min(GIVE_UP, count + 2); say(count);
+        if (touchDodges >= 4 || count >= GIVE_UP) { tired = true; btn.classList.add('edb-tired'); say(GIVE_UP); }
+      }
+    }
+    kick();
+  });
+  x.on(root, 'pointerup', function (e) { if (e.pointerType === 'touch') { ptr = null; inReach = false; kick(); } });
+  x.on(root, 'pointerleave', function () {
+    ptr = null; inReach = false; kick();
+    T.clear(resetT); resetT = T.set(function () { if (!won && !g) reset(); }, 5000);
+  });
+  x.on(btn, 'click', function () {
+    if (won || performance.now() < noClickUntil) return;
+    lastUser = performance.now();
+    won = true; tired = false; btn.classList.remove('edb-tired'); btn.classList.add('edb-won');
+    lab.textContent = 'You got me!'; bw = btn.offsetWidth;
+    if (!RM) { lab.classList.remove('edb-pop'); void lab.offsetWidth; lab.classList.add('edb-pop'); vy -= 160; kick(); }
+    T.clear(resetT); resetT = T.set(reset, 2200);
+  });
+  /* idle: a ghost cursor chases the button for a few seconds */
+  x.timer(function () {
+    var now = performance.now();
+    if (RM || g || !vis || !root.clientWidth || document.hidden || won || now - lastUser < 3500 || now - ghostEnd < 2500 || document.activeElement === btn) return;
+    var left = Math.random() < .5;
+    g = { t: 0, x: left ? -10 : W + 10, y: H * .8, vx: 0, vy: 0, ex: left ? W + 20 : -20, ey: H * .25 };
+    userTaunted = false; ghost.classList.add('edb-on'); kick();
+  }, 500);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (v) { vis = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+  fit();
+};
+CODE['evasive-dodge-button'] = [
+  '// The button runs from the pointer. Distance is measured to the button\'s edge, not its centre.',
+  'const R = 62;                                     // reach radius in px',
+  'const FLEE = spring(.9, .9), BACK = spring(.55, .42); // (response s, damping ratio)',
+  'function spring(resp, zeta) { const w = 2 * Math.PI / resp; return [w * w, 2 * zeta * w]; }',
+  'let px = 0, py = 0, vx = 0, vy = 0, ptr = null;  // offset from home, and its speed',
+  '',
+  'area.addEventListener("pointermove", e => { const r = area.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; });',
+  'area.addEventListener("pointerleave", () => { ptr = null; });   // the bouncy spring brings it home',
+  '',
+  'function step(dt) {                              // run at a fixed 1/120 s',
+  '  let ax = 0, ay = 0, sp = BACK;',
+  '  if (ptr) {',
+  '    const dx = homeX + px - ptr.x, dy = homeY + py - ptr.y, dc = Math.hypot(dx, dy) || .001;',
+  '    const d = Math.hypot(Math.max(0, Math.abs(dx) - w / 2), Math.max(0, Math.abs(dy) - h / 2));',
+  '    if (d < R) {',
+  '      sp = FLEE;',
+  '      const f = 1 - d / R, push = 9000 * f * f * (3 - 2 * f);  // smoothstep falloff',
+  '      ax += dx / dc * push; ay += dy / dc * push;',
+  '    }',
+  '  }',
+  '  ax -= sp[0] * px + sp[1] * vx; ay -= sp[0] * py + sp[1] * vy;',
+  '  vx += ax * dt; vy += ay * dt; px += vx * dt; py += vy * dt;',
+  '  // clamp to the area and bounce off the walls with vx *= -.35',
+  '  btn.style.transform = `translate(${px}px, ${py}px) rotate(${Math.max(-14, Math.min(14, vx * .018))}deg)`;',
+  '}',
+  '',
+  '// patience: each new approach inside 0.85 R counts one near miss and picks the next taunt',
+  'const TAUNTS = ["Click me", "Nope", "Catch me", "Too slow", "Missed me", "Almost!", "So close", "Okay, you win"];',
+  '// on the last one it stops fleeing, so it can be clicked. On touch, a tap near it makes it jump clear.'
+].join('\n');
+
+/* ---------- scrubbable number: drag a number field sideways to change it, Shift for big steps, Alt for fine ones ---------- */
+demos['scrubbable-number'] = function (st, x) {
+  function field(k, label, inner) {
+    return '<div class="scn-f" data-k="' + k + '" tabindex="0" role="slider" aria-label="' + label + '"><span class="scn-l"><i>&#8249;</i>' + inner + '<i>&#8250;</i></span><span class="scn-v"></span></div>';
+  }
+  st.innerHTML = '<div class="scn"><div class="scn-stage"><div class="scn-box"></div><span class="scn-dim"></span></div><div class="scn-row">' +
+    field('w', 'Width', 'W') +
+    field('r', 'Corner radius', '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 11V6a4 4 0 0 1 4-4h5"/></svg>') +
+    field('a', 'Rotation', '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6a4 4 0 1 1-1.2-2.85M10 1.5v2.2H7.8"/></svg>') +
+    '</div><div class="scn-hint">Drag a field sideways. <b>Shift</b> fast, <b>Alt</b> fine</div><div class="scn-ghost" aria-hidden="true"></div></div>';
+  var root = st.firstChild, box = $('.scn-box', root), dim = $('.scn-dim', root), ghost = $('.scn-ghost', root);
+  // per pixel step, range and unit for each field
+  var F = { w: { v: 120, min: 40, max: 190, step: 1, unit: '' }, r: { v: 12, min: 0, max: 32, step: .25, unit: '' }, a: { v: 0, min: -180, max: 180, step: 1, unit: '°' } };
+  var els = {};
+  [].forEach.call(root.querySelectorAll('.scn-f'), function (f) { els[f.getAttribute('data-k')] = f; });
+  function fmt(k, v, fine) { var d = fine || F[k].step < 1 ? 1 : 0, s = (Math.round(v * 10) / 10).toFixed(d); return s.replace(/\.0$/, fine ? '.0' : '') + F[k].unit; }
+  function render(fine) {
+    var w = F.w.v, r = Math.min(F.r.v, 32), a = F.a.v;
+    box.style.width = w + 'px'; box.style.borderRadius = r + 'px'; box.style.transform = 'rotate(' + a + 'deg)';
+    dim.textContent = Math.round(w) + ' × 64  r ' + (Math.round(F.r.v * 10) / 10) + '  ' + Math.round(a) + '°';
+    for (var k in F) {
+      $('.scn-v', els[k]).textContent = fmt(k, F[k].v, fine === k);
+      els[k].setAttribute('aria-valuenow', Math.round(F[k].v * 10) / 10);
+      els[k].setAttribute('aria-valuemin', F[k].min); els[k].setAttribute('aria-valuemax', F[k].max);
+    }
+  }
+  // incremental: a modifier pressed mid drag changes the rate from here on, the value never jumps
+  function nudge(k, dx, mods) {
+    var f = F[k], mult = mods.shift ? 5 : mods.alt ? .1 : 1, nv = f.v + dx * f.step * mult, c = Math.max(f.min, Math.min(f.max, nv));
+    els[k].classList.toggle('scn-edge', c !== nv);
+    f.v = mods.alt ? Math.round(c * 10) / 10 : (f.step < 1 ? Math.round(c * 4) / 4 : c);
+    render(mods.alt ? k : null);
+  }
+  var drag = null, lastUser = -1e9;
+  Object.keys(els).forEach(function (k) {
+    var f = els[k];
+    x.on(f, 'pointerdown', function (e) {
+      if (e.button !== 0) return;
+      stopDemo(); lastUser = performance.now();
+      drag = { k: k, x: e.clientX, id: e.pointerId };
+      try { f.setPointerCapture(e.pointerId); } catch (err) {}
+      f.classList.add('scn-on'); f.focus({ preventScroll: true });
+      e.preventDefault(); // no text selection while scrubbing
+    });
+    x.on(f, 'pointermove', function (e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      var dx = e.clientX - drag.x; drag.x = e.clientX; lastUser = performance.now();
+      if (dx) nudge(k, dx, { shift: e.shiftKey, alt: e.altKey });
+    });
+    function end(e) { if (!drag || drag.id !== e.pointerId) return; drag = null; f.classList.remove('scn-on', 'scn-edge'); render(); }
+    x.on(f, 'pointerup', end); x.on(f, 'pointercancel', end);
+    x.on(f, 'keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+      if (!d) return; e.preventDefault(); stopDemo(); lastUser = performance.now();
+      nudge(k, d * (e.shiftKey ? 2 : 1) * (F[k].step < 1 ? 4 : 1), { shift: e.shiftKey, alt: e.altKey });
+      f.classList.remove('scn-edge');
+    });
+  });
+  /* idle: a ghost pointer scrubs a field right, then back to where it started */
+  var vis = true, demo = null, rq = 0, turn = 0;
+  function pos(f, fx) { var r = f.getBoundingClientRect(), o = root.getBoundingClientRect(), s = root.offsetWidth ? o.width / root.offsetWidth : 1; return { x: (r.left - o.left + r.width * fx) / s, y: (r.top - o.top + r.height / 2) / s }; }
+  function place(p) { ghost.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function startDemo() {
+    var k = ['w', 'a', 'r'][turn++ % 3], f = els[k], p0 = pos(f, .2), amp = k === 'w' ? 60 : k === 'a' ? 45 : 40, base = F[k].v;
+    if (k === 'w' && base + amp > F.w.max) amp = -amp;
+    demo = { k: k, el: f, p0: p0, amp: amp, t0: performance.now(), lastDx: 0, base: base };
+    place({ x: p0.x - 30, y: p0.y + 26 }); ghost.style.opacity = 1;
+    rq = requestAnimationFrame(tick);
+  }
+  function stopDemo() {
+    if (!demo) return;
+    cancelAnimationFrame(rq); ghost.style.opacity = 0; ghost.classList.remove('scn-down');
+    demo.el.classList.remove('scn-on', 'scn-edge'); demo = null; render();
+  }
+  // timeline (ms): 0-350 approach, 350 press, 450-1350 drag out, 1550-2350 drag back, 2450 release, 2800 leave
+  function tick(now) {
+    if (!demo) return;
+    var d = demo, t = now - d.t0, dx = 0;
+    if (t < 350) { var a = ease(t / 350); place({ x: d.p0.x - 30 * (1 - a), y: d.p0.y + 26 * (1 - a) }); }
+    else {
+      if (t < 2450) { ghost.classList.add('scn-down'); d.el.classList.add('scn-on'); }
+      else { ghost.classList.remove('scn-down'); d.el.classList.remove('scn-on', 'scn-edge'); }
+      var off = t < 450 ? 0 : t < 1350 ? ease((t - 450) / 900) : t < 1550 ? 1 : t < 2350 ? 1 - ease((t - 1550) / 800) : 0;
+      dx = off * d.amp - d.lastDx; d.lastDx = off * d.amp;
+      if (Math.abs(dx) > 0) nudge(d.k, dx, {});
+      place({ x: d.p0.x + d.lastDx * (Math.abs(d.amp) > 50 ? .55 : .9), y: d.p0.y });
+      if (t >= 2450 && !d.reset) { d.reset = 1; F[d.k].v = d.base; render(); }
+      if (t > 2800) { ghost.style.opacity = 0; demo = null; return; }
+    }
+    rq = requestAnimationFrame(tick);
+  }
+  x.timer(function () {
+    if (!vis || drag || demo || RM || document.hidden || !root.clientWidth) return;
+    if (performance.now() - lastUser < 5000) return;
+    if (root.contains(document.activeElement) && performance.now() - lastUser < 15000) return;
+    startDemo();
+  }, 4200);
+  n28Vis(st, x, function (v) { vis = v; if (!v) stopDemo(); });
+  x.offs.push(function () { vis = false; demo = null; cancelAnimationFrame(rq); });
+  render();
+};
+CODE['scrubbable-number'] = [
+  '<div class="field" tabindex="0" role="slider" aria-label="Width"><span class="label">W</span><span class="value">120</span></div>',
+  '',
+  '.field { cursor: ew-resize; touch-action: pan-y; }   /* the resize cursor says: drag sideways */',
+  '',
+  'const f = { v: 120, min: 40, max: 190, step: 1 };     // value change per pixel moved',
+  'let drag = null;',
+  'field.addEventListener("pointerdown", e => {',
+  '  drag = { x: e.clientX };',
+  '  field.setPointerCapture(e.pointerId);',
+  '  e.preventDefault();                                 // no text selection',
+  '});',
+  'field.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const dx = e.clientX - drag.x; drag.x = e.clientX;  // incremental, so Shift or Alt mid drag never jumps',
+  '  const mult = e.shiftKey ? 5 : e.altKey ? .1 : 1;',
+  '  f.v = Math.max(f.min, Math.min(f.max, f.v + dx * f.step * mult));',
+  '  value.textContent = e.altKey ? f.v.toFixed(1) : Math.round(f.v);',
+  '  field.setAttribute("aria-valuenow", f.v);',
+  '});',
+  'field.addEventListener("pointerup", () => { drag = null; });',
+  '// arrow keys: plus or minus one step, Shift for two'
+].join('\n');
+
+/* ---------- radial menu: press and hold, the actions fan out in an arc, slide to one and let go ---------- */
+demos['radial-menu'] = function (st, x) {
+  var ACT = [
+    ['Copy', '<rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/>', 'Copied'],
+    ['Edit', '<path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/>', 'Editing'],
+    ['Share', '<path d="M12 15V4M8 8l4-4 4 4M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/>', 'Shared'],
+    ['Favourite', '<path d="M12 4.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 16.3l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/>', 'Added to favourites'],
+    ['Delete', '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', 'Deleted']
+  ];
+  st.innerHTML = '<div class="rdm"><div class="rdm-label" aria-live="polite"><span class="rdm-hint">Press and hold +, slide to an action, let go</span></div><div class="rdm-ring">' +
+    ACT.map(function (a, i) { return '<button class="rdm-it' + (i === 4 ? ' rdm-del' : '') + '" type="button" aria-label="' + a[0] + '" tabindex="-1"><span><svg viewBox="0 0 24 24" aria-hidden="true">' + a[1] + '</svg></span></button>'; }).join('') +
+    '<button class="rdm-fab" type="button" aria-label="Actions" aria-expanded="false"><i class="rdm-dir"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>' +
+    '<div class="rdm-ghost" aria-hidden="true"></div></div>';
+  var root = st.firstChild, fab = $('.rdm-fab', root), dir = $('.rdm-dir', root), label = $('.rdm-label', root), ghost = $('.rdm-ghost', root), T = iosLater();
+  var items = [].slice.call(root.querySelectorAll('.rdm-it'));
+  var N = items.length, SPREAD = 160, R = 86, STEP = 1 / 240;
+  var ang = items.map(function (_, i) { return -90 - SPREAD / 2 + i * SPREAD / (N - 1); }); // degrees, screen space (y down)
+  function radius() { var h = root.clientHeight, w = root.clientWidth; if (h) R = Math.max(60, Math.min(100, w * .28, h * .33)); } // 86 px in a 360 x 260 tile
+  // Apple style springs (response, damping ratio) to stiffness k and damping c, unit mass
+  function sp(resp, z) { var w = 2 * Math.PI / resp; return { k: w * w, c: 2 * z * w, x: 0, v: 0, t: 0 }; }
+  function tune(s, resp, z) { var w = 2 * Math.PI / resp; s.k = w * w; s.c = 2 * z * w; }
+  function sstep(s, dt) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function calm(s) { return Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-2; }
+  var S = items.map(function () { return { p: sp(.42, .68), h: sp(.24, .7), wait: 0, want: 0 }; });
+  var rot = sp(.38, .72), press = sp(.22, .75);
+  var isOpen = false, sticky = false, hot = -1, down = null, raf = 0, last = 0, acc = 0, vis = true, lastUser = -1e9, busyPick = false, pickT = 0;
+  function setLabel(html, cls) { label.innerHTML = '<span class="' + (cls || '') + '">' + html + '</span>'; }
+  function idleLabel() { setLabel('Press and hold +, slide to an action, let go', 'rdm-hint'); }
+  function open() {
+    if (isOpen) return; isOpen = true; fab.setAttribute('aria-expanded', 'true'); radius();
+    S.forEach(function (s, i) { tune(s.p, .42, .68); s.want = 1; s.wait = RM ? 0 : i * .028; }); // staggered fan out from the centre
+    rot.t = 1; items.forEach(function (b) { b.classList.add('rdm-open'); b.tabIndex = 0; });
+    setLabel('Slide to an action', 'rdm-hint'); wake();
+  }
+  function close() {
+    if (!isOpen) return; isOpen = false; sticky = false; fab.setAttribute('aria-expanded', 'false');
+    S.forEach(function (s, i) { tune(s.p, .3, .95); s.want = 0; s.wait = RM ? 0 : (N - 1 - i) * .016; });
+    rot.t = 0; setHot(-1); dir.classList.remove('rdm-on');
+    items.forEach(function (b) { b.classList.remove('rdm-open'); b.tabIndex = -1; });
+    if (!busyPick) idleLabel(); wake();
+  }
+  function setHot(i) {
+    if (i === hot) return;
+    if (hot >= 0) { items[hot].classList.remove('rdm-hot'); S[hot].h.t = 0; }
+    hot = i;
+    if (i >= 0) { items[i].classList.add('rdm-hot'); S[i].h.t = 1; setLabel(ACT[i][0], 'rdm-name' + (i === 4 ? ' rdm-del' : '')); }
+    else if (isOpen) setLabel('Slide to an action', 'rdm-hint');
+    wake();
+  }
+  function pick(i) {
+    var b = items[i], inner = b.firstElementChild;
+    busyPick = true; close();
+    // the chosen action pops and fades in place while the rest fold back in
+    S[i].want = 1; S[i].p.x = Math.max(S[i].p.x, 1); S[i].p.v = 0; S[i].p.t = 1; S[i].wait = 0;
+    b.classList.add('rdm-hot');
+    var anim = null, fin = function () { if (anim) anim.cancel(); b.classList.remove('rdm-hot'); S[i].want = 0; S[i].p.t = 0; S[i].p.x = 0; S[i].p.v = 0; inner.style.transform = ''; inner.style.opacity = ''; wake(); };
+    if (RM || !inner.animate) T.set(fin, 260);
+    else (anim = inner.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.32)', opacity: 1, offset: .35 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'forwards' })).onfinish = fin;
+    setLabel(ACT[i][2], 'rdm-done');
+    T.clear(pickT); pickT = T.set(function () { busyPick = false; if (!isOpen) idleLabel(); }, 1300);
+  }
+  // which slice is the pointer in? the nearest item by angle, only past a small dead zone
+  function centre() { var r = fab.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+  function track(cx, cy) {
+    var c = centre(), dx = cx - c.x, dy = cy - c.y, d = Math.hypot(dx, dy);
+    if (d < 30) { setHot(-1); dir.classList.remove('rdm-on'); return; }
+    var a = Math.atan2(dy, dx) * 180 / Math.PI, best = -1, bd = 1e9;
+    dir.style.setProperty('--a', (a - rot.x * 45) + 'deg'); dir.classList.add('rdm-on');
+    for (var i = 0; i < N; i++) { var da = Math.abs(((a - ang[i]) % 360 + 540) % 360 - 180); if (da < bd) { bd = da; best = i; } }
+    setHot(bd <= SPREAD / (N - 1) / 2 + 14 ? best : -1);
+  }
+  x.on(fab, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopGhost(); lastUser = performance.now();
+    if (sticky) { close(); return; }
+    down = { id: e.pointerId, t: performance.now(), x: e.clientX, y: e.clientY, moved: false };
+    try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+    press.t = 1; open();
+  });
+  x.on(fab, 'pointermove', function (e) {
+    if (!down || down.id !== e.pointerId) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) down.moved = true;
+    track(e.clientX, e.clientY);
+  });
+  function release(e) {
+    if (!down || down.id !== e.pointerId) return;
+    var quick = !down.moved && performance.now() - down.t < 280; down = null; press.t = 0; wake();
+    if (hot >= 0) pick(hot);
+    else if (quick && e.type === 'pointerup') { sticky = true; setLabel('Tap an action', 'rdm-hint'); } // a plain tap leaves it open
+    else close();
+  }
+  x.on(fab, 'pointerup', release); x.on(fab, 'pointercancel', release);
+  items.forEach(function (b, i) {
+    x.on(b, 'click', function () { if (sticky) { lastUser = performance.now(); pick(i); } });
+    x.on(b, 'pointerenter', function () { if (sticky) setHot(i); });
+    x.on(b, 'pointerleave', function () { if (sticky && hot === i) setHot(-1); });
+    x.on(b, 'focus', function () { if (isOpen) setHot(i); });
+  });
+  x.on(fab, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lastUser = performance.now(); if (isOpen) close(); else { open(); sticky = true; setLabel('Tab to an action', 'rdm-hint'); } } });
+  x.on(root, 'keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { e.preventDefault(); e.stopPropagation(); close(); fab.focus({ preventScroll: true }); } // only the menu closes, not the details dialog
+    if (e.key === 'Enter' && sticky && hot >= 0 && e.target !== fab) { e.preventDefault(); pick(hot); }
+  });
+  x.on(root, 'pointerdown', function (e) { if (sticky && !e.target.closest('.rdm-it, .rdm-fab')) close(); });
+  // fixed-step springs, drawn every frame
+  var inF = false;
+  function frame(t) {
+    raf = 0; inF = true;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) {
+      for (var i = 0; i < N; i++) { var s = S[i]; if (s.wait > 0) s.wait -= STEP; else s.p.t = s.want; sstep(s.p, STEP); sstep(s.h, STEP); }
+      sstep(rot, STEP); sstep(press, STEP); acc -= STEP;
+    }
+    var settled = calm(rot) && calm(press);
+    for (var j = 0; j < N; j++) {
+      var q = S[j], p = q.p.x, a = ang[j] * Math.PI / 180, r = R * p, pc = Math.max(0, Math.min(1, p));
+      var sc = (.35 + .65 * Math.max(0, p)) * (1 + .16 * q.h.x);
+      items[j].style.transform = 'translate(' + (Math.cos(a) * r).toFixed(2) + 'px,' + (Math.sin(a) * r).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+      items[j].style.opacity = Math.min(1, pc * 2.2);
+      if (!calm(q.p) || !calm(q.h) || q.wait > 0) settled = false;
+    }
+    fab.style.transform = 'rotate(' + rot.x * 45 + 'deg) scale(' + (1 - .1 * press.x) + ')';
+    inF = false;
+    if (!settled && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function wake() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  /* idle: a ghost finger presses, slides to an action and lets go */
+  var gRun = null, gTurn = 0, gRaf = 0;
+  function scaleOf() { var o = root.getBoundingClientRect(); return { o: o, s: root.offsetWidth ? o.width / root.offsetWidth : 1 }; }
+  function fabLocal() { var r = fab.getBoundingClientRect(), k = scaleOf(); return { x: (r.left - k.o.left + r.width / 2) / k.s, y: (r.top - k.o.top + r.height / 2) / k.s }; }
+  function startGhost() {
+    radius();
+    var c = fabLocal(), k = [2, 0, 3, 4, 1][gTurn++ % 5], a = ang[k] * Math.PI / 180;
+    gRun = { t0: performance.now(), c: c, tx: c.x + Math.cos(a) * R, ty: c.y + Math.sin(a) * R, phase: 0 };
+    ghost.style.transform = 'translate(' + (c.x + 30) + 'px,' + (c.y + 40) + 'px)'; ghost.style.opacity = 1;
+    gRaf = requestAnimationFrame(gTick);
+  }
+  function stopGhost() { if (!gRun) return; gRun = null; cancelAnimationFrame(gRaf); ghost.style.opacity = 0; ghost.classList.remove('rdm-down'); if (isOpen && !sticky) { press.t = 0; close(); } }
+  function ez(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function gTick(now) {
+    var g = gRun; if (!g) return;
+    var t = now - g.t0, gx, gy;
+    if (t < 380) { var e = ez(t / 380); gx = g.c.x + 30 * (1 - e); gy = g.c.y + 40 * (1 - e); }
+    else if (t < 760) { gx = g.c.x; gy = g.c.y; if (g.phase === 0) { g.phase = 1; ghost.classList.add('rdm-down'); press.t = 1; open(); } }
+    else if (t < 1180) {
+      var f = ez((t - 760) / 420), k = scaleOf(); gx = g.c.x + (g.tx - g.c.x) * f; gy = g.c.y + (g.ty - g.c.y) * f;
+      track(k.o.left + gx * k.s, k.o.top + gy * k.s); // the tile's rect is read every tick, so a page scroll mid gesture still picks the right slice
+    }
+    else { gx = g.tx; gy = g.ty; if (g.phase === 1 && t > 1500) { g.phase = 2; ghost.classList.remove('rdm-down'); press.t = 0; wake(); if (hot >= 0) pick(hot); else close(); } }
+    ghost.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+    if (t > 1900) { ghost.style.opacity = 0; gRun = null; return; }
+    gRaf = requestAnimationFrame(gTick);
+  }
+  x.timer(function () {
+    if (!vis || RM || document.hidden || down || isOpen || gRun || busyPick || !root.clientWidth || performance.now() - lastUser < 6000) return;
+    startGhost();
+  }, 3400);
+  n28Vis(st, x, function (v) { vis = v; if (!v) { stopGhost(); cancelAnimationFrame(raf); raf = 0; } else wake(); });
+  x.offs.push(function () { vis = false; gRun = null; T.all(); cancelAnimationFrame(raf); cancelAnimationFrame(gRaf); });
+  radius(); wake();
+};
+CODE['radial-menu'] = [
+  '<div class="ring">',
+  '  <button class="item" aria-label="Copy">...</button>  <!-- five items -->',
+  '  <button class="fab" aria-label="Actions" aria-expanded="false">+</button>',
+  '</div>',
+  '',
+  '.ring { position: absolute; left: 50%; top: 70%; }',
+  '.fab { touch-action: none; }   /* the press and slide is one gesture */',
+  '',
+  'const N = items.length, SPREAD = 160, R = 86;',
+  'const ang = items.map((_, i) => -90 - SPREAD / 2 + i * SPREAD / (N - 1));  // an arc above the button, in degrees',
+  'fab.addEventListener("pointerdown", e => {',
+  '  fab.setPointerCapture(e.pointerId);',
+  '  items.forEach((it, i) => {                    // fan out with a stagger, on a spring',
+  '    const a = ang[i] * Math.PI / 180;',
+  '    it.animate([{ transform: "translate(0,0) scale(.35)", opacity: 0 },',
+  '                { transform: `translate(${Math.cos(a) * R}px, ${Math.sin(a) * R}px) scale(1)`, opacity: 1 }],',
+  '      { duration: 420, delay: i * 28, easing: "cubic-bezier(.34, 1.4, .64, 1)", fill: "forwards" });',
+  '  });',
+  '});',
+  'let hot = -1;',
+  'fab.addEventListener("pointermove", e => {      // which slice? the nearest item by angle, past a 30 px dead zone',
+  '  const r = fab.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);',
+  '  if (Math.hypot(dx, dy) < 30) return setHot(-1);',
+  '  const a = Math.atan2(dy, dx) * 180 / Math.PI;',
+  '  let best = 0, bd = 1e9;',
+  '  ang.forEach((g, i) => { const d = Math.abs(((a - g) % 360 + 540) % 360 - 180); if (d < bd) { bd = d; best = i; } });',
+  '  setHot(bd <= SPREAD / (N - 1) / 2 + 14 ? best : -1);',
+  '});',
+  'fab.addEventListener("pointerup", () => { if (hot >= 0) run(items[hot]); close(); });  // release picks',
+  '// a quick tap leaves it open for a second tap; Esc closes it'
+].join('\n');
+
+/* ---------- fly to cart arc: a copy of the product arcs into the cart, which bumps and counts up ---------- */
+demos['fly-to-cart-arc'] = function (st, x) {
+  var ADD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="ftc-p" d="M8 3v10M3 8h10"/><path class="ftc-c" d="M3.5 8.5l3 3 6-7"/></svg>';
+  function item(t, name, price) { return '<div class="ftc-item"><div class="ftc-thumb ftc-' + t + '"><i></i></div><div class="ftc-meta"><span>' + name + '</span><em>' + price + '</em></div><button class="ftc-add" type="button" aria-label="Add ' + name + '">' + ADD + '</button></div>'; }
+  st.innerHTML = '<div class="ftc"><div class="ftc-bar"><span class="ftc-title">Shop</span>' +
+    '<button class="ftc-cart" type="button" aria-label="Cart, 0 items. Tap to empty."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="ftc-badge" aria-hidden="true"><b>0</b></span></button></div>' +
+    '<div class="ftc-grid">' + item('t1', 'Orb lamp', '349 kr') + item('t2', 'Mug', '129 kr') + item('t3', 'Speaker', '590 kr') + '</div>' +
+    '<div class="ftc-hint">Tap + to add. Tap the cart to empty it</div><div class="ftc-ghost" aria-hidden="true"></div></div>';
+  var root = st.firstChild, cart = $('.ftc-cart', root), badge = $('.ftc-badge', root), ghost = $('.ftc-ghost', root), T = iosLater();
+  var adds = [].slice.call(root.querySelectorAll('.ftc-add'));
+  var count = 0, flights = [], raf = 0, last = 0, acc = 0, STEP = 1 / 240, vis = true, lastUser = -1e9;
+  // Apple style spring from (response, damping ratio): k = (2 pi / response)^2, c = 4 pi zeta / response, mass 1
+  function spring(resp, zeta) { var w = 2 * Math.PI / resp; return { k: w * w, c: 2 * zeta * w, x: 0, v: 0, t: 0 }; }
+  var bump = spring(.32, .42), tilt = spring(.36, .35), pop = spring(.34, .62);
+  function sstep(s, dt) { var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; }
+  function settled(s) { return Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-2; }
+  function rel(n) { var r = n.getBoundingClientRect(), o = root.getBoundingClientRect(), k = root.offsetWidth ? o.width / root.offsetWidth : 1; return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; }
+  // the Bezier parameter runs near linear (a real throw is a parabola at even time steps), with a soft start and a slight speed-up into the cart
+  function ease(t) { return .55 * t + .45 * t * t * (3 - 2 * t); }
+  // the copy swells a touch as it leaves, then shrinks steadily toward the cart
+  function flyScale(t) { return t < .12 ? 1 + .06 * Math.sin(t / .12 * Math.PI / 2) : 1.06 - .86 * Math.pow((t - .12) / .88, 1.15); }
+  function add(btn) {
+    var thumb = $('.ftc-thumb', btn.closest('.ftc-item'));
+    btn.classList.add('ftc-done'); T.clear(btn._t); btn._t = T.set(function () { btn.classList.remove('ftc-done'); }, 1100);
+    if (RM) { setCount(count + 1, true); return; }
+    thumb.classList.add('ftc-squash'); // anticipation: the product dips before it leaves
+    T.set(function () {
+      thumb.classList.remove('ftc-squash');
+      var a = rel(thumb), b = rel(cart), clone = thumb.cloneNode(true);
+      clone.classList.add('ftc-fly'); clone.style.width = a.w + 'px'; clone.style.height = a.h + 'px';
+      root.appendChild(clone);
+      var p0 = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, p1 = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+      var c = { x: p0.x + (p1.x - p0.x) * .35, y: Math.min(p0.y, p1.y) - Math.max(46, (p0.y - p1.y) * .45 + 40) };
+      var dist = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+      // keep the whole flying copy (tilt included) at least 12 px inside the tile at the top of its arc
+      for (var it = 0; it < 10; it++) {
+        var top = 1e9;
+        for (var k = 0; k <= 40; k++) { var tt = k / 40, uu = ease(tt), mm = 1 - uu, yy = mm * mm * p0.y + 2 * mm * uu * c.y + uu * uu * p1.y; top = Math.min(top, yy - a.h * flyScale(tt) / 2); }
+        if (top >= 12) break;
+        c.y += (12 - top) * 1.8;
+      }
+      flights.push({ el: clone, p0: p0, c: c, p1: p1, w: a.w, h: a.h, t: 0, dur: Math.min(.72, Math.max(.5, .38 + dist / 900)) });
+      wake();
+    }, 90);
+  }
+  function land() {
+    bump.v += 7.5; tilt.v += 260; // an impulse: the cart is hit, it swells and rocks
+    var ring = document.createElement('span'), b = rel(cart); ring.className = 'ftc-ring';
+    ring.style.left = b.x + 'px'; ring.style.top = b.y + 'px'; root.appendChild(ring);
+    ring.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.45)' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = function () { ring.remove(); };
+    setCount(count + 1, true);
+  }
+  function setCount(n, up) {
+    var was = count; count = n;
+    cart.setAttribute('aria-label', 'Cart, ' + n + ' item' + (n === 1 ? '' : 's') + '. Tap to empty.');
+    pop.t = n > 0 ? 1 : 0; if (was === 0 && n > 0) pop.v += 2;
+    var old = badge.lastElementChild;
+    if (n === 0) { wake(); return; } // shrinks out with the old number still showing
+    var nb = document.createElement('b'); nb.textContent = n; badge.appendChild(nb);
+    if (RM || was === 0) { old.remove(); wake(); return; }
+    old.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + (up ? -100 : 100) + '%)', opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards' }).onfinish = function () { old.remove(); };
+    nb.animate([{ transform: 'translateY(' + (up ? 100 : -100) + '%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.3, .7, .2, 1)' });
+    wake();
+  }
+  var inF = false;
+  function frame(t) {
+    raf = 0; inF = true;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) { sstep(bump, STEP); sstep(tilt, STEP); sstep(pop, STEP); acc -= STEP; }
+    for (var i = flights.length - 1; i >= 0; i--) {
+      var f = flights[i]; f.t = Math.min(1, f.t + dt / f.dur);
+      var u = ease(f.t), m = 1 - u;
+      var fx = m * m * f.p0.x + 2 * m * u * f.c.x + u * u * f.p1.x, fy = m * m * f.p0.y + 2 * m * u * f.c.y + u * u * f.p1.y;
+      f.el.style.transform = 'translate(' + (fx - f.w / 2) + 'px,' + (fy - f.h / 2) + 'px) rotate(' + (-14 * Math.sin(f.t * Math.PI)) + 'deg) scale(' + flyScale(f.t) + ')';
+      f.el.style.opacity = f.t > .86 ? 1 - (f.t - .86) / .14 * .7 : 1;
+      if (f.t >= 1) { f.el.remove(); flights.splice(i, 1); land(); }
+    }
+    cart.style.transform = 'scale(' + (1 + bump.x * .06) + ') rotate(' + tilt.x * .05 + 'deg)';
+    badge.style.transform = 'scale(' + Math.max(0, pop.x) + ')';
+    inF = false;
+    if (flights.length || !settled(bump) || !settled(tilt) || !settled(pop)) { if (vis) raf = requestAnimationFrame(frame); }
+    else { last = 0; acc = 0; if (count === 0) { while (badge.children.length > 1) badge.firstElementChild.remove(); badge.lastElementChild.textContent = '0'; } }
+  }
+  function wake() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  adds.forEach(function (b) { x.on(b, 'click', function (e) { if (e.isTrusted) lastUser = performance.now(); add(b); }); });
+  x.on(cart, 'click', function (e) {
+    if (e.isTrusted) lastUser = performance.now();
+    if (!count) { tilt.v += 180; wake(); return; } // nothing to empty: a small shake
+    tilt.v -= 200; setCount(0, false);
+  });
+  /* idle: a ghost finger adds a few items, then empties the cart */
+  var turn = 0;
+  function tap(n, fn) {
+    var r = rel(n), gx = r.x + r.w / 2, gy = r.y + r.h / 2;
+    ghost.style.transition = 'none'; ghost.style.transform = 'translate(' + (gx + 24) + 'px,' + (gy + 36) + 'px)'; void ghost.offsetWidth;
+    ghost.style.transition = RM ? 'opacity .25s ease' : 'opacity .25s ease, transform .42s cubic-bezier(.3, .8, .3, 1)'; // reduced motion: the dot appears at the button, it does not slide
+    ghost.style.opacity = 1; ghost.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+    T.set(function () { ghost.classList.add('ftc-down'); n.classList.add('ftc-press'); }, 460);
+    T.set(function () { ghost.classList.remove('ftc-down'); n.classList.remove('ftc-press'); fn(); }, 570);
+    T.set(function () { ghost.style.opacity = 0; }, 950);
+  }
+  x.timer(function () {
+    if (!vis || document.hidden || flights.length || !root.clientWidth || performance.now() - lastUser < 6000) return;
+    if (count >= 3) { tap(cart, function () { tilt.v -= 200; setCount(0, false); }); return; }
+    var b = adds[turn++ % adds.length]; tap(b, function () { add(b); });
+  }, 2600);
+  n28Vis(st, x, function (v) { vis = v; if (v) wake(); else { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['fly-to-cart-arc'] = [
+  '// measure both boxes, clone the product, fly the clone on a quadratic Bezier into the cart',
+  'function addToCart(thumb) {',
+  '  const a = thumb.getBoundingClientRect(), b = cart.getBoundingClientRect();',
+  '  const clone = thumb.cloneNode(true);',
+  '  Object.assign(clone.style, { position: "fixed", left: 0, top: 0, width: a.width + "px", height: a.height + "px", pointerEvents: "none", zIndex: 9 });',
+  '  document.body.append(clone);',
+  '  const p0 = { x: a.left + a.width / 2, y: a.top + a.height / 2 }, p1 = { x: b.left + b.width / 2, y: b.top + b.height / 2 };',
+  '  const c = { x: p0.x + (p1.x - p0.x) * .35, y: Math.min(p0.y, p1.y) - 60 };   // control point: the top of the arc',
+  '  const ease = t => .55 * t + .45 * t * t * (3 - 2 * t);                       // near linear, a soft start',
+  '  const scale = t => t < .12 ? 1 + .06 * Math.sin(t / .12 * Math.PI / 2) : 1.06 - .86 * Math.pow((t - .12) / .88, 1.15);',
+  '  const dur = Math.min(720, Math.max(500, 380 + Math.hypot(p1.x - p0.x, p1.y - p0.y) / .9));',
+  '  const t0 = performance.now();',
+  '  requestAnimationFrame(function fly(now) {',
+  '    const t = Math.min(1, (now - t0) / dur), u = ease(t), m = 1 - u;',
+  '    const x = m * m * p0.x + 2 * m * u * c.x + u * u * p1.x, y = m * m * p0.y + 2 * m * u * c.y + u * u * p1.y;',
+  '    clone.style.transform = `translate(${x - a.width / 2}px, ${y - a.height / 2}px) rotate(${-14 * Math.sin(t * Math.PI)}deg) scale(${scale(t)})`;',
+  '    if (t < 1) return requestAnimationFrame(fly);',
+  '    clone.remove();',
+  '    cart.animate([{ transform: "scale(1)" }, { transform: "scale(1.18) rotate(8deg)" }, { transform: "scale(1)" }],',
+  '      { duration: 450, easing: "cubic-bezier(.34, 1.56, .64, 1)" });   // the cart bumps',
+  '    badge.textContent = ++count;                                       // and counts up',
+  '  });',
+  '}'
+].join('\n');
+
+/* ---------- fog wipe: a fogged pane clears where you drag, then the fog creeps back in from the edges ---------- */
+demos['fog-wipe'] = function (st, x) {
+  st.innerHTML = '<div class="fgw"><canvas class="fgw-scene" aria-hidden="true"></canvas><canvas class="fgw-fog" role="img" aria-label="Fogged window. Drag to wipe it clear."></canvas>' +
+    '<canvas class="fgw-drops" aria-hidden="true"></canvas><div class="fgw-frame" aria-hidden="true"></div><div class="fgw-hint">Drag to wipe the glass</div><div class="fgw-ghost" aria-hidden="true"></div></div>';
+  var root = st.firstChild, cScene = $('.fgw-scene', root), cFog = $('.fgw-fog', root), cDrop = $('.fgw-drops', root);
+  var gS = cScene.getContext('2d'), gF = cFog.getContext('2d'), gD = cDrop.getContext('2d');
+  var hint = $('.fgw-hint', root), ghost = $('.fgw-ghost', root), T = iosLater();
+  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Drag sideways to wipe the glass';
+  var W = 0, H = 0, DPR = 1, CELL = 2.5, cols = 0, rows = 0, grid = null, rate = null, mask = null, mctx = null, mimg = null, fogFull = null;
+  var drops = [], dirty = true, vis = true, raf = 0, last = 0, acc = 0, STEP = 1 / 120;
+  var HOLD = 2.5, FADE = 9; // a wiped spot stays clear for a moment, then fog creeps back in from the edges over several seconds
+  var RESID = .9; // a wiped spot never gets fully clean: a thin film stays
+  var cStreak = document.createElement('canvas'), gT = cStreak.getContext('2d'), streakDirty = false, strokeLanes = null;
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; } // seeded: the same scene on every resize
+  function drawScene() {
+    seed = 7;
+    var g = gS; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#16245a'); sky.addColorStop(.5, '#4a2f78'); sky.addColorStop(.8, '#8a3f6a'); sky.addColorStop(1, '#b85a52');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    var mg = g.createRadialGradient(W * .78, H * .22, 2, W * .78, H * .22, 34); // moon
+    mg.addColorStop(0, '#fff6dc'); mg.addColorStop(.32, '#ffe9b0'); mg.addColorStop(.36, '#ffe9b055'); mg.addColorStop(1, '#ffe9b000');
+    g.fillStyle = mg; g.beginPath(); g.arc(W * .78, H * .22, 34, 0, 7); g.fill();
+    for (var i = 0; i < 46; i++) { // bokeh lights far away
+      var bx = rnd() * W, by = H * (.3 + rnd() * .42), r = 4 + rnd() * 12, hue = rnd() < .6 ? [255, 170 + rnd() * 60, 90] : [90, 200, 255], hc = hue.map(Math.round);
+      var b = g.createRadialGradient(bx, by, 0, bx, by, r);
+      b.addColorStop(0, 'rgba(' + hc + ',' + (.5 + rnd() * .4) + ')'); b.addColorStop(.8, 'rgba(' + hc + ',.12)'); b.addColorStop(1, 'rgba(' + hc + ',0)');
+      g.fillStyle = b; g.beginPath(); g.arc(bx, by, r, 0, 7); g.fill();
+    }
+    var x0 = -10; // skyline with lit windows
+    while (x0 < W + 10) {
+      var bw = 22 + rnd() * 36, bh = H * (.22 + rnd() * .38), top = H - bh;
+      g.fillStyle = '#141628'; g.fillRect(x0, top, bw, bh);
+      for (var wy = top + 6; wy < H - 4; wy += 7) for (var wx = x0 + 4; wx < x0 + bw - 4; wx += 6) {
+        var r2 = rnd(); if (r2 < .55) { g.fillStyle = r2 < .06 ? '#9fd8ff' : 'rgba(255,' + (190 + (r2 * 150 | 0)) + ',120,' + (.6 + r2 * .8) + ')'; g.fillRect(wx, wy, 3, 3.5); }
+      }
+      x0 += bw + 2 + rnd() * 6;
+    }
+  }
+  // fog = the scene blurred hard (two downscales), washed with cool white, plus grain
+  function buildFog() {
+    var w = W * DPR, h = H * DPR;
+    fogFull = document.createElement('canvas'); fogFull.width = w; fogFull.height = h;
+    var f = fogFull.getContext('2d'), s1 = document.createElement('canvas'), s2 = document.createElement('canvas');
+    s1.width = Math.max(1, w / 10 | 0); s1.height = Math.max(1, h / 10 | 0); s2.width = Math.max(1, w / 26 | 0); s2.height = Math.max(1, h / 26 | 0);
+    var a = s1.getContext('2d'), b = s2.getContext('2d');
+    a.imageSmoothingQuality = b.imageSmoothingQuality = f.imageSmoothingQuality = 'high';
+    a.drawImage(cScene, 0, 0, s1.width, s1.height); b.drawImage(s1, 0, 0, s2.width, s2.height); a.drawImage(s2, 0, 0, s1.width, s1.height);
+    f.drawImage(s1, 0, 0, w, h);
+    var wash = f.createLinearGradient(0, 0, 0, h);
+    wash.addColorStop(0, 'rgba(186,196,214,.50)'); wash.addColorStop(1, 'rgba(206,214,228,.66)');
+    f.fillStyle = wash; f.fillRect(0, 0, w, h);
+    var id = f.getImageData(0, 0, w, h), d = id.data;
+    for (var i = 0; i < d.length; i += 4) { var n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    f.putImageData(id, 0, 0);
+  }
+  // smooth value noise gives each fog cell its own regrow speed, so it comes back in patches
+  function buildGrid() {
+    cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
+    grid = new Float32Array(cols * rows); rate = new Float32Array(cols * rows);
+    var NX = 9, NY = 7, n = []; for (var i = 0; i < NX * NY; i++) n.push(Math.random());
+    for (var y = 0; y < rows; y++) for (var gx = 0; gx < cols; gx++) {
+      var fx = gx / cols * (NX - 1), fy = y / rows * (NY - 1), ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy;
+      tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+      var v = (n[iy * NX + ix] * (1 - tx) + n[iy * NX + ix + 1] * tx) * (1 - ty) + (n[(iy + 1) * NX + ix] * (1 - tx) + n[(iy + 1) * NX + ix + 1] * tx) * ty;
+      rate[y * cols + gx] = .6 + v * .8;
+    }
+    mask = document.createElement('canvas'); mask.width = cols; mask.height = rows; mctx = mask.getContext('2d'); mimg = mctx.createImageData(cols, rows);
+  }
+  function resize() {
+    var w = root.clientWidth, h = root.clientHeight; if (!w || !h || (w === W && h === H)) return;
+    W = w; H = h; DPR = Math.min(2, window.devicePixelRatio || 1);
+    CELL = Math.max(2.5, W / 150); // a coarser grid in the big dialog keeps the step cheap
+    BR = Math.max(20, Math.min(34, W * .056)); // the fingertip grows a little with the pane, 20 px in a 360 px tile
+    [cScene, cFog, cDrop, cStreak].forEach(function (c) { c.width = W * DPR; c.height = H * DPR; });
+    drawScene(); buildFog(); buildGrid(); drops = []; dirty = true; render(); wake();
+  }
+  // clear a soft disc in the grid: a peaked value, high in the middle and 0 at the rim, so the rim fogs over first.
+  // Values above 1 mean "hold clear a little longer".
+  function stamp(sx, sy, R, inner, val) {
+    var x0 = Math.max(0, (sx - R) / CELL | 0), x1 = Math.min(cols - 1, Math.ceil((sx + R) / CELL)), y0 = Math.max(0, (sy - R) / CELL | 0), y1 = Math.min(rows - 1, Math.ceil((sy + R) / CELL));
+    for (var j = y0; j <= y1; j++) for (var i = x0; i <= x1; i++) {
+      var dx = i * CELL - sx, dy = j * CELL - sy, d = Math.sqrt(dx * dx + dy * dy); if (d >= R) continue;
+      var t = d <= inner ? 1 : (d - inner) / (R - inner); t = 1 - Math.pow(t, 2.2);
+      var v = t * val, k = j * cols + i; if (v > grid[k]) grid[k] = v;
+    }
+    dirty = true;
+  }
+  function fogAt(px, py) { var i = Math.min(cols - 1, Math.max(0, Math.round(px / CELL))), j = Math.min(rows - 1, Math.max(0, Math.round(py / CELL))); return grid[j * cols + i]; }
+  var BR = 20, BI = 2, sinceDrop = 0;
+  function wipe(ax, ay, bx, by) {
+    if (!grid) return;
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), n = Math.max(1, Math.ceil(L / 2.5));
+    for (var s = 1; s <= n; s++) stamp(ax + dx * s / n, ay + dy * s / n, BR, BI, 1 + HOLD / FADE);
+    streaks(ax, ay, bx, by, dx, dy, L);
+    sinceDrop += L;
+    if (sinceDrop > 140 && drops.length < 5) { // the finger pushes water aside: now and then a bead forms at the lower rim of the stroke
+      sinceDrop = 0;
+      var nx = -dy / (L || 1), ny = dx / (L || 1); if (ny < 0) { nx = -nx; ny = -ny; }
+      drops.push({ x: bx + nx * (BR - 3) + (Math.random() - .5) * 6, y: by + ny * (BR - 2), r: 1.6 + Math.random() * 1.2, grow: 1.6 + Math.random() * 1.6, v: 0, hang: .35 + Math.random() * .9, stick: 0, life: 0, a: 0, ph: Math.random() * 6 });
+    }
+    wake();
+  }
+  // thin fog-coloured ridges along the stroke, like the skin lines of a finger on wet glass
+  function streaks(ax, ay, bx, by, dx, dy, L) {
+    if (L < .5) return;
+    if (!strokeLanes) { strokeLanes = []; for (var i = 0; i < 7; i++) strokeLanes.push({ o: (Math.random() * 2 - 1) * (BR - 5), w: .5 + Math.random() * .9, a: .07 + Math.random() * .12 }); }
+    var nx = -dy / L, ny = dx / L;
+    gT.setTransform(DPR, 0, 0, DPR, 0, 0); gT.lineCap = 'round';
+    for (var k = 0; k < strokeLanes.length; k++) {
+      var q = strokeLanes[k]; gT.strokeStyle = 'rgba(0,0,0,' + q.a + ')'; gT.lineWidth = q.w;
+      gT.beginPath(); gT.moveTo(ax + nx * q.o, ay + ny * q.o); gT.lineTo(bx + nx * q.o, by + ny * q.o); gT.stroke();
+    }
+    streakDirty = true;
+  }
+  // one blur-like pass: a cell can only be as clear as its neighbours allow, so fog bleeds in from the stroke edges
+  var tmp = null;
+  function diffuse(a) {
+    if (!tmp || tmp.length !== grid.length) tmp = new Float32Array(grid.length);
+    tmp.set(grid);
+    for (var y = 1; y < rows - 1; y++) for (var gx = 1, k = y * cols + 1; gx < cols - 1; gx++, k++) {
+      var v = tmp[k]; if (v <= 0) continue;
+      var m = (tmp[k - 1] + tmp[k + 1] + tmp[k - cols] + tmp[k + cols]) * .25;
+      if (m < v) grid[k] = v + (m - v) * a;
+    }
+    for (var c = 0; c < cols; c++) { grid[c] = 0; grid[(rows - 1) * cols + c] = 0; }
+    for (var r = 0; r < rows; r++) { grid[r * cols] = 0; grid[r * cols + cols - 1] = 0; }
+  }
+  // fixed-step simulation: the same result at 60, 120 or 144 Hz
+  function step(dt) {
+    var any = false, f = dt / FADE;
+    for (var k = 0; k < grid.length; k++) { var v = grid[k]; if (v > 0) { v -= f * rate[k]; grid[k] = v > 0 ? v : 0; any = true; } }
+    if (any) { diffuse(1.6 * dt); dirty = true; }
+    else if (streakDirty) { gT.setTransform(1, 0, 0, 1, 0, 0); gT.clearRect(0, 0, cStreak.width, cStreak.height); streakDirty = false; }
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var d = drops[i]; d.life += dt; d.a = Math.min(1, d.a + dt * 6);
+      if (d.hang > 0) { d.hang -= dt; d.r = Math.min(d.grow + 1.6, d.r + dt * 1.6); continue; }
+      if (d.r < 2.6) { d.a -= dt * .5; if (d.a <= 0 || fogAt(d.x, d.y) <= 0) drops.splice(i, 1); continue; } // small beads stay put and fog over
+      if (d.stick > 0) { d.stick -= dt; d.v *= Math.pow(.02, dt); }
+      else {
+        d.v += (520 * Math.min(1, (d.r - 2.4) / 1.6) - d.v * 5.5) * dt; // heavier beads beat the glass friction; linear drag, about 95 px/s at most
+        if (Math.random() < dt * 1.4) d.stick = .08 + Math.random() * .3; // stick-slip on the glass
+      }
+      var dy = d.v * dt; d.y += dy; d.x += Math.sin(d.y * .09 + d.ph) * dy * .12;
+      d.r -= dy * .006; // leaves water behind as it runs
+      stamp(d.x, d.y - d.r * .4, d.r * .7 + 1, d.r * .3, .62);
+      if (d.y - d.r > H || d.r < 1.4) drops.splice(i, 1);
+    }
+    if (drops.length) dirty = true;
+    return any || drops.length > 0;
+  }
+  var sComp = null;
+  function streakCanvas() { // fog texture only along the ridge lines; drawn under the holed fog, so it fills cleared spots only
+    if (!sComp || sComp.width !== cStreak.width || sComp.height !== cStreak.height) { sComp = document.createElement('canvas'); sComp.width = cStreak.width; sComp.height = cStreak.height; }
+    var c = sComp.getContext('2d'); c.globalCompositeOperation = 'copy'; c.drawImage(cStreak, 0, 0);
+    c.globalCompositeOperation = 'source-in'; c.drawImage(fogFull, 0, 0); c.globalCompositeOperation = 'source-over';
+    return sComp;
+  }
+  function render() {
+    if (!mimg) return;
+    var d = mimg.data;
+    for (var k = 0, p = 3; k < grid.length; k++, p += 4) { var v = grid[k]; v = v > 1 ? 1 : v; v = 1 - Math.pow(1 - v, 1.5); d[p] = 255 * RESID * v; }
+    mctx.putImageData(mimg, 0, 0);
+    gF.setTransform(1, 0, 0, 1, 0, 0); gF.globalCompositeOperation = 'copy'; gF.drawImage(fogFull, 0, 0);
+    gF.globalCompositeOperation = 'destination-out'; gF.imageSmoothingEnabled = true; gF.imageSmoothingQuality = 'high';
+    gF.drawImage(mask, 0, 0, cols, rows, -CELL * DPR / 2, -CELL * DPR / 2, cols * CELL * DPR, rows * CELL * DPR);
+    if (streakDirty) { gF.globalCompositeOperation = 'destination-over'; gF.drawImage(streakCanvas(), 0, 0); } // ridges vanish into the fog as it returns
+    gF.globalCompositeOperation = 'source-over';
+    // drops: each one is a little lens that shows the scene upside down, with a dark rim and a highlight
+    gD.setTransform(1, 0, 0, 1, 0, 0); gD.clearRect(0, 0, cDrop.width, cDrop.height); gD.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (var i = 0; i < drops.length; i++) {
+      var q = drops[i], r = Math.max(1, q.r), ry = r * (q.hang > 0 || q.v < 5 ? 1 : 1 + Math.min(.35, q.v / 260));
+      gD.save(); gD.globalAlpha = q.a; gD.beginPath(); gD.ellipse(q.x, q.y, r, ry, 0, 0, 7); gD.clip();
+      gD.translate(q.x, q.y); gD.scale(1, -1);
+      gD.drawImage(cScene, (q.x - r * 5) * DPR, (q.y - r * 5) * DPR, r * 10 * DPR, r * 10 * DPR, -r, -ry, r * 2, ry * 2);
+      gD.restore();
+      gD.globalAlpha = q.a;
+      var rim = gD.createRadialGradient(q.x - r * .3, q.y - ry * .35, r * .2, q.x, q.y, Math.max(r, ry));
+      rim.addColorStop(0, 'rgba(255,255,255,0)'); rim.addColorStop(.75, 'rgba(0,0,10,.08)'); rim.addColorStop(1, 'rgba(0,0,12,.55)');
+      gD.fillStyle = rim; gD.beginPath(); gD.ellipse(q.x, q.y, r, ry, 0, 0, 7); gD.fill();
+      gD.fillStyle = 'rgba(255,255,255,.85)'; gD.beginPath(); gD.arc(q.x - r * .35, q.y - ry * .4, Math.max(.5, r * .22), 0, 7); gD.fill();
+      gD.globalAlpha = 1;
+    }
+    dirty = false;
+  }
+  var inF = false, down = null, lastUser = -1e9, ghostRun = null;
+  function frame(t) {
+    raf = 0; inF = true;
+    var dt = last ? Math.min(.1, (t - last) / 1000) : STEP; last = t; acc += dt;
+    if (ghostRun) ghostTick(dt);
+    var busy = false;
+    while (acc >= STEP) { busy = step(STEP) || busy; acc -= STEP; }
+    if (dirty) render();
+    inF = false;
+    if ((busy || ghostRun || down) && vis) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function wake() { if (!raf && !inF && vis && W) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
+  function local(e) { var r = cFog.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  x.on(cFog, 'pointerdown', function (e) {
+    if (e.button !== 0 || !W) return;
+    var p = local(e); lastUser = performance.now();
+    down = { id: e.pointerId, x: p.x, y: p.y, sx: p.x, sy: p.y, armed: e.pointerType !== 'touch' };
+    if (down.armed) begin(e);
+  });
+  function begin(e) {
+    stopGhost(); strokeLanes = null; down.armed = true;
+    try { cFog.setPointerCapture(e.pointerId); } catch (err) {}
+    hint.classList.add('fgw-gone'); wipe(down.x, down.y, down.x, down.y);
+  }
+  x.on(cFog, 'pointermove', function (e) {
+    if (!down || down.id !== e.pointerId) return;
+    if (!down.armed) { // touch: wipe only once the finger clearly moves sideways; vertical swipes scroll the page (touch-action: pan-y)
+      var q = local(e), mx = q.x - down.sx, my = q.y - down.sy;
+      if (mx * mx + my * my < 64) return;
+      if (Math.abs(mx) < Math.abs(my)) { down = null; return; }
+      begin(e);
+    }
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
+    evs.forEach(function (ev) { var p = local(ev); wipe(down.x, down.y, p.x, p.y); down.x = p.x; down.y = p.y; });
+    lastUser = performance.now();
+  });
+  function up(e) { if (down && down.id === e.pointerId) { down = null; strokeLanes = null; lastUser = performance.now(); } }
+  x.on(cFog, 'pointerup', up); x.on(cFog, 'pointercancel', up);
+  /* idle: a ghost finger draws a smiley in the steam */
+  function smiley() {
+    var cx = W * .5, cy = H * .46, s = Math.min(W, H) * .3, paths = [], i, a, face = [], sm = [];
+    for (i = 0; i <= 44; i++) { a = -Math.PI / 2 + i / 40 * Math.PI * 2; face.push([cx + Math.cos(a) * s, cy + Math.sin(a) * s]); }
+    paths.push(face);
+    paths.push([[cx - s * .36, cy - s * .3], [cx - s * .34, cy - s * .16]]);
+    paths.push([[cx + s * .34, cy - s * .3], [cx + s * .36, cy - s * .16]]);
+    for (i = 0; i <= 16; i++) { a = Math.PI * (.2 + .6 * i / 16); sm.push([cx + Math.cos(a) * s * .55, cy + Math.sin(a) * s * .5 + s * .02]); }
+    paths.push(sm);
+    return paths;
+  }
+  function startGhost() {
+    strokeLanes = null;
+    var segs = [], prev = [W * .5 + 70, H + 20];
+    smiley().forEach(function (p) { segs.push({ a: prev, b: p[0], wipe: false }); for (var i = 1; i < p.length; i++) segs.push({ a: p[i - 1], b: p[i], wipe: true }); prev = p[p.length - 1]; });
+    segs.push({ a: prev, b: [W + 20, H * .8], wipe: false });
+    ghostRun = { segs: segs, i: 0, t: 0 }; ghost.style.opacity = 1; hint.classList.add('fgw-gone'); wake();
+  }
+  function stopGhost() { if (ghostRun) { ghostRun = null; ghost.style.opacity = 0; } }
+  function ghostTick(dt) {
+    var g = ghostRun, budget = dt;
+    while (g && budget > 0 && g.i < g.segs.length) {
+      var s = g.segs[g.i], dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, sp = s.wipe ? 300 : 520;
+      var use = Math.min(budget, (1 - g.t) * L / sp), t0 = g.t;
+      g.t += use * sp / L; budget -= use;
+      var x0 = s.a[0] + dx * t0, y0 = s.a[1] + dy * t0, x1 = s.a[0] + dx * Math.min(1, g.t), y1 = s.a[1] + dy * Math.min(1, g.t);
+      if (s.wipe) wipe(x0, y0, x1, y1);
+      ghost.style.transform = 'translate(' + x1 + 'px,' + y1 + 'px) scale(' + (s.wipe ? .82 : 1) + ')';
+      if (g.t >= 1 - 1e-6) { g.i++; g.t = 0; }
+    }
+    if (g && g.i >= g.segs.length) { stopGhost(); T.set(function () { if (!down && !ghostRun && performance.now() - lastUser > 4000) hint.classList.remove('fgw-gone'); }, 2500); }
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(resize); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (v) { vis = v; if (v) { resize(); dirty = true; render(); wake(); } else { cancelAnimationFrame(raf); raf = 0; last = 0; } });
+  x.offs.push(function () { vis = false; ghostRun = null; T.all(); cancelAnimationFrame(raf); raf = 0; });
+  resize();
+  x.timer(function () {
+    if (!vis || down || ghostRun || document.hidden || !grid) return;
+    if (performance.now() - lastUser < 10000) return; // let the pane sit calm and fogged for a while after a wipe
+    var clear = 0; for (var k = 0; k < grid.length; k += 7) if (grid[k] > .02) clear++;
+    if (clear > grid.length / 7 * .04) return; // wait until the glass has fogged back up
+    if (RM) { stamp(W * .5, H * .45, 40, 26, 1 + HOLD / FADE); wake(); return; } // still show the idea without motion: a calm patch that fades back
+    startGhost();
+  }, 1500);
+};
+CODE['fog-wipe'] = [
+  '<div class="pane"><canvas class="scene"></canvas><canvas class="fog"></canvas></div>',
+  '.pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; }',
+  '.fog { touch-action: pan-y; }   /* only sideways drags wipe on touch, so vertical swipes still scroll */',
+  '',
+  '// fogFull: the scene downscaled twice (a cheap heavy blur) and washed with rgba(196, 205, 221, .55)',
+  'const CELL = 2.5, FADE = 9, HOLD = 2.5;            // grid cell in px; seconds for fog to return; seconds held clear',
+  'const cols = Math.ceil(W / CELL) + 1, rows = Math.ceil(H / CELL) + 1;',
+  'const grid = new Float32Array(cols * rows);        // 0 = fogged, 1 or more = clear',
+  'const rate = noise(cols, rows).map(v => .6 + v * .8);  // each cell returns at its own speed, so it fogs back in patches',
+  '',
+  'function stamp(x, y, R, val) {                     // a peaked disc: high in the middle, 0 at the rim',
+  '  for each cell (i, j) within R: const d = dist(i * CELL, j * CELL, x, y);',
+  '    const v = (1 - Math.pow(d / R, 2.2)) * val; grid[k] = Math.max(grid[k], v);',
+  '}',
+  'fog.addEventListener("pointermove", e => { if (down) stampLine(prev, local(e), 20, 1 + HOLD / FADE); });',
+  '',
+  'function step(dt) {                                // fixed 1/120 s',
+  '  for (let k = 0; k < grid.length; k++) grid[k] = Math.max(0, grid[k] - dt / FADE * rate[k]);',
+  '  diffuse(1.6 * dt);   // a cell can only be as clear as the average of its 4 neighbours allows: fog bleeds in from the edges',
+  '}',
+  'function render() {',
+  '  maskData[k * 4 + 3] = 255 * .9 * (1 - Math.pow(1 - Math.min(1, grid[k]), 1.5));  // a 10 % film always stays',
+  '  maskCtx.putImageData(maskData, 0, 0);',
+  '  g.globalCompositeOperation = "copy"; g.drawImage(fogFull, 0, 0);',
+  '  g.globalCompositeOperation = "destination-out";',
+  '  g.drawImage(mask, 0, 0, cols * CELL, rows * CELL);  // the small grid scaled up with smoothing: soft edges for free',
+  '}'
+].join('\n');
+
+/* ---------- scratch-off card: rub the foil off with the pointer; past 60 % it finishes by itself ---------- */
+demos['scratch-off-card'] = function (st, x) {
+  st.innerHTML = '<div class="soc"><div class="soc-card"><div class="soc-prize" aria-live="polite"><span class="soc-small">You won</span><span class="soc-big">30% off</span><span class="soc-code">LEX-30</span></div>' +
+    '<canvas class="soc-foil" role="img" aria-label="Scratch card. Drag to scratch off the foil."></canvas></div>' +
+    '<div class="soc-meter"><i></i></div><div class="soc-hint">Rub the foil to scratch it off</div><button class="soc-again" type="button">Again</button>' +
+    '<canvas class="soc-flakes" aria-hidden="true"></canvas><div class="soc-ghost" aria-hidden="true"></div></div>';
+  var root = st.firstChild, card = $('.soc-card', root), foil = $('.soc-foil', root), fl = $('.soc-flakes', root), meter = $('.soc-meter i', root);
+  var again = $('.soc-again', root), ghost = $('.soc-ghost', root), prize = $('.soc-prize', root), T = iosLater();
+  x.dragArea(foil); // a finger scratches only after a tap on the tile; before that a swipe scrolls the page
+  if (matchMedia('(hover: none)').matches) $('.soc-hint', root).textContent = 'Tap the card, then rub the foil';
+  var g = foil.getContext('2d', { willReadFrequently: true }), gf = fl.getContext('2d');
+  var W = 0, H = 0, TW = 0, TH = 0, DPR = 1, won = false, cleared = 0, flakes = [], raf = 0, last = 0, acc = 0, STEP = 1 / 120, vis = true, lastUser = -1e9;
+  var BRUSH = 13, REVEAL = .6, revealT = 0;
+  function drawFoil() {
+    if (!W) return;
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'source-over';
+    var m = g.createLinearGradient(0, 0, W, H);
+    m.addColorStop(0, '#9da1ab'); m.addColorStop(.28, '#e9ebef'); m.addColorStop(.5, '#b4b8c1'); m.addColorStop(.72, '#f4f5f7'); m.addColorStop(1, '#a3a7b0');
+    g.fillStyle = m; g.fillRect(0, 0, W, H);
+    g.save(); g.globalAlpha = .07; g.strokeStyle = '#fff'; g.lineWidth = 1;
+    for (var lx = -H; lx < W; lx += 5) { g.beginPath(); g.moveTo(lx, H); g.lineTo(lx + H, 0); g.stroke(); }
+    g.restore();
+    // a faint repeating coin pattern and an embossed label, like a printed lottery card
+    g.save(); g.globalAlpha = .13; g.strokeStyle = '#4b4f58'; g.lineWidth = 1.2;
+    for (var yy = 14; yy < H; yy += 28) for (var xx = (yy / 28 % 2) * 16 + 12; xx < W; xx += 32) { g.beginPath(); g.arc(xx, yy, 6, 0, 7); g.stroke(); }
+    g.restore();
+    g.font = '800 15px system-ui, -apple-system, "Segoe UI", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffffffaa'; g.fillText('SCRATCH HERE', W / 2, H / 2 + 1);
+    g.fillStyle = '#5d616bcc'; g.fillText('SCRATCH HERE', W / 2, H / 2);
+    var id = g.getImageData(0, 0, foil.width, foil.height), d = id.data; // metallic grain
+    for (var i = 0; i < d.length; i += 4) { var n = (Math.random() - .5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    g.putImageData(id, 0, 0);
+  }
+  function resize() {
+    var w = card.clientWidth, h = card.clientHeight, tw = root.clientWidth, th = root.clientHeight; if (!w || !h) return;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    if (tw !== TW || th !== TH) { TW = tw; TH = th; fl.width = TW * DPR; fl.height = TH * DPR; }
+    if (w === W && h === H) return;
+    W = w; H = h; foil.width = W * DPR; foil.height = H * DPR; drawFoil(); if (!won) setMeter(0);
+  }
+  function setMeter(p) { cleared = p; meter.style.transform = 'scaleX(' + Math.min(1, p / REVEAL) + ')'; }
+  // a rough coin edge: a round stroke plus a few jittered dabs at the rim
+  function scratch(ax, ay, bx, by) {
+    g.globalCompositeOperation = 'destination-out';
+    g.lineCap = g.lineJoin = 'round'; g.lineWidth = BRUSH * 2; g.strokeStyle = '#000';
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    var L = Math.hypot(bx - ax, by - ay), n = Math.min(10, 1 + L / 5 | 0);
+    for (var i = 0; i < n; i++) {
+      var t = Math.random(), a = Math.random() * 6.283, r = BRUSH * (.82 + Math.random() * .3);
+      g.beginPath(); g.arc(ax + (bx - ax) * t + Math.cos(a) * r, ay + (by - ay) * t + Math.sin(a) * r, 1 + Math.random() * 2.2, 0, 7); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+    if (!RM) spawnFlakes(ax, ay, bx, by, L);
+  }
+  function cardOff() { var o = card.getBoundingClientRect(), r = root.getBoundingClientRect(), k = card.clientWidth / (o.width || 1); return { x: (o.left - r.left) * k, y: (o.top - r.top) * k }; }
+  function spawnFlakes(ax, ay, bx, by, L) {
+    var o = cardOff(), n = Math.min(6, L / 6 | 0), vx = (bx - ax) * 60, vy = (by - ay) * 60;
+    for (var i = 0; i < n && flakes.length < 160; i++) {
+      var t = Math.random();
+      flakes.push({ x: o.x + ax + (bx - ax) * t + (Math.random() - .5) * BRUSH, y: o.y + ay + (by - ay) * t + (Math.random() - .5) * BRUSH,
+        vx: vx * .08 + (Math.random() - .5) * 90, vy: vy * .08 - 40 - Math.random() * 80, a: Math.random() * 6.3, va: (Math.random() - .5) * 18,
+        s: 1.2 + Math.random() * 2, life: 0, max: .7 + Math.random() * .5, c: 170 + Math.random() * 70 | 0 });
+    }
+    wake();
+  }
+  // the share of foil that is gone, read from a sparse grid of alpha samples
+  function measure() {
+    if (!W) return;
+    var d = g.getImageData(0, 0, foil.width, foil.height).data, gone = 0, tot = 0, sx = 6 * DPR | 0, sy = 6 * DPR | 0;
+    for (var y = sy >> 1; y < foil.height; y += sy) for (var px = sx >> 1; px < foil.width; px += sx) { tot++; if (d[(y * foil.width + px) * 4 + 3] < 64) gone++; }
+    setMeter(gone / tot);
+    if (cleared >= REVEAL && !won) reveal();
+  }
+  function reveal() {
+    won = true; card.classList.add('soc-won'); root.classList.add('soc-done'); setMeter(REVEAL);
+    if (!RM && prize.animate) prize.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1.06)', offset: .55 }, { transform: 'scale(.99)', offset: .8 }, { transform: 'scale(1)' }], { duration: 520, easing: 'ease-out' });
+    again.classList.add('soc-show');
+    T.clear(revealT); revealT = T.set(function () { if (won && performance.now() - lastUser > 3000) reset(); }, 4200);
+  }
+  function reset() {
+    drawFoil(); setMeter(0);
+    if (!won) return;
+    again.classList.remove('soc-show'); won = false; card.classList.remove('soc-won'); root.classList.remove('soc-done');
+  }
+  // flakes: fixed-step gravity, the same fall at any refresh rate
+  function step(dt) {
+    for (var i = flakes.length - 1; i >= 0; i--) {
+      var f = flakes[i]; f.life += dt;
+      f.vy += 900 * dt; f.vx *= Math.pow(.25, dt); f.vy *= Math.pow(.6, dt);
+      f.x += f.vx * dt; f.y += f.vy * dt; f.a += f.va * dt;
+      if (f.life > f.max || f.y > TH + 10) flakes.splice(i, 1);
+    }
+  }
+  var inF = false, down = null, mTimer = 0, gRun = null;
+  function frame(t) {
+    raf = 0; inF = true;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) { step(STEP); acc -= STEP; }
+    if (gRun) ghostTick(dt);
+    gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, fl.width, fl.height); gf.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i], al = 1 - Math.max(0, (f.life - f.max * .6) / (f.max * .4));
+      gf.save(); gf.translate(f.x, f.y); gf.rotate(f.a); gf.globalAlpha = al;
+      gf.fillStyle = 'rgb(' + f.c + ',' + (f.c + 3) + ',' + (f.c + 9) + ')'; gf.fillRect(-f.s / 2, -f.s / 3, f.s, f.s * .66); gf.restore();
+    }
+    inF = false;
+    if ((flakes.length || gRun || down) && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function wake() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function local(e) { var r = foil.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  function queueMeasure() { if (!mTimer) mTimer = T.set(function () { mTimer = 0; measure(); }, 90); }
+  x.on(foil, 'pointerdown', function (e) {
+    if (won || e.button !== 0 || !W) return;
+    if (e.pointerType === 'touch' && !x.engaged()) return; // a finger scratches only after a tap on the tile; before that a swipe scrolls the page
+    stopGhost(); lastUser = performance.now();
+    var p = local(e); down = { id: e.pointerId, x: p.x, y: p.y };
+    try { foil.setPointerCapture(e.pointerId); } catch (err) {}
+    scratch(p.x, p.y, p.x + .1, p.y); queueMeasure(); wake();
+  });
+  x.on(foil, 'pointermove', function (e) {
+    if (!down || down.id !== e.pointerId || won) return;
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
+    evs.forEach(function (ev) { var p = local(ev); scratch(down.x, down.y, p.x, p.y); down.x = p.x; down.y = p.y; });
+    lastUser = performance.now(); queueMeasure();
+  });
+  function up(e) { if (down && down.id === e.pointerId) { down = null; lastUser = performance.now(); measure(); } }
+  x.on(foil, 'pointerup', up); x.on(foil, 'pointercancel', up);
+  x.on(again, 'click', function () { lastUser = performance.now(); reset(); });
+  /* idle: a ghost finger rubs the card in a zigzag until it pays out */
+  function startGhost() {
+    var pts = [], n = 7;
+    for (var i = 0; i <= n; i++) { var y = 12 + (H - 24) * i / n; pts.push([i % 2 ? W - 14 : 14, y], [i % 2 ? 14 : W - 14, y + (H - 24) / n * .5]); }
+    gRun = { pts: pts, i: 0, t: 0, x: pts[0][0], y: pts[0][1] }; ghost.style.opacity = 1; wake();
+  }
+  function stopGhost() { if (gRun) { gRun = null; ghost.style.opacity = 0; } }
+  function ghostTick(dt) {
+    var G = gRun, budget = dt * 560;
+    while (G && budget > 0 && G.i < G.pts.length - 1 && !won) {
+      var a = G.pts[G.i], b = G.pts[G.i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, use = Math.min(budget, (1 - G.t) * L);
+      var t1 = G.t + use / L, nx = a[0] + (b[0] - a[0]) * t1, ny = a[1] + (b[1] - a[1]) * t1;
+      scratch(G.x, G.y, nx, ny); G.x = nx; G.y = ny; G.t = t1; budget -= use;
+      if (G.t >= 1 - 1e-6) { G.i++; G.t = 0; }
+    }
+    var o = cardOff();
+    if (G) ghost.style.transform = 'translate(' + (o.x + G.x) + 'px,' + (o.y + G.y) + 'px)';
+    queueMeasure();
+    if (G && (won || G.i >= G.pts.length - 1)) { stopGhost(); measure(); }
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(resize); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (v) { vis = v; if (v) { resize(); wake(); } else { stopGhost(); cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; gRun = null; T.all(); cancelAnimationFrame(raf); raf = 0; });
+  resize();
+  x.timer(function () {
+    if (!vis || document.hidden || down || gRun || won || !W || performance.now() - lastUser < 5000) return;
+    if (RM) { g.globalCompositeOperation = 'destination-out'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; reveal(); return; } // no motion: just show the prize
+    if (cleared > .02) reset();
+    startGhost();
+  }, 2200);
+};
+CODE['scratch-off-card'] = [
+  '<div class="card"><div class="prize">30% off</div><canvas class="foil"></canvas></div>',
+  '.foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none;',
+  '  transition: opacity .42s, transform .42s; }',
+  '.card.won .foil { opacity: 0; transform: scale(1.04); pointer-events: none; }',
+  '',
+  'const g = foil.getContext("2d", { willReadFrequently: true });',
+  '// paint the foil: a metallic linear gradient, faint diagonal lines and per-pixel grain',
+  'let last = null;',
+  'foil.addEventListener("pointerdown", e => { foil.setPointerCapture(e.pointerId); last = local(e); scratch(last, last); });',
+  'foil.addEventListener("pointermove", e => {',
+  '  if (!last) return;',
+  '  for (const ev of e.getCoalescedEvents()) { const p = local(ev); scratch(last, p); last = p; }',
+  '});',
+  'foil.addEventListener("pointerup", () => { last = null; measure(); });',
+  'function scratch(a, b) {',
+  '  g.globalCompositeOperation = "destination-out";   // drawing now erases',
+  '  g.lineCap = "round"; g.lineWidth = 26;',
+  '  g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();',
+  '}',
+  'function measure() {                                // the cleared share, from a sparse grid of alpha samples',
+  '  const d = g.getImageData(0, 0, foil.width, foil.height).data;',
+  '  let gone = 0, tot = 0;',
+  '  for (let y = 3; y < foil.height; y += 6) for (let x = 3; x < foil.width; x += 6) { tot++; if (d[(y * foil.width + x) * 4 + 3] < 64) gone++; }',
+  '  if (gone / tot >= .6) card.classList.add("won"); // past 60 % the rest fades out by itself',
+  '}'
 ].join('\n');
