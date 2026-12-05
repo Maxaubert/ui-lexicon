@@ -34,10 +34,12 @@ var E = [
   ['essentials', 'Hamburger menu', 'menu icon, three-line icon, nav toggle', 'A button with three stacked lines that opens the navigation, mostly on small screens.', 'keep'],
   ['essentials', 'Mega menu', 'big dropdown, rich nav panel', 'A wide dropdown panel under a nav item that shows many links in columns, often with icons.', 'keep'],
   ['essentials', 'Breadcrumb', 'breadcrumb trail, path nav', 'A row of links showing where you are in the site, like Home / Shop / Shoes.', 'keep'],
+  ['essentials', 'Tree view', 'file tree, nested list, outline tree, folder tree', 'A nested list where each folder opens or closes to show what is inside, and the arrow keys walk through it.', 'new'],
   ['essentials', 'Accordion', 'collapsible, expandable section, FAQ list', 'A stack of headings where clicking one opens its content and often closes the others.', 'keep'],
   ['essentials', 'Tooltip', 'hint bubble, hover label', 'A small text bubble that appears near an element on hover or focus to explain it.', 'keep'],
   ['essentials', 'Popover', 'popup panel, flyout, floating card', 'A small floating panel with richer content that opens next to a button and closes when you click away.', 'keep'],
   ['essentials', 'Dropdown menu', 'select menu, overflow menu, kebab menu', 'A list of actions or options that drops down from a button when you click it.', 'keep'],
+  ['essentials', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
   ['essentials', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
   ['essentials', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
   ['essentials', 'Backdrop', 'scrim, overlay, dimmer', 'The dark layer behind a modal or drawer that dims the page and catches outside clicks.', 'keep'],
@@ -52,6 +54,10 @@ var E = [
   ['essentials', 'Carousel', 'slider, slideshow, image rotator', 'A row of slides you move through with arrows, dots, or swipe, one view at a time.', 'keep'],
   ['essentials', 'Command palette', 'command bar, Cmd+K menu, quick switcher', 'A search box that opens over the page with a key shortcut and lets you jump to any action.', 'keep'],
   ['essentials', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
+  ['essentials', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
+  ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
+  ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
+  ['essentials', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
   ['essentials', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
   ['essentials', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
   ['essentials', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
@@ -129,6 +135,7 @@ var E = [
   ['layout', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
   ['layout', 'Staggered perspective grid', '3D grid scroll, tilted card wall, stagger from origin', 'Cards on a tilted 3D plane rise, turn and fade in with a delay set by their distance from an origin card, so a wave crosses the grid. Click any card to start the wave there.', 'new'],
   ['layout', 'Image comparison slider', 'before and after slider, split reveal, compare handle', 'A draggable handle splits two images so you can wipe between before and after.', 'new'],
+  ['layout', 'Resizable split pane', 'splitter, resizable panels, split view, pane divider', 'A divider between two panels that you drag to share the space between them, and it lights up on hover and drag.', 'new'],
   ['motion', 'View transitions', 'shared element transition, page morph, parallel page transition', 'Old and new pages animate together, with shared elements carried across so it looks like one object moving.', 'new'],
   ['motion', 'Disintegrating gallery', 'pixel dissolve, shatter carousel', 'Images break into squares at the screen edges and rebuild as they move back in.', 'new'],
   ['motion', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
@@ -158,16 +165,12 @@ var E = [
   ['surface', 'Bloom glow', 'HDR glow, light bleed', 'Neon shapes and text spill soft light into the dark around them, and the glow swells when the pointer hovers a sign.', 'new']
 ];
 var CUT = [
-  ['Aurora background', 'Soft blurred colour blobs; everywhere and no special name.', 'aur'],
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
-  ['Border beam', 'Animated border; basic and overused (your call).', 'bm'],
   ['Morphing blob', 'Border-radius blob; generic decoration. Gooey filter is the better, named version.', 'bl'],
   ['Grain overlay', 'Noise texture layer; just a PNG or SVG filter on top.', 'gr']
 ];
 var MINI = {
-  aur: '<div class="m-aur"><i style="background:#6d5bff;left:12%;top:8%"></i><i style="background:#ff4fa3;left:44%;top:30%;animation-delay:-2s"></i><i style="background:#3de0ff;left:62%;top:0;animation-delay:-3.5s"></i></div>',
   gt: '<b class="m-gt">Gradient</b>',
-  bm: '<div class="m-bm"><div></div></div>',
   bl: '<div class="m-bl"></div>',
   gr: '<div class="m-gr"></div>'
 };
@@ -209,10 +212,12 @@ var META = {
   'hamburger-menu': { c: 2, r: 2, hint: 'tap the menu icon', act: 'Click', hc: 'bl' },
   'mega-menu': { c: 4, r: 2, bg: 'ink', hint: 'hover or click Products', act: 'Hover or click', hc: 'bl' },
   'breadcrumb': { c: 2, r: 1, hint: 'go back up, then down again', act: 'Click' },
+  'tree-view': { c: 2, r: 2, bg: 'ink', hint: 'click a folder to open it, or click a row and use the arrow keys', act: 'Click', hc: 'tr' },
   'accordion': { c: 2, r: 2, bg: 'ink', hint: 'open a question', act: 'Click', hc: 'bl' },
   'tooltip': { c: 2, r: 2, bg: 'ink', hint: 'hover, focus or tap a button', act: 'Hover' },
   'popover': { c: 2, r: 2, bg: 'ink', hint: 'click outside to close, click the name to open', act: 'Click' },
   'dropdown-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the dots, or use the arrow keys', act: 'Click', hc: 'bl' },
+  'context-menu': { c: 2, r: 2, bg: 'ink', hint: 'right-click a file (long-press on touch, Shift+F10 on the keyboard), then pick an action', act: 'Right-click' },
   'modal-dialog': { c: 2, r: 2, hint: 'click the backdrop, then press Esc', act: 'Click' },
   'drawer': { c: 2, r: 2, hint: 'switch edges, drag the header to close', act: 'Click or drag' },
   'backdrop': { c: 2, r: 2, hint: 'drag the sliders, click outside to close', act: 'Click or drag' },
@@ -227,6 +232,10 @@ var META = {
   'carousel': { c: 2, r: 2, hint: 'swipe, drag or use the arrows', act: 'Drag or click' },
   'command-palette': { c: 2, r: 2, bg: 'ink', hint: 'type to filter, Esc closes, click Search to reopen', act: 'Type' },
   'autocomplete': { c: 2, r: 2, hint: 'type a fruit, pick with the arrow keys', act: 'Type', hc: 'bl' },
+  'range-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a thumb or click the track, then use the arrow keys', act: 'Drag' },
+  'otp-input': { c: 2, r: 2, bg: 'ink', hint: 'type the code from the line under the boxes (a wrong one shakes), Backspace goes back, or press Paste', act: 'Type' },
+  'floating-label-input': { c: 2, r: 2, bg: 'ink', hint: 'click a field and type: the label glides up out of the way and stays there', act: 'Click or type' },
+  'star-rating': { c: 2, r: 2, bg: 'ink', hint: 'hover the stars, click to rate, or use the arrow keys', act: 'Hover or click' },
   'empty-state': { c: 2, r: 2, hint: 'add an item, then clear the list', act: 'Click', hc: 'bl' },
   'drag-handle': { c: 2, r: 2, bg: 'ink', hint: 'drag a row by its six dots (the text does not move it), or focus the dots, press Space and use the arrow keys', act: 'Drag', hc: 'tl' },
   'drag-preview': { c: 2, r: 2, bg: 'ink', hint: 'pick up a card and move it to the other column: it lifts, tilts and lags behind, then springs into its slot', act: 'Drag', hc: 'tl' },
@@ -291,6 +300,7 @@ var META = {
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
   'theme-toggle-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the sun or moon', act: 'Click', hc: 'bc' },
   'image-comparison-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle, or use the arrow keys', act: 'Drag', hc: 'bl' },
+  'resizable-split-pane': { c: 2, r: 2, bg: 'ink', hint: 'drag the divider, use the arrow keys, double-click to reset', act: 'Drag', hc: 'bc' },
   'animated-list': { c: 2, r: 2, bg: 'ink', hint: 'add one, x to remove', act: 'Click', hc: 'bl' },
   'raymarched-sdf-scene': { c: 2, r: 2, bg: 'ink', hint: 'drag to orbit the camera, or use the arrow keys', act: 'Drag' },
   'liquid-mercury-metaballs': { c: 2, r: 2, bg: 'ink', hint: 'move to pull the fifth drop around', act: 'Move' },
@@ -328,6 +338,7 @@ var SUB = {
   'hamburger-menu': 'Navigation',
   'mega-menu': 'Navigation',
   'breadcrumb': 'Navigation',
+  'tree-view': 'Navigation',
   'pagination': 'Navigation',
   'stepper': 'Navigation',
   'scroll-to-top-button': 'Navigation',
@@ -335,6 +346,7 @@ var SUB = {
   'tooltip': 'Menus and overlays',
   'popover': 'Menus and overlays',
   'dropdown-menu': 'Menus and overlays',
+  'context-menu': 'Menus and overlays',
   'modal-dialog': 'Menus and overlays',
   'drawer': 'Menus and overlays',
   'backdrop': 'Menus and overlays',
@@ -354,6 +366,10 @@ var SUB = {
   'radio-button': 'Form controls',
   'segmented-control': 'Form controls',
   'autocomplete': 'Form controls',
+  'range-slider': 'Form controls',
+  'otp-input': 'Form controls',
+  'floating-label-input': 'Form controls',
+  'star-rating': 'Form controls',
   /* essentials: Drag and drop */
   'drag-handle': 'Drag and drop',
   'drag-preview': 'Drag and drop',
@@ -449,6 +465,7 @@ var SUB = {
   /* layout: Stacks and sliders */
   'card-stack': 'Stacks and sliders',
   'image-comparison-slider': 'Stacks and sliders',
+  'resizable-split-pane': 'Stacks and sliders',
   /* motion: State and page transitions */
   'view-transitions': 'State and page transitions',
   'clip-path-polygon-reveal': 'State and page transitions',
@@ -9170,4 +9187,622 @@ CODE['drag-autoscroll'] = [
   '});',
   'box.addEventListener("pointermove", e => { py = e.clientY; });',
   'box.addEventListener("pointerup", () => { dragging = false; });'
+].join('\n');
+
+/* ===== new 28: range slider, OTP input, floating label input, star rating, context menu, tree view, resizable split pane ===== */
+demos['range-slider'] = function (st, x) {
+  function thumb(t, label) { return '<div class="rsl-th" role="slider" tabindex="0" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="100" data-t="' + t + '"><span class="rsl-tip"></span></div>'; }
+  st.innerHTML = '<div class="rsl"><div class="rsl-in">' +
+    '<div class="rsl-b"><div class="rsl-h"><span>Volume</span><output class="rsl-o"></output></div>' +
+    '<div class="rsl-t" data-k="one"><div class="rsl-f"></div>' + thumb('b', 'Volume') + '</div></div>' +
+    '<div class="rsl-b"><div class="rsl-h"><span>Price</span><output class="rsl-o"></output></div>' +
+    '<div class="rsl-t" data-k="range"><div class="rsl-f"></div>' + thumb('a', 'Minimum price') + thumb('b', 'Maximum price') +
+    '<div class="rsl-tk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>';
+  function kr(n) { return String(n * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  [].forEach.call(st.querySelectorAll('.rsl-t'), function (tr) {
+    var range = tr.dataset.k === 'range', th = [].slice.call(tr.querySelectorAll('.rsl-th')), out = tr.parentNode.querySelector('.rsl-o');
+    var v = range ? { a: 20, b: 75 } : { a: 0, b: 60 }, GAP = range ? 5 : 0, drag = null;
+    function fmt(n) { return range ? kr(n) : String(n); }
+    function render() {
+      tr.style.setProperty('--rsl-a', v.a); tr.style.setProperty('--rsl-b', v.b);
+      th.forEach(function (t) {
+        var n = v[t.dataset.t];
+        t.setAttribute('aria-valuenow', n); t.setAttribute('aria-valuetext', range ? fmt(n) + ' kr' : n + ' percent');
+        t.firstChild.textContent = fmt(n);
+      });
+      out.textContent = range ? fmt(v.a) + ' - ' + fmt(v.b) + ' kr' : v.b + '%';
+    }
+    function set(k, n) {   // whole steps, and the two thumbs of a range never cross
+      n = Math.round(clamp(n, 0, 100));
+      if (range) n = k === 'a' ? Math.min(n, v.b - GAP) : Math.max(n, v.a + GAP);
+      v[k] = n; render();
+    }
+    function pct(e) { var r = tr.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    function pick(e) {   // the thumb under the pointer, or the nearest one when the track itself is pressed
+      var t = e.target.closest('.rsl-th'); if (t || !range) return t || th[0];
+      var p = pct(e); return Math.abs(p - v.a) <= Math.abs(p - v.b) ? th[0] : th[1];
+    }
+    function live(e) {
+      drag.live = true; drag.t.classList.add('on');
+      try { tr.setPointerCapture(e.pointerId); } catch (err) {}
+      set(drag.t.dataset.t, pct(e));
+    }
+    x.on(tr, 'pointerdown', function (e) {
+      if (e.button > 0) return;
+      drag = { id: e.pointerId, x: e.clientX, t: pick(e), live: false };
+      drag.t.focus({ preventScroll: true });
+      if (e.pointerType === 'mouse') { e.preventDefault(); live(e); }   // a finger waits for a sideways move, so a vertical swipe still scrolls the page
+    });
+    x.on(tr, 'pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live) { if (Math.abs(e.clientX - drag.x) >= 4) live(e); return; }
+      set(drag.t.dataset.t, pct(e));
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live && e.type === 'pointerup') set(drag.t.dataset.t, pct(e));   // a tap jumps the thumb there
+      drag.t.classList.remove('on'); drag = null;
+    }
+    x.on(tr, 'pointerup', end); x.on(tr, 'pointercancel', end);
+    th.forEach(function (t) {
+      x.on(t, 'keydown', function (e) {
+        var k = t.dataset.t, d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+        if (e.key === 'Home') set(k, 0); else if (e.key === 'End') set(k, 100);
+        else if (d) set(k, v[k] + d * (e.shiftKey ? 10 : 1));
+        else return;
+        e.preventDefault(); e.stopPropagation();
+      });
+    });
+    render();
+  });
+};
+CODE['range-slider'] = [
+  '<div class="range" style="--a: 20; --b: 75">',
+  '  <div class="fill"></div>',
+  '  <div class="thumb" data-t="a" role="slider" tabindex="0" aria-label="Minimum price"',
+  '    aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"></div>',
+  '  <div class="thumb" data-t="b" role="slider" tabindex="0" aria-label="Maximum price"',
+  '    aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"></div>',
+  '</div>',
+  '',
+  '.range { position: relative; height: 6px; border-radius: 99px; background: #26262d;',
+  '  touch-action: pan-y; } /* sideways drags are ours, vertical swipes scroll the page */',
+  '.fill { position: absolute; inset: 0 calc(100% - var(--b) * 1%) 0 calc(var(--a) * 1%);',
+  '  border-radius: inherit; background: #c8ff2e; }',
+  '.thumb { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;',
+  '  border-radius: 50%; background: #fff; border: 4px solid #c8ff2e; cursor: grab; }',
+  '.thumb[data-t=a] { left: calc(var(--a) * 1%); }',
+  '.thumb[data-t=b] { left: calc(var(--b) * 1%); }',
+  '',
+  'const range = document.querySelector(".range"), v = { a: 20, b: 75 }, GAP = 5;',
+  'function set(k, n) {',
+  '  n = Math.round(Math.min(100, Math.max(0, n)));',
+  '  v[k] = k === "a" ? Math.min(n, v.b - GAP) : Math.max(n, v.a + GAP); // never cross',
+  '  range.style.setProperty("--" + k, v[k]);',
+  '  range.querySelector("[data-t=" + k + "]").setAttribute("aria-valuenow", v[k]);',
+  '}',
+  'const pct = e => { const r = range.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };',
+  'let key = null;',
+  'range.addEventListener("pointerdown", e => {',
+  '  const p = pct(e); // grab the thumb nearest to the press',
+  '  key = Math.abs(p - v.a) <= Math.abs(p - v.b) ? "a" : "b";',
+  '  range.setPointerCapture(e.pointerId); set(key, p);',
+  '});',
+  'range.addEventListener("pointermove", e => { if (key) set(key, pct(e)); });',
+  'range.addEventListener("pointerup", () => { key = null; });',
+  'range.querySelectorAll(".thumb").forEach(t => t.addEventListener("keydown", e => {',
+  '  const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];',
+  '  if (d) { e.preventDefault(); set(t.dataset.t, v[t.dataset.t] + d * (e.shiftKey ? 10 : 1)); }',
+  '}));'
+].join('\n');
+
+demos['otp-input'] = function (st, x) {
+  var N = 6, PIN = '428193', timers = [], boxes = [];
+  st.innerHTML = '<div class="otp"><div class="otp-c"><b class="otp-t">Enter verification code</b><span class="otp-s">We sent 6 digits to ••• 42</span>' +
+    '<div class="otp-r" role="group" aria-label="Verification code"></div><div class="otp-m" aria-live="polite"></div>' +
+    '<div class="otp-a"><button type="button" class="otp-p">Paste demo code</button><button type="button" class="otp-x">Clear</button></div></div></div>';
+  var row = $('.otp-r', st), msg = $('.otp-m', st);
+  for (var i = 0; i < N; i++) {
+    if (i === 3) row.appendChild(el('<span class="otp-sep" aria-hidden="true"></span>'));
+    var b = el('<input class="otp-b" type="text" inputmode="numeric" maxlength="1" spellcheck="false" aria-label="Digit ' + (i + 1) + ' of ' + N + '" autocomplete="' + (i ? 'off' : 'one-time-code') + '">');
+    row.appendChild(b); boxes.push(b);
+  }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  x.offs.push(clearTimers);
+  function code() { return boxes.map(function (b) { return b.value; }).join(''); }
+  function say(t, cls) { msg.textContent = t; msg.className = 'otp-m' + (cls ? ' ' + cls : ''); }
+  function reset() { row.classList.remove('ok', 'err'); say('The demo code is ' + PIN.slice(0, 3) + ' ' + PIN.slice(3)); }
+  function go(i) { boxes[i].focus({ preventScroll: true }); }
+  function put(i, d) {
+    var b = boxes[i]; b.value = d; b.classList.toggle('full', !!d);
+    if (d) { b.classList.remove('otp-pop'); void b.offsetWidth; b.classList.add('otp-pop'); }
+  }
+  function check() {
+    if (code().length < N) return;
+    if (code() === PIN) { row.classList.add('ok'); say('Verified. You are in.', 'ok'); boxes.forEach(function (b) { b.blur(); }); }
+    else { row.classList.remove('err'); void row.offsetWidth; row.classList.add('err'); say('That code is wrong. Try again.', 'err'); }
+  }
+  function fill(from, digits) {
+    for (var k = 0; k < digits.length && from + k < N; k++) put(from + k, digits[k]);
+    go(Math.min(from + digits.length, N - 1)); check();
+  }
+  function wipe() { clearTimers(); boxes.forEach(function (b) { b.value = ''; b.classList.remove('full'); }); reset(); }
+  boxes.forEach(function (b, i) {
+    x.on(b, 'focus', function () { b.select(); });
+    x.on(b, 'input', function () {   // also covers a phone keyboard and an SMS code suggestion
+      clearTimers(); if (row.classList.contains('ok') || row.classList.contains('err')) reset();
+      var d = b.value.replace(/\D/g, '');
+      if (d.length > 1) { fill(i, d.slice(0, N - i)); return; }
+      put(i, d); if (d && i < N - 1) go(i + 1);
+      check();
+    });
+    x.on(b, 'keydown', function (e) {
+      var k = e.key;
+      if (k === 'Escape') { b.blur(); return; }   // Esc leaves the field first; a second Esc closes the dialog
+      if (k === 'Backspace') { reset(); if (b.value) put(i, ''); else if (i > 0) { put(i - 1, ''); go(i - 1); } }
+      else if (k === 'ArrowLeft' || k === 'ArrowRight') { var j = i + (k === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < N) go(j); }
+      else if (k === 'Home' || k === 'End') go(k === 'Home' ? 0 : N - 1);
+      else if (k.length === 1 && !e.ctrlKey && !e.metaKey) {
+        if (!/\d/.test(k)) { e.preventDefault(); return; }   // digits only
+        if (!b.value) return;                             // an empty box: the input event handles it
+        reset(); put(i, k); if (i < N - 1) go(i + 1); check();   // a full box: overwrite and move on
+      } else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    x.on(b, 'paste', function (e) {
+      var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+      e.preventDefault(); if (!t) return;
+      clearTimers(); reset(); fill(t.length >= N ? 0 : i, t.slice(0, N));
+    });
+  });
+  x.on($('.otp-x', st), 'click', function () { wipe(); go(0); });
+  x.on($('.otp-p', st), 'click', function () {   // what a real paste does, typed in one digit at a time so you can see it
+    wipe();
+    if (RM) { fill(0, PIN); return; }
+    PIN.split('').forEach(function (d, k) { timers.push(setTimeout(function () { put(k, d); if (k === N - 1) check(); }, k * 60)); });
+  });
+  reset();
+};
+CODE['otp-input'] = [
+  '<div class="otp" role="group" aria-label="Verification code">',
+  '  <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1 of 6">',
+  '  <input inputmode="numeric" maxlength="1" aria-label="Digit 2 of 6">',
+  '  <!-- ...four more -->',
+  '</div>',
+  '',
+  '.otp { display: flex; gap: 6px; }',
+  '.otp input { width: 38px; height: 46px; text-align: center; font: 650 21px ui-monospace, monospace;',
+  '  border: 1px solid #ffffff1a; border-radius: 10px; background: #18181d; color: inherit; }',
+  '.otp input:focus { outline: none; border-color: #c8ff2e; box-shadow: 0 0 0 3px #c8ff2e29; }',
+  '',
+  'const boxes = [...document.querySelectorAll(".otp input")];',
+  'function fill(from, digits) { // a paste or an SMS suggestion spreads over the boxes',
+  '  [...digits].forEach((d, k) => { if (boxes[from + k]) boxes[from + k].value = d; });',
+  '  boxes[Math.min(from + digits.length, boxes.length - 1)].focus();',
+  '}',
+  'boxes.forEach((b, i) => {',
+  '  b.addEventListener("focus", () => b.select());',
+  '  b.addEventListener("input", () => {',
+  '    const d = b.value.replace(/\\D/g, "");',
+  '    if (d.length > 1) return fill(i, d);',
+  '    b.value = d;',
+  '    if (d && boxes[i + 1]) boxes[i + 1].focus(); // jump forward',
+  '  });',
+  '  b.addEventListener("keydown", e => {',
+  '    if (e.key === "Backspace" && !b.value && boxes[i - 1]) { // jump back and clear',
+  '      e.preventDefault(); boxes[i - 1].value = ""; boxes[i - 1].focus();',
+  '    }',
+  '  });',
+  '  b.addEventListener("paste", e => {',
+  '    e.preventDefault();',
+  '    const t = e.clipboardData.getData("text").replace(/\\D/g, "");',
+  '    fill(t.length >= boxes.length ? 0 : i, t);',
+  '  });',
+  '});'
+].join('\n');
+
+demos['floating-label-input'] = function (st, x) {
+  st.innerHTML = '<div class="fli"><div class="fli-w">' +
+    '<label class="fli-f fli-o"><input class="fli-in" type="text" placeholder=" " autocomplete="off" spellcheck="false"><span class="fli-l">Full name</span></label>' +
+    '<label class="fli-f fli-d"><input class="fli-in" type="email" placeholder=" " autocomplete="off" spellcheck="false"><span class="fli-l">Email address</span><i class="fli-bar"></i></label>' +
+    '</div></div>';
+  [].forEach.call(st.querySelectorAll('.fli-in'), function (inp) {
+    x.on(inp, 'keydown', function (e) { if (e.key === 'Escape') inp.blur(); });   // Esc leaves the field first; a second Esc closes the dialog
+  });
+};
+CODE['floating-label-input'] = [
+  '<label class="field">',
+  '  <input placeholder=" ">  <!-- one space: :placeholder-shown now means "empty" -->',
+  '  <span>Full name</span>',
+  '</label>',
+  '',
+  '.field { position: relative; display: block; height: 52px; }',
+  '.field input { width: 100%; height: 100%; padding: 4px 14px 0; border: 1.5px solid #3a3943;',
+  '  border-radius: 12px; background: none; color: inherit; font-size: 15px; outline: none; }',
+  '.field input:focus { border-color: #c8ff2e; }',
+  '.field span { position: absolute; left: 12px; top: 50%; padding: 0 4px; color: #9a99a3;',
+  '  pointer-events: none; transform-origin: 0 50%; translate: 0 -50%;',
+  '  transition: transform .32s cubic-bezier(.16, 1, .3, 1), color .25s; }',
+  '/* focused or filled: the label glides up onto the border and shrinks */',
+  '.field input:focus + span,',
+  '.field input:not(:placeholder-shown) + span {',
+  '  transform: translateY(-26px) scale(.78);',
+  '  background: #0a090e; /* the page colour, so the label cuts the border */',
+  '}',
+  '.field input:focus + span { color: #c8ff2e; }'
+].join('\n');
+
+demos['star-rating'] = function (st, x) {
+  var WORDS = ['Terrible', 'Poor', 'Okay', 'Good', 'Excellent'], value = 0, stars = [];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.85 5.9 6.45.8-4.75 4.45 1.2 6.4L12 17.1l-5.75 3.05 1.2-6.4L2.7 9.3l6.45-.8z"/></svg>';
+  st.innerHTML = '<div class="str"><div class="str-c"><b class="str-q">How was your stay?</b><div class="str-r" role="radiogroup" aria-label="Rating"></div><div class="str-l" aria-live="polite"></div></div></div>';
+  var row = $('.str-r', st), lab = $('.str-l', st);
+  WORDS.forEach(function (w, i) {
+    var b = el('<button type="button" class="str-s" role="radio" aria-checked="false" tabindex="' + (i ? -1 : 0) + '" aria-label="' + (i + 1) + ' star' + (i ? 's' : '') + ', ' + w + '" data-i="' + (i + 1) + '">' + STAR + '</button>');
+    row.appendChild(b); stars.push(b);
+  });
+  function paint(n, hover) {
+    row.classList.toggle('hov', !!hover);
+    stars.forEach(function (s, k) { s.classList.toggle('on', k < n); s.classList.toggle('cur', !!hover && k === n - 1); });
+  }
+  function rest() {
+    paint(value, false);
+    lab.textContent = value ? WORDS[value - 1] + ', ' + value + ' of 5' : 'Not rated yet';
+    lab.classList.toggle('set', !!value);
+  }
+  function choose(n) {
+    value = n;
+    stars.forEach(function (s, k) { s.setAttribute('aria-checked', k === n - 1); s.tabIndex = k === n - 1 ? 0 : -1; s.classList.remove('str-pop'); });
+    void row.offsetWidth;   // restart the pop on every star up to the choice, one after another
+    stars.forEach(function (s, k) { if (k < n) { s.style.setProperty('--str-d', k * .05 + 's'); s.classList.add('str-pop'); } });
+    rest();
+  }
+  x.on(row, 'pointerover', function (e) {
+    var s = e.target.closest('.str-s'); if (!s || e.pointerType === 'touch') return;
+    var n = +s.dataset.i; paint(n, true); lab.textContent = WORDS[n - 1]; lab.classList.remove('set');
+  });
+  x.on(row, 'pointerleave', rest);
+  x.on(row, 'click', function (e) { var s = e.target.closest('.str-s'); if (s) choose(+s.dataset.i); });
+  x.on(row, 'keydown', function (e) {
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!d && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault(); e.stopPropagation();
+    var n = e.key === 'Home' ? 1 : e.key === 'End' ? 5 : clamp((value || (d > 0 ? 0 : 2)) + d, 1, 5);
+    choose(n); stars[n - 1].focus({ preventScroll: true });
+  });
+  rest();
+};
+CODE['star-rating'] = [
+  '<div class="stars" role="radiogroup" aria-label="Rating">',
+  '  <button role="radio" aria-checked="false" aria-label="1 star"><svg>...</svg></button>',
+  '  <!-- ...four more -->',
+  '</div>',
+  '',
+  '.stars path { fill: #2a2933; stroke: #4a4955; transition: fill .18s; }',
+  '.stars .on path { fill: #ffd23a; stroke: #ffe37a; }',
+  '.stars .pop svg { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--d, 0s) both; }',
+  '@keyframes pop { 35% { transform: scale(1.38) rotate(-8deg); } }',
+  '',
+  'const stars = [...document.querySelectorAll(".stars button")];',
+  'let value = 0;',
+  'const paint = n => stars.forEach((s, k) => s.classList.toggle("on", k < n));',
+  'stars.forEach((s, i) => {',
+  '  s.addEventListener("pointerenter", () => paint(i + 1)); // preview up to the hovered star',
+  '  s.addEventListener("click", () => {',
+  '    value = i + 1;',
+  '    stars.forEach((t, k) => {',
+  '      t.setAttribute("aria-checked", k === i);',
+  '      t.classList.remove("pop"); void t.offsetWidth; // restart the animation',
+  '      if (k <= i) { t.style.setProperty("--d", k * .05 + "s"); t.classList.add("pop"); }',
+  '    });',
+  '    paint(value);',
+  '  });',
+  '});',
+  'stars[0].parentNode.addEventListener("pointerleave", () => paint(value)); // back to the choice'
+].join('\n');
+
+demos['context-menu'] = function (st, x) {
+  var FILES = [['Holiday.jpg', 'img'], ['Budget.xlsx', 'xls'], ['Notes.md', 'doc'], ['Demo.mp4', 'vid']];
+  st.innerHTML = '<div class="cm"><div class="cm-g">' + FILES.map(function (f) {
+    return '<div class="cm-it" tabindex="0" data-name="' + f[0] + '"><span class="cm-ic cm-' + f[1] + '"></span><span class="cm-n">' + f[0] + '</span></div>';
+  }).join('') + '</div><div class="cm-toast" aria-live="polite"></div>' +
+    '<ul class="cm-menu" role="menu" aria-label="File actions" hidden>' +
+    '<li role="menuitem" tabindex="-1" data-act="Opened">Open<kbd>Enter</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Renamed">Rename<kbd>F2</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Duplicated">Duplicate<kbd>Ctrl D</kbd></li>' +
+    '<li role="menuitem" tabindex="-1" aria-haspopup="menu" aria-expanded="false" class="cm-has">Move to<span class="cm-chev"></span></li>' +
+    '<li class="cm-sep" role="separator"></li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Deleted" class="cm-del">Delete<kbd>Del</kbd></li></ul>' +
+    '<ul class="cm-menu cm-sub" role="menu" aria-label="Move to" hidden>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Desktop:">Desktop</li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Documents:">Documents</li>' +
+    '<li role="menuitem" tabindex="-1" data-act="Moved to Archive:">Archive</li></ul></div>';
+  var root = $('.cm', st), menu = $('.cm-menu', st), sub = $('.cm-sub', st), has = $('.cm-has', st), toast = $('.cm-toast', st);
+  var files = [].slice.call(st.querySelectorAll('.cm-it')), target = null, toastT = 0, lpT = 0, subT = 0, goneT = 0;
+  x.offs.push(function () { clearTimeout(toastT); clearTimeout(lpT); clearTimeout(subT); clearTimeout(goneT); });
+  function items(m) { return [].slice.call(m.querySelectorAll('[role=menuitem]')); }
+  function go(n) { n.focus({ preventScroll: true }); }
+  function place(m, px, py, flipX) {   // keep the menu inside the box: flip left at the right edge, slide up at the bottom
+    var W = root.clientWidth, H = root.clientHeight, w = m.offsetWidth, h = m.offsetHeight, pad = 6, ox = 'left', oy = 'top';
+    if (px + w > W - pad) { px = (flipX != null ? flipX : px) - w; ox = 'right'; }
+    if (py + h > H - pad) { py = Math.max(pad, H - pad - h); oy = 'bottom'; }
+    m.style.left = Math.max(pad, px) + 'px'; m.style.top = py + 'px';
+    m.style.transformOrigin = ox + ' ' + oy;
+  }
+  function closeSub() { sub.hidden = true; has.classList.remove('open'); has.setAttribute('aria-expanded', 'false'); }
+  function openSub(first) {
+    clearTimeout(subT);
+    if (sub.hidden) {
+      sub.hidden = false; has.classList.add('open'); has.setAttribute('aria-expanded', 'true');
+      var W = root.clientWidth, sw = sub.offsetWidth, mx = menu.offsetLeft, mw = menu.offsetWidth, hy = menu.offsetTop + has.offsetTop - 4;
+      // to the right of the menu, else to the left, else (a narrow box) over the menu, shifted down a little so both read
+      var px = mx + mw + 2 + sw <= W - 6 ? mx + mw + 2 : mx - 2 - sw >= 6 ? mx - 2 - sw : Math.max(6, W - 6 - sw);
+      place(sub, px, px < mx + mw && px + sw > mx ? hy + 14 : hy);
+    }
+    if (first) go(items(sub)[0]);
+  }
+  function close(back) {
+    if (menu.hidden) return;
+    closeSub(); menu.hidden = true;
+    if (target) { target.classList.remove('tgt'); if (back) go(target); }
+  }
+  function open(it, px, py) {
+    close(false);
+    target = it; it.classList.add('tgt');
+    menu.hidden = false; menu.classList.remove('in'); void menu.offsetWidth; menu.classList.add('in');
+    place(menu, px, py); go(items(menu)[0]);
+  }
+  function show(html) { toast.innerHTML = html; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('on'); }, 1700); }
+  function act(li) {
+    var a = li.dataset.act; if (!a) return;
+    var t = target; close(true);
+    if (a === 'Deleted' && t) { t.classList.add('gone'); clearTimeout(goneT); goneT = setTimeout(function () { t.classList.remove('gone'); }, 1600); }
+    show(esc(a.replace(':', '')) + ' <b>' + esc(t ? t.dataset.name : '') + '</b>');
+  }
+  function rel(e) { var R = root.getBoundingClientRect(); return [e.clientX - R.left, e.clientY - R.top]; }
+  function under(it) { return [it.offsetLeft + it.offsetWidth / 2, it.offsetTop + it.offsetHeight - 6]; }
+  files.forEach(function (it, i) {
+    x.on(it, 'contextmenu', function (e) {
+      e.preventDefault(); clearTimeout(lpT);
+      var p = e.clientX || e.clientY ? rel(e) : under(it);   // the menu key sends 0, 0: open under the file
+      open(it, p[0], p[1]);
+    });
+    x.on(it, 'click', function () { if (menu.hidden) show('Right-click or long-press a file for its menu'); });
+    x.on(it, 'keydown', function (e) {
+      if ((e.key === 'F10' && e.shiftKey) || e.key === 'ContextMenu') { var p = under(it); open(it, p[0], p[1]); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') go(files[(i + (e.key === 'ArrowLeft' ? files.length - 1 : 1)) % files.length]);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+    x.on(it, 'pointerdown', function (e) {   // touch: a long press opens the menu (iOS sends no contextmenu event)
+      if (e.pointerType !== 'touch') return;
+      var p = rel(e); clearTimeout(lpT); lpT = setTimeout(function () { open(it, p[0], p[1]); }, 480);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { x.on(it, t, function () { clearTimeout(lpT); }); });
+  });
+  x.on(root, 'contextmenu', function (e) { if (e.target.closest('.cm-menu')) e.preventDefault(); });
+  [menu, sub].forEach(function (m) {
+    x.on(m, 'pointerover', function (e) {   // hover and keyboard share one highlight: hovering an item focuses it
+      var li = e.target.closest('[role=menuitem]'); if (!li) return;
+      go(li); clearTimeout(subT);
+      if (m === menu) subT = setTimeout(li === has ? function () { openSub(false); } : closeSub, li === has ? 120 : 220);
+    });
+    x.on(m, 'click', function (e) { var li = e.target.closest('[role=menuitem]'); if (!li) return; if (li === has) openSub(true); else act(li); });
+    x.on(m, 'keydown', function (e) {
+      var list = items(m), i = list.indexOf(document.activeElement), k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') go(list[(i + (k === 'ArrowDown' ? 1 : list.length - 1)) % list.length]);
+      else if (k === 'Home' || k === 'End') go(list[k === 'Home' ? 0 : list.length - 1]);
+      else if (k === 'ArrowRight') { if (m === menu && document.activeElement === has) openSub(true); }
+      else if (k === 'ArrowLeft') { if (m === sub) { closeSub(); go(has); } }
+      else if (k === 'Enter' || k === ' ') { if (document.activeElement === has) openSub(true); else act(document.activeElement); }
+      else if (k === 'Escape') { if (m === sub) { closeSub(); go(has); } else close(true); }
+      else if (k === 'Tab') close(true);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+  });
+  x.on(root, 'pointerdown', function (e) { if (!menu.hidden && !e.target.closest('.cm-menu')) close(false); });
+  x.on(root, 'focusout', function (e) { if (!menu.hidden && e.relatedTarget && !root.contains(e.relatedTarget)) close(false); });
+};
+CODE['context-menu'] = [
+  '<div class="file" tabindex="0">Holiday.jpg</div>',
+  '<ul class="ctx" role="menu" hidden>',
+  '  <li role="menuitem" tabindex="-1">Open</li>',
+  '  <li role="menuitem" tabindex="-1">Rename</li>',
+  '  <li role="menuitem" tabindex="-1">Delete</li>',
+  '</ul>',
+  '',
+  '.ctx { position: fixed; min-width: 150px; padding: 4px; border-radius: 10px; background: #1c1c22;',
+  '  box-shadow: 0 16px 36px #0009; animation: ctx-in .13s ease-out; }',
+  '@keyframes ctx-in { from { opacity: 0; transform: scale(.94); } }',
+  '.ctx [role=menuitem]:focus { background: #c8ff2e; color: #0f0f12; outline: none; }',
+  '',
+  'const menu = document.querySelector(".ctx"), items = [...menu.children];',
+  'function open(x, y) {',
+  '  menu.hidden = false;',
+  '  const w = menu.offsetWidth, h = menu.offsetHeight, flip = x + w > innerWidth;',
+  '  if (flip) x -= w;                                    // flip at the right edge',
+  '  if (y + h > innerHeight) y = innerHeight - h - 6;    // and slide up at the bottom',
+  '  menu.style.left = x + "px"; menu.style.top = y + "px";',
+  '  menu.style.transformOrigin = (flip ? "right" : "left") + " top"; // grow out of the pointer',
+  '  items[0].focus();',
+  '}',
+  'document.querySelectorAll(".file").forEach(f => f.addEventListener("contextmenu", e => {',
+  '  e.preventDefault(); // no browser menu here',
+  '  open(e.clientX, e.clientY);',
+  '}));',
+  'document.addEventListener("pointerdown", e => { if (!menu.contains(e.target)) menu.hidden = true; });',
+  'menu.addEventListener("keydown", e => {',
+  '  const i = items.indexOf(document.activeElement);',
+  '  if (e.key === "ArrowDown") items[(i + 1) % items.length].focus();',
+  '  else if (e.key === "ArrowUp") items[(i - 1 + items.length) % items.length].focus();',
+  '  else if (e.key === "Escape") menu.hidden = true;',
+  '});'
+].join('\n');
+
+demos['tree-view'] = function (st, x) {
+  var DATA = [['src', [['components', [['Button.tsx'], ['Tree.tsx']]], ['styles', [['theme.css'], ['reset.css']]], ['main.ts']], true],
+    ['public', [['logo.png'], ['favicon.png']]], ['docs', [['guide.md'], ['api.md']]], ['README.md']];
+  function kind(n) { return /\.tsx?$/.test(n) ? 'ts' : /\.css$/.test(n) ? 'css' : /\.md$/.test(n) ? 'md' : /\.png$/.test(n) ? 'img' : ''; }
+  function build(nodes, d) {
+    return nodes.map(function (n) {
+      var dir = !!n[1];
+      return '<li role="treeitem" tabindex="-1" aria-selected="false"' + (dir ? ' aria-expanded="' + !!n[2] + '"' : '') + '>' +
+        '<div class="tv-row" style="--tv-d:' + d + '"><span class="tv-chev"' + (dir ? '' : ' hidden') + '></span><span class="tv-ic ' + (dir ? 'tv-dir' : 'tv-file tv-' + kind(n[0])) + '"></span>' +
+        '<span class="tv-nm">' + esc(n[0]) + '</span>' + (dir ? '<span class="tv-ct">' + n[1].length + '</span>' : '') + '</div>' +
+        (dir ? '<div class="tv-kids"><ul role="group" style="--tv-d:' + (d + 1) + '">' + build(n[1], d + 1) + '</ul></div>' : '') + '</li>';
+    }).join('');
+  }
+  st.innerHTML = '<div class="tv"><div class="tv-p"><div class="tv-bar">Explorer</div><div class="tv-box"><ul class="tv-tree" role="tree" aria-label="Project files">' + build(DATA, 0) + '</ul></div></div></div>';
+  var box = x.scrollArea($('.tv-box', st)), tree = $('.tv-tree', st), all = [].slice.call(tree.querySelectorAll('[role=treeitem]')), cur = all[0];
+  function parentOf(li) { return li.parentNode.closest('[role=treeitem]'); }
+  function shown() { return all.filter(function (li) { for (var p = parentOf(li); p; p = parentOf(p)) if (p.getAttribute('aria-expanded') !== 'true') return false; return true; }); }
+  function focusItem(li) {   // roving tabindex: only the current row is in the Tab order
+    cur = li; all.forEach(function (n) { n.tabIndex = n === li ? 0 : -1; }); li.focus({ preventScroll: true });
+    var row = li.firstChild, top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    if (top < box.scrollTop + 4) box.scrollTop = top - 4;
+    else if (top + row.offsetHeight > box.scrollTop + box.clientHeight - 4) box.scrollTop = top + row.offsetHeight - box.clientHeight + 4;
+  }
+  function select(li) { all.forEach(function (n) { n.setAttribute('aria-selected', n === li); }); }
+  function toggle(li, on) {
+    if (!li.hasAttribute('aria-expanded')) return;
+    li.setAttribute('aria-expanded', on != null ? on : li.getAttribute('aria-expanded') !== 'true');
+  }
+  x.on(tree, 'click', function (e) {
+    var row = e.target.closest('.tv-row'); if (!row) return;
+    var li = row.parentNode; if (li.hasAttribute('aria-expanded')) toggle(li); else select(li);
+    focusItem(li);
+  });
+  x.on(tree, 'keydown', function (e) {
+    var vis = shown(), i = vis.indexOf(cur), k = e.key, dir = cur.hasAttribute('aria-expanded'), open = cur.getAttribute('aria-expanded') === 'true';
+    if (k === 'ArrowDown') { if (i < vis.length - 1) focusItem(vis[i + 1]); }
+    else if (k === 'ArrowUp') { if (i > 0) focusItem(vis[i - 1]); }
+    else if (k === 'ArrowRight') { if (dir && !open) toggle(cur, true); else if (dir) focusItem(cur.querySelector('[role=treeitem]')); }
+    else if (k === 'ArrowLeft') { if (dir && open) toggle(cur, false); else if (parentOf(cur)) focusItem(parentOf(cur)); }
+    else if (k === 'Home' || k === 'End') focusItem(vis[k === 'Home' ? 0 : vis.length - 1]);
+    else if (k === 'Enter' || k === ' ') { if (dir) toggle(cur); else select(cur); }
+    else if (k === '*') [].forEach.call(cur.parentNode.children, function (s) { toggle(s, true); });   // open every sibling folder
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  all[0].tabIndex = 0;
+};
+CODE['tree-view'] = [
+  '<ul role="tree" aria-label="Project files">',
+  '  <li role="treeitem" aria-expanded="true" tabindex="0">',
+  '    <div class="row"><i class="chev"></i>src</div>',
+  '    <div class="kids"><ul role="group">',
+  '      <li role="treeitem" tabindex="-1"><div class="row">main.ts</div></li>',
+  '    </ul></div>',
+  '  </li>',
+  '</ul>',
+  '',
+  '/* the children animate to their real height: a grid row from 0fr to 1fr */',
+  '.kids { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }',
+  '.kids > ul { min-height: 0; overflow: hidden; }',
+  '[aria-expanded=true] > .kids { grid-template-rows: 1fr; }',
+  '.chev { transition: transform .2s; }',
+  '[aria-expanded=true] > .row .chev { transform: rotate(90deg); }',
+  '',
+  'const tree = document.querySelector("[role=tree]");',
+  'const all = [...tree.querySelectorAll("[role=treeitem]")];',
+  'const parent = li => li.parentNode.closest("[role=treeitem]");',
+  'const visible = () => all.filter(li => { // every ancestor folder is open',
+  '  for (let p = parent(li); p; p = parent(p)) if (p.ariaExpanded !== "true") return false;',
+  '  return true;',
+  '});',
+  'function focus(li) { all.forEach(n => n.tabIndex = n === li ? 0 : -1); li.focus(); } // roving tabindex',
+  'tree.addEventListener("click", e => {',
+  '  const li = e.target.closest("[role=treeitem]");',
+  '  if (li.ariaExpanded) li.ariaExpanded = li.ariaExpanded !== "true";',
+  '  focus(li);',
+  '});',
+  'tree.addEventListener("keydown", e => {',
+  '  const li = document.activeElement, v = visible(), i = v.indexOf(li), open = li.ariaExpanded === "true";',
+  '  if (e.key === "ArrowDown" && v[i + 1]) focus(v[i + 1]);',
+  '  else if (e.key === "ArrowUp" && v[i - 1]) focus(v[i - 1]);',
+  '  else if (e.key === "ArrowRight" && li.ariaExpanded) open ? focus(li.querySelector("[role=treeitem]")) : li.ariaExpanded = "true";',
+  '  else if (e.key === "ArrowLeft") open ? li.ariaExpanded = "false" : parent(li) && focus(parent(li));',
+  '  else return;',
+  '  e.preventDefault();',
+  '});'
+].join('\n');
+
+demos['resizable-split-pane'] = function (st, x) {
+  st.innerHTML = '<div class="spl"><div class="spl-fr">' +
+    '<div class="spl-p spl-l"><div class="spl-bar">Files</div><ul class="spl-files"><li class="dir">src</li><li class="on">app.ts</li><li>routes.ts</li><li>theme.css</li><li class="dir">tests</li><li>README.md</li></ul></div>' +
+    '<div class="spl-d" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize panels" aria-valuemin="20" aria-valuemax="75"><span class="spl-g"></span><span class="spl-v"></span></div>' +
+    '<div class="spl-p spl-r"><div class="spl-bar">app.ts</div><pre class="spl-code">' +
+    '<b>1</b><i class="k">import</i> nav <i class="k">from</i> <i class="s">\'./nav\'</i>\n<b>2</b>\n' +
+    '<b>3</b><i class="k">export function</i> <i class="f">go</i>(el) {\n<b>4</b>  <i class="k">const</i> app = nav(el)\n' +
+    '<b>5</b>  app.<i class="f">mount</i>(<i class="s">\'#root\'</i>)\n<b>6</b>  <i class="k">return</i> app\n<b>7</b>}</pre></div></div></div>';
+  var root = $('.spl', st), fr = $('.spl-fr', st), div = $('.spl-d', st), badge = $('.spl-v', st);
+  var MIN = 20, MAX = 75, DEF = 38, val = DEF, drag = null;
+  function set(v, anim) {
+    var fw = fr.clientWidth, lo = fw ? Math.max(MIN, Math.ceil(96 / fw * 100)) : MIN;   // the file pane never gets narrower than 96 px
+    val = Math.round(clamp(v, lo, MAX));
+    root.classList.toggle('anim', !!anim);
+    root.style.setProperty('--spl-x', val + '%');
+    div.setAttribute('aria-valuenow', val); badge.textContent = val + '%';
+  }
+  function pct(cx) { var r = fr.getBoundingClientRect(); return (cx - r.left) / r.width * 100; }
+  x.on(div, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    drag = { id: e.pointerId, off: e.clientX - div.getBoundingClientRect().left };   // keep the grab point under the pointer
+    try { div.setPointerCapture(e.pointerId); } catch (err) {}
+    div.classList.add('on'); root.classList.add('drag');
+    if (e.pointerType === 'mouse') e.preventDefault();
+  });
+  x.on(div, 'pointermove', function (e) { if (drag && e.pointerId === drag.id) set(pct(e.clientX - drag.off), false); });
+  function end() { if (!drag) return; drag = null; div.classList.remove('on'); root.classList.remove('drag'); }
+  x.on(div, 'pointerup', end); x.on(div, 'pointercancel', end); x.on(div, 'lostpointercapture', end);
+  x.on(div, 'dblclick', function () { set(DEF, true); });
+  x.on(div, 'keydown', function (e) {
+    var k = e.key, step = e.shiftKey ? 10 : 2;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') set(val + (k === 'ArrowLeft' ? -step : step), true);
+    else if (k === 'Home' || k === 'End') set(k === 'Home' ? MIN : MAX, true);
+    else if (k === 'Enter') set(DEF, true);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  set(DEF, false);
+};
+CODE['resizable-split-pane'] = [
+  '<div class="split" style="--x: 38%">',
+  '  <aside class="left">Files</aside>',
+  '  <div class="divider" role="separator" tabindex="0" aria-orientation="vertical"',
+  '    aria-valuemin="20" aria-valuemax="75" aria-valuenow="38"></div>',
+  '  <main class="right">Editor</main>',
+  '</div>',
+  '',
+  '.split { display: flex; }',
+  '.left { flex: 0 0 var(--x); min-width: 96px; }',
+  '.right { flex: 1; min-width: 0; }',
+  '.divider { flex: 0 0 9px; cursor: col-resize; touch-action: pan-y; position: relative; }',
+  '.divider::before { content: ""; position: absolute; inset: 0 4px; background: #ffffff1a;',
+  '  transition: inset .15s, background .15s; }',
+  '.divider:hover::before, .divider:focus-visible::before, .divider.on::before {',
+  '  inset: 0 3px; background: #c8ff2e; } /* the line thickens and lights up */',
+  '',
+  'const split = document.querySelector(".split"), div = split.querySelector(".divider");',
+  'let val = 38, off = null;',
+  'function set(v) {',
+  '  val = Math.round(Math.min(75, Math.max(20, v)));',
+  '  split.style.setProperty("--x", val + "%"); div.setAttribute("aria-valuenow", val);',
+  '}',
+  'div.addEventListener("pointerdown", e => {',
+  '  off = e.clientX - div.getBoundingClientRect().left; // keep the grab point under the pointer',
+  '  div.setPointerCapture(e.pointerId); div.classList.add("on");',
+  '});',
+  'div.addEventListener("pointermove", e => {',
+  '  if (off === null) return;',
+  '  const r = split.getBoundingClientRect();',
+  '  set((e.clientX - off - r.left) / r.width * 100);',
+  '});',
+  'div.addEventListener("pointerup", () => { off = null; div.classList.remove("on"); });',
+  'div.addEventListener("dblclick", () => set(38)); // back to the default',
+  'div.addEventListener("keydown", e => {',
+  '  if (e.key === "ArrowLeft") set(val - 2); else if (e.key === "ArrowRight") set(val + 2); else return;',
+  '  e.preventDefault();',
+  '});'
 ].join('\n');

@@ -158,6 +158,7 @@ var VERB = { // verb: [mouse label, touch label, icon]
   Type: ['Type', 'Type', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'], Keys: ['Press keys', 'Press keys', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
   Tab: ['Press Tab', 'Tap', 'M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8'],
   Swipe: ['Swipe', 'Swipe', 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'],
+  'Right-click': ['Right-click', 'Long-press', 'M9 11.5V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L4.5 16a1.6 1.6 0 0 1 2.4-2.1L9 16'],
   Watch: ['Watch', 'Watch', 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z']
 };
 var HINT_CORNER = 'tl'; // the corner that covers the least demo content across all tiles (measured); META hc overrides it per tile
