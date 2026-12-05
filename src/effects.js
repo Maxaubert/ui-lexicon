@@ -56,12 +56,14 @@ var E = [
   ['essentials', 'Carousel', 'slider, slideshow, image rotator', 'A row of slides you move through with arrows, dots, or swipe, one view at a time.', 'keep'],
   ['essentials', 'Command palette', 'command bar, Cmd+K menu, quick switcher', 'A search box that opens over the page with a key shortcut and lets you jump to any action.', 'keep'],
   ['essentials', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
+  ['essentials', 'Search pill expand', 'expanding search field, icon-to-input, search morph', 'A round search button widens into a full text field and a Cancel button slides in. Cancel, Esc, or leaving it empty folds it back.', 'new'],
   ['essentials', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
   ['essentials', 'Wheel picker', 'drum picker, iOS time picker, scroll picker', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum.', 'new'],
   ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
   ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
   ['essentials', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
   ['essentials', 'Password strength meter', 'strength bar, password meter, show password toggle', 'A coloured bar under a password field fills and changes colour as the password gets stronger, with a checklist and an eye button that shows the text.', 'new'],
+  ['essentials', 'Password eye blink', 'show-hide password, eye toggle, reveal password', 'The eye button on a password field shuts its lid and shows lashes when the password is hidden, and opens again when the text is shown.', 'new'],
   ['essentials', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
   ['essentials', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
   ['essentials', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
@@ -86,9 +88,14 @@ var E = [
   ['micro', 'Animated checkmark', 'success tick, SVG draw check, progress ring to check', 'A circle and a tick draw themselves on with a stroke animation to confirm something is done.', 'new'],
   ['micro', 'Circular progress ring', 'radial progress, progress donut, animated circular progress bar', 'A ring fills clockwise to a value with the number in the middle, animating between values.', 'new'],
   ['micro', 'Like heart burst', 'favorite pop, star toggle, bookmark pop', 'Tapping a heart fills it with a springy scale and a ring of tiny dots, and tapping again undoes it.', 'new'],
+  ['micro', 'Bookmark ribbon fill', 'save toggle, bookmark fill, save for later', 'Tapping a bookmark outline fills it from the bottom up like liquid, then it swells past its size and settles. Tapping again drains it.', 'new'],
   ['micro', 'Copy to clipboard feedback', 'copied state, icon-to-check swap', 'After you click copy, the icon swaps to a tick and the label says Copied for about a second and a half, then returns.', 'new'],
   ['micro', 'Morphing icon', 'plus to close, play to pause, animated state icon', 'An icon animates its own shapes into another icon when its state changes, such as a plus turning into an X.', 'new'],
+  ['micro', 'Trash lid delete', 'animated bin, delete lid flip, throw in the trash', 'Deleting a row lifts the bin lid, the item arcs over and drops inside, then the lid falls shut with a small bounce.', 'new'],
+  ['micro', 'Lock shackle unlock', 'padlock open, lock toggle, secure to open', 'The shackle of a padlock lifts and swings open on its long leg while the body bounces, and drops back in with a click when it locks.', 'new'],
   ['micro', 'Press feedback', 'squish button, tactile push-down, 3D button, active scale', 'On mouse or finger down the button shrinks or sinks onto its shadow, then springs back on release.', 'new'],
+  ['micro', 'Squash and stretch press', 'jelly button, squishy tap, squash press', 'On press a button gets wider and shorter, keeping its volume, then on release it springs back past its size into a tall stretch before it settles.', 'new'],
+  ['micro', 'Liquid wave fill button', 'wave fill hover, tank fill, liquid button', 'On hover a wavy liquid rises from the bottom of a button and fills it, and the label turns dark wherever the liquid covers it.', 'new'],
   ['micro', 'Text roll', 'swap-on-hover label, slot-machine link text, double text hover', 'On hover each letter of a label rolls up and is replaced by a copy from below with a small stagger.', 'new'],
   ['micro', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
   ['micro', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
@@ -267,6 +274,7 @@ var META = {
   'carousel': { c: 2, r: 2, hint: 'swipe, drag or use the arrows', act: 'Drag or click' },
   'command-palette': { c: 2, r: 2, bg: 'ink', hint: 'type to filter, Esc closes, click Search to reopen', act: 'Type' },
   'autocomplete': { c: 2, r: 2, hint: 'type a fruit, pick with the arrow keys', act: 'Type', hc: 'bl' },
+  'search-pill-expand': { c: 2, r: 2, bg: 'ink', hint: 'click the round search button: it widens into a field; type to filter, then Cancel or Esc folds it back', act: 'Click or type', hc: 'bl' },
   'range-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag a thumb or click the track, then use the arrow keys', act: 'Drag' },
   'otp-input': { c: 2, r: 2, bg: 'ink', hint: 'type the code from the line under the boxes (a wrong one shakes), Backspace goes back, or press Paste', act: 'Type' },
   'floating-label-input': { c: 2, r: 2, bg: 'ink', hint: 'click a field and type: the label glides up out of the way and stays there', act: 'Click or type' },
@@ -324,9 +332,14 @@ var META = {
   'animated-checkmark': { c: 2, r: 2, hint: 'press Replay, or the tick itself', act: 'Click' },
   'circular-progress-ring': { c: 2, r: 2, bg: 'ink', hint: 'pick a value', act: 'Click' },
   'like-heart-burst': { c: 2, r: 2, hint: 'tap the heart, tap again to undo', act: 'Click' },
+  'bookmark-ribbon-fill': { c: 2, r: 2, bg: 'ink', hint: 'click the bookmark: it fills from the bottom like liquid and pops; click again to drain it', act: 'Click' },
   'copy-to-clipboard-feedback': { c: 2, r: 2, bg: 'ink', hint: 'click a copy button, then click again fast', act: 'Click' },
   'morphing-icon': { c: 2, r: 2, bg: 'ink', hint: 'click each icon', act: 'Click' },
+  'trash-lid-delete': { c: 2, r: 2, bg: 'ink', hint: 'click the bin icon on a row: the lid opens, the file drops in and the lid falls shut; Undo pulls it back out', act: 'Click', hc: 'tr' },
+  'lock-shackle-unlock': { c: 2, r: 2, bg: 'ink', hint: 'click the lock: the shackle lifts and swings open; click again to drop it back in', act: 'Click' },
   'press-feedback': { c: 2, r: 2, bg: 'ink', hint: 'press and hold each button', act: 'Hold' },
+  'squash-and-stretch-press': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a button: it squashes wider and shorter; let go and it springs past its size into a stretch', act: 'Hold' },
+  'liquid-wave-fill-button': { c: 2, r: 2, bg: 'ink', hint: 'hover the button: liquid rises in waves and fills it, click to splash it, leave to drain it (on a phone, tap it)', act: 'Hover' },
   'text-roll': { c: 2, r: 2, bg: 'ink', hint: 'hover or tab to a link', act: 'Hover' },
   'swipe-to-confirm': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle all the way', act: 'Drag' },
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
@@ -369,6 +382,7 @@ var META = {
   'swipe-actions': { c: 2, r: 2, bg: 'ink', hint: 'drag a row left for Archive and Delete, right for Read (a quick flick works too); a long swipe left deletes it', act: 'Drag', hc: 'bl' },
   'typing-indicator': { c: 2, r: 2, bg: 'ink', hint: 'plays a chat: the three dots bounce while Hugo writes, then turn into his message', act: 'Watch', hc: 'bl' },
   'password-strength-meter': { c: 2, r: 2, bg: 'ink', hint: 'type a password: the bar fills and changes colour as it gets stronger, the eye shows the text', act: 'Type' },
+  'password-eye-blink': { c: 2, r: 2, bg: 'ink', hint: 'click the eye: it opens and the password shows; click again and it blinks shut', act: 'Click' },
   'border-beam': { c: 2, r: 2, bg: 'ink', hint: 'the light runs around the card edge and the button by itself', act: 'Watch' },
   'animated-beam': { c: 2, r: 2, bg: 'ink', hint: 'pulses flow from the three apps through the hub to you, on a loop', act: 'Watch' },
   'aurora-background': { c: 2, r: 2, bg: 'ink', hint: 'the coloured bands drift slowly behind the title', act: 'Watch' },
@@ -437,12 +451,14 @@ var SUB = {
   'radio-button': 'Form controls',
   'segmented-control': 'Form controls',
   'autocomplete': 'Form controls',
+  'search-pill-expand': 'Form controls',
   'range-slider': 'Form controls',
   'wheel-picker': 'Form controls',
   'otp-input': 'Form controls',
   'floating-label-input': 'Form controls',
   'star-rating': 'Form controls',
   'password-strength-meter': 'Form controls',
+  'password-eye-blink': 'Form controls',
   /* essentials: Drag and drop */
   'drag-handle': 'Drag and drop',
   'drag-preview': 'Drag and drop',
@@ -465,6 +481,8 @@ var SUB = {
   'scroll-reveal': 'Page sections',
   /* micro: Buttons */
   'press-feedback': 'Buttons',
+  'squash-and-stretch-press': 'Buttons',
+  'liquid-wave-fill-button': 'Buttons',
   'stateful-button': 'Buttons',
   'hold-to-confirm-button': 'Buttons',
   'swipe-to-confirm': 'Buttons',
@@ -475,12 +493,15 @@ var SUB = {
   'confetti-burst': 'Success and celebration',
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
+  'bookmark-ribbon-fill': 'Success and celebration',
   /* micro: Progress and attention */
   'circular-progress-ring': 'Progress and attention',
   'attention-pulse': 'Progress and attention',
   'ping-notification-dot': 'Progress and attention',
   /* micro: Icons and text */
   'morphing-icon': 'Icons and text',
+  'trash-lid-delete': 'Icons and text',
+  'lock-shackle-unlock': 'Icons and text',
   'symbol-bounce': 'Icons and text',
   'symbol-wiggle': 'Icons and text',
   'variable-color-fill': 'Icons and text',
@@ -14557,4 +14578,776 @@ CODE['sheet-recede'] = [
   '  if (!drag) for (let i = 0; i < 4; i++) { v += (K * (target - y) - C * v) / 240; y += v / 240; }',
   '  render(); requestAnimationFrame(frame);',
   '}'
+].join('\n');
+
+/* ===== micro and form controls: squash and stretch, liquid wave, trash lid, lock shackle, bookmark ribbon, password eye, search pill ===== */
+/* an Apple-style spring (damping ratio, response in s) as a CSS linear() easing: { e: easing, d: duration in ms } */
+function slLin(zeta, resp) {
+  var w = 2 * Math.PI / resp, D = 0, dt = 1 / 240, p = [], i, t, n;
+  function f(u) {
+    if (zeta < 1) { var wd = w * Math.sqrt(1 - zeta * zeta); return 1 - Math.exp(-zeta * w * u) * (Math.cos(wd * u) + zeta * w / wd * Math.sin(wd * u)); }
+    return 1 - Math.exp(-w * u) * (1 + w * u);
+  }
+  for (t = 0; t < 4; t += dt) if (Math.abs(1 - f(t)) > .002) D = t + dt;
+  n = Math.max(24, Math.min(90, Math.round(D * 70)));
+  for (i = 0; i <= n; i++) p.push(i === n ? 1 : +f(D * i / n).toFixed(4));
+  var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+  return { e: ok ? 'linear(' + p.join(',') + ')' : 'cubic-bezier(.34,1.56,.64,1)', d: Math.round(D * 1000) };
+}
+
+/* ---------- squash and stretch press: the button keeps its volume, then rebounds into a stretch ---------- */
+demos['squash-and-stretch-press'] = function (st, x) {
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  function slot(cls, attrs, inner) { return '<div class="sqs-slot"><button class="sqs-b ' + cls + '" type="button"' + attrs + '><span class="sqs-face">' + inner + '</span></button><i class="sqs-shadow"></i></div>'; }
+  st.innerHTML = '<div class="sqs"><div class="sqs-stage">' + slot('sqs-pill', '', 'Press me') +
+    '<div class="sqs-row">' + slot('sqs-round sqs-heart', ' aria-label="Like" aria-pressed="false"', HEART) + slot('sqs-round sqs-plus', ' aria-label="Add"', PLUS) + '</div></div>' +
+    '<p class="sqs-hint">Press and hold, then let go</p></div>';
+  var root = st.firstChild, T = iosLater();
+  // springs as mass 1, stiffness k, damping c. Press: quick and nearly critical, so it squashes with no wobble.
+  // Release: stiffness 400, damping 10 (damping ratio .25), so it rebounds past rest into a stretch.
+  var PRESS = { k: 1400, c: 2 * Math.sqrt(1400) * .9 }, REL = { k: 400, c: 10 }, SQ = .1; // squash .1 = scale(1.08, .9)
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, lastUser = -1e9;
+  var items = [].map.call(root.querySelectorAll('.sqs-slot'), function (s) {
+    return { b: $('.sqs-b', s), sh: $('.sqs-shadow', s), s: 0, v: 0, p: 0, target: 0, sp: REL, down: false, rel: false, t0: 0, tm: 0, live: false, auto: false, upIn: null };
+  });
+  function draw(it, s) { // shorter means wider, taller means narrower: the volume stays about the same
+    it.b.style.transform = 'scale(' + (1 + s * .8).toFixed(4) + ',' + (1 - s).toFixed(4) + ')';
+    it.sh.style.transform = 'scaleX(' + (1 + s * 1.6).toFixed(4) + ')';
+    it.sh.style.opacity = clamp(.75 + s * 2.5, 0, 1).toFixed(3);
+  }
+  function frame(ts) {
+    raf = 0;
+    acc += last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts;
+    while (acc >= DT) { // a fixed step: the same curve at 60 and 144 Hz
+      acc -= DT;
+      items.forEach(function (it) { if (!it.live) return; it.p = it.s; it.v += (it.sp.k * (it.target - it.s) - it.sp.c * it.v) * DT; it.s += it.v * DT; });
+    }
+    var any = false;
+    items.forEach(function (it) {
+      if (!it.live) return;
+      if (!it.down && Math.abs(it.s - it.target) < .0004 && Math.abs(it.v) < .01) { it.s = it.p = it.target; it.v = 0; it.live = false; draw(it, it.s); return; }
+      any = true; draw(it, it.p + (it.s - it.p) * (acc / DT)); // drawn between the last two steps
+    });
+    if (any && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function run() { if (!raf && vis) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
+  function press(it) {
+    T.clear(it.tm); it.down = true; it.rel = false; it.t0 = performance.now();
+    if (RM) { it.b.style.opacity = '.75'; return; }
+    it.target = SQ; it.sp = PRESS; it.live = true; run(); // the velocity is kept, so a press mid-wobble flows on
+  }
+  function release(it) {
+    if (!it.down || it.rel) return; // pointerup and lostpointercapture both arrive: release once
+    it.rel = true; T.clear(it.tm);
+    it.tm = T.set(function () { // a very quick tap still squashes most of the way before the rebound
+      it.down = false;
+      if (RM) { it.b.style.opacity = ''; return; }
+      it.target = 0; it.sp = REL; it.live = true; run();
+    }, Math.max(0, 90 - (performance.now() - it.t0)));
+  }
+  function toggleHeart(it) { if (it.b.classList.contains('sqs-heart')) it.b.setAttribute('aria-pressed', it.b.getAttribute('aria-pressed') !== 'true'); }
+  items.forEach(function (it) {
+    var b = it.b;
+    x.on(b, 'pointerdown', function (e) { if (e.button) return; lastUser = performance.now(); stopAuto(); try { b.setPointerCapture(e.pointerId); } catch (err) {} press(it); });
+    x.on(b, 'pointerup', function (e) { var r = b.getBoundingClientRect(); it.upIn = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; release(it); });
+    x.on(b, 'pointercancel', function () { release(it); });
+    x.on(b, 'lostpointercapture', function () { release(it); });
+    x.on(b, 'keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { if (e.key === ' ') e.preventDefault(); lastUser = performance.now(); stopAuto(); press(it); } });
+    x.on(b, 'keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') release(it); });
+    x.on(b, 'blur', function () { release(it); });
+    x.on(b, 'click', function (e) { if (e.detail === 0 || it.upIn !== false) toggleHeart(it); it.upIn = null; }); // lifting off the button cancels, like a native button
+  });
+  /* idle: a tap every few seconds, through the same press and release as real input */
+  var autoT = 0, autoN = 0, autoHold = 0;
+  function stopAuto() { T.clear(autoHold); items.forEach(function (it) { if (it.auto) { it.auto = false; release(it); } }); }
+  function autoTap() {
+    autoT = 0;
+    if (!vis) return;
+    if (!RM && !document.hidden && performance.now() - lastUser > 5000 && !items.some(function (o) { return o.down; })) {
+      var it = items[autoN++ % items.length];
+      it.auto = true; press(it);
+      autoHold = T.set(function () { it.auto = false; release(it); toggleHeart(it); }, autoN % 2 ? 260 : 120);
+    }
+    autoT = T.set(autoTap, 2600);
+  }
+  items.forEach(function (it) { draw(it, 0); });
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { if (items.some(function (o) { return o.live; })) run(); if (!autoT) autoT = T.set(autoTap, 700); }
+    else { stopAuto(); T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['squash-and-stretch-press'] = [
+  '<button class="squish">Press me</button>',
+  '',
+  '.squish { transform-origin: 50% 100%; touch-action: manipulation; } /* it squashes onto the floor */',
+  '',
+  '// two springs (mass 1): a stiff, nearly critical one for the press,',
+  '// and a loose one for the release (stiffness 400, damping 10: ratio .25) that rebounds past rest',
+  'const PRESS = { k: 1400, c: 2 * Math.sqrt(1400) * .9 }, REL = { k: 400, c: 10 };',
+  'let s = 0, v = 0, target = 0, sp = REL, t0 = 0, last = 0, acc = 0;',
+  '',
+  'function draw() { // keep the volume: shorter means wider, taller means narrower',
+  '  btn.style.transform = `scale(${1 + s * .8}, ${1 - s})`;',
+  '}',
+  'function frame(now) {',
+  '  acc += last ? Math.min(.05, (now - last) / 1000) : 0; last = now;',
+  '  for (; acc >= 1 / 240; acc -= 1 / 240) {              // fixed step: same curve at any refresh rate',
+  '    v += (sp.k * (target - s) - sp.c * v) / 240; s += v / 240;',
+  '  }',
+  '  draw();',
+  '  if (Math.abs(s - target) > .0004 || Math.abs(v) > .01) requestAnimationFrame(frame); else last = 0;',
+  '}',
+  'const go = () => { if (!last) requestAnimationFrame(frame); };',
+  '',
+  'btn.addEventListener("pointerdown", e => {',
+  '  btn.setPointerCapture(e.pointerId);',
+  '  t0 = performance.now(); target = .1; sp = PRESS; go();  // scale(1.08, .9)',
+  '});',
+  'btn.addEventListener("pointerup", () => {',
+  '  // a quick tap still squashes most of the way first, then springs into a stretch',
+  '  setTimeout(() => { target = 0; sp = REL; go(); }, Math.max(0, 90 - (performance.now() - t0)));',
+  '});'
+].join('\n');
+
+/* ---------- liquid wave fill button: two sine waves rise on a spring and refill the label ---------- */
+demos['liquid-wave-fill-button'] = function (st, x) {
+  var cid = ESS3.id('lwfc'), gid = ESS3.id('lwfg');
+  st.innerHTML = '<div class="lwf"><button type="button" class="lwf-btn"><svg class="lwf-svg" aria-hidden="true" preserveAspectRatio="none">' +
+    '<defs><clipPath id="' + cid + '"><path class="lwf-cp"/></clipPath><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#2f7cf6"/></linearGradient></defs>' +
+    '<text class="lwf-t lwf-t0" text-anchor="middle" dominant-baseline="central">Fill me up</text><path class="lwf-back"/><path class="lwf-front" fill="url(#' + gid + ')"/>' +
+    '<g clip-path="url(#' + cid + ')"><text class="lwf-t lwf-t1" text-anchor="middle" dominant-baseline="central">Fill me up</text></g></svg>' +
+    '<span class="lwf-sr">Fill me up</span></button><p class="lwf-hint">Hover the button</p></div>';
+  var root = st.firstChild, btn = $('.lwf-btn', root), svg = $('.lwf-svg', root), T = iosLater();
+  var front = $('.lwf-front', root), back = $('.lwf-back', root), cp = $('.lwf-cp', root), texts = [].slice.call(root.querySelectorAll('.lwf-t'));
+  var W = 220, H = 60, L = 0, V = 0, TG = 0, ph1 = 0, ph2 = 1.7, splash = 0;
+  var raf = 0, last = 0, acc = 0, vis = true, hover = false, lastUser = -1e9, drainT = 0, autoT = 0, STEP = 1 / 120;
+  function fit(cr) { // the svg's own box (fractional, without the :active scale), so the wave meets both edges exactly
+    var r = cr || svg.getBoundingClientRect(); if (!r.width) return;
+    W = r.width; H = r.height;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    texts.forEach(function (t) { t.setAttribute('x', W / 2); t.setAttribute('y', H / 2 + .5); });
+    draw();
+  }
+  function wave(surf, amp, k, ph, k2, phb) { // a sum of two sines, closed below the button
+    var d = 'M0 ' + (H + 4), n = 28;
+    for (var i = 0; i <= n; i++) { var px = W * i / n; d += ' L' + px.toFixed(1) + ' ' + (surf + amp * Math.sin(k * px + ph) + amp * .35 * Math.sin(k2 * px + phb)).toFixed(2); }
+    return d + ' L' + W + ' ' + (H + 4) + 'Z';
+  }
+  function draw() {
+    var A = RM ? 0 : (3 + Math.min(5, Math.abs(V) * 6) + splash) * (1 - .6 * Math.max(0, L - .85) / .15); // calmer when full
+    var lv = clamp(L, -.05, 1.08), surf = (H + A + 3) - lv * (H + 2 * A + 6), k = 2 * Math.PI / (W * .62);
+    var fd = wave(surf, A, k, ph1, k * 2.3, ph1 * 1.6);
+    front.setAttribute('d', fd); cp.setAttribute('d', fd); // the dark label is clipped by the same wave
+    back.setAttribute('d', wave(surf - 2.5, A * .85, k * .8, ph2, k * 1.7, -ph2 * 1.3));
+    btn.classList.toggle('lwf-full', L > .92 && TG === 1);
+  }
+  function step(dt) { // rising: slightly underdamped, so it sloshes; draining: critically damped
+    var rise = TG > L, w = 2 * Math.PI / (rise ? 1.05 : .7), kk = w * w, c = 2 * (rise ? .75 : 1) * w;
+    V += (-kk * (L - TG) - c * V) * dt; L += V * dt;
+    ph1 += 3.1 * dt; ph2 -= 2.2 * dt; splash *= Math.exp(-dt * 3);
+  }
+  function frame(now) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    while (acc >= STEP) { step(STEP); acc -= STEP; }
+    draw();
+    if (Math.abs(L - TG) < .0015 && Math.abs(V) < .002 && splash < .05) { L = TG; V = 0; splash = 0; draw(); return; }
+    kick();
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = STEP; raf = requestAnimationFrame(frame); } }
+  function setT(v) { TG = v; if (RM) { L = v; V = 0; draw(); return; } kick(); }
+  x.on(btn, 'pointerenter', function (e) { lastUser = performance.now(); T.clear(drainT); if (e.pointerType !== 'touch') { hover = true; setT(1); } });
+  x.on(btn, 'pointerleave', function (e) { lastUser = performance.now(); if (e.pointerType !== 'touch') { hover = false; setT(0); } });
+  x.on(btn, 'pointerdown', function (e) { lastUser = performance.now(); T.clear(drainT); if (e.pointerType === 'touch') setT(1); });
+  x.on(btn, 'pointerup', function (e) { if (e.pointerType === 'touch') { T.clear(drainT); drainT = T.set(function () { setT(0); }, 700); } });
+  x.on(btn, 'click', function () { lastUser = performance.now(); if (!RM) { splash = 3; V -= .9; kick(); } });
+  x.on(btn, 'focus', function () { if (btn.matches(':focus-visible')) { lastUser = performance.now(); setT(1); } });
+  x.on(btn, 'blur', function () { if (!hover) setT(0); });
+  /* idle: fill, hold, drain */
+  function idle() {
+    autoT = 0;
+    if (!vis) return;
+    if (!RM && !document.hidden && !hover && document.activeElement !== btn && performance.now() - lastUser > 3500) {
+      setT(1); T.clear(drainT);
+      drainT = T.set(function () { if (!hover && document.activeElement !== btn) setT(0); }, 1700);
+    }
+    autoT = T.set(idle, 4300);
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (en) { fit(en[0].contentRect); }); ro.observe(svg); x.offs.push(function () { ro.disconnect(); }); }
+  fit();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT) autoT = T.set(idle, 1500); }
+    else { T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['liquid-wave-fill-button'] = [
+  '<button class="fill-btn">',
+  '  <svg preserveAspectRatio="none" aria-hidden="true">',
+  '    <clipPath id="liquid"><path class="cp"/></clipPath>',
+  '    <text class="t0" x="50%" y="50%" text-anchor="middle" dominant-baseline="central">Fill me up</text>',
+  '    <path class="back"/><path class="front"/>',
+  '    <g clip-path="url(#liquid)"><text class="t1" x="50%" y="50%" text-anchor="middle" dominant-baseline="central">Fill me up</text></g>',
+  '  </svg>',
+  '</button>',
+  '',
+  '.fill-btn { position: relative; overflow: hidden; border-radius: 16px; }  /* the radius clips the liquid */',
+  '.fill-btn svg { position: absolute; inset: 0; width: 100%; height: 100%; }',
+  '.t0 { fill: #ededec; } .t1 { fill: #06142b; } .front { fill: #2f7cf6; } .back { fill: #6ebeff6b; }',
+  '',
+  'const svg = btn.querySelector("svg"), W = btn.offsetWidth, H = btn.offsetHeight;',
+  'svg.setAttribute("viewBox", `0 0 ${W} ${H}`);',
+  'let L = 0, V = 0, target = 0, ph = 0;',
+  'function wave(surf, amp, k, p) {           // two sines, closed under the button',
+  '  let d = `M0 ${H + 4}`;',
+  '  for (let i = 0; i <= 28; i++) { const x = W * i / 28; d += ` L${x} ${surf + amp * Math.sin(k * x + p) + amp * .35 * Math.sin(k * 2.3 * x + p * 1.6)}`; }',
+  '  return d + ` L${W} ${H + 4}Z`;',
+  '}',
+  'function frame() {',
+  '  const w = 2 * Math.PI / (target > L ? 1.05 : .7), zeta = target > L ? .75 : 1;  // rise sloshes, drain does not',
+  '  for (let i = 0; i < 2; i++) { V += (-w * w * (L - target) - 2 * zeta * w * V) / 120; L += V / 120; ph += 3.1 / 120; }',
+  '  const A = 3 + Math.min(5, Math.abs(V) * 6), surf = (H + A + 3) - L * (H + 2 * A + 6);',
+  '  const d = wave(surf, A, 2 * Math.PI / (W * .62), ph);',
+  '  svg.querySelector(".front").setAttribute("d", d);',
+  '  svg.querySelector(".cp").setAttribute("d", d);           // the dark label shows only under the liquid',
+  '  svg.querySelector(".back").setAttribute("d", wave(surf - 2.5, A * .85, 2 * Math.PI / (W * .78), -ph));',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'btn.addEventListener("pointerenter", () => target = 1);',
+  'btn.addEventListener("pointerleave", () => target = 0);',
+  'requestAnimationFrame(frame);'
+].join('\n');
+
+/* ---------- trash lid delete: the lid opens, the row arcs in, the lid falls shut ---------- */
+var TLD_BIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>';
+demos['trash-lid-delete'] = function (st, x) {
+  var FILES = [['PDF', '#ff6b5e', 'Invoice.pdf', '214 KB'], ['TXT', '#ffc24a', 'Notes.txt', '3 KB'], ['JPG', '#5ec8ff', 'Beach.jpg', '2.4 MB']];
+  st.innerHTML = '<div class="tld"><div class="tld-wrap"><ul class="tld-list" aria-label="Files">' + FILES.map(function (f) {
+    return '<li class="tld-row"><span class="tld-ic" style="--c:' + f[1] + '">' + f[0] + '</span><span class="tld-tx"><b>' + f[2] + '</b><i>' + f[3] + '</i></span>' +
+      '<button type="button" class="tld-del" aria-label="Delete ' + f[2] + '">' + TLD_BIN + '</button></li>';
+  }).join('') + '</ul><div class="tld-binbox"><svg class="tld-bin" viewBox="0 0 64 76" aria-hidden="true">' +
+    '<g class="tld-body"><path class="tld-can" d="M11 24h42l-3.6 43.2a5 5 0 0 1-5 4.6H19.6a5 5 0 0 1-5-4.6z"/><path class="tld-rib" d="M24.5 33v28M32 33v28M39.5 33v28"/></g>' +
+    '<g class="tld-lid"><path class="tld-handle" d="M24 14.5v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><rect class="tld-bar" x="6" y="14.5" width="52" height="6" rx="3"/></g>' +
+    '</svg><span class="tld-count" aria-hidden="true">0</span></div></div>' +
+    '<div class="tld-foot"><span class="tld-hint">Click a bin icon on a row</span><button type="button" class="tld-undo" tabindex="-1">Undo</button></div>' +
+    '<span class="tld-sr" aria-live="polite"></span></div>';
+  var root = st.firstChild, list = $('.tld-list', root), rows = [].slice.call(root.querySelectorAll('.tld-row'));
+  var binbox = $('.tld-binbox', root), bin = $('.tld-bin', root), lid = $('.tld-lid', root), body = $('.tld-body', root);
+  var countEl = $('.tld-count', root), undoBtn = $('.tld-undo', root), hint = $('.tld-hint', root), sr = $('.tld-sr', root), T = iosLater();
+  var OPEN = slLin(.72, .28), CLOSE = slLin(.42, .32); // the lid flips up fast with a hint of overshoot, then drops and bounces once on the rim
+  var opens = 0, lidAnim = null, deleted = [], tidy = 0;
+  function lidTo(angle, lift, sp) { // the lid hinges on its right end
+    var cur = getComputedStyle(lid).transform, to = 'translateY(' + lift + 'px) rotate(' + angle + 'deg)';
+    if (lidAnim) lidAnim.cancel();
+    lid.style.transform = to;
+    if (!RM) lidAnim = lid.animate([{ transform: cur === 'none' ? 'none' : cur }, { transform: to }], { duration: sp.d, easing: sp.e, fill: 'forwards' });
+  }
+  function openLid() { opens++; lidTo(28, -3, OPEN); }
+  function closeLid() { // it shuts only when the last item in flight has landed
+    opens = Math.max(0, opens - 1);
+    if (opens) return;
+    lidTo(0, 0, CLOSE);
+    if (!RM) body.animate([{ transform: 'none' }, { transform: 'translateY(1.6px) scale(1.03, .96)', offset: .3 }, { transform: 'none' }], { duration: 300, delay: 90, easing: 'cubic-bezier(.3,.7,.4,1)' });
+  }
+  function setCount() {
+    countEl.textContent = deleted.length;
+    binbox.classList.toggle('tld-full', deleted.length > 0);
+    undoBtn.classList.toggle('tld-on', deleted.length > 0);
+    undoBtn.tabIndex = deleted.length ? 0 : -1;
+    hint.textContent = deleted.length === rows.length ? 'All gone, putting them back' : deleted.length ? 'Undo pulls it back out' : 'Click a bin icon on a row';
+  }
+  function rel(n) { var a = n.getBoundingClientRect(), r = root.getBoundingClientRect(); return { x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }; }
+  function mouth() { var b = rel(bin), s = b.w / 64; return { x: b.x + 30 * s, y: b.y + 22 * s, s: s }; } // the bin opening, in tile coordinates
+  function makeGhost(row) {
+    var g = document.createElement('div');
+    g.className = 'tld-ghost';
+    g.innerHTML = $('.tld-ic', row).outerHTML + '<b>' + esc($('b', row).textContent) + '</b>';
+    root.appendChild(g);
+    return g;
+  }
+  function collapse(row, show, done) { // the row folds away (or opens again) so the list closes up
+    if (show) row.classList.remove('tld-gone');
+    var h = row.offsetHeight || 40, pad = getComputedStyle(row).paddingTop;
+    if (RM) { if (!show) row.classList.add('tld-gone'); if (done) done(); return h; }
+    var kf = [{ height: h + 'px', opacity: 1, paddingTop: pad, paddingBottom: pad }, { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px' }];
+    var a = row.animate(show ? kf.reverse() : kf, { duration: 280, easing: 'cubic-bezier(.32,.72,0,1)' });
+    a.onfinish = function () { if (!show) row.classList.add('tld-gone'); if (done) done(); };
+    return h;
+  }
+  function del(row) {
+    if (row._busy || row.classList.contains('tld-gone')) return;
+    row._busy = true;
+    deleted.push(row); setCount();
+    sr.textContent = $('b', row).textContent + ' moved to the bin';
+    if (RM) { collapse(row, false); row._busy = false; checkAll(); return; }
+    row.classList.add('tld-hot');
+    var src = rel(row), g = makeGhost(row), gw = g.offsetWidth, gh = g.offsetHeight, m = mouth();
+    var x0 = src.x + 6, y0 = src.y + (src.h - gh) / 2, cx = m.x - gw / 2, cy = m.y - gh / 2;
+    var edge = Math.max(0, (gh * .15 - 2) / .3); // the part already below the rim is clipped, so it really drops inside
+    openLid();
+    // a small lift (anticipation), an arc up and over to the mouth while it shrinks, then the drop inside
+    var fly = g.animate([
+      { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', clipPath: 'inset(0px 0px 0px 0px)', offset: 0 },
+      { transform: 'translate(' + x0 + 'px,' + (y0 - 4) + 'px) scale(1.06)', clipPath: 'inset(0px 0px 0px 0px)', offset: .16, easing: 'cubic-bezier(.45,0,.55,1)' },
+      { transform: 'translate(' + ((x0 + cx) / 2) + 'px,' + (Math.min(y0, cy) - 26 * m.s) + 'px) scale(.62)', clipPath: 'inset(0px 0px 0px 0px)', offset: .58, easing: 'cubic-bezier(.4,0,.8,.6)' },
+      { transform: 'translate(' + cx + 'px,' + (cy - 2) + 'px) scale(.3)', clipPath: 'inset(0px 0px ' + edge + 'px 0px)', offset: .84, easing: 'cubic-bezier(.5,0,1,1)' },
+      { transform: 'translate(' + cx + 'px,' + (cy + 16 * m.s) + 'px) scale(.22)', clipPath: 'inset(0px 0px ' + gh + 'px 0px)', offset: 1 }
+    ], { duration: 560, easing: 'linear', fill: 'forwards' });
+    T.set(function () { collapse(row, false, function () { row.classList.remove('tld-hot'); }); }, 140);
+    fly.onfinish = function () { g.remove(); closeLid(); row._busy = false; checkAll(); };
+  }
+  function undo() { // the reverse trip: out of the bin, over the arc, back into its row
+    var top = deleted[deleted.length - 1];
+    if (!top) return;
+    if (top._busy) { T.set(undo, 120); return; } // still flying in: it comes back out once it has landed
+    var row = deleted.pop();
+    setCount();
+    sr.textContent = $('b', row).textContent + ' restored';
+    row._busy = true;
+    if (RM) { collapse(row, true); row._busy = false; return; }
+    openLid();
+    var m = mouth();
+    T.set(function () {
+      var h = collapse(row, true), dst = rel(row), g = makeGhost(row), gw = g.offsetWidth, gh = g.offsetHeight;
+      var x1 = dst.x + 6, y1 = dst.y + (h - gh) / 2, cx = m.x - gw / 2, cy = m.y - gh / 2; // the row is still opening, so aim at its full height
+      row.style.visibility = 'hidden';
+      var fly = g.animate([
+        { transform: 'translate(' + cx + 'px,' + (cy + 16 * m.s) + 'px) scale(.22)', clipPath: 'inset(0px 0px ' + gh + 'px 0px)', offset: 0, easing: 'cubic-bezier(0,0,.5,1)' },
+        { transform: 'translate(' + cx + 'px,' + (cy - 6) + 'px) scale(.34)', clipPath: 'inset(0px 0px 0px 0px)', offset: .22, easing: 'cubic-bezier(.2,.4,.6,1)' },
+        { transform: 'translate(' + ((x1 + cx) / 2) + 'px,' + (Math.min(y1, cy) - 26 * m.s) + 'px) scale(.7)', clipPath: 'inset(0px 0px 0px 0px)', offset: .55, easing: 'cubic-bezier(.3,.3,.3,1)' },
+        { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(1)', clipPath: 'inset(0px 0px 0px 0px)', offset: 1 }
+      ], { duration: 480, easing: 'linear', fill: 'forwards' });
+      T.set(closeLid, 160);
+      fly.onfinish = function () { row.style.visibility = ''; g.remove(); row._busy = false; };
+    }, 90);
+  }
+  function checkAll() { // all three in the bin: put them back one by one
+    T.clear(tidy);
+    if (deleted.length === rows.length) tidy = T.set(function restore() { if (deleted.length) { undo(); tidy = T.set(restore, 260); } }, 1300);
+  }
+  var userUntil = 0, vis = true, hover = false, demoT = 0, step = 0;
+  function touched() { userUntil = Date.now() + 6000; }
+  x.on(list, 'click', function (e) { var b = e.target.closest('.tld-del'); if (!b) return; touched(); del(b.closest('.tld-row')); });
+  x.on(undoBtn, 'click', function () { touched(); T.clear(tidy); undo(); });
+  x.on(root, 'pointerenter', function () { hover = true; });
+  x.on(root, 'pointerleave', function () { hover = false; });
+  /* idle: delete one row, then undo it */
+  function demo() {
+    demoT = 0;
+    if (!vis || RM) return;
+    var wait = userUntil - Date.now();
+    if (hover || root.contains(document.activeElement) || wait > 0) { demoT = T.set(demo, Math.max(wait, 1500)); return; }
+    if (step % 2 === 0) {
+      var live = rows.filter(function (r) { return !r.classList.contains('tld-gone') && !r._busy; });
+      if (live.length) del(live[(step / 2) % live.length | 0]);
+    } else if (deleted.length) undo();
+    step++;
+    demoT = T.set(demo, step % 2 ? 1700 : 2400);
+  }
+  setCount();
+  n28Vis(st, x, function (on) { vis = on; if (on) { if (!demoT) demoT = T.set(demo, 1200); } else { T.clear(demoT); demoT = 0; } });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['trash-lid-delete'] = [
+  '<svg class="bin" viewBox="0 0 64 76">',
+  '  <g class="body"><path d="M11 24h42l-3.6 43.2a5 5 0 0 1-5 4.6H19.6a5 5 0 0 1-5-4.6z"/></g>',
+  '  <g class="lid"><path d="M24 14.5v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><rect x="6" y="14.5" width="52" height="6" rx="3"/></g>',
+  '</svg>',
+  '',
+  '.lid  { transform-box: view-box; transform-origin: 58px 20.5px; } /* the hinge: the right end of the lid */',
+  '.body { transform-box: view-box; transform-origin: 32px 72px; }',
+  '',
+  '// a spring (damping ratio, response) as a CSS linear() easing',
+  'function spring(z, resp) {',
+  '  const w = 2 * Math.PI / resp, wd = w * Math.sqrt(1 - z * z), D = 6 / (z * w), pts = [];',
+  '  const f = t => 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));',
+  '  for (let i = 0; i <= 60; i++) pts.push(i === 60 ? 1 : f(D * i / 60).toFixed(4));',
+  '  return { easing: `linear(${pts})`, duration: D * 1000 };',
+  '}',
+  'const OPEN = spring(.72, .28), CLOSE = spring(.42, .32);  // the close bounces once on the rim',
+  '',
+  'async function remove(row) {',
+  '  lid.animate([{ transform: "none" }, { transform: "translateY(-3px) rotate(28deg)" }], { ...OPEN, fill: "forwards" });',
+  '  const a = row.getBoundingClientRect(), b = bin.getBoundingClientRect();',
+  '  const ghost = row.cloneNode(true); /* position: fixed at a.left, a.top */',
+  '  document.body.append(ghost);',
+  '  const dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height * .3 - a.top - a.height / 2;',
+  '  row.animate([{ height: a.height + "px" }, { height: "0px", opacity: 0 }], { duration: 280, delay: 140 });',
+  '  await ghost.animate([                    // lift, arc over the rim while shrinking, then drop in',
+  '    { transform: "none" },',
+  '    { transform: "translateY(-4px) scale(1.06)", offset: .16 },',
+  '    { transform: `translate(${dx / 2}px, ${Math.min(0, dy) - 26}px) scale(.62)`, offset: .58 },',
+  '    { transform: `translate(${dx}px, ${dy}px) scale(.3)`, offset: .84 },',
+  '    { transform: `translate(${dx}px, ${dy + 16}px) scale(.22)`, clipPath: "inset(0 0 100% 0)" }',
+  '  ], { duration: 560, fill: "forwards" }).finished;',
+  '  ghost.remove(); row.remove();',
+  '  lid.animate([{ transform: "translateY(-3px) rotate(28deg)" }, { transform: "none" }], { ...CLOSE, fill: "forwards" });',
+  '  body.animate([{ transform: "none" }, { transform: "translateY(1.6px) scale(1.03, .96)", offset: .3 }, { transform: "none" }], { duration: 300, delay: 90 });',
+  '}'
+].join('\n');
+
+/* ---------- lock shackle unlock: the shackle lifts and swings open on its long leg ---------- */
+demos['lock-shackle-unlock'] = function (st, x) {
+  st.innerHTML = '<div class="lsu"><button type="button" class="lsu-btn" aria-pressed="false" aria-label="Unlock"><span class="lsu-glow" aria-hidden="true"></span>' +
+    '<svg class="lsu-svg" viewBox="0 0 80 100" aria-hidden="true"><g class="lsu-lift"><g class="lsu-swing"><path class="lsu-shackle" d="M24 52V34a16 16 0 0 1 32 0v34"/></g></g>' +
+    '<g class="lsu-body"><rect class="lsu-case" x="11" y="46" width="58" height="46" rx="13"/><rect class="lsu-shine" x="17" y="51" width="46" height="3" rx="1.5"/>' +
+    '<g class="lsu-key"><circle cx="40" cy="66" r="5.2"/><rect x="37.8" y="68" width="4.4" height="11" rx="2.2"/></g></g></svg></button>' +
+    '<div class="lsu-state" aria-live="polite"><span class="lsu-s0">Locked</span><span class="lsu-s1">Unlocked</span></div>' +
+    '<p class="lsu-hint">Click the lock to open or close it</p></div>';
+  var root = st.firstChild, btn = $('.lsu-btn', root), lift = $('.lsu-lift', root), swing = $('.lsu-swing', root), body = $('.lsu-body', root), T = iosLater();
+  var LIFT = slLin(.55, .3), SWING = slLin(.5, .42), BACK = slLin(.9, .22); // pops up with a little overshoot, swings open and rocks once, swings home with almost no bounce
+  var open = false, anims = [];
+  function cur(n) { var m = getComputedStyle(n).transform; return m === 'none' ? 'matrix(1,0,0,1,0,0)' : m; }
+  function go(n, kf, opt) { var a = n.animate(kf, Object.assign({ fill: 'both' }, opt)); anims.push(a); return a; }
+  function stopAll() { // freeze where things are, so a quick second click reverses from the current pose
+    var poses = [lift, swing, body].map(cur);
+    anims.forEach(function (a) { a.cancel(); }); anims = [];
+    [lift, swing, body].forEach(function (n, i) { n.style.transform = poses[i]; });
+  }
+  function set(v) {
+    open = v;
+    root.classList.toggle('lsu-open', open);
+    btn.setAttribute('aria-pressed', open);
+    btn.setAttribute('aria-label', open ? 'Lock' : 'Unlock');
+    if (RM) {
+      anims.forEach(function (a) { a.cancel(); }); anims = [];
+      lift.style.transform = open ? 'translateY(-12px)' : 'none'; swing.style.transform = open ? 'rotate(26deg)' : 'none';
+      return;
+    }
+    stopAll();
+    if (open) { // anticipation: the shackle presses down 2 px, then springs up and swings open while the body bounces
+      go(lift, [{ transform: cur(lift) }, { transform: 'translateY(2px)' }], { duration: 70, easing: 'cubic-bezier(.4,0,.6,1)' })
+        .onfinish = function () { if (open) go(lift, [{ transform: 'translateY(2px)' }, { transform: 'translateY(-12px)' }], { duration: LIFT.d, easing: LIFT.e }); };
+      go(swing, [{ transform: cur(swing) }, { transform: 'rotate(26deg)' }], { duration: SWING.d, delay: 150, easing: SWING.e });
+      go(body, [{ transform: 'none' }, { transform: 'translateY(1.5px) scale(1.04, .95)', offset: .25 }, { transform: 'translateY(-1px) scale(.99, 1.02)', offset: .6 }, { transform: 'none' }], { duration: 380, delay: 70, easing: 'cubic-bezier(.3,.6,.4,1)' });
+      lift.style.transform = 'translateY(-12px)'; swing.style.transform = 'rotate(26deg)';
+    } else { // swing home first, then the shackle drops in and the body takes the click
+      go(swing, [{ transform: cur(swing) }, { transform: 'rotate(0deg)' }], { duration: BACK.d, easing: BACK.e });
+      go(lift, [{ transform: cur(lift) }, { transform: 'translateY(-12px)', offset: .5 }, { transform: 'translateY(.8px)', offset: .82 }, { transform: 'translateY(0px)' }], { duration: 300, delay: 60, easing: 'cubic-bezier(.55,0,.9,.5)' });
+      go(body, [{ transform: 'none' }, { transform: 'translateY(2px) scale(1.03, .96)', offset: .4 }, { transform: 'none' }], { duration: 220, delay: 270, easing: 'cubic-bezier(.3,.7,.4,1)' });
+      lift.style.transform = 'none'; swing.style.transform = 'none';
+    }
+  }
+  function down() { btn.classList.add('lsu-press'); }
+  function up() { btn.classList.remove('lsu-press'); }
+  var userUntil = 0, vis = true, hover = false, demoT = 0;
+  x.on(btn, 'pointerdown', down);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { x.on(btn, ev, up); });
+  x.on(btn, 'click', function () { up(); userUntil = Date.now() + 6000; set(!open); });
+  x.on(root, 'pointerenter', function () { hover = true; });
+  x.on(root, 'pointerleave', function () { hover = false; });
+  /* idle: unlock, pause, lock */
+  function demo() {
+    demoT = 0;
+    if (!vis || RM) return;
+    var wait = userUntil - Date.now();
+    if (hover || root.contains(document.activeElement) || wait > 0) { demoT = T.set(demo, Math.max(wait, 1500)); return; }
+    down(); T.set(function () { up(); set(!open); }, 110);
+    demoT = T.set(demo, open ? 2000 : 2400);
+  }
+  n28Vis(st, x, function (on) { vis = on; if (on) { if (!demoT) demoT = T.set(demo, 1200); } else { T.clear(demoT); demoT = 0; } });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['lock-shackle-unlock'] = [
+  '<button class="lock" aria-pressed="false" aria-label="Unlock">',
+  '  <svg viewBox="0 0 80 100">',
+  '    <g class="lift"><g class="swing"><path class="shackle" d="M24 52V34a16 16 0 0 1 32 0v34"/></g></g>',
+  '    <g class="body"><rect x="11" y="46" width="58" height="46" rx="13"/></g>',
+  '  </svg>',
+  '</button>',
+  '',
+  '.lock svg g { transform-box: view-box; }',
+  '.swing { transform-origin: 56px 50px; }   /* the long right leg stays in the body: it is the hinge */',
+  '.body  { transform-origin: 40px 92px; }',
+  '.shackle { fill: none; stroke: #9e9daa; stroke-width: 7.5; stroke-linecap: round; }',
+  '.lock[aria-pressed="true"] rect { fill: #30d158; transition: fill .3s; }',
+  '',
+  '// a spring (damping ratio, response) as a CSS linear() easing',
+  'function spring(z, resp) {',
+  '  const w = 2 * Math.PI / resp, wd = w * Math.sqrt(1 - z * z), D = 6 / (z * w), pts = [];',
+  '  const f = t => 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));',
+  '  for (let i = 0; i <= 60; i++) pts.push(i === 60 ? 1 : f(D * i / 60).toFixed(4));',
+  '  return { easing: `linear(${pts})`, duration: D * 1000 };',
+  '}',
+  'const LIFT = spring(.55, .3), SWING = spring(.5, .42), BACK = spring(.9, .22);',
+  'lock.addEventListener("click", () => {',
+  '  const open = lock.getAttribute("aria-pressed") !== "true";',
+  '  lock.setAttribute("aria-pressed", open);',
+  '  const o = { fill: "both" };',
+  '  if (open) {',
+  '    lift.animate([{ transform: "none" }, { transform: "translateY(2px)" }], { duration: 70 })   // anticipation',
+  '      .onfinish = () => lift.animate([{ transform: "translateY(2px)" }, { transform: "translateY(-12px)" }], { ...LIFT, ...o });',
+  '    swing.animate([{ transform: "none" }, { transform: "rotate(26deg)" }], { ...SWING, delay: 150, ...o });',
+  '    body.animate([{ transform: "none" }, { transform: "translateY(1.5px) scale(1.04, .95)", offset: .25 }, { transform: "none" }], { duration: 380, delay: 70 });',
+  '  } else {',
+  '    swing.animate([{ transform: "rotate(26deg)" }, { transform: "none" }], { ...BACK, ...o });',
+  '    lift.animate([{ transform: "translateY(-12px)" }, { transform: "translateY(-12px)", offset: .5 }, { transform: "translateY(.8px)", offset: .82 }, { transform: "none" }], { duration: 300, delay: 60, ...o });',
+  '    body.animate([{ transform: "none" }, { transform: "translateY(2px) scale(1.03, .96)", offset: .4 }, { transform: "none" }], { duration: 220, delay: 270 }); // the click',
+  '  }',
+  '});'
+].join('\n');
+
+/* ---------- bookmark ribbon fill: liquid rises inside the ribbon, then it pops ---------- */
+demos['bookmark-ribbon-fill'] = function (st, x) {
+  var cid = ESS3.id('brfc'), gid = ESS3.id('brfg'), RIB = 'M6 3h12a3 3 0 0 1 3 3v20.6a.9.9 0 0 1-1.42.74L12 22l-7.58 5.34A.9.9 0 0 1 3 26.6V6a3 3 0 0 1 3-3z';
+  st.innerHTML = '<div class="brf"><div class="brf-card"><div class="brf-thumb" aria-hidden="true"><i></i><i></i></div>' +
+    '<div class="brf-tx"><span class="brf-kick">6 min read</span><b class="brf-title">Springs 101</b>' +
+    '<span class="brf-state" aria-hidden="true"><span class="brf-s0">Not saved</span><span class="brf-s1">Saved for later</span></span></div>' +
+    '<button type="button" class="brf-btn" aria-pressed="false" aria-label="Save article"><svg viewBox="0 0 24 30" aria-hidden="true">' +
+    '<defs><clipPath id="' + cid + '"><path d="' + RIB + '"/></clipPath><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs>' +
+    '<g clip-path="url(#' + cid + ')"><g class="brf-level"><path class="brf-wave" d="M-24 1.2 q3 -2.4 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 V40 H-24z" fill="url(#' + gid + ')"/></g></g>' +
+    '<path class="brf-line" d="' + RIB + '"/></svg></button></div>' +
+    '<p class="brf-hint">Click the bookmark to save, again to remove</p></div>';
+  var root = st.firstChild, btn = $('.brf-btn', root), svg = $('svg', btn), T = iosLater();
+  var on = false, pop = null, moveT = 0;
+  function set(v) {
+    on = v;
+    root.classList.toggle('brf-on', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Remove from saved' : 'Save article');
+    if (RM) return;
+    root.classList.add('brf-moving'); T.clear(moveT); // the surface sloshes only while the level moves
+    moveT = T.set(function () { root.classList.remove('brf-moving'); }, 420);
+    if (pop) pop.cancel();
+    // save: the ribbon swells as it fills, overshoots to 1.15 and settles; remove: a small dip
+    pop = svg.animate(on
+      ? [{ transform: 'scale(.88)' }, { transform: 'scale(1)', offset: .3 }, { transform: 'scale(1.15)', offset: .6 }, { transform: 'scale(.97)', offset: .82 }, { transform: 'scale(1)' }]
+      : [{ transform: 'scale(.88)' }, { transform: 'scale(.94)', offset: .4 }, { transform: 'scale(1)' }],
+      { duration: on ? 560 : 300, easing: on ? 'cubic-bezier(.3,.6,.4,1)' : 'cubic-bezier(.2,.8,.3,1)' });
+  }
+  function down() { btn.classList.add('brf-press'); }
+  function up() { btn.classList.remove('brf-press'); }
+  var userUntil = 0, vis = true, hover = false, demoT = 0;
+  x.on(btn, 'pointerdown', down);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { x.on(btn, ev, up); });
+  x.on(btn, 'click', function () { up(); userUntil = Date.now() + 6000; set(!on); });
+  x.on(root, 'pointerenter', function () { hover = true; });
+  x.on(root, 'pointerleave', function () { hover = false; });
+  /* idle: save, then remove */
+  function demo() {
+    demoT = 0;
+    if (!vis || RM) return;
+    var wait = userUntil - Date.now();
+    if (hover || root.contains(document.activeElement) || wait > 0) { demoT = T.set(demo, Math.max(wait, 1500)); return; }
+    down(); T.set(function () { up(); set(!on); }, 110);
+    demoT = T.set(demo, on ? 2000 : 2800);
+  }
+  n28Vis(st, x, function (v) { vis = v; if (v) { if (!demoT) demoT = T.set(demo, 1200); } else { T.clear(demoT); demoT = 0; } });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['bookmark-ribbon-fill'] = [
+  '<button class="bm" aria-pressed="false" aria-label="Save article">',
+  '  <svg viewBox="0 0 24 30">',
+  '    <clipPath id="rib"><path d="M6 3h12a3 3 0 0 1 3 3v20.6a.9.9 0 0 1-1.42.74L12 22l-7.58 5.34A.9.9 0 0 1 3 26.6V6a3 3 0 0 1 3-3z"/></clipPath>',
+  '    <g clip-path="url(#rib)"><g class="level">',
+  '      <path class="wave" d="M-24 1.2 q3 -2.4 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 V40 H-24z"/>',
+  '    </g></g>',
+  '    <path class="line" d="M6 3h12a3 3 0 0 1 3 3v20.6a.9.9 0 0 1-1.42.74L12 22l-7.58 5.34A.9.9 0 0 1 3 26.6V6a3 3 0 0 1 3-3z"/>',
+  '  </svg>',
+  '</button>',
+  '',
+  '.wave { fill: #ffb02e; animation: slosh .7s linear infinite paused; }',
+  '.line { fill: none; stroke: #a9a8b2; stroke-width: 1.7; transition: stroke .25s; }',
+  '/* the level sits below the ribbon, and rises above its top when saved */',
+  '.level { transform: translateY(29px); transition: transform .3s cubic-bezier(.5, 0, .75, .4); }',
+  '.bm[aria-pressed="true"] .level { transform: translateY(-2.6px); transition: transform .38s cubic-bezier(.2, .7, .3, 1); }',
+  '.bm[aria-pressed="true"] .line { stroke: #ffb02e; }',
+  '.bm.moving .wave { animation-play-state: running; }   /* it sloshes only while the level moves */',
+  '@keyframes slosh { to { transform: translateX(12px); } }  /* one wave length: a seamless loop */',
+  '',
+  'bm.addEventListener("click", () => {',
+  '  const on = bm.getAttribute("aria-pressed") !== "true";',
+  '  bm.setAttribute("aria-pressed", on);',
+  '  bm.classList.add("moving"); setTimeout(() => bm.classList.remove("moving"), 420);',
+  '  bm.querySelector("svg").animate(on',
+  '    ? [{ scale: .88 }, { scale: 1, offset: .3 }, { scale: 1.15, offset: .6 }, { scale: .97, offset: .82 }, { scale: 1 }]',
+  '    : [{ scale: .88 }, { scale: .94, offset: .4 }, { scale: 1 }],',
+  '    { duration: on ? 560 : 300, easing: "cubic-bezier(.3, .6, .4, 1)" });',
+  '});'
+].join('\n');
+
+/* ---------- password eye blink: the lid shuts and lashes drop when the password is hidden ---------- */
+demos['password-eye-blink'] = function (st, x) {
+  var id = ESS3.id('peb');
+  st.innerHTML = '<div class="peb"><div class="peb-card"><label class="peb-lab" for="' + id + '">Password</label><div class="peb-field">' +
+    '<svg class="peb-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' +
+    '<input id="' + id + '" class="peb-in" type="password" value="hunter2!rocks" autocomplete="off" spellcheck="false">' +
+    '<button type="button" class="peb-eye peb-hidden" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path class="peb-low" d="M2 12C6 18.5 18 18.5 22 12"/><g class="peb-iris"><circle cx="12" cy="12" r="3.1"/><circle class="peb-glint" cx="13.1" cy="10.9" r=".9"/></g>' +
+    '<path class="peb-lid" d="M2 12C6 5.5 18 5.5 22 12"/><g class="peb-lash"><path d="M7.2 15.6 6 17.8"/><path d="M12 16.9V19.4"/><path d="M16.8 15.6 18 17.8"/></g></svg></button></div>' +
+    '<p class="peb-hint">Click the eye to show or hide</p></div></div>';
+  var root = st.firstChild, inp = $('.peb-in', root), btn = $('.peb-eye', root), T = iosLater();
+  var lastUser = -1e9, vis = true, autoT = 0, pressT = 0, hideT = 0;
+  function shown() { return inp.type === 'text'; }
+  function set(show) {
+    var a = inp.selectionStart, b = inp.selectionEnd;
+    inp.type = show ? 'text' : 'password';
+    try { if (document.activeElement === inp) inp.setSelectionRange(a, b); } catch (err) {} // the caret stays where it was
+    btn.classList.toggle('peb-hidden', !show);
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    inp.classList.remove('peb-swap'); void inp.offsetWidth; inp.classList.add('peb-swap');
+  }
+  x.on(btn, 'pointerdown', function (e) { if (e.isPrimary) lastUser = performance.now(); });
+  x.on(btn, 'click', function () { lastUser = performance.now(); T.clear(hideT); set(!shown()); });
+  x.on(inp, 'focus', function () { lastUser = performance.now(); });
+  x.on(inp, 'input', function () { lastUser = performance.now(); });
+  /* idle: a pretend press shows it, and a second one hides it again */
+  function fakePress() { btn.classList.add('peb-press'); T.clear(pressT); pressT = T.set(function () { btn.classList.remove('peb-press'); set(!shown()); }, 110); }
+  function idle() {
+    autoT = 0;
+    if (!vis) return;
+    if (!RM && !document.hidden && performance.now() - lastUser > 4000 && document.activeElement !== inp && document.activeElement !== btn && !shown()) {
+      fakePress(); T.clear(hideT);
+      hideT = T.set(function () { if (shown() && performance.now() - lastUser > 4000) fakePress(); }, 1700);
+    }
+    autoT = T.set(idle, 4200);
+  }
+  n28Vis(st, x, function (on) { vis = on; if (on) { if (!autoT) autoT = T.set(idle, 1500); } else { T.clear(autoT); autoT = 0; } });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['password-eye-blink'] = [
+  '<input id="pw" type="password">',
+  '<button class="eye hidden" aria-pressed="false" aria-label="Show password">',
+  '  <svg viewBox="0 0 24 24">',
+  '    <path d="M2 12C6 18.5 18 18.5 22 12"/>                        <!-- lower lid -->',
+  '    <g class="iris"><circle cx="12" cy="12" r="3.1"/></g>',
+  '    <path class="lid" d="M2 12C6 5.5 18 5.5 22 12"/>              <!-- upper lid -->',
+  '    <g class="lash"><path d="M7.2 15.6 6 17.8"/><path d="M12 16.9V19.4"/><path d="M16.8 15.6 18 17.8"/></g>',
+  '  </svg>',
+  '</button>',
+  '',
+  '.eye svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }',
+  '.eye .lid, .eye .iris, .eye .lash path { transform-box: view-box; }',
+  '/* open: the lid springs up and the iris pops in */',
+  '.lid  { transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1) .05s; }',
+  '.iris { transform-origin: 12px 14.6px; transition: transform .26s cubic-bezier(.34, 1.56, .64, 1) .1s, opacity .12s .1s; }',
+  '.lash path { transform-origin: 12px 15px; opacity: 0; transform: scaleY(.2); transition: opacity .08s, transform .12s ease-in; }',
+  '/* hidden: the lid flips down over the eye (ease-in, like a real blink), then the lashes drop */',
+  '.hidden .lid  { transform: scaleY(-1); transition: transform .17s cubic-bezier(.55, 0, .8, .3); }',
+  '.hidden .iris { transform: scale(1, 0); opacity: 0; transition: transform .1s cubic-bezier(.55, 0, .8, .3), opacity .06s .06s; }',
+  '.hidden .lash path { opacity: 1; transform: none; transition: opacity .1s .13s, transform .22s cubic-bezier(.34, 1.56, .64, 1) .13s; }',
+  '',
+  'eye.addEventListener("click", () => {',
+  '  const show = pw.type === "password", a = pw.selectionStart, b = pw.selectionEnd;',
+  '  pw.type = show ? "text" : "password";',
+  '  if (document.activeElement === pw) pw.setSelectionRange(a, b);  // keep the caret',
+  '  eye.classList.toggle("hidden", !show);',
+  '  eye.setAttribute("aria-pressed", show);',
+  '  eye.setAttribute("aria-label", show ? "Hide password" : "Show password");',
+  '});'
+].join('\n');
+
+/* ---------- search pill expand: one container turns from a round button into the field ---------- */
+demos['search-pill-expand'] = function (st, x) {
+  var PLACES = [['#ff9f0a', 'Lisbon', 'Portugal'], ['#30d158', 'Bergen', 'Norway'], ['#ff375f', 'Kyoto', 'Japan'], ['#64d2ff', 'Oslo', 'Norway'], ['#bf5af2', 'Lima', 'Peru']];
+  st.innerHTML = '<div class="spx"><div class="spx-bar"><b class="spx-title">Places</b><div class="spx-field">' +
+    '<svg class="spx-mag" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8l4 4"/></svg>' +
+    '<input class="spx-in" type="search" placeholder="Search" aria-label="Search places" tabindex="-1" autocomplete="off" spellcheck="false">' +
+    '<button type="button" class="spx-clear" tabindex="-1" aria-label="Clear text"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.3 7.3l5.4 5.4M12.7 7.3l-5.4 5.4"/></svg></button>' +
+    '<button type="button" class="spx-go" aria-label="Search"></button></div><button type="button" class="spx-cancel" tabindex="-1">Cancel</button></div>' +
+    '<div class="spx-list">' + PLACES.map(function (p) { return '<div class="spx-it"><div><i style="--c:' + p[0] + '"></i><span class="spx-nm">' + p[1] + '</span><span class="spx-co">' + p[2] + '</span></div></div>'; }).join('') + '</div>' +
+    '<p class="spx-none">No results</p><p class="spx-hint">Click the search button, then type</p></div>';
+  var root = st.firstChild, input = $('.spx-in', root), go = $('.spx-go', root), cancel = $('.spx-cancel', root), clear = $('.spx-clear', root), T = iosLater();
+  var items = [].slice.call(root.querySelectorAll('.spx-it')), names = PLACES.map(function (p) { return p[1]; });
+  var SP = slLin(.86, .38); // iOS search bars move critically damped, with a touch of bounce at most
+  if (SP.e.indexOf('linear') === 0) { root.style.setProperty('--spx-e', SP.e); root.style.setProperty('--spx-d', SP.d + 'ms'); }
+  function measureCancel() { root.style.setProperty('--spx-cw', Math.ceil(cancel.offsetWidth) + 'px'); }
+  function filter() {
+    var q = input.value.trim().toLowerCase(), shown = 0;
+    root.classList.toggle('spx-has', input.value.length > 0);
+    items.forEach(function (it, k) {
+      var nm = names[k], i = q ? nm.toLowerCase().indexOf(q) : 0, hit = !q || i >= 0;
+      it.classList.toggle('spx-out', !hit);
+      if (hit) shown++;
+      $('.spx-nm', it).innerHTML = q && hit ? esc(nm.slice(0, i)) + '<mark>' + esc(nm.slice(i, i + q.length)) + '</mark>' + esc(nm.slice(i + q.length)) : esc(nm);
+    });
+    root.classList.toggle('spx-empty', shown === 0);
+  }
+  function open(focus) {
+    measureCancel();
+    root.classList.add('spx-open');
+    input.tabIndex = 0; cancel.tabIndex = 0; clear.tabIndex = 0; go.tabIndex = -1;
+    if (focus) input.focus({ preventScroll: true });
+  }
+  function close(byKey) {
+    var had = root.contains(document.activeElement);
+    input.value = ''; filter();
+    root.classList.remove('spx-open');
+    input.tabIndex = -1; cancel.tabIndex = -1; clear.tabIndex = -1; go.tabIndex = 0;
+    if (had) { if (byKey) go.focus({ preventScroll: true }); else document.activeElement.blur(); } // keyboard users land back on the button
+  }
+  var userUntil = 0, vis = true, hover = false, demoT = 0, demoing = false, steps = [];
+  function touched() { userUntil = Date.now() + 6000; }
+  function stopDemo() { steps.forEach(T.clear); steps = []; if (demoing) { demoing = false; input.value = ''; filter(); } }
+  x.on(go, 'click', function () { stopDemo(); touched(); open(true); });
+  x.on(cancel, 'click', function (e) { stopDemo(); touched(); close(e.detail === 0); });
+  x.on(clear, 'click', function () { touched(); input.value = ''; filter(); input.focus({ preventScroll: true }); });
+  x.on(input, 'input', function () { touched(); filter(); });
+  x.on(input, 'focus', function () { stopDemo(); touched(); });
+  x.on(input, 'keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); touched(); close(true); } }); // Esc folds the field, not the details dialog
+  x.on(root, 'focusout', function (e) { // fold back when focus leaves the tile and the field is empty
+    if (e.relatedTarget && root.contains(e.relatedTarget)) return;
+    T.set(function () { if (!root.contains(document.activeElement) && !input.value && root.classList.contains('spx-open') && !demoing) close(); }, 0);
+  });
+  x.on(root, 'pointerenter', function () { hover = true; });
+  x.on(root, 'pointerleave', function () { hover = false; });
+  /* idle: open, type a few letters, clear, close. It never moves focus. */
+  var WORDS = ['os', 'li', 'ky'], wk = 0;
+  function at(ms, fn) { steps.push(T.set(fn, ms)); }
+  function demo() {
+    demoT = 0;
+    if (!vis || RM) return;
+    var wait = userUntil - Date.now();
+    if (hover || root.contains(document.activeElement) || root.classList.contains('spx-open') || wait > 0) { demoT = T.set(demo, Math.max(wait, 1500)); return; }
+    var w = WORDS[wk++ % WORDS.length];
+    demoing = true; steps = [];
+    open(false);
+    at(560, function () { input.value = w[0]; filter(); });
+    at(760, function () { input.value = w; filter(); });
+    at(2000, function () { input.value = w[0]; filter(); });
+    at(2120, function () { input.value = ''; filter(); });
+    at(2500, function () { demoing = false; close(); });
+    demoT = T.set(demo, 4600);
+  }
+  filter();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { if (!demoT) demoT = T.set(demo, 1200); }
+    else { T.clear(demoT); demoT = 0; if (demoing) { stopDemo(); close(); } }
+  });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['search-pill-expand'] = [
+  '<div class="bar">',
+  '  <div class="field">',
+  '    <svg class="mag" viewBox="0 0 20 20"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8l4 4"/></svg>',
+  '    <input type="search" placeholder="Search" tabindex="-1">',
+  '    <button class="go" aria-label="Search"></button>',
+  '  </div>',
+  '  <button class="cancel" tabindex="-1">Cancel</button>',
+  '</div>',
+  '',
+  '/* one container changes role: a 36 px circle on the right becomes the full field */',
+  '.bar { position: relative; height: 36px; --e: cubic-bezier(.32, .72, 0, 1); }',
+  '.field { position: absolute; top: 0; right: 0; left: calc(100% - 36px); height: 36px; border-radius: 18px;',
+  '  background: #7676803d; overflow: hidden; transition: left .38s var(--e), right .38s var(--e), border-radius .38s var(--e); }',
+  '.open .field { left: 0; right: calc(var(--cw) + 10px); border-radius: 10px; }',
+  '.field input { opacity: 0; transition: opacity .1s; }',
+  '.open .field input { opacity: 1; transition: opacity .16s .16s; }   /* the placeholder waits for the width */',
+  '.go { position: absolute; inset: 0; border-radius: inherit; } .open .go { display: none; }',
+  '.cancel { position: absolute; right: 0; top: 0; height: 36px; opacity: 0; transform: translateX(24px);',
+  '  pointer-events: none; transition: opacity .16s, transform .38s var(--e); }',
+  '.open .cancel { opacity: 1; transform: none; pointer-events: auto; }',
+  '',
+  'bar.style.setProperty("--cw", cancel.offsetWidth + "px");',
+  'go.addEventListener("click", () => { bar.classList.add("open"); input.tabIndex = cancel.tabIndex = 0; input.focus(); });',
+  'function close() { input.value = ""; bar.classList.remove("open"); input.tabIndex = cancel.tabIndex = -1; }',
+  'cancel.addEventListener("click", close);',
+  'input.addEventListener("keydown", e => { if (e.key === "Escape") close(); });',
+  'input.addEventListener("blur", () => { if (!input.value) close(); });   // empty and left: fold back'
 ].join('\n');
