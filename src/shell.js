@@ -956,5 +956,8 @@ function route(start) {
 }
 route(true);
 /* a link or hash typed into an open tab (writeHash uses replaceState, so the page's own changes never land here) */
-window.addEventListener('hashchange', function () { route(false); });
+window.addEventListener('hashchange', function () {   // only real page links: a demo's href="#" must not close its own dialog
+  var h = location.hash.slice(1).split('/')[0], c = h.replace(/^cat-/, '');
+  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h]) route(false);
+});
 })();
