@@ -9,46 +9,42 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-195 effects in 9 categories. The page and the sidebar follow the same order: first **Effects** (the seven
-categories below), then **Basics** (Micro-interactions, then Essentials) at the end.
+195 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
+a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
+the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
-| Category | Effects | Examples |
-|---|---|---|
-| Cursor and hover | 19 | Cursor glow border, magnetic button, evasive dodge button, custom cursor, fluid cursor, finger smudge, ripple distortion, inertia flick, slingshot drag, verlet rope |
-| Scroll | 11 | Parallax, sticky scroll reveal, scroll stack, section hijack, rubber-band overscroll, scroll progress bar, scroll fly-through |
-| Text | 11 | Text scramble, glitch text, neon text glow, split-flap board, typewriter, count-up number, odometer number, ghost trails |
-| Backgrounds and surfaces | 23 | Glassmorphism, liquid glass, fog wipe, scratch-off card, metallic paint, border beam, Siri edge glow, aurora background, retro grid, cloud shader, procedural flame, CRT scanlines, god rays, water caustics, bloom glow |
-| Layout | 8 | Bento grid, layout grid, staggered perspective grid, swipeable card stack, notification stack expand, image comparison slider, resizable split pane |
-| Transitions | 17 | View transitions, fly to cart arc, genie effect, Dynamic Island morph, marquee, animated beam, boids flocking, falling sand, reaction-diffusion, theme toggle reveal, animated list, infinite tunnel, starfield warp, point cloud morph |
-| 3D and depth | 12 | Tilt card, card flip, sticker peel, paper crumple, raymarched SDF scene, reflective floor, dotted globe with arcs |
-| Micro-interactions | 36 | Hold-to-confirm button, stateful button, pull-cord switch, squash and stretch press, liquid wave fill button, confetti burst, like heart burst, bookmark ribbon fill, swipe to confirm, swipe actions, morphing icon, trash lid delete, lock shackle unlock, boop, symbol bounce, variable color fill, jiggle mode, long-press lift, tapback reaction picker, sheet recede, Dock launch bounce, stretchy pill slider, passcode dot fill, key magnifier bubble |
-| Essentials | 58 | Tab underline, chip, toggle switch, range slider, scrubbable number, wheel picker, OTP input, password strength meter, password eye blink, search pill expand, tree view, context menu, radial menu, bottom sheet, typing indicator, toast, command palette, drop zone |
+| Key | Group | Effects | Subsections, basic to advanced |
+|---|---|---|---|
+| `1` | Buttons and actions | 25 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `2` | Inputs and forms | 20 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `3` | Lists and collections | 26 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `4` | Cards and panels | 19 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `5` | Navigation | 9 | Bars and docks · Tabs and view switches · Steps and paths |
+| `6` | Menus and overlays | 18 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `7` | Feedback and status | 14 | Loading and progress · Badges and alerts · Success and celebration |
+| `8` | Text and numbers | 12 | Text reveals · Glowing and moving type · Numbers and boards |
+| `9` | Heroes and backgrounds | 23 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| `0` | Page and scroll | 10 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the key right of `0` | Images and media | 11 | Compare and reveal · Distort and filter |
+| the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 
-**Micro-interactions** are the small feedback animations on buttons and controls: loading and success states,
-progress, bursts and nudges. They are grouped in Buttons (with squash and stretch press, the liquid wave fill button and the pull-cord switch),
-Success and celebration (with the bookmark ribbon fill), Progress and attention, Icons and text (with the trash lid delete,
-the lock shackle unlock, boop and the SF Symbol effects: bounce, wiggle and variable color), Apple interactions (jiggle mode, long-press lift,
-the tapback reaction picker, pull to refresh, the Dock launch bounce and sheet recede), and iOS controls (the stretchy
-pill slider, the detent tick slider, passcode dots, the key magnifier bubble and the A to Z index scrubber).
-
-**Essentials** holds the common patterns everyone has seen, such as a chip, a toggle switch or a sticky header.
-They are not new, but knowing their names helps you describe a website precisely, for example to an AI agent.
-They are grouped in Navigation, Menus and overlays, Buttons and actions, Form controls, Drag and drop, Feedback and loading,
-Content blocks, and Page sections.
+Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
+button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
+(window open and close) is in Menus and overlays, not Page and scroll.
 
 ## Use it
 
 Open `index.html` in a browser. There is no install step, no framework and no build server: every demo is plain
 HTML, CSS and JavaScript.
 
-All effects are on one page. Each category has a heading, and each subsection of a category sits in its own box.
-The sidebar is an icon rail. Click a category icon to scroll to it. Hover or focus an icon to open its flyout: the
-category name, its count and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
-and the flyout follow the page as you scroll and mark the category and subsection you are reading. On a phone the
+All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
+The sidebar is an icon rail with the 12 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
+group name, its count, its key (groups 1 to 10; 11 and 12 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
 Click an effect's name, or the expand icon at the end of its card, to open its details in a dialog over the page.
-It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
+Its heading names the group and subsection. It shows the live demo, what the effect is, how it works, and the code with syntax highlighting. The copy icon
 (or `C`) copies the code. The grid behind does not move. Click outside the dialog, press `Esc` or use the close
 button to go back.
 
@@ -57,7 +53,8 @@ button to go back.
 | `/` or `Ctrl+K` | Search |
 | `J` / `K` or arrows | Next / previous effect in the details dialog |
 | `C` | Copy the code of the open effect |
-| `1` to `9` | Jump to a category (`0` shows all and goes to the top) |
+| `1` to `9`, `0` | Jump to groups 1 to 10 |
+| The two keys right of `0` | Jump to groups 11 and 12 (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 
@@ -84,7 +81,11 @@ Each effect also needs:
 
 - `META[slug].act`: the action chip on its tile (`Hover`, `Move`, `Drag`, `Click`, `Right-click`, `Hold`, `Scroll`, `Type`,
   `Keys`, `Watch`, or two joined with ` or `). `hc` moves the chip to another corner (`tl`, `tr`, `bl`, `br`, `tc`, `bc`).
-- `SUB[slug]`: its subsection inside the category (one box on the page, one row in the sidebar). `SUBS` sets their order.
+- Its group: the first field of its row in `E` (a group id from `CATS`).
+- `SUB[slug]`: its subsection inside the group (one box on the page, one row in the sidebar). `SUBS` sets the order of
+  the subsections, and the order of the `SUB` map sets the order of the effects inside each one (basic first).
+- A new subsection also needs an icon in `SUBICON` (`src/shell.js`), or it gets a plain dot. A new group needs a row
+  in `CATS` (`src/effects.js`, with an optional search-only `keys` string) and an icon in `ICON` (`src/shell.js`).
 - An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
   `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
   so scrolling the page past a tile never gets stuck.

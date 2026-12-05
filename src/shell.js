@@ -4,16 +4,21 @@ function svgI(d, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" vie
 var ICON = {
   all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
-  essentials: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  micro: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
+  /* the twelve groups (CATS in effects.js), in rail order */
+  buttons: 'M9 9l5 12 1.8-5.2L21 14zM7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6M6 12l-1.9 2',
+  inputs: 'M3 7h18v10H3zM7 10v4M15 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2',
+  lists: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  cards: 'M4 10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M10 16a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M16 14h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z',
+  nav: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
+  menus: 'M12 2.5l9 4.5-9 4.5L3 7zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5',
+  feedback: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',
-  surface: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
-  layout: 'M4 4h16v16H4zM4 10h16M10 10v10',
-  motion: 'M3 12h9M8 7l5 5-5 5M17 5v14M21 8v8',
-  depth: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
-  cut: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',
+  heroes: 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+  page: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3M4 9l-2 2 2 2M20 9l2 2-2 2',
+  media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
+  pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
@@ -22,47 +27,61 @@ var ICON = {
 };
 /* one line icon per subsection (SUBS in effects.js), shown in the rail flyouts and the phone drawer; SUBICON[''] is the fallback */
 var SUBICON = {
-  /* essentials */
-  'Navigation': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
-  'Menus and overlays': 'M4 4h16v4H4zM7 11h13v9H7zM10 14h7M10 17h4',
-  'Buttons and actions': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM9 12h6',
-  'Form controls': 'M4 4h6v6H4zM5.8 7l1.4 1.4L9.6 6M13 7h7M4 14h16v6H4zM7 17h5',
-  'Drag and drop': 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
-  'Feedback and loading': 'M21 12a9 9 0 1 1-9-9M8 12.5l3 3 5-6',
-  'Content blocks': 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',
-  'Page sections': 'M4 4h16v7H4zM4 15h16M4 19.5h10',
-  /* micro-interactions */
-  'Buttons': 'M10 10l9.5 3.5-4.2 1.6-1.6 4.2zM4.5 4.5l2 2M10 3v2.8M3 10h2.8',
-  'Success and celebration': 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
-  'Progress and attention': 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
-  'Icons and text': 'M4 5h6v6H4zM14 6.5h6M14 9.5h4M4 15h16M4 19h11',
-  'Apple interactions': 'M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5zM10.5 5.5h3M10 18.5h4',
-  'iOS controls': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-  /* cursor and hover */
-  'Cursor replacements': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-  'Trails and physics': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
-  'Hover reactions': 'M5 4v8.5a7 7 0 0 0 14 0V4h-4.5v8.5a2.5 2.5 0 0 1-5 0V4zM5 8.5h4.5M14.5 8.5H19',
-  /* scroll */
-  'Scroll-linked': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
-  'Pinning and paging': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
-  'Scroll physics': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
-  /* text */
-  'Reveals and motion': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
-  'Glow and glitch': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  /* Buttons and actions */
+  'Button basics': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM9 12h6',
+  'Press feedback': 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM21 12a9 9 0 0 1-9 9M3 12a9 9 0 0 1 9-9',
+  'Hover effects': 'M10 10l9.5 3.5-4.2 1.6-1.6 4.2zM4.5 4.5l2 2M10 3v2.8M3 10h2.8',
+  'Confirm and change state': 'M21 12a9 9 0 1 1-9-9M8 12.5l3 3 5-6',
+  'Animated icons': 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+  /* Inputs and forms */
+  'Text fields': 'M3 7h18v10H3zM7 10v4',
+  'Passwords, codes and validation': 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2',
+  'Choices and switches': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Sliders and pickers': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  /* Lists and collections */
+  'Lists and trees': 'M4 4h6v4H4zM7 8v10h4M7 13h4M11 11h9v4h-9zM11 16h9v4h-9z',
+  'Swipe and pull': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
+  'Drag, drop and reorder': 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
+  'Grids and panes': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
+  'Carousels and galleries': 'M7 5h10v14H7zM3 8v8M21 8v8',
+  /* Cards and panels */
+  'Card hover and light': 'M6 7h12v12H6zM12 2v2M4.2 4.2l1.4 1.4M19.8 4.2l-1.4 1.4M2 12h2M20 12h2',
+  '3D and tactile cards': 'M4 6.5l10-2.5v16L4 17.5zM14 4l6 3v10l-6 3',
+  'Card stacks': 'M8 4h8M6 7.5h12M4 11h16v9H4z',
+  'Surfaces and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
+  /* Navigation */
+  'Bars and docks': 'M3 4h18v4H3zM5 16h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2zM7 20v-1M12 20v-1M17 20v-1',
+  'Tabs and view switches': 'M3 20V8h5V5h7v3h6v12zM8 8h7',
+  'Steps and paths': 'M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 12h3M14 12h3',
+  /* Menus and overlays */
+  'Action menus and tooltips': 'M4 5h16v10h-9l-4 4v-4H4zM8 9h8M8 12h5',
+  'Site menus and launchers': 'M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z',
+  'Press-and-hold menus': 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+  'Dialogs and banners': 'M2 4h20v16H2zM6 8h12v8H6zM9 13h6',
+  'Drawers, sheets and windows': 'M3 4h18v16H3zM14 4v16M16.5 8h2M16.5 11h2',
+  /* Feedback and status */
+  'Loading and progress': 'M21 12a9 9 0 1 1-6.2-8.6',
+  'Badges and alerts': 'M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM13 5H5v15h15v-8',
+  'Success and celebration': 'M4 20l4-11 7 7zM14 4l1 2M20 10l-2 1M17 3l-1 3M21 7l-3 1',
+  /* Text and numbers */
+  'Text reveals': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Glowing and moving type': 'M13 2L4 14h7l-1 8 9-12h-7z',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
-  /* backgrounds and surfaces */
-  'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
-  'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  /* Heroes and backgrounds */
+  'Hero section and centrepieces': 'M4 4h16v7H4zM4 15h16M4 19.5h10',
   'Animated backgrounds': 'M3 5h18v14H3zM3 12c3-3 5-3 9 0s6 3 9 0M3 16c3-3 5-3 9 0s6 3 9 0',
-  /* layout */
-  'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
-  'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',
-  /* transitions */
-  'State and page transitions': 'M3 6h7v12H3zM14 6h7v12h-7zM7 12h10M15 10l2 2-2 2',
-  'Ambient motion': 'M3 9c3-4 6-4 9 0s6 4 9 0M3 15c3-4 6-4 9 0s6 4 9 0',
-  /* 3D and depth */
-  '3D cards': 'M4 6.5l10-2.5v16L4 17.5zM14 4l6 3v10l-6 3',
-  'Spatial scenes': 'M3 20h18l-5-12H8zM12 8v12M5.5 14h13M10 4h4',
+  '3D backdrops': 'M3 20h18l-5-12H8zM12 8v12M5.5 14h13M10 4h4',
+  'Interactive simulations': 'M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 7.8l2.4 7.3M15.7 9.6l-4.3 5.6M8 6.3l7 1.3',
+  /* Page and scroll */
+  'Scroll reveals and progress': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
+  'Pinned and paged scrolling': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
+  'Page and theme transitions': 'M3 6h7v12H3zM14 6h7v12h-7zM7 12h10M15 10l2 2-2 2',
+  /* Images and media */
+  'Compare and reveal': 'M3 5h18v14H3zM12 3v18M9 10l-2 2 2 2M15 10l2 2-2 2',
+  'Distort and filter': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  /* Cursor and pointer */
+  'Cursors and trails': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
+  'Grab and throw': 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L8 16',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
@@ -71,14 +90,14 @@ var effects = E.map(function (r, i) {
   var id = slug(r[1]);
   return { id: id, i: i, cat: r[0], name: r[1], aka: r[2], what: r[3], st: r[4], live: !!demos[id], meta: META[id] || {}, sub: SUB[id] || '' };
 });
-/* order: category, then subgroup (SUBS order), then live demos first, then the order in SUB.
+/* order: group (CATS), then subsection (SUBS order), then the order in SUB (basic to advanced).
    The grid, search, J/K and the inspector position all follow this one order. */
 function subRank(e) { var i = (SUBS[e.cat] || []).indexOf(e.sub); return i < 0 ? 99 : i; }
 var SUB_ORDER = Object.keys(SUB);   // inside a subgroup, the order the SUB map lists them in
 function subPos(e) { var i = SUB_ORDER.indexOf(e.id); return i < 0 ? 999 : i; }
 effects.sort(function (a, b) {
   var ca = CATS.indexOf(catById[a.cat]), cb = CATS.indexOf(catById[b.cat]);
-  return ca - cb || subRank(a) - subRank(b) || (b.live - a.live) || subPos(a) - subPos(b) || a.i - b.i;
+  return ca - cb || subRank(a) - subRank(b) || subPos(a) - subPos(b) || a.i - b.i;
 });
 var byId = {}; effects.forEach(function (e) { byId[e.id] = e; });
 var liveCount = effects.filter(function (e) { return e.live; }).length;
@@ -88,11 +107,13 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   Two zones, Effects and then Basics (the page order). Wider than a phone it is an icon rail, and each category's
+   One list of the twelve groups, in page order. Wider than a phone it is an icon rail, and each category's
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-var ZONES = [['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']], ['Basics', ['micro', 'essentials']]];
+/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, read by physical position
+   (event.code Minus and Equal), so they work on any layout; they show no keycap, since its label differs per layout. */
+var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11 };
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
   effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
@@ -100,21 +121,20 @@ function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothi
 }
 function subId(cid, sb) { return 'sub-' + cid + '-' + (slug(sb) || 'other'); }
 var navH = '';
-ZONES.forEach(function (z) {
-  navH += '<div class="grp">' + z[0] + '</div>';
-  z[1].forEach(function (cid) {
-    var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
+CATS.forEach(function (c) {
+  (function (cid) {
+    var k = KEYCHAR[CATS.indexOf(c)], n = effects.filter(function (e) { return e.cat === cid; }).length;
     navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
-      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '" aria-keyshortcuts="' + k + '">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '"' + (k ? ' aria-keyshortcuts="' + k + '"' : '') + '>' +
       '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
       '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
       '<div class="ns" id="ns-' + cid + '" role="group" aria-label="' + esc(c.title) + '" inert><i class="tt-ar" aria-hidden="true"></i><div class="ns-in">' +
-      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k < 10 ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
+      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
       subsOf(cid).map(function (sb) {
         var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
-  });
+  })(c.id);
 });
 /* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;
@@ -253,7 +273,7 @@ content.appendChild(cutEl);
 /* ---------- filtering ---------- */
 function matches(e, words) {
   if (!words.length) return true;
-  var hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + catById[e.cat].title + ' ' + e.sub).toLowerCase();
+  var c = catById[e.cat], hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + c.title + ' ' + (c.keys || '') + ' ' + e.sub).toLowerCase();   // keys: search-only words for the group
   return words.every(function (w) { return hay.indexOf(w) >= 0; });
 }
 function visible() { return cards.filter(function (e) { return !e.card.hidden && !e.sec.hidden; }); }
@@ -303,7 +323,7 @@ function setFold(cid) { /* folds open only on request: the arrow, or a second cl
   });
   if (cid) setTimeout(keepNavInView, RM ? 0 : 320);
 }
-var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null;
+var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null, spyUser = false;
 function setActive(cid, sb) {
   if (cid === spyCat && sb === spySub) return;
   var catChanged = cid !== spyCat; spyCat = cid; spySub = sb;
@@ -341,19 +361,35 @@ window.addEventListener('scroll', function () {
 }, { passive: true });
 window.addEventListener('resize', function () { spyNow(); }, { passive: true });
 function unlockSpy() { /* pin only when the jump really arrived (or hit the page end); if the reader scrolled away, spy as usual */
-  spyLock = false;
   var t = spyTarget, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   var there = t && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop)) < 4;
-  spyTarget = null;
+  /* a slow renderer (software WebGL, a weak GPU) can stop a smooth jump short, for example while a heavy demo mounts.
+     If the reader did not scroll, wheel, touch or press a key since the jump, and the page has stood still for two frames
+     (at a few frames a second the 140 ms quiet gap can fall inside a jump that is still moving), finish it in one step.
+     If it still moves, the scroll listener re-arms this check, since the lock stays on. */
+  if (t && !there && !end && !spyUser && t.getClientRects().length) {
+    var y = window.scrollY;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (spyTarget !== t || !spyLock || Math.abs(window.scrollY - y) > 1) return;   // a newer jump, or still moving
+      if (!spyUser) t.scrollIntoView({ block: 'start', behavior: 'auto' });
+      spyLock = false; spyTarget = null;
+      if (!spyUser) spyPinY = window.scrollY; else spyNow();
+    }); });
+    return;
+  }
+  spyLock = false; spyTarget = null;
   if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
 }
+/* any input of the reader's own during a jump: unlockSpy then leaves the page where the reader put it. Capture on window
+   runs first, so the key or click that starts a jump is cleared again by jumpTo itself */
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { if (spyLock) spyUser = true; }, { capture: true, passive: true }); });
 function jumpTo(cid, sb, instant) {
   if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; apply(); writeHash(); }
   var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
   var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
   if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
   var firstBox = [].filter.call(sec.querySelectorAll('.sbox'), function (x) { return !x.hidden; })[0];
-  spyLock = true; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
+  spyLock = true; spyUser = false; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
   target.scrollIntoView({ block: 'start', behavior: RM || instant ? 'auto' : 'smooth' });
   clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, RM || instant ? 60 : 260);   // released once scrolling goes quiet
   if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
@@ -566,7 +602,7 @@ function openInsp(id, keepFocus) {
   if (S.cur && byId[S.cur]) byId[S.cur].card.classList.remove('cur');
   S.cur = id; e.card.classList.add('cur');
   insp.style.setProperty('--cat', cat.color);
-  crumb.innerHTML = '<i></i>' + esc(cat.title);
+  crumb.innerHTML = '<i></i><span>' + esc(cat.title + (e.sub ? ' / ' + e.sub : '')) + '</span>';   // group / subsection, so J and K show where you are
   revealCard(e.card, !wasOpen);   // before the demo is built, so a scroll-driven demo never reads this jump as input
   var code = CODE[id], how = typeof HOW === 'object' && HOW[id];
   /* the live demo and its hint on the left; name, other names, what it is, how it works and the code on the right
@@ -855,8 +891,8 @@ document.addEventListener('keydown', function (ev) {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  if (k === '0') { setView('all'); return; }
-  if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
+  var gi = /^[0-9]$/.test(k) ? KEYCHAR.indexOf(k) : (!ev.shiftKey && KEYCODE.hasOwnProperty(ev.code)) ? KEYCODE[ev.code] : -1;   // Shift there types ? or + or _, never a jump
+  if (gi >= 0 && CATS[gi]) { ev.preventDefault(); jumpTo(CATS[gi].id); }
 });
 /* focus trap: the page behind is inert, and Tab wraps around inside the dialog instead of leaving for the browser */
 insp.addEventListener('keydown', function (ev) {
@@ -869,9 +905,59 @@ insp.addEventListener('keydown', function (ev) {
 
 /* ---------- start ---------- */
 try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); localStorage.removeItem('fx-side'); } catch (err) {}   // fx-side: the old expanded or collapsed choice; the rail is the only desktop layout now
-var h0 = location.hash.slice(1).split('/');
-S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
-apply();
-if (catById[h0[0]]) jumpTo(h0[0], null, true);
-if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], true);
+/* links from before the regroup (2026-12): the nine old category ids (#cursor, or the anchor #cat-cursor) go to the group
+   most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
+   moved to. Effect links (#all/tilt-card) never changed. */
+var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
+var OLD_SUB = {
+  'sub-essentials-navigation': ['nav', 'Steps and paths'],
+  'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
+  'sub-essentials-buttons-and-actions': ['buttons', 'Button basics'],
+  'sub-essentials-form-controls': ['inputs', 'Choices and switches'],
+  'sub-essentials-drag-and-drop': ['lists', 'Drag, drop and reorder'],
+  'sub-essentials-feedback-and-loading': ['feedback', 'Loading and progress'],
+  'sub-essentials-content-blocks': ['lists', 'Lists and trees'],
+  'sub-essentials-page-sections': ['heroes', 'Hero section and centrepieces'],
+  'sub-micro-buttons': ['buttons', 'Confirm and change state'],
+  'sub-micro-success-and-celebration': ['feedback', 'Success and celebration'],
+  'sub-micro-progress-and-attention': ['feedback', 'Loading and progress'],
+  'sub-micro-icons-and-text': ['buttons', 'Animated icons'],
+  'sub-micro-apple-interactions': ['menus', 'Press-and-hold menus'],
+  'sub-micro-ios-controls': ['inputs', 'Sliders and pickers'],
+  'sub-cursor-cursor-replacements': ['pointer', 'Cursors and trails'],
+  'sub-cursor-trails-and-physics': ['pointer', 'Cursors and trails'],
+  'sub-cursor-hover-reactions': ['cards', 'Card hover and light'],
+  'sub-scroll-scroll-linked': ['page', 'Scroll reveals and progress'],
+  'sub-scroll-pinning-and-paging': ['page', 'Pinned and paged scrolling'],
+  'sub-scroll-scroll-physics': ['lists', 'Swipe and pull'],
+  'sub-text-reveals-and-motion': ['text', 'Text reveals'],
+  'sub-text-glow-and-glitch': ['text', 'Glowing and moving type'],
+  'sub-text-numbers-and-boards': ['text', 'Numbers and boards'],
+  'sub-surface-glass-and-materials': ['cards', 'Surfaces and materials'],
+  'sub-surface-filters': ['media', 'Distort and filter'],   // a 2-2 tie with Cards; the name match wins
+  'sub-surface-animated-backgrounds': ['heroes', 'Animated backgrounds'],
+  'sub-layout-grids': ['lists', 'Grids and panes'],
+  'sub-layout-stacks-and-sliders': ['cards', 'Card stacks'],
+  'sub-motion-state-and-page-transitions': ['page', 'Page and theme transitions'],
+  'sub-motion-ambient-motion': ['heroes', 'Interactive simulations'],
+  'sub-depth-3d-cards': ['cards', '3D and tactile cards'],
+  'sub-depth-spatial-scenes': ['heroes', '3D backdrops']
+};
+function route(start) {
+  var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+  if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
+  S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
+  if (!start && S.cur && h0[1] !== S.cur) closeInsp(true);   // the page behind an open dialog is locked, so close it before a jump
+  if (!start && S.q) { S.q = ''; qIn.value = ''; }
+  apply();
+  if (oldSub) jumpTo(oldSub[0], oldSub[1], start);
+  else if (catById[cat0]) jumpTo(cat0, null, start);
+  if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], start);
+}
+route(true);
+/* a link or hash typed into an open tab (writeHash uses replaceState, so the page's own changes never land here) */
+window.addEventListener('hashchange', function () {   // only real page links: a demo's href="#" must not close its own dialog
+  var h = location.hash.slice(1).split('/')[0], c = h.replace(/^cat-/, '');
+  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h]) route(false);
+});
 })();
