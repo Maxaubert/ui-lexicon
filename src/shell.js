@@ -43,8 +43,10 @@ var SUBICON = {
   /* scroll */
   'Scroll-linked': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
   'Pinning and paging': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
+  'Scroll physics': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
   /* text */
   'Reveals and motion': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Glow and glitch': 'M13 2L4 14h7l-1 8 9-12h-7z',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
   /* backgrounds and surfaces */
   'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
