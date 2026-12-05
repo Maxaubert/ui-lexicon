@@ -50,7 +50,6 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .mark { width: 22px; height: 22px; flex: none; display: block; } /* the favicon SVG */
 .nav { flex: 1; overflow: auto; padding: 6px 8px 16px; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
-.grp { margin-top: 20px; padding: 0 10px 6px; font-size: 11.5px; font-weight: 550; color: var(--dim); letter-spacing: .02em; white-space: nowrap; }
 .ni { width: 100%; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #c9c6d4; text-align: left; white-space: nowrap; transition: background .12s, color .12s; }
 .ni:hover { background: var(--hov); color: var(--fg); }
 .ni[aria-current="true"] { background: var(--sel); color: var(--fg); }
@@ -58,8 +57,7 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .ni[aria-current="true"] .ic, .ni:hover .ic { color: var(--c, var(--fg)); }
 .ni .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 .ni .ct { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.ni[data-view] { padding-right: 32px; } /* view counts line up with the category counts (left of the chevron) */
-/* sidebar zones (Effects, then Basics); each category folds out a rail of its subsections */
+/* the twelve groups; each one folds out a rail of its subsections */
 .nc .ni .chev { width: 16px; height: 16px; display: grid; place-items: center; margin-right: -4px; color: var(--dim); opacity: .55; transition: transform .3s var(--ease), opacity .15s; }
 .nc .ni .chev svg { width: 12px; height: 12px; stroke-width: 2; }
 .nc .ni:hover .chev, .nc.open .ni .chev { opacity: 1; }
@@ -83,7 +81,6 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .side-foot { flex: none; border-top: 1px solid var(--hair); padding: 10px 16px; display: flex; gap: 14px; align-items: center; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; }
 .side-foot span { display: inline-flex; align-items: center; gap: 6px; }
 
-.nav > .grp:first-child { margin-top: 4px; }
 .ns-h, .ns > .tt-ar { display: none; } /* the flyout header and arrow: only on the rail */
 
 /* the rail (every screen wider than a phone): icons only. A category's name, count and subsections open in a flyout:
@@ -92,7 +89,6 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
   .side { width: var(--swc); }
   .side-top { padding: 0 0 0 19px; }
   .brand span, .ni .lb, .ni .ct, .side-foot, .nc .ni .chev { display: none; }
-  .grp { height: 1px; padding: 0; margin: 14px 10px; background: var(--hair); color: transparent; overflow: hidden; }
   .ni { position: relative; justify-content: center; padding: 0; height: 36px; margin-bottom: 2px; }
   .ni .ic { width: 20px; height: 20px; }
   .ni .ic svg.i { width: 18px; height: 18px; }
@@ -4871,137 +4867,140 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- data ---------- */
 var CATS = [
-  { id: 'cursor', title: 'Cursor and hover', blurb: 'Effects that react to where the pointer is.', color: '#c8ff2e' },
-  { id: 'scroll', title: 'Scroll', blurb: 'Effects driven by how far or how fast you scroll.', color: '#ff7a3d' },
-  { id: 'text', title: 'Text', blurb: 'Ways to bring words on screen.', color: '#ff4fa3' },
-  { id: 'surface', title: 'Backgrounds and surfaces', blurb: 'How a surface looks and feels, as if made of real stuff.', color: '#3de0ff' },
-  { id: 'layout', title: 'Layout', blurb: 'How content is arranged and how you move between it.', color: '#9a7bff' },
-  { id: 'motion', title: 'Transitions', blurb: 'Motion between states and screens.', color: '#ffd23a' },
-  { id: 'depth', title: '3D and depth', blurb: 'Perspective, depth and spatial layouts.', color: '#4dffb0' },
-  { id: 'micro', title: 'Micro-interactions', blurb: 'Small feedback animations: button states, progress, success bursts, nudges.', color: '#ff9ecf' },
-  { id: 'essentials', title: 'Essentials', blurb: 'Common UI patterns everyone has seen. Know their names to describe a site precisely.', color: '#c3ccda' }
+  { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
+  { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
+  { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff' },
+  { id: 'cards', title: 'Cards and panels', blurb: 'One card or panel: how it lights up on hover, cards that tilt, flip or peel, stacks of cards, and the surfaces a panel can be made of.', color: '#ff9ecf' },
+  { id: 'nav', title: 'Navigation', blurb: 'Getting around: header bars and docks, tabs and view switches, steps and paths. Site menus and the command palette are under Menus and overlays.', color: '#4dffb0' },
+  { id: 'menus', title: 'Menus and overlays', blurb: 'Every menu and anything that floats over the page: action menus and tooltips, site menus and launchers, press-and-hold menus, dialogs, drawers and sheets.', color: '#ffd23a' },
+  { id: 'feedback', title: 'Feedback and status', blurb: 'Telling the user what is happening: loading and progress, badges and alerts, success and celebration. Button loading states (Stateful button) are under Buttons and actions.', color: '#ff7a3d' },
+  { id: 'text', title: 'Text and numbers', blurb: 'Headings, labels and figures: how words come in, how type and signs glow and move, and how numbers change.', color: '#ff4fa3' },
+  { id: 'heroes', title: 'Heroes and backgrounds', blurb: 'The opening block of a page and what sits behind content: the hero and its centrepiece, animated backgrounds, 3D backdrops, and simulations that react to the pointer.', color: '#5b9dff' },
+  { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#ff6262' },
+  { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
+  { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' }
 ];
 var E = [
-  ['essentials', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
-  ['essentials', 'Chip', 'tag, pill, filter chip, token', 'A small rounded label that shows a tag or a filter, often with a close button.', 'keep'],
-  ['essentials', 'Toggle switch', 'switch, on/off switch, slider toggle', 'A small track with a knob that slides to turn one setting on or off, with instant effect.', 'keep'],
-  ['essentials', 'Checkbox', 'tick box, check control', 'A square box you tick to include an item, used when several choices can be on together.', 'keep'],
-  ['essentials', 'Radio button', 'radio group, option button', 'A round control where only one choice in a group can be selected at a time.', 'keep'],
-  ['essentials', 'Segmented control', 'button group, pill toggle, iOS segmented picker', 'A row of joined buttons where exactly one is selected, used to switch a view.', 'keep'],
-  ['essentials', 'Sticky header', 'sticky nav, fixed navbar, pinned header', 'A top bar that stays at the top of the screen while the page scrolls under it.', 'keep'],
-  ['essentials', 'Hamburger menu', 'menu icon, three-line icon, nav toggle', 'A button with three stacked lines that opens the navigation, mostly on small screens.', 'keep'],
-  ['essentials', 'Mega menu', 'big dropdown, rich nav panel', 'A wide dropdown panel under a nav item that shows many links in columns, often with icons.', 'keep'],
-  ['essentials', 'Breadcrumb', 'breadcrumb trail, path nav', 'A row of links showing where you are in the site, like Home / Shop / Shoes.', 'keep'],
-  ['essentials', 'Tree view', 'file tree, nested list, outline tree, folder tree', 'A nested list where each folder opens or closes to show what is inside, and the arrow keys walk through it.', 'new'],
-  ['essentials', 'Accordion', 'collapsible, expandable section, FAQ list', 'A stack of headings where clicking one opens its content and often closes the others.', 'keep'],
-  ['essentials', 'Tooltip', 'hint bubble, hover label', 'A small text bubble that appears near an element on hover or focus to explain it.', 'keep'],
-  ['essentials', 'Popover', 'popup panel, flyout, floating card', 'A small floating panel with richer content that opens next to a button and closes when you click away.', 'keep'],
-  ['essentials', 'Dropdown menu', 'select menu, overflow menu, kebab menu', 'A list of actions or options that drops down from a button when you click it.', 'keep'],
-  ['essentials', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
-  ['essentials', 'Radial menu', 'pie menu, fan-out menu, marking menu', 'Pressing and holding a button fans action buttons around it in an arc with a stagger. Sliding toward one highlights it, and letting go picks it.', 'new'],
-  ['essentials', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
-  ['essentials', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
-  ['essentials', 'Bottom sheet', 'snap points, detents, draggable sheet, half sheet', 'A panel rises from the bottom and can be dragged to snap at peek, half and full height, or swiped away. A fast flick carries it further.', 'new'],
-  ['essentials', 'Backdrop', 'scrim, overlay, dimmer', 'The dark layer behind a modal or drawer that dims the page and catches outside clicks.', 'keep'],
-  ['essentials', 'Toast', 'snackbar, notification pop, flash message', 'A short message that pops up at a screen edge, then disappears by itself.', 'keep'],
-  ['essentials', 'Badge', 'notification dot, counter bubble, status dot', 'A tiny dot or number on an icon that shows something new or a count.', 'keep'],
-  ['essentials', 'Avatar stack', 'avatar group, face pile', 'A row of overlapping profile pictures, often ending with a +N count.', 'keep'],
-  ['essentials', 'Skeleton loader', 'skeleton screen, placeholder shimmer, ghost loading', 'Grey placeholder shapes shaped like the content, with a shimmer, shown while data loads.', 'keep'],
-  ['essentials', 'Spinner', 'loading circle, activity indicator, throbber', 'A small rotating ring or dots that tells you something is loading.', 'keep'],
-  ['essentials', 'Typing indicator', 'three dots bubble, is typing, chat dots', 'Three dots in a chat bubble bounce in turn to show that someone, or an AI, is writing a reply.', 'new'],
-  ['essentials', 'Progress bar', 'loading bar, progress indicator', 'A bar that fills from left to right to show how much of a task is done.', 'keep'],
-  ['essentials', 'Stepper', 'wizard steps, multi-step form, step indicator', 'A row of numbered steps that shows where you are in a multi-step flow.', 'keep'],
-  ['essentials', 'Pagination', 'page numbers, pager', 'Numbered links and arrows that split a long list into pages.', 'keep'],
-  ['essentials', 'Carousel', 'slider, slideshow, image rotator', 'A row of slides you move through with arrows, dots, or swipe, one view at a time.', 'keep'],
-  ['essentials', 'Command palette', 'command bar, Cmd+K menu, quick switcher', 'A search box that opens over the page with a key shortcut and lets you jump to any action.', 'keep'],
-  ['essentials', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
-  ['essentials', 'Search pill expand', 'expanding search field, icon-to-input, search morph', 'A round search button widens into a full text field and a Cancel button slides in. Cancel, Esc, or leaving it empty folds it back.', 'new'],
-  ['essentials', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
-  ['essentials', 'Scrubbable number', 'drag-to-adjust label, scrub field, number scrubbing', 'Dragging sideways on a number field changes its value live, with a resize cursor, and Shift or Alt for big or fine steps, as in Figma.', 'new'],
-  ['essentials', 'Wheel picker', 'drum picker, iOS time picker, scroll picker', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum.', 'new'],
-  ['essentials', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
-  ['essentials', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
-  ['essentials', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
-  ['essentials', 'Password strength meter', 'strength bar, password meter, show password toggle', 'A coloured bar under a password field fills and changes colour as the password gets stronger, with a checklist and an eye button that shows the text.', 'new'],
-  ['essentials', 'Password eye blink', 'show-hide password, eye toggle, reveal password', 'The eye button on a password field shuts its lid and shows lashes when the password is hidden, and opens again when the text is shown.', 'new'],
-  ['essentials', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
-  ['essentials', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
-  ['essentials', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
-  ['essentials', 'Focus ring', 'focus outline, focus-visible, keyboard focus', 'An outline drawn around the element you have reached with the keyboard.', 'keep'],
-  ['essentials', 'Ripple', 'Material ripple, touch ripple, click wave', 'A circle that spreads from the click point across a button to confirm the press.', 'keep'],
-  ['essentials', 'Floating action button', 'FAB, speed dial, round add button', 'A round button that floats over the page corner for the main action, such as add.', 'keep'],
-  ['essentials', 'Scroll-to-top button', 'back to top, jump to top', 'A button that appears after you scroll down and takes you back to the top in one click.', 'keep'],
-  ['essentials', 'Cookie banner', 'consent bar, cookie notice, GDPR banner', 'A bar or box at the screen edge asking you to accept or manage cookies.', 'keep'],
-  ['essentials', 'Keyboard key hint', 'kbd, shortcut badge, keycap', 'A small keycap-styled label that shows a keyboard shortcut, like Ctrl K.', 'keep'],
-  ['essentials', 'Sliding tab indicator', 'shared-layout indicator, moving pill', 'One highlight slides from tab to tab and stretches to fit, instead of each tab lighting up alone.', 'keep'],
-  ['essentials', 'Scroll reveal', 'reveal on scroll, fade-in on scroll, scroll-triggered animation', 'Items fade and rise into place as they scroll into view, and fade back out when they leave.', 'keep'],
-  ['essentials', 'Drag handle', 'grip, grabber, six-dot handle, reorder handle', 'A small six-dot grip on a row. Only the grip starts a drag, so you can reorder rows without grabbing the text.', 'new'],
-  ['essentials', 'Drag preview', 'drag ghost, drag image, lifted item', 'The item you pick up lifts off the page: it grows a little, tilts, casts a bigger shadow and trails the pointer, while a faded slot shows where it came from.', 'new'],
-  ['essentials', 'Drop zone', 'drop box, drop target, dropzone, file drop area', 'A dashed area that lights up when you drag something over it and takes the item when you let go, as in file uploads.', 'new'],
-  ['essentials', 'Drag indicator', 'drop indicator, insertion line, drop marker', 'A thin line with a dot at each end shows exactly where a dragged item will land, between two rows.', 'new'],
-  ['essentials', 'Drag autoscroll', 'edge scroll, auto-scroll while dragging, scroll zones', 'While you drag an item near the top or bottom of a list, the list scrolls by itself, faster the closer you get to the edge.', 'new'],
-  ['micro', 'Hold-to-confirm button', 'press-and-hold, long-press confirm, hold to delete', 'A button fills while you keep pressing and only fires its action when the fill completes. Letting go early cancels.', 'new'],
-  ['micro', 'Confetti burst', 'checkbox explosion, celebrate burst, success confetti', 'A short spray of coloured particles shoots out from the spot you clicked, such as a checkmark.', 'new'],
-  ['micro', 'Attention pulse', 'pulsating button, call-to-action pulse, heartbeat button', 'A button sends out a soft ring that grows and fades on a loop to say it needs a click.', 'new'],
-  ['micro', 'Error shake', 'invalid-input shake, shakeX, wiggle', 'A field or button shakes left and right a few times to say this is wrong.', 'new'],
-  ['micro', 'Stateful button', 'loading-to-success button, async submit button, progress button', 'One button moves through idle, loading and success states in place, changing its shape, label and icon.', 'new'],
-  ['micro', 'Animated checkmark', 'success tick, SVG draw check, progress ring to check', 'A circle and a tick draw themselves on with a stroke animation to confirm something is done.', 'new'],
-  ['micro', 'Circular progress ring', 'radial progress, progress donut, animated circular progress bar', 'A ring fills clockwise to a value with the number in the middle, animating between values.', 'new'],
-  ['micro', 'Like heart burst', 'favorite pop, star toggle, bookmark pop', 'Tapping a heart fills it with a springy scale and a ring of tiny dots, and tapping again undoes it.', 'new'],
-  ['micro', 'Bookmark ribbon fill', 'save toggle, bookmark fill, save for later', 'Tapping a bookmark outline fills it from the bottom up like liquid, then it swells past its size and settles. Tapping again drains it.', 'new'],
-  ['micro', 'Copy to clipboard feedback', 'copied state, icon-to-check swap', 'After you click copy, the icon swaps to a tick and the label says Copied for about a second and a half, then returns.', 'new'],
-  ['micro', 'Morphing icon', 'plus to close, play to pause, animated state icon', 'An icon animates its own shapes into another icon when its state changes, such as a plus turning into an X.', 'new'],
-  ['micro', 'Trash lid delete', 'animated bin, delete lid flip, throw in the trash', 'Deleting a row lifts the bin lid, the item arcs over and drops inside, then the lid falls shut with a small bounce.', 'new'],
-  ['micro', 'Lock shackle unlock', 'padlock open, lock toggle, secure to open', 'The shackle of a padlock lifts and swings open on its long leg while the body bounces, and drops back in with a click when it locks.', 'new'],
-  ['micro', 'Press feedback', 'squish button, tactile push-down, 3D button, active scale', 'On mouse or finger down the button shrinks or sinks onto its shadow, then springs back on release.', 'new'],
-  ['micro', 'Squash and stretch press', 'jelly button, squishy tap, squash press', 'On press a button gets wider and shorter, keeping its volume, then on release it springs back past its size into a tall stretch before it settles.', 'new'],
-  ['micro', 'Liquid wave fill button', 'wave fill hover, tank fill, liquid button', 'On hover a wavy liquid rises from the bottom of a button and fills it, and the label turns dark wherever the liquid covers it.', 'new'],
-  ['micro', 'Text roll', 'swap-on-hover label, slot-machine link text, double text hover', 'On hover each letter of a label rolls up and is replaced by a copy from below with a small stagger.', 'new'],
-  ['micro', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
-  ['micro', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
-  ['micro', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
-  ['micro', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon scales up once in place and settles with one small undershoot to confirm a tap.', 'new'],
-  ['micro', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
-  ['micro', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
-  ['micro', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
-  ['micro', 'Jiggle mode', 'iOS edit-mode wiggle, home screen wobble', 'Icons in an edit state rock a degree or two, each out of phase, to show they can be moved or deleted. A small delete badge pops in on each corner, and you drag an icon to a new place.', 'new'],
-  ['micro', 'Long-press lift', 'context lift, press-and-hold lift', 'Holding a card makes it sink a little, then rise, scale up slightly and gain a deeper shadow while the background dims and blurs, before the menu opens.', 'new'],
-  ['micro', 'Pull-to-refresh spoke spinner', 'iOS refresh control, elastic pull', 'Pulling a list down reveals a 12-spoke spinner one spoke at a time. Past the threshold it spins, then shrinks away when loading ends and the new mail slides in.', 'new'],
-  ['micro', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
-  ['micro', 'Stretchy pill slider', 'Control Center slider, elastic volume slider', 'A chunky slider grows a little while you hold it, fills like liquid, and stretches past its ends instead of stopping hard.', 'new'],
-  ['micro', 'Detent tick slider', 'notched slider, haptic detents, stepped slider', 'The thumb snaps from notch to notch, and each new notch gives a small tick pop and, where the device allows, a short vibration.', 'new'],
-  ['micro', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
-  ['micro', 'Tapback reaction picker', 'emoji reaction bar, long-press reactions', 'Holding a message pops a row of reactions that spring in one by one. The one under the finger grows, and the pick lands on the message as a badge.', 'new'],
-  ['micro', 'Index scrubber bubble', 'alphabet scrubber, section index magnifier, A to Z index', 'Sliding a finger along an A to Z strip swells the letters near it, shows a big letter bubble beside it and jumps the list to that section.', 'new'],
-  ['micro', 'Key magnifier bubble', 'keyboard key pop-up, character preview', 'Pressing a key on an on-screen keyboard pops a larger bubble with the letter above it, which fades shortly after you let go.', 'new'],
-  ['micro', 'Sheet recede', 'card-modal depth stack, presenting view shrink', 'When a sheet slides up, the page behind shrinks a little, rounds its corners and dims, and it comes back as you drag the sheet away.', 'new'],
-  ['cursor', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
-  ['cursor', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
-  ['cursor', 'Evasive dodge button', 'catch-me button, cursor-fleeing button, runaway button', 'A button runs away as the pointer comes near, shows taunts like Catch me, and springs back home when the pointer leaves. After enough tries it gives up and can be clicked.', 'new'],
-  ['cursor', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
-  ['cursor', 'Dock magnification', 'macOS dock zoom', 'Icons grow as the cursor nears them, and their neighbours grow a little too.', 'keep'],
-  ['cursor', 'Blob cursor', 'lagging blob, liquid cursor, goo cursor', 'The cursor is a soft blob that lags behind and stretches toward things you can click.', 'new'],
-  ['cursor', 'Fluid cursor', 'splash cursor, WebGL fluid, ink splash', 'Moving the pointer stirs a real-time fluid simulation on the page, with splashes on click.', 'new'],
-  ['cursor', 'Gravity trail', 'physics image trail, cursor drop trail', 'Images drop from the cursor as you move, get flung by your speed, then fall out of the box.', 'new'],
-  ['cursor', 'Pixel trail', 'pixel cursor trail, gooey trail', 'The cursor leaves square pixels that fade out. A goo filter can melt them into blobs.', 'new'],
-  ['cursor', 'Direction-aware hover', 'edge-aware hover, entry-side overlay', 'An overlay slides in from the side the cursor entered and leaves by the side it exits.', 'new'],
-  ['cursor', 'Focus cards', 'peer blur, focus dimming', 'The hovered card stays sharp and its siblings blur back, so the eye goes to one card.', 'new'],
-  ['cursor', 'Lens', 'magnifier, loupe, zoom lens', 'A round magnifier zooms into the content under the cursor, not the whole image.', 'new'],
-  ['cursor', 'Canvas reveal', 'dot expansion, dot-field reveal', 'A field of dots grows and fills the card on hover.', 'new'],
-  ['cursor', 'Ripple distortion', 'water ripple warp, shockwave displacement', 'Clicks and movement send expanding rings that bend the image beneath like water.', 'new'],
-  ['cursor', 'Inertia flick', 'momentum drag, fling, throw physics', 'Drag the block and let go. It keeps your release speed, slows smoothly, bounces off the edges and settles into the nearest slot when it slows down.', 'new'],
-  ['cursor', 'Verlet rope', 'physics cable, hanging string, rope simulation', 'A rope hangs from a pin and sways in a breeze. Grab it, swing it and let go: it keeps your throw and settles with small wobbles.', 'new'],
-  ['cursor', 'Custom cursor', 'cursor follower, cursor trail, ring cursor', 'A small dot replaces the pointer and a ring follows it with a slight lag, growing over links and buttons.', 'keep'],
-  ['scroll', 'Parallax scrolling', 'counter-scroll columns, opposing parallax', 'Layers or columns move at different speeds, or in opposite directions, as you scroll, which adds depth.', 'new'],
-  ['scroll', 'Sticky scroll reveal', 'scrollytelling, pinned scroll', 'A visual stays pinned while text sections scroll past, and the visual changes with each section.', 'new'],
-  ['scroll', 'Tracing beam', 'scroll path trace, reading beam', 'A line draws along the page content as you scroll, following the real content path.', 'new'],
-  ['scroll', 'Scroll velocity marquee', 'velocity ticker, speed-linked marquee', 'Scrolling text whose speed follows how fast you scroll. It speeds up and slows down with you.', 'new'],
-  ['scroll', 'Scroll stack', 'sticky card stack, pinned card stack', 'Cards pin one after another as you scroll, and each new card slides over the last like a deck.', 'new'],
-  ['scroll', 'Kinetic typography on scroll', 'scroll-driven type, scroll-choreographed text', 'Large type moves, scales or rotates in step with scroll for the whole page, not just once.', 'new'],
-  ['scroll', 'Thread unravel', 'image strips, ribbon peel, loom effect', 'An image is cut into many horizontal bands that each slide out at their own speed and flutter, like threads pulled loose.', 'new'],
-  ['scroll', 'Section hijack', 'observer paging, fullpage scroll, wheel and swipe snap', 'One wheel tick, swipe or arrow key moves exactly one full panel with a timed wipe. Extra input is ignored until the move ends.', 'new'],
-  ['scroll', 'Rubber-band overscroll', 'elastic overscroll, iOS bounce, bounce scroll', 'Dragging past the end of a list stretches it with growing resistance, then it springs back.', 'new'],
-  ['scroll', 'Scroll progress bar', 'reading progress indicator, page progress line', 'A thin bar at the top grows as you scroll down the page or container.', 'new'],
+  ['nav', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
+  ['inputs', 'Chip', 'tag, pill, filter chip, token', 'A small rounded label that shows a tag or a filter, often with a close button.', 'keep'],
+  ['inputs', 'Toggle switch', 'switch, on/off switch, slider toggle', 'A small track with a knob that slides to turn one setting on or off, with instant effect.', 'keep'],
+  ['inputs', 'Checkbox', 'tick box, check control', 'A square box you tick to include an item, used when several choices can be on together.', 'keep'],
+  ['inputs', 'Radio button', 'radio group, option button', 'A round control where only one choice in a group can be selected at a time.', 'keep'],
+  ['nav', 'Segmented control', 'button group, pill toggle, iOS segmented picker', 'A row of joined buttons where exactly one is selected, used to switch a view.', 'keep'],
+  ['nav', 'Sticky header', 'sticky nav, fixed navbar, pinned header', 'A top bar that stays at the top of the screen while the page scrolls under it.', 'keep'],
+  ['menus', 'Hamburger menu', 'menu icon, three-line icon, nav toggle', 'A button with three stacked lines that opens the navigation, mostly on small screens.', 'keep'],
+  ['menus', 'Mega menu', 'big dropdown, rich nav panel', 'A wide dropdown panel under a nav item that shows many links in columns, often with icons.', 'keep'],
+  ['nav', 'Breadcrumb', 'breadcrumb trail, path nav', 'A row of links showing where you are in the site, like Home / Shop / Shoes.', 'keep'],
+  ['lists', 'Tree view', 'file tree, nested list, outline tree, folder tree', 'A nested list where each folder opens or closes to show what is inside, and the arrow keys walk through it.', 'new'],
+  ['lists', 'Accordion', 'collapsible, expandable section, FAQ list', 'A stack of headings where clicking one opens its content and often closes the others.', 'keep'],
+  ['menus', 'Tooltip', 'hint bubble, hover label', 'A small text bubble that appears near an element on hover or focus to explain it.', 'keep'],
+  ['menus', 'Popover', 'popup panel, flyout, floating card', 'A small floating panel with richer content that opens next to a button and closes when you click away.', 'keep'],
+  ['menus', 'Dropdown menu', 'select menu, overflow menu, kebab menu', 'A list of actions or options that drops down from a button when you click it.', 'keep'],
+  ['menus', 'Context menu', 'right-click menu, long-press menu, secondary menu', 'Right-clicking an item opens a small menu at the pointer with actions for that item, and it flips to stay on screen.', 'new'],
+  ['menus', 'Radial menu', 'pie menu, fan-out menu, marking menu', 'Pressing and holding a button fans action buttons around it in an arc with a stagger. Sliding toward one highlights it, and letting go picks it.', 'new'],
+  ['menus', 'Modal dialog', 'modal, popup, lightbox dialog', 'A box centred over the page that blocks everything behind it until you answer or close it.', 'keep'],
+  ['menus', 'Drawer', 'side sheet, slide-over, off-canvas panel, bottom sheet', 'A panel that slides in from an edge of the screen to show extra content or controls.', 'keep'],
+  ['menus', 'Bottom sheet', 'snap points, detents, draggable sheet, half sheet', 'A panel rises from the bottom and can be dragged to snap at peek, half and full height, or swiped away. A fast flick carries it further.', 'new'],
+  ['menus', 'Backdrop', 'scrim, overlay, dimmer', 'The dark layer behind a modal or drawer that dims the page and catches outside clicks.', 'keep'],
+  ['feedback', 'Toast', 'snackbar, notification pop, flash message', 'A short message that pops up at a screen edge, then disappears by itself.', 'keep'],
+  ['feedback', 'Badge', 'notification dot, counter bubble, status dot', 'A tiny dot or number on an icon that shows something new or a count.', 'keep'],
+  ['lists', 'Avatar stack', 'avatar group, face pile', 'A row of overlapping profile pictures, often ending with a +N count.', 'keep'],
+  ['feedback', 'Skeleton loader', 'skeleton screen, placeholder shimmer, ghost loading', 'Grey placeholder shapes shaped like the content, with a shimmer, shown while data loads.', 'keep'],
+  ['feedback', 'Spinner', 'loading circle, activity indicator, throbber', 'A small rotating ring or dots that tells you something is loading.', 'keep'],
+  ['feedback', 'Typing indicator', 'three dots bubble, is typing, chat dots', 'Three dots in a chat bubble bounce in turn to show that someone, or an AI, is writing a reply.', 'new'],
+  ['feedback', 'Progress bar', 'loading bar, progress indicator', 'A bar that fills from left to right to show how much of a task is done.', 'keep'],
+  ['nav', 'Stepper', 'wizard steps, multi-step form, step indicator', 'A row of numbered steps that shows where you are in a multi-step flow.', 'keep'],
+  ['lists', 'Pagination', 'page numbers, pager', 'Numbered links and arrows that split a long list into pages.', 'keep'],
+  ['lists', 'Carousel', 'slider, slideshow, image rotator', 'A row of slides you move through with arrows, dots, or swipe, one view at a time.', 'keep'],
+  ['menus', 'Command palette', 'command bar, Cmd+K menu, quick switcher', 'A search box that opens over the page with a key shortcut and lets you jump to any action.', 'keep'],
+  ['inputs', 'Autocomplete', 'combobox, typeahead, search suggestions', 'A text field that shows matching suggestions under it as you type.', 'keep'],
+  ['inputs', 'Search pill expand', 'expanding search field, icon-to-input, search morph', 'A round search button widens into a full text field and a Cancel button slides in. Cancel, Esc, or leaving it empty folds it back.', 'new'],
+  ['inputs', 'Range slider', 'slider, dual-thumb slider, range input, price filter', 'A track with one or two draggable thumbs for picking a value or a min-max range, with the part between them filled.', 'new'],
+  ['inputs', 'Scrubbable number', 'drag-to-adjust label, scrub field, number scrubbing', 'Dragging sideways on a number field changes its value live, with a resize cursor, and Shift or Alt for big or fine steps, as in Figma.', 'new'],
+  ['inputs', 'Wheel picker', 'drum picker, iOS time picker, scroll picker', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum.', 'new'],
+  ['inputs', 'OTP input', 'PIN input, verification code boxes, one-time code field', 'A row of single-digit boxes where focus jumps forward as you type, and a pasted code fills all the boxes at once.', 'new'],
+  ['inputs', 'Floating label input', 'animated label, Material text field, float label', 'The label sits inside the empty field, then glides up and shrinks above the text when you focus it or type.', 'new'],
+  ['inputs', 'Star rating', 'rating input, review stars, five-star rating', 'A row of stars that fills up to the one under the pointer and locks to the chosen value on click, with a small pop.', 'new'],
+  ['inputs', 'Password strength meter', 'strength bar, password meter, show password toggle', 'A coloured bar under a password field fills and changes colour as the password gets stronger, with a checklist and an eye button that shows the text.', 'new'],
+  ['inputs', 'Password eye blink', 'show-hide password, eye toggle, reveal password', 'The eye button on a password field shuts its lid and shows lashes when the password is hidden, and opens again when the text is shown.', 'new'],
+  ['lists', 'Empty state', 'blank slate, zero state, no results screen', 'The friendly screen shown when a list has no content yet, usually with an icon and a button.', 'keep'],
+  ['heroes', 'Hero section', 'hero, header banner, above-the-fold', 'The large opening block at the top of a page with a headline, short text and a main button.', 'keep'],
+  ['buttons', 'Call to action', 'CTA, primary button, action button', 'The one button that most clearly tells you what to do next, like Get started.', 'keep'],
+  ['buttons', 'Focus ring', 'focus outline, focus-visible, keyboard focus', 'An outline drawn around the element you have reached with the keyboard.', 'keep'],
+  ['buttons', 'Ripple', 'Material ripple, touch ripple, click wave', 'A circle that spreads from the click point across a button to confirm the press.', 'keep'],
+  ['buttons', 'Floating action button', 'FAB, speed dial, round add button', 'A round button that floats over the page corner for the main action, such as add.', 'keep'],
+  ['nav', 'Scroll-to-top button', 'back to top, jump to top', 'A button that appears after you scroll down and takes you back to the top in one click.', 'keep'],
+  ['menus', 'Cookie banner', 'consent bar, cookie notice, GDPR banner', 'A bar or box at the screen edge asking you to accept or manage cookies.', 'keep'],
+  ['menus', 'Keyboard key hint', 'kbd, shortcut badge, keycap', 'A small keycap-styled label that shows a keyboard shortcut, like Ctrl K.', 'keep'],
+  ['nav', 'Sliding tab indicator', 'shared-layout indicator, moving pill', 'One highlight slides from tab to tab and stretches to fit, instead of each tab lighting up alone.', 'keep'],
+  ['page', 'Scroll reveal', 'reveal on scroll, fade-in on scroll, scroll-triggered animation', 'Items fade and rise into place as they scroll into view, and fade back out when they leave.', 'keep'],
+  ['lists', 'Drag handle', 'grip, grabber, six-dot handle, reorder handle', 'A small six-dot grip on a row. Only the grip starts a drag, so you can reorder rows without grabbing the text.', 'new'],
+  ['lists', 'Drag preview', 'drag ghost, drag image, lifted item', 'The item you pick up lifts off the page: it grows a little, tilts, casts a bigger shadow and trails the pointer, while a faded slot shows where it came from.', 'new'],
+  ['lists', 'Drop zone', 'drop box, drop target, dropzone, file drop area', 'A dashed area that lights up when you drag something over it and takes the item when you let go, as in file uploads.', 'new'],
+  ['lists', 'Drag indicator', 'drop indicator, insertion line, drop marker', 'A thin line with a dot at each end shows exactly where a dragged item will land, between two rows.', 'new'],
+  ['lists', 'Drag autoscroll', 'edge scroll, auto-scroll while dragging, scroll zones', 'While you drag an item near the top or bottom of a list, the list scrolls by itself, faster the closer you get to the edge.', 'new'],
+  ['buttons', 'Hold-to-confirm button', 'press-and-hold, long-press confirm, hold to delete', 'A button fills while you keep pressing and only fires its action when the fill completes. Letting go early cancels.', 'new'],
+  ['feedback', 'Confetti burst', 'checkbox explosion, celebrate burst, success confetti', 'A short spray of coloured particles shoots out from the spot you clicked, such as a checkmark.', 'new'],
+  ['buttons', 'Attention pulse', 'pulsating button, call-to-action pulse, heartbeat button', 'A button sends out a soft ring that grows and fades on a loop to say it needs a click.', 'new'],
+  ['inputs', 'Error shake', 'invalid-input shake, shakeX, wiggle', 'A field or button shakes left and right a few times to say this is wrong.', 'new'],
+  ['buttons', 'Stateful button', 'loading-to-success button, async submit button, progress button', 'One button moves through idle, loading and success states in place, changing its shape, label and icon.', 'new'],
+  ['feedback', 'Animated checkmark', 'success tick, SVG draw check, progress ring to check', 'A circle and a tick draw themselves on with a stroke animation to confirm something is done.', 'new'],
+  ['feedback', 'Circular progress ring', 'radial progress, progress donut, animated circular progress bar', 'A ring fills clockwise to a value with the number in the middle, animating between values.', 'new'],
+  ['feedback', 'Like heart burst', 'favorite pop, star toggle, bookmark pop', 'Tapping a heart fills it with a springy scale and a ring of tiny dots, and tapping again undoes it.', 'new'],
+  ['buttons', 'Bookmark ribbon fill', 'save toggle, bookmark fill, save for later', 'Tapping a bookmark outline fills it from the bottom up like liquid, then it swells past its size and settles. Tapping again drains it.', 'new'],
+  ['buttons', 'Copy to clipboard feedback', 'copied state, icon-to-check swap', 'After you click copy, the icon swaps to a tick and the label says Copied for about a second and a half, then returns.', 'new'],
+  ['buttons', 'Morphing icon', 'plus to close, play to pause, animated state icon', 'An icon animates its own shapes into another icon when its state changes, such as a plus turning into an X.', 'new'],
+  ['buttons', 'Trash lid delete', 'animated bin, delete lid flip, throw in the trash', 'Deleting a row lifts the bin lid, the item arcs over and drops inside, then the lid falls shut with a small bounce.', 'new'],
+  ['buttons', 'Lock shackle unlock', 'padlock open, lock toggle, secure to open', 'The shackle of a padlock lifts and swings open on its long leg while the body bounces, and drops back in with a click when it locks.', 'new'],
+  ['buttons', 'Press feedback', 'squish button, tactile push-down, 3D button, active scale', 'On mouse or finger down the button shrinks or sinks onto its shadow, then springs back on release.', 'new'],
+  ['buttons', 'Squash and stretch press', 'jelly button, squishy tap, squash press', 'On press a button gets wider and shorter, keeping its volume, then on release it springs back past its size into a tall stretch before it settles.', 'new'],
+  ['buttons', 'Liquid wave fill button', 'wave fill hover, tank fill, liquid button', 'On hover a wavy liquid rises from the bottom of a button and fills it, and the label turns dark wherever the liquid covers it.', 'new'],
+  ['buttons', 'Text roll', 'swap-on-hover label, slot-machine link text, double text hover', 'On hover each letter of a label rolls up and is replaced by a copy from below with a small stagger.', 'new'],
+  ['buttons', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
+  ['lists', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
+  ['feedback', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
+  ['buttons', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon scales up once in place and settles with one small undershoot to confirm a tap.', 'new'],
+  ['buttons', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
+  ['buttons', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
+  ['buttons', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
+  ['lists', 'Jiggle mode', 'iOS edit-mode wiggle, home screen wobble', 'Icons in an edit state rock a degree or two, each out of phase, to show they can be moved or deleted. A small delete badge pops in on each corner, and you drag an icon to a new place.', 'new'],
+  ['menus', 'Long-press lift', 'context lift, press-and-hold lift', 'Holding a card makes it sink a little, then rise, scale up slightly and gain a deeper shadow while the background dims and blurs, before the menu opens.', 'new'],
+  ['lists', 'Pull-to-refresh spoke spinner', 'iOS refresh control, elastic pull', 'Pulling a list down reveals a 12-spoke spinner one spoke at a time. Past the threshold it spins, then shrinks away when loading ends and the new mail slides in.', 'new'],
+  ['nav', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
+  ['inputs', 'Stretchy pill slider', 'Control Center slider, elastic volume slider', 'A chunky slider grows a little while you hold it, fills like liquid, and stretches past its ends instead of stopping hard.', 'new'],
+  ['inputs', 'Detent tick slider', 'notched slider, haptic detents, stepped slider', 'The thumb snaps from notch to notch, and each new notch gives a small tick pop and, where the device allows, a short vibration.', 'new'],
+  ['inputs', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
+  ['menus', 'Tapback reaction picker', 'emoji reaction bar, long-press reactions', 'Holding a message pops a row of reactions that spring in one by one. The one under the finger grows, and the pick lands on the message as a badge.', 'new'],
+  ['lists', 'Index scrubber bubble', 'alphabet scrubber, section index magnifier, A to Z index', 'Sliding a finger along an A to Z strip swells the letters near it, shows a big letter bubble beside it and jumps the list to that section.', 'new'],
+  ['inputs', 'Key magnifier bubble', 'keyboard key pop-up, character preview', 'Pressing a key on an on-screen keyboard pops a larger bubble with the letter above it, which fades shortly after you let go.', 'new'],
+  ['menus', 'Sheet recede', 'card-modal depth stack, presenting view shrink', 'When a sheet slides up, the page behind shrinks a little, rounds its corners and dims, and it comes back as you drag the sheet away.', 'new'],
+  ['cards', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
+  ['buttons', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
+  ['buttons', 'Evasive dodge button', 'catch-me button, cursor-fleeing button, runaway button', 'A button runs away as the pointer comes near, shows taunts like Catch me, and springs back home when the pointer leaves. After enough tries it gives up and can be clicked.', 'new'],
+  ['media', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
+  ['nav', 'Dock magnification', 'macOS dock zoom', 'Icons grow as the cursor nears them, and their neighbours grow a little too.', 'keep'],
+  ['pointer', 'Blob cursor', 'lagging blob, liquid cursor, goo cursor', 'The cursor is a soft blob that lags behind and stretches toward things you can click.', 'new'],
+  ['pointer', 'Fluid cursor', 'splash cursor, WebGL fluid, ink splash', 'Moving the pointer stirs a real-time fluid simulation on the page, with splashes on click.', 'new'],
+  ['pointer', 'Gravity trail', 'physics image trail, cursor drop trail', 'Images drop from the cursor as you move, get flung by your speed, then fall out of the box.', 'new'],
+  ['pointer', 'Pixel trail', 'pixel cursor trail, gooey trail', 'The cursor leaves square pixels that fade out. A goo filter can melt them into blobs.', 'new'],
+  ['cards', 'Direction-aware hover', 'edge-aware hover, entry-side overlay', 'An overlay slides in from the side the cursor entered and leaves by the side it exits.', 'new'],
+  ['cards', 'Focus cards', 'peer blur, focus dimming', 'The hovered card stays sharp and its siblings blur back, so the eye goes to one card.', 'new'],
+  ['media', 'Lens', 'magnifier, loupe, zoom lens', 'A round magnifier zooms into the content under the cursor, not the whole image.', 'new'],
+  ['cards', 'Canvas reveal', 'dot expansion, dot-field reveal', 'A field of dots grows and fills the card on hover.', 'new'],
+  ['media', 'Ripple distortion', 'water ripple warp, shockwave displacement', 'Clicks and movement send expanding rings that bend the image beneath like water.', 'new'],
+  ['pointer', 'Inertia flick', 'momentum drag, fling, throw physics', 'Drag the block and let go. It keeps your release speed, slows smoothly, bounces off the edges and settles into the nearest slot when it slows down.', 'new'],
+  ['pointer', 'Verlet rope', 'physics cable, hanging string, rope simulation', 'A rope hangs from a pin and sways in a breeze. Grab it, swing it and let go: it keeps your throw and settles with small wobbles.', 'new'],
+  ['pointer', 'Custom cursor', 'cursor follower, cursor trail, ring cursor', 'A small dot replaces the pointer and a ring follows it with a slight lag, growing over links and buttons.', 'keep'],
+  ['page', 'Parallax scrolling', 'counter-scroll columns, opposing parallax', 'Layers or columns move at different speeds, or in opposite directions, as you scroll, which adds depth.', 'new'],
+  ['page', 'Sticky scroll reveal', 'scrollytelling, pinned scroll', 'A visual stays pinned while text sections scroll past, and the visual changes with each section.', 'new'],
+  ['page', 'Tracing beam', 'scroll path trace, reading beam', 'A line draws along the page content as you scroll, following the real content path.', 'new'],
+  ['lists', 'Scroll velocity marquee', 'velocity ticker, speed-linked marquee', 'Scrolling text whose speed follows how fast you scroll. It speeds up and slows down with you.', 'new'],
+  ['cards', 'Scroll stack', 'sticky card stack, pinned card stack', 'Cards pin one after another as you scroll, and each new card slides over the last like a deck.', 'new'],
+  ['text', 'Kinetic typography on scroll', 'scroll-driven type, scroll-choreographed text', 'Large type moves, scales or rotates in step with scroll for the whole page, not just once.', 'new'],
+  ['media', 'Thread unravel', 'image strips, ribbon peel, loom effect', 'An image is cut into many horizontal bands that each slide out at their own speed and flutter, like threads pulled loose.', 'new'],
+  ['page', 'Section hijack', 'observer paging, fullpage scroll, wheel and swipe snap', 'One wheel tick, swipe or arrow key moves exactly one full panel with a timed wipe. Extra input is ignored until the move ends.', 'new'],
+  ['lists', 'Rubber-band overscroll', 'elastic overscroll, iOS bounce, bounce scroll', 'Dragging past the end of a list stretches it with growing resistance, then it springs back.', 'new'],
+  ['page', 'Scroll progress bar', 'reading progress indicator, page progress line', 'A thin bar at the top grows as you scroll down the page or container.', 'new'],
   ['text', 'Text scramble', 'decode effect, encrypted text, hyper text', 'Text starts as random characters and resolves letter by letter into the real words.', 'keep'],
   ['text', 'Split text animation', 'scroll float, letter stagger, kinetic reveal', 'Words or letters animate in one by one, in an order like start, centre-out or edges-in.', 'keep'],
   ['text', 'Dia text reveal', 'shine sweep text, light-band reveal', 'A bright colour band sweeps across the text, then the text settles into its normal colour.', 'new'],
@@ -5010,73 +5009,73 @@ var E = [
   ['text', 'Count-up number', 'number ticker, animated counter, stat counter', 'A number counts up from zero to its value with an easing curve when it comes into view.', 'keep'],
   ['text', 'Typewriter', 'typing effect, typed text', 'Words type out one letter at a time behind a blinking caret, then delete and make room for the next word.', 'keep'],
   ['text', 'Odometer number', 'rolling digits, sliding number, slot-machine counter', 'Each digit rolls up or down to its new value when a number changes.', 'new'],
-  ['text', 'Text shimmer', 'thinking shimmer, working indicator, loading text sweep', 'A bright band sweeps across a line of text again and again to show that something is running.', 'new'],
+  ['feedback', 'Text shimmer', 'thinking shimmer, working indicator, loading text sweep', 'A bright band sweeps across a line of text again and again to show that something is running.', 'new'],
   ['text', 'Glitch text', 'RGB split text, cyberpunk glitch, chromatic glitch', 'Text flickers with offset red and cyan copies and sliced jitter, like a broken signal.', 'new'],
   ['text', 'Neon text glow', 'neon sign text, flicker neon, glowing text', 'Letters glow like a neon tube with a bright core, a soft halo and one loose letter that flickers.', 'new'],
-  ['surface', 'Glassmorphism', 'frosted glass, backdrop blur', 'A translucent panel that blurs what is behind it, with a thin light border.', 'keep'],
-  ['surface', 'Neumorphism', 'soft UI', 'Soft shapes that look pressed out of or into the background, using a light and a dark shadow.', 'keep'],
-  ['surface', 'Holographic card', 'foil card, iridescent card', 'A rainbow foil sheen that shifts as the card or the pointer moves.', 'keep'],
-  ['surface', 'Liquid glass', 'refractive glass, lensed glass, Apple-style glass', 'Glass that bends the content behind it, with a curved rim and colour fringing at the edges.', 'new'],
-  ['surface', 'Fog wipe', 'condensation wipe, steamed glass, breath on glass', 'A fogged glass pane clears where the pointer drags, then the fog slowly creeps back in from the edges, and beads of water run down. The cleared area does not stay clear.', 'new'],
-  ['surface', 'Scratch-off card', 'scratch to reveal, scratch card, lottery scratch', 'Rubbing a foil layer off with the pointer uncovers a prize underneath, and the card finishes by itself once about 60 percent is cleared.', 'new'],
-  ['surface', 'Metallic paint', 'liquid metal shader, chrome shader', 'A shader gives an image or shape a moving liquid-metal sheen that reacts to the pointer.', 'new'],
-  ['surface', 'Progressive blur', 'variable blur, graduated blur', 'Blur that ramps up toward an edge, so content fades out softly and not on a hard line.', 'new'],
-  ['surface', 'Gooey filter', 'metaball, goo effect, SVG threshold blur', 'Shapes merge and separate like liquid when they touch. It is an SVG blur plus a threshold.', 'new'],
-  ['surface', 'Datamosh', 'pixel bleed, feedback smear, I-frame drop', 'Each frame is built from blocks of the previous output pushed along motion vectors, and only a few blocks get the fresh image back, so pictures smear and tear like a broken video codec.', 'new'],
-  ['surface', 'CRT scanlines', 'retro monitor effect, old TV screen, phosphor glow', 'Horizontal lines, a slight flicker and a curved glow make the screen look like an old tube monitor.', 'new'],
-  ['surface', 'Shine sweep', 'sheen, glint, shimmer button', 'A diagonal band of light sweeps once across a button or card when you hover it.', 'keep'],
-  ['surface', 'Border beam', 'traveling border light, running border, beam border', 'A short bright light runs around the edge of a card or button in a loop, with a soft glow trailing it.', 'new'],
-  ['surface', 'Aurora background', 'northern lights gradient, aurora gradient, aurora hero', 'Soft coloured bands drift slowly across a dark background like the northern lights, often behind a hero title.', 'new'],
-  ['surface', 'Retro grid', 'synthwave grid, outrun floor, neon horizon grid', 'A neon grid floor runs toward the viewer under a striped sunset sun, like a synthwave album cover.', 'new'],
-  ['surface', 'Cloud shader', 'procedural clouds, noise sky, fBm clouds', 'Soft clouds drift across a sky that a shader draws from noise alone, lit on the sun side, in day, dusk or night colours.', 'new'],
-  ['surface', 'Procedural flame', 'FBM fire, shader fire band, noise flame', 'A band of fire licks up from the bottom edge behind a heading, drawn from noise with no image, and burns higher when you stoke it.', 'new'],
-  ['layout', 'Bento grid', 'modular tile grid', 'Tiles of different sizes packed into one tidy grid, like a bento box.', 'new'],
-  ['layout', 'Layout grid', 'expand-in-place grid, FLIP expand', 'Click an item and it grows in place to a large view while the others move aside.', 'new'],
-  ['layout', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
-  ['layout', 'Swipeable card stack', 'Tinder swipe, swipe deck, swipe cards', 'Drag the top card left or right: it turns and flies off to like or dismiss, and the next card rises.', 'new'],
-  ['layout', 'Staggered perspective grid', '3D grid scroll, tilted card wall, stagger from origin', 'Cards on a tilted 3D plane rise, turn and fade in with a delay set by their distance from an origin card, so a wave crosses the grid. Click any card to start the wave there.', 'new'],
-  ['layout', 'Image comparison slider', 'before and after slider, split reveal, compare handle', 'A draggable handle splits two images so you can wipe between before and after.', 'new'],
-  ['layout', 'Resizable split pane', 'splitter, resizable panels, split view, pane divider', 'A divider between two panels that you drag to share the space between them, and it lights up on hover and drag.', 'new'],
-  ['motion', 'View transitions', 'shared element transition, page morph, parallel page transition', 'Old and new pages animate together, with shared elements carried across so it looks like one object moving.', 'new'],
-  ['motion', 'Disintegrating gallery', 'pixel dissolve, shatter carousel', 'Images break into squares at the screen edges and rebuild as they move back in.', 'new'],
-  ['motion', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
-  ['motion', 'Boids flocking', 'murmuration, swarm simulation, flocking', 'Many small arrows fly like a flock of birds: each one matches its neighbours, keeps a little space and turns away from the pointer.', 'new'],
-  ['motion', 'Falling sand', 'sand hourglass, cellular automaton sand, powder toy', 'Grains pour through the neck of an hourglass and pile up in slopes. You can pour more, and the glass flips itself when the top runs empty.', 'new'],
-  ['motion', 'Reaction-diffusion', 'Turing patterns, Gray-Scott, coral growth', 'Coral-like spots and stripes grow, branch and fill the surface from two simulated chemicals, and paths you cut through them grow back.', 'new'],
-  ['motion', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
-  ['motion', 'Dynamic Island morph', 'pill-to-expanded island, live activity pill', 'A black pill grows and shrinks to show a status or an alert, animating its width and corner radius between compact and expanded states.', 'new'],
-  ['motion', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
-  ['motion', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
-  ['motion', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
-  ['motion', 'Animated list', 'staggered list insert, notification feed, list enter animation', 'New items slide into a list one after another and push the others down smoothly, and removed items collapse away.', 'new'],
-  ['motion', 'Fly to cart arc', 'add-to-cart flight, item toss, add to basket animation', 'A copy of the product shrinks and arcs along a curve into the cart icon, which then bumps and ticks up its count.', 'new'],
-  ['depth', 'Tilt card', '3D tilt, perspective tilt, vanilla-tilt', 'A card tilts in every direction by where the cursor is on it, up to 25 degrees, with a moving glare, layered depth and a spring return.', 'keep'],
-  ['depth', 'Orbital gallery', 'ring gallery, orbit carousel', 'Images sit on a ring around a centre and rotate as a set, with depth shown by scale and fade.', 'new'],
-  ['depth', 'Magnet lines', 'interactive dot field, deforming line grid', 'A grid of lines or dots bends and lights up around the cursor.', 'new'],
-  ['depth', 'WebGPU cloth carousel', 'infinite carousel, looping poster strip', 'An endless loop of posters that hang and sway like cloth. The original uses WebGPU; this demo builds the same idea with WebGL2, so it runs everywhere.', 'new'],
-  ['depth', 'Sticker peel', 'peel-off corner, curled sticker, peel and stick', 'A sticker has a corner that curls up on hover or drag, showing a lighter back side and a soft shadow under the flap. Pull the corner more than halfway across and it comes off and floats away.', 'new'],
-  ['depth', 'Card flip', 'flip card, 3D flip', 'A card turns over in 3D to show its back when you hover or click it.', 'keep'],
-  ['depth', 'Raymarched SDF scene', 'ray marching, signed distance fields, sphere tracing', 'A fragment shader steps a ray per pixel through math-defined shapes and draws a small lit 3D scene with soft shadows, contact shadows and a mirror bounce, with no meshes.', 'new'],
-  ['surface', 'Liquid mercury metaballs', '3D smooth-union blobs, chrome metaballs', 'Four or five chrome spheres drift and melt into each other like liquid mercury, and one follows the cursor.', 'new'],
-  ['surface', 'Refractive glass sphere', 'glass orb, lens refraction, dispersion', 'A clear ball floats over a moving pattern and bends, flips and rainbow-fringes the pattern behind it.', 'new'],
-  ['depth', 'Reflective floor', 'mirror floor, planar reflection, glossy stage', 'A slowly turning object and a title stand on a glossy floor that shows a fading, slightly blurred mirror image of them.', 'new'],
-  ['depth', 'Paper cutout parallax', 'papercut depth, layered shadows, shadow-stacked parallax', 'Cut-paper landscape layers (hills, trees, sun) cast soft shadows on each other and shift by depth as the pointer moves.', 'new'],
-  ['motion', 'Infinite tunnel', 'wormhole, perspective tunnel, infinite tubes', 'The viewer flies endlessly down a glowing ribbed tunnel that bends toward the pointer.', 'new'],
-  ['motion', 'Starfield warp', 'hyperspace jump, warp speed, lightspeed', 'Stars streak out from the centre as if the ship jumps to lightspeed. Holding the pointer down engages the jump.', 'new'],
-  ['scroll', 'Scroll fly-through', 'Z-space scroll, camera fly-through, depth scroll', 'Scrolling moves a camera forward through a corridor of cards and labels placed at different depths, which fade in from fog and pass by.', 'new'],
-  ['motion', 'Point cloud morph', 'particle morph, GPGPU particles, particles forming text', 'About 20 000 glowing points flow between a sphere, a torus knot and a word, and scatter away from the cursor.', 'new'],
-  ['depth', 'Isometric voxel wave', 'isometric cubes, voxel city', 'A 14 by 14 grid of isometric cubes rises and falls in a wave, and the wave ripples out from where the pointer is.', 'new'],
-  ['depth', 'Dotted globe with arcs', 'GitHub globe, cobe-style globe', 'A sphere made of dots slowly turns while glowing arcs fly between cities, and you can drag it to spin.', 'new'],
-  ['surface', 'God rays', 'crepuscular rays, light shafts, volumetric light scattering', 'Beams of light stream from a bright sun through a row of drifting shapes, and the beams swing when the pointer moves the sun.', 'new'],
-  ['surface', 'Water caustics', 'pool light, light through water', 'Bright, shifting web-like light patterns play over a pool floor with tiles, as if sun shines through moving water.', 'new'],
-  ['surface', 'Bloom glow', 'HDR glow, light bleed', 'Neon shapes and text spill soft light into the dark around them, and the glow swells when the pointer hovers a sign.', 'new'],
-  ['cursor', 'Slingshot drag', 'pull-to-launch, elastic release, catapult drag', 'You pull a ball back against an elastic band, and when you let go it shoots forward, bounces off the walls and settles.', 'new'],
-  ['cursor', 'Finger smudge', 'smudge, finger smear, wet paint drag', 'Dragging a finger drags and smears the paint under it, like wet paint. A flick keeps smearing as the finger slides off, and the paint settles back after a while.', 'new'],
-  ['micro', 'Pull-cord switch', 'pull-chain toggle, lamp cord, pull to toggle', 'A small cord with a bead hangs from a lamp. Pulling it down past a click point flips a state, here the theme, and the cord recoils with a bounce.', 'new'],
-  ['layout', 'Notification stack expand', 'grouped notifications, collapsing pile, stacked notifications', 'Grouped notifications sit as an offset pile, fan out into a full list when tapped, and fold back into the pile again.', 'new'],
-  ['motion', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A window squeezes into a funnel and is sucked into a small slot in the dock, then pours back out of it when you open it again.', 'new'],
-  ['surface', 'Siri edge glow', 'Apple Intelligence glow, screen-edge light, assistant glow', 'A soft multicolour light flows around the whole edge of the screen to show an assistant is listening. It enters from the side, swells with the voice, and the screen gives a small squeeze as it wakes.', 'new'],
-  ['depth', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new']
+  ['cards', 'Glassmorphism', 'frosted glass, backdrop blur', 'A translucent panel that blurs what is behind it, with a thin light border.', 'keep'],
+  ['cards', 'Neumorphism', 'soft UI', 'Soft shapes that look pressed out of or into the background, using a light and a dark shadow.', 'keep'],
+  ['cards', 'Holographic card', 'foil card, iridescent card', 'A rainbow foil sheen that shifts as the card or the pointer moves.', 'keep'],
+  ['cards', 'Liquid glass', 'refractive glass, lensed glass, Apple-style glass', 'Glass that bends the content behind it, with a curved rim and colour fringing at the edges.', 'new'],
+  ['media', 'Fog wipe', 'condensation wipe, steamed glass, breath on glass', 'A fogged glass pane clears where the pointer drags, then the fog slowly creeps back in from the edges, and beads of water run down. The cleared area does not stay clear.', 'new'],
+  ['media', 'Scratch-off card', 'scratch to reveal, scratch card, lottery scratch', 'Rubbing a foil layer off with the pointer uncovers a prize underneath, and the card finishes by itself once about 60 percent is cleared.', 'new'],
+  ['media', 'Metallic paint', 'liquid metal shader, chrome shader', 'A shader gives an image or shape a moving liquid-metal sheen that reacts to the pointer.', 'new'],
+  ['cards', 'Progressive blur', 'variable blur, graduated blur', 'Blur that ramps up toward an edge, so content fades out softly and not on a hard line.', 'new'],
+  ['cards', 'Gooey filter', 'metaball, goo effect, SVG threshold blur', 'Shapes merge and separate like liquid when they touch. It is an SVG blur plus a threshold.', 'new'],
+  ['media', 'Datamosh', 'pixel bleed, feedback smear, I-frame drop', 'Each frame is built from blocks of the previous output pushed along motion vectors, and only a few blocks get the fresh image back, so pictures smear and tear like a broken video codec.', 'new'],
+  ['media', 'CRT scanlines', 'retro monitor effect, old TV screen, phosphor glow', 'Horizontal lines, a slight flicker and a curved glow make the screen look like an old tube monitor.', 'new'],
+  ['buttons', 'Shine sweep', 'sheen, glint, shimmer button', 'A diagonal band of light sweeps once across a button or card when you hover it.', 'keep'],
+  ['cards', 'Border beam', 'traveling border light, running border, beam border', 'A short bright light runs around the edge of a card or button in a loop, with a soft glow trailing it.', 'new'],
+  ['heroes', 'Aurora background', 'northern lights gradient, aurora gradient, aurora hero', 'Soft coloured bands drift slowly across a dark background like the northern lights, often behind a hero title.', 'new'],
+  ['heroes', 'Retro grid', 'synthwave grid, outrun floor, neon horizon grid', 'A neon grid floor runs toward the viewer under a striped sunset sun, like a synthwave album cover.', 'new'],
+  ['heroes', 'Cloud shader', 'procedural clouds, noise sky, fBm clouds', 'Soft clouds drift across a sky that a shader draws from noise alone, lit on the sun side, in day, dusk or night colours.', 'new'],
+  ['heroes', 'Procedural flame', 'FBM fire, shader fire band, noise flame', 'A band of fire licks up from the bottom edge behind a heading, drawn from noise with no image, and burns higher when you stoke it.', 'new'],
+  ['lists', 'Bento grid', 'modular tile grid', 'Tiles of different sizes packed into one tidy grid, like a bento box.', 'new'],
+  ['lists', 'Layout grid', 'expand-in-place grid, FLIP expand', 'Click an item and it grows in place to a large view while the others move aside.', 'new'],
+  ['cards', 'Card stack', 'deck carousel, card cycler', 'A pile of cards where the top card moves to the back on a timer, so each comes up in turn.', 'new'],
+  ['cards', 'Swipeable card stack', 'Tinder swipe, swipe deck, swipe cards', 'Drag the top card left or right: it turns and flies off to like or dismiss, and the next card rises.', 'new'],
+  ['lists', 'Staggered perspective grid', '3D grid scroll, tilted card wall, stagger from origin', 'Cards on a tilted 3D plane rise, turn and fade in with a delay set by their distance from an origin card, so a wave crosses the grid. Click any card to start the wave there.', 'new'],
+  ['media', 'Image comparison slider', 'before and after slider, split reveal, compare handle', 'A draggable handle splits two images so you can wipe between before and after.', 'new'],
+  ['lists', 'Resizable split pane', 'splitter, resizable panels, split view, pane divider', 'A divider between two panels that you drag to share the space between them, and it lights up on hover and drag.', 'new'],
+  ['page', 'View transitions', 'shared element transition, page morph, parallel page transition', 'Old and new pages animate together, with shared elements carried across so it looks like one object moving.', 'new'],
+  ['lists', 'Disintegrating gallery', 'pixel dissolve, shatter carousel', 'Images break into squares at the screen edges and rebuild as they move back in.', 'new'],
+  ['heroes', 'Physics particles', 'ballpit, cursor repel, gravity field', 'Many small bodies bounce and settle under physics, and push away from or pull toward the pointer.', 'new'],
+  ['heroes', 'Boids flocking', 'murmuration, swarm simulation, flocking', 'Many small arrows fly like a flock of birds: each one matches its neighbours, keeps a little space and turns away from the pointer.', 'new'],
+  ['heroes', 'Falling sand', 'sand hourglass, cellular automaton sand, powder toy', 'Grains pour through the neck of an hourglass and pile up in slopes. You can pour more, and the glass flips itself when the top runs empty.', 'new'],
+  ['heroes', 'Reaction-diffusion', 'Turing patterns, Gray-Scott, coral growth', 'Coral-like spots and stripes grow, branch and fill the surface from two simulated chemicals, and paths you cut through them grow back.', 'new'],
+  ['page', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
+  ['feedback', 'Dynamic Island morph', 'pill-to-expanded island, live activity pill', 'A black pill grows and shrinks to show a status or an alert, animating its width and corner radius between compact and expanded states.', 'new'],
+  ['lists', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
+  ['heroes', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
+  ['page', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
+  ['lists', 'Animated list', 'staggered list insert, notification feed, list enter animation', 'New items slide into a list one after another and push the others down smoothly, and removed items collapse away.', 'new'],
+  ['buttons', 'Fly to cart arc', 'add-to-cart flight, item toss, add to basket animation', 'A copy of the product shrinks and arcs along a curve into the cart icon, which then bumps and ticks up its count.', 'new'],
+  ['cards', 'Tilt card', '3D tilt, perspective tilt, vanilla-tilt', 'A card tilts in every direction by where the cursor is on it, up to 25 degrees, with a moving glare, layered depth and a spring return.', 'keep'],
+  ['lists', 'Orbital gallery', 'ring gallery, orbit carousel', 'Images sit on a ring around a centre and rotate as a set, with depth shown by scale and fade.', 'new'],
+  ['heroes', 'Magnet lines', 'interactive dot field, deforming line grid', 'A grid of lines or dots bends and lights up around the cursor.', 'new'],
+  ['lists', 'WebGPU cloth carousel', 'infinite carousel, looping poster strip', 'An endless loop of posters that hang and sway like cloth. The original uses WebGPU; this demo builds the same idea with WebGL2, so it runs everywhere.', 'new'],
+  ['cards', 'Sticker peel', 'peel-off corner, curled sticker, peel and stick', 'A sticker has a corner that curls up on hover or drag, showing a lighter back side and a soft shadow under the flap. Pull the corner more than halfway across and it comes off and floats away.', 'new'],
+  ['cards', 'Card flip', 'flip card, 3D flip', 'A card turns over in 3D to show its back when you hover or click it.', 'keep'],
+  ['heroes', 'Raymarched SDF scene', 'ray marching, signed distance fields, sphere tracing', 'A fragment shader steps a ray per pixel through math-defined shapes and draws a small lit 3D scene with soft shadows, contact shadows and a mirror bounce, with no meshes.', 'new'],
+  ['heroes', 'Liquid mercury metaballs', '3D smooth-union blobs, chrome metaballs', 'Four or five chrome spheres drift and melt into each other like liquid mercury, and one follows the cursor.', 'new'],
+  ['heroes', 'Refractive glass sphere', 'glass orb, lens refraction, dispersion', 'A clear ball floats over a moving pattern and bends, flips and rainbow-fringes the pattern behind it.', 'new'],
+  ['heroes', 'Reflective floor', 'mirror floor, planar reflection, glossy stage', 'A slowly turning object and a title stand on a glossy floor that shows a fading, slightly blurred mirror image of them.', 'new'],
+  ['heroes', 'Paper cutout parallax', 'papercut depth, layered shadows, shadow-stacked parallax', 'Cut-paper landscape layers (hills, trees, sun) cast soft shadows on each other and shift by depth as the pointer moves.', 'new'],
+  ['heroes', 'Infinite tunnel', 'wormhole, perspective tunnel, infinite tubes', 'The viewer flies endlessly down a glowing ribbed tunnel that bends toward the pointer.', 'new'],
+  ['heroes', 'Starfield warp', 'hyperspace jump, warp speed, lightspeed', 'Stars streak out from the centre as if the ship jumps to lightspeed. Holding the pointer down engages the jump.', 'new'],
+  ['page', 'Scroll fly-through', 'Z-space scroll, camera fly-through, depth scroll', 'Scrolling moves a camera forward through a corridor of cards and labels placed at different depths, which fade in from fog and pass by.', 'new'],
+  ['heroes', 'Point cloud morph', 'particle morph, GPGPU particles, particles forming text', 'About 20 000 glowing points flow between a sphere, a torus knot and a word, and scatter away from the cursor.', 'new'],
+  ['heroes', 'Isometric voxel wave', 'isometric cubes, voxel city', 'A 14 by 14 grid of isometric cubes rises and falls in a wave, and the wave ripples out from where the pointer is.', 'new'],
+  ['heroes', 'Dotted globe with arcs', 'GitHub globe, cobe-style globe', 'A sphere made of dots slowly turns while glowing arcs fly between cities, and you can drag it to spin.', 'new'],
+  ['heroes', 'God rays', 'crepuscular rays, light shafts, volumetric light scattering', 'Beams of light stream from a bright sun through a row of drifting shapes, and the beams swing when the pointer moves the sun.', 'new'],
+  ['heroes', 'Water caustics', 'pool light, light through water', 'Bright, shifting web-like light patterns play over a pool floor with tiles, as if sun shines through moving water.', 'new'],
+  ['text', 'Bloom glow', 'HDR glow, light bleed', 'Neon shapes and text spill soft light into the dark around them, and the glow swells when the pointer hovers a sign.', 'new'],
+  ['pointer', 'Slingshot drag', 'pull-to-launch, elastic release, catapult drag', 'You pull a ball back against an elastic band, and when you let go it shoots forward, bounces off the walls and settles.', 'new'],
+  ['media', 'Finger smudge', 'smudge, finger smear, wet paint drag', 'Dragging a finger drags and smears the paint under it, like wet paint. A flick keeps smearing as the finger slides off, and the paint settles back after a while.', 'new'],
+  ['inputs', 'Pull-cord switch', 'pull-chain toggle, lamp cord, pull to toggle', 'A small cord with a bead hangs from a lamp. Pulling it down past a click point flips a state, here the theme, and the cord recoils with a bounce.', 'new'],
+  ['cards', 'Notification stack expand', 'grouped notifications, collapsing pile, stacked notifications', 'Grouped notifications sit as an offset pile, fan out into a full list when tapped, and fold back into the pile again.', 'new'],
+  ['menus', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A window squeezes into a funnel and is sucked into a small slot in the dock, then pours back out of it when you open it again.', 'new'],
+  ['feedback', 'Siri edge glow', 'Apple Intelligence glow, screen-edge light, assistant glow', 'A soft multicolour light flows around the whole edge of the screen to show an assistant is listening. It enters from the side, swells with the voice, and the screen gives a small squeeze as it wakes.', 'new'],
+  ['cards', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -5288,246 +5287,261 @@ var META = {
   'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' }
 };
 /* ---------- subgroups ----------
-   Related effects sit together inside their category, in this order (SUBS). Every effect has one subgroup (SUB). */
+   Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
+   and inside a subsection the effects follow the order of this map. */
 var SUBS = {
-  essentials: ['Navigation', 'Menus and overlays', 'Buttons and actions', 'Form controls', 'Drag and drop', 'Feedback and loading', 'Content blocks', 'Page sections'],
-  micro: ['Buttons', 'Success and celebration', 'Progress and attention', 'Icons and text', 'Apple interactions', 'iOS controls'],
-  cursor: ['Cursor replacements', 'Trails and physics', 'Hover reactions'],
-  scroll: ['Scroll-linked', 'Pinning and paging', 'Scroll physics'],
-  text: ['Reveals and motion', 'Glow and glitch', 'Numbers and boards'],
-  surface: ['Glass and materials', 'Filters', 'Animated backgrounds'],
-  layout: ['Grids', 'Stacks and sliders'],
-  motion: ['State and page transitions', 'Ambient motion'],
-  depth: ['3D cards', 'Spatial scenes']
+  buttons: ['Button basics', 'Press feedback', 'Hover effects', 'Confirm and change state', 'Animated icons'],
+  inputs: ['Text fields', 'Passwords, codes and validation', 'Choices and switches', 'Sliders and pickers'],
+  lists: ['Lists and trees', 'Swipe and pull', 'Drag, drop and reorder', 'Grids and panes', 'Carousels and galleries'],
+  cards: ['Card hover and light', '3D and tactile cards', 'Card stacks', 'Surfaces and materials'],
+  nav: ['Bars and docks', 'Tabs and view switches', 'Steps and paths'],
+  menus: ['Action menus and tooltips', 'Site menus and launchers', 'Press-and-hold menus', 'Dialogs and banners', 'Drawers, sheets and windows'],
+  feedback: ['Loading and progress', 'Badges and alerts', 'Success and celebration'],
+  text: ['Text reveals', 'Glowing and moving type', 'Numbers and boards'],
+  heroes: ['Hero section and centrepieces', 'Animated backgrounds', '3D backdrops', 'Interactive simulations'],
+  page: ['Scroll reveals and progress', 'Pinned and paged scrolling', 'Page and theme transitions'],
+  media: ['Compare and reveal', 'Distort and filter'],
+  pointer: ['Cursors and trails', 'Grab and throw']
 };
 var SUB = {
-  /* essentials: Navigation */
-  'tab-underline-on-hover': 'Navigation',
-  'sliding-tab-indicator': 'Navigation',
-  'sticky-header': 'Navigation',
-  'hamburger-menu': 'Navigation',
-  'mega-menu': 'Navigation',
-  'breadcrumb': 'Navigation',
-  'tree-view': 'Navigation',
-  'pagination': 'Navigation',
-  'stepper': 'Navigation',
-  'scroll-to-top-button': 'Navigation',
-  /* essentials: Menus and overlays */
-  'tooltip': 'Menus and overlays',
-  'popover': 'Menus and overlays',
-  'dropdown-menu': 'Menus and overlays',
-  'context-menu': 'Menus and overlays',
-  'radial-menu': 'Menus and overlays',
-  'modal-dialog': 'Menus and overlays',
-  'drawer': 'Menus and overlays',
-  'bottom-sheet': 'Menus and overlays',
-  'backdrop': 'Menus and overlays',
-  'command-palette': 'Menus and overlays',
-  'cookie-banner': 'Menus and overlays',
-  'toast': 'Menus and overlays',
-  /* essentials: Buttons and actions */
-  'call-to-action': 'Buttons and actions',
-  'floating-action-button': 'Buttons and actions',
-  'ripple': 'Buttons and actions',
-  'focus-ring': 'Buttons and actions',
-  'keyboard-key-hint': 'Buttons and actions',
-  /* essentials: Form controls */
-  'chip': 'Form controls',
-  'toggle-switch': 'Form controls',
-  'checkbox': 'Form controls',
-  'radio-button': 'Form controls',
-  'segmented-control': 'Form controls',
-  'autocomplete': 'Form controls',
-  'search-pill-expand': 'Form controls',
-  'range-slider': 'Form controls',
-  'scrubbable-number': 'Form controls',
-  'wheel-picker': 'Form controls',
-  'otp-input': 'Form controls',
-  'floating-label-input': 'Form controls',
-  'star-rating': 'Form controls',
-  'password-strength-meter': 'Form controls',
-  'password-eye-blink': 'Form controls',
-  /* essentials: Drag and drop */
-  'drag-handle': 'Drag and drop',
-  'drag-preview': 'Drag and drop',
-  'drop-zone': 'Drag and drop',
-  'drag-indicator': 'Drag and drop',
-  'drag-autoscroll': 'Drag and drop',
-  /* essentials: Feedback and loading */
-  'spinner': 'Feedback and loading',
-  'typing-indicator': 'Feedback and loading',
-  'skeleton-loader': 'Feedback and loading',
-  'progress-bar': 'Feedback and loading',
-  'badge': 'Feedback and loading',
-  'empty-state': 'Feedback and loading',
-  /* essentials: Content blocks */
-  'avatar-stack': 'Content blocks',
-  'accordion': 'Content blocks',
-  'carousel': 'Content blocks',
-  /* essentials: Page sections */
-  'hero-section': 'Page sections',
-  'scroll-reveal': 'Page sections',
-  /* micro: Buttons */
-  'press-feedback': 'Buttons',
-  'squash-and-stretch-press': 'Buttons',
-  'liquid-wave-fill-button': 'Buttons',
-  'stateful-button': 'Buttons',
-  'hold-to-confirm-button': 'Buttons',
-  'swipe-to-confirm': 'Buttons',
-  'pull-cord-switch': 'Buttons',
-  'swipe-actions': 'Buttons',
-  'copy-to-clipboard-feedback': 'Buttons',
-  'error-shake': 'Buttons',
-  /* micro: Success and celebration */
-  'confetti-burst': 'Success and celebration',
+  /* Buttons and actions: Button basics */
+  'call-to-action': 'Button basics',
+  'floating-action-button': 'Button basics',
+  'attention-pulse': 'Button basics',
+  'focus-ring': 'Button basics',
+  /* Buttons and actions: Press feedback */
+  'press-feedback': 'Press feedback',
+  'ripple': 'Press feedback',
+  'squash-and-stretch-press': 'Press feedback',
+  /* Buttons and actions: Hover effects */
+  'shine-sweep': 'Hover effects',
+  'text-roll': 'Hover effects',
+  'boop': 'Hover effects',
+  'liquid-wave-fill-button': 'Hover effects',
+  'magnetic-button': 'Hover effects',
+  'evasive-dodge-button': 'Hover effects',
+  /* Buttons and actions: Confirm and change state */
+  'stateful-button': 'Confirm and change state',
+  'copy-to-clipboard-feedback': 'Confirm and change state',
+  'hold-to-confirm-button': 'Confirm and change state',
+  'swipe-to-confirm': 'Confirm and change state',
+  'fly-to-cart-arc': 'Confirm and change state',
+  /* Buttons and actions: Animated icons */
+  'morphing-icon': 'Animated icons',
+  'symbol-bounce': 'Animated icons',
+  'symbol-wiggle': 'Animated icons',
+  'variable-color-fill': 'Animated icons',
+  'bookmark-ribbon-fill': 'Animated icons',
+  'trash-lid-delete': 'Animated icons',
+  'lock-shackle-unlock': 'Animated icons',
+  /* Inputs and forms: Text fields */
+  'floating-label-input': 'Text fields',
+  'autocomplete': 'Text fields',
+  'search-pill-expand': 'Text fields',
+  'key-magnifier-bubble': 'Text fields',
+  /* Inputs and forms: Passwords, codes and validation */
+  'password-strength-meter': 'Passwords, codes and validation',
+  'password-eye-blink': 'Passwords, codes and validation',
+  'otp-input': 'Passwords, codes and validation',
+  'error-shake': 'Passwords, codes and validation',
+  'passcode-dot-fill': 'Passwords, codes and validation',
+  /* Inputs and forms: Choices and switches */
+  'checkbox': 'Choices and switches',
+  'radio-button': 'Choices and switches',
+  'toggle-switch': 'Choices and switches',
+  'pull-cord-switch': 'Choices and switches',
+  'chip': 'Choices and switches',
+  'star-rating': 'Choices and switches',
+  /* Inputs and forms: Sliders and pickers */
+  'range-slider': 'Sliders and pickers',
+  'detent-tick-slider': 'Sliders and pickers',
+  'stretchy-pill-slider': 'Sliders and pickers',
+  'wheel-picker': 'Sliders and pickers',
+  'scrubbable-number': 'Sliders and pickers',
+  /* Lists and collections: Lists and trees */
+  'animated-list': 'Lists and trees',
+  'accordion': 'Lists and trees',
+  'tree-view': 'Lists and trees',
+  'avatar-stack': 'Lists and trees',
+  'pagination': 'Lists and trees',
+  'index-scrubber-bubble': 'Lists and trees',
+  'empty-state': 'Lists and trees',
+  /* Lists and collections: Swipe and pull */
+  'swipe-actions': 'Swipe and pull',
+  'rubber-band-overscroll': 'Swipe and pull',
+  'pull-to-refresh-spoke-spinner': 'Swipe and pull',
+  /* Lists and collections: Drag, drop and reorder */
+  'drag-handle': 'Drag, drop and reorder',
+  'drag-preview': 'Drag, drop and reorder',
+  'drag-indicator': 'Drag, drop and reorder',
+  'drag-autoscroll': 'Drag, drop and reorder',
+  'jiggle-mode': 'Drag, drop and reorder',
+  'drop-zone': 'Drag, drop and reorder',
+  /* Lists and collections: Grids and panes */
+  'bento-grid': 'Grids and panes',
+  'resizable-split-pane': 'Grids and panes',
+  'layout-grid': 'Grids and panes',
+  'staggered-perspective-grid': 'Grids and panes',
+  /* Lists and collections: Carousels and galleries */
+  'carousel': 'Carousels and galleries',
+  'marquee': 'Carousels and galleries',
+  'scroll-velocity-marquee': 'Carousels and galleries',
+  'orbital-gallery': 'Carousels and galleries',
+  'webgpu-cloth-carousel': 'Carousels and galleries',
+  'disintegrating-gallery': 'Carousels and galleries',
+  /* Cards and panels: Card hover and light */
+  'focus-cards': 'Card hover and light',
+  'direction-aware-hover': 'Card hover and light',
+  'cursor-glow-border': 'Card hover and light',
+  'border-beam': 'Card hover and light',
+  'canvas-reveal': 'Card hover and light',
+  /* Cards and panels: 3D and tactile cards */
+  'card-flip': '3D and tactile cards',
+  'tilt-card': '3D and tactile cards',
+  'holographic-card': '3D and tactile cards',
+  'sticker-peel': '3D and tactile cards',
+  'paper-crumple': '3D and tactile cards',
+  /* Cards and panels: Card stacks */
+  'card-stack': 'Card stacks',
+  'swipeable-card-stack': 'Card stacks',
+  'scroll-stack': 'Card stacks',
+  'notification-stack-expand': 'Card stacks',
+  /* Cards and panels: Surfaces and materials */
+  'glassmorphism': 'Surfaces and materials',
+  'liquid-glass': 'Surfaces and materials',
+  'neumorphism': 'Surfaces and materials',
+  'progressive-blur': 'Surfaces and materials',
+  'gooey-filter': 'Surfaces and materials',
+  /* Navigation: Bars and docks */
+  'sticky-header': 'Bars and docks',
+  'dock-magnification': 'Bars and docks',
+  'dock-launch-bounce': 'Bars and docks',
+  /* Navigation: Tabs and view switches */
+  'tab-underline-on-hover': 'Tabs and view switches',
+  'sliding-tab-indicator': 'Tabs and view switches',
+  'segmented-control': 'Tabs and view switches',
+  /* Navigation: Steps and paths */
+  'breadcrumb': 'Steps and paths',
+  'stepper': 'Steps and paths',
+  'scroll-to-top-button': 'Steps and paths',
+  /* Menus and overlays: Action menus and tooltips */
+  'tooltip': 'Action menus and tooltips',
+  'popover': 'Action menus and tooltips',
+  'dropdown-menu': 'Action menus and tooltips',
+  'context-menu': 'Action menus and tooltips',
+  /* Menus and overlays: Site menus and launchers */
+  'hamburger-menu': 'Site menus and launchers',
+  'mega-menu': 'Site menus and launchers',
+  'command-palette': 'Site menus and launchers',
+  'keyboard-key-hint': 'Site menus and launchers',
+  /* Menus and overlays: Press-and-hold menus */
+  'long-press-lift': 'Press-and-hold menus',
+  'tapback-reaction-picker': 'Press-and-hold menus',
+  'radial-menu': 'Press-and-hold menus',
+  /* Menus and overlays: Dialogs and banners */
+  'backdrop': 'Dialogs and banners',
+  'modal-dialog': 'Dialogs and banners',
+  'cookie-banner': 'Dialogs and banners',
+  /* Menus and overlays: Drawers, sheets and windows */
+  'drawer': 'Drawers, sheets and windows',
+  'bottom-sheet': 'Drawers, sheets and windows',
+  'sheet-recede': 'Drawers, sheets and windows',
+  'genie-effect': 'Drawers, sheets and windows',
+  /* Feedback and status: Loading and progress */
+  'spinner': 'Loading and progress',
+  'skeleton-loader': 'Loading and progress',
+  'progress-bar': 'Loading and progress',
+  'circular-progress-ring': 'Loading and progress',
+  'typing-indicator': 'Loading and progress',
+  'text-shimmer': 'Loading and progress',
+  /* Feedback and status: Badges and alerts */
+  'badge': 'Badges and alerts',
+  'ping-notification-dot': 'Badges and alerts',
+  'toast': 'Badges and alerts',
+  'dynamic-island-morph': 'Badges and alerts',
+  'siri-edge-glow': 'Badges and alerts',
+  /* Feedback and status: Success and celebration */
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
-  'bookmark-ribbon-fill': 'Success and celebration',
-  /* micro: Progress and attention */
-  'circular-progress-ring': 'Progress and attention',
-  'attention-pulse': 'Progress and attention',
-  'ping-notification-dot': 'Progress and attention',
-  /* micro: Icons and text */
-  'morphing-icon': 'Icons and text',
-  'trash-lid-delete': 'Icons and text',
-  'lock-shackle-unlock': 'Icons and text',
-  'boop': 'Icons and text',
-  'symbol-bounce': 'Icons and text',
-  'symbol-wiggle': 'Icons and text',
-  'variable-color-fill': 'Icons and text',
-  'text-roll': 'Icons and text',
-  /* micro: Apple interactions (iOS, plus the macOS Dock bounce) */
-  'jiggle-mode': 'Apple interactions',
-  'long-press-lift': 'Apple interactions',
-  'tapback-reaction-picker': 'Apple interactions',
-  'pull-to-refresh-spoke-spinner': 'Apple interactions',
-  'dock-launch-bounce': 'Apple interactions',
-  'sheet-recede': 'Apple interactions',
-  /* micro: iOS controls */
-  'stretchy-pill-slider': 'iOS controls',
-  'detent-tick-slider': 'iOS controls',
-  'passcode-dot-fill': 'iOS controls',
-  'key-magnifier-bubble': 'iOS controls',
-  'index-scrubber-bubble': 'iOS controls',
-  /* cursor: Cursor replacements */
-  'custom-cursor': 'Cursor replacements',
-  'blob-cursor': 'Cursor replacements',
-  'lens': 'Cursor replacements',
-  'spotlight-reveal': 'Cursor replacements',
-  /* cursor: Trails and physics */
-  'pixel-trail': 'Trails and physics',
-  'gravity-trail': 'Trails and physics',
-  'fluid-cursor': 'Trails and physics',
-  'finger-smudge': 'Trails and physics',
-  'ripple-distortion': 'Trails and physics',
-  'inertia-flick': 'Trails and physics',
-  'slingshot-drag': 'Trails and physics',
-  'verlet-rope': 'Trails and physics',
-  /* cursor: Hover reactions */
-  'cursor-glow-border': 'Hover reactions',
-  'magnetic-button': 'Hover reactions',
-  'evasive-dodge-button': 'Hover reactions',
-  'dock-magnification': 'Hover reactions',
-  'direction-aware-hover': 'Hover reactions',
-  'focus-cards': 'Hover reactions',
-  'canvas-reveal': 'Hover reactions',
-  /* scroll: Scroll-linked */
-  'parallax-scrolling': 'Scroll-linked',
-  'tracing-beam': 'Scroll-linked',
-  'kinetic-typography-on-scroll': 'Scroll-linked',
-  'thread-unravel': 'Scroll-linked',
-  'scroll-progress-bar': 'Scroll-linked',
-  'scroll-velocity-marquee': 'Scroll-linked',
-  /* scroll: Pinning and paging */
-  'sticky-scroll-reveal': 'Pinning and paging',
-  'scroll-stack': 'Pinning and paging',
-  'section-hijack': 'Pinning and paging',
-  /* scroll: Scroll physics */
-  'rubber-band-overscroll': 'Scroll physics',
-  /* text: Reveals and motion */
-  'text-scramble': 'Reveals and motion',
-  'split-text-animation': 'Reveals and motion',
-  'dia-text-reveal': 'Reveals and motion',
-  'typewriter': 'Reveals and motion',
-  'text-shimmer': 'Reveals and motion',
-  'ghost-trails': 'Reveals and motion',
-  /* text: Numbers and boards */
+  'confetti-burst': 'Success and celebration',
+  /* Text and numbers: Text reveals */
+  'split-text-animation': 'Text reveals',
+  'typewriter': 'Text reveals',
+  'text-scramble': 'Text reveals',
+  'dia-text-reveal': 'Text reveals',
+  /* Text and numbers: Glowing and moving type */
+  'neon-text-glow': 'Glowing and moving type',
+  'bloom-glow': 'Glowing and moving type',
+  'glitch-text': 'Glowing and moving type',
+  'kinetic-typography-on-scroll': 'Glowing and moving type',
+  'ghost-trails': 'Glowing and moving type',
+  /* Text and numbers: Numbers and boards */
   'count-up-number': 'Numbers and boards',
   'odometer-number': 'Numbers and boards',
   'split-flap-board': 'Numbers and boards',
-  /* text: Glow and glitch */
-  'glitch-text': 'Glow and glitch',
-  'neon-text-glow': 'Glow and glitch',
-  /* surface: Glass and materials */
-  'glassmorphism': 'Glass and materials',
-  'liquid-glass': 'Glass and materials',
-  'fog-wipe': 'Glass and materials',
-  'scratch-off-card': 'Glass and materials',
-  'neumorphism': 'Glass and materials',
-  'holographic-card': 'Glass and materials',
-  'metallic-paint': 'Glass and materials',
-  'shine-sweep': 'Glass and materials',
-  'border-beam': 'Glass and materials',
-  'siri-edge-glow': 'Glass and materials',
-  /* surface: Filters */
-  'progressive-blur': 'Filters',
-  'gooey-filter': 'Filters',
-  'datamosh': 'Filters',
-  'crt-scanlines': 'Filters',
-  /* surface: Animated backgrounds */
+  /* Heroes and backgrounds: Hero section and centrepieces */
+  'hero-section': 'Hero section and centrepieces',
+  'reflective-floor': 'Hero section and centrepieces',
+  'animated-beam': 'Hero section and centrepieces',
+  'dotted-globe-with-arcs': 'Hero section and centrepieces',
+  'point-cloud-morph': 'Hero section and centrepieces',
+  'refractive-glass-sphere': 'Hero section and centrepieces',
+  'liquid-mercury-metaballs': 'Hero section and centrepieces',
+  /* Heroes and backgrounds: Animated backgrounds */
   'aurora-background': 'Animated backgrounds',
   'retro-grid': 'Animated backgrounds',
   'cloud-shader': 'Animated backgrounds',
   'procedural-flame': 'Animated backgrounds',
-  /* layout: Grids */
-  'bento-grid': 'Grids',
-  'layout-grid': 'Grids',
-  'staggered-perspective-grid': 'Grids',
-  /* layout: Stacks and sliders */
-  'card-stack': 'Stacks and sliders',
-  'swipeable-card-stack': 'Stacks and sliders',
-  'notification-stack-expand': 'Stacks and sliders',
-  'image-comparison-slider': 'Stacks and sliders',
-  'resizable-split-pane': 'Stacks and sliders',
-  /* motion: State and page transitions */
-  'view-transitions': 'State and page transitions',
-  'clip-path-polygon-reveal': 'State and page transitions',
-  'dynamic-island-morph': 'State and page transitions',
-  'theme-toggle-reveal': 'State and page transitions',
-  'animated-list': 'State and page transitions',
-  'fly-to-cart-arc': 'State and page transitions',
-  'genie-effect': 'State and page transitions',
-  /* motion: Ambient motion */
-  'marquee': 'Ambient motion',
-  'animated-beam': 'Ambient motion',
-  'physics-particles': 'Ambient motion',
-  'boids-flocking': 'Ambient motion',
-  'falling-sand': 'Ambient motion',
-  'reaction-diffusion': 'Ambient motion',
-  'disintegrating-gallery': 'Ambient motion',
-  /* depth: 3D cards */
-  'tilt-card': '3D cards',
-  'card-flip': '3D cards',
-  'sticker-peel': '3D cards',
-  'paper-crumple': '3D cards',
-  /* depth: Spatial scenes */
-  'orbital-gallery': 'Spatial scenes',
-  'webgpu-cloth-carousel': 'Spatial scenes',
-  'magnet-lines': 'Spatial scenes',
-  'raymarched-sdf-scene': 'Spatial scenes',
-  'liquid-mercury-metaballs': 'Glass and materials',
-  'refractive-glass-sphere': 'Glass and materials',
-  'reflective-floor': 'Spatial scenes',
-  'paper-cutout-parallax': 'Spatial scenes',
-  'infinite-tunnel': 'Ambient motion',
-  'starfield-warp': 'Ambient motion',
-  'scroll-fly-through': 'Scroll-linked',
-  'point-cloud-morph': 'Ambient motion',
-  'isometric-voxel-wave': 'Spatial scenes',
-  'dotted-globe-with-arcs': 'Spatial scenes',
-  'god-rays': 'Filters',
-  'water-caustics': 'Glass and materials',
-  'bloom-glow': 'Filters'
+  'god-rays': 'Animated backgrounds',
+  'water-caustics': 'Animated backgrounds',
+  'paper-cutout-parallax': 'Animated backgrounds',
+  /* Heroes and backgrounds: 3D backdrops */
+  'starfield-warp': '3D backdrops',
+  'infinite-tunnel': '3D backdrops',
+  'isometric-voxel-wave': '3D backdrops',
+  'raymarched-sdf-scene': '3D backdrops',
+  /* Heroes and backgrounds: Interactive simulations */
+  'physics-particles': 'Interactive simulations',
+  'boids-flocking': 'Interactive simulations',
+  'magnet-lines': 'Interactive simulations',
+  'falling-sand': 'Interactive simulations',
+  'reaction-diffusion': 'Interactive simulations',
+  /* Page and scroll: Scroll reveals and progress */
+  'scroll-reveal': 'Scroll reveals and progress',
+  'scroll-progress-bar': 'Scroll reveals and progress',
+  'parallax-scrolling': 'Scroll reveals and progress',
+  'tracing-beam': 'Scroll reveals and progress',
+  /* Page and scroll: Pinned and paged scrolling */
+  'sticky-scroll-reveal': 'Pinned and paged scrolling',
+  'section-hijack': 'Pinned and paged scrolling',
+  'scroll-fly-through': 'Pinned and paged scrolling',
+  /* Page and scroll: Page and theme transitions */
+  'view-transitions': 'Page and theme transitions',
+  'theme-toggle-reveal': 'Page and theme transitions',
+  'clip-path-polygon-reveal': 'Page and theme transitions',
+  /* Images and media: Compare and reveal */
+  'image-comparison-slider': 'Compare and reveal',
+  'lens': 'Compare and reveal',
+  'spotlight-reveal': 'Compare and reveal',
+  'scratch-off-card': 'Compare and reveal',
+  'fog-wipe': 'Compare and reveal',
+  /* Images and media: Distort and filter */
+  'crt-scanlines': 'Distort and filter',
+  'ripple-distortion': 'Distort and filter',
+  'finger-smudge': 'Distort and filter',
+  'thread-unravel': 'Distort and filter',
+  'metallic-paint': 'Distort and filter',
+  'datamosh': 'Distort and filter',
+  /* Cursor and pointer: Cursors and trails */
+  'custom-cursor': 'Cursors and trails',
+  'blob-cursor': 'Cursors and trails',
+  'pixel-trail': 'Cursors and trails',
+  'gravity-trail': 'Cursors and trails',
+  'fluid-cursor': 'Cursors and trails',
+  /* Cursor and pointer: Grab and throw */
+  'inertia-flick': 'Grab and throw',
+  'slingshot-drag': 'Grab and throw',
+  'verlet-rope': 'Grab and throw'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -22915,16 +22929,21 @@ function svgI(d, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" vie
 var ICON = {
   all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
-  essentials: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  micro: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
+  /* the twelve groups (CATS in effects.js), in rail order */
+  buttons: 'M9 9l5 12 1.8-5.2L21 14zM7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6M6 12l-1.9 2',
+  inputs: 'M3 7h18v10H3zM7 10v4M15 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2',
+  lists: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  cards: 'M4 10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M10 16a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M16 14h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z',
+  nav: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
+  menus: 'M12 2.5l9 4.5-9 4.5L3 7zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5',
+  feedback: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',
-  surface: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
-  layout: 'M4 4h16v16H4zM4 10h16M10 10v10',
-  motion: 'M3 12h9M8 7l5 5-5 5M17 5v14M21 8v8',
-  depth: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
-  cut: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',
+  heroes: 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+  page: 'M6 3h9l4 4v14H6zM14 3v5h5M12.5 11v7M10 15.5l2.5 2.5 2.5-2.5',
+  media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
+  pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
@@ -22933,47 +22952,61 @@ var ICON = {
 };
 /* one line icon per subsection (SUBS in effects.js), shown in the rail flyouts and the phone drawer; SUBICON[''] is the fallback */
 var SUBICON = {
-  /* essentials */
-  'Navigation': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
-  'Menus and overlays': 'M4 4h16v4H4zM7 11h13v9H7zM10 14h7M10 17h4',
-  'Buttons and actions': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM9 12h6',
-  'Form controls': 'M4 4h6v6H4zM5.8 7l1.4 1.4L9.6 6M13 7h7M4 14h16v6H4zM7 17h5',
-  'Drag and drop': 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
-  'Feedback and loading': 'M21 12a9 9 0 1 1-9-9M8 12.5l3 3 5-6',
-  'Content blocks': 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',
-  'Page sections': 'M4 4h16v7H4zM4 15h16M4 19.5h10',
-  /* micro-interactions */
-  'Buttons': 'M10 10l9.5 3.5-4.2 1.6-1.6 4.2zM4.5 4.5l2 2M10 3v2.8M3 10h2.8',
-  'Success and celebration': 'M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
-  'Progress and attention': 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
-  'Icons and text': 'M4 5h6v6H4zM14 6.5h6M14 9.5h4M4 15h16M4 19h11',
-  'Apple interactions': 'M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5zM10.5 5.5h3M10 18.5h4',
-  'iOS controls': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-  /* cursor and hover */
-  'Cursor replacements': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-  'Trails and physics': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
-  'Hover reactions': 'M5 4v8.5a7 7 0 0 0 14 0V4h-4.5v8.5a2.5 2.5 0 0 1-5 0V4zM5 8.5h4.5M14.5 8.5H19',
-  /* scroll */
-  'Scroll-linked': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
-  'Pinning and paging': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
-  'Scroll physics': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
-  /* text */
-  'Reveals and motion': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
-  'Glow and glitch': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  /* Buttons and actions */
+  'Button basics': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM9 12h6',
+  'Press feedback': 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM21 12a9 9 0 0 1-9 9M3 12a9 9 0 0 1 9-9',
+  'Hover effects': 'M10 10l9.5 3.5-4.2 1.6-1.6 4.2zM4.5 4.5l2 2M10 3v2.8M3 10h2.8',
+  'Confirm and change state': 'M21 12a9 9 0 1 1-9-9M8 12.5l3 3 5-6',
+  'Animated icons': 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+  /* Inputs and forms */
+  'Text fields': 'M3 7h18v10H3zM7 10v4',
+  'Passwords, codes and validation': 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2',
+  'Choices and switches': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Sliders and pickers': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  /* Lists and collections */
+  'Lists and trees': 'M4 4h6v4H4zM7 8v10h4M7 13h4M11 11h9v4h-9zM11 16h9v4h-9z',
+  'Swipe and pull': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
+  'Drag, drop and reorder': 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
+  'Grids and panes': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
+  'Carousels and galleries': 'M7 5h10v14H7zM3 8v8M21 8v8',
+  /* Cards and panels */
+  'Card hover and light': 'M6 7h12v12H6zM12 2v2M4.2 4.2l1.4 1.4M19.8 4.2l-1.4 1.4M2 12h2M20 12h2',
+  '3D and tactile cards': 'M4 6.5l10-2.5v16L4 17.5zM14 4l6 3v10l-6 3',
+  'Card stacks': 'M8 4h8M6 7.5h12M4 11h16v9H4z',
+  'Surfaces and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
+  /* Navigation */
+  'Bars and docks': 'M3 4h18v4H3zM5 16h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2zM7 20v-1M12 20v-1M17 20v-1',
+  'Tabs and view switches': 'M3 20V8h5V5h7v3h6v12zM8 8h7',
+  'Steps and paths': 'M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 12h3M14 12h3',
+  /* Menus and overlays */
+  'Action menus and tooltips': 'M4 5h16v10h-9l-4 4v-4H4zM8 9h8M8 12h5',
+  'Site menus and launchers': 'M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z',
+  'Press-and-hold menus': 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+  'Dialogs and banners': 'M2 4h20v16H2zM6 8h12v8H6zM9 13h6',
+  'Drawers, sheets and windows': 'M3 4h18v16H3zM14 4v16M16.5 8h2M16.5 11h2',
+  /* Feedback and status */
+  'Loading and progress': 'M21 12a9 9 0 1 1-6.2-8.6',
+  'Badges and alerts': 'M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM13 5H5v15h15v-8',
+  'Success and celebration': 'M4 20l4-11 7 7zM14 4l1 2M20 10l-2 1M17 3l-1 3M21 7l-3 1',
+  /* Text and numbers */
+  'Text reveals': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'Glowing and moving type': 'M13 2L4 14h7l-1 8 9-12h-7z',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
-  /* backgrounds and surfaces */
-  'Glass and materials': 'M7 4h10l4 5.5L12 20 3 9.5zM3 9.5h18M9.5 4L12 20l2.5-16',
-  'Filters': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  /* Heroes and backgrounds */
+  'Hero section and centrepieces': 'M4 4h16v7H4zM4 15h16M4 19.5h10',
   'Animated backgrounds': 'M3 5h18v14H3zM3 12c3-3 5-3 9 0s6 3 9 0M3 16c3-3 5-3 9 0s6 3 9 0',
-  /* layout */
-  'Grids': 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
-  'Stacks and sliders': 'M7 5h10v14H7zM3 8v8M21 8v8',
-  /* transitions */
-  'State and page transitions': 'M3 6h7v12H3zM14 6h7v12h-7zM7 12h10M15 10l2 2-2 2',
-  'Ambient motion': 'M3 9c3-4 6-4 9 0s6 4 9 0M3 15c3-4 6-4 9 0s6 4 9 0',
-  /* 3D and depth */
-  '3D cards': 'M4 6.5l10-2.5v16L4 17.5zM14 4l6 3v10l-6 3',
-  'Spatial scenes': 'M3 20h18l-5-12H8zM12 8v12M5.5 14h13M10 4h4',
+  '3D backdrops': 'M3 20h18l-5-12H8zM12 8v12M5.5 14h13M10 4h4',
+  'Interactive simulations': 'M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 7.8l2.4 7.3M15.7 9.6l-4.3 5.6M8 6.3l7 1.3',
+  /* Page and scroll */
+  'Scroll reveals and progress': 'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',
+  'Pinned and paged scrolling': 'M9 3h6l-1 6 3 3H7l3-3zM12 12v9',
+  'Page and theme transitions': 'M3 6h7v12H3zM14 6h7v12h-7zM7 12h10M15 10l2 2-2 2',
+  /* Images and media */
+  'Compare and reveal': 'M3 5h18v14H3zM12 3v18M9 10l-2 2 2 2M15 10l2 2-2 2',
+  'Distort and filter': 'M9 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 10a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  /* Cursor and pointer */
+  'Cursors and trails': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
+  'Grab and throw': 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L8 16',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
@@ -22982,14 +23015,14 @@ var effects = E.map(function (r, i) {
   var id = slug(r[1]);
   return { id: id, i: i, cat: r[0], name: r[1], aka: r[2], what: r[3], st: r[4], live: !!demos[id], meta: META[id] || {}, sub: SUB[id] || '' };
 });
-/* order: category, then subgroup (SUBS order), then live demos first, then the order in SUB.
+/* order: group (CATS), then subsection (SUBS order), then the order in SUB (basic to advanced).
    The grid, search, J/K and the inspector position all follow this one order. */
 function subRank(e) { var i = (SUBS[e.cat] || []).indexOf(e.sub); return i < 0 ? 99 : i; }
 var SUB_ORDER = Object.keys(SUB);   // inside a subgroup, the order the SUB map lists them in
 function subPos(e) { var i = SUB_ORDER.indexOf(e.id); return i < 0 ? 999 : i; }
 effects.sort(function (a, b) {
   var ca = CATS.indexOf(catById[a.cat]), cb = CATS.indexOf(catById[b.cat]);
-  return ca - cb || subRank(a) - subRank(b) || (b.live - a.live) || subPos(a) - subPos(b) || a.i - b.i;
+  return ca - cb || subRank(a) - subRank(b) || subPos(a) - subPos(b) || a.i - b.i;
 });
 var byId = {}; effects.forEach(function (e) { byId[e.id] = e; });
 var liveCount = effects.filter(function (e) { return e.live; }).length;
@@ -22999,11 +23032,13 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   Two zones, Effects and then Basics (the page order). Wider than a phone it is an icon rail, and each category's
+   One list of the twelve groups, in page order. Wider than a phone it is an icon rail, and each category's
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-var ZONES = [['Effects', ['cursor', 'scroll', 'text', 'surface', 'layout', 'motion', 'depth']], ['Basics', ['micro', 'essentials']]];
+/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, read by physical position
+   (event.code Minus and Equal), so they work on any layout; they show no keycap, since its label differs per layout. */
+var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11 };
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
   effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
@@ -23011,21 +23046,20 @@ function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothi
 }
 function subId(cid, sb) { return 'sub-' + cid + '-' + (slug(sb) || 'other'); }
 var navH = '';
-ZONES.forEach(function (z) {
-  navH += '<div class="grp">' + z[0] + '</div>';
-  z[1].forEach(function (cid) {
-    var c = catById[cid], k = CATS.indexOf(c) + 1, n = effects.filter(function (e) { return e.cat === cid; }).length;
+CATS.forEach(function (c) {
+  (function (cid) {
+    var k = KEYCHAR[CATS.indexOf(c)], n = effects.filter(function (e) { return e.cat === cid; }).length;
     navH += '<div class="nc" data-cat="' + cid + '" style="--c:' + c.color + '">' +
-      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '" aria-keyshortcuts="' + k + '">' +
+      '<button class="ni" data-cat="' + cid + '" aria-expanded="false" aria-controls="ns-' + cid + '" aria-label="' + esc(c.title) + '"' + (k ? ' aria-keyshortcuts="' + k + '"' : '') + '>' +
       '<span class="ic">' + svgI(ICON[cid]) + '</span><span class="lb">' + esc(c.title) + '</span><span class="ct">' + n + '</span>' +
       '<span class="chev" aria-hidden="true">' + svgI('M9 6l6 6-6 6') + '</span></button>' +
       '<div class="ns" id="ns-' + cid + '" role="group" aria-label="' + esc(c.title) + '" inert><i class="tt-ar" aria-hidden="true"></i><div class="ns-in">' +
-      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k < 10 ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
+      '<div class="ns-h" aria-hidden="true"><span class="ns-ic">' + svgI(ICON[cid]) + '</span><b>' + esc(c.title) + '</b><span class="ct">' + n + '</span>' + (k ? '<kbd>' + k + '</kbd>' : '') + '</div><div class="ns-rail">' +
       subsOf(cid).map(function (sb) {
         var m = effects.filter(function (e) { return e.cat === cid && e.sub === sb; }).length;
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
-  });
+  })(c.id);
 });
 /* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;
@@ -23766,8 +23800,8 @@ document.addEventListener('keydown', function (ev) {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  if (k === '0') { setView('all'); return; }
-  if (/^[1-9]$/.test(k) && CATS[+k - 1]) { ev.preventDefault(); jumpTo(CATS[+k - 1].id); }
+  var gi = /^[0-9]$/.test(k) ? KEYCHAR.indexOf(k) : KEYCODE.hasOwnProperty(ev.code) ? KEYCODE[ev.code] : -1;
+  if (gi >= 0 && CATS[gi]) { ev.preventDefault(); jumpTo(CATS[gi].id); }
 });
 /* focus trap: the page behind is inert, and Tab wraps around inside the dialog instead of leaving for the browser */
 insp.addEventListener('keydown', function (ev) {
@@ -23780,10 +23814,50 @@ insp.addEventListener('keydown', function (ev) {
 
 /* ---------- start ---------- */
 try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); localStorage.removeItem('fx-side'); } catch (err) {}   // fx-side: the old expanded or collapsed choice; the rail is the only desktop layout now
-var h0 = location.hash.slice(1).split('/');
+/* links from before the regroup (2026-12): the nine old category ids (#cursor, or the anchor #cat-cursor) go to the group
+   most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
+   moved to. Effect links (#all/tilt-card) never changed. */
+var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'page', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
+var OLD_SUB = {
+  'sub-essentials-navigation': ['nav', 'Steps and paths'],
+  'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
+  'sub-essentials-buttons-and-actions': ['buttons', 'Button basics'],
+  'sub-essentials-form-controls': ['inputs', 'Choices and switches'],
+  'sub-essentials-drag-and-drop': ['lists', 'Drag, drop and reorder'],
+  'sub-essentials-feedback-and-loading': ['feedback', 'Loading and progress'],
+  'sub-essentials-content-blocks': ['lists', 'Lists and trees'],
+  'sub-essentials-page-sections': ['heroes', 'Hero section and centrepieces'],
+  'sub-micro-buttons': ['buttons', 'Confirm and change state'],
+  'sub-micro-success-and-celebration': ['feedback', 'Success and celebration'],
+  'sub-micro-progress-and-attention': ['feedback', 'Loading and progress'],
+  'sub-micro-icons-and-text': ['buttons', 'Animated icons'],
+  'sub-micro-apple-interactions': ['menus', 'Press-and-hold menus'],
+  'sub-micro-ios-controls': ['inputs', 'Sliders and pickers'],
+  'sub-cursor-cursor-replacements': ['pointer', 'Cursors and trails'],
+  'sub-cursor-trails-and-physics': ['pointer', 'Cursors and trails'],
+  'sub-cursor-hover-reactions': ['cards', 'Card hover and light'],
+  'sub-scroll-scroll-linked': ['page', 'Scroll reveals and progress'],
+  'sub-scroll-pinning-and-paging': ['page', 'Pinned and paged scrolling'],
+  'sub-scroll-scroll-physics': ['lists', 'Swipe and pull'],
+  'sub-text-reveals-and-motion': ['text', 'Text reveals'],
+  'sub-text-glow-and-glitch': ['text', 'Glowing and moving type'],
+  'sub-text-numbers-and-boards': ['text', 'Numbers and boards'],
+  'sub-surface-glass-and-materials': ['cards', 'Surfaces and materials'],
+  'sub-surface-filters': ['cards', 'Surfaces and materials'],
+  'sub-surface-animated-backgrounds': ['heroes', 'Animated backgrounds'],
+  'sub-layout-grids': ['lists', 'Grids and panes'],
+  'sub-layout-stacks-and-sliders': ['cards', 'Card stacks'],
+  'sub-motion-state-and-page-transitions': ['page', 'Page and theme transitions'],
+  'sub-motion-ambient-motion': ['heroes', 'Interactive simulations'],
+  'sub-depth-3d-cards': ['cards', '3D and tactile cards'],
+  'sub-depth-spatial-scenes': ['lists', 'Carousels and galleries']
+};
+var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
 S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
 apply();
-if (catById[h0[0]]) jumpTo(h0[0], null, true);
+if (oldSub) jumpTo(oldSub[0], oldSub[1], true);
+else if (catById[cat0]) jumpTo(cat0, null, true);
 if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], true);
 })();
 </script>
