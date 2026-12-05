@@ -14,15 +14,15 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 /* ---------- data ---------- */
 var CATS = [
   { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
-  { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
-  { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff' },
+  { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff', keys: 'toggle form field' },
+  { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff', keys: 'sort' },
   { id: 'cards', title: 'Cards and panels', blurb: 'One card or panel: how it lights up on hover, cards that tilt, flip or peel, stacks of cards, and the surfaces a panel can be made of.', color: '#ff9ecf' },
   { id: 'nav', title: 'Navigation', blurb: 'Getting around: header bars and docks, tabs and view switches, steps and paths. Site menus and the command palette are under Menus and overlays.', color: '#4dffb0' },
   { id: 'menus', title: 'Menus and overlays', blurb: 'Every menu and anything that floats over the page: action menus and tooltips, site menus and launchers, press-and-hold menus, dialogs, drawers and sheets.', color: '#ffd23a' },
-  { id: 'feedback', title: 'Feedback and status', blurb: 'Telling the user what is happening: loading and progress, badges and alerts, success and celebration. Button loading states (Stateful button) are under Buttons and actions.', color: '#ff7a3d' },
-  { id: 'text', title: 'Text and numbers', blurb: 'Headings, labels and figures: how words come in, how type and signs glow and move, and how numbers change.', color: '#ff4fa3' },
+  { id: 'feedback', title: 'Feedback and status', blurb: 'Telling the user what is happening: loading and progress, badges and alerts, success and celebration. Button loading states (Stateful button) are under Buttons and actions.', color: '#ff7a3d', keys: 'loader' },
+  { id: 'text', title: 'Text and numbers', blurb: 'Headings, labels and figures: how words come in, how type and signs glow and move, and how numbers change.', color: '#ff4fa3', keys: 'headline heading title typography' },
   { id: 'heroes', title: 'Heroes and backgrounds', blurb: 'The opening block of a page and what sits behind content: the hero and its centrepiece, animated backgrounds, 3D backdrops, and simulations that react to the pointer.', color: '#5b9dff' },
-  { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#ff6262' },
+  { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
   { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' }
 ];

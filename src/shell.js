@@ -273,7 +273,7 @@ content.appendChild(cutEl);
 /* ---------- filtering ---------- */
 function matches(e, words) {
   if (!words.length) return true;
-  var hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + catById[e.cat].title + ' ' + e.sub).toLowerCase();
+  var c = catById[e.cat], hay = (e.name + ' ' + e.aka + ' ' + e.what + ' ' + c.title + ' ' + (c.keys || '') + ' ' + e.sub).toLowerCase();   // keys: search-only words for the group
   return words.every(function (w) { return hay.indexOf(w) >= 0; });
 }
 function visible() { return cards.filter(function (e) { return !e.card.hidden && !e.sec.hidden; }); }
@@ -323,7 +323,7 @@ function setFold(cid) { /* folds open only on request: the arrow, or a second cl
   });
   if (cid) setTimeout(keepNavInView, RM ? 0 : 320);
 }
-var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null;
+var spyCat = null, spySub = null, spyLock = false, spyIdle = 0, spyRaf = 0, spyPinY = null, spyTarget = null, spyUser = false;
 function setActive(cid, sb) {
   if (cid === spyCat && sb === spySub) return;
   var catChanged = cid !== spyCat; spyCat = cid; spySub = sb;
@@ -361,19 +361,35 @@ window.addEventListener('scroll', function () {
 }, { passive: true });
 window.addEventListener('resize', function () { spyNow(); }, { passive: true });
 function unlockSpy() { /* pin only when the jump really arrived (or hit the page end); if the reader scrolled away, spy as usual */
-  spyLock = false;
   var t = spyTarget, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   var there = t && Math.abs(t.getBoundingClientRect().top - parseFloat(getComputedStyle(t).scrollMarginTop)) < 4;
-  spyTarget = null;
+  /* a slow renderer (software WebGL, a weak GPU) can stop a smooth jump short, for example while a heavy demo mounts.
+     If the reader did not scroll, wheel, touch or press a key since the jump, and the page has stood still for two frames
+     (at a few frames a second the 140 ms quiet gap can fall inside a jump that is still moving), finish it in one step.
+     If it still moves, the scroll listener re-arms this check, since the lock stays on. */
+  if (t && !there && !end && !spyUser && t.getClientRects().length) {
+    var y = window.scrollY;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (spyTarget !== t || !spyLock || Math.abs(window.scrollY - y) > 1) return;   // a newer jump, or still moving
+      if (!spyUser) t.scrollIntoView({ block: 'start', behavior: 'auto' });
+      spyLock = false; spyTarget = null;
+      if (!spyUser) spyPinY = window.scrollY; else spyNow();
+    }); });
+    return;
+  }
+  spyLock = false; spyTarget = null;
   if (t && (there || (end && t.getBoundingClientRect().top < window.innerHeight))) spyPinY = window.scrollY; else spyNow();
 }
+/* any input of the reader's own during a jump: unlockSpy then leaves the page where the reader put it. Capture on window
+   runs first, so the key or click that starts a jump is cleared again by jumpTo itself */
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { if (spyLock) spyUser = true; }, { capture: true, passive: true }); });
 function jumpTo(cid, sb, instant) {
   if (S.q || S.view === 'cut') { S.q = ''; qIn.value = ''; S.view = 'all'; apply(); writeHash(); }
   var sec = content.querySelector('.sec[data-cat="' + cid + '"]'); if (!sec) return;
   var target = sb != null ? document.getElementById(subId(cid, sb)) : sec;
   if (!target || target.hidden || sec.hidden) { S.view = 'all'; apply(); writeHash(); target = sb != null ? document.getElementById(subId(cid, sb)) : sec; }
   var firstBox = [].filter.call(sec.querySelectorAll('.sbox'), function (x) { return !x.hidden; })[0];
-  spyLock = true; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
+  spyLock = true; spyUser = false; spyPinY = null; spyTarget = target; setActive(cid, sb != null ? sb : firstBox ? firstBox.dataset.sub : null);
   target.scrollIntoView({ block: 'start', behavior: RM || instant ? 'auto' : 'smooth' });
   clearTimeout(spyIdle); spyIdle = setTimeout(unlockSpy, RM || instant ? 60 : 260);   // released once scrolling goes quiet
   if (sb != null && !RM) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); }
@@ -586,7 +602,7 @@ function openInsp(id, keepFocus) {
   if (S.cur && byId[S.cur]) byId[S.cur].card.classList.remove('cur');
   S.cur = id; e.card.classList.add('cur');
   insp.style.setProperty('--cat', cat.color);
-  crumb.innerHTML = '<i></i>' + esc(cat.title);
+  crumb.innerHTML = '<i></i><span>' + esc(cat.title + (e.sub ? ' / ' + e.sub : '')) + '</span>';   // group / subsection, so J and K show where you are
   revealCard(e.card, !wasOpen);   // before the demo is built, so a scroll-driven demo never reads this jump as input
   var code = CODE[id], how = typeof HOW === 'object' && HOW[id];
   /* the live demo and its hint on the left; name, other names, what it is, how it works and the code on the right
@@ -875,7 +891,7 @@ document.addEventListener('keydown', function (ev) {
     var vv = visible(); if (vv.length) { ev.preventDefault(); openInsp(vv[0].id); } return;
   }
   if (k === 'd' || k === 'D') { setDensity(!body.classList.contains('compact')); return; }
-  var gi = /^[0-9]$/.test(k) ? KEYCHAR.indexOf(k) : KEYCODE.hasOwnProperty(ev.code) ? KEYCODE[ev.code] : -1;
+  var gi = /^[0-9]$/.test(k) ? KEYCHAR.indexOf(k) : (!ev.shiftKey && KEYCODE.hasOwnProperty(ev.code)) ? KEYCODE[ev.code] : -1;   // Shift there types ? or + or _, never a jump
   if (gi >= 0 && CATS[gi]) { ev.preventDefault(); jumpTo(CATS[gi].id); }
 });
 /* focus trap: the page behind is inert, and Tab wraps around inside the dialog instead of leaving for the browser */
@@ -892,7 +908,7 @@ try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); lo
 /* links from before the regroup (2026-12): the nine old category ids (#cursor, or the anchor #cat-cursor) go to the group
    most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
    moved to. Effect links (#all/tilt-card) never changed. */
-var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'page', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
+var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
 var OLD_SUB = {
   'sub-essentials-navigation': ['nav', 'Steps and paths'],
   'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
@@ -918,20 +934,27 @@ var OLD_SUB = {
   'sub-text-glow-and-glitch': ['text', 'Glowing and moving type'],
   'sub-text-numbers-and-boards': ['text', 'Numbers and boards'],
   'sub-surface-glass-and-materials': ['cards', 'Surfaces and materials'],
-  'sub-surface-filters': ['cards', 'Surfaces and materials'],
+  'sub-surface-filters': ['media', 'Distort and filter'],   // a 2-2 tie with Cards; the name match wins
   'sub-surface-animated-backgrounds': ['heroes', 'Animated backgrounds'],
   'sub-layout-grids': ['lists', 'Grids and panes'],
   'sub-layout-stacks-and-sliders': ['cards', 'Card stacks'],
   'sub-motion-state-and-page-transitions': ['page', 'Page and theme transitions'],
   'sub-motion-ambient-motion': ['heroes', 'Interactive simulations'],
   'sub-depth-3d-cards': ['cards', '3D and tactile cards'],
-  'sub-depth-spatial-scenes': ['lists', 'Carousels and galleries']
+  'sub-depth-spatial-scenes': ['heroes', '3D backdrops']
 };
-var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
-if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
-S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
-apply();
-if (oldSub) jumpTo(oldSub[0], oldSub[1], true);
-else if (catById[cat0]) jumpTo(cat0, null, true);
-if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], true);
+function route(start) {
+  var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+  if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
+  S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
+  if (!start && S.cur && h0[1] !== S.cur) closeInsp(true);   // the page behind an open dialog is locked, so close it before a jump
+  if (!start && S.q) { S.q = ''; qIn.value = ''; }
+  apply();
+  if (oldSub) jumpTo(oldSub[0], oldSub[1], start);
+  else if (catById[cat0]) jumpTo(cat0, null, start);
+  if (h0[1] && byId[h0[1]] && !byId[h0[1]].card.hidden) openInsp(h0[1], start);
+}
+route(true);
+/* a link or hash typed into an open tab (writeHash uses replaceState, so the page's own changes never land here) */
+window.addEventListener('hashchange', function () { route(false); });
 })();
