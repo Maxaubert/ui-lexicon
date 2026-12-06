@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-209 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
+216 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -18,10 +18,10 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `1` | Buttons and actions | 26 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
 | `2` | Inputs and forms | 23 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
 | `3` | Lists and collections | 28 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
-| `4` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `4` | Cards and panels | 24 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
 | `5` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
-| `6` | Menus and overlays | 18 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
-| `7` | Feedback and status | 15 | Loading and progress · Badges and alerts · Success and celebration |
+| `6` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `7` | Feedback and status | 18 | Loading and progress · Badges and alerts · Success and celebration |
 | `8` | Text and numbers | 12 | Text reveals · Glowing and moving type · Numbers and boards |
 | `9` | Heroes and backgrounds | 23 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | `0` | Page and scroll | 11 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |

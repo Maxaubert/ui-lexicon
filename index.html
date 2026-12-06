@@ -5198,6 +5198,227 @@ circle.vc-l { fill: #fff; stroke: none; }
   .letp .letp-lw, .letp .letp-lw span, .letp .letp-tab[aria-selected="true"] .letp-lw span { transition: none; transform: none; filter: none; }
 }
 
+/* ---------- pill-to-menu morph ---------- */
+.ptm { position: absolute; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ptm *, .ptm *::before, .ptm *::after { box-sizing: border-box; }
+.ptm .ptm-app { position: absolute; inset: 0; padding: 18px 16px; transition: filter .3s, opacity .3s; }
+.ptm .ptm-title { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 34px; }
+.ptm .ptm-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ptm .ptm-rows i { display: block; height: 30px; border-radius: 8px; background: linear-gradient(90deg, #26262d 0 30px, transparent 30px 40px, #1d1d23 40px 62%, transparent 62%), #15151a; }
+.ptm.ptm-open .ptm-app { opacity: .55; }
+.ptm .ptm-m { position: absolute; top: 18px; right: 16px; width: 120px; height: 34px; border-radius: 17px; background: #26262d; overflow: hidden; z-index: 2; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 calc(var(--p, 0) * 16px) calc(var(--p, 0) * 40px) rgba(0,0,0,calc(var(--p, 0) * .55)); will-change: width, height; transform-origin: 100% 0; }
+.ptm .ptm-head { all: unset; position: absolute; top: 0; right: 0; height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 13px 0 14px; font-size: 13px; white-space: nowrap; cursor: pointer; border-radius: 17px; }
+.ptm .ptm-head:focus-visible { outline: 2px solid #8ab4ff; outline-offset: -2px; }
+.ptm .ptm-head .ptm-k { color: #9a9aa3; }
+.ptm .ptm-head .ptm-v { color: #ededec; font-weight: 600; display: inline-block; }
+.ptm .ptm-chev { width: 12px; height: 12px; color: #9a9aa3; transform: rotate(calc(var(--p, 0) * 180deg)); }
+.ptm .ptm-opts { position: absolute; top: 34px; right: 0; width: var(--ow, 196px); padding: 2px 6px 6px; display: flex; flex-direction: column; }
+.ptm .ptm-opts::before { content: ""; height: 1px; margin: 0 8px 4px; background: rgba(255,255,255,.08); opacity: 0; transition: opacity .12s; }
+.ptm.ptm-open .ptm-opts::before { opacity: 1; transition: opacity .2s .05s; }
+.ptm .ptm-o { all: unset; display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 9px; font-size: 13px; cursor: pointer; opacity: 0; transform: translateY(-6px) scale(.98); filter: blur(3px); transition: opacity .1s, transform .1s, filter .1s, background-color .12s; }
+.ptm .ptm-o svg { width: 15px; height: 15px; color: #a5a5ae; flex: none; }
+.ptm .ptm-o span { flex: 1; }
+.ptm .ptm-o .ptm-ck { width: 13px; height: 13px; color: #0a84ff; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.ptm .ptm-o[aria-checked="true"] .ptm-ck { opacity: 1; transform: none; }
+.ptm.ptm-open .ptm-o { opacity: 1; transform: none; filter: none; transition: opacity .22s calc(70ms + var(--i) * 38ms), transform .38s calc(70ms + var(--i) * 38ms) cubic-bezier(.2,.9,.3,1.15), filter .22s calc(70ms + var(--i) * 38ms), background-color .12s; }
+.ptm .ptm-o:hover, .ptm .ptm-o.ptm-hl, .ptm .ptm-o:focus-visible { background: rgba(255,255,255,.08); }
+.ptm .ptm-o:active { background: rgba(255,255,255,.13); }
+.ptm .ptm-v.ptm-swap { animation: ptm-swap .3s cubic-bezier(.2,.9,.3,1); }
+@keyframes ptm-swap { from { opacity: 0; transform: translateY(5px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.ptm .ptm-hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 11.5px; color: #8b8b93; white-space: nowrap; z-index: 3; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ptm .ptm-o, .ptm.ptm-open .ptm-o { transition: opacity .12s; transform: none; filter: none; }
+  .ptm .ptm-v.ptm-swap { animation: none; }
+}
+
+/* ---------- quick-action grid menu ---------- */
+.qag { position: absolute; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; --oe: ease; --od: .5s; --ce: ease; --cd: .35s; --re: ease; --rd: .4s; }
+.qag *, .qag *::before, .qag *::after { box-sizing: border-box; }
+.qag .qag-app { position: absolute; inset: 0; padding: 14px 16px 72px; display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto repeat(3, 1fr); column-gap: 14px; row-gap: 8px; }
+.qag .qag-hd { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; }
+.qag .qag-hd b { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.qag .qag-hd span { font-size: 11.5px; color: #8b8b93; }
+.qag .qag-ring { grid-row: 2 / 5; align-self: center; position: relative; width: 92px; height: 92px; }
+.qag .qag-ring i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#30d158 0 72%, #22262a 0); -webkit-mask: radial-gradient(circle, transparent 37px, #000 38px); mask: radial-gradient(circle, transparent 37px, #000 38px); }
+.qag .qag-ring span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.qag .qag-ring b { font-size: 24px; font-weight: 700; }
+.qag .qag-ring small { font-size: 10px; color: #8b8b93; }
+.qag .qag-rw { display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 10px; background: #17171c; }
+.qag .qag-rw i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.qag .qag-rw span { display: flex; flex-direction: column; }
+.qag .qag-rw b { font-size: 12px; font-weight: 600; }
+.qag .qag-rw small { font-size: 10.5px; color: #8b8b93; }
+.qag .qag-scrim { position: absolute; inset: 0; z-index: 1; background: rgba(8,8,11,0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); pointer-events: none; transition: background-color var(--cd) var(--ce), backdrop-filter var(--cd) var(--ce), -webkit-backdrop-filter var(--cd) var(--ce); }
+.qag.qag-open .qag-scrim { background: rgba(8,8,11,.5); -webkit-backdrop-filter: blur(9px) saturate(1.2); backdrop-filter: blur(9px) saturate(1.2); pointer-events: auto; transition-duration: .32s; transition-timing-function: cubic-bezier(.25,.1,.25,1); }
+.qag .qag-grid { position: absolute; right: 14px; bottom: 74px; z-index: 2; display: grid; grid-template-columns: repeat(3, 72px); gap: 8px; transform-origin: calc(100% - 24px) calc(100% + 36px); transform: scale(.25); opacity: 0; pointer-events: none; transition: transform var(--cd) var(--ce), opacity .16s; }
+.qag.qag-open .qag-grid { transform: none; opacity: 1; pointer-events: auto; transition: transform var(--od) var(--oe), opacity .14s; }
+.qag .qag-t { all: unset; box-sizing: border-box; height: 66px; border-radius: 16px; background: rgba(44,44,52,.92); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: #ededec; cursor: pointer; opacity: 0; transform: scale(.6) translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); transition: transform var(--cd) var(--ce), opacity .12s, background-color .15s; }
+.qag.qag-open .qag-t { opacity: 1; transform: none; transition: transform var(--od) var(--oe) calc(var(--d) * 32ms), opacity .18s calc(var(--d) * 32ms), background-color .15s; }
+.qag .qag-t svg { width: 20px; height: 20px; color: var(--c); }
+.qag .qag-t:hover { background: rgba(58,58,68,.95); }
+.qag.qag-open .qag-t:active, .qag.qag-open .qag-t.qag-press { transform: scale(.92); transition: transform .1s ease-out; }
+.qag .qag-t:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+.qag .qag-fab { all: unset; position: absolute; right: 14px; bottom: 14px; z-index: 3; width: 48px; height: 48px; border-radius: 50%; background: #0a84ff; box-shadow: 0 8px 22px rgba(10,132,255,.35); cursor: pointer; display: grid; place-items: center; transition: background-color .25s, box-shadow .25s, transform .3s cubic-bezier(.3,1.6,.5,1); -webkit-tap-highlight-color: transparent; }
+.qag .qag-fab:active { transform: scale(.9); transition: transform .08s ease-out, background-color .25s; }
+.qag .qag-fab:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 3px; }
+.qag .qag-fab i { grid-area: 1 / 1; width: 18px; height: 2.5px; border-radius: 2px; background: #fff; transform: rotate(var(--qr, 0deg)); transition: transform var(--rd) var(--re); }
+.qag .qag-fab i + i { --qr: 90deg; }
+.qag.qag-open .qag-fab { background: #3a3a42; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+.qag.qag-open .qag-fab i { --qr: 45deg; }
+.qag.qag-open .qag-fab i + i { --qr: 135deg; }
+.qag .qag-hint { position: absolute; left: 16px; right: 76px; bottom: 30px; text-align: left; z-index: 3; font-size: 11.5px; color: #8b8b93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.qag.qag-open .qag-hint { color: #b9b9c0; }
+.qag .qag-toast { position: absolute; left: 50%; top: 40px; z-index: 4; transform: translate(-50%, -8px); opacity: 0; padding: 6px 12px; border-radius: 999px; background: #2c2c33; font-size: 11.5px; box-shadow: 0 6px 18px rgba(0,0,0,.4); transition: opacity .2s, transform .35s cubic-bezier(.3,1.5,.5,1); pointer-events: none; white-space: nowrap; }
+.qag .qag-toast.qag-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .qag .qag-grid, .qag.qag-open .qag-grid, .qag .qag-t, .qag.qag-open .qag-t { transform: none !important; transition: opacity .15s !important; }
+  .qag .qag-fab i { transition: none; }
+  .qag .qag-scrim, .qag.qag-open .qag-scrim { transition: none; }
+}
+
+/* ---------- spring needle gauge ---------- */
+.sng { position: absolute; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: 12px 16px 0; }
+.sng *, .sng *::before, .sng *::after { box-sizing: border-box; }
+.sng .sng-head { flex: none; width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: .02em; }
+.sng .sng-ttl { font-weight: 600; color: #ededec; }
+.sng .sng-day { color: #8b8b93; }
+.sng .sng-dial { flex: 1; min-height: 0; width: 100%; max-width: 270px; margin: 2px 0 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; outline: none; -webkit-tap-highlight-color: transparent; }
+.sng .sng-dial:focus-visible { box-shadow: 0 0 0 2px #0a84ff; }
+.sng svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sng .sng-ticks line { stroke-linecap: round; }
+.sng .sng-needle path { fill: #f5f5f7; filter: drop-shadow(0 0 3px rgba(255,255,255,.35)); }
+.sng .sng-hub { fill: #1c1c1f; stroke: #f5f5f7; stroke-width: 2.5; }
+.sng .sng-hubdot { fill: #f5f5f7; }
+.sng .sng-num { flex: none; margin-top: 2px; height: 42px; font-size: 40px; line-height: 42px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sng .sng-status { flex: none; height: 18px; font-size: 12.5px; font-weight: 500; color: #8b8b93; transition: color .3s; }
+.sng .sng-hint { flex: none; height: 26px; display: flex; align-items: center; font-size: 11.5px; color: #6f6f78; white-space: nowrap; }
+.sng .sng-dial.sng-press { transform: scale(.97); transition: transform .12s cubic-bezier(.3,.7,.4,1); }
+.sng .sng-dial:not(.sng-press) { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+@media (prefers-reduced-motion: reduce) { .sng .sng-dial, .sng .sng-dial.sng-press { transition: none; transform: none; } }
+
+/* ---------- ice shell shatter reveal ---------- */
+.iss { position: absolute; inset: 0; overflow: hidden; color: #ededec; font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; background: radial-gradient(55% 55% at 50% 38%, #18202c 0%, #0f0f12 75%); }
+.iss .iss-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.iss .iss-svg { position: absolute; inset: 0; width: 360px; height: 260px; overflow: visible; outline: none; cursor: pointer; }
+.iss .iss-svg:focus-visible .iss-ring { stroke: rgba(255,255,255,.8); stroke-width: 2; }
+.iss .iss-num { position: absolute; left: 0; right: 0; top: 160px; height: 36px; overflow: hidden; text-align: center; font-size: 31px; line-height: 36px; font-weight: 800; letter-spacing: -.02em; font-feature-settings: "tnum"; pointer-events: none; }
+.iss .iss-num span { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.iss .iss-old { color: #9cc8ff; }
+.iss .iss-new { color: #ff9a1f; }
+.iss .iss-lbl { position: absolute; left: 0; right: 0; top: 197px; text-align: center; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9cc8ff; pointer-events: none; transition: color .25s; }
+.iss.iss-hot .iss-lbl { color: #ff9a1f; }
+.iss .iss-hint { position: absolute; left: 0; right: 0; top: 232px; text-align: center; font-size: 12px; color: #8b8b93; pointer-events: none; }
+
+/* ---------- wrong-way swipe hint ---------- */
+.wws { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font: 14px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+.wws * { box-sizing: border-box; }
+.wws .wws-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.wws .wws-cap { position: absolute; left: 0; right: 0; top: 12px; display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #ededec; }
+.wws .wws-cap svg { width: 14px; height: 14px; color: #8e8e98; }
+.wws .wws-stack { position: absolute; left: 50%; top: 40px; width: 142px; height: 172px; margin-left: -71px; touch-action: pan-y; cursor: grab; }
+.wws .wws-stack:active { cursor: grabbing; }
+.wws .wws-card { position: absolute; inset: 0; border-radius: 18px; background: #1c1c22; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 26px rgba(0,0,0,.45); padding: 8px; display: flex; flex-direction: column; will-change: transform; transform-origin: 50% 80%; }
+.wws .wws-art { position: relative; flex: 1; border-radius: 12px; overflow: hidden; }
+.wws .wws-art i { position: absolute; width: 54px; height: 54px; border-radius: 50%; left: 50%; top: 50%; margin: -27px 0 0 -27px; background: rgba(255,255,255,.85); box-shadow: 0 0 30px rgba(255,255,255,.4); }
+.wws .wws-card b { display: block; margin: 8px 2px 0; font-size: 13px; font-weight: 650; color: #fff; }
+.wws .wws-card small { display: block; margin: 1px 2px 2px; font-size: 11px; color: #8e8e98; }
+.wws .wws-card .wws-tint { position: absolute; inset: -1px; border-radius: 18px; box-shadow: inset 0 0 0 2px #ff453a, 0 0 22px rgba(255,69,58,.45); opacity: 0; pointer-events: none; }
+.wws .wws-warn { position: absolute; right: 10px; top: 192px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 9px 12px 9px 9px; border-radius: 14px; background: #ff453a; color: #fff; box-shadow: 0 10px 24px rgba(255,69,58,.35), 0 2px 6px rgba(0,0,0,.4); transform: translateX(240px); will-change: transform; cursor: pointer; }
+.wws .wws-warn svg { width: 22px; height: 22px; flex: none; background: rgba(255,255,255,.22); border-radius: 50%; padding: 1px; }
+.wws .wws-warn strong { display: block; font-size: 13px; font-weight: 700; }
+.wws .wws-warn span { display: block; font-size: 11px; opacity: .9; white-space: nowrap; }
+.wws .wws-hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: #7c7c85; }
+.wws .wws-finger { position: absolute; left: 0; top: 0; z-index: 4; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.5), rgba(255,255,255,.16) 60%, rgba(255,255,255,0) 72%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.4); opacity: 0; transform: scale(.7); transition: opacity .2s, transform .2s cubic-bezier(.3,1.4,.6,1); pointer-events: none; }
+.wws .wws-finger.wws-on { opacity: 1; transform: scale(1); }
+
+/* ---------- coachmark ring hop ---------- */
+.crh { --acc: #8b7bff; position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font: 14px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+.crh * { box-sizing: border-box; }
+.crh .crh-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.crh .crh-head { position: absolute; left: 18px; right: 18px; top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.crh .crh-ttl { font-size: 15px; font-weight: 700; }
+.crh .crh-bal { font-size: 12px; color: #a6a6b0; font-variant-numeric: tabular-nums; }
+.crh .crh-row { position: absolute; left: 12px; right: 12px; top: 46px; display: flex; justify-content: space-around; }
+.crh .crh-ic { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60px; padding: 0; border: 0; background: none; color: #ededec; font: 500 11px -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; cursor: pointer; }
+.crh .crh-ic svg { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: #202027; fill: none; stroke: #ededec; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background .25s, stroke .25s; }
+.crh .crh-ic.crh-cur svg { background: #2a2650; stroke: #fff; }
+.crh .crh-ic span { color: #8e8e98; transition: color .25s; }
+.crh .crh-ic.crh-cur span { color: #fff; }
+.crh .crh-ic:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+.crh .crh-ring { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 2px solid var(--acc); box-shadow: 0 0 14px rgba(139,123,255,.55), inset 0 0 8px rgba(139,123,255,.3); pointer-events: none; opacity: 0; transform: scale(.7); transition: opacity .14s cubic-bezier(.4,0,1,1), transform .14s cubic-bezier(.4,0,1,1); }
+.crh .crh-ring.crh-on { opacity: 1; transform: scale(1); transition: opacity .2s ease-out, transform .38s cubic-bezier(.34,1.56,.64,1); }
+.crh .crh-ring i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--acc); opacity: 0; }
+.crh .crh-ring.crh-on i { animation: crh-pulse 1.4s cubic-bezier(.2,.6,.35,1) .3s infinite; }
+@keyframes crh-pulse { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+.crh .crh-bubble { position: absolute; left: 14px; right: 14px; top: 128px; height: 54px; border-radius: 14px; background: var(--acc); color: #fff; box-shadow: 0 8px 22px rgba(139,123,255,.3); transition: opacity .2s; }
+.crh .crh-bubble.crh-off { opacity: 0; }
+.crh .crh-arrow { position: absolute; left: 0; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 3px; background: var(--acc); transform: rotate(45deg); transition: left .34s cubic-bezier(.32,.72,0,1); }
+.crh .crh-cap { position: relative; display: grid; height: 100%; padding: 0 14px; align-items: center; }
+.crh .crh-cap > div { grid-area: 1 / 1; transition: opacity .22s ease-out .06s, transform .3s cubic-bezier(.2,.8,.2,1) .06s; }
+.crh .crh-cap > div.crh-pre { opacity: 0; transform: translateY(6px); transition: none; }
+.crh .crh-cap > div.crh-out { opacity: 0; transform: translateY(-6px); transition: opacity .12s ease-in, transform .14s ease-in; }
+.crh .crh-cap b { display: block; font-size: 13px; font-weight: 700; }
+.crh .crh-cap small { display: block; font-size: 11.5px; opacity: .88; margin-top: 1px; }
+.crh .crh-hint { position: absolute; left: 0; right: 0; top: 194px; text-align: center; font-size: 11.5px; color: #7c7c85; }
+.crh.crh-paused .crh-ring i { animation-play-state: paused; }
+.crh .crh-foot { position: absolute; left: 18px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+.crh .crh-dots { display: flex; gap: 6px; }
+.crh .crh-dots i { width: 6px; height: 6px; border-radius: 3px; background: #3a3a44; transition: width .3s cubic-bezier(.32,.72,0,1), background .25s; }
+.crh .crh-dots i.crh-on { width: 16px; background: var(--acc); }
+.crh .crh-btns { display: flex; gap: 6px; }
+.crh .crh-btns button { border: 0; border-radius: 99px; padding: 6px 13px; font: 600 12px -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; cursor: pointer; transition: transform .12s, opacity .2s; }
+.crh .crh-btns button:active { transform: scale(.95); }
+.crh .crh-back { background: #202027; color: #ededec; }
+.crh .crh-back:disabled { opacity: .35; cursor: default; }
+.crh .crh-next { background: #ededec; color: #0f0f12; min-width: 62px; }
+.crh .crh-btns button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .crh .crh-ring, .crh .crh-ring.crh-on { transition: opacity .15s !important; transform: none !important; }
+  .crh .crh-ring.crh-on i { animation: none; }
+  .crh .crh-cap > div { transform: none !important; transition: opacity .15s !important; }
+  .crh .crh-arrow { transition: none; }
+}
+
+/* ---------- reward burst pop ---------- */
+.rbp { position: absolute; inset: 0; background: #0f0f12; color: #ededec; overflow: hidden; font: 500 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; user-select: none; -webkit-user-select: none; }
+.rbp * { box-sizing: border-box; }
+.rbp .rbp-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; display: flex; flex-direction: column; padding: 14px 14px 10px; }
+.rbp button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; background: none; }
+.rbp button:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+.rbp .rbp-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; }
+.rbp .rbp-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.rbp .rbp-hud { position: relative; z-index: 2; display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 8px; border-radius: 16px; background: #1c1c23; box-shadow: inset 0 0 0 1px #ffffff14; will-change: transform; }
+.rbp .rbp-hico { width: 18px; height: 18px; }
+.rbp .rbp-num { position: relative; display: block; height: 16px; min-width: 18px; overflow: hidden; font: 700 14px/16px system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; color: #ffd257; }
+.rbp .rbp-num b { display: block; }
+.rbp .rbp-num b + b { position: absolute; left: 0; top: 0; }
+.rbp .rbp-bolt { display: block; position: relative; filter: drop-shadow(0 0 6px #ffb80066); }
+.rbp .rbp-bolt i { position: absolute; inset: 0; background: linear-gradient(160deg, #fff3b0 0%, #ffd23f 38%, #ff9f1a 100%); clip-path: polygon(54.2% 4%, 14% 58.3%, 45.8% 58.3%, 41.7% 96%, 84% 41.7%, 52% 41.7%); }
+.rbp .rbp-card { margin-top: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #17171d; border-radius: 14px; box-shadow: inset 0 0 0 1px #ffffff10; padding: 12px; }
+.rbp .rbp-ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #2a2410 0 58%, transparent 60%), conic-gradient(#ffc531 0 100%); transition: opacity .3s ease, filter .3s ease; }
+.rbp .rbp-ring .rbp-bolt { width: 24px; height: 24px; }
+.rbp.rbp-claimed .rbp-ring { opacity: .45; filter: saturate(.3); }
+.rbp .rbp-txt { text-align: center; display: flex; flex-direction: column; gap: 3px; }
+.rbp .rbp-txt strong { font-size: 14px; font-weight: 650; }
+.rbp .rbp-txt span { font-size: 11px; color: #9a9aa3; }
+.rbp .rbp-claim { position: relative; height: 32px; min-width: 112px; padding: 0 16px; border-radius: 10px; background: #ffc531; color: #2a1d00; font-weight: 700; font-size: 13px; box-shadow: 0 3px 0 #b9850f, 0 8px 18px -8px #ffc531aa; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .25s ease, box-shadow .25s ease, color .25s ease; }
+.rbp .rbp-claim:active, .rbp .rbp-claim.rbp-press { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 #b9850f, 0 4px 10px -6px #ffc531aa; transition: transform .08s ease-out, box-shadow .08s ease-out; }
+.rbp .rbp-claim span { display: block; transition: opacity .2s ease, transform .3s cubic-bezier(.3, .7, .2, 1); }
+.rbp .rbp-done { position: absolute; inset: 0; line-height: 32px; opacity: 0; transform: translateY(8px); }
+.rbp.rbp-claimed .rbp-claim { background: #24242c; color: #8a8a93; box-shadow: 0 3px 0 #18181e; cursor: default; }
+.rbp.rbp-claimed .rbp-cl { opacity: 0; transform: translateY(-8px); }
+.rbp.rbp-claimed .rbp-done { opacity: 1; transform: none; }
+.rbp .rbp-hint { margin-top: 8px; text-align: center; font-size: 11px; color: #8a8a93; }
+.rbp .rbp-fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.rbp .rbp-dim { position: absolute; inset: 0; z-index: 1; background: #0f0f12; opacity: 0; pointer-events: none; }
+.rbp .rbp-rays { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #ffd25722 0 10deg, transparent 10deg 30deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); opacity: 0; transform: scale(.4); }
+.rbp .rbp-big { position: absolute; left: 0; top: 0; width: 88px; height: 88px; opacity: 0; will-change: transform; }
+.rbp .rbp-big .rbp-bolt { width: 100%; height: 100%; filter: drop-shadow(0 0 14px #ffb800aa); }
+.rbp .rbp-plus { position: absolute; left: 0; top: 0; width: 160px; margin-left: -80px; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: #ffd257; opacity: 0; will-change: transform, opacity; }
+.rbp .rbp-spark { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #ffe58a; pointer-events: none; z-index: 5; box-shadow: 0 0 6px #ffc531; }
+.rbp .rbp-ghost { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #ffffffc8; box-shadow: 0 0 0 4px #ffffff2a, 0 2px 8px #0008; opacity: 0; pointer-events: none; z-index: 6; transition: opacity .25s ease, scale .12s ease; }
+.rbp .rbp-ghost.rbp-down { scale: .75; }
+
 </style>
 </head>
 <body>
@@ -5491,7 +5712,14 @@ var E = [
   ['cards', 'Tear to delete', 'rip apart, rip to delete, torn photo', 'Swiping across a photo rips it in two along the line of the swipe. The halves fall away, a Photo deleted toast with Undo comes up, and Undo puts the photo back together.', 'new'],
   ['feedback', 'Printing receipt reveal', 'ticket printer success, printed receipt, receipt confirmation', 'When a session ends, a receipt prints out of a slot in short, jerky steps while the printer shakes. Tapping the receipt lifts it into a large card you can share.', 'new'],
   ['nav', 'Story progress auto-advance', 'story timer, story progress bars, auto-advancing slides', 'Thin bars at the top fill over each slide\'s time, then the card slides off to the left and the next one comes in. Holding pauses it, and tapping the left or right side goes back or forward.', 'new'],
-  ['nav', 'Label-expanding tab pill', 'active tab text morph, expanding tab label, icon tab bar', 'In an icon-only tab bar, the selected tab grows into a tinted pill and its name slides in, while the other tabs stay as plain icons.', 'new']
+  ['nav', 'Label-expanding tab pill', 'active tab text morph, expanding tab label, icon tab bar', 'In an icon-only tab bar, the selected tab grows into a tinted pill and its name slides in, while the other tabs stay as plain icons.', 'new'],
+  ['menus', 'Pill-to-menu morph', 'trigger-to-popover morph, dropdown morph, button-to-menu morph', 'A pill in a bar grows into a floating menu card, and its options fade in one by one. Picking one folds the card back into the pill with the new label.', 'new'],
+  ['menus', 'Quick-action grid menu', 'plus-to-close grid popover, FAB menu, speed dial grid', 'A round plus button turns into a cross, the page behind blurs, and a grid of action tiles pops out of the button one after another.', 'new'],
+  ['feedback', 'Spring needle gauge', 'readiness meter, speedometer gauge, score dial', 'A needle on a half-circle gauge dips, then swings up to the score and settles with a small overshoot, while the ticks light up and the number counts in step.', 'new'],
+  ['feedback', 'Ice shell shatter reveal', 'thaw burst, frozen unlock, ice break reveal', 'A frozen icon cracks, its ice shell breaks into shards that fly outward, and the active icon shows underneath while the count goes up by one.', 'new'],
+  ['cards', 'Wrong-way swipe hint', 'directional nudge card, wrong swipe feedback, swipe tutorial hint', 'In a swipe tutorial, dragging the card the wrong way meets resistance and a red hint card springs in from the edge. The right way flicks the card off.', 'new'],
+  ['menus', 'Coachmark ring hop', 'pulsing spotlight tour, feature tour, onboarding coachmark', 'A pulsing ring highlights one icon, fades out and pops in on the next one while the caption under it crossfades, step by step through a short tour.', 'new'],
+  ['feedback', 'Reward burst pop', 'big reward moment, reward pop, level-up burst', 'A reward icon bursts in far bigger than normal over spinning rays and a ring of sparks, holds a moment with its label, then shrinks away where it is, and the counter goes up.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -5714,7 +5942,14 @@ var META = {
   'tear-to-delete': { c: 2, r: 2, bg: 'ink', hint: 'drag across the photo to tear it; a short drag closes back up, and Undo brings it back', act: 'Drag' },
   'printing-receipt-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click End session to print the receipt, then click the receipt to open it as a card', act: 'Click' },
   'story-progress-auto-advance': { c: 2, r: 2, bg: 'ink', hint: 'the slides move on by themselves; hold to pause, click the left or right side to skip', act: 'Click or hold', hc: 'br' },
-  'label-expanding-tab-pill': { c: 2, r: 2, bg: 'ink', hint: 'click a tab, or use the arrow keys: the selected tab grows to show its name', act: 'Click', hc: 'tr' }
+  'label-expanding-tab-pill': { c: 2, r: 2, bg: 'ink', hint: 'click a tab, or use the arrow keys: the selected tab grows to show its name', act: 'Click', hc: 'tr' },
+  'pill-to-menu-morph': { c: 2, r: 2, bg: 'ink', hint: 'click the pill: it grows into the menu; pick an option and it folds back with the new label', act: 'Click', hc: 'bl' },
+  'quick-action-grid-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the + button: the page blurs and the tiles pop out of it; pick one or click outside', act: 'Click', hc: 'tc' },
+  'spring-needle-gauge': { c: 2, r: 2, bg: 'ink', hint: 'click the gauge for a new score: the needle dips, swings up and settles', act: 'Click', hc: 'bl' },
+  'ice-shell-shatter-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the ice to break it, and click again to freeze it', act: 'Click' },
+  'wrong-way-swipe-hint': { c: 2, r: 2, bg: 'ink', hint: 'drag the card right (the wrong way) to see the hint, then left to skip it; the arrow keys work too', act: 'Drag' },
+  'coachmark-ring-hop': { c: 2, r: 2, bg: 'ink', hint: 'click Next or Back, or any icon: the ring hops to it and the caption changes', act: 'Click', hc: 'tc' },
+  'reward-burst-pop': { c: 2, r: 2, bg: 'ink', hint: 'click Claim: the reward pops in big, then the counter goes up; click the counter to reset', act: 'Click', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -5844,6 +6079,7 @@ var SUB = {
   'depth-deck-cycle': 'Card stacks',
   'card-shuffle-loop': 'Card stacks',
   'swipeable-card-stack': 'Card stacks',
+  'wrong-way-swipe-hint': 'Card stacks',
   'scroll-stack': 'Card stacks',
   'notification-stack-expand': 'Card stacks',
   /* Cards and panels: Surfaces and materials */
@@ -5868,12 +6104,15 @@ var SUB = {
   'scroll-to-top-button': 'Steps and paths',
   /* Menus and overlays: Action menus and tooltips */
   'tooltip': 'Action menus and tooltips',
+  'coachmark-ring-hop': 'Action menus and tooltips',
   'popover': 'Action menus and tooltips',
   'dropdown-menu': 'Action menus and tooltips',
+  'pill-to-menu-morph': 'Action menus and tooltips',
   'context-menu': 'Action menus and tooltips',
   /* Menus and overlays: Site menus and launchers */
   'hamburger-menu': 'Site menus and launchers',
   'mega-menu': 'Site menus and launchers',
+  'quick-action-grid-menu': 'Site menus and launchers',
   'command-palette': 'Site menus and launchers',
   'keyboard-key-hint': 'Site menus and launchers',
   /* Menus and overlays: Press-and-hold menus */
@@ -5894,6 +6133,7 @@ var SUB = {
   'skeleton-loader': 'Loading and progress',
   'progress-bar': 'Loading and progress',
   'circular-progress-ring': 'Loading and progress',
+  'spring-needle-gauge': 'Loading and progress',
   'typing-indicator': 'Loading and progress',
   'text-shimmer': 'Loading and progress',
   /* Feedback and status: Badges and alerts */
@@ -5906,6 +6146,8 @@ var SUB = {
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
   'confetti-burst': 'Success and celebration',
+  'reward-burst-pop': 'Success and celebration',
+  'ice-shell-shatter-reveal': 'Success and celebration',
   'printing-receipt-reveal': 'Success and celebration',
   /* Text and numbers: Text reveals */
   'split-text-animation': 'Text reveals',
@@ -25789,6 +26031,1112 @@ CODE['label-expanding-tab-pill'] = [
   '// --spring: a spring (response .36, damping .82) sampled into a CSS linear() curve'
 ].join('\n');
 
+/* ===== batch: pill-to-menu morph, quick-action grid menu, spring needle gauge, ice shell shatter, wrong-way swipe hint, coachmark ring hop, reward burst pop ===== */
+
+/* ---------- pill-to-menu morph ---------- */
+demos['pill-to-menu-morph'] = function (st, x) {
+  st.innerHTML = '<div class="ptm">' +
+    '<div class="ptm-app" aria-hidden="true"><div class="ptm-title">Library</div><div class="ptm-rows"><i></i><i></i><i></i><i></i></div></div>' +
+    '<div class="ptm-m" role="presentation"><button class="ptm-head" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ptm-lab"><span class="ptm-k">Sort</span> <span class="ptm-v">Recent</span></span><svg class="ptm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptm-opts" role="menu" aria-label="Sort by"></div></div>' +
+    '<div class="ptm-hint">click the pill to open the menu</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var m = $('.ptm-m', root), head = $('.ptm-head', root), optsEl = $('.ptm-opts', root), vEl = $('.ptm-v', root), hint = $('.ptm-hint', root);
+  var ICONS = {
+    Recent: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    Name: '<path d="M3 12.5 6.5 3.5h1L11 12.5M4.3 9.3h5.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    Size: '<rect x="2.5" y="9" width="3" height="4.5" rx=".8" fill="currentColor"/><rect x="6.5" y="6" width="3" height="7.5" rx=".8" fill="currentColor"/><rect x="10.5" y="2.5" width="3" height="11" rx=".8" fill="currentColor"/>',
+    Kind: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="4.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 13.5 11.2 9l2.3 4.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
+  };
+  var NAMES = ['Recent', 'Name', 'Size', 'Kind'], sel = 0;
+  var opts = NAMES.map(function (n, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ptm-o'; b.setAttribute('role', 'menuitemradio'); b.tabIndex = -1;
+    b.style.setProperty('--i', i);
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ICONS[n] + '</svg><span></span><svg class="ptm-ck" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.6 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.querySelector('span').textContent = n;
+    b.setAttribute('aria-checked', i === sel ? 'true' : 'false');
+    x.on(b, 'click', function (e) { e.stopPropagation(); touch(); pick(i); });
+    x.on(b, 'pointerenter', function () { clearHl(); });
+    optsEl.appendChild(b);
+    return b;
+  });
+
+  // geometry: closed = the pill's own size, open = the menu card; one container moves between them
+  var W0 = 120, H0 = 34, W1 = 196, H1 = 34 + 2 + 4 + 1 + NAMES.length * 32 + 6, R0 = 17, R1 = 14;
+  function measure() {
+    W0 = Math.ceil(head.offsetWidth);
+    W1 = Math.max(W0 + 40, Math.min(196, root.clientWidth - 32));
+    optsEl.style.setProperty('--ow', W1 + 'px');
+  }
+
+  // one spring for progress p (0 = pill, 1 = menu): response .38 s, damping .8 to open; .32 s, 1 to close
+  var S = { p: 0, v: 0, t: 0 }, open = false, raf = 0, last = 0, acc = 0, vis = true;
+  function params() { return open ? { r: .38, d: .8 } : { r: .32, d: 1 }; }
+  function apply() {
+    var p = S.p, q = Math.max(0, p);
+    m.style.width = (W0 + (W1 - W0) * p) + 'px';
+    m.style.height = Math.max(H0, H0 + (H1 - H0) * p) + 'px';
+    m.style.borderRadius = (R0 + (R1 - R0) * Math.min(1, q)) + 'px';
+    m.style.setProperty('--p', Math.min(1, q).toFixed(3));
+  }
+  function tick(t) {
+    raf = 0;
+    var dt = last ? Math.min(.064, (t - last) / 1000) : 1 / 60; last = t;
+    var P = params(), k = Math.pow(2 * Math.PI / P.r, 2), c = 4 * Math.PI * P.d / P.r, h = 1 / 240;
+    acc += dt;
+    while (acc >= h) { var a = -k * (S.p - S.t) - c * S.v; S.v += a * h; S.p += S.v * h; acc -= h; }
+    if (Math.abs(S.p - S.t) < 1e-4 && Math.abs(S.v) < 1e-3) { S.p = S.t; S.v = 0; apply(); last = 0; acc = 0; return; }
+    apply();
+    if (vis) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(tick); } }
+
+  function setOpen(o) {
+    if (o === open) return;
+    open = o;
+    if (o) measure();
+    S.t = o ? 1 : 0;
+    root.classList.toggle('ptm-open', o);
+    head.setAttribute('aria-expanded', o ? 'true' : 'false');
+    hint.textContent = o ? 'pick an option, or click outside to close' : 'click the pill to open the menu';
+    if (!o) clearHl();
+    if (RM) { S.p = S.t; S.v = 0; apply(); return; }
+    kick();
+  }
+  function clearHl() { opts.forEach(function (b) { b.classList.remove('ptm-hl'); }); }
+  function pick(i) {
+    if (i !== sel) { opts[sel].setAttribute('aria-checked', 'false'); opts[i].setAttribute('aria-checked', 'true'); sel = i; }
+    // let the check land, then fold back into the pill with the new label
+    T.set(function () {
+      var had = root.contains(document.activeElement);
+      setOpen(false);
+      if (vEl.textContent !== NAMES[i]) {
+        vEl.textContent = NAMES[i]; vEl.classList.remove('ptm-swap'); void vEl.offsetWidth; vEl.classList.add('ptm-swap');
+        measure(); apply();
+      }
+      if (had) head.focus({ preventScroll: true });
+    }, RM ? 0 : 170);
+  }
+
+  x.on(head, 'click', function (e) { e.stopPropagation(); touch(); setOpen(!open); if (open && e.detail === 0) opts[sel].focus({ preventScroll: true }); });
+  x.on(m, 'click', function (e) { e.stopPropagation(); });
+  x.on(root, 'click', function () { if (open) { touch(); setOpen(false); } });
+  x.on(root, 'keydown', function (e) {
+    if (!open) return;
+    var i = opts.indexOf(document.activeElement);
+    if (e.key === 'Escape') { setOpen(false); head.focus({ preventScroll: true }); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { opts[(i + 1) % opts.length].focus({ preventScroll: true }); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { opts[(i - 1 + opts.length) % opts.length].focus({ preventScroll: true }); e.preventDefault(); }
+    touch();
+  });
+  x.on(root, 'focusout', function (e) { if (open && e.relatedTarget && !root.contains(e.relatedTarget)) { touch(); setOpen(false); } });
+
+  // auto demo when idle: open, move the highlight to the next option, choose it, close
+  var lastUser = -1e9, steps = [];
+  function touch() { lastUser = Date.now(); steps.forEach(T.clear); steps = []; clearHl(); }
+  function demo() {
+    if (!vis || RM || Date.now() - lastUser < 6000 || open) return;
+    var n = (sel + 1) % NAMES.length;
+    steps = [
+      T.set(function () { setOpen(true); }, 0),
+      T.set(function () { opts[n].classList.add('ptm-hl'); }, 750),
+      T.set(function () { clearHl(); pick(n); }, 1350)
+    ];
+  }
+  x.timer(demo, 4200);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); apply(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; S.p = S.t; S.v = 0; apply(); }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  measure(); apply();
+  T.set(demo, 1200);
+};
+CODE['pill-to-menu-morph'] = [
+  '/* one container is both the pill and the menu: it clips its content and grows */',
+  '.m { position: absolute; top: 18px; right: 16px; overflow: hidden; background: #26262d;',
+  '  box-shadow: 0 calc(var(--p) * 16px) calc(var(--p) * 40px) rgb(0 0 0 / calc(var(--p) * .55)); }',
+  '.m .head { position: absolute; top: 0; right: 0; height: 34px; }   /* the pill label stays put */',
+  '.m .chev { transform: rotate(calc(var(--p) * 180deg)); }',
+  '.opt { opacity: 0; transform: translateY(-6px); filter: blur(3px); transition: opacity .1s, transform .1s, filter .1s; }',
+  '.open .opt { opacity: 1; transform: none; filter: none;',
+  '  transition: opacity .22s, transform .38s cubic-bezier(.2,.9,.3,1.15), filter .22s;',
+  '  transition-delay: calc(70ms + var(--i) * 38ms); }               /* options come in one by one */',
+  '',
+  '// p goes 0 (pill) to 1 (menu) on a spring; width, height and radius are read from it',
+  'const pill = { w: head.offsetWidth, h: 34, r: 17 }, menu = { w: 196, h: 175, r: 14 };',
+  'const S = { p: 0, v: 0, t: 0 };',
+  'function frame() {',
+  '  const [resp, damp] = S.t ? [.38, .8] : [.32, 1];             // lively open, calm close',
+  '  const k = (2 * Math.PI / resp) ** 2, c = 4 * Math.PI * damp / resp;',
+  '  S.v += (-k * (S.p - S.t) - c * S.v) / 60; S.p += S.v / 60;',
+  '  box.style.width = pill.w + (menu.w - pill.w) * S.p + "px";',
+  '  box.style.height = pill.h + (menu.h - pill.h) * S.p + "px";',
+  '  box.style.borderRadius = pill.r + (menu.r - pill.r) * Math.min(1, S.p) + "px";',
+  '  box.style.setProperty("--p", Math.min(1, Math.max(0, S.p)));',
+  '  if (Math.abs(S.p - S.t) > 1e-4 || Math.abs(S.v) > 1e-3) requestAnimationFrame(frame);',
+  '}',
+  'head.onclick = () => { S.t = S.t ? 0 : 1; root.classList.toggle("open", !!S.t); requestAnimationFrame(frame); };'
+].join('\n');
+
+/* ---------- quick-action grid menu ---------- */
+demos['quick-action-grid-menu'] = function (st, x) {
+  st.innerHTML = '<div class="qag">' +
+    '<div class="qag-app" aria-hidden="true"><div class="qag-hd"><b>Today</b><span>Sat 6 Dec</span></div>' +
+    '<div class="qag-ring"><i></i><span><b>72</b><small>Recovery</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#30d158"></i><span><b>Sleep</b><small>7 h 42 min</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#ff9f0a"></i><span><b>Strain</b><small>11.4</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#64d2ff"></i><span><b>Steps</b><small>8,214</small></span></div></div>' +
+    '<div class="qag-scrim"></div><div class="qag-grid" role="menu" aria-label="Quick actions"></div><div class="qag-hint">tap + for quick actions</div>' +
+    '<button class="qag-fab" type="button" aria-label="Quick actions" aria-expanded="false"><i></i><i></i></button><div class="qag-toast" role="status"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  // Apple-style spring (response, damping ratio) sampled into a CSS linear() easing
+  function springE(resp, damp) {
+    var w = 2 * Math.PI / resp, z = damp, wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+    function f(t) { return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t); }
+    var D = 0, t; for (t = 0; t < 4; t += .002) if (Math.abs(1 - f(t)) > .002) D = t;
+    D += .002; var a = [], n = 48;
+    for (var i = 0; i <= n; i++) a.push(i === n ? 1 : +f(D * i / n).toFixed(4));
+    var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+    return { e: ok ? 'linear(' + a.join(',') + ')' : 'cubic-bezier(.3,1.3,.5,1)', d: Math.round(D * 1000) + 'ms' };
+  }
+  var OPEN = springE(.42, .74), CLOSE = springE(.28, 1), ROT = springE(.36, .62);
+  root.style.setProperty('--oe', OPEN.e); root.style.setProperty('--od', OPEN.d);
+  root.style.setProperty('--ce', CLOSE.e); root.style.setProperty('--cd', CLOSE.d);
+  root.style.setProperty('--re', ROT.e); root.style.setProperty('--rd', ROT.d);
+
+  var ACTIONS = [
+    ['Workout', '#30d158', '<path d="M3 10h2m10 0h2M5 7v6M15 7v6M7.5 5.5v9M12.5 5.5v9M7.5 10h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
+    ['Meal', '#ff9f0a', '<path d="M6 3v5a2 2 0 0 0 4 0V3M8 3v14M14 3c-1.5 1-2 3-2 5s.6 3 2 3v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['Journal', '#bf5af2', '<rect x="4" y="3" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 7.5h5M7.5 10.5h5M7.5 13.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'],
+    ['Sleep', '#64d2ff', '<path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+    ['Water', '#0a84ff', '<path d="M10 3s5 5.4 5 9a5 5 0 0 1-10 0c0-3.6 5-9 5-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+    ['Breathe', '#5ac8fa', '<path d="M3 8h9a2.5 2.5 0 1 0-2.5-2.5M3 12h11a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>']
+  ];
+  var grid = $('.qag-grid', root), fab = $('.qag-fab', root), scrim = $('.qag-scrim', root), hint = $('.qag-hint', root), toast = $('.qag-toast', root);
+  var tiles = ACTIONS.map(function (a, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'qag-t'; b.setAttribute('role', 'menuitem'); b.tabIndex = -1;
+    var col = i % 3, row = Math.floor(i / 3);
+    // stagger and pull toward the button: the tile nearest the + arrives first
+    var dc = 2 - col, dr = 1 - row;
+    b.style.setProperty('--d', dc + dr);
+    b.style.setProperty('--dx', dc * 30); b.style.setProperty('--dy', dr * 30 + 24);
+    b.style.setProperty('--c', a[1]);
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' + a[2] + '</svg><span></span>';
+    b.querySelector('span').textContent = a[0];
+    x.on(b, 'click', function () { touch(); choose(i); });
+    grid.appendChild(b);
+    return b;
+  });
+
+  var open = false, toastT = 0;
+  function setOpen(o) {
+    open = o;
+    root.classList.toggle('qag-open', o);
+    fab.setAttribute('aria-expanded', o ? 'true' : 'false');
+    fab.setAttribute('aria-label', o ? 'Close quick actions' : 'Quick actions');
+    hint.textContent = o ? 'pick one, or tap outside' : 'tap + for quick actions';
+    tiles.forEach(function (t) { t.tabIndex = o ? 0 : -1; t.classList.remove('qag-press'); });
+  }
+  function choose(i) {
+    toast.textContent = 'Logging ' + ACTIONS[i][0].toLowerCase();
+    toast.classList.add('qag-on'); T.clear(toastT);
+    toastT = T.set(function () { toast.classList.remove('qag-on'); }, 1300);
+    T.set(function () { var had = root.contains(document.activeElement); setOpen(false); if (had) fab.focus({ preventScroll: true }); }, RM ? 0 : 140);
+  }
+  x.on(fab, 'click', function (e) { touch(); setOpen(!open); if (open && e.detail === 0) tiles[5].focus({ preventScroll: true }); });
+  x.on(scrim, 'click', function () { touch(); setOpen(false); });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { touch(); setOpen(false); fab.focus({ preventScroll: true }); } });
+
+  // auto demo when idle: open, press one tile, it closes
+  var lastUser = -1e9, vis = true, steps = [], k = 0;
+  function touch() { lastUser = Date.now(); steps.forEach(T.clear); steps = []; tiles.forEach(function (t) { t.classList.remove('qag-press'); }); }
+  function demo() {
+    if (!vis || RM || open || Date.now() - lastUser < 6000) return;
+    k = (k + 4) % tiles.length;
+    steps = [
+      T.set(function () { setOpen(true); }, 0),
+      T.set(function () { tiles[k].classList.add('qag-press'); }, 1300),
+      T.set(function () { tiles[k].classList.remove('qag-press'); choose(k); }, 1460)
+    ];
+  }
+  x.timer(demo, 4600);
+  T.set(demo, 1200);
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['quick-action-grid-menu'] = [
+  '/* the grid grows out of the + button: its transform-origin sits on the button centre */',
+  '.grid { position: absolute; right: 14px; bottom: 74px; display: grid; grid-template-columns: repeat(3, 72px); gap: 8px;',
+  '  transform-origin: calc(100% - 24px) calc(100% + 36px); transform: scale(.25); opacity: 0; pointer-events: none;',
+  '  transition: transform .3s ease, opacity .16s; }',
+  '.open .grid { transform: none; opacity: 1; pointer-events: auto; transition: transform .5s var(--spring), opacity .14s; }',
+  '/* each tile also starts pulled toward the button, and the nearest one arrives first */',
+  '.tile { opacity: 0; transform: scale(.6) translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); transition: transform .3s, opacity .12s; }',
+  '.open .tile { opacity: 1; transform: none;',
+  '  transition: transform .5s var(--spring) calc(var(--d) * 32ms), opacity .18s calc(var(--d) * 32ms); }',
+  '/* the page behind blurs */',
+  '.scrim { position: absolute; inset: 0; background: rgb(8 8 11 / 0); backdrop-filter: blur(0); pointer-events: none;',
+  '  transition: background-color .3s, backdrop-filter .3s; }',
+  '.open .scrim { background: rgb(8 8 11 / .5); backdrop-filter: blur(9px) saturate(1.2); pointer-events: auto; }',
+  '/* the + is two bars; open turns them 45 degrees into a cross */',
+  '.fab i { grid-area: 1 / 1; width: 18px; height: 2.5px; background: #fff; transform: rotate(var(--bar, 0deg)); transition: transform .4s var(--spring); }',
+  '.fab i + i { --bar: 90deg; }',
+  '.open .fab i { --bar: 45deg; } .open .fab i + i { --bar: 135deg; }',
+  '',
+  '// a spring (response .42 s, damping .74) sampled into a CSS linear() easing',
+  'root.style.setProperty("--spring", springToLinear(.42, .74));',
+  'tiles.forEach((t, i) => {',
+  '  const dc = 2 - i % 3, dr = 1 - Math.floor(i / 3);          // distance from the button corner',
+  '  t.style.setProperty("--d", dc + dr);',
+  '  t.style.setProperty("--dx", dc * 30); t.style.setProperty("--dy", dr * 30 + 24);',
+  '});',
+  'fab.onclick = () => root.classList.toggle("open");',
+  'scrim.onclick = () => root.classList.remove("open");'
+].join('\n');
+
+/* ---------- spring needle gauge ---------- */
+demos['spring-needle-gauge'] = function (st, x) {
+  st.innerHTML = '<div class="sng">' +
+    '<div class="sng-head"><span class="sng-ttl">Readiness</span><span class="sng-day">Today</span></div>' +
+    '<button class="sng-dial" type="button" aria-label="Readiness score, tap for a new reading"><svg viewBox="0 0 240 128" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="sng-ticks"></g><g class="sng-needle"><path d="M-3.2 6 L-1.1 -84 Q0 -88 1.1 -84 L3.2 6 Z"></path></g><circle class="sng-hub" cx="120" cy="118" r="7.5"></circle><circle class="sng-hubdot" cx="120" cy="118" r="2.4"></circle></svg></button>' +
+    '<div class="sng-num" aria-live="polite"><b>0</b></div><div class="sng-status">Measuring</div><div class="sng-hint">tap the gauge for a new score</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var dial = $('.sng-dial', root), needle = $('.sng-needle', root), ticksG = $('.sng-ticks', root);
+  var numEl = $('.sng-num b', root), statusEl = $('.sng-status', root);
+  var CX = 120, CY = 118, NT = 41;
+
+  // colour ramp along the arc: red, orange, yellow, green
+  var STOPS = [[0, [255, 69, 58]], [.38, [255, 159, 10]], [.62, [255, 214, 10]], [1, [48, 209, 88]]];
+  function ramp(f) {
+    for (var i = 1; i < STOPS.length; i++) if (f <= STOPS[i][0]) {
+      var a = STOPS[i - 1], b = STOPS[i], u = (f - a[0]) / (b[0] - a[0]);
+      return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[1][k] + (b[1][k] - a[1][k]) * u); }).join(',') + ')';
+    }
+    return 'rgb(48,209,88)';
+  }
+  var html = '', cols = [];
+  for (var i = 0; i < NT; i++) {
+    var f = i / (NT - 1), ang = Math.PI + f * Math.PI, major = i % 5 === 0;
+    var r1 = 104, r0 = major ? 86 : 91, c = Math.cos(ang), s = Math.sin(ang);
+    cols.push(ramp(f));
+    html += '<line x1="' + (CX + c * r0).toFixed(2) + '" y1="' + (CY + s * r0).toFixed(2) + '" x2="' + (CX + c * r1).toFixed(2) + '" y2="' + (CY + s * r1).toFixed(2) + '" stroke-width="' + (major ? 3.6 : 2.6) + '"></line>';
+  }
+  ticksG.innerHTML = html;
+  var ticks = ticksG.querySelectorAll('line');
+
+  // spring with Apple-style parameters: response (s) and damping ratio
+  function Sp(resp, zeta, v0) { var s = { x: v0, v: 0, t: v0 }; setK(s, resp, zeta); return s; }
+  function setK(s, resp, zeta) { s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * zeta / resp; }
+  function sstep(s, dt) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var val = Sp(.32, 1, 0);                // needle value 0..100
+  var phase = 0, phaseT = 0, score = 0;   // 0 rest, 1 dipping to the low start, 2 swinging up to the score
+  var shown = -1, lastLit = -1;
+
+  function read(n) {
+    score = n;
+    if (RM) { val.x = val.t = n; val.v = 0; phase = 0; render(); return; }
+    // anticipation: a quick dip to the low start, then the swing
+    phase = 1; phaseT = 0; setK(val, .3, 1); val.t = 2;
+    kick();
+  }
+  function tick(dt) {
+    if (phase === 1) {
+      phaseT += dt;
+      if (phaseT > .26 || (val.x < 6 && phaseT > .12)) { phase = 2; setK(val, .78, .6); val.t = score; }
+    }
+    sstep(val, dt);
+  }
+  function render() {
+    var v = Math.max(-3, Math.min(103, val.x));
+    needle.setAttribute('transform', 'translate(' + CX + ' ' + CY + ') rotate(' + (-90 + v * 1.8).toFixed(3) + ')');
+    var lit = Math.floor(Math.max(0, Math.min(100, val.x)) / 100 * (NT - 1) + .5);
+    if (lit !== lastLit) {
+      for (var i = 0; i < NT; i++) ticks[i].setAttribute('stroke', i <= lit && val.x > .5 ? cols[i] : 'rgba(255,255,255,.13)');
+      lastLit = lit;
+    }
+    var n = Math.max(0, Math.min(100, Math.round(val.x)));
+    if (n !== shown) { shown = n; numEl.textContent = n; numEl.style.color = n > 0 ? cols[Math.round(n / 100 * (NT - 1))] : '#ededec'; }
+    var sc = (phase === 2 || phase === 0) && score > 0 ? score : -1;
+    statusEl.textContent = sc < 0 ? 'Measuring' : sc < 40 ? 'Take it easy' : sc < 70 ? 'Moderate' : 'Ready to train';
+    statusEl.style.color = sc < 0 ? '#8b8b93' : cols[Math.round(sc / 100 * (NT - 1))];
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return phase === 1 || !still(val, .01); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame);
+    else { if (phase === 2) phase = 0; last = 0; acc = 0; render(); }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  var SCORES = [78, 43, 91, 64, 27, 85, 56], si = 0;
+  function next() { var n = SCORES[si++ % SCORES.length]; if (n === score) n = SCORES[si++ % SCORES.length]; read(n); }
+
+  var idleUntil = 0, autoT = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    next(); arm(4200);
+  }
+  function unpress() { dial.classList.remove('sng-press'); }
+  x.on(dial, 'pointerdown', function (e) { if (e.button === 0) dial.classList.add('sng-press'); });
+  x.on(dial, 'pointerup', unpress); x.on(dial, 'pointerleave', unpress); x.on(dial, 'pointercancel', unpress);
+  x.on(dial, 'click', function () { idleUntil = Date.now() + 6000; next(); arm(6200); });
+
+  render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT) arm(score ? 1800 : 500); }
+    else { T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['spring-needle-gauge'] = [
+  '<!-- a half dial: ticks on an arc, a needle drawn pointing up, rotated around the hub -->',
+  '<svg viewBox="0 0 240 128"><g class="ticks"></g>',
+  '  <g class="needle"><path d="M-3.2 6 L-1.1 -84 Q0 -88 1.1 -84 L3.2 6 Z" fill="#f5f5f7"/></g>',
+  '  <circle cx="120" cy="118" r="7.5" fill="#1c1c1f" stroke="#f5f5f7" stroke-width="2.5"/></svg>',
+  '',
+  '// one spring value (0..100) drives the needle, the lit ticks and the number',
+  'const v = { x: 0, v: 0, t: 0, k: 0, c: 0 };',
+  'function setSpring(resp, damp) { v.k = (2 * Math.PI / resp) ** 2; v.c = 4 * Math.PI * damp / resp; }',
+  'function read(score) {',
+  '  setSpring(.3, 1); v.t = 2;                         // anticipation: a quick dip to the low start',
+  '  setTimeout(() => { setSpring(.78, .6); v.t = score; }, 260);   // then swing up with a small overshoot',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'function frame() {',
+  '  for (let i = 0; i < 8; i++) { v.v += (-v.k * (v.x - v.t) - v.c * v.v) / 480; v.x += v.v / 480; }',
+  '  needle.setAttribute("transform", `translate(120 118) rotate(${-90 + v.x * 1.8})`);',
+  '  const lit = Math.round(Math.max(0, Math.min(100, v.x)) / 100 * 40);',
+  '  ticks.forEach((t, i) => t.setAttribute("stroke", i <= lit ? colourAt(i / 40) : "#ffffff22"));',
+  '  num.textContent = Math.max(0, Math.min(100, Math.round(v.x)));   // the count runs in step',
+  '  if (Math.abs(v.x - v.t) > .01 || Math.abs(v.v) > .2) requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- ice shell shatter reveal ---------- */
+demos['ice-shell-shatter-reveal'] = function (st, x) {
+  st.innerHTML = '<div class="iss"><div class="iss-stage">' +
+    '<svg class="iss-svg" viewBox="0 0 360 260" role="button" tabindex="0" aria-label="Frozen streak. Tap to thaw it"></svg>' +
+    '<div class="iss-num"><span class="iss-old">41</span><span class="iss-new">42</span></div><div class="iss-lbl">streak frozen</div><div class="iss-hint">tap the ice</div>' +
+    '</div></div>';
+  var root = st.firstChild, Tm = iosLater();
+  var NS = 'http://www.w3.org/2000/svg', uid = 'is' + Math.random().toString(36).slice(2, 7);
+  var stage = $('.iss-stage', root), svg = $('.iss-svg', root), oldN = $('.iss-old', root), newN = $('.iss-new', root), lbl = $('.iss-lbl', root), hint = $('.iss-hint', root);
+  var CX = 180, CY = 88, R = 60;
+  var FL = 'M32 2C37 18 55 29 55 51C55 67 45 79 32 79C19 79 9 67 9 51C9 39 17 30 22 22C24 32 28 37 32 37C30 25 28 13 32 2Z';
+  var FI = 'M32 45C37 53 43 57 43 65C43 72 38 77 32 77C26 77 21 72 21 65C21 58 27 53 32 45Z';
+  svg.innerHTML =
+    '<defs>' +
+    '<radialGradient id="' + uid + 'g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="' + uid + 'i" gradientUnits="userSpaceOnUse" x1="' + (CX - R) + '" y1="' + (CY - R) + '" x2="' + (CX + R) + '" y2="' + (CY + R) + '"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".78"/><stop offset=".45" stop-color="#9fd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#5aa8f0" stop-opacity=".62"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc800"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>' +
+    '</defs>' +
+    '<circle class="iss-glow" cx="' + CX + '" cy="' + CY + '" r="86" fill="url(#' + uid + 'g)" opacity="0"/>' +
+    '<g class="iss-flame"><path d="' + FL + '" class="iss-fc" fill="#7fb2ea"/><path d="' + FL + '" class="iss-fh" fill="url(#' + uid + 'f)" opacity="0"/><path d="' + FI + '" class="iss-fi" fill="#d6ecff"/></g>' +
+    '<circle class="iss-whole" cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="url(#' + uid + 'i)"/><g class="iss-shards"></g><g class="iss-cracks" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>' +
+    '<circle class="iss-ring" cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="rgba(220,240,255,.55)" stroke-width="1.2"/>';
+  var flame = svg.querySelector('.iss-flame'), fc = svg.querySelector('.iss-fc'), fh = svg.querySelector('.iss-fh'), fi = svg.querySelector('.iss-fi'), glowC = svg.querySelector('.iss-glow');
+  var gS = svg.querySelector('.iss-shards'), gC = svg.querySelector('.iss-cracks'), ring = svg.querySelector('.iss-ring'), whole = svg.querySelector('.iss-whole');
+
+  // shards: a radial crack pattern from a point a little off centre, cut at an inner ring, outer pieces end on the shell
+  var seed = 3; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var OXc = CX + 9, OYc = CY - 6, NA = 9, ang = [], r1 = [];
+  for (var k = 0; k < NA; k++) { ang.push((k + .5 * (rnd() - .5) * .9) / NA * Math.PI * 2 + .3); r1.push(18 + rnd() * 14); }
+  function rim(a) { // where a ray from the crack origin leaves the shell circle
+    var dx = Math.cos(a), dy = Math.sin(a), fx = OXc - CX, fy = OYc - CY, b = fx * dx + fy * dy, c = fx * fx + fy * fy - R * R, t = -b + Math.sqrt(b * b - c);
+    return [OXc + dx * t, OYc + dy * t];
+  }
+  function inner(k) { return [OXc + Math.cos(ang[k]) * r1[k], OYc + Math.sin(ang[k]) * r1[k]]; }
+  var shards = [], cracks = [];
+  for (k = 0; k < NA; k++) {
+    var k2 = (k + 1) % NA, a0 = ang[k], a1 = ang[k2] + (k2 === 0 ? Math.PI * 2 : 0);
+    var outer = [inner(k)]; for (var s = 0; s <= 3; s++) outer.push(rim(a0 + (a1 - a0) * s / 3)); outer.push(inner(k2));
+    shards.push([[OXc, OYc], inner(k), inner(k2)]);
+    shards.push(outer);
+    cracks.push([[OXc, OYc], inner(k), rim(a0)]);
+  }
+  var pieces = shards.map(function (pts, i) {
+    var el = document.createElementNS(NS, 'polygon'), cx = 0, cy = 0;
+    pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
+    el.setAttribute('points', pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
+    el.setAttribute('fill', 'url(#' + uid + 'i)'); el.setAttribute('stroke', 'url(#' + uid + 'i)'); el.setAttribute('stroke-width', '.9'); el.setAttribute('stroke-linejoin', 'round');
+    gS.appendChild(el);
+    var dx = cx - OXc, dy = cy - OYc, l = Math.hypot(dx, dy) || 1;
+    return { poly: 1, el: el, cx: cx, cy: cy, ux: dx / l, uy: dy / l, dist: l, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 };
+  });
+  // a few frost glints on the shell
+  for (k = 0; k < 7; k++) { var g = document.createElementNS(NS, 'circle'), aa = rnd() * 6.28, rr = rnd() * R * .85; g.setAttribute('cx', (CX + Math.cos(aa) * rr).toFixed(1)); g.setAttribute('cy', (CY + Math.sin(aa) * rr).toFixed(1)); g.setAttribute('r', (.8 + rnd() * 1.2).toFixed(1)); g.setAttribute('fill', 'rgba(255,255,255,.8)'); gS.appendChild(g); pieces.push({ el: g, cx: +g.getAttribute('cx'), cy: +g.getAttribute('cy'), ux: Math.cos(aa), uy: Math.sin(aa), dist: rr, glint: 1, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 }); }
+  (function () { var hl = document.createElementNS(NS, 'path'), a0 = 3.5, a1 = 4.5, rr = R - 9;
+    hl.setAttribute('d', 'M' + (CX + Math.cos(a0) * rr).toFixed(1) + ' ' + (CY + Math.sin(a0) * rr).toFixed(1) + 'A' + rr + ' ' + rr + ' 0 0 1 ' + (CX + Math.cos(a1) * rr).toFixed(1) + ' ' + (CY + Math.sin(a1) * rr).toFixed(1));
+    hl.setAttribute('fill', 'none'); hl.setAttribute('stroke', 'rgba(255,255,255,.75)'); hl.setAttribute('stroke-width', '3.5'); hl.setAttribute('stroke-linecap', 'round'); gS.appendChild(hl);
+    var mx = CX + Math.cos(4) * rr, my = CY + Math.sin(4) * rr; pieces.push({ el: hl, cx: mx, cy: my, ux: Math.cos(4), uy: Math.sin(4), dist: rr, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 }); })();
+  var crackEls = cracks.map(function (c) {
+    var el = document.createElementNS(NS, 'polyline'); el.setAttribute('points', c.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
+    var len = 0; for (var i = 1; i < c.length; i++) len += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+    el.setAttribute('stroke-width', '1.4'); el.setAttribute('stroke-dasharray', len.toFixed(1)); el.setAttribute('stroke-dashoffset', len.toFixed(1)); el.len = len; gC.appendChild(el); return el;
+  });
+
+  function spring(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var SPOP = spring(.42, .5), SNUM = spring(.4, .8), SFORM = spring(.34, .72);
+  var mode = 'frozen', T = 0, DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true, idleT = 0, userUntil = 0;
+  var heat = 0, vheat = 0, theat = 0, fs = 1, vfs = 0, tfs = 1, num = 0, vnum = 0, tnum = 0, crack = 0, shake = 0;
+
+  function thaw() {
+    mode = 'crack'; T = 0;
+    svg.setAttribute('aria-label', 'Streak restored. Tap to freeze it again'); hint.textContent = 'tap to freeze again';
+    if (RM) { shatter(); pieces.forEach(function (p) { p.o = 0; }); crack = 0; mode = 'open'; heat = theat = 1; num = tnum = 1; fs = tfs = 1; }
+  }
+  function shatter() {
+    mode = 'fly'; T = 0; theat = 1; root.classList.add('iss-hot'); lbl.textContent = 'day streak'; tnum = 1; fs = .8; vfs = 0; tfs = 1; // the flame starts small and pops to full size
+    pieces.forEach(function (p) {
+      var sp = (260 + rnd() * 200) * (.6 + .6 * Math.min(1, p.dist / R));
+      p.vx = p.ux * sp + (rnd() - .5) * 60; p.vy = p.uy * sp - 140 - rnd() * 80; p.va = (rnd() - .5) * 14; p.x = p.y = p.a = 0; p.o = 1;
+    });
+  }
+  function freeze() {
+    mode = 'form'; T = 0; theat = 0; tnum = 0; tfs = 1; root.classList.remove('iss-hot');
+    svg.setAttribute('aria-label', 'Frozen streak. Tap to thaw it'); lbl.textContent = 'streak frozen'; hint.textContent = 'tap the ice';
+    // ice grows back from the rim inward: outer pieces arrive first
+    pieces.forEach(function (p) { p.x = p.y = p.a = 0; p.vx = p.vy = p.va = 0; p.o = 0; p.s = 1.35; p.vs = 0; p.at = (1 - Math.min(1, p.dist / R)) * .14; });
+    if (RM) { pieces.forEach(function (p) { p.o = 1; p.s = 1; }); heat = 0; num = 0; mode = 'frozen'; }
+  }
+  function step(dt) {
+    T += dt;
+    if (mode === 'crack') {
+      // anticipation: the cracks run out from the origin while the shell trembles, then it bursts
+      crack = Math.min(1, T / .2); shake = T < .26 ? Math.sin(T * 90) * 1.6 * (T / .26) : 0;
+      if (T > .27) { shake = 0; shatter(); }
+    }
+    if (mode === 'fly') {
+      pieces.forEach(function (p) {
+        p.vy += 1700 * dt; var dr = Math.exp(-.7 * dt); p.vx *= dr; p.va *= dr;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; p.o = Math.max(0, 1 - Math.max(0, T - .14) / .34);
+      });
+      if (T > .5) { mode = 'open'; crack = 0; }
+    }
+    if (mode === 'form') {
+      var busy = false;
+      pieces.forEach(function (p) {
+        if (T < p.at) { busy = true; return; }
+        p.vs += (-SFORM.k * (p.s - 1) - SFORM.c * p.vs) * dt; p.s += p.vs * dt; p.o = Math.min(1, p.o + dt / .16);
+        if (Math.abs(p.s - 1) > .002 || Math.abs(p.vs) > .02 || p.o < 1) busy = true;
+      });
+      if (!busy && T > .2) { mode = 'frozen'; pieces.forEach(function (p) { p.s = 1; p.vs = 0; }); }
+    }
+    vheat += (-SNUM.k * (heat - theat) - SNUM.c * vheat) * dt; heat += vheat * dt;
+    vfs += (-SPOP.k * (fs - tfs) - SPOP.c * vfs) * dt; fs += vfs * dt;
+    vnum += (-SNUM.k * (num - tnum) - SNUM.c * vnum) * dt; num += vnum * dt;
+  }
+  function L(a, b, k) { return a + (b - a) * k; }
+  function render() {
+    var h = Math.max(0, Math.min(1, heat));
+    // flame: pale blue when frozen, gradient orange when hot; it pops with an overshoot as the shell breaks
+    var sc = 1.08 * fs * L(.94, 1, h);
+    flame.setAttribute('transform', 'translate(' + (CX + shake).toFixed(2) + ' ' + (CY + 4).toFixed(2) + ') scale(' + sc.toFixed(4) + ') translate(-32 -42)');
+    fh.setAttribute('opacity', h.toFixed(3)); fc.setAttribute('opacity', (1 - h * .9).toFixed(3));
+    fi.setAttribute('fill', h > .5 ? '#fff1a8' : '#d6ecff'); fi.setAttribute('opacity', L(.75, 1, h).toFixed(3));
+    glowC.setAttribute('opacity', (h * .9).toFixed(3));
+    pieces.forEach(function (p) {
+      p.el.setAttribute('transform', 'translate(' + (p.x + shake).toFixed(2) + ' ' + p.y.toFixed(2) + ') rotate(' + (p.a * 57.2958).toFixed(2) + ' ' + p.cx.toFixed(1) + ' ' + p.cy.toFixed(1) + ')' + (p.s !== 1 ? ' translate(' + p.cx.toFixed(1) + ' ' + p.cy.toFixed(1) + ') scale(' + p.s.toFixed(4) + ') translate(' + (-p.cx).toFixed(1) + ' ' + (-p.cy).toFixed(1) + ')' : ''));
+      p.el.setAttribute('opacity', p.poly && mode === 'frozen' ? '0' : p.o.toFixed(3)); // intact ice is one clean shape, no seams
+    });
+    whole.setAttribute('opacity', mode === 'frozen' ? '1' : '0'); whole.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)');
+    var showRing = mode === 'frozen' || mode === 'crack' || mode === 'form';
+    var ro = mode === 'form' ? Math.min(1, T / .3) : showRing ? 1 : 0;
+    ring.setAttribute('opacity', ro.toFixed(3)); ring.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)');
+    crackEls.forEach(function (el, i) { var c = Math.max(0, Math.min(1, crack * 1.4 - i * .04)); el.setAttribute('stroke-dashoffset', (el.len * (1 - c)).toFixed(1)); el.setAttribute('opacity', c <= 0 ? '0' : mode === 'fly' ? Math.max(0, 1 - T / .08).toFixed(3) : '0.9'); el.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)'); });
+    // the count rolls up: old number slides out the top, new one comes in from below
+    oldN.style.transform = 'translateY(' + (-36 * num).toFixed(2) + 'px)'; oldN.style.opacity = (1 - Math.max(0, Math.min(1, num))).toFixed(3);
+    newN.style.transform = 'translateY(' + (36 * (1 - num)).toFixed(2) + 'px)'; newN.style.opacity = Math.max(0, Math.min(1, num)).toFixed(3);
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    var busy = mode === 'crack' || mode === 'fly' || mode === 'form' || Math.abs(heat - theat) > .001 || Math.abs(vheat) > .01 || Math.abs(fs - tfs) > .001 || Math.abs(vfs) > .01 || Math.abs(num - tnum) > .001 || Math.abs(vnum) > .01;
+    if (busy) raf = requestAnimationFrame(frame); else { heat = theat; fs = tfs; num = tnum; render(); schedule(); }
+  }
+  function toggle() {
+    if (mode === 'frozen') thaw(); else if (mode === 'open') freeze(); else return;
+    Tm.clear(idleT); render(); kick();
+  }
+  function user() { userUntil = performance.now() + 5000; toggle(); }
+  x.on(svg, 'click', user);
+  x.on(svg, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); } });
+  function schedule() {
+    Tm.clear(idleT); if (!vis) return;
+    idleT = Tm.set(function () { if (!vis) return; if (performance.now() < userUntil) { schedule(); return; } toggle(); }, Math.max(mode === 'open' ? 2200 : 2400, userUntil - performance.now()));
+  }
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260); stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  fit(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (!on) { Tm.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else kick();
+  });
+  x.offs.push(function () { vis = false; Tm.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['ice-shell-shatter-reveal'] = [
+  '<!-- the active icon sits under an ice disc; the disc is one clean circle while it is whole -->',
+  '<svg viewBox="0 0 360 260"><g class="flame">...</g>',
+  '  <circle class="whole" cx="180" cy="88" r="60" fill="url(#ice)"/><g class="shards"></g><g class="cracks"></g></svg>',
+  '',
+  '// cut the disc into shards: rays from a point a little off centre, an inner ring, outer pieces end on the rim',
+  'const O = [189, 82], N = 9, shards = [];',
+  'for (let k = 0; k < N; k++) {',
+  '  const a0 = angle[k], a1 = angle[(k + 1) % N];',
+  '  shards.push([O, inner(k), inner(k + 1)]);                         // inner triangle',
+  '  shards.push([inner(k), ...arcOnRim(a0, a1, 4), inner(k + 1)]);   // outer piece',
+  '}',
+  '// 1. crack: the crack lines draw in (stroke-dashoffset) for .2 s while the shell trembles',
+  '// 2. burst: whole hides, every shard flies out from the crack origin with gravity, spin and a fade',
+  'shards.forEach(p => {',
+  '  const speed = (260 + Math.random() * 200) * (.6 + .6 * p.dist / 60);',
+  '  p.vx = p.ux * speed; p.vy = p.uy * speed - 160; p.va = (Math.random() - .5) * 14;',
+  '});',
+  'function step(dt) {',
+  '  shards.forEach(p => {',
+  '    p.vy += 1700 * dt;                                // gravity',
+  '    p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt;',
+  '    p.el.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${p.a * 57.3} ${p.cx} ${p.cy})`);',
+  '    p.el.setAttribute("opacity", Math.max(0, 1 - (t - .14) / .34));',
+  '  });',
+  '}',
+  '// 3. the icon swaps from pale blue to its hot gradient and pops from .8 on a bouncy spring (response .42, damping .5);',
+  '//    the old count slides up and the new one comes in from below'
+].join('\n');
+
+/* ---------- wrong-way swipe hint ---------- */
+demos['wrong-way-swipe-hint'] = function (st, x) {
+  var CARD = '<div class="wws-card"><div class="wws-art"><i></i></div><b></b><small>How-to card</small><div class="wws-tint"></div></div>';
+  st.innerHTML = '<div class="wws"><div class="wws-stage">' +
+    '<div class="wws-cap"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe left to skip</div>' +
+    '<div class="wws-stack" tabindex="0" role="button" aria-label="Card. Arrow left skips it, arrow right shows the hint">' + CARD + CARD + '</div>' +
+    '<div class="wws-warn" role="status" aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Other way</strong><span>Swipe left to skip</span></div></div>' +
+    '<div class="wws-hint">drag the card left, or try right</div><div class="wws-finger" aria-hidden="true"></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.wws-stage', root), T = iosLater();
+  var hintEl = $('.wws-hint', root), stack = $('.wws-stack', root), warn = $('.wws-warn', root), finger = $('.wws-finger', root);
+  var els = [].slice.call(root.querySelectorAll('.wws-card'));
+  var ITEMS = [
+    ['Sunrise hike', 'linear-gradient(160deg,#ff9a62,#e3507a 55%,#5a2d82)'],
+    ['Ocean swim', 'linear-gradient(160deg,#5ee0ff,#2f7fe6 55%,#1b2f7a)'],
+    ['Pottery class', 'linear-gradient(160deg,#ffd27a,#d38a4a 55%,#6b3b2a)'],
+    ['Night market', 'linear-gradient(160deg,#c48bff,#6b4fe0 55%,#20195a)'],
+    ['Forest bathing', 'linear-gradient(160deg,#a6f08a,#2fa66b 55%,#123f37)']
+  ];
+  var deck = 0;
+  function fillCard(el, i) { var it = ITEMS[i % ITEMS.length]; el.querySelector('b').textContent = it[0]; el.querySelector('.wws-art').style.background = it[1]; }
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile; pointer moves are divided by the scale k */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+
+  // springs: response (s) and damping ratio, fixed step
+  function Sp(resp, zeta, v0) { return { k: 0, c: 0, x: v0, v: 0, t: v0, set: function (r, z) { this.k = Math.pow(2 * Math.PI / r, 2); this.c = 4 * Math.PI * z / r; return this; } }.set(resp, zeta); }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var fi = 0;                                     // index of the front card element
+  var X = Sp(.42, .72, 0), Y = Sp(.42, .72, 0);   // front card offset; the return spring has a small overshoot
+  var fsc = Sp(.35, .8, 1);                       // front card scale (grows from the back position)
+  var bk = Sp(.3, .85, 0);                        // back card: 0 resting behind, 1 ready to be front
+  var nb = Sp(.38, .9, 1);                        // new back card fading in
+  var hs = Sp(.45, .58, 0);                       // red hint card: springs in with overshoot
+  var mode = 'rest', flingV = [0, 0], rotSign = 1, hideT = 0, drag = null;
+
+  function rubber(d, dim) { return (1 - 1 / (d * .55 / dim + 1)) * dim; }   // iOS rubber band
+  function showHint() { T.clear(hideT); hs.set(.45, .58); hs.t = 1; kick(); hideT = T.set(hideHint, 2200); }
+  function hideHint() { T.clear(hideT); hs.set(.32, 1); hs.t = 0; kick(); }
+  x.on(warn, 'click', hideHint);
+
+  function render() {
+    var f = els[fi], b = els[1 - fi];
+    var rot = RM ? 0 : Math.max(-22, Math.min(22, X.x * .085 * rotSign));
+    f.style.zIndex = 2; b.style.zIndex = 1;
+    f.style.transform = 'translate3d(' + X.x.toFixed(2) + 'px,' + Y.x.toFixed(2) + 'px,0) rotate(' + rot.toFixed(3) + 'deg) scale(' + fsc.x.toFixed(4) + ')';
+    f.style.opacity = 1;
+    f.querySelector('.wws-tint').style.opacity = Math.max(0, Math.min(1, X.x / 34)).toFixed(3);
+    var p = Math.max(0, Math.min(1, bk.x));
+    b.style.transform = 'translate3d(0,' + (12 * (1 - p)).toFixed(2) + 'px,0) scale(' + (.92 + .08 * p).toFixed(4) + ')';
+    b.style.opacity = Math.max(0, Math.min(1, nb.x)).toFixed(3);
+    b.querySelector('.wws-tint').style.opacity = 0;
+    var h = hs.x;
+    warn.style.transform = 'translate3d(' + ((1 - h) * 200).toFixed(2) + 'px,0,0) rotate(' + ((1 - h) * 9).toFixed(3) + 'deg)';
+    hintEl.style.opacity = Math.max(0, 1 - h * 1.4).toFixed(3);
+    warn.style.visibility = h < .002 && hs.t === 0 ? 'hidden' : 'visible';
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    if (mode === 'fling') {
+      X.x += flingV[0] * dt; Y.x += flingV[1] * dt; flingV[1] += 300 * dt;   // carries on at release speed, drops a little
+      if (X.x < -400) swap();
+    } else if (mode === 'spring') { sstep(X, dt); sstep(Y, dt); if (still(X, .05) && still(Y, .05)) { X.x = Y.x = 0; X.v = Y.v = 0; mode = 'rest'; } }
+    if (mode !== 'drag') bk.t = mode === 'fling' ? 1 : 0;
+    sstep(bk, dt); sstep(fsc, dt); sstep(nb, dt); sstep(hs, dt);
+  }
+  function busy() { return mode !== 'rest' || !still(bk, .001) || !still(fsc, .001) || !still(nb, .001) || !still(hs, .001); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function swap() {
+    var oldFront = els[fi];
+    fi = 1 - fi;
+    // the back card becomes the front from where it stood, then settles to full size
+    fsc.x = .92 + .08 * Math.max(0, Math.min(1, bk.x)); fsc.v = 0; fsc.t = 1;
+    X.x = Y.x = X.v = Y.v = 0; mode = 'rest';
+    deck++; fillCard(oldFront, deck + 1);
+    bk.x = 0; bk.v = 0; bk.t = 0; nb.x = 0; nb.v = 0; nb.t = 1;
+  }
+
+  // pointer handling with a short velocity window; positions are in scene units
+  var samples = [];
+  function sample(t) { samples.push([t, X.x, Y.x]); while (samples.length > 2 && t - samples[0][0] > 90) samples.shift(); }
+  function vel() {
+    if (samples.length < 2) return [0, 0];
+    var a = samples[0], b = samples[samples.length - 1], dt = (b[0] - a[0]) / 1000;
+    return dt > .004 ? [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt] : [0, 0];
+  }
+  function down(px, py, real, t) {
+    if (mode === 'fling') return false;
+    var r = els[fi].getBoundingClientRect();
+    rotSign = py > r.top + r.height * .62 ? -1 : 1;     // grabbed low, the card turns the other way
+    drag = { real: real, px: px, py: py, x0: X.x, y0: Y.x };
+    mode = 'drag'; X.v = Y.v = 0; samples = []; sample(t);
+    kick(); return true;
+  }
+  function move(px, py, t) {
+    if (!drag) return;
+    var dx = drag.x0 + (px - drag.px) / k, dy = drag.y0 + (py - drag.py) / k;
+    X.x = dx > 0 ? rubber(dx, 120) : dx;       // the wrong way resists
+    Y.x = rubber(Math.abs(dy), 140) * Math.sign(dy) * .6;
+    bk.t = Math.min(1, Math.max(0, -X.x / 150)); bk.x = bk.t;
+    sample(t); kick();
+  }
+  function up(t) {
+    if (!drag) return;
+    sample(t);
+    var v = vel(), dx = X.x; drag = null;
+    if (dx < -80 || (v[0] < -380 && dx < -12)) {
+      mode = 'fling';
+      flingV = [Math.min(-900, v[0]), v[1] * .6]; hideHint();
+    } else {
+      mode = 'spring'; X.t = 0; Y.t = 0; X.v = v[0]; Y.v = v[1];
+      if (dx > 14 || v[0] > 300) showHint();
+    }
+    if (RM && mode === 'fling') swap();
+    kick();
+  }
+
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(stack, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto();
+    if (!down(e.clientX, e.clientY, true, e.timeStamp || performance.now())) return;
+    try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  x.on(stack, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX, e.clientY, e.timeStamp || performance.now()); });
+  function rel(e) { if (drag && drag.real) { up(e.timeStamp || performance.now()); idleUntil = Date.now() + 5000; arm(5500); } }
+  x.on(stack, 'pointerup', rel); x.on(stack, 'pointercancel', rel); x.on(stack, 'lostpointercapture', rel);
+  x.on(stack, 'keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; arm(5500);
+    if (mode === 'fling') return;
+    if (e.key === 'ArrowLeft') { mode = 'fling'; flingV = [-1100, -40]; hideHint(); if (RM) swap(); }
+    else { mode = 'spring'; X.t = 0; X.v = 900; showHint(); }
+    kick();
+  });
+
+  // auto-demo: first the wrong way (hint), then the right way (flick); a ghost finger shows the drag
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function gesture(dx, dy, ms, done) {
+    var rr = stage.getBoundingClientRect(), sr = stack.getBoundingClientRect();
+    var x0 = sr.left + sr.width / 2, y0 = sr.top + sr.height * .42;      // client px
+    function put(cx, cy) { finger.style.left = ((cx - rr.left) / k) + 'px'; finger.style.top = ((cy - rr.top) / k) + 'px'; }
+    put(x0, y0); finger.classList.add('wws-on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      if (!down(x0, y0, false, performance.now())) { finger.classList.remove('wws-on'); done(); return; }
+      var t0 = performance.now();
+      (function go() {
+        if (!auto) return;
+        var now = performance.now(), p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+        if (dx < 0) e = p * p;   // a flick speeds up into the release
+        var cx = x0 + dx * k * e, cy = y0 + dy * k * e;
+        put(cx, cy); move(cx, cy, now);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else { up(performance.now()); finger.classList.remove('wws-on'); auto.t = T.set(done, 300); }
+      })();
+    }, 260);
+  }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || mode === 'fling') { arm(Math.max(400, left)); return; }
+    auto = {};
+    gesture(84, -6, 420, function () {
+      if (!auto) return;
+      auto.t = T.set(function () {
+        if (!auto) return;
+        gesture(-120, 14, 230, function () { auto = null; arm(2600); });
+      }, 1300);
+    });
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(performance.now()); }
+    finger.classList.remove('wws-on'); T.clear(autoT); autoT = 0;
+  }
+
+  fillCard(els[0], 0); fillCard(els[1], 1);
+  fit(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fit(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(1200); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['wrong-way-swipe-hint'] = [
+  '.stack { touch-action: pan-y; }        /* a vertical swipe still scrolls the page */',
+  '.warn { position: absolute; right: 10px; transform: translateX(240px); }   /* the red hint card waits off the edge */',
+  '',
+  'const rubber = (d, dim) => (1 - 1 / (d * .55 / dim + 1)) * dim;   // iOS rubber band',
+  'stack.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const dx = e.clientX - drag.x;',
+  '  card.x = dx > 0 ? rubber(dx, 120) : dx;             // the wrong way resists, the right way follows 1:1',
+  '  card.tint = Math.min(1, card.x / 34);              // the card edge turns red as you pull the wrong way',
+  '  render();',
+  '});',
+  'stack.addEventListener("pointerup", () => {',
+  '  const v = velocity();                              // px/s over the last 90 ms',
+  '  if (card.x < -80 || (v < -380 && card.x < -12)) {',
+  '    fling(Math.min(-900, v));                        // right way: keeps going at release speed, then the next card',
+  '  } else {',
+  '    springTo(0, { response: .42, damping: .72, velocity: v });   // back home with a small overshoot',
+  '    if (card.x > 14 || v > 300) {',
+  '      hint.spring = { response: .45, damping: .58 }; hint.target = 1;   // red card springs in from the edge',
+  '      setTimeout(() => hint.target = 0, 2200);',
+  '    }',
+  '  }',
+  '});',
+  '// render: warn.style.transform = `translateX(${(1 - hint.x) * 200}px) rotate(${(1 - hint.x) * 9}deg)`'
+].join('\n');
+
+/* ---------- coachmark ring hop ---------- */
+demos['coachmark-ring-hop'] = function (st, x) {
+  st.innerHTML = '<div class="crh"><div class="crh-stage">' +
+    '<div class="crh-head"><span class="crh-ttl">Perks</span><span class="crh-bal">1,240 pts</span></div>' +
+    '<div class="crh-row">' +
+    '<button type="button" class="crh-ic" aria-label="Earn"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>Earn</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="Spend"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 10.5a2 2 0 0 1-2 1.5H8.4a2 2 0 0 1-2-1.5zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spend</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Boost</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="History"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v3.5h3.5"/></svg><span>History</span></button>' +
+    '</div><div class="crh-ring" aria-hidden="true"><i></i></div>' +
+    '<div class="crh-bubble"><div class="crh-arrow"></div><div class="crh-cap" aria-live="polite"></div></div>' +
+    '<div class="crh-hint">tap Next, Back or any icon</div>' +
+    '<div class="crh-foot"><div class="crh-dots"><i></i><i></i><i></i><i></i></div><div class="crh-btns"><button type="button" class="crh-back">Back</button><button type="button" class="crh-next">Next</button></div></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.crh-stage', root), T = iosLater();
+  var ring = $('.crh-ring', root), bubble = $('.crh-bubble', root), arrow = $('.crh-arrow', root), cap = $('.crh-cap', root), back = $('.crh-back', root), next = $('.crh-next', root);
+  var icons = [].slice.call(root.querySelectorAll('.crh-ic')), dots = [].slice.call(root.querySelectorAll('.crh-dots i'));
+  var STEPS = [
+    ['Earn points', 'Every card payment earns points.'],
+    ['Spend them', 'Trade points for flights, stays and more.'],
+    ['Boost your rate', 'Round up spare change for 2x points.'],
+    ['See your history', 'Every point you earned, in one list.']
+  ];
+  var step = -1, hopT = 0, curCap = null;
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile; rects are read back in scene units */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  function centreX(i, rel) { var sv = icons[i].querySelector('svg').getBoundingClientRect(); return (sv.left + sv.width / 2 - rel.left) / k; }
+  function aim(i) { var br = bubble.getBoundingClientRect(); arrow.style.left = Math.max(18, Math.min(br.width / k - 18, centreX(i, br))) + 'px'; }
+  function place(i) {
+    var rr = stage.getBoundingClientRect(), sv = icons[i].querySelector('svg').getBoundingClientRect();
+    ring.style.left = centreX(i, rr) + 'px'; ring.style.top = ((sv.top + sv.height / 2 - rr.top) / k) + 'px';
+    aim(i);
+  }
+  function caption(i) {
+    [].slice.call(cap.children).forEach(function (c) { if (c !== curCap) c.remove(); });
+    var n = document.createElement('div');
+    n.innerHTML = '<b></b><small></small>';
+    n.firstChild.textContent = STEPS[i][0]; n.lastChild.textContent = STEPS[i][1];
+    if (curCap) n.className = 'crh-pre';
+    cap.appendChild(n);
+    if (curCap) { var o = curCap; o.className = 'crh-out'; T.set(function () { o.remove(); }, 200); void n.offsetWidth; n.className = ''; }
+    curCap = n;
+  }
+  function go(i) {
+    if (i === step) return;
+    var first = step < 0;
+    step = i;
+    icons.forEach(function (c, j) { c.classList.toggle('crh-cur', j === i); });
+    dots.forEach(function (d, j) { d.classList.toggle('crh-on', j === i); });
+    back.disabled = i === 0;
+    next.textContent = i === STEPS.length - 1 ? 'Got it' : 'Next';
+    bubble.classList.remove('crh-off');
+    caption(i);
+    T.clear(hopT);
+    if (first || RM || !ring.classList.contains('crh-on')) { place(i); ring.classList.remove('crh-on'); void ring.offsetWidth; ring.classList.add('crh-on'); return; }
+    // fade out where it is, jump while invisible, then pop in on the new target with overshoot
+    ring.classList.remove('crh-on');
+    hopT = T.set(function () { place(step); void ring.offsetWidth; ring.classList.add('crh-on'); }, 150);
+    aim(i);
+  }
+  function finish() {
+    T.clear(hopT); ring.classList.remove('crh-on'); bubble.classList.add('crh-off');
+    icons.forEach(function (c) { c.classList.remove('crh-cur'); });
+    dots.forEach(function (d) { d.classList.remove('crh-on'); });
+    next.textContent = 'Replay'; back.disabled = false; step = STEPS.length;
+  }
+  function advance() { if (step >= STEPS.length) { step = -1; go(0); } else if (step === STEPS.length - 1) finish(); else go(step + 1); }
+  function retreat() { if (step >= STEPS.length) { step = -1; go(STEPS.length - 1); } else if (step > 0) go(step - 1); }
+
+  var idleUntil = 0, autoT = 0, vis = true;
+  function user() { idleUntil = Date.now() + 6000; arm(6000); }
+  x.on(next, 'click', function () { user(); advance(); });
+  x.on(back, 'click', function () { user(); retreat(); });
+  icons.forEach(function (c, j) { x.on(c, 'click', function () { user(); if (step >= STEPS.length) step = -1; go(j); }); });
+
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    advance();
+    arm(step >= STEPS.length ? 1600 : 2600);
+  }
+
+  fit(); go(0);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fit(); if (step >= 0 && step < STEPS.length) place(step); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on; root.classList.toggle('crh-paused', !on);
+    if (on) { if (step >= 0 && step < STEPS.length) place(step); if (!autoT) arm(2600); }
+    else { T.clear(autoT); autoT = 0; }
+  });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['coachmark-ring-hop'] = [
+  '.ring { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;',
+  '  border: 2px solid #8b7bff; box-shadow: 0 0 14px #8b7bff8c; pointer-events: none;',
+  '  opacity: 0; transform: scale(.7); transition: opacity .14s, transform .14s cubic-bezier(.4,0,1,1); }',
+  '.ring.on { opacity: 1; transform: scale(1); transition: opacity .2s ease-out, transform .38s cubic-bezier(.34,1.56,.64,1); }',
+  '.ring i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #8b7bff; opacity: 0; }',
+  '.ring.on i { animation: pulse 1.4s cubic-bezier(.2,.6,.35,1) .3s infinite; }   /* the border pulses outward */',
+  '@keyframes pulse { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(1.55); opacity: 0; } }',
+  '/* captions crossfade: the old one lifts out, the new one rises in */',
+  '.cap > div { grid-area: 1 / 1; transition: opacity .22s .06s, transform .3s cubic-bezier(.2,.8,.2,1) .06s; }',
+  '.cap > div.pre { opacity: 0; transform: translateY(6px); transition: none; }',
+  '.cap > div.out { opacity: 0; transform: translateY(-6px); transition: opacity .12s, transform .14s; }',
+  '',
+  '// hop: fade out where it is, move while invisible, pop in on the next target',
+  'function go(i) {',
+  '  ring.classList.remove("on");',
+  '  setTimeout(() => {',
+  '    const r = targets[i].getBoundingClientRect(), o = root.getBoundingClientRect();',
+  '    ring.style.left = r.left + r.width / 2 - o.left + "px";',
+  '    ring.style.top = r.top + r.height / 2 - o.top + "px";',
+  '    void ring.offsetWidth;                  // restart the pop and the pulse',
+  '    ring.classList.add("on");',
+  '  }, 150);',
+  '  crossfadeCaption(STEPS[i]);',
+  '}'
+].join('\n');
+
+/* ---------- reward burst pop ---------- */
+demos['reward-burst-pop'] = function (st, x) {
+  var BOLT = '<span class="rbp-bolt"><i></i></span>';
+  st.innerHTML = '<div class="rbp"><div class="rbp-stage">' +
+    '<div class="rbp-bar"><span class="rbp-title">Today</span><button class="rbp-hud" type="button" aria-label="Energy 24. Tap to reset."><span class="rbp-bolt rbp-hico" aria-hidden="true"><i></i></span><span class="rbp-num" aria-hidden="true"><b>24</b></span></button></div>' +
+    '<div class="rbp-card"><div class="rbp-ring" aria-hidden="true">' + BOLT + '</div><div class="rbp-txt"><strong>Daily goal met</strong><span>5 of 5 lessons done</span></div>' +
+    '<button class="rbp-claim" type="button"><span class="rbp-cl">Claim +5</span><span class="rbp-done">Claimed</span></button></div>' +
+    '<div class="rbp-hint">Tap Claim. Tap the counter to reset</div>' +
+    '<div class="rbp-dim" aria-hidden="true"></div><div class="rbp-fx" aria-hidden="true"><div class="rbp-rays"></div><div class="rbp-big">' + BOLT + '</div><div class="rbp-plus">+5 energy</div></div>' +
+    '<div class="rbp-ghost" aria-hidden="true"></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.rbp-stage', root), T = iosLater();
+  var hud = $('.rbp-hud', root), hico = $('.rbp-hico', root), num = $('.rbp-num', root);
+  var claimBtn = $('.rbp-claim', root), big = $('.rbp-big', root), rays = $('.rbp-rays', root), plus = $('.rbp-plus', root);
+  var dim = $('.rbp-dim', root), ghost = $('.rbp-ghost', root);
+  var BASE = 24, count = BASE, claimed = false, busy = false, lastUser = -1e9;
+  var raf = 0, last = 0, acc = 0, STEP = 1 / 240, vis = true, inF = false;
+  var phase = 'idle', phaseT = 0, bigPos = { x: 180, y: 118 }, popX = 0, SZ = 88;
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  // Apple spring from (response, damping ratio): k = (2 pi / response)^2, c = 4 pi zeta / response, unit mass
+  function spring(resp, zeta) { var w = 2 * Math.PI / resp; return { k: w * w, c: 2 * zeta * w, x: 0, v: 0, t: 0 }; }
+  var pop = spring(.42, .58), punch = spring(.3, .38), rayS = spring(.5, .85);
+  function sstep(s, dt) { var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; }
+  function settled(s) { return Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-2; }
+  function rel(el) { var r = el.getBoundingClientRect(), o = stage.getBoundingClientRect(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; }
+
+  function setCount(n) {
+    var up = n > count; count = n;
+    hud.setAttribute('aria-label', 'Energy ' + n + '. Tap to reset.');
+    var old = num.lastElementChild, nb = document.createElement('b'); nb.textContent = n; num.appendChild(nb);
+    if (RM) { old.remove(); return; }
+    old.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + (up ? -100 : 100) + '%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards' }).onfinish = function () { old.remove(); };
+    nb.animate([{ transform: 'translateY(' + (up ? 100 : -100) + '%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.3, .7, .2, 1)' });
+  }
+
+  // the whole effect is the oversized pop: rays open, the icon springs in past full size and settles,
+  // holds a beat with its label, then shrinks away in place. The counter only updates; nothing flies to it.
+  function claim() {
+    if (claimed || busy) return;
+    claimed = true; busy = true; root.classList.add('rbp-claimed');
+    if (RM) { setCount(count + 5); busy = false; return; }
+    pop = spring(.42, .58); pop.t = 1; rayS.x = 0; rayS.v = 0; rayS.t = 1;
+    big.style.opacity = 1; phase = 'pop'; phaseT = 0;
+    // a ring of sparks leaves the icon as it lands past full size
+    T.set(function () {
+      if (phase !== 'pop') return;
+      for (var j = 0; j < 12; j++) {
+        var sp = document.createElement('span'); sp.className = 'rbp-spark';
+        sp.style.left = bigPos.x + 'px'; sp.style.top = bigPos.y + 'px'; stage.appendChild(sp);
+        var an = j / 12 * Math.PI * 2 + Math.random() * .3, d = 54 + Math.random() * 26;
+        sp.animate([{ transform: 'translate(0,0) scale(1.4)', opacity: 1 }, { transform: 'translate(' + (Math.cos(an) * d).toFixed(1) + 'px,' + (Math.sin(an) * d).toFixed(1) + 'px) scale(.2)', opacity: 0 }], { duration: 520 + Math.random() * 160, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = function () { this.effect.target.remove(); };
+      }
+    }, 120);
+    wake();
+  }
+  function dismiss() {
+    if (phase !== 'pop') return;
+    // a small swell first (anticipation), then a critically damped shrink, quicker than the entrance
+    phase = 'out'; pop = spring(.3, 1); pop.x = popX; pop.v = 1.6; pop.t = 0; rayS.t = 0;
+    wake();
+  }
+  function reset() {
+    if (busy || !claimed) { if (!busy) { punch.v -= 3; wake(); } return; }
+    claimed = false; root.classList.remove('rbp-claimed');
+    if (RM) { setCount(BASE); return; }
+    punch.v -= 4; wake();
+    // count back down one at a time so the change is readable both ways
+    var n = count - BASE, i = 0;
+    (function tick() { if (claimed || count <= BASE) return; setCount(count - 1); i++; if (i < n) T.set(tick, 70); })();
+  }
+
+  function frame(t) {
+    raf = 0; if (!vis) return; inF = true;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) { sstep(pop, STEP); sstep(punch, STEP); sstep(rayS, STEP); acc -= STEP; }
+    if (phase === 'pop' || phase === 'out') {
+      phaseT += dt;
+      var sc = Math.max(0, pop.x); popX = pop.x;
+      big.style.transform = 'translate(' + (bigPos.x - SZ / 2) + 'px,' + (bigPos.y - SZ / 2) + 'px) scale(' + sc.toFixed(4) + ') rotate(' + ((1 - Math.min(1, sc)) * -24).toFixed(2) + 'deg)';
+      var la = phase === 'pop' ? Math.min(1, Math.max(0, (phaseT - .18) / .2)) : Math.min(1, Math.max(0, sc));
+      plus.style.opacity = la.toFixed(3);
+      plus.style.transform = 'translate(' + bigPos.x + 'px,' + (bigPos.y + SZ / 2 + 8 + (1 - la) * 6).toFixed(2) + 'px)';
+      if (phase === 'pop' && phaseT > 1.25) dismiss();
+      if (phase === 'out' && pop.x < .01 && Math.abs(pop.v) < .05) {
+        big.style.opacity = 0; plus.style.opacity = 0; phase = 'idle'; busy = false;
+        setCount(count + 5); punch.v += 4;
+      }
+    }
+    var r = Math.max(0, Math.min(1, rayS.x));
+    rays.style.opacity = r; dim.style.opacity = (.86 * r).toFixed(3);
+    rays.style.transform = 'translate(' + (bigPos.x - 180) + 'px,' + (bigPos.y - 130) + 'px) scale(' + (.4 + .6 * Math.max(0, rayS.x)) + ') rotate(' + (t / 40 % 360) + 'deg)';
+    hud.style.transform = 'scale(' + (1 + punch.x * .07) + ')';
+    hico.style.transform = 'scale(' + (1 + punch.x * .16) + ') rotate(' + punch.x * -6 + 'deg)';
+    inF = false;
+    if (phase !== 'idle' || !settled(pop) || !settled(punch) || !settled(rayS)) raf = requestAnimationFrame(frame);
+    else { last = 0; acc = 0; }
+  }
+  function wake() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  x.on(claimBtn, 'click', function (e) { if (e.isTrusted) lastUser = performance.now(); if (phase === 'pop') { dismiss(); return; } claim(); });
+  x.on(root, 'click', function (e) { if (phase === 'pop' && phaseT > .25 && !claimBtn.contains(e.target)) dismiss(); });
+  x.on(hud, 'click', function (e) { if (e.isTrusted) lastUser = performance.now(); reset(); });
+
+  // auto-demo: a ghost finger taps Claim, then the counter, in a loop while idle
+  function tap(el, fn) {
+    var r = rel(el), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    ghost.style.transition = 'none'; ghost.style.transform = 'translate(' + (cx + 24) + 'px,' + (cy + 36) + 'px)'; void ghost.offsetWidth;
+    ghost.style.transition = 'opacity .25s ease, scale .12s ease, transform .42s cubic-bezier(.3, .8, .3, 1)';
+    ghost.style.opacity = 1; ghost.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    T.set(function () { ghost.classList.add('rbp-down'); el.classList.add('rbp-press'); }, 460);
+    T.set(function () { ghost.classList.remove('rbp-down'); el.classList.remove('rbp-press'); fn(); }, 570);
+    T.set(function () { ghost.style.opacity = 0; }, 950);
+  }
+  if (!RM) x.timer(function () {
+    if (!vis || document.hidden || busy || performance.now() - lastUser < 6000) return;
+    if (claimed) tap(hud, reset); else tap(claimBtn, claim);
+  }, 3200);
+
+  fit();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) { vis = on; if (on) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['reward-burst-pop'] = [
+  '.rays { position: absolute; width: 300px; height: 300px; border-radius: 50%;',
+  '  background: repeating-conic-gradient(#ffd25722 0 10deg, transparent 10deg 30deg);',
+  '  mask: radial-gradient(circle, #000 20%, transparent 68%); }',
+  '.big { position: absolute; width: 88px; height: 88px; }   /* far bigger than the 18 px icon in the counter */',
+  '',
+  'const spring = (resp, damp) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * damp / resp, x: 0, v: 0, t: 0 });',
+  'function claim() {',
+  '  pop = spring(.42, .58); pop.t = 1;          // low damping: the icon overshoots past full size',
+  '  rays.t = 1;                                 // ray disc and dim layer fade in (response .5, damping .85)',
+  '  setTimeout(sparkRing, 120);                 // 12 sparks fly out as it lands',
+  '  setTimeout(dismiss, 1250);                  // hold a beat with the +5 label',
+  '}',
+  'function dismiss() {',
+  '  pop = spring(.3, 1); pop.x = 1; pop.v = 1.6; pop.t = 0;   // a small swell, then a critically damped shrink',
+  '  rays.t = 0;',
+  '}',
+  'function frame(t) {',
+  '  step(pop); step(rays);',
+  '  big.style.transform = `scale(${Math.max(0, pop.x)}) rotate(${(1 - Math.min(1, pop.x)) * -24}deg)`;',
+  '  raysEl.style.transform = `scale(${.4 + .6 * rays.x}) rotate(${t / 40 % 360}deg)`;  // the rays keep turning',
+  '  dimEl.style.opacity = .86 * rays.x;',
+  '  if (shrinking && pop.x < .01) counter.set(count + 5);   // only then does the counter tick up, with a punch',
+  '  requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
 /* ---------- how it works ----------
    One short paragraph per effect, shown in the inspector under "How it works". Key: the effect's slug (slug(name)).
    Plain text; `backticks` become inline code. An effect without an entry shows no paragraph. */
@@ -26002,6 +27350,13 @@ HOW['tear-to-delete'] = 'Unlike Paper crumple, which squeezes the sheet into a b
 HOW['printing-receipt-reveal'] = 'The receipt sits in a box with `overflow: hidden` just below the printer slot, pushed up by its own height, so it is out of sight. Printing moves it down in 9 short motor pulses of 70 ms with 55 ms pauses, each pulse eased out, while the printer shakes by a random pixel every frame. When it stops, the paper gets a small push on a soft spring (response 0.6 s, damping 0.32), so it swings and settles. The zigzag bottom edge is a CSS mask: a conic gradient repeated every 8 px. A tap on the receipt is a shared element move: a copy starts on the paper\'s exact rectangle and springs (response 0.5 s, damping 0.86) to the middle at a larger scale, while a blurred dim layer fades in and a Share button pops up. Reset pulls the paper back in 5 faster pulses.';
 HOW['story-progress-auto-advance'] = 'Each slide has a segment at the top. One clock adds the frame time while nothing is held, and the current segment\'s fill is `scaleX(elapsed / 3.6 s)`, with all earlier segments full and later ones empty. At the end the next card is added and both cards run Web Animations with a critically damped spring sampled into a CSS `linear()` curve (response 0.42 s): the old card moves 38 % to the left, shrinks to 0.94 and darkens, and the new one comes in from the right with a shadow on its edge. Going back is the mirror, with the returning card under the current one. Pointer down pauses at once and squeezes the frame to 0.975. A release within 260 ms and 10 px counts as a tap, and the left third goes back. A tap during a slide lands the running slide first, so every step completes.';
 HOW['label-expanding-tab-pill'] = 'Unlike Sliding tab indicator, where one highlight slides between tabs, here the selected tab itself grows. Each tab holds its icon and a label wrapper with `width: 0; overflow: hidden`. On select, JS sets the wrapper\'s width to the label\'s measured `scrollWidth`, and a CSS transition on width runs with a spring (response 0.36 s, damping 0.82) sampled into a `linear()` curve, so the pill grows to fit the exact word. The label fades in, slides 6 px and loses a 2 px blur a moment later, while the old label fades out fast. The selected tab gets its own colour as a 16 % `color-mix()` background. The page above slides 40 px in the direction of the tab. The arrow keys move the selection with a roving tabindex.';
+HOW['pill-to-menu-morph'] = 'Unlike Dropdown menu, where a separate list drops under the button, here the pill itself becomes the menu. One container with `overflow: hidden` is both: its width, height and corner radius are read from one spring value p, from 0 (the pill, 34 px high with a 17 px radius) to 1 (the menu card, 196 px wide with a 14 px radius). It opens on a lively spring (response 0.38 s, damping 0.8) and closes on a calm one (0.32 s, 1), stepped at 240 Hz. The pill label is pinned to the top right corner, so it stays put while the card grows around it, and the chevron turns with p. The options start 6 px up, blurred and transparent, and come in one by one with a 38 ms stagger. Picking one lets the check mark land for 170 ms, then the card folds back into the pill and the new label fades up into place. Escape, an outside click and the arrow keys work as in any menu.';
+HOW['quick-action-grid-menu'] = 'Unlike Floating action button, which is the button alone, and Backdrop, which is the dim layer alone, this joins both with a grid of actions that grows from the button. The grid\'s `transform-origin` sits on the centre of the + button, so scaling it from 0.25 makes it grow out of the button. Each tile also starts pulled toward the button by its distance in rows and columns, and that same distance sets its delay (32 ms per step), so the nearest tile arrives first. The open motion is a spring (response 0.42 s, damping 0.74) and the close a critically damped one (0.28 s), both sampled into CSS `linear()` easings. The + is two bars that turn 45 degrees into a cross on a bouncier spring, and a scrim fades in with `backdrop-filter: blur(9px)`. Picking a tile shows a short toast and closes the menu.';
+HOW['spring-needle-gauge'] = 'The gauge is an SVG half circle of 41 ticks, coloured along a ramp from red through orange and yellow to green. One spring value from 0 to 100 drives everything: the needle is rotated by `-90 + value * 1.8` degrees around the hub, every tick up to the value lights in its own colour, and the number shows the rounded value, so they always move together. A new score starts with a quick dip toward 2 on a critically damped spring (response 0.3 s), a small anticipation, then switches to a softer spring (response 0.78 s, damping 0.6) aimed at the score, so the needle swings past it and settles. The spring is stepped at 480 Hz and the loop stops once it is still. The label under the number changes with the score band.';
+HOW['ice-shell-shatter-reveal'] = 'The active icon is drawn first, and a translucent ice disc sits over it. While frozen the disc is one clean circle, but behind it the same disc is also cut into shards: rays from a point a little off centre, an inner ring of triangles, and outer pieces whose edge follows the rim. A tap first draws the crack lines with `stroke-dashoffset` for 0.2 s while the shell trembles. Then the clean disc hides, and every shard flies outward from the crack point at a speed that grows with its distance, with an upward kick, gravity of 1700 px/s2, spin and a fade. At the same moment the icon crossfades from pale blue to its hot gradient and pops from 0.8 to full size on a bouncy spring (response 0.42 s, damping 0.5), and the count rolls from 41 to 42. Freezing again grows the shards back from the rim inward.';
+HOW['wrong-way-swipe-hint'] = 'Unlike Swipeable card stack, where both directions are valid, here only one direction is right, and the wrong one is corrected. While you drag, the right way follows the finger one to one, but the wrong way goes through the iOS rubber band (`(1 - 1 / (d * .55 / 120 + 1)) * 120`), so it resists, and the card edge turns red. On release the speed over the last 90 ms decides: past 80 px, or a fast flick, the right way keeps going at the release speed and the card behind grows into place. Anything else springs back home with a small overshoot (response 0.42 s, damping 0.72), and if it went the wrong way, a red hint card springs in from the edge (response 0.45 s, damping 0.58) and leaves after 2.2 s. The stack uses `touch-action: pan-y`, so a vertical swipe still scrolls the page.';
+HOW['coachmark-ring-hop'] = 'A ring is placed over the current target from its `getBoundingClientRect()` centre. It is a 2 px border with a soft glow, and an inner copy runs a keyframe animation that scales it to 1.55 while it fades, so the border pulses outward. To move on, the ring does not slide: it fades and shrinks out in 0.14 s, jumps to the next target while it is invisible, and pops back in with an overshoot curve. The caption is a small grid where the old line lifts out and the new one rises in, and the arrow on the caption bubble slides under the new target. Dots show the step. This needs no overlay library, and the ring has `pointer-events: none`, so the icons stay clickable.';
+HOW['reward-burst-pop'] = 'Unlike Fly to cart arc, nothing travels to the counter: the effect is the big pop itself. The icon is drawn at 88 px, about five times its size in the counter, and its scale springs from 0 with low damping (response 0.42 s, damping 0.58), so it overshoots past full size and settles, turning from -24 degrees as it grows. Behind it a disc of `repeating-conic-gradient` rays and a dim layer fade in on a calmer spring and the rays keep turning, and 120 ms in, a ring of 12 sparks flies out with Web Animations. After a 1.25 s hold, the icon gets a small push upward (a swell) and then a critically damped spring (0.3 s) shrinks it to 0 where it is. Only then does the counter roll up by 5 and give a small punch.';
 
 
 /* ================= shell ================= */

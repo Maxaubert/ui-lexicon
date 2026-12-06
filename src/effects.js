@@ -235,7 +235,14 @@ var E = [
   ['cards', 'Tear to delete', 'rip apart, rip to delete, torn photo', 'Swiping across a photo rips it in two along the line of the swipe. The halves fall away, a Photo deleted toast with Undo comes up, and Undo puts the photo back together.', 'new'],
   ['feedback', 'Printing receipt reveal', 'ticket printer success, printed receipt, receipt confirmation', 'When a session ends, a receipt prints out of a slot in short, jerky steps while the printer shakes. Tapping the receipt lifts it into a large card you can share.', 'new'],
   ['nav', 'Story progress auto-advance', 'story timer, story progress bars, auto-advancing slides', 'Thin bars at the top fill over each slide\'s time, then the card slides off to the left and the next one comes in. Holding pauses it, and tapping the left or right side goes back or forward.', 'new'],
-  ['nav', 'Label-expanding tab pill', 'active tab text morph, expanding tab label, icon tab bar', 'In an icon-only tab bar, the selected tab grows into a tinted pill and its name slides in, while the other tabs stay as plain icons.', 'new']
+  ['nav', 'Label-expanding tab pill', 'active tab text morph, expanding tab label, icon tab bar', 'In an icon-only tab bar, the selected tab grows into a tinted pill and its name slides in, while the other tabs stay as plain icons.', 'new'],
+  ['menus', 'Pill-to-menu morph', 'trigger-to-popover morph, dropdown morph, button-to-menu morph', 'A pill in a bar grows into a floating menu card, and its options fade in one by one. Picking one folds the card back into the pill with the new label.', 'new'],
+  ['menus', 'Quick-action grid menu', 'plus-to-close grid popover, FAB menu, speed dial grid', 'A round plus button turns into a cross, the page behind blurs, and a grid of action tiles pops out of the button one after another.', 'new'],
+  ['feedback', 'Spring needle gauge', 'readiness meter, speedometer gauge, score dial', 'A needle on a half-circle gauge dips, then swings up to the score and settles with a small overshoot, while the ticks light up and the number counts in step.', 'new'],
+  ['feedback', 'Ice shell shatter reveal', 'thaw burst, frozen unlock, ice break reveal', 'A frozen icon cracks, its ice shell breaks into shards that fly outward, and the active icon shows underneath while the count goes up by one.', 'new'],
+  ['cards', 'Wrong-way swipe hint', 'directional nudge card, wrong swipe feedback, swipe tutorial hint', 'In a swipe tutorial, dragging the card the wrong way meets resistance and a red hint card springs in from the edge. The right way flicks the card off.', 'new'],
+  ['menus', 'Coachmark ring hop', 'pulsing spotlight tour, feature tour, onboarding coachmark', 'A pulsing ring highlights one icon, fades out and pops in on the next one while the caption under it crossfades, step by step through a short tour.', 'new'],
+  ['feedback', 'Reward burst pop', 'big reward moment, reward pop, level-up burst', 'A reward icon bursts in far bigger than normal over spinning rays and a ring of sparks, holds a moment with its label, then shrinks away where it is, and the counter goes up.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -458,7 +465,14 @@ var META = {
   'tear-to-delete': { c: 2, r: 2, bg: 'ink', hint: 'drag across the photo to tear it; a short drag closes back up, and Undo brings it back', act: 'Drag' },
   'printing-receipt-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click End session to print the receipt, then click the receipt to open it as a card', act: 'Click' },
   'story-progress-auto-advance': { c: 2, r: 2, bg: 'ink', hint: 'the slides move on by themselves; hold to pause, click the left or right side to skip', act: 'Click or hold', hc: 'br' },
-  'label-expanding-tab-pill': { c: 2, r: 2, bg: 'ink', hint: 'click a tab, or use the arrow keys: the selected tab grows to show its name', act: 'Click', hc: 'tr' }
+  'label-expanding-tab-pill': { c: 2, r: 2, bg: 'ink', hint: 'click a tab, or use the arrow keys: the selected tab grows to show its name', act: 'Click', hc: 'tr' },
+  'pill-to-menu-morph': { c: 2, r: 2, bg: 'ink', hint: 'click the pill: it grows into the menu; pick an option and it folds back with the new label', act: 'Click', hc: 'bl' },
+  'quick-action-grid-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the + button: the page blurs and the tiles pop out of it; pick one or click outside', act: 'Click', hc: 'tc' },
+  'spring-needle-gauge': { c: 2, r: 2, bg: 'ink', hint: 'click the gauge for a new score: the needle dips, swings up and settles', act: 'Click', hc: 'bl' },
+  'ice-shell-shatter-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the ice to break it, and click again to freeze it', act: 'Click' },
+  'wrong-way-swipe-hint': { c: 2, r: 2, bg: 'ink', hint: 'drag the card right (the wrong way) to see the hint, then left to skip it; the arrow keys work too', act: 'Drag' },
+  'coachmark-ring-hop': { c: 2, r: 2, bg: 'ink', hint: 'click Next or Back, or any icon: the ring hops to it and the caption changes', act: 'Click', hc: 'tc' },
+  'reward-burst-pop': { c: 2, r: 2, bg: 'ink', hint: 'click Claim: the reward pops in big, then the counter goes up; click the counter to reset', act: 'Click', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -588,6 +602,7 @@ var SUB = {
   'depth-deck-cycle': 'Card stacks',
   'card-shuffle-loop': 'Card stacks',
   'swipeable-card-stack': 'Card stacks',
+  'wrong-way-swipe-hint': 'Card stacks',
   'scroll-stack': 'Card stacks',
   'notification-stack-expand': 'Card stacks',
   /* Cards and panels: Surfaces and materials */
@@ -612,12 +627,15 @@ var SUB = {
   'scroll-to-top-button': 'Steps and paths',
   /* Menus and overlays: Action menus and tooltips */
   'tooltip': 'Action menus and tooltips',
+  'coachmark-ring-hop': 'Action menus and tooltips',
   'popover': 'Action menus and tooltips',
   'dropdown-menu': 'Action menus and tooltips',
+  'pill-to-menu-morph': 'Action menus and tooltips',
   'context-menu': 'Action menus and tooltips',
   /* Menus and overlays: Site menus and launchers */
   'hamburger-menu': 'Site menus and launchers',
   'mega-menu': 'Site menus and launchers',
+  'quick-action-grid-menu': 'Site menus and launchers',
   'command-palette': 'Site menus and launchers',
   'keyboard-key-hint': 'Site menus and launchers',
   /* Menus and overlays: Press-and-hold menus */
@@ -638,6 +656,7 @@ var SUB = {
   'skeleton-loader': 'Loading and progress',
   'progress-bar': 'Loading and progress',
   'circular-progress-ring': 'Loading and progress',
+  'spring-needle-gauge': 'Loading and progress',
   'typing-indicator': 'Loading and progress',
   'text-shimmer': 'Loading and progress',
   /* Feedback and status: Badges and alerts */
@@ -650,6 +669,8 @@ var SUB = {
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
   'confetti-burst': 'Success and celebration',
+  'reward-burst-pop': 'Success and celebration',
+  'ice-shell-shatter-reveal': 'Success and celebration',
   'printing-receipt-reveal': 'Success and celebration',
   /* Text and numbers: Text reveals */
   'split-text-animation': 'Text reveals',
@@ -20531,4 +20552,1110 @@ CODE['label-expanding-tab-pill'] = [
   '  });',
   '}',
   '// --spring: a spring (response .36, damping .82) sampled into a CSS linear() curve'
+].join('\n');
+
+/* ===== batch: pill-to-menu morph, quick-action grid menu, spring needle gauge, ice shell shatter, wrong-way swipe hint, coachmark ring hop, reward burst pop ===== */
+
+/* ---------- pill-to-menu morph ---------- */
+demos['pill-to-menu-morph'] = function (st, x) {
+  st.innerHTML = '<div class="ptm">' +
+    '<div class="ptm-app" aria-hidden="true"><div class="ptm-title">Library</div><div class="ptm-rows"><i></i><i></i><i></i><i></i></div></div>' +
+    '<div class="ptm-m" role="presentation"><button class="ptm-head" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ptm-lab"><span class="ptm-k">Sort</span> <span class="ptm-v">Recent</span></span><svg class="ptm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptm-opts" role="menu" aria-label="Sort by"></div></div>' +
+    '<div class="ptm-hint">click the pill to open the menu</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var m = $('.ptm-m', root), head = $('.ptm-head', root), optsEl = $('.ptm-opts', root), vEl = $('.ptm-v', root), hint = $('.ptm-hint', root);
+  var ICONS = {
+    Recent: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    Name: '<path d="M3 12.5 6.5 3.5h1L11 12.5M4.3 9.3h5.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    Size: '<rect x="2.5" y="9" width="3" height="4.5" rx=".8" fill="currentColor"/><rect x="6.5" y="6" width="3" height="7.5" rx=".8" fill="currentColor"/><rect x="10.5" y="2.5" width="3" height="11" rx=".8" fill="currentColor"/>',
+    Kind: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="4.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 13.5 11.2 9l2.3 4.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
+  };
+  var NAMES = ['Recent', 'Name', 'Size', 'Kind'], sel = 0;
+  var opts = NAMES.map(function (n, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ptm-o'; b.setAttribute('role', 'menuitemradio'); b.tabIndex = -1;
+    b.style.setProperty('--i', i);
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ICONS[n] + '</svg><span></span><svg class="ptm-ck" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.6 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.querySelector('span').textContent = n;
+    b.setAttribute('aria-checked', i === sel ? 'true' : 'false');
+    x.on(b, 'click', function (e) { e.stopPropagation(); touch(); pick(i); });
+    x.on(b, 'pointerenter', function () { clearHl(); });
+    optsEl.appendChild(b);
+    return b;
+  });
+
+  // geometry: closed = the pill's own size, open = the menu card; one container moves between them
+  var W0 = 120, H0 = 34, W1 = 196, H1 = 34 + 2 + 4 + 1 + NAMES.length * 32 + 6, R0 = 17, R1 = 14;
+  function measure() {
+    W0 = Math.ceil(head.offsetWidth);
+    W1 = Math.max(W0 + 40, Math.min(196, root.clientWidth - 32));
+    optsEl.style.setProperty('--ow', W1 + 'px');
+  }
+
+  // one spring for progress p (0 = pill, 1 = menu): response .38 s, damping .8 to open; .32 s, 1 to close
+  var S = { p: 0, v: 0, t: 0 }, open = false, raf = 0, last = 0, acc = 0, vis = true;
+  function params() { return open ? { r: .38, d: .8 } : { r: .32, d: 1 }; }
+  function apply() {
+    var p = S.p, q = Math.max(0, p);
+    m.style.width = (W0 + (W1 - W0) * p) + 'px';
+    m.style.height = Math.max(H0, H0 + (H1 - H0) * p) + 'px';
+    m.style.borderRadius = (R0 + (R1 - R0) * Math.min(1, q)) + 'px';
+    m.style.setProperty('--p', Math.min(1, q).toFixed(3));
+  }
+  function tick(t) {
+    raf = 0;
+    var dt = last ? Math.min(.064, (t - last) / 1000) : 1 / 60; last = t;
+    var P = params(), k = Math.pow(2 * Math.PI / P.r, 2), c = 4 * Math.PI * P.d / P.r, h = 1 / 240;
+    acc += dt;
+    while (acc >= h) { var a = -k * (S.p - S.t) - c * S.v; S.v += a * h; S.p += S.v * h; acc -= h; }
+    if (Math.abs(S.p - S.t) < 1e-4 && Math.abs(S.v) < 1e-3) { S.p = S.t; S.v = 0; apply(); last = 0; acc = 0; return; }
+    apply();
+    if (vis) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(tick); } }
+
+  function setOpen(o) {
+    if (o === open) return;
+    open = o;
+    if (o) measure();
+    S.t = o ? 1 : 0;
+    root.classList.toggle('ptm-open', o);
+    head.setAttribute('aria-expanded', o ? 'true' : 'false');
+    hint.textContent = o ? 'pick an option, or click outside to close' : 'click the pill to open the menu';
+    if (!o) clearHl();
+    if (RM) { S.p = S.t; S.v = 0; apply(); return; }
+    kick();
+  }
+  function clearHl() { opts.forEach(function (b) { b.classList.remove('ptm-hl'); }); }
+  function pick(i) {
+    if (i !== sel) { opts[sel].setAttribute('aria-checked', 'false'); opts[i].setAttribute('aria-checked', 'true'); sel = i; }
+    // let the check land, then fold back into the pill with the new label
+    T.set(function () {
+      var had = root.contains(document.activeElement);
+      setOpen(false);
+      if (vEl.textContent !== NAMES[i]) {
+        vEl.textContent = NAMES[i]; vEl.classList.remove('ptm-swap'); void vEl.offsetWidth; vEl.classList.add('ptm-swap');
+        measure(); apply();
+      }
+      if (had) head.focus({ preventScroll: true });
+    }, RM ? 0 : 170);
+  }
+
+  x.on(head, 'click', function (e) { e.stopPropagation(); touch(); setOpen(!open); if (open && e.detail === 0) opts[sel].focus({ preventScroll: true }); });
+  x.on(m, 'click', function (e) { e.stopPropagation(); });
+  x.on(root, 'click', function () { if (open) { touch(); setOpen(false); } });
+  x.on(root, 'keydown', function (e) {
+    if (!open) return;
+    var i = opts.indexOf(document.activeElement);
+    if (e.key === 'Escape') { setOpen(false); head.focus({ preventScroll: true }); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { opts[(i + 1) % opts.length].focus({ preventScroll: true }); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { opts[(i - 1 + opts.length) % opts.length].focus({ preventScroll: true }); e.preventDefault(); }
+    touch();
+  });
+  x.on(root, 'focusout', function (e) { if (open && e.relatedTarget && !root.contains(e.relatedTarget)) { touch(); setOpen(false); } });
+
+  // auto demo when idle: open, move the highlight to the next option, choose it, close
+  var lastUser = -1e9, steps = [];
+  function touch() { lastUser = Date.now(); steps.forEach(T.clear); steps = []; clearHl(); }
+  function demo() {
+    if (!vis || RM || Date.now() - lastUser < 6000 || open) return;
+    var n = (sel + 1) % NAMES.length;
+    steps = [
+      T.set(function () { setOpen(true); }, 0),
+      T.set(function () { opts[n].classList.add('ptm-hl'); }, 750),
+      T.set(function () { clearHl(); pick(n); }, 1350)
+    ];
+  }
+  x.timer(demo, 4200);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); apply(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; S.p = S.t; S.v = 0; apply(); }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  measure(); apply();
+  T.set(demo, 1200);
+};
+CODE['pill-to-menu-morph'] = [
+  '/* one container is both the pill and the menu: it clips its content and grows */',
+  '.m { position: absolute; top: 18px; right: 16px; overflow: hidden; background: #26262d;',
+  '  box-shadow: 0 calc(var(--p) * 16px) calc(var(--p) * 40px) rgb(0 0 0 / calc(var(--p) * .55)); }',
+  '.m .head { position: absolute; top: 0; right: 0; height: 34px; }   /* the pill label stays put */',
+  '.m .chev { transform: rotate(calc(var(--p) * 180deg)); }',
+  '.opt { opacity: 0; transform: translateY(-6px); filter: blur(3px); transition: opacity .1s, transform .1s, filter .1s; }',
+  '.open .opt { opacity: 1; transform: none; filter: none;',
+  '  transition: opacity .22s, transform .38s cubic-bezier(.2,.9,.3,1.15), filter .22s;',
+  '  transition-delay: calc(70ms + var(--i) * 38ms); }               /* options come in one by one */',
+  '',
+  '// p goes 0 (pill) to 1 (menu) on a spring; width, height and radius are read from it',
+  'const pill = { w: head.offsetWidth, h: 34, r: 17 }, menu = { w: 196, h: 175, r: 14 };',
+  'const S = { p: 0, v: 0, t: 0 };',
+  'function frame() {',
+  '  const [resp, damp] = S.t ? [.38, .8] : [.32, 1];             // lively open, calm close',
+  '  const k = (2 * Math.PI / resp) ** 2, c = 4 * Math.PI * damp / resp;',
+  '  S.v += (-k * (S.p - S.t) - c * S.v) / 60; S.p += S.v / 60;',
+  '  box.style.width = pill.w + (menu.w - pill.w) * S.p + "px";',
+  '  box.style.height = pill.h + (menu.h - pill.h) * S.p + "px";',
+  '  box.style.borderRadius = pill.r + (menu.r - pill.r) * Math.min(1, S.p) + "px";',
+  '  box.style.setProperty("--p", Math.min(1, Math.max(0, S.p)));',
+  '  if (Math.abs(S.p - S.t) > 1e-4 || Math.abs(S.v) > 1e-3) requestAnimationFrame(frame);',
+  '}',
+  'head.onclick = () => { S.t = S.t ? 0 : 1; root.classList.toggle("open", !!S.t); requestAnimationFrame(frame); };'
+].join('\n');
+
+/* ---------- quick-action grid menu ---------- */
+demos['quick-action-grid-menu'] = function (st, x) {
+  st.innerHTML = '<div class="qag">' +
+    '<div class="qag-app" aria-hidden="true"><div class="qag-hd"><b>Today</b><span>Sat 6 Dec</span></div>' +
+    '<div class="qag-ring"><i></i><span><b>72</b><small>Recovery</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#30d158"></i><span><b>Sleep</b><small>7 h 42 min</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#ff9f0a"></i><span><b>Strain</b><small>11.4</small></span></div>' +
+    '<div class="qag-rw"><i style="--c:#64d2ff"></i><span><b>Steps</b><small>8,214</small></span></div></div>' +
+    '<div class="qag-scrim"></div><div class="qag-grid" role="menu" aria-label="Quick actions"></div><div class="qag-hint">tap + for quick actions</div>' +
+    '<button class="qag-fab" type="button" aria-label="Quick actions" aria-expanded="false"><i></i><i></i></button><div class="qag-toast" role="status"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  // Apple-style spring (response, damping ratio) sampled into a CSS linear() easing
+  function springE(resp, damp) {
+    var w = 2 * Math.PI / resp, z = damp, wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+    function f(t) { return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t); }
+    var D = 0, t; for (t = 0; t < 4; t += .002) if (Math.abs(1 - f(t)) > .002) D = t;
+    D += .002; var a = [], n = 48;
+    for (var i = 0; i <= n; i++) a.push(i === n ? 1 : +f(D * i / n).toFixed(4));
+    var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+    return { e: ok ? 'linear(' + a.join(',') + ')' : 'cubic-bezier(.3,1.3,.5,1)', d: Math.round(D * 1000) + 'ms' };
+  }
+  var OPEN = springE(.42, .74), CLOSE = springE(.28, 1), ROT = springE(.36, .62);
+  root.style.setProperty('--oe', OPEN.e); root.style.setProperty('--od', OPEN.d);
+  root.style.setProperty('--ce', CLOSE.e); root.style.setProperty('--cd', CLOSE.d);
+  root.style.setProperty('--re', ROT.e); root.style.setProperty('--rd', ROT.d);
+
+  var ACTIONS = [
+    ['Workout', '#30d158', '<path d="M3 10h2m10 0h2M5 7v6M15 7v6M7.5 5.5v9M12.5 5.5v9M7.5 10h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
+    ['Meal', '#ff9f0a', '<path d="M6 3v5a2 2 0 0 0 4 0V3M8 3v14M14 3c-1.5 1-2 3-2 5s.6 3 2 3v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['Journal', '#bf5af2', '<rect x="4" y="3" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 7.5h5M7.5 10.5h5M7.5 13.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'],
+    ['Sleep', '#64d2ff', '<path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+    ['Water', '#0a84ff', '<path d="M10 3s5 5.4 5 9a5 5 0 0 1-10 0c0-3.6 5-9 5-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
+    ['Breathe', '#5ac8fa', '<path d="M3 8h9a2.5 2.5 0 1 0-2.5-2.5M3 12h11a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>']
+  ];
+  var grid = $('.qag-grid', root), fab = $('.qag-fab', root), scrim = $('.qag-scrim', root), hint = $('.qag-hint', root), toast = $('.qag-toast', root);
+  var tiles = ACTIONS.map(function (a, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'qag-t'; b.setAttribute('role', 'menuitem'); b.tabIndex = -1;
+    var col = i % 3, row = Math.floor(i / 3);
+    // stagger and pull toward the button: the tile nearest the + arrives first
+    var dc = 2 - col, dr = 1 - row;
+    b.style.setProperty('--d', dc + dr);
+    b.style.setProperty('--dx', dc * 30); b.style.setProperty('--dy', dr * 30 + 24);
+    b.style.setProperty('--c', a[1]);
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' + a[2] + '</svg><span></span>';
+    b.querySelector('span').textContent = a[0];
+    x.on(b, 'click', function () { touch(); choose(i); });
+    grid.appendChild(b);
+    return b;
+  });
+
+  var open = false, toastT = 0;
+  function setOpen(o) {
+    open = o;
+    root.classList.toggle('qag-open', o);
+    fab.setAttribute('aria-expanded', o ? 'true' : 'false');
+    fab.setAttribute('aria-label', o ? 'Close quick actions' : 'Quick actions');
+    hint.textContent = o ? 'pick one, or tap outside' : 'tap + for quick actions';
+    tiles.forEach(function (t) { t.tabIndex = o ? 0 : -1; t.classList.remove('qag-press'); });
+  }
+  function choose(i) {
+    toast.textContent = 'Logging ' + ACTIONS[i][0].toLowerCase();
+    toast.classList.add('qag-on'); T.clear(toastT);
+    toastT = T.set(function () { toast.classList.remove('qag-on'); }, 1300);
+    T.set(function () { var had = root.contains(document.activeElement); setOpen(false); if (had) fab.focus({ preventScroll: true }); }, RM ? 0 : 140);
+  }
+  x.on(fab, 'click', function (e) { touch(); setOpen(!open); if (open && e.detail === 0) tiles[5].focus({ preventScroll: true }); });
+  x.on(scrim, 'click', function () { touch(); setOpen(false); });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { touch(); setOpen(false); fab.focus({ preventScroll: true }); } });
+
+  // auto demo when idle: open, press one tile, it closes
+  var lastUser = -1e9, vis = true, steps = [], k = 0;
+  function touch() { lastUser = Date.now(); steps.forEach(T.clear); steps = []; tiles.forEach(function (t) { t.classList.remove('qag-press'); }); }
+  function demo() {
+    if (!vis || RM || open || Date.now() - lastUser < 6000) return;
+    k = (k + 4) % tiles.length;
+    steps = [
+      T.set(function () { setOpen(true); }, 0),
+      T.set(function () { tiles[k].classList.add('qag-press'); }, 1300),
+      T.set(function () { tiles[k].classList.remove('qag-press'); choose(k); }, 1460)
+    ];
+  }
+  x.timer(demo, 4600);
+  T.set(demo, 1200);
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['quick-action-grid-menu'] = [
+  '/* the grid grows out of the + button: its transform-origin sits on the button centre */',
+  '.grid { position: absolute; right: 14px; bottom: 74px; display: grid; grid-template-columns: repeat(3, 72px); gap: 8px;',
+  '  transform-origin: calc(100% - 24px) calc(100% + 36px); transform: scale(.25); opacity: 0; pointer-events: none;',
+  '  transition: transform .3s ease, opacity .16s; }',
+  '.open .grid { transform: none; opacity: 1; pointer-events: auto; transition: transform .5s var(--spring), opacity .14s; }',
+  '/* each tile also starts pulled toward the button, and the nearest one arrives first */',
+  '.tile { opacity: 0; transform: scale(.6) translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); transition: transform .3s, opacity .12s; }',
+  '.open .tile { opacity: 1; transform: none;',
+  '  transition: transform .5s var(--spring) calc(var(--d) * 32ms), opacity .18s calc(var(--d) * 32ms); }',
+  '/* the page behind blurs */',
+  '.scrim { position: absolute; inset: 0; background: rgb(8 8 11 / 0); backdrop-filter: blur(0); pointer-events: none;',
+  '  transition: background-color .3s, backdrop-filter .3s; }',
+  '.open .scrim { background: rgb(8 8 11 / .5); backdrop-filter: blur(9px) saturate(1.2); pointer-events: auto; }',
+  '/* the + is two bars; open turns them 45 degrees into a cross */',
+  '.fab i { grid-area: 1 / 1; width: 18px; height: 2.5px; background: #fff; transform: rotate(var(--bar, 0deg)); transition: transform .4s var(--spring); }',
+  '.fab i + i { --bar: 90deg; }',
+  '.open .fab i { --bar: 45deg; } .open .fab i + i { --bar: 135deg; }',
+  '',
+  '// a spring (response .42 s, damping .74) sampled into a CSS linear() easing',
+  'root.style.setProperty("--spring", springToLinear(.42, .74));',
+  'tiles.forEach((t, i) => {',
+  '  const dc = 2 - i % 3, dr = 1 - Math.floor(i / 3);          // distance from the button corner',
+  '  t.style.setProperty("--d", dc + dr);',
+  '  t.style.setProperty("--dx", dc * 30); t.style.setProperty("--dy", dr * 30 + 24);',
+  '});',
+  'fab.onclick = () => root.classList.toggle("open");',
+  'scrim.onclick = () => root.classList.remove("open");'
+].join('\n');
+
+/* ---------- spring needle gauge ---------- */
+demos['spring-needle-gauge'] = function (st, x) {
+  st.innerHTML = '<div class="sng">' +
+    '<div class="sng-head"><span class="sng-ttl">Readiness</span><span class="sng-day">Today</span></div>' +
+    '<button class="sng-dial" type="button" aria-label="Readiness score, tap for a new reading"><svg viewBox="0 0 240 128" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="sng-ticks"></g><g class="sng-needle"><path d="M-3.2 6 L-1.1 -84 Q0 -88 1.1 -84 L3.2 6 Z"></path></g><circle class="sng-hub" cx="120" cy="118" r="7.5"></circle><circle class="sng-hubdot" cx="120" cy="118" r="2.4"></circle></svg></button>' +
+    '<div class="sng-num" aria-live="polite"><b>0</b></div><div class="sng-status">Measuring</div><div class="sng-hint">tap the gauge for a new score</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var dial = $('.sng-dial', root), needle = $('.sng-needle', root), ticksG = $('.sng-ticks', root);
+  var numEl = $('.sng-num b', root), statusEl = $('.sng-status', root);
+  var CX = 120, CY = 118, NT = 41;
+
+  // colour ramp along the arc: red, orange, yellow, green
+  var STOPS = [[0, [255, 69, 58]], [.38, [255, 159, 10]], [.62, [255, 214, 10]], [1, [48, 209, 88]]];
+  function ramp(f) {
+    for (var i = 1; i < STOPS.length; i++) if (f <= STOPS[i][0]) {
+      var a = STOPS[i - 1], b = STOPS[i], u = (f - a[0]) / (b[0] - a[0]);
+      return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[1][k] + (b[1][k] - a[1][k]) * u); }).join(',') + ')';
+    }
+    return 'rgb(48,209,88)';
+  }
+  var html = '', cols = [];
+  for (var i = 0; i < NT; i++) {
+    var f = i / (NT - 1), ang = Math.PI + f * Math.PI, major = i % 5 === 0;
+    var r1 = 104, r0 = major ? 86 : 91, c = Math.cos(ang), s = Math.sin(ang);
+    cols.push(ramp(f));
+    html += '<line x1="' + (CX + c * r0).toFixed(2) + '" y1="' + (CY + s * r0).toFixed(2) + '" x2="' + (CX + c * r1).toFixed(2) + '" y2="' + (CY + s * r1).toFixed(2) + '" stroke-width="' + (major ? 3.6 : 2.6) + '"></line>';
+  }
+  ticksG.innerHTML = html;
+  var ticks = ticksG.querySelectorAll('line');
+
+  // spring with Apple-style parameters: response (s) and damping ratio
+  function Sp(resp, zeta, v0) { var s = { x: v0, v: 0, t: v0 }; setK(s, resp, zeta); return s; }
+  function setK(s, resp, zeta) { s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * zeta / resp; }
+  function sstep(s, dt) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var val = Sp(.32, 1, 0);                // needle value 0..100
+  var phase = 0, phaseT = 0, score = 0;   // 0 rest, 1 dipping to the low start, 2 swinging up to the score
+  var shown = -1, lastLit = -1;
+
+  function read(n) {
+    score = n;
+    if (RM) { val.x = val.t = n; val.v = 0; phase = 0; render(); return; }
+    // anticipation: a quick dip to the low start, then the swing
+    phase = 1; phaseT = 0; setK(val, .3, 1); val.t = 2;
+    kick();
+  }
+  function tick(dt) {
+    if (phase === 1) {
+      phaseT += dt;
+      if (phaseT > .26 || (val.x < 6 && phaseT > .12)) { phase = 2; setK(val, .78, .6); val.t = score; }
+    }
+    sstep(val, dt);
+  }
+  function render() {
+    var v = Math.max(-3, Math.min(103, val.x));
+    needle.setAttribute('transform', 'translate(' + CX + ' ' + CY + ') rotate(' + (-90 + v * 1.8).toFixed(3) + ')');
+    var lit = Math.floor(Math.max(0, Math.min(100, val.x)) / 100 * (NT - 1) + .5);
+    if (lit !== lastLit) {
+      for (var i = 0; i < NT; i++) ticks[i].setAttribute('stroke', i <= lit && val.x > .5 ? cols[i] : 'rgba(255,255,255,.13)');
+      lastLit = lit;
+    }
+    var n = Math.max(0, Math.min(100, Math.round(val.x)));
+    if (n !== shown) { shown = n; numEl.textContent = n; numEl.style.color = n > 0 ? cols[Math.round(n / 100 * (NT - 1))] : '#ededec'; }
+    var sc = (phase === 2 || phase === 0) && score > 0 ? score : -1;
+    statusEl.textContent = sc < 0 ? 'Measuring' : sc < 40 ? 'Take it easy' : sc < 70 ? 'Moderate' : 'Ready to train';
+    statusEl.style.color = sc < 0 ? '#8b8b93' : cols[Math.round(sc / 100 * (NT - 1))];
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return phase === 1 || !still(val, .01); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame);
+    else { if (phase === 2) phase = 0; last = 0; acc = 0; render(); }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  var SCORES = [78, 43, 91, 64, 27, 85, 56], si = 0;
+  function next() { var n = SCORES[si++ % SCORES.length]; if (n === score) n = SCORES[si++ % SCORES.length]; read(n); }
+
+  var idleUntil = 0, autoT = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    next(); arm(4200);
+  }
+  function unpress() { dial.classList.remove('sng-press'); }
+  x.on(dial, 'pointerdown', function (e) { if (e.button === 0) dial.classList.add('sng-press'); });
+  x.on(dial, 'pointerup', unpress); x.on(dial, 'pointerleave', unpress); x.on(dial, 'pointercancel', unpress);
+  x.on(dial, 'click', function () { idleUntil = Date.now() + 6000; next(); arm(6200); });
+
+  render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT) arm(score ? 1800 : 500); }
+    else { T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['spring-needle-gauge'] = [
+  '<!-- a half dial: ticks on an arc, a needle drawn pointing up, rotated around the hub -->',
+  '<svg viewBox="0 0 240 128"><g class="ticks"></g>',
+  '  <g class="needle"><path d="M-3.2 6 L-1.1 -84 Q0 -88 1.1 -84 L3.2 6 Z" fill="#f5f5f7"/></g>',
+  '  <circle cx="120" cy="118" r="7.5" fill="#1c1c1f" stroke="#f5f5f7" stroke-width="2.5"/></svg>',
+  '',
+  '// one spring value (0..100) drives the needle, the lit ticks and the number',
+  'const v = { x: 0, v: 0, t: 0, k: 0, c: 0 };',
+  'function setSpring(resp, damp) { v.k = (2 * Math.PI / resp) ** 2; v.c = 4 * Math.PI * damp / resp; }',
+  'function read(score) {',
+  '  setSpring(.3, 1); v.t = 2;                         // anticipation: a quick dip to the low start',
+  '  setTimeout(() => { setSpring(.78, .6); v.t = score; }, 260);   // then swing up with a small overshoot',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'function frame() {',
+  '  for (let i = 0; i < 8; i++) { v.v += (-v.k * (v.x - v.t) - v.c * v.v) / 480; v.x += v.v / 480; }',
+  '  needle.setAttribute("transform", `translate(120 118) rotate(${-90 + v.x * 1.8})`);',
+  '  const lit = Math.round(Math.max(0, Math.min(100, v.x)) / 100 * 40);',
+  '  ticks.forEach((t, i) => t.setAttribute("stroke", i <= lit ? colourAt(i / 40) : "#ffffff22"));',
+  '  num.textContent = Math.max(0, Math.min(100, Math.round(v.x)));   // the count runs in step',
+  '  if (Math.abs(v.x - v.t) > .01 || Math.abs(v.v) > .2) requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- ice shell shatter reveal ---------- */
+demos['ice-shell-shatter-reveal'] = function (st, x) {
+  st.innerHTML = '<div class="iss"><div class="iss-stage">' +
+    '<svg class="iss-svg" viewBox="0 0 360 260" role="button" tabindex="0" aria-label="Frozen streak. Tap to thaw it"></svg>' +
+    '<div class="iss-num"><span class="iss-old">41</span><span class="iss-new">42</span></div><div class="iss-lbl">streak frozen</div><div class="iss-hint">tap the ice</div>' +
+    '</div></div>';
+  var root = st.firstChild, Tm = iosLater();
+  var NS = 'http://www.w3.org/2000/svg', uid = 'is' + Math.random().toString(36).slice(2, 7);
+  var stage = $('.iss-stage', root), svg = $('.iss-svg', root), oldN = $('.iss-old', root), newN = $('.iss-new', root), lbl = $('.iss-lbl', root), hint = $('.iss-hint', root);
+  var CX = 180, CY = 88, R = 60;
+  var FL = 'M32 2C37 18 55 29 55 51C55 67 45 79 32 79C19 79 9 67 9 51C9 39 17 30 22 22C24 32 28 37 32 37C30 25 28 13 32 2Z';
+  var FI = 'M32 45C37 53 43 57 43 65C43 72 38 77 32 77C26 77 21 72 21 65C21 58 27 53 32 45Z';
+  svg.innerHTML =
+    '<defs>' +
+    '<radialGradient id="' + uid + 'g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="' + uid + 'i" gradientUnits="userSpaceOnUse" x1="' + (CX - R) + '" y1="' + (CY - R) + '" x2="' + (CX + R) + '" y2="' + (CY + R) + '"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".78"/><stop offset=".45" stop-color="#9fd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#5aa8f0" stop-opacity=".62"/></linearGradient>' +
+    '<linearGradient id="' + uid + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc800"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>' +
+    '</defs>' +
+    '<circle class="iss-glow" cx="' + CX + '" cy="' + CY + '" r="86" fill="url(#' + uid + 'g)" opacity="0"/>' +
+    '<g class="iss-flame"><path d="' + FL + '" class="iss-fc" fill="#7fb2ea"/><path d="' + FL + '" class="iss-fh" fill="url(#' + uid + 'f)" opacity="0"/><path d="' + FI + '" class="iss-fi" fill="#d6ecff"/></g>' +
+    '<circle class="iss-whole" cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="url(#' + uid + 'i)"/><g class="iss-shards"></g><g class="iss-cracks" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>' +
+    '<circle class="iss-ring" cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="rgba(220,240,255,.55)" stroke-width="1.2"/>';
+  var flame = svg.querySelector('.iss-flame'), fc = svg.querySelector('.iss-fc'), fh = svg.querySelector('.iss-fh'), fi = svg.querySelector('.iss-fi'), glowC = svg.querySelector('.iss-glow');
+  var gS = svg.querySelector('.iss-shards'), gC = svg.querySelector('.iss-cracks'), ring = svg.querySelector('.iss-ring'), whole = svg.querySelector('.iss-whole');
+
+  // shards: a radial crack pattern from a point a little off centre, cut at an inner ring, outer pieces end on the shell
+  var seed = 3; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var OXc = CX + 9, OYc = CY - 6, NA = 9, ang = [], r1 = [];
+  for (var k = 0; k < NA; k++) { ang.push((k + .5 * (rnd() - .5) * .9) / NA * Math.PI * 2 + .3); r1.push(18 + rnd() * 14); }
+  function rim(a) { // where a ray from the crack origin leaves the shell circle
+    var dx = Math.cos(a), dy = Math.sin(a), fx = OXc - CX, fy = OYc - CY, b = fx * dx + fy * dy, c = fx * fx + fy * fy - R * R, t = -b + Math.sqrt(b * b - c);
+    return [OXc + dx * t, OYc + dy * t];
+  }
+  function inner(k) { return [OXc + Math.cos(ang[k]) * r1[k], OYc + Math.sin(ang[k]) * r1[k]]; }
+  var shards = [], cracks = [];
+  for (k = 0; k < NA; k++) {
+    var k2 = (k + 1) % NA, a0 = ang[k], a1 = ang[k2] + (k2 === 0 ? Math.PI * 2 : 0);
+    var outer = [inner(k)]; for (var s = 0; s <= 3; s++) outer.push(rim(a0 + (a1 - a0) * s / 3)); outer.push(inner(k2));
+    shards.push([[OXc, OYc], inner(k), inner(k2)]);
+    shards.push(outer);
+    cracks.push([[OXc, OYc], inner(k), rim(a0)]);
+  }
+  var pieces = shards.map(function (pts, i) {
+    var el = document.createElementNS(NS, 'polygon'), cx = 0, cy = 0;
+    pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
+    el.setAttribute('points', pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
+    el.setAttribute('fill', 'url(#' + uid + 'i)'); el.setAttribute('stroke', 'url(#' + uid + 'i)'); el.setAttribute('stroke-width', '.9'); el.setAttribute('stroke-linejoin', 'round');
+    gS.appendChild(el);
+    var dx = cx - OXc, dy = cy - OYc, l = Math.hypot(dx, dy) || 1;
+    return { poly: 1, el: el, cx: cx, cy: cy, ux: dx / l, uy: dy / l, dist: l, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 };
+  });
+  // a few frost glints on the shell
+  for (k = 0; k < 7; k++) { var g = document.createElementNS(NS, 'circle'), aa = rnd() * 6.28, rr = rnd() * R * .85; g.setAttribute('cx', (CX + Math.cos(aa) * rr).toFixed(1)); g.setAttribute('cy', (CY + Math.sin(aa) * rr).toFixed(1)); g.setAttribute('r', (.8 + rnd() * 1.2).toFixed(1)); g.setAttribute('fill', 'rgba(255,255,255,.8)'); gS.appendChild(g); pieces.push({ el: g, cx: +g.getAttribute('cx'), cy: +g.getAttribute('cy'), ux: Math.cos(aa), uy: Math.sin(aa), dist: rr, glint: 1, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 }); }
+  (function () { var hl = document.createElementNS(NS, 'path'), a0 = 3.5, a1 = 4.5, rr = R - 9;
+    hl.setAttribute('d', 'M' + (CX + Math.cos(a0) * rr).toFixed(1) + ' ' + (CY + Math.sin(a0) * rr).toFixed(1) + 'A' + rr + ' ' + rr + ' 0 0 1 ' + (CX + Math.cos(a1) * rr).toFixed(1) + ' ' + (CY + Math.sin(a1) * rr).toFixed(1));
+    hl.setAttribute('fill', 'none'); hl.setAttribute('stroke', 'rgba(255,255,255,.75)'); hl.setAttribute('stroke-width', '3.5'); hl.setAttribute('stroke-linecap', 'round'); gS.appendChild(hl);
+    var mx = CX + Math.cos(4) * rr, my = CY + Math.sin(4) * rr; pieces.push({ el: hl, cx: mx, cy: my, ux: Math.cos(4), uy: Math.sin(4), dist: rr, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, s: 1, vs: 0 }); })();
+  var crackEls = cracks.map(function (c) {
+    var el = document.createElementNS(NS, 'polyline'); el.setAttribute('points', c.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
+    var len = 0; for (var i = 1; i < c.length; i++) len += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+    el.setAttribute('stroke-width', '1.4'); el.setAttribute('stroke-dasharray', len.toFixed(1)); el.setAttribute('stroke-dashoffset', len.toFixed(1)); el.len = len; gC.appendChild(el); return el;
+  });
+
+  function spring(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var SPOP = spring(.42, .5), SNUM = spring(.4, .8), SFORM = spring(.34, .72);
+  var mode = 'frozen', T = 0, DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true, idleT = 0, userUntil = 0;
+  var heat = 0, vheat = 0, theat = 0, fs = 1, vfs = 0, tfs = 1, num = 0, vnum = 0, tnum = 0, crack = 0, shake = 0;
+
+  function thaw() {
+    mode = 'crack'; T = 0;
+    svg.setAttribute('aria-label', 'Streak restored. Tap to freeze it again'); hint.textContent = 'tap to freeze again';
+    if (RM) { shatter(); pieces.forEach(function (p) { p.o = 0; }); crack = 0; mode = 'open'; heat = theat = 1; num = tnum = 1; fs = tfs = 1; }
+  }
+  function shatter() {
+    mode = 'fly'; T = 0; theat = 1; root.classList.add('iss-hot'); lbl.textContent = 'day streak'; tnum = 1; fs = .8; vfs = 0; tfs = 1; // the flame starts small and pops to full size
+    pieces.forEach(function (p) {
+      var sp = (260 + rnd() * 200) * (.6 + .6 * Math.min(1, p.dist / R));
+      p.vx = p.ux * sp + (rnd() - .5) * 60; p.vy = p.uy * sp - 140 - rnd() * 80; p.va = (rnd() - .5) * 14; p.x = p.y = p.a = 0; p.o = 1;
+    });
+  }
+  function freeze() {
+    mode = 'form'; T = 0; theat = 0; tnum = 0; tfs = 1; root.classList.remove('iss-hot');
+    svg.setAttribute('aria-label', 'Frozen streak. Tap to thaw it'); lbl.textContent = 'streak frozen'; hint.textContent = 'tap the ice';
+    // ice grows back from the rim inward: outer pieces arrive first
+    pieces.forEach(function (p) { p.x = p.y = p.a = 0; p.vx = p.vy = p.va = 0; p.o = 0; p.s = 1.35; p.vs = 0; p.at = (1 - Math.min(1, p.dist / R)) * .14; });
+    if (RM) { pieces.forEach(function (p) { p.o = 1; p.s = 1; }); heat = 0; num = 0; mode = 'frozen'; }
+  }
+  function step(dt) {
+    T += dt;
+    if (mode === 'crack') {
+      // anticipation: the cracks run out from the origin while the shell trembles, then it bursts
+      crack = Math.min(1, T / .2); shake = T < .26 ? Math.sin(T * 90) * 1.6 * (T / .26) : 0;
+      if (T > .27) { shake = 0; shatter(); }
+    }
+    if (mode === 'fly') {
+      pieces.forEach(function (p) {
+        p.vy += 1700 * dt; var dr = Math.exp(-.7 * dt); p.vx *= dr; p.va *= dr;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; p.o = Math.max(0, 1 - Math.max(0, T - .14) / .34);
+      });
+      if (T > .5) { mode = 'open'; crack = 0; }
+    }
+    if (mode === 'form') {
+      var busy = false;
+      pieces.forEach(function (p) {
+        if (T < p.at) { busy = true; return; }
+        p.vs += (-SFORM.k * (p.s - 1) - SFORM.c * p.vs) * dt; p.s += p.vs * dt; p.o = Math.min(1, p.o + dt / .16);
+        if (Math.abs(p.s - 1) > .002 || Math.abs(p.vs) > .02 || p.o < 1) busy = true;
+      });
+      if (!busy && T > .2) { mode = 'frozen'; pieces.forEach(function (p) { p.s = 1; p.vs = 0; }); }
+    }
+    vheat += (-SNUM.k * (heat - theat) - SNUM.c * vheat) * dt; heat += vheat * dt;
+    vfs += (-SPOP.k * (fs - tfs) - SPOP.c * vfs) * dt; fs += vfs * dt;
+    vnum += (-SNUM.k * (num - tnum) - SNUM.c * vnum) * dt; num += vnum * dt;
+  }
+  function L(a, b, k) { return a + (b - a) * k; }
+  function render() {
+    var h = Math.max(0, Math.min(1, heat));
+    // flame: pale blue when frozen, gradient orange when hot; it pops with an overshoot as the shell breaks
+    var sc = 1.08 * fs * L(.94, 1, h);
+    flame.setAttribute('transform', 'translate(' + (CX + shake).toFixed(2) + ' ' + (CY + 4).toFixed(2) + ') scale(' + sc.toFixed(4) + ') translate(-32 -42)');
+    fh.setAttribute('opacity', h.toFixed(3)); fc.setAttribute('opacity', (1 - h * .9).toFixed(3));
+    fi.setAttribute('fill', h > .5 ? '#fff1a8' : '#d6ecff'); fi.setAttribute('opacity', L(.75, 1, h).toFixed(3));
+    glowC.setAttribute('opacity', (h * .9).toFixed(3));
+    pieces.forEach(function (p) {
+      p.el.setAttribute('transform', 'translate(' + (p.x + shake).toFixed(2) + ' ' + p.y.toFixed(2) + ') rotate(' + (p.a * 57.2958).toFixed(2) + ' ' + p.cx.toFixed(1) + ' ' + p.cy.toFixed(1) + ')' + (p.s !== 1 ? ' translate(' + p.cx.toFixed(1) + ' ' + p.cy.toFixed(1) + ') scale(' + p.s.toFixed(4) + ') translate(' + (-p.cx).toFixed(1) + ' ' + (-p.cy).toFixed(1) + ')' : ''));
+      p.el.setAttribute('opacity', p.poly && mode === 'frozen' ? '0' : p.o.toFixed(3)); // intact ice is one clean shape, no seams
+    });
+    whole.setAttribute('opacity', mode === 'frozen' ? '1' : '0'); whole.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)');
+    var showRing = mode === 'frozen' || mode === 'crack' || mode === 'form';
+    var ro = mode === 'form' ? Math.min(1, T / .3) : showRing ? 1 : 0;
+    ring.setAttribute('opacity', ro.toFixed(3)); ring.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)');
+    crackEls.forEach(function (el, i) { var c = Math.max(0, Math.min(1, crack * 1.4 - i * .04)); el.setAttribute('stroke-dashoffset', (el.len * (1 - c)).toFixed(1)); el.setAttribute('opacity', c <= 0 ? '0' : mode === 'fly' ? Math.max(0, 1 - T / .08).toFixed(3) : '0.9'); el.setAttribute('transform', 'translate(' + shake.toFixed(2) + ' 0)'); });
+    // the count rolls up: old number slides out the top, new one comes in from below
+    oldN.style.transform = 'translateY(' + (-36 * num).toFixed(2) + 'px)'; oldN.style.opacity = (1 - Math.max(0, Math.min(1, num))).toFixed(3);
+    newN.style.transform = 'translateY(' + (36 * (1 - num)).toFixed(2) + 'px)'; newN.style.opacity = Math.max(0, Math.min(1, num)).toFixed(3);
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    var busy = mode === 'crack' || mode === 'fly' || mode === 'form' || Math.abs(heat - theat) > .001 || Math.abs(vheat) > .01 || Math.abs(fs - tfs) > .001 || Math.abs(vfs) > .01 || Math.abs(num - tnum) > .001 || Math.abs(vnum) > .01;
+    if (busy) raf = requestAnimationFrame(frame); else { heat = theat; fs = tfs; num = tnum; render(); schedule(); }
+  }
+  function toggle() {
+    if (mode === 'frozen') thaw(); else if (mode === 'open') freeze(); else return;
+    Tm.clear(idleT); render(); kick();
+  }
+  function user() { userUntil = performance.now() + 5000; toggle(); }
+  x.on(svg, 'click', user);
+  x.on(svg, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); } });
+  function schedule() {
+    Tm.clear(idleT); if (!vis) return;
+    idleT = Tm.set(function () { if (!vis) return; if (performance.now() < userUntil) { schedule(); return; } toggle(); }, Math.max(mode === 'open' ? 2200 : 2400, userUntil - performance.now()));
+  }
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260); stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  fit(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (!on) { Tm.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else kick();
+  });
+  x.offs.push(function () { vis = false; Tm.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['ice-shell-shatter-reveal'] = [
+  '<!-- the active icon sits under an ice disc; the disc is one clean circle while it is whole -->',
+  '<svg viewBox="0 0 360 260"><g class="flame">...</g>',
+  '  <circle class="whole" cx="180" cy="88" r="60" fill="url(#ice)"/><g class="shards"></g><g class="cracks"></g></svg>',
+  '',
+  '// cut the disc into shards: rays from a point a little off centre, an inner ring, outer pieces end on the rim',
+  'const O = [189, 82], N = 9, shards = [];',
+  'for (let k = 0; k < N; k++) {',
+  '  const a0 = angle[k], a1 = angle[(k + 1) % N];',
+  '  shards.push([O, inner(k), inner(k + 1)]);                         // inner triangle',
+  '  shards.push([inner(k), ...arcOnRim(a0, a1, 4), inner(k + 1)]);   // outer piece',
+  '}',
+  '// 1. crack: the crack lines draw in (stroke-dashoffset) for .2 s while the shell trembles',
+  '// 2. burst: whole hides, every shard flies out from the crack origin with gravity, spin and a fade',
+  'shards.forEach(p => {',
+  '  const speed = (260 + Math.random() * 200) * (.6 + .6 * p.dist / 60);',
+  '  p.vx = p.ux * speed; p.vy = p.uy * speed - 160; p.va = (Math.random() - .5) * 14;',
+  '});',
+  'function step(dt) {',
+  '  shards.forEach(p => {',
+  '    p.vy += 1700 * dt;                                // gravity',
+  '    p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt;',
+  '    p.el.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${p.a * 57.3} ${p.cx} ${p.cy})`);',
+  '    p.el.setAttribute("opacity", Math.max(0, 1 - (t - .14) / .34));',
+  '  });',
+  '}',
+  '// 3. the icon swaps from pale blue to its hot gradient and pops from .8 on a bouncy spring (response .42, damping .5);',
+  '//    the old count slides up and the new one comes in from below'
+].join('\n');
+
+/* ---------- wrong-way swipe hint ---------- */
+demos['wrong-way-swipe-hint'] = function (st, x) {
+  var CARD = '<div class="wws-card"><div class="wws-art"><i></i></div><b></b><small>How-to card</small><div class="wws-tint"></div></div>';
+  st.innerHTML = '<div class="wws"><div class="wws-stage">' +
+    '<div class="wws-cap"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe left to skip</div>' +
+    '<div class="wws-stack" tabindex="0" role="button" aria-label="Card. Arrow left skips it, arrow right shows the hint">' + CARD + CARD + '</div>' +
+    '<div class="wws-warn" role="status" aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Other way</strong><span>Swipe left to skip</span></div></div>' +
+    '<div class="wws-hint">drag the card left, or try right</div><div class="wws-finger" aria-hidden="true"></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.wws-stage', root), T = iosLater();
+  var hintEl = $('.wws-hint', root), stack = $('.wws-stack', root), warn = $('.wws-warn', root), finger = $('.wws-finger', root);
+  var els = [].slice.call(root.querySelectorAll('.wws-card'));
+  var ITEMS = [
+    ['Sunrise hike', 'linear-gradient(160deg,#ff9a62,#e3507a 55%,#5a2d82)'],
+    ['Ocean swim', 'linear-gradient(160deg,#5ee0ff,#2f7fe6 55%,#1b2f7a)'],
+    ['Pottery class', 'linear-gradient(160deg,#ffd27a,#d38a4a 55%,#6b3b2a)'],
+    ['Night market', 'linear-gradient(160deg,#c48bff,#6b4fe0 55%,#20195a)'],
+    ['Forest bathing', 'linear-gradient(160deg,#a6f08a,#2fa66b 55%,#123f37)']
+  ];
+  var deck = 0;
+  function fillCard(el, i) { var it = ITEMS[i % ITEMS.length]; el.querySelector('b').textContent = it[0]; el.querySelector('.wws-art').style.background = it[1]; }
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile; pointer moves are divided by the scale k */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+
+  // springs: response (s) and damping ratio, fixed step
+  function Sp(resp, zeta, v0) { return { k: 0, c: 0, x: v0, v: 0, t: v0, set: function (r, z) { this.k = Math.pow(2 * Math.PI / r, 2); this.c = 4 * Math.PI * z / r; return this; } }.set(resp, zeta); }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var fi = 0;                                     // index of the front card element
+  var X = Sp(.42, .72, 0), Y = Sp(.42, .72, 0);   // front card offset; the return spring has a small overshoot
+  var fsc = Sp(.35, .8, 1);                       // front card scale (grows from the back position)
+  var bk = Sp(.3, .85, 0);                        // back card: 0 resting behind, 1 ready to be front
+  var nb = Sp(.38, .9, 1);                        // new back card fading in
+  var hs = Sp(.45, .58, 0);                       // red hint card: springs in with overshoot
+  var mode = 'rest', flingV = [0, 0], rotSign = 1, hideT = 0, drag = null;
+
+  function rubber(d, dim) { return (1 - 1 / (d * .55 / dim + 1)) * dim; }   // iOS rubber band
+  function showHint() { T.clear(hideT); hs.set(.45, .58); hs.t = 1; kick(); hideT = T.set(hideHint, 2200); }
+  function hideHint() { T.clear(hideT); hs.set(.32, 1); hs.t = 0; kick(); }
+  x.on(warn, 'click', hideHint);
+
+  function render() {
+    var f = els[fi], b = els[1 - fi];
+    var rot = RM ? 0 : Math.max(-22, Math.min(22, X.x * .085 * rotSign));
+    f.style.zIndex = 2; b.style.zIndex = 1;
+    f.style.transform = 'translate3d(' + X.x.toFixed(2) + 'px,' + Y.x.toFixed(2) + 'px,0) rotate(' + rot.toFixed(3) + 'deg) scale(' + fsc.x.toFixed(4) + ')';
+    f.style.opacity = 1;
+    f.querySelector('.wws-tint').style.opacity = Math.max(0, Math.min(1, X.x / 34)).toFixed(3);
+    var p = Math.max(0, Math.min(1, bk.x));
+    b.style.transform = 'translate3d(0,' + (12 * (1 - p)).toFixed(2) + 'px,0) scale(' + (.92 + .08 * p).toFixed(4) + ')';
+    b.style.opacity = Math.max(0, Math.min(1, nb.x)).toFixed(3);
+    b.querySelector('.wws-tint').style.opacity = 0;
+    var h = hs.x;
+    warn.style.transform = 'translate3d(' + ((1 - h) * 200).toFixed(2) + 'px,0,0) rotate(' + ((1 - h) * 9).toFixed(3) + 'deg)';
+    hintEl.style.opacity = Math.max(0, 1 - h * 1.4).toFixed(3);
+    warn.style.visibility = h < .002 && hs.t === 0 ? 'hidden' : 'visible';
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    if (mode === 'fling') {
+      X.x += flingV[0] * dt; Y.x += flingV[1] * dt; flingV[1] += 300 * dt;   // carries on at release speed, drops a little
+      if (X.x < -400) swap();
+    } else if (mode === 'spring') { sstep(X, dt); sstep(Y, dt); if (still(X, .05) && still(Y, .05)) { X.x = Y.x = 0; X.v = Y.v = 0; mode = 'rest'; } }
+    if (mode !== 'drag') bk.t = mode === 'fling' ? 1 : 0;
+    sstep(bk, dt); sstep(fsc, dt); sstep(nb, dt); sstep(hs, dt);
+  }
+  function busy() { return mode !== 'rest' || !still(bk, .001) || !still(fsc, .001) || !still(nb, .001) || !still(hs, .001); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function swap() {
+    var oldFront = els[fi];
+    fi = 1 - fi;
+    // the back card becomes the front from where it stood, then settles to full size
+    fsc.x = .92 + .08 * Math.max(0, Math.min(1, bk.x)); fsc.v = 0; fsc.t = 1;
+    X.x = Y.x = X.v = Y.v = 0; mode = 'rest';
+    deck++; fillCard(oldFront, deck + 1);
+    bk.x = 0; bk.v = 0; bk.t = 0; nb.x = 0; nb.v = 0; nb.t = 1;
+  }
+
+  // pointer handling with a short velocity window; positions are in scene units
+  var samples = [];
+  function sample(t) { samples.push([t, X.x, Y.x]); while (samples.length > 2 && t - samples[0][0] > 90) samples.shift(); }
+  function vel() {
+    if (samples.length < 2) return [0, 0];
+    var a = samples[0], b = samples[samples.length - 1], dt = (b[0] - a[0]) / 1000;
+    return dt > .004 ? [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt] : [0, 0];
+  }
+  function down(px, py, real, t) {
+    if (mode === 'fling') return false;
+    var r = els[fi].getBoundingClientRect();
+    rotSign = py > r.top + r.height * .62 ? -1 : 1;     // grabbed low, the card turns the other way
+    drag = { real: real, px: px, py: py, x0: X.x, y0: Y.x };
+    mode = 'drag'; X.v = Y.v = 0; samples = []; sample(t);
+    kick(); return true;
+  }
+  function move(px, py, t) {
+    if (!drag) return;
+    var dx = drag.x0 + (px - drag.px) / k, dy = drag.y0 + (py - drag.py) / k;
+    X.x = dx > 0 ? rubber(dx, 120) : dx;       // the wrong way resists
+    Y.x = rubber(Math.abs(dy), 140) * Math.sign(dy) * .6;
+    bk.t = Math.min(1, Math.max(0, -X.x / 150)); bk.x = bk.t;
+    sample(t); kick();
+  }
+  function up(t) {
+    if (!drag) return;
+    sample(t);
+    var v = vel(), dx = X.x; drag = null;
+    if (dx < -80 || (v[0] < -380 && dx < -12)) {
+      mode = 'fling';
+      flingV = [Math.min(-900, v[0]), v[1] * .6]; hideHint();
+    } else {
+      mode = 'spring'; X.t = 0; Y.t = 0; X.v = v[0]; Y.v = v[1];
+      if (dx > 14 || v[0] > 300) showHint();
+    }
+    if (RM && mode === 'fling') swap();
+    kick();
+  }
+
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(stack, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto();
+    if (!down(e.clientX, e.clientY, true, e.timeStamp || performance.now())) return;
+    try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  x.on(stack, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX, e.clientY, e.timeStamp || performance.now()); });
+  function rel(e) { if (drag && drag.real) { up(e.timeStamp || performance.now()); idleUntil = Date.now() + 5000; arm(5500); } }
+  x.on(stack, 'pointerup', rel); x.on(stack, 'pointercancel', rel); x.on(stack, 'lostpointercapture', rel);
+  x.on(stack, 'keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; arm(5500);
+    if (mode === 'fling') return;
+    if (e.key === 'ArrowLeft') { mode = 'fling'; flingV = [-1100, -40]; hideHint(); if (RM) swap(); }
+    else { mode = 'spring'; X.t = 0; X.v = 900; showHint(); }
+    kick();
+  });
+
+  // auto-demo: first the wrong way (hint), then the right way (flick); a ghost finger shows the drag
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function gesture(dx, dy, ms, done) {
+    var rr = stage.getBoundingClientRect(), sr = stack.getBoundingClientRect();
+    var x0 = sr.left + sr.width / 2, y0 = sr.top + sr.height * .42;      // client px
+    function put(cx, cy) { finger.style.left = ((cx - rr.left) / k) + 'px'; finger.style.top = ((cy - rr.top) / k) + 'px'; }
+    put(x0, y0); finger.classList.add('wws-on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      if (!down(x0, y0, false, performance.now())) { finger.classList.remove('wws-on'); done(); return; }
+      var t0 = performance.now();
+      (function go() {
+        if (!auto) return;
+        var now = performance.now(), p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+        if (dx < 0) e = p * p;   // a flick speeds up into the release
+        var cx = x0 + dx * k * e, cy = y0 + dy * k * e;
+        put(cx, cy); move(cx, cy, now);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else { up(performance.now()); finger.classList.remove('wws-on'); auto.t = T.set(done, 300); }
+      })();
+    }, 260);
+  }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || mode === 'fling') { arm(Math.max(400, left)); return; }
+    auto = {};
+    gesture(84, -6, 420, function () {
+      if (!auto) return;
+      auto.t = T.set(function () {
+        if (!auto) return;
+        gesture(-120, 14, 230, function () { auto = null; arm(2600); });
+      }, 1300);
+    });
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(performance.now()); }
+    finger.classList.remove('wws-on'); T.clear(autoT); autoT = 0;
+  }
+
+  fillCard(els[0], 0); fillCard(els[1], 1);
+  fit(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fit(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(1200); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['wrong-way-swipe-hint'] = [
+  '.stack { touch-action: pan-y; }        /* a vertical swipe still scrolls the page */',
+  '.warn { position: absolute; right: 10px; transform: translateX(240px); }   /* the red hint card waits off the edge */',
+  '',
+  'const rubber = (d, dim) => (1 - 1 / (d * .55 / dim + 1)) * dim;   // iOS rubber band',
+  'stack.addEventListener("pointermove", e => {',
+  '  if (!drag) return;',
+  '  const dx = e.clientX - drag.x;',
+  '  card.x = dx > 0 ? rubber(dx, 120) : dx;             // the wrong way resists, the right way follows 1:1',
+  '  card.tint = Math.min(1, card.x / 34);              // the card edge turns red as you pull the wrong way',
+  '  render();',
+  '});',
+  'stack.addEventListener("pointerup", () => {',
+  '  const v = velocity();                              // px/s over the last 90 ms',
+  '  if (card.x < -80 || (v < -380 && card.x < -12)) {',
+  '    fling(Math.min(-900, v));                        // right way: keeps going at release speed, then the next card',
+  '  } else {',
+  '    springTo(0, { response: .42, damping: .72, velocity: v });   // back home with a small overshoot',
+  '    if (card.x > 14 || v > 300) {',
+  '      hint.spring = { response: .45, damping: .58 }; hint.target = 1;   // red card springs in from the edge',
+  '      setTimeout(() => hint.target = 0, 2200);',
+  '    }',
+  '  }',
+  '});',
+  '// render: warn.style.transform = `translateX(${(1 - hint.x) * 200}px) rotate(${(1 - hint.x) * 9}deg)`'
+].join('\n');
+
+/* ---------- coachmark ring hop ---------- */
+demos['coachmark-ring-hop'] = function (st, x) {
+  st.innerHTML = '<div class="crh"><div class="crh-stage">' +
+    '<div class="crh-head"><span class="crh-ttl">Perks</span><span class="crh-bal">1,240 pts</span></div>' +
+    '<div class="crh-row">' +
+    '<button type="button" class="crh-ic" aria-label="Earn"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>Earn</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="Spend"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 10.5a2 2 0 0 1-2 1.5H8.4a2 2 0 0 1-2-1.5zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spend</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Boost</span></button>' +
+    '<button type="button" class="crh-ic" aria-label="History"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v3.5h3.5"/></svg><span>History</span></button>' +
+    '</div><div class="crh-ring" aria-hidden="true"><i></i></div>' +
+    '<div class="crh-bubble"><div class="crh-arrow"></div><div class="crh-cap" aria-live="polite"></div></div>' +
+    '<div class="crh-hint">tap Next, Back or any icon</div>' +
+    '<div class="crh-foot"><div class="crh-dots"><i></i><i></i><i></i><i></i></div><div class="crh-btns"><button type="button" class="crh-back">Back</button><button type="button" class="crh-next">Next</button></div></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.crh-stage', root), T = iosLater();
+  var ring = $('.crh-ring', root), bubble = $('.crh-bubble', root), arrow = $('.crh-arrow', root), cap = $('.crh-cap', root), back = $('.crh-back', root), next = $('.crh-next', root);
+  var icons = [].slice.call(root.querySelectorAll('.crh-ic')), dots = [].slice.call(root.querySelectorAll('.crh-dots i'));
+  var STEPS = [
+    ['Earn points', 'Every card payment earns points.'],
+    ['Spend them', 'Trade points for flights, stays and more.'],
+    ['Boost your rate', 'Round up spare change for 2x points.'],
+    ['See your history', 'Every point you earned, in one list.']
+  ];
+  var step = -1, hopT = 0, curCap = null;
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile; rects are read back in scene units */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  function centreX(i, rel) { var sv = icons[i].querySelector('svg').getBoundingClientRect(); return (sv.left + sv.width / 2 - rel.left) / k; }
+  function aim(i) { var br = bubble.getBoundingClientRect(); arrow.style.left = Math.max(18, Math.min(br.width / k - 18, centreX(i, br))) + 'px'; }
+  function place(i) {
+    var rr = stage.getBoundingClientRect(), sv = icons[i].querySelector('svg').getBoundingClientRect();
+    ring.style.left = centreX(i, rr) + 'px'; ring.style.top = ((sv.top + sv.height / 2 - rr.top) / k) + 'px';
+    aim(i);
+  }
+  function caption(i) {
+    [].slice.call(cap.children).forEach(function (c) { if (c !== curCap) c.remove(); });
+    var n = document.createElement('div');
+    n.innerHTML = '<b></b><small></small>';
+    n.firstChild.textContent = STEPS[i][0]; n.lastChild.textContent = STEPS[i][1];
+    if (curCap) n.className = 'crh-pre';
+    cap.appendChild(n);
+    if (curCap) { var o = curCap; o.className = 'crh-out'; T.set(function () { o.remove(); }, 200); void n.offsetWidth; n.className = ''; }
+    curCap = n;
+  }
+  function go(i) {
+    if (i === step) return;
+    var first = step < 0;
+    step = i;
+    icons.forEach(function (c, j) { c.classList.toggle('crh-cur', j === i); });
+    dots.forEach(function (d, j) { d.classList.toggle('crh-on', j === i); });
+    back.disabled = i === 0;
+    next.textContent = i === STEPS.length - 1 ? 'Got it' : 'Next';
+    bubble.classList.remove('crh-off');
+    caption(i);
+    T.clear(hopT);
+    if (first || RM || !ring.classList.contains('crh-on')) { place(i); ring.classList.remove('crh-on'); void ring.offsetWidth; ring.classList.add('crh-on'); return; }
+    // fade out where it is, jump while invisible, then pop in on the new target with overshoot
+    ring.classList.remove('crh-on');
+    hopT = T.set(function () { place(step); void ring.offsetWidth; ring.classList.add('crh-on'); }, 150);
+    aim(i);
+  }
+  function finish() {
+    T.clear(hopT); ring.classList.remove('crh-on'); bubble.classList.add('crh-off');
+    icons.forEach(function (c) { c.classList.remove('crh-cur'); });
+    dots.forEach(function (d) { d.classList.remove('crh-on'); });
+    next.textContent = 'Replay'; back.disabled = false; step = STEPS.length;
+  }
+  function advance() { if (step >= STEPS.length) { step = -1; go(0); } else if (step === STEPS.length - 1) finish(); else go(step + 1); }
+  function retreat() { if (step >= STEPS.length) { step = -1; go(STEPS.length - 1); } else if (step > 0) go(step - 1); }
+
+  var idleUntil = 0, autoT = 0, vis = true;
+  function user() { idleUntil = Date.now() + 6000; arm(6000); }
+  x.on(next, 'click', function () { user(); advance(); });
+  x.on(back, 'click', function () { user(); retreat(); });
+  icons.forEach(function (c, j) { x.on(c, 'click', function () { user(); if (step >= STEPS.length) step = -1; go(j); }); });
+
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    advance();
+    arm(step >= STEPS.length ? 1600 : 2600);
+  }
+
+  fit(); go(0);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fit(); if (step >= 0 && step < STEPS.length) place(step); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on; root.classList.toggle('crh-paused', !on);
+    if (on) { if (step >= 0 && step < STEPS.length) place(step); if (!autoT) arm(2600); }
+    else { T.clear(autoT); autoT = 0; }
+  });
+  x.offs.push(function () { vis = false; T.all(); });
+};
+CODE['coachmark-ring-hop'] = [
+  '.ring { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;',
+  '  border: 2px solid #8b7bff; box-shadow: 0 0 14px #8b7bff8c; pointer-events: none;',
+  '  opacity: 0; transform: scale(.7); transition: opacity .14s, transform .14s cubic-bezier(.4,0,1,1); }',
+  '.ring.on { opacity: 1; transform: scale(1); transition: opacity .2s ease-out, transform .38s cubic-bezier(.34,1.56,.64,1); }',
+  '.ring i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #8b7bff; opacity: 0; }',
+  '.ring.on i { animation: pulse 1.4s cubic-bezier(.2,.6,.35,1) .3s infinite; }   /* the border pulses outward */',
+  '@keyframes pulse { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(1.55); opacity: 0; } }',
+  '/* captions crossfade: the old one lifts out, the new one rises in */',
+  '.cap > div { grid-area: 1 / 1; transition: opacity .22s .06s, transform .3s cubic-bezier(.2,.8,.2,1) .06s; }',
+  '.cap > div.pre { opacity: 0; transform: translateY(6px); transition: none; }',
+  '.cap > div.out { opacity: 0; transform: translateY(-6px); transition: opacity .12s, transform .14s; }',
+  '',
+  '// hop: fade out where it is, move while invisible, pop in on the next target',
+  'function go(i) {',
+  '  ring.classList.remove("on");',
+  '  setTimeout(() => {',
+  '    const r = targets[i].getBoundingClientRect(), o = root.getBoundingClientRect();',
+  '    ring.style.left = r.left + r.width / 2 - o.left + "px";',
+  '    ring.style.top = r.top + r.height / 2 - o.top + "px";',
+  '    void ring.offsetWidth;                  // restart the pop and the pulse',
+  '    ring.classList.add("on");',
+  '  }, 150);',
+  '  crossfadeCaption(STEPS[i]);',
+  '}'
+].join('\n');
+
+/* ---------- reward burst pop ---------- */
+demos['reward-burst-pop'] = function (st, x) {
+  var BOLT = '<span class="rbp-bolt"><i></i></span>';
+  st.innerHTML = '<div class="rbp"><div class="rbp-stage">' +
+    '<div class="rbp-bar"><span class="rbp-title">Today</span><button class="rbp-hud" type="button" aria-label="Energy 24. Tap to reset."><span class="rbp-bolt rbp-hico" aria-hidden="true"><i></i></span><span class="rbp-num" aria-hidden="true"><b>24</b></span></button></div>' +
+    '<div class="rbp-card"><div class="rbp-ring" aria-hidden="true">' + BOLT + '</div><div class="rbp-txt"><strong>Daily goal met</strong><span>5 of 5 lessons done</span></div>' +
+    '<button class="rbp-claim" type="button"><span class="rbp-cl">Claim +5</span><span class="rbp-done">Claimed</span></button></div>' +
+    '<div class="rbp-hint">Tap Claim. Tap the counter to reset</div>' +
+    '<div class="rbp-dim" aria-hidden="true"></div><div class="rbp-fx" aria-hidden="true"><div class="rbp-rays"></div><div class="rbp-big">' + BOLT + '</div><div class="rbp-plus">+5 energy</div></div>' +
+    '<div class="rbp-ghost" aria-hidden="true"></div>' +
+    '</div></div>';
+  var root = st.firstChild, stage = $('.rbp-stage', root), T = iosLater();
+  var hud = $('.rbp-hud', root), hico = $('.rbp-hico', root), num = $('.rbp-num', root);
+  var claimBtn = $('.rbp-claim', root), big = $('.rbp-big', root), rays = $('.rbp-rays', root), plus = $('.rbp-plus', root);
+  var dim = $('.rbp-dim', root), ghost = $('.rbp-ghost', root);
+  var BASE = 24, count = BASE, claimed = false, busy = false, lastUser = -1e9;
+  var raf = 0, last = 0, acc = 0, STEP = 1 / 240, vis = true, inF = false;
+  var phase = 'idle', phaseT = 0, bigPos = { x: 180, y: 118 }, popX = 0, SZ = 88;
+
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile */
+  var k = 1;
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; k = Math.min(w / 360, h / 260);
+    stage.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,' + ((h - 260 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  // Apple spring from (response, damping ratio): k = (2 pi / response)^2, c = 4 pi zeta / response, unit mass
+  function spring(resp, zeta) { var w = 2 * Math.PI / resp; return { k: w * w, c: 2 * zeta * w, x: 0, v: 0, t: 0 }; }
+  var pop = spring(.42, .58), punch = spring(.3, .38), rayS = spring(.5, .85);
+  function sstep(s, dt) { var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; }
+  function settled(s) { return Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-2; }
+  function rel(el) { var r = el.getBoundingClientRect(), o = stage.getBoundingClientRect(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; }
+
+  function setCount(n) {
+    var up = n > count; count = n;
+    hud.setAttribute('aria-label', 'Energy ' + n + '. Tap to reset.');
+    var old = num.lastElementChild, nb = document.createElement('b'); nb.textContent = n; num.appendChild(nb);
+    if (RM) { old.remove(); return; }
+    old.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + (up ? -100 : 100) + '%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards' }).onfinish = function () { old.remove(); };
+    nb.animate([{ transform: 'translateY(' + (up ? 100 : -100) + '%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.3, .7, .2, 1)' });
+  }
+
+  // the whole effect is the oversized pop: rays open, the icon springs in past full size and settles,
+  // holds a beat with its label, then shrinks away in place. The counter only updates; nothing flies to it.
+  function claim() {
+    if (claimed || busy) return;
+    claimed = true; busy = true; root.classList.add('rbp-claimed');
+    if (RM) { setCount(count + 5); busy = false; return; }
+    pop = spring(.42, .58); pop.t = 1; rayS.x = 0; rayS.v = 0; rayS.t = 1;
+    big.style.opacity = 1; phase = 'pop'; phaseT = 0;
+    // a ring of sparks leaves the icon as it lands past full size
+    T.set(function () {
+      if (phase !== 'pop') return;
+      for (var j = 0; j < 12; j++) {
+        var sp = document.createElement('span'); sp.className = 'rbp-spark';
+        sp.style.left = bigPos.x + 'px'; sp.style.top = bigPos.y + 'px'; stage.appendChild(sp);
+        var an = j / 12 * Math.PI * 2 + Math.random() * .3, d = 54 + Math.random() * 26;
+        sp.animate([{ transform: 'translate(0,0) scale(1.4)', opacity: 1 }, { transform: 'translate(' + (Math.cos(an) * d).toFixed(1) + 'px,' + (Math.sin(an) * d).toFixed(1) + 'px) scale(.2)', opacity: 0 }], { duration: 520 + Math.random() * 160, easing: 'cubic-bezier(.15, .7, .3, 1)' }).onfinish = function () { this.effect.target.remove(); };
+      }
+    }, 120);
+    wake();
+  }
+  function dismiss() {
+    if (phase !== 'pop') return;
+    // a small swell first (anticipation), then a critically damped shrink, quicker than the entrance
+    phase = 'out'; pop = spring(.3, 1); pop.x = popX; pop.v = 1.6; pop.t = 0; rayS.t = 0;
+    wake();
+  }
+  function reset() {
+    if (busy || !claimed) { if (!busy) { punch.v -= 3; wake(); } return; }
+    claimed = false; root.classList.remove('rbp-claimed');
+    if (RM) { setCount(BASE); return; }
+    punch.v -= 4; wake();
+    // count back down one at a time so the change is readable both ways
+    var n = count - BASE, i = 0;
+    (function tick() { if (claimed || count <= BASE) return; setCount(count - 1); i++; if (i < n) T.set(tick, 70); })();
+  }
+
+  function frame(t) {
+    raf = 0; if (!vis) return; inF = true;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) { sstep(pop, STEP); sstep(punch, STEP); sstep(rayS, STEP); acc -= STEP; }
+    if (phase === 'pop' || phase === 'out') {
+      phaseT += dt;
+      var sc = Math.max(0, pop.x); popX = pop.x;
+      big.style.transform = 'translate(' + (bigPos.x - SZ / 2) + 'px,' + (bigPos.y - SZ / 2) + 'px) scale(' + sc.toFixed(4) + ') rotate(' + ((1 - Math.min(1, sc)) * -24).toFixed(2) + 'deg)';
+      var la = phase === 'pop' ? Math.min(1, Math.max(0, (phaseT - .18) / .2)) : Math.min(1, Math.max(0, sc));
+      plus.style.opacity = la.toFixed(3);
+      plus.style.transform = 'translate(' + bigPos.x + 'px,' + (bigPos.y + SZ / 2 + 8 + (1 - la) * 6).toFixed(2) + 'px)';
+      if (phase === 'pop' && phaseT > 1.25) dismiss();
+      if (phase === 'out' && pop.x < .01 && Math.abs(pop.v) < .05) {
+        big.style.opacity = 0; plus.style.opacity = 0; phase = 'idle'; busy = false;
+        setCount(count + 5); punch.v += 4;
+      }
+    }
+    var r = Math.max(0, Math.min(1, rayS.x));
+    rays.style.opacity = r; dim.style.opacity = (.86 * r).toFixed(3);
+    rays.style.transform = 'translate(' + (bigPos.x - 180) + 'px,' + (bigPos.y - 130) + 'px) scale(' + (.4 + .6 * Math.max(0, rayS.x)) + ') rotate(' + (t / 40 % 360) + 'deg)';
+    hud.style.transform = 'scale(' + (1 + punch.x * .07) + ')';
+    hico.style.transform = 'scale(' + (1 + punch.x * .16) + ') rotate(' + punch.x * -6 + 'deg)';
+    inF = false;
+    if (phase !== 'idle' || !settled(pop) || !settled(punch) || !settled(rayS)) raf = requestAnimationFrame(frame);
+    else { last = 0; acc = 0; }
+  }
+  function wake() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  x.on(claimBtn, 'click', function (e) { if (e.isTrusted) lastUser = performance.now(); if (phase === 'pop') { dismiss(); return; } claim(); });
+  x.on(root, 'click', function (e) { if (phase === 'pop' && phaseT > .25 && !claimBtn.contains(e.target)) dismiss(); });
+  x.on(hud, 'click', function (e) { if (e.isTrusted) lastUser = performance.now(); reset(); });
+
+  // auto-demo: a ghost finger taps Claim, then the counter, in a loop while idle
+  function tap(el, fn) {
+    var r = rel(el), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    ghost.style.transition = 'none'; ghost.style.transform = 'translate(' + (cx + 24) + 'px,' + (cy + 36) + 'px)'; void ghost.offsetWidth;
+    ghost.style.transition = 'opacity .25s ease, scale .12s ease, transform .42s cubic-bezier(.3, .8, .3, 1)';
+    ghost.style.opacity = 1; ghost.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    T.set(function () { ghost.classList.add('rbp-down'); el.classList.add('rbp-press'); }, 460);
+    T.set(function () { ghost.classList.remove('rbp-down'); el.classList.remove('rbp-press'); fn(); }, 570);
+    T.set(function () { ghost.style.opacity = 0; }, 950);
+  }
+  if (!RM) x.timer(function () {
+    if (!vis || document.hidden || busy || performance.now() - lastUser < 6000) return;
+    if (claimed) tap(hud, reset); else tap(claimBtn, claim);
+  }, 3200);
+
+  fit();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) { vis = on; if (on) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['reward-burst-pop'] = [
+  '.rays { position: absolute; width: 300px; height: 300px; border-radius: 50%;',
+  '  background: repeating-conic-gradient(#ffd25722 0 10deg, transparent 10deg 30deg);',
+  '  mask: radial-gradient(circle, #000 20%, transparent 68%); }',
+  '.big { position: absolute; width: 88px; height: 88px; }   /* far bigger than the 18 px icon in the counter */',
+  '',
+  'const spring = (resp, damp) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * damp / resp, x: 0, v: 0, t: 0 });',
+  'function claim() {',
+  '  pop = spring(.42, .58); pop.t = 1;          // low damping: the icon overshoots past full size',
+  '  rays.t = 1;                                 // ray disc and dim layer fade in (response .5, damping .85)',
+  '  setTimeout(sparkRing, 120);                 // 12 sparks fly out as it lands',
+  '  setTimeout(dismiss, 1250);                  // hold a beat with the +5 label',
+  '}',
+  'function dismiss() {',
+  '  pop = spring(.3, 1); pop.x = 1; pop.v = 1.6; pop.t = 0;   // a small swell, then a critically damped shrink',
+  '  rays.t = 0;',
+  '}',
+  'function frame(t) {',
+  '  step(pop); step(rays);',
+  '  big.style.transform = `scale(${Math.max(0, pop.x)}) rotate(${(1 - Math.min(1, pop.x)) * -24}deg)`;',
+  '  raysEl.style.transform = `scale(${.4 + .6 * rays.x}) rotate(${t / 40 % 360}deg)`;  // the rays keep turning',
+  '  dimEl.style.opacity = .86 * rays.x;',
+  '  if (shrinking && pop.x < .01) counter.set(count + 5);   // only then does the counter tick up, with a punch',
+  '  requestAnimationFrame(frame);',
+  '}'
 ].join('\n');
