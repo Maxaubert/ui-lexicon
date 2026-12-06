@@ -249,7 +249,11 @@ var E = [
   ['text', 'Directional number swap', 'motion-blur stepper value, up-down number swap, directional counter', 'Pressing plus or minus makes the old number blur and slide out in the direction of the change, while the new one comes in from the other side.', 'new'],
   ['heroes', 'Pinwheel snap assembly', 'pillar-to-ring build-up, bars to ring, chart assembly intro', 'Coloured bars pulse one by one, then each bar flies to its own place in a ring, and the set snaps together as one round chart with the score in the middle.', 'new'],
   ['heroes', 'Palette-tinted backdrop', 'artwork-tinted backdrop, colour-matched background, ambient carousel tint', 'As you swipe a carousel, the gradient behind it blends to colours that match the card in the middle, and the title and dots change with it.', 'new'],
-  ['page', 'Zipper unzip reveal', 'zip unlock splash, unzip to start, zipper gate', 'Dragging a zipper pull down splits a fabric surface in two along a curved seam with curled edges. Pulled far enough, the halves swing away and show the screen underneath.', 'new']
+  ['page', 'Zipper unzip reveal', 'zip unlock splash, unzip to start, zipper gate', 'Dragging a zipper pull down splits a fabric surface in two along a curved seam with curled edges. Pulled far enough, the halves swing away and show the screen underneath.', 'new'],
+  ['page', 'Blur-scale screen swap', 'depth paging, blur page transition, scale and blur section swap', 'Moving to the next section blurs, shrinks and fades the current screen, while the next one comes in sharp from slightly larger. A dot rail on the edge shows which section you are on.', 'new'],
+  ['lists', 'Pull-down header morph', 'overscroll title-to-logo morph, stretchy header, pull to reveal the score', 'Pulling a feed down stretches its header, and the title text shrinks away while a large logo or score grows in its place. Letting go springs the header back to the plain title.', 'new'],
+  ['lists', 'Overscroll back pull', 'end-of-scroll swipe back, pull past the end to go back, overscroll navigation', 'Pulling past the end of a list grows a circle whose arrow turns from down to left. Let go past the threshold and the screen slides back to the previous one; short of it, the list springs back.', 'new'],
+  ['media', 'Shake-to-develop photo', 'instant photo develop, develop reveal, shake to reveal', 'An undeveloped instant photo starts milky and pale and slowly gains colour and contrast. Shaking it back and forth makes it develop faster, and a waving hand shows what to do.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -486,7 +490,11 @@ var META = {
   'directional-number-swap': { c: 2, r: 2, bg: 'ink', hint: 'click plus or minus: the number slides out in the direction of the change', act: 'Click' },
   'pinwheel-snap-assembly': { c: 2, r: 2, bg: 'ink', hint: 'the bars pulse, then snap into a ring; click to build or split it', act: 'Click', hc: 'bl' },
   'palette-tinted-backdrop': { c: 2, r: 2, bg: 'ink', hint: 'drag or flick the cards, or click a dot: the backdrop takes the colours of the middle card', act: 'Drag or click', hc: 'bl' },
-  'zipper-unzip-reveal': { c: 2, r: 2, bg: 'ink', hint: 'drag the zipper pull down to open it; Get started zips it up again', act: 'Drag', hc: 'tr' }
+  'zipper-unzip-reveal': { c: 2, r: 2, bg: 'ink', hint: 'drag the zipper pull down to open it; Get started zips it up again', act: 'Drag', hc: 'tr' },
+  'blur-scale-screen-swap': { c: 2, r: 2, bg: 'ink', hint: 'click the tile for the next section or click a dot; the arrow keys work too', act: 'Click' },
+  'pull-down-header-morph': { c: 2, r: 2, bg: 'ink', hint: 'drag the feed down: the title turns into the score; let go and it springs back', act: 'Drag', hc: 'bl' },
+  'overscroll-back-pull': { c: 2, r: 2, bg: 'ink', hint: 'drag the thread up past its end until the arrow turns, then let go to go back', act: 'Drag', hc: 'bl' },
+  'shake-to-develop-photo': { c: 2, r: 2, bg: 'ink', hint: 'drag the photo and shake it from side to side to develop it; tap it when done for a new one', act: 'Drag' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -577,6 +585,8 @@ var SUB = {
   'swipe-actions': 'Swipe and pull',
   'rubber-band-overscroll': 'Swipe and pull',
   'pull-to-refresh-spoke-spinner': 'Swipe and pull',
+  'pull-down-header-morph': 'Swipe and pull',
+  'overscroll-back-pull': 'Swipe and pull',
   'pinch-density-zoom': 'Swipe and pull',
   /* Lists and collections: Drag, drop and reorder */
   'drag-handle': 'Drag, drop and reorder',
@@ -742,6 +752,7 @@ var SUB = {
   /* Page and scroll: Pinned and paged scrolling */
   'sticky-scroll-reveal': 'Pinned and paged scrolling',
   'section-hijack': 'Pinned and paged scrolling',
+  'blur-scale-screen-swap': 'Pinned and paged scrolling',
   'scroll-fly-through': 'Pinned and paged scrolling',
   /* Page and scroll: Page and theme transitions */
   'view-transitions': 'Page and theme transitions',
@@ -754,6 +765,7 @@ var SUB = {
   'lens': 'Compare and reveal',
   'spotlight-reveal': 'Compare and reveal',
   'scratch-off-card': 'Compare and reveal',
+  'shake-to-develop-photo': 'Compare and reveal',
   'fog-wipe': 'Compare and reveal',
   /* Images and media: Distort and filter */
   'crt-scanlines': 'Distort and filter',
@@ -22665,4 +22677,664 @@ CODE['zipper-unzip-reveal'] = [
   '};',
   '// at the bottom stop the two halves swing away (off goes 0 to W / 2 + 40 on a spring) and the screen is live',
   'function frame() { ctx.clearRect(0, 0, W, H); half(-1, open * (W / 2 + 40)); half(1, open * (W / 2 + 40)); drawSlider(py()); }'
+].join('\n');
+
+/* ===== batch: blur-scale screen swap, pull-down header morph, overscroll back pull, shake-to-develop photo ===== */
+
+/* ---------- blur-scale screen swap ---------- */
+demos['blur-scale-screen-swap'] = function (st, x) {
+  st.innerHTML = '<div class="bss"><div class="bss-deck" aria-hidden="true">' +
+    '<section class="bss-scr bss-s1"><div class="bss-art bss-rings"><i class="bss-r"></i></div>' +
+    '<div class="bss-txt"><small>Energy</small><b>412<span>/500 kcal</span></b><em>82% of daily goal</em></div></section>' +
+    '<section class="bss-scr bss-s2"><div class="bss-art bss-heart"><svg viewBox="0 0 64 40"><path d="M0 22h16l4-8 6 18 6-28 5 18h27"></path></svg></div>' +
+    '<div class="bss-txt"><small>Heart</small><b>68<span> bpm</span></b><em>Resting, steady</em></div></section>' +
+    '<section class="bss-scr bss-s3"><div class="bss-art bss-bars"><i style="--h:.45"></i><i style="--h:.8"></i><i style="--h:.62"></i><i style="--h:.95"></i><i style="--h:.5"></i><i style="--h:.72"></i><i style="--h:.38"></i></div>' +
+    '<div class="bss-txt"><small>Sleep</small><b>7<span>h </span>42<span>min</span></b><em>Deep sleep 1 h 18 min</em></div></section>' +
+    '<section class="bss-scr bss-s4"><div class="bss-art bss-steps"><b>9&#8201;214</b><i><u></u></i></div>' +
+    '<div class="bss-txt"><small>Steps</small><b>6.8<span> km</span></b><em>Above your average</em></div></section></div>' +
+    '<div class="bss-sc" tabindex="0" role="button" aria-label="Health sections. Click or use the arrow keys to go to the next one"></div>' +
+    '<div class="bss-rail" role="tablist" aria-label="Sections"><button type="button" role="tab" aria-label="Energy"></button><button type="button" role="tab" aria-label="Heart"></button>' +
+    '<button type="button" role="tab" aria-label="Sleep"></button><button type="button" role="tab" aria-label="Steps"></button></div>' +
+    '<div class="bss-hint">click, or use the dots</div></div>';
+  var root = st.firstChild, T = iosLater();
+  var sc = $('.bss-sc', root), scr = [].slice.call(root.querySelectorAll('.bss-scr')), dots = [].slice.call(root.querySelectorAll('.bss-rail button'));
+  var N = scr.length, rq = 0, lastF = -1, pos = 0, anim = 0, vis = true, idleUntil = 0, autoT = 0;
+  // narrow tiles: smaller art so the numbers still fit
+  function fit() {
+    var small = root.clientWidth < 330;
+    root.classList.toggle('bss-small', small);
+    lastF = -1; render();
+  }
+  function render() {
+    rq = 0;
+    var f = pos;
+    if (Math.abs(f - lastF) < 1e-4) return;
+    lastF = f;
+    for (var i = 0; i < N; i++) {
+      var p = f - i, s = scr[i].style;
+      if (p >= 1 || p <= -1) { s.visibility = 'hidden'; continue; }
+      s.visibility = '';
+      if (p >= 0) {   // leaving: blur, shrink and fade in place
+        s.opacity = (RM ? Math.max(0, 1 - 2 * p) : 1 - p).toFixed(3);   // reduced motion: a plain dip-through crossfade
+        s.transform = RM ? '' : 'scale(' + (1 - .12 * p).toFixed(4) + ')';
+        s.filter = RM || p < .005 ? '' : 'blur(' + (12 * p).toFixed(2) + 'px)';
+        s.zIndex = 1;
+      } else {        // entering: sharp, from slightly larger, fading up
+        var q = -p;
+        s.opacity = (RM ? Math.max(0, 1 - 2 * q) : Math.min(1, (1 - q) * 1.15)).toFixed(3);
+        s.transform = RM ? '' : 'scale(' + (1 + .14 * q * q + .04 * q).toFixed(4) + ')';
+        s.filter = '';
+        s.zIndex = 2;
+      }
+    }
+    for (var j = 0; j < N; j++) {
+      var a = Math.max(0, 1 - Math.abs(f - j));
+      dots[j].style.height = (6 + 12 * a).toFixed(2) + 'px';
+      dots[j].style.opacity = (.3 + .7 * a).toFixed(3);
+      dots[j].setAttribute('aria-selected', a > .5 ? 'true' : 'false');
+    }
+  }
+  function req() { if (!rq) rq = requestAnimationFrame(render); }
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = 0; } }
+  function cur() { return Math.round(pos); }
+  // progress lives in pos (0 to N - 1), not in a scroll container, so the wheel and a swipe over the tile still scroll the page
+  function go(i, byAuto) {
+    i = clamp(i, 0, N - 1);
+    if (!byAuto) { idleUntil = Date.now() + 5000; arm(5200); }
+    stopAnim();
+    var from = pos, to = i, ms = 620 + 140 * Math.min(2, Math.abs(to - from) - 1);
+    if (RM || Math.abs(to - from) < 1e-3) { pos = to; req(); return; }
+    var t0 = performance.now();
+    (function stepA(now) {
+      var u = Math.min(1, (now - t0) / ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      pos = from + (to - from) * e; lastF = -1; render();
+      anim = u < 1 && vis ? requestAnimationFrame(stepA) : 0;
+      if (!anim) pos = to;
+    })(t0);
+  }
+  var udir = 1;
+  x.on(sc, 'click', function () {
+    var c = Math.round(anim ? pos + .5 * udir : pos);
+    if (c + udir > N - 1 || c + udir < 0) udir = -udir;
+    go(c + udir);
+  });
+  x.on(sc, 'keydown', function (e) {
+    var k = e.key, c = cur();
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); go(c + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(c - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(N - 1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); sc.click(); }
+  });
+  dots.forEach(function (d, i) { x.on(d, 'click', function () { go(i); }); });
+  // auto demo: page down through the sections, then back up, on a loop
+  var dir = 1;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || anim) { arm(Math.max(400, left)); return; }
+    var c = cur();
+    if (c + dir > N - 1 || c + dir < 0) dir = -dir;
+    go(c + dir, true);
+    arm(2600);
+  }
+  fit();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { req(); if (!autoT) arm(1400); }
+    else { T.clear(autoT); autoT = 0; if (anim) { stopAnim(); pos = Math.round(pos); lastF = -1; } if (rq) { cancelAnimationFrame(rq); rq = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); stopAnim(); if (rq) { cancelAnimationFrame(rq); rq = 0; } });
+};
+CODE['blur-scale-screen-swap'] = [
+  '// one progress value f (0 to N - 1) drives every screen; easing it between whole numbers is the transition',
+  'function render(f) {',
+  '  screens.forEach((s, i) => {',
+  '    const p = f - i;                                   // 0 = on screen, 0..1 = leaving, -1..0 = coming in',
+  '    s.style.visibility = Math.abs(p) >= 1 ? "hidden" : "";',
+  '    if (p >= 0) {                                      // leaving: blur, shrink and fade in place',
+  '      s.style.opacity = 1 - p;',
+  '      s.style.transform = `scale(${1 - .12 * p})`;',
+  '      s.style.filter = `blur(${12 * p}px)`;',
+  '      s.style.zIndex = 1;',
+  '    } else {                                           // entering: sharp, from a little larger',
+  '      const q = -p;',
+  '      s.style.opacity = Math.min(1, (1 - q) * 1.15);',
+  '      s.style.transform = `scale(${1 + .14 * q * q + .04 * q})`;',
+  '      s.style.filter = "";',
+  '      s.style.zIndex = 2;',
+  '    }',
+  '  });',
+  '  dots.forEach((d, j) => { const a = Math.max(0, 1 - Math.abs(f - j)); d.style.height = 6 + 12 * a + "px"; });',
+  '}',
+  '',
+  'function go(to) {                                    // click, arrow key or dot: ease f to the next whole number',
+  '  const from = f, t0 = performance.now(), ms = 620;',
+  '  requestAnimationFrame(function step(now) {',
+  '    const u = Math.min(1, (now - t0) / ms);',
+  '    const e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;   // ease in-out cubic',
+  '    render(f = from + (to - from) * e);',
+  '    if (u < 1) requestAnimationFrame(step);',
+  '  });',
+  '}',
+  '// reduced motion: skip the scale and blur and use a plain crossfade'
+].join('\n');
+
+/* ---------- pull-down header morph ---------- */
+demos['pull-down-header-morph'] = function (st, x) {
+  st.innerHTML = '<div class="phm"><div class="phm-phone"><div class="phm-vp" aria-label="Game feed. Pull down to see the score">' +
+    '<div class="phm-hd"><div class="phm-hd-bg" aria-hidden="true"></div>' +
+    '<div class="phm-hd-txt"><b>Home vs Away</b><span>Q4 &middot; 2:11 &middot; Live</span></div>' +
+    '<div class="phm-logo" aria-hidden="true"><span class="phm-tm phm-tm-a">HOM</span><span class="phm-score"><b>24</b><i>&ndash;</i><b>27</b></span><span class="phm-tm phm-tm-b">AWY</span></div></div>' +
+    '<div class="phm-feed">' +
+    '<div class="phm-post"><span class="phm-av" style="background:#e8484b"></span><span class="phm-tx"><b>League</b><span style="width:86%"></span><span style="width:58%"></span></span></div>' +
+    '<div class="phm-post"><span class="phm-av" style="background:#3b6fe0"></span><span class="phm-tx"><b>Away FC</b><span style="width:72%"></span><span style="width:44%"></span></span></div>' +
+    '<div class="phm-post"><span class="phm-av" style="background:#f2b84b"></span><span class="phm-tx"><b>Matchday</b><span style="width:80%"></span><span style="width:50%"></span></span></div>' +
+    '<div class="phm-post"><span class="phm-av" style="background:#8a7bff"></span><span class="phm-tx"><b>Recap</b><span style="width:66%"></span><span style="width:38%"></span></span></div>' +
+    '</div><span class="phm-finger" aria-hidden="true"></span></div></div><div class="phm-hint">drag the feed down and let go</div></div>';
+  var root = st.firstChild, T = iosLater();
+  var vp = x.dragArea($('.phm-vp', root)), hd = $('.phm-hd', root), feed = $('.phm-feed', root);   // a finger pulls only after a tap on the tile
+  var txt = $('.phm-hd-txt', root), logo = $('.phm-logo', root), finger = $('.phm-finger', root);
+  function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+  var H0 = 46;    // header height at rest
+  var TH = 64;    // shown pull at which the logo has fully formed
+  var C = .55;    // the iOS rubber-band constant
+  var D = 1;
+  var y = b5Sp(.4, 1, 0);       // pull offset: settles like a scroll view (response .4, no bounce)
+  var m = b5Sp(.3, .64, 0);     // logo morph: follows the pull with a little overshoot, so the badges pop into place
+  var drag = null, formed = false;
+  function measure() { D = Math.max(220, vp.clientHeight * 1.6); }
+  function band(v) { return v <= 0 ? 0 : (1 - 1 / (v * C / D + 1)) * D; }
+  function unband(v) { v = clamp(v, 0, D * .98); return (D / C) * (v / (D - v)); }
+  function render() {
+    var yy = Math.max(0, y.x), p = clamp(yy / TH, 0, 1.4), q = Math.max(0, m.x);
+    hd.style.height = (H0 + yy).toFixed(2) + 'px';
+    feed.style.transform = 'translate3d(0,' + yy.toFixed(2) + 'px,0)';
+    hd.style.setProperty('--p', smooth(.1, .9, p).toFixed(3));
+    // one morph value drives both layers, with a gap between them so title and logo never sit on top of each other
+    var e = smooth(0, .42, q);
+    txt.style.opacity = (1 - e).toFixed(3);
+    txt.style.transform = 'translateY(' + (-7 * e).toFixed(2) + 'px) scale(' + (1 - .22 * e).toFixed(4) + ')';
+    logo.style.opacity = smooth(.36, .75, q).toFixed(3);
+    logo.style.transform = 'translate(-50%,-50%) scale(' + (.35 + .65 * Math.max(0, (q - .25) / .75)).toFixed(4) + ')';
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    if (!drag) { y.t = 0; b5Step(y, dt); }
+    m.t = smooth(.18, 1, Math.max(0, y.x) / TH);   // 0 until the pull starts to count, then 1 by the threshold
+    b5Step(m, dt);
+  }
+  function busy() { return drag || !b5Still(y, .05) || !b5Still(m, .002); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) { last = 0; return; }
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame);
+    else { y.x = y.t; y.v = 0; m.x = m.t; m.v = 0; render(); last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  // one drag, shared by the pointer and the ghost finger
+  function down(py) { measure(); drag = { y0: py, r0: unband(Math.max(0, y.x)), smp: [{ t: performance.now(), y: y.x }] }; y.v = 0; kick(); }
+  function move(py) {
+    if (!drag) return;
+    var now = performance.now(), s = drag.smp;
+    y.x = band(drag.r0 + (py - drag.y0)); y.t = y.x;
+    s.push({ t: now, y: y.x }); while (s.length > 2 && now - s[0].t > 90) s.shift();
+    var f = y.x >= TH;
+    if (f !== formed) { formed = f; if (f && !RM) m.v += 2.2; }   // crossing the line: a small kick stands in for the haptic tick
+    kick();
+  }
+  function up(cancel) {
+    if (!drag) return;
+    var s = drag.smp, a = s[0], z = s[s.length - 1], dt = (z.t - a.t) / 1000;
+    y.v = cancel || performance.now() - z.t > 80 || dt < .012 ? 0 : (z.y - a.y) / dt;   // the release speed of what you see
+    drag = null; formed = false; kick();
+  }
+  var idleUntil = 0, auto = null, autoT = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    if (e.pointerType === 'touch' && !x.engaged()) return;   // before a tap on the tile, a finger swipe scrolls the page
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    vp.classList.add('phm-grab'); down(e.clientY);
+  });
+  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
+  function release(e) {
+    if (drag && !drag.auto) { vp.classList.remove('phm-grab'); idleUntil = Date.now() + 5000; up(e.type === 'pointercancel'); arm(5200); }
+  }
+  x.on(vp, 'pointerup', release);
+  x.on(vp, 'pointercancel', release);
+  x.on(vp, 'lostpointercapture', release);
+  // auto demo: a ghost finger pulls the feed past the line, holds, and lets go
+  function ease(v) { return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || !b5Still(y, .05)) { arm(Math.max(400, left)); return; }
+    measure();
+    var h = vp.clientHeight, base = vp.getBoundingClientRect().top, from = h * .3, to = Math.min(h - 6, from + unband(TH * 1.25));
+    auto = {};
+    finger.style.top = from + 'px'; finger.classList.add('phm-on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(base + from); drag.auto = true;
+      var t0 = performance.now();
+      (function goF() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / 950), py = from + (to - from) * ease(p);
+        finger.style.top = py + 'px'; move(base + py);
+        if (p < 1) auto.raf = requestAnimationFrame(goF);
+        else auto.t = T.set(function () {
+          if (!auto) return;
+          finger.classList.remove('phm-on'); up(); auto = null; arm(3800);
+        }, 700);
+      })();
+    }, 220);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; }
+    if (drag && drag.auto) up();
+    finger.classList.remove('phm-on');
+    T.clear(autoT); autoT = 0;
+  }
+  measure(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['pull-down-header-morph'] = [
+  '// the pull offset y goes through the rubber-band curve, and one morph value m swaps title for logo',
+  'const H0 = 46, TH = 64, C = .55;                      // header height, logo threshold, iOS band constant',
+  'const band = (d) => (1 - 1 / (d * C / D + 1)) * D;    // D = about 1.6 x the view height',
+  'const smooth = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };',
+  '',
+  'feed.onpointermove = (e) => { if (drag) y.x = y.t = band(e.clientY - drag.y0); };',
+  'feed.onpointerup = () => { drag = null; y.t = 0; };  // spring back (response .4 s, no bounce)',
+  '',
+  'function frame(dt) {',
+  '  step(y, dt);                                       // springs: stiffness (2 pi / response)^2',
+  '  m.t = smooth(.18, 1, y.x / TH); step(m, dt);       // morph spring: response .3 s, damping .64 (a small overshoot)',
+  '  header.style.height = H0 + y.x + "px";',
+  '  feed.style.transform = `translateY(${y.x}px)`;',
+  '  const e = smooth(0, .42, m.x);                     // the title leaves first ...',
+  '  title.style.opacity = 1 - e;',
+  '  title.style.transform = `translateY(${-7 * e}px) scale(${1 - .22 * e})`;',
+  '  logo.style.opacity = smooth(.36, .75, m.x);        // ... then the logo grows in, so they never overlap',
+  '  logo.style.transform = `translate(-50%, -50%) scale(${.35 + .65 * Math.max(0, (m.x - .25) / .75)})`;',
+  '}',
+  '// crossing TH while dragging adds a small kick to m.v, a visual stand-in for a haptic tick'
+].join('\n');
+
+/* ---------- overscroll back pull ---------- */
+demos['overscroll-back-pull'] = function (st, x) {
+  var P = [['mara.builds', '#ff7a3d', 84], ['jonas', '#3de0ff', 70], ['ilse.k', '#c8ff2e', 90], ['teo', '#ff4fa3', 62], ['mara.builds', '#ff7a3d', 78], ['ruth', '#9a7bff', 66]];
+  st.innerHTML = '<div class="obp"><div class="obp-phone">' +
+    '<div class="obp-scr obp-home" aria-hidden="true"><div class="obp-nav"><b>For you</b></div>' +
+    '<button class="obp-open" type="button" tabindex="-1"><span class="obp-av" style="background:#ff7a3d">M</span><span class="obp-tx"><b>mara.builds</b><span style="width:88%"></span><span style="width:60%"></span><em>12 replies &middot; open thread</em></span></button>' +
+    '<div class="obp-row"><span class="obp-av" style="background:#3de0ff"></span><span class="obp-tx"><span style="width:74%"></span><span style="width:46%"></span></span></div>' +
+    '<div class="obp-row"><span class="obp-av" style="background:#c8ff2e"></span><span class="obp-tx"><span style="width:80%"></span><span style="width:52%"></span></span></div>' +
+    '<div class="obp-dim"></div></div>' +
+    '<div class="obp-scr obp-thread"><div class="obp-nav"><button class="obp-back" type="button" aria-label="Back"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button><b>Thread</b></div>' +
+    '<div class="obp-vp" aria-label="Thread. At the end, keep pulling up to go back"><div class="obp-list">' +
+    P.map(function (p, i) {
+      return '<div class="obp-row"><span class="obp-av" style="background:' + p[1] + '">' + p[0][0].toUpperCase() + '</span><span class="obp-tx"><b>' + p[0] + '</b><span style="width:' + p[2] + '%"></span><span style="width:' + (p[2] - 24 - i * 3) + '%"></span></span></div>';
+    }).join('') + '<div class="obp-end">End of thread</div></div>' +
+    '<div class="obp-ind" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M7 13l5 5 5-5"/></svg></div>' +
+    '<span class="obp-finger" aria-hidden="true"></span></div></div></div>' +
+    '<div class="obp-hint">drag the thread up past its end</div><div class="obp-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, T = iosLater();
+  var phone = $('.obp-phone', root), home = $('.obp-home', root), thread = $('.obp-thread', root), dim = $('.obp-dim', root);
+  var vp = x.dragArea($('.obp-vp', root)), list = $('.obp-list', root);   // a finger pulls only after a tap on the tile
+  var ind = $('.obp-ind', root), arrow = $('.obp-ind svg', root), finger = $('.obp-finger', root), card = $('.obp-open', root);
+  var backBtn = $('.obp-back', root), hint = $('.obp-hint', root), sr = $('.obp-sr', root);
+  var C = .55;           // the iOS rubber-band constant
+  var TH = 58;           // overscroll (shown px) that arms the back gesture
+  var EDGE_K = Math.pow(2 * Math.PI / .45, 2), EDGE_C = 4 * Math.PI / .45;   // past an edge: response .45, no bounce, like a scroll view
+  var s = 0, v = 0, H = 1, max = 0, drag = null, armed = false;
+  var nav = b5Sp(.42, 1, 0);      // 0 = thread on screen, 1 = popped back to the feed
+  var pop = b5Sp(.22, .5, 1);     // indicator scale kick when it arms or disarms
+  var spin = b5Sp(.24, .78, 0);   // arrow angle follows the pull, with a touch of overshoot
+  function measure() { H = vp.clientHeight || 1; max = Math.max(0, list.offsetHeight - H); }
+  function band(d) { return (1 - 1 / (d * C / H + 1)) * H; }
+  function unband(yy) { yy = Math.min(yy, H * .98); return (H / C) * (yy / (H - yy)); }
+  function rawFromShown(yy) { return yy < 0 ? -unband(-yy) : yy > max ? max + unband(yy - max) : yy; }
+  function shownFromRaw(r) { return r < 0 ? -band(-r) : r > max ? max + band(r - max) : r; }
+  function render() {
+    list.style.transform = 'translate3d(0,' + (-s).toFixed(2) + 'px,0)';
+    var over = Math.max(0, s - max), p = clamp(over / TH, 0, 1);
+    ind.style.opacity = clamp(over / 18, 0, 1).toFixed(3);
+    var gr = .25 + .57 * p + .18 * clamp((over - TH) / TH, 0, 1);   // about 36 px when it arms, up to 44 px past it
+    ind.style.transform = 'translateY(' + (32 - over / 2).toFixed(2) + 'px) scale(' + (gr * pop.x).toFixed(4) + ')';
+    arrow.style.transform = 'rotate(' + (90 * spin.x).toFixed(2) + 'deg)';
+    var n = nav.x, w = phone.clientWidth;
+    thread.style.transform = n ? 'translate3d(' + (n * w).toFixed(2) + 'px,0,0)' : '';
+    home.style.transform = 'translate3d(' + ((n - 1) * w * .3).toFixed(2) + 'px,0,0)';
+    dim.style.opacity = (.45 * (1 - clamp(n, 0, 1))).toFixed(3);
+    var hw = n < .5 ? 'drag the thread up past its end' : 'tap the post to open it again';   // the hint follows what is on screen
+    if (hint.textContent !== hw) hint.textContent = hw;
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function phys(dt) {
+    if (!drag) {
+      if (s < 0 || s > max) {
+        var b = s < 0 ? 0 : max;
+        if (RM) { s = b; v = 0; }
+        else { v += (-EDGE_K * (s - b) - EDGE_C * v) * dt; s += v * dt; if (Math.abs(s - b) < .1 && Math.abs(v) < 4) { s = b; v = 0; } }
+      } else if (v) {
+        v *= Math.pow(.998, dt * 1000); s += v * dt;   // the normal iOS scroll deceleration rate, per ms
+        if (Math.abs(v) < 4) v = 0;
+      }
+    }
+    spin.t = clamp(Math.max(0, s - max) / TH, 0, 1);
+    b5Step(spin, dt); b5Step(pop, dt); b5Step(nav, dt);
+  }
+  function busy() { return drag || v !== 0 || s < 0 || s > max || !b5Still(nav, .001) || !b5Still(pop, .001) || !b5Still(spin, .002); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) { last = 0; return; }
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { phys(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame);
+    else { nav.x = nav.t; nav.v = 0; pop.x = 1; pop.v = 0; spin.x = spin.t; spin.v = 0; render(); last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function setArmed(a) {
+    if (a === armed) return;
+    armed = a; ind.classList.toggle('obp-hot', a);
+    if (!RM) pop.v += a ? 5 : -2.5;   // a small pop as it arms, a smaller dip as it disarms: the visual haptic
+  }
+  function down(yy) { measure(); drag = { y0: yy, r0: rawFromShown(s), smp: [{ t: performance.now(), s: s }] }; v = 0; acc = 0; kick(); }
+  function move(yy) {
+    if (!drag) return;
+    var now = performance.now(), m = drag.smp;
+    s = shownFromRaw(drag.r0 + (drag.y0 - yy));
+    m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 100) m.shift();
+    setArmed(s - max >= TH);
+    kick();
+  }
+  function up(cancel) {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
+    v = cancel || performance.now() - z.t > 80 || dt < .012 ? 0 : (z.s - a.s) / dt;
+    drag = null;
+    if (!cancel && armed) goBack();
+    setArmed(false);
+    kick();
+  }
+  function goBack() {
+    nav.t = 1; v = Math.min(v, 0);
+    thread.setAttribute('aria-hidden', 'true'); home.removeAttribute('aria-hidden');
+    var had = backBtn === document.activeElement;
+    card.tabIndex = 0; backBtn.tabIndex = -1;
+    if (had) card.focus({ preventScroll: true });
+    sr.textContent = 'Went back to the feed';
+    kick();
+  }
+  function openThread() {
+    nav.t = 0; measure(); s = Math.max(0, max - 46); v = 0;
+    home.setAttribute('aria-hidden', 'true'); thread.removeAttribute('aria-hidden');
+    var had = card === document.activeElement;
+    card.tabIndex = -1; backBtn.tabIndex = 0;
+    if (had) backBtn.focus({ preventScroll: true });
+    sr.textContent = 'Opened the thread';
+    kick();
+  }
+  var idleUntil = 0, auto = null, autoT = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function user() { stopAuto(); idleUntil = Date.now() + 5000; arm(5200); }
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.button !== 0 || nav.t) return;
+    if (e.pointerType === 'touch' && !x.engaged()) return;   // before a tap on the tile, a finger swipe scrolls the page
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    vp.classList.add('obp-grab'); down(e.clientY);
+  });
+  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
+  function release(e) { if (drag && !drag.auto) { vp.classList.remove('obp-grab'); up(e.type === 'pointercancel'); user(); } }
+  x.on(vp, 'pointerup', release);
+  x.on(vp, 'pointercancel', release);
+  x.on(vp, 'lostpointercapture', release);
+  x.on(card, 'click', function () { if (nav.t) { user(); openThread(); } });
+  x.on(backBtn, 'click', function () { if (!nav.t) { user(); goBack(); } });
+  // auto demo: a ghost finger pulls past the end and lets go, then taps the post to come back
+  function ease(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || busy()) { arm(Math.max(400, left)); return; }
+    if (nav.t) { openThread(); arm(1400); return; }
+    measure();
+    // short tiles: the ghost stroke counts a little extra so it always arms
+    var base = vp.getBoundingClientRect().top, from = H * .86, gap = (max - s) + unband(TH * 1.3), to = Math.max(6, from - gap), k = Math.max(1, gap / (from - to));
+    auto = {};
+    finger.style.top = from + 'px'; finger.classList.add('obp-on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(base + from); drag.auto = true;
+      var t0 = performance.now(), dur = 1100;
+      (function goF() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / dur), py = from + (to - from) * ease(p);
+        finger.style.top = py + 'px'; move(base + from - (from - py) * k);
+        if (p < 1) auto.raf = requestAnimationFrame(goF);
+        else auto.t = T.set(function () {
+          if (!auto) return;
+          finger.classList.remove('obp-on'); up(); auto = null; arm(2000);
+        }, 320);
+      })();
+    }, 240);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; }
+    if (drag && drag.auto) { drag = null; setArmed(false); kick(); }
+    finger.classList.remove('obp-on');
+    T.clear(autoT); autoT = 0;
+  }
+  measure(); s = Math.max(0, max - 46); render();
+  if ('ResizeObserver' in window) {   // the tile and the dialog have different heights: keep the list end in reach
+    var ro = new ResizeObserver(function () { if (drag) return; var was = max; measure(); if (s >= was - 47 || s > max) s = Math.max(0, max - 46); render(); });
+    ro.observe(vp); x.offs.push(function () { ro.disconnect(); });
+  }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['overscroll-back-pull'] = [
+  '// the list moves by s (shown px); past the end, the extra pull goes through the rubber-band curve',
+  'const C = .55, TH = 58;                                 // band constant, overscroll that arms "go back"',
+  'const band = (d) => (1 - 1 / (d * C / H + 1)) * H;     // H = view height',
+  '',
+  'function onDrag(raw) {                                  // raw = finger distance plus the start offset',
+  '  s = raw > max ? max + band(raw - max) : raw;',
+  '  armed = s - max >= TH;',
+  '  indicator.classList.toggle("hot", armed);             // fills white when letting go will go back',
+  '}',
+  '',
+  'function render() {',
+  '  const over = Math.max(0, s - max), p = Math.min(1, over / TH);',
+  '  list.style.transform = `translateY(${-s}px)`;',
+  '  indicator.style.opacity = Math.min(1, over / 18);',
+  '  indicator.style.transform = `translateY(${32 - over / 2}px) scale(${.25 + .57 * p})`;',
+  '  arrow.style.transform = `rotate(${90 * spin}deg)`;    // spin springs toward p: the arrow turns from down to left',
+  '}',
+  '',
+  'function onRelease() {',
+  '  if (armed) nav.target = 1;                            // slide the thread off to the right (response .42 s, no bounce)',
+  '  // otherwise a spring (response .45 s, no bounce) pulls s back to max, like a scroll view',
+  '}'
+].join('\n');
+
+/* ---------- shake-to-develop photo ---------- */
+demos['shake-to-develop-photo'] = function (st, x) {
+  st.innerHTML = '<div class="sdp"><div class="sdp-card" role="button" tabindex="0" aria-label="Instant photo, developing. Drag and shake it. Tap when developed to shoot again.">' +
+    '<div class="sdp-photo"><div class="sdp-scene"><i class="sdp-sun"></i><i class="sdp-m1"></i><i class="sdp-m2"></i><i class="sdp-water"></i></div>' +
+    '<div class="sdp-milk"></div><div class="sdp-flash"></div></div><div class="sdp-cap">06.12</div></div>' +
+    '<div class="sdp-hand" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12.5 17V6.2a2 2 0 0 1 4 0V14m0-1.2a2 2 0 0 1 4 0V15m0-1a2 2 0 0 1 4 0v1.5m0 0a2 2 0 0 1 4 0V21c0 4.4-3.2 8-7.8 8H18c-2.6 0-4.4-1-6-3l-4.3-5.4a2 2 0 0 1 3-2.6l1.8 1.9"/><path class="sdp-sw" d="M4.5 9.5c-1.6 1.6-1.6 4.4 0 6M27.5 4.5c1.6 1.6 1.6 4.4 0 6"/></svg></div>' +
+    '<div class="sdp-hint"><span class="sdp-t0">Drag the photo and shake it</span><span class="sdp-t1">Developed. Tap it to shoot again</span></div>' +
+    '<div class="sdp-meter" aria-hidden="true"><i></i></div></div>';
+  var root = st.firstChild, card = x.dragArea($('.sdp-card', root)), scene = $('.sdp-scene', root), milk = $('.sdp-milk', root);   // a finger drags only after a tap on the tile
+  var flash = $('.sdp-flash', root), meter = $('.sdp-meter i', root);
+  var PAL = [
+    { s0: '#2b3a7a', s1: '#b8578d', s2: '#ffb36b', sun: '#ffcf6b', m1: '#47306b', m2: '#251a3a' },
+    { s0: '#0f5f8c', s1: '#5fb4c9', s2: '#f3e3a1', sun: '#fff1b8', m1: '#2f6b57', m2: '#173b33' },
+    { s0: '#3b1d4f', s1: '#e2574c', s2: '#ffc15a', sun: '#ffe08a', m1: '#5b2a3a', m2: '#2a1422' }
+  ], pi = 0;
+  function palette(p) { for (var k in p) scene.style.setProperty('--' + k, p[k]); }
+  var sx = b5Sp(.5, .72, 0), sy = b5Sp(.5, .72, 0), lift = b5Sp(.3, .8, 0);
+  var REST_ROT = -3, rot = b5Sp(.38, .45, REST_ROT);
+  var dev = 0, shown = 0, done = false, drag = null, raf = 0, last = 0, acc = 0, STEP = 1 / 240, vis = true, lastUser = -1e9;
+  var revX = { s: 0, peak: 0 }, revY = { s: 0, peak: 0 }, auto = null;
+  function lim() { return { x: (root.clientWidth - 124) / 2 - 4, y: Math.max(12, (root.clientHeight - 200) / 2) }; }
+  // iOS style rubber band past the edge: the card still moves, just less and less
+  function rubber(v, l) { var a = Math.abs(v); if (a <= l) return v; var o = a - l, d = 120; return (v < 0 ? -1 : 1) * (l + (1 - 1 / (o * .55 / d + 1)) * d); }
+  // a shake counts at each change of direction, weighted by how fast the card was going: steady dragging does nothing
+  function flip(r, v) {
+    var s = v > 40 ? 1 : v < -40 ? -1 : 0;
+    if (s && r.s && s !== r.s && r.peak > 260) dev += Math.min(.06, r.peak / 16000);
+    if (s && s !== r.s) { r.s = s; r.peak = 0; }
+    r.peak = Math.max(r.peak, Math.abs(v));
+  }
+  function step(dt) {
+    if (!drag) { b5Step(sx, dt); b5Step(sy, dt); }
+    // a held but still pointer sends no events: let the measured speed die away instead of freezing
+    else if (performance.now() - drag.hist[drag.hist.length - 1].t > 50) { var k = Math.exp(-dt / .04); drag.vx *= k; drag.vy *= k; }
+    lift.t = drag ? 1 : 0; b5Step(lift, dt);
+    var vx = drag ? drag.vx : sx.v, vy = drag ? drag.vy : sy.v;
+    rot.t = REST_ROT + clamp(-vx * .028, -16, 16);   // the photo leans against the way it moves, like a card swung by its edge
+    b5Step(rot, dt);
+    flip(revX, vx); flip(revY, vy * .8);
+    if (!done && !RM) dev += dt / 16;                // time alone develops it too, slowly
+    dev = Math.min(1, dev);
+    shown += (dev - shown) * (1 - Math.exp(-dt / .45));   // the chemistry lags behind: colour seeps in, never jumps
+  }
+  function apply() {
+    var p = shown, e = p * p * (3 - 2 * p);
+    var px = drag ? drag.x : sx.x, py = drag ? drag.y : sy.x;
+    card.style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + rot.x.toFixed(2) + 'deg) scale(' + (1 + .04 * lift.x).toFixed(4) + ')';
+    scene.style.filter = 'saturate(' + (.05 + 1.05 * e).toFixed(3) + ') contrast(' + (.42 + .6 * e).toFixed(3) + ') brightness(' + (1.45 - .45 * e).toFixed(3) + ') sepia(' + (.35 * (1 - e)).toFixed(3) + ') blur(' + (1.4 * (1 - e)).toFixed(2) + 'px)';
+    milk.style.opacity = (.92 * Math.pow(1 - e, 1.6)).toFixed(3);
+    meter.style.transform = 'scaleX(' + dev.toFixed(3) + ')';
+    if (!done && shown > .985) { done = true; shown = dev = 1; root.classList.add('sdp-done'); card.setAttribute('aria-label', 'Instant photo, developed. Tap to shoot again.'); }
+  }
+  function moving() { return drag || auto || Math.abs(sx.x) + Math.abs(sy.x) > .05 || Math.abs(sx.v) + Math.abs(sy.v) > .5 || Math.abs(rot.x - REST_ROT) > .02 || Math.abs(rot.v) > .1 || Math.abs(lift.x - lift.t) > .002 || Math.abs(lift.v) > .01 || Math.abs(dev - shown) > .002; }   // the colour still catching up
+  function frame(t) {
+    raf = 0;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    while (acc >= STEP) { if (auto) auto(STEP); step(STEP); acc -= STEP; }
+    apply();
+    if (vis && (moving() || (!done && !RM))) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function wake() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function shootAgain() {
+    if (!done) return;
+    done = false; dev = 0; root.classList.remove('sdp-done');
+    card.setAttribute('aria-label', 'Instant photo, developing. Drag and shake it.');
+    // a flash, then a fresh undeveloped print: the milky layer comes back over a new scene
+    if (flash.animate) flash.animate([{ opacity: .95 }, { opacity: 0 }], { duration: RM ? 1 : 420, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+    pi = (pi + 1) % PAL.length; palette(PAL[pi]);
+    shown = 0; if (RM) { dev = shown = .2; } else rot.v -= 120;
+    apply(); wake();
+  }
+  x.on(card, 'pointerdown', function (e) {
+    if (e.button) return;
+    if (e.pointerType === 'touch' && !x.engaged()) return;   // before a tap on the tile, a finger swipe scrolls the page
+    lastUser = performance.now(); auto = null;
+    try { card.setPointerCapture(e.pointerId); } catch (_) {}
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, ox: sx.x, oy: sy.x, x: sx.x, y: sy.x, vx: sx.v, vy: sy.v, hist: [{ t: performance.now(), x: sx.x, y: sy.x }], moved: 0 };
+    card.classList.add('sdp-drag'); root.classList.add('sdp-active'); wake();
+  });
+  x.on(card, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    lastUser = performance.now();
+    var l = lim(), rx = drag.ox + e.clientX - drag.x0, ry = drag.oy + e.clientY - drag.y0;
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
+    drag.x = rubber(rx, l.x); drag.y = rubber(ry, l.y);
+    // speed from real timestamps over the last 60 ms, so it is the same at any frame or event rate
+    var now = performance.now(); drag.hist.push({ t: now, x: drag.x, y: drag.y });
+    while (drag.hist.length > 2 && now - drag.hist[0].t > 60) drag.hist.shift();
+    var h0 = drag.hist[0], span = Math.max(8, now - h0.t);
+    drag.vx = (drag.x - h0.x) / span * 1000; drag.vy = (drag.y - h0.y) / span * 1000;
+    wake();
+  });
+  function end(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag; drag = null; card.classList.remove('sdp-drag'); root.classList.remove('sdp-active');
+    if (performance.now() - d.hist[d.hist.length - 1].t > 80) { d.vx = 0; d.vy = 0; }   // held still before letting go
+    // hand the card to the springs with the release speed carried over
+    sx.x = d.x; sy.x = d.y; sx.v = RM ? 0 : d.vx; sy.v = RM ? 0 : d.vy; sx.t = sy.t = 0;
+    if (d.moved < 5) shootAgain();
+    lastUser = performance.now();
+    wake();
+  }
+  x.on(card, 'pointerup', end); x.on(card, 'pointercancel', end);
+  x.on(card, 'keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); lastUser = performance.now();
+    if (done) shootAgain(); else autoShake();
+  });
+  // the auto demo shakes the print with real impulses on the same springs a hand would drive
+  function autoShake() {
+    if (RM) { dev = Math.min(1, dev + .34); shown = dev; apply(); return; }
+    var t = 0, n = 0, dir = 1;
+    auto = function (dt) {
+      t += dt;
+      if (t >= .13 * n && n < 7) { sx.v += dir * (n ? 1100 : 600); sy.v += (n % 2 ? -1 : 1) * 160; dir = -dir; n++; }
+      if (t > 1.2) { auto = null; if (!drag) root.classList.remove('sdp-active'); }
+    };
+    root.classList.add('sdp-active'); wake();
+  }
+  palette(PAL[0]);
+  if (RM) dev = shown = .2;
+  apply();
+  n28Vis(st, x, function (on) { vis = on; if (on) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  wake();
+  // idle loop: shake it now and then, and once it is developed start a new print
+  var idleTurn = 0;
+  x.timer(function () {
+    if (!vis || document.hidden || drag || auto || performance.now() - lastUser < 6000) return;
+    if (done) { if (++idleTurn % 2 === 0) shootAgain(); } else if (!RM) autoShake();
+  }, 2600);
+  x.offs.push(function () { vis = false; auto = null; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['shake-to-develop-photo'] = [
+  '// one value, dev (0 to 1), drives CSS filters on the picture and the opacity of a milky layer over it',
+  'function apply(shown) {',
+  '  const e = shown * shown * (3 - 2 * shown);           // smoothstep',
+  '  scene.style.filter = `saturate(${.05 + 1.05 * e}) contrast(${.42 + .6 * e})',
+  '    brightness(${1.45 - .45 * e}) sepia(${.35 * (1 - e)}) blur(${1.4 * (1 - e)}px)`;',
+  '  milk.style.opacity = .92 * (1 - e) ** 1.6;',
+  '}',
+  '',
+  '// a shake counts when the drag changes direction, weighted by its top speed since the last change',
+  'function flip(r, v) {                                  // v = drag speed in px/s on one axis',
+  '  const s = v > 40 ? 1 : v < -40 ? -1 : 0;',
+  '  if (s && r.s && s !== r.s && r.peak > 260) dev += Math.min(.06, r.peak / 16000);',
+  '  if (s && s !== r.s) { r.s = s; r.peak = 0; }',
+  '  r.peak = Math.max(r.peak, Math.abs(v));',
+  '}',
+  '',
+  'function step(dt) {                                    // fixed 240 Hz steps',
+  '  flip(revX, vx); flip(revY, vy * .8);',
+  '  dev = Math.min(1, dev + dt / 16);                    // time alone develops it too, in about 16 s',
+  '  shown += (dev - shown) * (1 - Math.exp(-dt / .45));  // colour seeps in behind dev, never jumps',
+  '  rot.target = -3 + clamp(-vx * .028, -16, 16);        // the card leans against the way it moves',
+  '}',
+  '// the waving hand hint is a looping CSS keyframe: two quick shakes, then a rest'
 ].join('\n');
