@@ -5035,6 +5035,169 @@ circle.vc-l { fill: #fff; stroke: none; }
   .pdz-f { transition: none; }
 }
 
+/* ---------- focal-center expanding list ---------- */
+.fcl { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; box-sizing: border-box; padding: 10px 0 0; }
+.fcl *, .fcl *::before, .fcl *::after { box-sizing: border-box; }
+.fcl .fcl-top { flex: none; display: flex; align-items: baseline; justify-content: space-between; padding: 0 18px 6px; }
+.fcl .fcl-top b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.fcl .fcl-hint { font-size: 11px; color: #8b8b93; white-space: nowrap; }
+.fcl .fcl-sc { position: relative; flex: 1; min-height: 0; overflow: hidden; outline: none; -webkit-mask-image: linear-gradient(transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
+.fcl .fcl-sc:focus-visible { box-shadow: inset 0 0 0 2px #6d6af0; }
+.fcl .fcl-stage { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.fcl .fcl-it { position: absolute; left: 14px; right: 14px; top: 0; border-radius: 12px; overflow: hidden; background: #19191e; cursor: pointer; will-change: transform, height; -webkit-tap-highlight-color: transparent; }
+.fcl .fcl-img { position: absolute; inset: 0; opacity: 0; }
+.fcl .fcl-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%); }
+.fcl .fcl-img s { position: absolute; border-radius: 50%; filter: blur(1px); text-decoration: none; }
+.fcl .fcl-th { position: absolute; left: 7px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 6px; }
+.fcl .fcl-meta { position: absolute; left: 38px; right: 10px; bottom: 0; display: flex; flex-direction: column; justify-content: center; transform-origin: 0 50%; }
+.fcl .fcl-meta b { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.fcl .fcl-meta em { font-style: normal; font-size: 10.5px; color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px; }
+.fcl .fcl-day { position: absolute; right: 10px; top: 50%; margin-top: -8px; height: 16px; font-size: 10.5px; color: #8b8b93; line-height: 16px; }
+.fcl .fcl-tag { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 600; background: rgba(0,0,0,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; opacity: 0; }
+.fcl .fcl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- card deck fan-out ---------- */
+.cdf { position: absolute; inset: 0; overflow: hidden; color: #ededec; font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; background: radial-gradient(70% 65% at 50% 42%, #1c1a22 0%, #0f0f12 72%); }
+.cdf .cdf-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.cdf .cdf-deck { position: absolute; left: 50%; top: 112px; width: 0; height: 0; outline: none; cursor: pointer; }
+.cdf .cdf-deck:focus-visible::after { content: ""; position: absolute; left: -70px; top: -88px; width: 140px; height: 176px; border-radius: 18px; outline: 2px solid rgba(255,255,255,.75); outline-offset: 4px; }
+.cdf .cdf-card { position: absolute; left: -46px; top: -66px; width: 92px; height: 132px; border-radius: 14px; transform-origin: 50% 100%; will-change: transform; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 0 0 .5px rgba(255,255,255,.1) inset, 0 10px 24px rgba(0,0,0,.42), 0 2px 5px rgba(0,0,0,.3); overflow: hidden; }
+.cdf .cdf-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.28), transparent 60%); }
+.cdf .cdf-logo { position: absolute; left: 11px; top: 11px; width: 18px; height: 18px; }
+.cdf .cdf-logo path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cdf .cdf-lbl { position: absolute; left: 10px; bottom: 28px; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+.cdf .cdf-amt { position: absolute; left: 10px; bottom: 11px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: #fff; font-feature-settings: "tnum"; }
+.cdf .cdf-r .cdf-lbl, .cdf .cdf-r .cdf-amt { left: auto; right: 11px; text-align: right; }
+.cdf .cdf-r .cdf-logo { left: auto; right: 11px; }
+.cdf .cdf-hint { position: absolute; left: 0; right: 0; top: 226px; text-align: center; font-size: 12px; color: #8b8b93; pointer-events: none; transition: opacity .3s; }
+
+/* ---------- card shuffle loop ---------- */
+.csl { position: absolute; inset: 0; overflow: hidden; color: #ededec; font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; background: radial-gradient(60% 60% at 50% 40%, #1d1b24 0%, #0f0f12 72%); }
+.csl .csl-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.csl .csl-pile { position: absolute; left: 50%; top: 104px; width: 0; height: 0; outline: none; cursor: pointer; }
+.csl .csl-pile::before { content: ""; position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; }
+.csl .csl-pile:focus-visible::after { content: ""; position: absolute; left: -58px; top: -78px; width: 116px; height: 156px; border-radius: 18px; outline: 2px solid rgba(255,255,255,.75); outline-offset: 4px; }
+.csl .csl-card { position: absolute; left: -50px; top: -68px; width: 100px; height: 136px; border-radius: 14px; overflow: hidden; will-change: transform, filter; transform-origin: 50% 80%; box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 0 0 .5px rgba(255,255,255,.1) inset, 0 12px 26px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3); }
+.csl .csl-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(110% 55% at 25% 0%, rgba(255,255,255,.24), transparent 60%); }
+.csl .csl-ic { position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+.csl .csl-ic svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.csl .csl-ln { position: absolute; left: 10px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.34); }
+.csl .csl-pr { position: absolute; left: 10px; bottom: 10px; font-size: 14px; font-weight: 700; color: #fff; font-feature-settings: "tnum"; }
+.csl .csl-beam { position: absolute; left: 0; right: 0; top: 0; height: 26px; margin-top: -13px; background: linear-gradient(180deg, transparent, rgba(190,255,240,.22) 46%, rgba(220,255,248,.85) 50%, rgba(190,255,240,.22) 54%, transparent); opacity: 0; pointer-events: none; }
+.csl .csl-done { position: absolute; left: 50%; top: 104px; width: 34px; height: 34px; margin: 46px 0 0 22px; border-radius: 50%; background: #34c759; display: grid; place-items: center; box-shadow: 0 0 0 3px #0f0f12, 0 6px 16px rgba(0,0,0,.4); transform: scale(0); z-index: 30; pointer-events: none; }
+.csl .csl-done svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.csl .csl-status { position: absolute; left: 0; right: 0; top: 196px; display: flex; justify-content: center; align-items: baseline; font-size: 13px; font-weight: 600; letter-spacing: -.005em; color: #ededec; pointer-events: none; }
+.csl .csl-dots { display: inline-flex; gap: 2px; margin-left: 2px; }
+.csl .csl-dots i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; animation: csl-dot-kf 1.2s infinite ease-in-out; }
+.csl .csl-dots i:nth-child(2) { animation-delay: .15s; }
+.csl .csl-dots i:nth-child(3) { animation-delay: .3s; }
+.csl.csl-fin .csl-dots { display: none; }
+.csl.csl-paused .csl-dots i { animation-play-state: paused; }
+@keyframes csl-dot-kf { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.csl .csl-hint { position: absolute; left: 0; right: 0; top: 222px; text-align: center; font-size: 12px; color: #8b8b93; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .csl .csl-dots i { animation: none; opacity: .7; } }
+
+/* ---------- tear to delete ---------- */
+.ttd { position: absolute; inset: 0; overflow: hidden; color: #ededec; font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y; background: radial-gradient(65% 60% at 50% 42%, #1c1b22 0%, #0f0f12 75%); cursor: crosshair; }
+.ttd .ttd-stage { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+.ttd .ttd-card { position: absolute; left: 100px; top: 18px; width: 160px; height: 192px; touch-action: none; }
+.ttd .ttd-half { position: absolute; inset: 0; will-change: transform, opacity; filter: drop-shadow(0 8px 14px rgba(0,0,0,.42)) drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.ttd .ttd-clip { position: absolute; inset: 0; border-radius: 6px; background: #f2eee6; }
+.ttd .ttd-img { position: absolute; left: 8px; top: 8px; right: 8px; bottom: 30px; border-radius: 2px; background-size: 100% 100%; }
+.ttd .ttd-finger { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.35); opacity: 0; pointer-events: none; z-index: 5; }
+.ttd .ttd-toast { position: absolute; left: 50%; top: 214px; height: 32px; padding: 0 6px 0 14px; display: flex; align-items: center; gap: 12px; border-radius: 16px; background: #2a2933; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.45); font-size: 12.5px; font-weight: 500; white-space: nowrap; opacity: 0; transform: translate(-50%, 16px) scale(.92); pointer-events: none; z-index: 6; }
+.ttd.ttd-gone .ttd-toast { pointer-events: auto; }
+.ttd .ttd-undo { border: 0; height: 22px; padding: 0 10px; border-radius: 11px; background: rgba(10,132,255,.18); color: #4ea8ff; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; transition: transform .12s, background .12s; }
+.ttd .ttd-undo:active { transform: scale(.92); background: rgba(10,132,255,.28); }
+.ttd .ttd-undo:focus-visible { outline: 2px solid #4ea8ff; outline-offset: 2px; }
+.ttd .ttd-hint { position: absolute; left: 0; right: 0; top: 224px; text-align: center; font-size: 12px; color: #8b8b93; pointer-events: none; transition: opacity .25s; }
+.ttd.ttd-busy .ttd-hint, .ttd.ttd-gone .ttd-hint, .ttd.ttd-drag .ttd-hint { opacity: 0; }
+
+/* ---------- printing receipt reveal ---------- */
+.prr { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font: 14px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+.prr * { box-sizing: border-box; }
+.prr .prr-dev { position: absolute; left: 50%; top: 14px; z-index: 2; width: 230px; height: 62px; margin-left: -115px; border-radius: 16px; background: linear-gradient(180deg, #2c2c33, #1d1d22); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 10px 8px 12px; will-change: transform; }
+.prr .prr-scr { display: flex; flex-direction: column; padding: 4px 9px; border-radius: 8px; background: #0b0d0b; box-shadow: inset 0 1px 3px rgba(0,0,0,.8); font-family: ui-monospace, "SF Mono", Consolas, monospace; color: #ff8a3c; }
+.prr .prr-lbl { font-size: 10.5px; letter-spacing: .1em; opacity: .75; }
+.prr .prr-tm { font-size: 17px; font-weight: 600; letter-spacing: .03em; text-shadow: 0 0 8px rgba(255,138,60,.5); }
+.prr .prr-act { border: 0; border-radius: 99px; padding: 7px 12px; font: 650 12px -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; color: #fff; background: #ff6a2a; box-shadow: 0 2px 0 #b8441a, 0 4px 10px rgba(255,106,42,.3); cursor: pointer; transition: transform .1s, box-shadow .1s, background .2s; }
+.prr .prr-act:active { transform: translateY(2px); box-shadow: 0 0 0 #b8441a, 0 2px 6px rgba(255,106,42,.3); }
+.prr .prr-act.prr-alt { background: #3a3a44; box-shadow: 0 2px 0 #24242b; }
+.prr .prr-act:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.prr .prr-slot { position: absolute; left: 30px; right: 30px; bottom: 5px; height: 4px; border-radius: 2px; background: #050506; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.prr .prr-mask { position: absolute; left: 0; right: 0; top: 71px; bottom: 0; overflow: hidden; z-index: 1; }
+.prr .prr-paper, .prr .prr-big { position: absolute; left: 50%; top: 0; width: 172px; margin-left: -86px; padding: 10px 12px 16px; background: #f6f3ec; color: #1c1b19; font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 10.5px; transform-origin: 50% 0; will-change: transform;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 8px 6px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 8px 6px repeat-x; }
+.prr .prr-paper { cursor: pointer; background-image: linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,0) 10px); }
+.prr .prr-r-h { text-align: center; font-weight: 700; letter-spacing: .1em; font-size: 10.5px; }
+.prr .prr-r-t { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .02em; margin: 3px 0 5px; }
+.prr .prr-r-l { display: flex; justify-content: space-between; line-height: 1.5; }
+.prr .prr-r-d { border-top: 1px dashed rgba(0,0,0,.35); margin: 5px 0; }
+.prr .prr-r-b { height: 16px; background: repeating-linear-gradient(90deg, #1c1b19 0 1px, transparent 1px 3px, #1c1b19 3px 5px, transparent 5px 6px, #1c1b19 6px 7px, transparent 7px 10px); }
+.prr .prr-r-f { text-align: center; font-size: 10.5px; letter-spacing: .1em; margin-top: 5px; opacity: .65; }
+.prr .prr-dim { position: absolute; inset: 0; z-index: 3; background: rgba(5,5,8,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; visibility: hidden; cursor: pointer; }
+.prr .prr-big { z-index: 4; left: 0; top: 0; margin: 0; visibility: hidden; cursor: pointer; transform-origin: 0 0; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.prr .prr-share { position: absolute; z-index: 5; right: 14px; bottom: 14px; border: 0; border-radius: 99px; padding: 7px 14px; font: 650 12px -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; color: #fff; background: #0a84ff; cursor: pointer; opacity: 0; transform: translateY(8px) scale(.9); pointer-events: none; transition: opacity .18s, transform .3s cubic-bezier(.34,1.5,.64,1); }
+.prr .prr-share.prr-on { opacity: 1; transform: none; pointer-events: auto; }
+.prr .prr-hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: #7c7c85; transition: opacity .25s; }
+.prr .prr-hint.prr-gone { opacity: 0; }
+
+/* ---------- story progress auto-advance ---------- */
+.spa { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; }
+.spa *, .spa *::before, .spa *::after { box-sizing: border-box; }
+.spa .spa-frame { position: relative; width: 100%; height: 100%; max-width: 380px; border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; outline: none; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 14px 40px rgba(0,0,0,.45); transition: transform var(--sp-d, .5s) var(--sp-e, ease); -webkit-tap-highlight-color: transparent; }
+.spa .spa-frame:focus-visible { box-shadow: 0 0 0 2px #8ab4ff, 0 14px 40px rgba(0,0,0,.45); }
+.spa .spa-frame.spa-held { transform: scale(.975); }
+.spa .spa-stage { position: absolute; inset: 0; }
+.spa .spa-card { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding: 44px 20px 34px; background: var(--bg); will-change: transform; }
+.spa .spa-art { position: relative; flex: none; width: min(112px, 34%); aspect-ratio: 1; border-radius: 10px; background: var(--art); box-shadow: 0 10px 28px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.12); overflow: hidden; }
+.spa .spa-art::before { content: ""; position: absolute; inset: 0; background: var(--motif); }
+.spa .spa-tx { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.spa .spa-tx small { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.spa .spa-tx b { font-size: 22px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; color: #fff; }
+.spa .spa-tx span { font-size: 12.5px; color: rgba(255,255,255,.75); }
+.spa .spa-bars { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 2; }
+.spa .spa-seg { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+.spa .spa-seg i { display: block; height: 100%; width: 100%; background: #fff; border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0); }
+.spa .spa-top { position: absolute; top: 20px; left: 12px; display: flex; align-items: center; gap: 6px; z-index: 2; font-size: 12px; color: #fff; pointer-events: none; }
+.spa .spa-top .spa-av { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(from 200deg, #ff375f, #ff9f0a, #ff375f); }
+.spa .spa-top small { color: rgba(255,255,255,.6); font-size: 11.5px; }
+.spa .spa-hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; color: rgba(255,255,255,.62); z-index: 2; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+.spa .spa-frame.spa-held .spa-hint, .spa .spa-frame.spa-held .spa-top { opacity: 0; transition: opacity .2s; }
+.spa .spa-top { transition: opacity .2s; }
+.spa .spa-paused { position: absolute; right: 14px; top: 20px; z-index: 2; display: flex; gap: 3px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .25s cubic-bezier(.3,1.5,.5,1); pointer-events: none; }
+.spa .spa-paused i { width: 3.5px; height: 12px; border-radius: 1px; background: #fff; }
+.spa .spa-frame.spa-held .spa-paused { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .spa .spa-frame { transition: none; }
+  .spa .spa-frame.spa-held { transform: none; }
+}
+
+/* ---------- label-expanding tab pill ---------- */
+.letp { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; --e: cubic-bezier(.25,1.1,.4,1); --d: .45s; }
+.letp *, .letp *::before, .letp *::after { box-sizing: border-box; }
+.letp .letp-view { position: absolute; left: 16px; right: 16px; top: 14px; height: 140px; overflow: hidden; }
+.letp .letp-pg { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; }
+.letp .letp-pg h4 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; color: var(--c); }
+.letp .letp-pg .letp-cards { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; flex: 1; }
+.letp .letp-pg .letp-cards i { border-radius: 12px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #1a1a20), #17171c 70%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.letp .letp-pg .letp-cards i + i { background: #17171c; }
+.letp .letp-bar { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: #1c1c22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.4); }
+.letp .letp-tab { all: unset; position: relative; display: flex; align-items: center; height: 40px; padding: 0 11px; border-radius: 999px; color: #8e8e96; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .25s, background-color .3s; }
+.letp .letp-tab:hover { color: #c7c7ce; }
+.letp .letp-tab:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 1px; }
+.letp .letp-tab svg { width: 20px; height: 20px; flex: none; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.letp .letp-tab:active svg { transform: scale(.86); transition-duration: .08s; }
+.letp .letp-lw { display: block; width: 0; overflow: hidden; transition: width var(--d) var(--e); }
+.letp .letp-lw span { display: block; width: max-content; padding-left: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(-6px); filter: blur(2px); transition: opacity .12s, transform .2s, filter .12s; }
+.letp .letp-tab[aria-selected="true"] { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.letp .letp-tab[aria-selected="true"] .letp-lw span { opacity: 1; transform: none; filter: none; transition: opacity .22s .07s, transform var(--d) var(--e) .04s, filter .22s .07s; }
+.letp .letp-hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 11.5px; color: #8b8b93; white-space: nowrap; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .letp .letp-lw, .letp .letp-lw span, .letp .letp-tab[aria-selected="true"] .letp-lw span { transition: none; transform: none; filter: none; }
+}
+
 </style>
 </head>
 <body>
@@ -5321,7 +5484,14 @@ var E = [
   ['inputs', 'Mood morph slider', 'emotion slider, mood picker, feeling slider', 'Dragging a slider morphs a glassy flower from sharp spikes to soft petals, while the background, track and button change colour from violet through blue and green to orange and the label steps from Awful to Great.', 'new'],
   ['inputs', 'Time-of-day sky slider', 'dynamic weather slider, day and night slider, time scrubber', 'Dragging a time slider moves the sun and the moon across the sky and fades it from dawn through day blue and dusk to night, while the temperature and the weather label change in step.', 'new'],
   ['cards', 'Depth deck cycle', 'receding card pile, depth stack, bill stack', 'A few cards sit in a pile that recedes into the distance. Every two seconds the front card grows and fades toward you and the others move up one place; a tap does it at once.', 'new'],
-  ['lists', 'Pinch density zoom', 'pinch to resize rows, row density zoom, calendar zoom', 'Pinching a calendar list, or dragging up and down on it, grows or shrinks every row so fewer or more days fit, then it snaps to compact, regular or roomy.', 'new']
+  ['lists', 'Pinch density zoom', 'pinch to resize rows, row density zoom, calendar zoom', 'Pinching a calendar list, or dragging up and down on it, grows or shrinks every row so fewer or more days fit, then it snaps to compact, regular or roomy.', 'new'],
+  ['lists', 'Focal-center expanding list', 'lens list, focal-centre list, focus picker, expanding row list', 'One row in the middle of a list is open as a big picture card. Tap another row and the list glides so that row grows into a card, while the old one shrinks back to a slim, dimmed line.', 'new'],
+  ['cards', 'Card deck fan-out', 'deck split, card fan, hand of cards', 'A pile of gift cards spreads out: the middle card holds still while the cards on each side swing out and tilt, like a hand of playing cards. Another tap folds them back into the pile.', 'new'],
+  ['cards', 'Card shuffle loop', 'tuck-behind shuffle, card sorting loader, scanning cards', 'Two cards sit in a pile. The front card slides out to the side, tucks behind the other one and slides back in, over and over, so it reads as work in progress. A tap ends the sort with a check mark.', 'new'],
+  ['cards', 'Tear to delete', 'rip apart, rip to delete, torn photo', 'Swiping across a photo rips it in two along the line of the swipe. The halves fall away, a Photo deleted toast with Undo comes up, and Undo puts the photo back together.', 'new'],
+  ['feedback', 'Printing receipt reveal', 'ticket printer success, printed receipt, receipt confirmation', 'When a session ends, a receipt prints out of a slot in short, jerky steps while the printer shakes. Tapping the receipt lifts it into a large card you can share.', 'new'],
+  ['nav', 'Story progress auto-advance', 'story timer, story progress bars, auto-advancing slides', 'Thin bars at the top fill over each slide\'s time, then the card slides off to the left and the next one comes in. Holding pauses it, and tapping the left or right side goes back or forward.', 'new'],
+  ['nav', 'Label-expanding tab pill', 'active tab text morph, expanding tab label, icon tab bar', 'In an icon-only tab bar, the selected tab grows into a tinted pill and its name slides in, while the other tabs stay as plain icons.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -5537,7 +5707,14 @@ var META = {
   'mood-morph-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the slider from Awful to Great: the shape, the colours and the label change with it', act: 'Drag' },
   'time-of-day-sky-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the time: the sky, the sun and moon, the temperature and the label follow', act: 'Drag', hc: 'tc' },
   'depth-deck-cycle': { c: 2, r: 2, bg: 'ink', hint: 'the front card leaves every two seconds; tap the stack to send it now', act: 'Click' },
-  'pinch-density-zoom': { c: 2, r: 2, bg: 'ink', hint: 'pinch the list, or drag up and down on it, to make the rows smaller or bigger; it snaps to three sizes', act: 'Drag', hc: 'tc' }
+  'pinch-density-zoom': { c: 2, r: 2, bg: 'ink', hint: 'pinch the list, or drag up and down on it, to make the rows smaller or bigger; it snaps to three sizes', act: 'Drag', hc: 'tc' },
+  'focal-center-expanding-list': { c: 2, r: 2, bg: 'ink', hint: 'click a row: the list glides and that row opens into a picture card; the arrow keys move the pick too', act: 'Click', hc: 'br' },
+  'card-deck-fan-out': { c: 2, r: 2, bg: 'ink', hint: 'click the deck to fan the cards out, and click again to stack them', act: 'Click' },
+  'card-shuffle-loop': { c: 2, r: 2, bg: 'ink', hint: 'the cards shuffle on their own; click the pile to finish the sort, and again to start over', act: 'Click' },
+  'tear-to-delete': { c: 2, r: 2, bg: 'ink', hint: 'drag across the photo to tear it; a short drag closes back up, and Undo brings it back', act: 'Drag' },
+  'printing-receipt-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click End session to print the receipt, then click the receipt to open it as a card', act: 'Click' },
+  'story-progress-auto-advance': { c: 2, r: 2, bg: 'ink', hint: 'the slides move on by themselves; hold to pause, click the left or right side to skip', act: 'Click or hold', hc: 'br' },
+  'label-expanding-tab-pill': { c: 2, r: 2, bg: 'ink', hint: 'click a tab, or use the arrow keys: the selected tab grows to show its name', act: 'Click', hc: 'tr' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -5622,6 +5799,7 @@ var SUB = {
   'avatar-stack': 'Lists and trees',
   'pagination': 'Lists and trees',
   'index-scrubber-bubble': 'Lists and trees',
+  'focal-center-expanding-list': 'Lists and trees',
   'empty-state': 'Lists and trees',
   /* Lists and collections: Swipe and pull */
   'swipe-actions': 'Swipe and pull',
@@ -5659,9 +5837,12 @@ var SUB = {
   'holographic-card': '3D and tactile cards',
   'sticker-peel': '3D and tactile cards',
   'paper-crumple': '3D and tactile cards',
+  'tear-to-delete': '3D and tactile cards',
   /* Cards and panels: Card stacks */
   'card-stack': 'Card stacks',
+  'card-deck-fan-out': 'Card stacks',
   'depth-deck-cycle': 'Card stacks',
+  'card-shuffle-loop': 'Card stacks',
   'swipeable-card-stack': 'Card stacks',
   'scroll-stack': 'Card stacks',
   'notification-stack-expand': 'Card stacks',
@@ -5678,10 +5859,12 @@ var SUB = {
   /* Navigation: Tabs and view switches */
   'tab-underline-on-hover': 'Tabs and view switches',
   'sliding-tab-indicator': 'Tabs and view switches',
+  'label-expanding-tab-pill': 'Tabs and view switches',
   'segmented-control': 'Tabs and view switches',
   /* Navigation: Steps and paths */
   'breadcrumb': 'Steps and paths',
   'stepper': 'Steps and paths',
+  'story-progress-auto-advance': 'Steps and paths',
   'scroll-to-top-button': 'Steps and paths',
   /* Menus and overlays: Action menus and tooltips */
   'tooltip': 'Action menus and tooltips',
@@ -5723,6 +5906,7 @@ var SUB = {
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
   'confetti-burst': 'Success and celebration',
+  'printing-receipt-reveal': 'Success and celebration',
   /* Text and numbers: Text reveals */
   'split-text-animation': 'Text reveals',
   'typewriter': 'Text reveals',
@@ -24518,6 +24702,1093 @@ CODE['pinch-density-zoom'] = [
   '}'
 ].join('\n');
 
+/* ===== batch: focal-center list, card deck fan-out, card shuffle loop, tear to delete, printing receipt, story progress, label-expanding tab pill ===== */
+
+/* ---------- focal-center expanding list ---------- */
+demos['focal-center-expanding-list'] = function (st, x) {
+  st.innerHTML = '<div class="fcl">' +
+    '<div class="fcl-top"><b>This weekend</b><span class="fcl-hint">tap a row</span></div><div class="fcl-sc" tabindex="0" aria-label="Weekend picks. Tap a row or use the arrow keys to change the pick"><div class="fcl-stage"></div></div><div class="fcl-sr" aria-live="polite"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var sc = root.querySelector('.fcl-sc'), stage = root.querySelector('.fcl-stage'), sr = root.querySelector('.fcl-sr');
+  // title, place and time, day, two gradient colours for the "photo"
+  var D = [
+    ['Jazz on the pier', 'Harbour stage', 'Sat 20:00', '#ff8a3d', '#6a1b9a'],
+    ['Night market', 'Old town square', 'Sat 18:00', '#ffcf4d', '#d2386c'],
+    ['Gallery late', 'Kunsthall', 'Fri 21:00', '#7af0d0', '#2443a8'],
+    ['Rooftop cinema', 'Hotel Nord, 9th floor', 'Sat 22:15', '#5b8cff', '#1b1446'],
+    ['Trail run', 'Fjord loop, 12 km', 'Sun 09:00', '#b6f06a', '#1f6b4a'],
+    ['Vinyl swap', 'Record bar', 'Sun 13:00', '#ff6fb1', '#3a1c71'],
+    ['Long brunch', 'Bakehouse', 'Sun 11:30', '#ffd8a8', '#c0583a'],
+    ['Sauna and swim', 'Floating sauna', 'Sun 16:00', '#9fe7ff', '#0d4f73']
+  ];
+  var N = D.length, items = [];
+  D.forEach(function (d, i) {
+    var el = document.createElement('div');
+    el.className = 'fcl-it';
+    el.setAttribute('role', 'button'); el.setAttribute('aria-label', d[0] + ', ' + d[2]);
+    el.innerHTML = '<div class="fcl-img" style="background:radial-gradient(120% 90% at 20% 15%,' + d[3] + ' 0%,' + d[4] + ' 75%)">' +
+      '<s style="left:' + (55 + i * 7 % 30) + '%;top:' + (12 + i * 11 % 30) + '%;width:58px;height:58px;background:radial-gradient(circle,' + d[3] + 'cc,transparent 70%)"></s>' +
+      '<s style="left:' + (8 + i * 13 % 40) + '%;top:' + (40 + i * 5 % 20) + '%;width:90px;height:90px;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)"></s></div>' +
+      '<span class="fcl-th" style="background:linear-gradient(135deg,' + d[3] + ',' + d[4] + ')"></span>' +
+      '<span class="fcl-tag">' + d[2] + '</span>' +
+      '<div class="fcl-meta"><b>' + d[0] + '</b><em>' + d[1] + '</em></div><span class="fcl-day">' + d[2].split(' ')[0] + '</span>';
+    x.on(el, 'click', function () { user(); go(i); });
+    stage.appendChild(el);
+    items.push({ el: el, img: el.querySelector('.fcl-img'), th: el.querySelector('.fcl-th'), meta: el.querySelector('.fcl-meta'), em: el.querySelector('em'), day: el.querySelector('.fcl-day'), tag: el.querySelector('.fcl-tag') });
+  });
+
+  var CH = 34, GAP = 6;  // collapsed row height and gap
+  var H = 1, EH = 120, cur = -1;
+  function measure() {
+    H = sc.clientHeight || 1;
+    EH = Math.max(80, Math.min(140, H - 2 * (CH + GAP) - 14));   // the focused card leaves room for a row above and below
+  }
+  function ss(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  function render() {
+    var f = Math.max(0, Math.min(N - 1, pos));
+    var hs = [], ys = [], y = 0, ws = [];
+    for (var i = 0; i < N; i++) {
+      var w = ss(1 - Math.abs(i - f));         // 1 at the centre, 0 one step away
+      ws.push(w); hs.push(CH + (EH - CH) * w); ys.push(y); y += hs[i] + GAP;
+    }
+    var a = Math.floor(f), b = Math.min(N - 1, a + 1), t = f - a;
+    var anchor = (ys[a] + hs[a] / 2) * (1 - t) + (ys[b] + hs[b] / 2) * t;
+    var off = H / 2 - anchor;
+    for (var j = 0; j < N; j++) {
+      var it = items[j], w2 = ws[j], top = ys[j] + off;
+      if (top > H + 4 || top + hs[j] < -4) { it.el.style.visibility = 'hidden'; continue; }
+      it.el.style.visibility = '';
+      it.el.style.transform = 'translate3d(0,' + top.toFixed(2) + 'px,0)';
+      it.el.style.height = hs[j].toFixed(2) + 'px';
+      it.el.style.opacity = (.42 + .58 * Math.max(w2, 0)).toFixed(3);   // rows away from the centre dim
+      it.img.style.opacity = w2.toFixed(3);
+      it.th.style.opacity = (1 - w2).toFixed(3);
+      it.th.style.transform = 'scale(' + (1 - .4 * w2).toFixed(3) + ')';
+      it.day.style.opacity = (1 - w2 * 1.6).toFixed(3);
+      it.tag.style.opacity = ss((w2 - .5) * 2).toFixed(3);
+      it.meta.style.left = (38 - 26 * w2).toFixed(2) + 'px';
+      it.meta.style.bottom = (10 * w2).toFixed(2) + 'px';
+      it.meta.style.height = (CH - 1 + (40 - CH) * w2).toFixed(2) + 'px';
+      it.meta.style.transform = 'scale(' + (1 + .3 * w2).toFixed(4) + ')';
+      it.em.style.height = (14 * w2).toFixed(2) + 'px';
+      it.em.style.opacity = ss((w2 - .62) / .38).toFixed(3);
+    }
+    var c = Math.round(f);
+    if (c !== cur) {
+      if (cur >= 0) items[cur].el.removeAttribute('aria-current');
+      cur = c; items[c].el.setAttribute('aria-current', 'true');
+      sr.textContent = D[c][0] + ', ' + D[c][2];
+    }
+  }
+  // the pick lives in pos (item units), not in a scroll container, so wheel and touch scroll always reach the page
+  var vis = true, pos = 1, glide = null;
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    stopGlide();
+    var to = i, from = pos;
+    if (RM || Math.abs(to - from) < 1e-3) { pos = to; render(); return; }
+    var t0 = performance.now(), dur = 420 + Math.min(200, Math.abs(to - from) * 53);
+    glide = { raf: 0 };
+    (function step(now) {
+      if (!glide) return;
+      var p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // ease in-out cubic: leaves gently, lands softly
+      pos = from + (to - from) * e; render();
+      if (p < 1) glide.raf = requestAnimationFrame(step); else glide = null;
+    })(t0);
+  }
+  function stopGlide() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; } }
+  x.on(sc, 'keydown', function (e) {
+    var c = Math.round(pos);
+    if (e.key === 'ArrowDown') { e.preventDefault(); user(); go(c + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); user(); go(c - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); user(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); user(); go(N - 1); }
+  });
+
+  // auto-demo: walk the pick down the list and back up, a step every few seconds
+  var idleUntil = 0, autoT = 0, dir = 1;
+  function user() { idleUntil = Date.now() + 5000; }
+  x.on(sc, 'pointerdown', user, { passive: true });
+  function tickAuto() {
+    autoT = T.set(tickAuto, 2400);
+    if (!vis || RM || document.hidden || Date.now() < idleUntil || sc.matches(':focus-visible')) return;
+    var c = Math.round(pos);
+    if (c + dir > N - 1 || c + dir < 0) dir = -dir;
+    go(c + dir);
+  }
+
+  measure(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(sc); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis && !autoT) autoT = T.set(tickAuto, 1600);
+    if (!vis) { T.clear(autoT); autoT = 0; }
+  });
+  x.offs.push(function () { vis = false; stopGlide(); T.all(); });
+};
+CODE['focal-center-expanding-list'] = [
+  '.row { position: absolute; left: 14px; right: 14px; top: 0; border-radius: 12px; overflow: hidden; }',
+  '.row .photo { position: absolute; inset: 0; opacity: 0; }',
+  '',
+  'const CH = 34, GAP = 6;                 // a slim row, and the gap between rows',
+  'let pos = 1;                            // the focused row, as a number that can be between rows',
+  'const smooth = t => (t = Math.min(1, Math.max(0, t)), t * t * (3 - 2 * t));',
+  'function render() {',
+  '  const EH = Math.min(140, box.clientHeight - 2 * (CH + GAP) - 14); // room for a row above and below',
+  '  let y = 0; const ys = [], hs = [];',
+  '  rows.forEach((r, i) => { const w = smooth(1 - Math.abs(i - pos)); hs[i] = CH + (EH - CH) * w; ys[i] = y; y += hs[i] + GAP; r.w = w; });',
+  '  const a = Math.floor(pos), b = Math.min(rows.length - 1, a + 1), t = pos - a;',
+  '  const mid = (ys[a] + hs[a] / 2) * (1 - t) + (ys[b] + hs[b] / 2) * t;   // keep the focus in the middle',
+  '  rows.forEach((r, i) => {',
+  '    r.el.style.transform = `translateY(${ys[i] + box.clientHeight / 2 - mid}px)`;',
+  '    r.el.style.height = hs[i] + "px";',
+  '    r.el.style.opacity = .42 + .58 * r.w;             // rows away from the centre dim',
+  '    r.photo.style.opacity = r.w;',
+  '  });',
+  '}',
+  'function go(i) {                                       // ease in-out cubic, longer for longer jumps',
+  '  const from = pos, t0 = performance.now(), dur = 420 + Math.min(200, Math.abs(i - from) * 53);',
+  '  requestAnimationFrame(function step(now) {',
+  '    const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;',
+  '    pos = from + (i - from) * e; render();',
+  '    if (p < 1) requestAnimationFrame(step);',
+  '  });',
+  '}',
+  'rows.forEach((r, i) => r.el.addEventListener("click", () => go(i)));'
+].join('\n');
+
+/* ---------- card deck fan-out ---------- */
+demos['card-deck-fan-out'] = function (st, x) {
+  st.innerHTML = '<div class="cdf">' +
+    '<div class="cdf-stage"><div class="cdf-deck" role="button" tabindex="0" aria-pressed="false" aria-label="A deck of gift cards. Tap to fan it out"></div><div class="cdf-hint">tap the deck</div></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var stage = root.querySelector('.cdf-stage'), deck = root.querySelector('.cdf-deck'), hint = root.querySelector('.cdf-hint');
+  // five gift cards; offset o runs -2..2, the centre card (o = 0) stays upright
+  var DATA = [[-2, '#5b3fd9', '#2c1c86', 'kr 250'], [-1, '#ff5a7a', '#d0234d', 'kr 500'], [0, '#ff4f6e', '#b8235c', 'kr 1 000'], [1, '#ff9a3d', '#e0452a', 'kr 750'], [2, '#14a39a', '#0b5f73', 'kr 300']];
+  var LOGO = '<svg class="cdf-logo" viewBox="0 0 24 24"><path d="M4.5 10.5h15v9h-15zM3.5 7.5h17v3h-17zM12 7.5v12M12 7.5C10.5 4.5 7 4.3 7 6.2s3 1.3 5 1.3zm0 0c1.5-3 5-3.2 5-1.3s-3 1.3-5 1.3z"/></svg>';
+  var cards = DATA.map(function (d) {
+    var c = document.createElement('div'); c.className = 'cdf-card' + (d[0] > 0 ? ' cdf-r' : '');
+    c.style.background = 'linear-gradient(155deg,' + d[1] + ',' + d[2] + ')';
+    c.innerHTML = LOGO + '<span class="cdf-lbl">Gift card</span><span class="cdf-amt">' + d[3] + '</span>';
+    c.style.zIndex = 10 - Math.abs(d[0]);
+    deck.appendChild(c);
+    return { el: c, o: d[0], p: 0, v: 0, t: 0, at: 0 };
+  });
+
+  // Springs as SwiftUI defines them: k = (2 pi / response)^2, c = 4 pi * dampingRatio / response (mass 1).
+  // Fanning out is a lively spring (some overshoot in angle), folding back is close to critical.
+  function spring(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var PK = spring(.22, .8), OUT = spring(.5, .66), IN = spring(.38, .9), S = OUT;
+  var open = false, DT = 1 / 240, raf = 0, last = 0, acc = 0, simT = 0, vis = true, idleT = 0, userUntil = 0, press = 0, pv = 0, pt = 0, pEnd = 0;
+
+  function set(o) {
+    if (o === open) return;
+    open = o; S = o ? OUT : IN;
+    deck.setAttribute('aria-pressed', o ? 'true' : 'false');
+    deck.setAttribute('aria-label', o ? 'Gift cards fanned out. Tap to stack them' : 'A deck of gift cards. Tap to fan it out');
+    // inner pair leaves first, outer pair 45 ms later; on the way back the outer pair starts first
+    cards.forEach(function (c) { var a = Math.abs(c.o); c.t = o ? 1 : 0; c.at = simT + (o ? .05 + (a === 2 ? .045 : 0) : (a === 1 ? .03 : 0)); });
+    if (o) { pt = 1; pEnd = simT + .07; } // a small squeeze of the deck before it splits (anticipation)
+    if (RM) { cards.forEach(function (c) { c.p = c.t; c.v = 0; }); render(); return; }
+    kick();
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function step(dt) {
+    simT += dt;
+    // anticipation: press goes to 1 then is released after 70 ms
+    if (pt && simT > pEnd) pt = 0;
+    pv += (-PK.k * (press - pt) - PK.c * pv) * dt; press += pv * dt;
+    cards.forEach(function (c) {
+      var tg = simT >= c.at ? c.t : 1 - c.t;
+      c.v += (-S.k * (c.p - tg) - S.c * c.v) * dt; c.p += c.v * dt;
+    });
+  }
+  function render() {
+    cards.forEach(function (c) {
+      var o = c.o, a = Math.abs(o), p = c.p;
+      // stacked: a hint of the cards behind; fanned: an arc with tilt that grows outward
+      var x = o * (1.5 + 48 * p), y = -a * 1.5 + a * a * 5 * p, r = o * (1.2 + 9.3 * p), sc = 1 - a * .03 * (1 - p) - a * .035 * p;
+      if (o === 0) { y += -5 * Math.max(0, Math.min(1, p)); sc *= 1 + .025 * p; }
+      sc *= 1 - .035 * press;
+      c.el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + r.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
+    });
+    hint.textContent = open ? 'tap again to stack' : 'tap the deck';
+  }
+  function frame(t) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    var busy = Math.abs(press - pt) > .001 || Math.abs(pv) > .01 || cards.some(function (c) { return simT < c.at || Math.abs(c.p - c.t) > .0005 || Math.abs(c.v) > .005; });
+    if (busy) raf = requestAnimationFrame(frame);
+    else { cards.forEach(function (c) { c.p = c.t; c.v = 0; }); press = 0; pv = 0; render(); schedule(); }
+  }
+  function user() { T.clear(idleT); userUntil = performance.now() + 5000; set(!open); }
+  x.on(deck, 'click', user);
+  x.on(deck, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); } });
+
+  // auto demo: stacked decks fan out after a short beat, fanned decks fold back after a longer look
+  function schedule() {
+    T.clear(idleT);
+    if (!vis) return;
+    var wait = Math.max(open ? 2600 : 1100, userUntil - performance.now());
+    idleT = T.set(function () { if (!vis) return; if (performance.now() < userUntil) { schedule(); return; } set(!open); }, wait);
+  }
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260); stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; }
+  var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  fit(); render();
+  var first = true;
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (!vis) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else if (first) { first = false; idleT = T.set(function () { set(true); }, 350); } // the reveal plays on arrival
+    else { kick(); schedule(); }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['card-deck-fan-out'] = [
+  '.deck { position: absolute; left: 50%; top: 45%; }',
+  '.card { position: absolute; left: -46px; top: -66px; width: 92px; height: 132px; border-radius: 14px;',
+  '  transform-origin: 50% 100%; }          /* the cards turn around their bottom edge */',
+  '',
+  '// each card has an offset o from -2 to 2 (0 is the middle card) and one spring value p',
+  'const OUT = spring(.5, .66), BACK = spring(.38, .9); // fanning out overshoots a little, folding back does not',
+  'function spring(response, damping) { return { k: (2 * Math.PI / response) ** 2, c: 4 * Math.PI * damping / response }; }',
+  'function setOpen(open) {',
+  '  S = open ? OUT : BACK;',
+  '  cards.forEach(c => { c.to = open ? 1 : 0; c.at = now + (open ? .05 + (Math.abs(c.o) === 2 ? .045 : 0) : 0); }); // outer pair a beat later',
+  '}',
+  'function frame(dt) {',
+  '  for (const c of cards) {',
+  '    const to = now >= c.at ? c.to : 1 - c.to;',
+  '    c.v += (-S.k * (c.p - to) - S.c * c.v) * dt; c.p += c.v * dt;',
+  '    const a = Math.abs(c.o), p = c.p;',
+  '    const x = c.o * (1.5 + 48 * p), y = -a * 1.5 + a * a * 5 * p;  // an arc: outer cards drop lower',
+  '    const r = c.o * (1.2 + 9.3 * p);                                 // and tilt more',
+  '    c.el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${1 - a * .035 * p})`;',
+  '  }',
+  '}',
+  'deck.addEventListener("click", () => setOpen(!open));'
+].join('\n');
+
+/* ---------- card shuffle loop ---------- */
+demos['card-shuffle-loop'] = function (st, x) {
+  st.innerHTML = '<div class="csl">' +
+    '<div class="csl-stage"><div class="csl-pile" role="button" tabindex="0" aria-pressed="false" aria-label="Sorting cards. Tap to finish"></div><div class="csl-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.5"/></svg></div><div class="csl-status"><span class="csl-txt">Sorting cards</span><span class="csl-dots"><i></i><i></i><i></i></span></div><div class="csl-hint">tap to finish</div></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var stage = root.querySelector('.csl-stage'), pile = root.querySelector('.csl-pile'), done = root.querySelector('.csl-done');
+  var txt = root.querySelector('.csl-txt'), hint = root.querySelector('.csl-hint');
+  var FACES = [
+    ['linear-gradient(155deg,#3d7bff,#2140c9)', '<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>', 'kr 389', [62, 44]],
+    ['linear-gradient(155deg,#ff8a3d,#e0452a)', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>', 'kr 1 249', [56, 38]]
+  ];
+  var cards = FACES.map(function (f, i) {
+    var el = document.createElement('div'); el.className = 'csl-card'; el.style.background = f[0];
+    el.innerHTML = '<span class="csl-ic"><svg viewBox="0 0 24 24">' + f[1] + '</svg></span><span class="csl-ln" style="top:48px;width:' + f[3][0] + 'px"></span><span class="csl-ln" style="top:60px;width:' + f[3][1] + 'px;opacity:.7"></span><span class="csl-pr">' + f[2] + '</span><span class="csl-beam"></span>';
+    pile.appendChild(el);
+    // x: sideways slide; d: depth (0 front, 1 back), both on springs
+    return { el: el, beam: el.querySelector('.csl-beam'), x: i ? 150 : -150, vx: 0, tx: 0, d: i, vd: 0, td: i, z: i ? 1 : 2 };
+  });
+  function spring(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  // slide out: brisk, near critical; slide back in: a touch of settle; depth swap: soft
+  var SOUT = spring(.42, .86), SIN = spring(.48, .78), SD = spring(.4, .9), SB = spring(.36, .55);
+  var OUT = 112, DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true, idleT = 0;
+  var phase = 'intro', ph = 0, front = 0, dir = 1, fin = false, badge = 0, vb = 0, tb = 0, beamT = 0;
+
+  function S(c) { return c.tx === 0 ? SIN : SOUT; }
+  function step(dt) {
+    ph += dt; beamT += dt;
+    if (!fin) {
+      var f = cards[front], b = cards[1 - front];
+      if (phase === 'intro' && ph > .55) { phase = 'hold'; ph = 0; }
+      else if (phase === 'hold' && ph > .62) { phase = 'out'; ph = 0; f.tx = dir * OUT; }
+      else if (phase === 'out' && Math.abs(f.x) > OUT * .82) {
+        // the front card is clear of the back one: it drops behind, the other comes forward, then it slides back in
+        phase = 'in'; ph = 0; f.td = 1; b.td = 0; f.z = 1; b.z = 2; f.tx = 0; front = 1 - front; dir = -dir; beamT = 0;
+      } else if (phase === 'in' && ph > .38) { phase = 'hold'; ph = 0; }
+    }
+    cards.forEach(function (c) {
+      var s = S(c); c.vx += (-s.k * (c.x - c.tx) - s.c * c.vx) * dt; c.x += c.vx * dt;
+      c.vd += (-SD.k * (c.d - c.td) - SD.c * c.vd) * dt; c.d += c.vd * dt;
+    });
+    vb += (-SB.k * (badge - tb) - SB.c * vb) * dt; badge += vb * dt;
+  }
+  function render() {
+    cards.forEach(function (c) {
+      var d = c.d, r = c.x * .075 + (fin ? (c.td ? -7 : 2) * (1 - Math.min(1, Math.abs(c.x) / 60)) : 0);
+      var x = c.x + (fin && c.td ? -10 : 0);
+      c.el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + (-11 * d).toFixed(2) + 'px) rotate(' + r.toFixed(3) + 'deg) scale(' + (1 - .07 * d).toFixed(4) + ')';
+      c.el.style.filter = 'brightness(' + (1 - .32 * Math.max(0, Math.min(1, d))).toFixed(3) + ')';
+      c.el.style.zIndex = c.z;
+      // a scan beam sweeps the card that is in front and still
+      var on = !RM && !fin && c.td === 0 && phase !== 'out' && phase !== 'intro';
+      var k = (beamT % 1.1) / 1.1, y = 8 + k * 120;
+      c.beam.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      c.beam.style.opacity = on ? Math.sin(Math.PI * k).toFixed(3) : '0';
+    });
+    done.style.transform = 'scale(' + Math.max(0, badge).toFixed(4) + ')';
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    var busy = !fin || Math.abs(badge - tb) > .001 || Math.abs(vb) > .01 || cards.some(function (c) { return Math.abs(c.x - c.tx) > .05 || Math.abs(c.vx) > .5 || Math.abs(c.d - c.td) > .001; });
+    if (busy) raf = requestAnimationFrame(frame); else schedule();
+  }
+  function finish(f) {
+    if (f === fin) return;
+    fin = f; root.classList.toggle('csl-fin', f);
+    pile.setAttribute('aria-pressed', f ? 'true' : 'false');
+    pile.setAttribute('aria-label', f ? 'Cards sorted. Tap to sort again' : 'Sorting cards. Tap to finish');
+    txt.textContent = f ? 'Sorted' : 'Sorting cards';
+    hint.textContent = f ? 'tap to sort again' : 'tap to finish';
+    if (f) { cards.forEach(function (c) { c.tx = 0; }); tb = 1; }
+    else { tb = 0; phase = 'hold'; ph = .3; }
+    if (RM) { tb = f ? 1 : 0; badge = tb; }
+    T.clear(idleT); kick();
+  }
+  x.on(pile, 'click', function () { finish(!fin); });
+  x.on(pile, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(!fin); } });
+  // auto demo: after a pause on "Sorted" the loop starts again
+  function schedule() { T.clear(idleT); if (!vis || !fin) return; idleT = T.set(function () { if (vis && fin) finish(false); }, 2600); }
+
+  if (RM) {
+    // reduced motion: no endless sliding; the front card just swaps with a crossfade-like depth change every few seconds
+    phase = 'static'; cards[0].x = cards[1].x = 0;
+    var rmT = x.timer(function () { if (!vis || fin) return; var f = cards[front], b = cards[1 - front]; f.td = f.d = 1; b.td = b.d = 0; f.z = 1; b.z = 2; front = 1 - front; render(); }, 2400);
+    step = function (dt) { badge = tb; vb = 0; cards.forEach(function (c) { c.x = c.tx; c.vx = 0; c.d = c.td; }); };
+  }
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260); stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; }
+  var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  fit(); render();
+  n28Vis(st, x, function (on) {
+    vis = on; root.classList.toggle('csl-paused', !vis);
+    if (!vis) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else { kick(); }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['card-shuffle-loop'] = [
+  '.card { position: absolute; width: 100px; height: 136px; border-radius: 14px; transform-origin: 50% 80%; }',
+  '',
+  '// two cards; x slides sideways, d is the depth (0 front, 1 back), both on springs',
+  'const OUT = 112;',
+  'let front = 0, dir = 1, phase = "hold", t = 0;',
+  'function step(dt) {',
+  '  t += dt;',
+  '  const f = cards[front], b = cards[1 - front];',
+  '  if (phase === "hold" && t > .62) { phase = "out"; t = 0; f.tx = dir * OUT; }',
+  '  else if (phase === "out" && Math.abs(f.x) > OUT * .82) {',
+  '    // clear of the other card: swap the depths and the z-index, then slide back in behind it',
+  '    f.td = 1; b.td = 0; f.z = 1; b.z = 2; f.tx = 0;',
+  '    front = 1 - front; dir = -dir; phase = "in"; t = 0;',
+  '  } else if (phase === "in" && t > .38) { phase = "hold"; t = 0; }',
+  '  for (const c of cards) { springX(c, dt); springD(c, dt); }  // out: response .42; back in: .48 with a small settle',
+  '}',
+  'function render() {',
+  '  for (const c of cards) {',
+  '    c.el.style.transform = `translate(${c.x}px, ${-11 * c.d}px) rotate(${c.x * .075}deg) scale(${1 - .07 * c.d})`;',
+  '    c.el.style.filter = `brightness(${1 - .32 * c.d})`;',
+  '    c.el.style.zIndex = c.z;',
+  '  }',
+  '}'
+].join('\n');
+
+/* ---------- tear to delete ---------- */
+demos['tear-to-delete'] = function (st, x) {
+  st.innerHTML = '<div class="ttd">' +
+    '<div class="ttd-stage"><div class="ttd-card" role="img" aria-label="A photo. Swipe across it to tear it and delete it"><div class="ttd-half ttd-a"><div class="ttd-clip"><div class="ttd-img"></div></div></div><div class="ttd-half ttd-b"><div class="ttd-clip"><div class="ttd-img"></div></div></div></div><div class="ttd-finger" aria-hidden="true"></div><div class="ttd-toast" aria-live="polite"><span>Photo deleted</span><button type="button" class="ttd-undo" tabindex="-1">Undo</button></div><div class="ttd-hint">swipe across the photo</div></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var stage = root.querySelector('.ttd-stage'), card = root.querySelector('.ttd-card'), finger = root.querySelector('.ttd-finger');
+  var toast = root.querySelector('.ttd-toast'), undoB = root.querySelector('.ttd-undo');
+  var halves = [root.querySelector('.ttd-a'), root.querySelector('.ttd-b')].map(function (el, i) {
+    return { el: el, clip: el.querySelector('.ttd-clip'), img: el.querySelector('.ttd-img'), side: i ? -1 : 1, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, o: 1, cx: 80, cy: 96 };
+  });
+  var CW = 160, CH = 192, CX = 100, CY = 18;
+
+  // the photo: a dusk lake, painted once
+  (function () {
+    var c = document.createElement('canvas'); c.width = 288; c.height = 308; var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 180); g.addColorStop(0, '#3b2a8f'); g.addColorStop(.45, '#c44f8a'); g.addColorStop(.8, '#ff8f5a'); g.addColorStop(1, '#ffc46b');
+    x.fillStyle = g; x.fillRect(0, 0, 288, 190);
+    var sg = x.createRadialGradient(170, 150, 4, 170, 150, 70); sg.addColorStop(0, 'rgba(255,240,190,1)'); sg.addColorStop(.25, 'rgba(255,214,140,.9)'); sg.addColorStop(1, 'rgba(255,170,100,0)');
+    x.fillStyle = sg; x.fillRect(0, 60, 288, 140);
+    x.fillStyle = '#fff3cf'; x.beginPath(); x.arc(170, 150, 20, 0, 7); x.fill();
+    function ridge(y0, amp, col, seed) { x.fillStyle = col; x.beginPath(); x.moveTo(0, 200); for (var i = 0; i <= 288; i += 6) x.lineTo(i, y0 - amp * (Math.sin(i * .021 + seed) * .6 + Math.sin(i * .057 + seed * 2) * .3 + Math.sin(i * .13 + seed) * .1)); x.lineTo(288, 200); x.fill(); }
+    ridge(150, 34, '#7a3a7e', 1); ridge(168, 24, '#4b2363', 3); ridge(184, 14, '#2c1745', 5);
+    var w = x.createLinearGradient(0, 184, 0, 308); w.addColorStop(0, '#ff9d6a'); w.addColorStop(.3, '#9c4a86'); w.addColorStop(1, '#22163f');
+    x.fillStyle = w; x.fillRect(0, 184, 288, 124);
+    x.fillStyle = 'rgba(255,236,190,.75)'; for (var k = 0; k < 9; k++) { var yy = 192 + k * 11, ww = 46 - k * 4 + (k % 2) * 8; x.fillRect(170 - ww / 2, yy, ww, 2); }
+    x.fillStyle = '#1a1030'; x.beginPath(); x.moveTo(40, 250); x.quadraticCurveTo(64, 262, 92, 250); x.lineTo(86, 256); x.lineTo(46, 256); x.fill(); x.fillRect(64, 226, 2, 26);
+    var url = 'url(' + c.toDataURL() + ')'; halves.forEach(function (h) { h.img.style.backgroundImage = url; });
+  })();
+
+  function spring(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var STIP = spring(.1, 1), SZIP = spring(.16, 1), SHEAL = spring(.32, 1), SBACK = spring(.45, .86), STO = spring(.38, .78);
+  // tear line: point P, direction u, normal n; s runs along u. JA/JR: jagged edge and paper rim per sample
+  var P = { x: 0, y: 0 }, U = { x: 1, y: 0 }, Nn = { x: 0, y: 1 }, s0 = 0, s1 = 0, tip = 0, vtip = 0, tipT = 0, SS = [], JA = [], JR = [];
+  var state = 'idle'; // idle | drag | zip | fly | gone | back
+  var DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true, idleT = 0, userUntil = 0, flyT = 0, gone = 0, vgone = 0, tgone = 0, seed = 11;
+  var lastRv = 0, drag = null, ghost = null, open = 0, vopen = 0, topen = 0;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  function setLine(px, py, ux, uy) {
+    var l = Math.hypot(ux, uy); ux /= l; uy /= l;
+    P = { x: px, y: py }; U = { x: ux, y: uy }; Nn = { x: -uy, y: ux };
+    // where the line enters and leaves the card rectangle
+    var lo = -1e9, hi = 1e9;
+    [[px, ux, CW], [py, uy, CH]].forEach(function (a) {
+      if (Math.abs(a[1]) < 1e-6) { if (a[0] < 0 || a[0] > a[2]) { lo = 1; hi = 0; } return; }
+      var t0 = (0 - a[0]) / a[1], t1 = (a[2] - a[0]) / a[1]; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1));
+    });
+    if (hi - lo < 40) return false;
+    s0 = lo; s1 = hi; tip = s0; vtip = 0; tipT = s0;
+    // a torn edge: a random walk with small fast wiggles, and a paper rim of uneven width
+    SS = []; JA = []; JR = []; var j = 0;
+    for (var s = s0 - 14; s <= s1 + 14; s += 4) { j = j * .7 + (rnd() - .5) * 2.6; SS.push(s); JA.push(j + (rnd() - .5) * 1.2); JR.push(.8 + rnd() * 2.2); }
+    // centroids of the two halves, for the spin when they fly apart
+    halves.forEach(function (h) { var sx = 0, sy = 0, n = 0; for (var gx = 4; gx < CW; gx += 8) for (var gy = 4; gy < CH; gy += 8) { var d = (gx - P.x) * Nn.x + (gy - P.y) * Nn.y; if (d * h.side > 0) { sx += gx; sy += gy; n++; } } h.cx = n ? sx / n : CW / 2; h.cy = n ? sy / n : CH / 2; });
+    return true;
+  }
+  function gap(s) { if (s > tip) return 0; return open * 6 * Math.min(1, (tip - s) / 46) + open * 1.2; }
+  function poly(side, inner) {
+    var pts = [], i, s, g, o, far = 600, b = SS[0] - 400, e = SS[SS.length - 1] + 400;
+    function at(s, o) { return (P.x + U.x * s + Nn.x * o).toFixed(1) + 'px ' + (P.y + U.y * s + Nn.y * o).toFixed(1) + 'px'; }
+    pts.push(at(b, 0));
+    for (i = 0; i < SS.length; i++) {
+      s = SS[i]; g = gap(s); var torn = s < tip ? Math.min(1, (tip - s) / 6 + .2) : 0;
+      o = side * (g / 2) + JA[i] * torn + (inner ? side * JR[i] * Math.min(1, g / 1.6) : 0);
+      pts.push((P.x + U.x * s + Nn.x * o).toFixed(1) + 'px ' + (P.y + U.y * s + Nn.y * o).toFixed(1) + 'px');
+    }
+    pts.push(at(e, 0)); pts.push(at(e, far * side)); pts.push(at(b, far * side));
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  function whole() { halves.forEach(function (h) { h.clip.style.clipPath = ''; h.img.style.clipPath = ''; h.el.style.display = h.side < 0 ? 'none' : ''; }); }
+
+  function step(dt) {
+    if (ghost) {
+      ghost.t += dt; var k = Math.min(1, ghost.t / .5), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      var gx = ghost.x0 + (ghost.x1 - ghost.x0) * e, gy = ghost.y0 + (ghost.y1 - ghost.y0) * e;
+      ghost.px = gx; ghost.py = gy;
+      if (ghost.t > .06 && !ghost.started) { ghost.started = 1; startDrag(ghost.x0, ghost.y0); }
+      if (drag) moveDrag(gx, gy, ghost.t);
+      if (k >= 1 && ghost.t > .56 && !ghost.fade) { endDrag(); ghost.fade = 1; }
+      if (ghost.fade) { ghost.fade -= dt * 5; if (ghost.fade <= 0) ghost = null; }
+    }
+    var S = state === 'drag' ? STIP : state === 'zip' ? SZIP : SHEAL;
+    vtip += (-S.k * (tip - tipT) - S.c * vtip) * dt; tip += vtip * dt;
+    vopen += (-SHEAL.k * (open - topen) - SHEAL.c * vopen) * dt; open += vopen * dt;
+    if (state === 'zip' && tip > s1 + 2) { state = 'fly'; flyT = 0; launch(); }
+    if (state === 'heal' && Math.abs(tip - s0) < .5 && open < .02) { state = 'idle'; whole(); }
+    if (state === 'fly') {
+      flyT += dt;
+      halves.forEach(function (h) { h.vy += 1500 * dt; h.vx *= Math.exp(-.6 * dt); h.va *= Math.exp(-.8 * dt); h.x += h.vx * dt; h.y += h.vy * dt; h.a += h.va * dt; h.o = Math.max(0, 1 - Math.max(0, flyT - .16) / .32); });
+      if (flyT > .55) { state = 'gone'; tgone = 1; root.classList.add('ttd-gone'); undoB.tabIndex = 0; card.setAttribute('aria-label', 'Photo deleted'); }
+    }
+    if (state === 'back') {
+      halves.forEach(function (h) {
+        h.vx += (-SBACK.k * h.x - SBACK.c * h.vx) * dt; h.x += h.vx * dt;
+        h.vy += (-SBACK.k * h.y - SBACK.c * h.vy) * dt; h.y += h.vy * dt;
+        h.va += (-SBACK.k * h.a - SBACK.c * h.va) * dt; h.a += h.va * dt;
+        h.o = Math.min(1, h.o + dt / .18);
+      });
+      flyT += dt;
+      if (flyT > .4) { topen = 0; tipT = s0; state = 'heal'; } // pieces are home, the tear closes from the tip back to the edge
+    }
+    vgone += (-STO.k * (gone - tgone) - STO.c * vgone) * dt; gone += vgone * dt;
+  }
+  function launch() {
+    var rv = lastRv;
+    halves.forEach(function (h) {
+      var sp = 120 + rnd() * 50, side = h.side;
+      h.vx = Nn.x * sp * side + U.x * rv * .25; h.vy = Nn.y * sp * side + U.y * rv * .25 - 170;
+      // each half spins away from the tear, the way a ripped sheet falls open
+      var cross = (h.cx - P.x) * U.y - (h.cy - P.y) * U.x; h.va = (cross > 0 ? 1 : -1) * (1.2 + rnd() * 1.1);
+      h.x = h.y = h.a = 0; h.o = 1;
+    });
+  }
+  function render() {
+    var torn = state !== 'idle';
+    root.classList.toggle('ttd-busy', torn || !!ghost);
+    halves.forEach(function (h) {
+      if (torn) { h.el.style.display = ''; h.clip.style.clipPath = poly(h.side, false); h.img.style.clipPath = poly(h.side, true).replace(/(-?[\d.]+)px (-?[\d.]+)px/g, function (m, a, b) { return (a - 8).toFixed(1) + 'px ' + (b - 8).toFixed(1) + 'px'; }); }
+      h.el.style.transformOrigin = h.cx.toFixed(1) + 'px ' + h.cy.toFixed(1) + 'px';
+      // while tearing, the two halves lean apart a little around the tip
+      var lean = (state === 'drag' || state === 'zip' || state === 'heal') ? open * 1.2 * h.side : 0;
+      h.el.style.transform = 'translate(' + (h.x + Nn.x * lean).toFixed(2) + 'px,' + (h.y + Nn.y * lean).toFixed(2) + 'px) rotate(' + h.a.toFixed(4) + 'rad)';
+      h.el.style.opacity = h.o.toFixed(3);
+    });
+    var g = Math.max(0, gone);
+    toast.style.opacity = Math.min(1, g).toFixed(3);
+    toast.style.transform = 'translate(-50%,' + ((1 - g) * 16).toFixed(2) + 'px) scale(' + (.92 + .08 * g).toFixed(4) + ')';
+    if (ghost) { finger.style.opacity = (ghost.fade ? ghost.fade : Math.min(1, ghost.t / .08)).toFixed(3) * .9; finger.style.transform = 'translate(' + (CX + ghost.px).toFixed(1) + 'px,' + (CY + ghost.py).toFixed(1) + 'px)'; }
+    else finger.style.opacity = '0';
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    var busy = ghost || drag || state === 'zip' || state === 'fly' || state === 'back' || state === 'heal' || Math.abs(gone - tgone) > .001 || Math.abs(vgone) > .01;
+    if (busy) raf = requestAnimationFrame(frame); else schedule();
+  }
+
+  // drag: the first 8 px of movement fix the tear line; then the tear tip follows the finger along it
+  function startDrag(x, y) { drag = { x0: x, y0: y, line: false, hist: [], rv: 0 }; root.classList.add('ttd-drag'); }
+  function moveDrag(x, y, t) {
+    if (!drag) return;
+    drag.hist.push([t, x, y]); while (drag.hist.length > 2 && t - drag.hist[0][0] > .08) drag.hist.shift();
+    if (!drag.line) {
+      if (Math.hypot(x - drag.x0, y - drag.y0) < 8 || state !== 'idle') return;
+      if (!setLine(drag.x0, drag.y0, x - drag.x0, y - drag.y0)) return;
+      drag.line = true; state = 'drag'; topen = 1; open = 0; vopen = 0;
+    }
+    var s = (x - P.x) * U.x + (y - P.y) * U.y;
+    tipT = Math.max(s0, Math.min(s1, s));
+  }
+  function endDrag() {
+    if (!drag) return;
+    var h = drag.hist, rv = 0;
+    if (h.length > 1) { var a = h[0], b = h[h.length - 1], dt = Math.max(.008, b[0] - a[0]); rv = ((b[1] - a[1]) * U.x + (b[2] - a[2]) * U.y) / dt; }
+    lastRv = rv; root.classList.remove('ttd-drag');
+    if (drag.line && state === 'drag') {
+      var prog = (tip - s0) / (s1 - s0);
+      // far enough, or a quick flick: the tear runs through; otherwise it closes back up
+      if (prog > .55 || (rv > 650 && prog > .2)) { state = 'zip'; tipT = s1 + 20; vtip = Math.max(vtip, rv * .6); }
+      else { state = 'heal'; tipT = s0; topen = 0; }
+    }
+    drag = null;
+    kick();
+  }
+  function local(e) { var r = card.getBoundingClientRect(), sc = r.width / CW; return { x: (e.clientX - r.left) / sc, y: (e.clientY - r.top) / sc }; }
+  var pid = null;
+  x.on(root, 'pointerdown', function (e) {
+    if (e.button !== 0 || state !== 'idle' || ghost || e.target.closest('.ttd-toast')) return;
+    T.clear(idleT); userUntil = performance.now() + 6000; pid = e.pointerId; root.setPointerCapture(pid);
+    var p = local(e); startDrag(p.x, p.y); kick();
+  });
+  x.on(root, 'pointermove', function (e) { if (e.pointerId !== pid || !drag) return; var p = local(e); moveDrag(p.x, p.y, e.timeStamp / 1000); kick(); });
+  function up(e) { if (e.pointerId !== pid) return; pid = null; userUntil = performance.now() + 6000; endDrag(); }
+  x.on(root, 'pointerup', up); x.on(root, 'pointercancel', up);
+
+  function undo() {
+    if (state !== 'gone') return;
+    T.clear(idleT); state = 'back'; flyT = 0; tgone = 0; root.classList.remove('ttd-gone'); undoB.tabIndex = -1;
+    card.setAttribute('aria-label', 'A photo. Swipe across it to tear it and delete it');
+    halves.forEach(function (h) { h.vx = -h.x * 2; h.vy = -h.y * 2; h.va = 0; h.o = 0; }); // start drifting home already, so there is no dead stop
+    if (RM) { halves.forEach(function (h) { h.x = h.y = h.a = 0; h.o = 1; }); state = 'idle'; open = topen = 0; gone = 0; whole(); render(); }
+    kick();
+  }
+  x.on(undoB, 'click', function (e) { e.stopPropagation(); userUntil = performance.now() + 4000; undo(); });
+
+  if (RM) {
+    // reduced motion: the same steps without flight; halves just fade
+    STIP = SZIP = SHEAL = spring(.08, 1);
+    var oldLaunch = launch; launch = function () { oldLaunch(); halves.forEach(function (h) { h.vx = h.vy = h.va = 0; }); };
+  }
+  // auto demo: a ghost finger swipes across, the photo tears and goes; then it comes back
+  function schedule() {
+    T.clear(idleT);
+    if (!vis) return;
+    var wait = Math.max(state === 'gone' ? 1700 : 2400, userUntil - performance.now());
+    idleT = T.set(function () {
+      if (!vis || drag || pid !== null) return;
+      if (performance.now() < userUntil) { schedule(); return; }
+      if (state === 'gone') { undo(); return; }
+      if (state !== 'idle') return;
+      var a = (rnd() - .5) * .9 + (rnd() < .5 ? 0 : Math.PI / 2) * 0;
+      var cx = CW / 2 + (rnd() - .5) * 30, cy = CH / 2 - 10, dx = Math.sin(a) * 150, dy = Math.cos(a) * 150;
+      ghost = { t: 0, x0: cx - dx * .75, y0: cy - dy * .75, x1: cx + dx * .7, y1: cy + dy * .7, px: cx - dx * .75, py: cy - dy * .75, fade: 0 };
+      if (RM) { ghost = null; setLine(cx, 0, 0, 1); state = 'zip'; topen = 1; open = 1; tipT = s1 + 20; drag = null; }
+      kick();
+    }, wait);
+  }
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260); stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; }
+  var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); });
+  x.dragArea(card);
+  fit(); whole(); render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (!vis) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else { kick(); schedule(); }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['tear-to-delete'] = [
+  '<div class="card"><div class="half a"><div class="photo"></div></div><div class="half b"><div class="photo"></div></div></div>',
+  '',
+  '// the first 8 px of a drag fix the tear line: a point P, a direction U and its normal N',
+  '// s runs along the line from s0 (where it enters the card) to s1 (where it leaves); tip is how far it is torn',
+  'const jag = [];                                  // a random walk, sampled every 4 px, makes the torn edge',
+  'for (let s = s0 - 14, j = 0; s <= s1 + 14; s += 4) { j = j * .7 + (Math.random() - .5) * 2.6; jag.push([s, j]); }',
+  'function poly(side) {                            // everything on one side of the jagged line',
+  '  const at = (s, o) => `${P.x + U.x * s + N.x * o}px ${P.y + U.y * s + N.y * o}px`;',
+  '  const pts = jag.map(([s, j]) => {',
+  '    const gap = s < tip ? open * 6 * Math.min(1, (tip - s) / 46) : 0;   // the tear opens behind the tip',
+  '    return at(s, side * gap / 2 + (s < tip ? j : 0));',
+  '  });',
+  '  return `polygon(${at(s0 - 400, 0)}, ${pts}, ${at(s1 + 400, 0)}, ${at(s1 + 400, 600 * side)}, ${at(s0 - 400, 600 * side)})`;',
+  '}',
+  'a.style.clipPath = poly(1); b.style.clipPath = poly(-1);',
+  '',
+  'card.addEventListener("pointermove", e => { tipTarget = clamp(along(e), s0, s1); }); // the tip follows the finger',
+  'card.addEventListener("pointerup", () => {',
+  '  const done = (tip - s0) / (s1 - s0);',
+  '  if (done > .55 || (speed > 650 && done > .2)) tearThrough();   // run to the end, then the halves fall:',
+  '  else tipTarget = s0;                                            // gravity, a push apart and a spin each',
+  '});'
+].join('\n');
+
+/* ---------- printing receipt reveal ---------- */
+demos['printing-receipt-reveal'] = function (st, x) {
+  st.innerHTML = '<div class="prr">' +
+    '<div class="prr-dev"><div class="prr-scr"><span class="prr-lbl">FOCUS</span><span class="prr-tm">25:00</span></div><button type="button" class="prr-act">End session</button><div class="prr-slot"></div></div><div class="prr-mask"><div class="prr-paper" role="button" tabindex="-1" aria-label="Receipt. Tap to expand"></div></div><div class="prr-dim"></div><div class="prr-big" aria-hidden="true"></div><button type="button" class="prr-share" tabindex="-1">Share</button><div class="prr-hint">tap End session, then tap the receipt</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var $ = function (s) { return root.querySelector(s); };
+  var dev = $('.prr-dev'), act = $('.prr-act'), paper = $('.prr-paper'), big = $('.prr-big'), dim = $('.prr-dim'), share = $('.prr-share'), hint = $('.prr-hint'), tm = $('.prr-tm');
+  var html = '<div class="prr-r-h">FOCUS COMPLETE</div><div class="prr-r-t">25:00</div>' +
+    '<div class="prr-r-l"><span>Session</span><span>3 of 4</span></div><div class="prr-r-l"><span>Task</span><span>Deep work</span></div>' +
+    '<div class="prr-r-l"><span>Today</span><span>1 h 15 min</span></div><div class="prr-r-d"></div><div class="prr-r-b"></div><div class="prr-r-f">THANK YOU</div>';
+  paper.innerHTML = html; big.innerHTML = html;
+
+  function Sp(resp, zeta, x) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: x, v: 0, t: x }; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  // state: 'idle' -> 'printing' -> 'out' <-> 'open'; 'feedback' retracts
+  var state = 'idle', PH = 160;
+  var feed = 0;                    // how far the paper is out, px (set in steps)
+  var sway = Sp(.6, .32, 0);       // the paper swings a little when it stops: a soft, underdamped spring
+  var ex = Sp(.5, .86, 0);         // expand progress (SwiftUI default spring: response .55, damping ~.82)
+  var jit = 0;
+  function later(fn, ms) { T.set(fn, ms); }
+
+  function measure() { PH = paper.offsetHeight || 160; }
+  function srcRect() {
+    var rr = root.getBoundingClientRect(), pr = paper.getBoundingClientRect();
+    return { x: pr.left - rr.left, y: pr.top - rr.top, w: pr.width };
+  }
+  var src = null, dst = null;
+  function render() {
+    paper.style.transform = 'translate3d(0,' + (feed - PH).toFixed(2) + 'px,0) rotate(' + sway.x.toFixed(3) + 'deg)';
+    var j = jit ? ((Math.random() - .5) * 1.4) : 0;
+    dev.style.transform = jit ? 'translate3d(' + j.toFixed(2) + 'px,' + ((Math.random() - .5) * .8).toFixed(2) + 'px,0)' : '';
+    var p = ex.x, on = p > .001 || ex.t > 0;
+    big.style.visibility = on ? 'visible' : 'hidden';
+    paper.style.visibility = on ? 'hidden' : 'visible';
+    dim.style.visibility = on ? 'visible' : 'hidden';
+    dim.style.opacity = Math.max(0, Math.min(1, p)).toFixed(3);
+    if (on && src && dst) {
+      var s = src.w / 172 + (dst.s - src.w / 172) * p;
+      var x = src.x + (dst.x - src.x) * p, y = src.y + (dst.y - src.y) * p;
+      big.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    }
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return jit || !still(sway, .002) || !still(ex, .0005); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { sstep(sway, DT); sstep(ex, DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; if (ex.t === 0) render(); }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  // stepped feed: the paper advances in short motor pulses with pauses between
+  function stepTo(target, n, pulse, gap, done) {
+    var from = feed, k = 0;
+    function one() {
+      var a = from + (target - from) * k / n, b = from + (target - from) * (k + 1) / n, t0 = performance.now();
+      (function mv() {
+        var q = Math.min(1, (performance.now() - t0) / pulse), e = 1 - Math.pow(1 - q, 3);
+        feed = a + (b - a) * e; render();
+        if (q < 1) requestAnimationFrame(mv);
+        else { k++; if (k < n) later(one, gap); else done(); }
+      })();
+    }
+    one();
+  }
+  function print() {
+    if (state !== 'idle') return;
+    state = 'printing'; act.disabled = true; hint.classList.add('prr-gone');
+    measure(); tm.textContent = '00:00';
+    if (RM) { feed = PH; render(); finishPrint(); return; }
+    jit = 1; kick();
+    later(function () {
+      stepTo(PH, 9, 70, 55, function () { jit = 0; dev.style.transform = ''; sway.v = 22; kick(); finishPrint(); });
+    }, 160);   // the motor whirs a moment before paper shows
+  }
+  function finishPrint() { state = 'out'; act.disabled = false; act.textContent = 'Reset'; act.classList.add('prr-alt'); paper.tabIndex = 0; }
+  function retract() {
+    if (state !== 'out') return;
+    state = 'printing'; act.disabled = true; paper.tabIndex = -1;
+    var done = function () { state = 'idle'; act.disabled = false; act.textContent = 'End session'; act.classList.remove('prr-alt'); tm.textContent = '25:00'; hint.classList.remove('prr-gone'); };
+    if (RM) { feed = 0; render(); done(); return; }
+    jit = 1; kick();
+    stepTo(0, 5, 60, 30, function () { jit = 0; dev.style.transform = ''; done(); });
+  }
+  function open() {
+    if (state !== 'out') return;
+    state = 'open'; measure();
+    src = srcRect();
+    var W = root.clientWidth, H = root.clientHeight, s = Math.min(1.45, (W - 40) / 172, (H - 64) / PH);
+    dst = { s: s, x: (W - 172 * s) / 2, y: Math.max(10, (H - 46 - PH * s) / 2) };
+    ex.t = 1; kick(); share.classList.add('prr-on'); share.tabIndex = 0;
+  }
+  function close() {
+    if (state !== 'open') return;
+    state = 'out'; src = srcRect(); ex.t = 0; kick(); share.classList.remove('prr-on'); share.tabIndex = -1;
+  }
+
+  var idleUntil = 0, autoT = 0;
+  function user() { idleUntil = Date.now() + 6000; arm(6000); }
+  x.on(act, 'click', function () { user(); if (state === 'idle') print(); else if (state === 'out') retract(); });
+  x.on(paper, 'click', function () { user(); open(); });
+  x.on(paper, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); open(); } });
+  x.on(big, 'click', function () { user(); close(); });
+  x.on(dim, 'click', function () { user(); close(); });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && state === 'open') { user(); close(); } });
+  x.on(share, 'click', function () { user(); share.textContent = 'Copied'; later(function () { share.textContent = 'Share'; close(); }, 700); });
+
+  // auto-demo: print, open, close, reset
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  var lastAuto = '';
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    if (state === 'idle') { print(); lastAuto = 'print'; arm(2200); }
+    else if (state === 'out' && lastAuto === 'print') { open(); lastAuto = 'open'; arm(2000); }
+    else if (state === 'open') { close(); lastAuto = 'close'; arm(1400); }
+    else if (state === 'out') { retract(); lastAuto = 'reset'; arm(2400); }
+    else arm(500);
+  }
+
+  measure(); render();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); if (state === 'open') { ex.x = ex.t = 0; state = 'out'; share.classList.remove('prr-on'); } render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT) arm(1400); }
+    else { T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['printing-receipt-reveal'] = [
+  '.mask { position: absolute; left: 0; right: 0; top: 71px; bottom: 0; overflow: hidden; } /* paper only shows below the slot */',
+  '.paper { position: absolute; left: 50%; width: 172px; margin-left: -86px; transform-origin: 50% 0;',
+  '  /* a zigzag torn bottom edge */',
+  '  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,',
+  '        conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 8px 6px repeat-x; }',
+  '',
+  '// the printer feeds the paper in short motor pulses with pauses between',
+  'function feedTo(target, steps, pulse, pause) {',
+  '  return new Promise(done => {',
+  '    const from = feed; let k = 0;',
+  '    (function one() {',
+  '      const a = from + (target - from) * k / steps, b = from + (target - from) * (k + 1) / steps, t0 = performance.now();',
+  '      requestAnimationFrame(function mv(now) {',
+  '        const q = Math.min(1, (now - t0) / pulse);',
+  '        feed = a + (b - a) * (1 - (1 - q) ** 3);',
+  '        paper.style.transform = `translateY(${feed - paper.offsetHeight}px)`;',
+  '        if (q < 1) requestAnimationFrame(mv); else if (++k < steps) setTimeout(one, pause); else done();',
+  '      });',
+  '    })();',
+  '  });',
+  '}',
+  'async function print() {',
+  '  printer.classList.add("jitter");               // a random 1 px shake every frame while it prints',
+  '  await feedTo(paper.offsetHeight, 9, 70, 55);',
+  '  printer.classList.remove("jitter");',
+  '  sway.v = 22;                                   // the paper swings on a soft spring (response .6, damping .32)',
+  '}',
+  '// tap: a copy starts on the paper\'s rectangle and springs to the middle, scaled up (shared element)'
+].join('\n');
+
+/* ---------- story progress auto-advance ---------- */
+demos['story-progress-auto-advance'] = function (st, x) {
+  st.innerHTML = '<div class="spa">' +
+    '<div class="spa-frame" tabindex="0" role="group" aria-roledescription="story" aria-label="Your year story. Hold to pause, tap the left or right side to go back or forward. Arrow keys also work, Space pauses."><div class="spa-stage"></div><div class="spa-bars" aria-hidden="true"></div><div class="spa-top" aria-hidden="true"><span class="spa-av"></span><b>Your year</b><small>2025</small></div><div class="spa-paused" aria-hidden="true"><i></i><i></i></div><div class="spa-hint">hold to pause &middot; tap a side to skip</div></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+
+  // Apple-style spring (response, damping ratio) sampled into a CSS linear() easing
+  function spring(resp, damp) {
+    var w = 2 * Math.PI / resp, z = damp, wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+    function x(t) { return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t); }
+    var T = 0, t; for (t = 0; t < 4; t += .002) if (Math.abs(1 - x(t)) > .002) T = t;
+    T += .002; var a = [], n = 48;
+    for (var i = 0; i <= n; i++) a.push(i === n ? 1 : +x(T * i / n).toFixed(4));
+    var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+    return { e: ok ? 'linear(' + a.join(',') + ')' : 'cubic-bezier(.25,.9,.3,1)', d: Math.round(T * 1000) };
+  }
+  var SLIDE = spring(.42, 1);        // iOS page push: critically damped
+  var PRESS = spring(.3, .78);       // hold squeeze with a small settle
+  root.style.setProperty('--sp-e', PRESS.e); root.style.setProperty('--sp-d', PRESS.d + 'ms');
+
+  var STORIES = [
+    { k: 'Your 2025', t: 'A year in sound', s: '41,208 minutes', bg: 'linear-gradient(160deg,#3a0f2e,#120713)', art: 'linear-gradient(135deg,#ff375f,#7d2cff)', m: 'radial-gradient(circle at 70% 30%,rgba(255,255,255,.55) 0 14%,transparent 15%)' },
+    { k: 'Top song', t: 'Paper Lanterns', s: 'Nora Vale \u00b7 214 plays', bg: 'linear-gradient(160deg,#0c2b45,#06101c)', art: 'linear-gradient(160deg,#ff9f0a,#ff375f 60%,#3a0f6e)', m: 'repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 3px,transparent 3px 9px)' },
+    { k: 'Top artist', t: 'The Low Tides', s: '12 hours together', bg: 'linear-gradient(160deg,#173b2a,#07130d)', art: 'linear-gradient(200deg,#64d2ff,#30d158 70%)', m: 'radial-gradient(120% 60% at 50% 110%,rgba(0,0,0,.45) 0 50%,transparent 51%)' },
+    { k: 'Top album', t: 'Glass Harbour', s: 'Juno Park', bg: 'linear-gradient(160deg,#16204f,#070a1c)', art: 'linear-gradient(135deg,#5e5ce6,#64d2ff)', m: 'conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.25) 0 25%,transparent 0 50%,rgba(255,255,255,.25) 0 75%,transparent 0)' },
+    { k: 'Most played day', t: 'Sunday 9 March', s: '6 h 12 min', bg: 'linear-gradient(160deg,#4a2a0a,#170c03)', art: 'linear-gradient(160deg,#ffd60a,#ff9f0a 55%,#ff453a)', m: 'radial-gradient(circle at 50% 58%,rgba(255,255,255,.7) 0 18%,transparent 19%)' }
+  ];
+  var DUR = 3600; // ms a slide stays on screen
+  var frame = root.querySelector('.spa-frame'), stage = root.querySelector('.spa-stage'), barsEl = root.querySelector('.spa-bars');
+  var fills = STORIES.map(function () { var s = document.createElement('span'); s.className = 'spa-seg'; var i = document.createElement('i'); s.appendChild(i); barsEl.appendChild(s); return i; });
+
+  function makeCard(i) {
+    var d = STORIES[i], c = document.createElement('div');
+    c.className = 'spa-card';
+    c.style.setProperty('--bg', d.bg); c.style.setProperty('--art', d.art); c.style.setProperty('--motif', d.m);
+    c.innerHTML = '<div class="spa-art"></div><div class="spa-tx"><small></small><b></b><span></span></div>';
+    c.querySelector('small').textContent = d.k; c.querySelector('b').textContent = d.t; c.querySelector('span').textContent = d.s;
+    return c;
+  }
+
+  var idx = 0, elapsed = 0, held = false, kbPaused = false, moving = false, cur = makeCard(0), pending = null;
+  stage.appendChild(cur);
+  function paint() {
+    for (var i = 0; i < fills.length; i++) fills[i].style.transform = 'scaleX(' + (i < idx ? 1 : i > idx ? 0 : Math.min(1, elapsed / DUR)) + ')';
+  }
+
+  function go(dir) {
+    var n = (idx + dir + STORIES.length) % STORIES.length;
+    // a new tap mid-slide lands the running slide first, so every step completes
+    if (pending) pending();
+    var next = makeCard(n), old = cur;
+    stage.appendChild(next);
+    idx = n; elapsed = 0; cur = next; paint();
+    if (RM) {
+      old.remove();
+      next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' });
+      return;
+    }
+    moving = true;
+    var o = { duration: SLIDE.d, easing: SLIDE.e, fill: 'both' };
+    // forward: old leaves to the left and sinks a little, new comes from the right; back is the mirror
+    var a1 = old.animate([{ transform: 'translateX(0) scale(1)', filter: 'brightness(1)' }, { transform: 'translateX(' + (dir > 0 ? -38 : 100) + '%) scale(' + (dir > 0 ? .94 : 1) + ')', filter: dir > 0 ? 'brightness(.5)' : 'brightness(1)' }], o);
+    var a2 = next.animate([{ transform: 'translateX(' + (dir > 0 ? 100 : -38) + '%) scale(' + (dir > 0 ? 1 : .94) + ')', filter: dir > 0 ? 'brightness(1)' : 'brightness(.5)' }, { transform: 'translateX(0) scale(1)', filter: 'brightness(1)' }], o);
+    if (dir < 0) { stage.insertBefore(next, old); } // the returning card slides in from under
+    var done = function () { if (pending !== done) return; pending = null; old.remove(); a1.cancel(); a2.cancel(); next.style.boxShadow = ''; moving = false; };
+    pending = done;
+    a2.onfinish = done;
+    // shadow on the card that is on top, so the slide reads as a layer moving
+    (dir > 0 ? next : old).style.boxShadow = '-18px 0 40px rgba(0,0,0,.45)';
+  }
+
+  // tap vs hold: down pauses at once; a quick release counts as a tap on that side
+  var downAt = 0, downX = 0, downY = 0, pid = null;
+  x.on(frame, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    pid = e.pointerId; downAt = performance.now(); downX = e.clientX; downY = e.clientY;
+    held = true; frame.classList.add('spa-held'); touch();
+  });
+  function release(e, cancel) {
+    if (pid === null || e.pointerId !== pid) return;
+    pid = null; held = false; frame.classList.remove('spa-held');
+    var quick = performance.now() - downAt < 260 && Math.hypot(e.clientX - downX, e.clientY - downY) < 10;
+    if (quick && !cancel) {
+      var r = frame.getBoundingClientRect();
+      go(e.clientX - r.left < r.width / 3 ? -1 : 1);
+    }
+    touch();
+  }
+  x.on(frame, 'pointerup', function (e) { release(e, false); });
+  x.on(frame, 'pointercancel', function (e) { release(e, true); });
+  x.on(frame, 'lostpointercapture', function (e) { release(e, true); });
+  x.on(frame, 'pointerleave', function (e) { if (e.pointerType === 'mouse') release(e, true); });
+  x.on(frame, 'contextmenu', function (e) { if (held) e.preventDefault(); });
+  x.on(frame, 'keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+    else if (e.key === ' ') { kbPaused = !kbPaused; frame.classList.toggle('spa-held', kbPaused); e.preventDefault(); }
+    touch();
+  });
+
+  var lastUser = 0; function touch() { lastUser = performance.now(); }
+  // when idle, the demo plays a hold now and then so the pause is visible too
+  var demoT = 0, demoHold = 0;
+
+  var vis = true, raf = 0, last = 0;
+  function frameTick(t) {
+    raf = 0;
+    if (!vis) return;
+    var dt = last ? Math.min(100, t - last) : 0; last = t;
+    var idle = t - lastUser > 7000 && !held && !kbPaused;
+    if (idle && !RM) {
+      demoT += dt;
+      if (!demoHold && demoT > 9000 && elapsed > DUR * .45) { demoHold = 1100; frame.classList.add('spa-held'); }
+      if (demoHold) { demoHold -= dt; if (demoHold <= 0) { demoHold = 0; demoT = 0; frame.classList.remove('spa-held'); } }
+    } else if (demoHold) { demoHold = 0; demoT = 0; if (!held && !kbPaused) frame.classList.remove('spa-held'); }
+    if (!held && !kbPaused && !moving && !demoHold) {
+      elapsed += dt;
+      if (elapsed >= DUR) { elapsed = DUR; paint(); go(1); }
+    }
+    paint();
+    raf = requestAnimationFrame(frameTick);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frameTick); } }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) start(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  });
+  x.offs.push(function () { vis = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } if (pending) pending(); });
+  paint(); start();
+};
+CODE['story-progress-auto-advance'] = [
+  '<div class="bars"><span class="seg"><i></i></span>...</div>',
+  '',
+  '.seg { flex: 1; height: 2.5px; border-radius: 2px; background: rgb(255 255 255 / .3); overflow: hidden; }',
+  '.seg i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }',
+  '',
+  'const DUR = 3600;                       // ms per slide',
+  'let idx = 0, elapsed = 0, held = false, last = 0;',
+  'requestAnimationFrame(function tick(t) {',
+  '  const dt = last ? Math.min(100, t - last) : 0; last = t;',
+  '  if (!held && !moving) {                // holding pauses the clock',
+  '    elapsed += dt;',
+  '    if (elapsed >= DUR) go(1);',
+  '  }',
+  '  fills.forEach((f, i) => f.style.transform = `scaleX(${i < idx ? 1 : i > idx ? 0 : elapsed / DUR})`);',
+  '  requestAnimationFrame(tick);',
+  '});',
+  'function go(dir) {                       // old card leaves left and sinks, the next one comes in from the right',
+  '  const next = makeCard(idx = (idx + dir + N) % N), old = cur; elapsed = 0; cur = next;',
+  '  const o = { duration: 420, easing: SPRING, fill: "both" };   // SPRING: a critically damped spring as linear()',
+  '  old.animate([{ transform: "none" }, { transform: "translateX(-38%) scale(.94)", filter: "brightness(.5)" }], o);',
+  '  next.animate([{ transform: "translateX(100%)" }, { transform: "none" }], o).onfinish = () => old.remove();',
+  '}',
+  'frame.addEventListener("pointerdown", e => { held = true; downAt = performance.now(); });',
+  'frame.addEventListener("pointerup", e => {',
+  '  held = false;',
+  '  if (performance.now() - downAt < 260) go(e.offsetX < frame.clientWidth / 3 ? -1 : 1); // a quick tap skips',
+  '});'
+].join('\n');
+
+/* ---------- label-expanding tab pill ---------- */
+demos['label-expanding-tab-pill'] = function (st, x) {
+  st.innerHTML = '<div class="letp">' +
+    '<div class="letp-view" aria-live="polite"><div class="letp-pg"></div></div><div class="letp-bar" role="tablist" aria-label="Sections"></div><div class="letp-hint">click a tab, or use the arrow keys</div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  function spring(resp, damp) {
+    var w = 2 * Math.PI / resp, z = damp, wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+    function x(t) { return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t); }
+    var T = 0, t; for (t = 0; t < 4; t += .002) if (Math.abs(1 - x(t)) > .002) T = t;
+    T += .002; var a = [], n = 48;
+    for (var i = 0; i <= n; i++) a.push(i === n ? 1 : +x(T * i / n).toFixed(4));
+    var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+    return { e: ok ? 'linear(' + a.join(',') + ')' : 'cubic-bezier(.25,1.1,.4,1)', d: Math.round(T * 1000) + 'ms' };
+  }
+  var SP = spring(.36, .82); // SwiftUI .snappy-like: quick with a hint of settle
+  root.style.setProperty('--e', SP.e); root.style.setProperty('--d', SP.d);
+
+  var TABS = [
+    ['Home', '#0a84ff', '<path d="M3.5 9.2 10 4l6.5 5.2V16a1 1 0 0 1-1 1H12v-4.5H8V17H4.5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
+    ['Search', '#30d158', '<circle cx="9" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
+    ['Saved', '#ff9f0a', '<path d="M5.5 3.5h9a1 1 0 0 1 1 1v12.2l-5.5-3.6-5.5 3.6V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
+    ['Profile', '#bf5af2', '<circle cx="10" cy="7" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 16.5c.9-3 3.3-4.6 6.2-4.6s5.3 1.6 6.2 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>']
+  ];
+  var bar = root.querySelector('.letp-bar'), view = root.querySelector('.letp-view'), pg = root.querySelector('.letp-pg');
+  var active = 0, lastUser = 0, vis = true;
+  var tabs = TABS.map(function (d, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'letp-tab'; b.setAttribute('role', 'tab');
+    b.style.setProperty('--c', d[1]);
+    b.setAttribute('aria-label', d[0]);
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' + d[2] + '</svg><span class="letp-lw"><span></span></span>';
+    b.querySelector('.letp-lw span').textContent = d[0];
+    x.on(b, 'click', function () { select(i); touch(); });
+    bar.appendChild(b);
+    return b;
+  });
+  function page(i) {
+    var p = document.createElement('div'); p.className = 'letp-pg'; p.style.setProperty('--c', TABS[i][1]);
+    p.innerHTML = '<h4></h4><div class="letp-cards"><i></i><i></i></div>';
+    p.querySelector('h4').textContent = TABS[i][0];
+    return p;
+  }
+  function setTab(i) {
+    tabs.forEach(function (b, k) {
+      var on = k === i, lw = b.querySelector('.letp-lw');
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      // width to the label's real size, so the pill grows exactly to fit
+      lw.style.width = on ? lw.firstChild.scrollWidth + 'px' : '0px';
+    });
+  }
+  var anims = [];
+  function select(i) {
+    if (i === active) return;
+    var dir = i > active ? 1 : -1, old = view.querySelector('.letp-pg:last-child'), nu = page(i);
+    active = i; setTab(i);
+    anims.forEach(function (a) { a.finish(); }); anims = [];
+    view.querySelectorAll('.letp-pg').forEach(function (p) { if (p !== old) p.remove(); });
+    view.appendChild(nu);
+    if (RM) { old.remove(); return; }
+    var o = { duration: parseInt(SP.d, 10), easing: SP.e, fill: 'both' };
+    var a1 = old.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(' + (-dir * 40) + 'px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' });
+    var a2 = nu.animate([{ transform: 'translateX(' + (dir * 40) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], o);
+    anims = [a1, a2];
+    a1.onfinish = function () { old.remove(); };
+  }
+  x.on(bar, 'keydown', function (e) {
+    var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!n) return;
+    e.preventDefault();
+    var i = (active + n + tabs.length) % tabs.length;
+    select(i); tabs[i].focus({ preventScroll: true }); touch();
+  });
+  function touch() { lastUser = Date.now(); }
+  // first paint: no animation on load
+  pg.style.setProperty('--c', TABS[0][1]); pg.innerHTML = '<h4>Home</h4><div class="letp-cards"><i></i><i></i></div>';
+  tabs.forEach(function (b) { b.querySelector('.letp-lw').style.transition = 'none'; });
+  setTab(0);
+  void bar.offsetWidth;
+  tabs.forEach(function (b) { b.querySelector('.letp-lw').style.transition = ''; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTab(active); });
+
+  x.timer(function () {
+    if (!vis || RM || Date.now() - lastUser < 6000) return;
+    select((active + 1) % tabs.length);
+  }, 2400);
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { anims.forEach(function (a) { a.cancel(); }); });
+};
+CODE['label-expanding-tab-pill'] = [
+  '<button class="tab" role="tab" aria-selected="true" aria-label="Home">',
+  '  <svg>...</svg><span class="lw"><span>Home</span></span>',
+  '</button>',
+  '',
+  '.tab { display: flex; align-items: center; height: 40px; padding: 0 11px; border-radius: 999px; color: #8e8e96; }',
+  '.tab[aria-selected="true"] { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }',
+  '.lw { width: 0; overflow: hidden; transition: width var(--d) var(--spring); }',
+  '.lw span { display: block; width: max-content; padding-left: 7px; white-space: nowrap;',
+  '  opacity: 0; transform: translateX(-6px); filter: blur(2px); transition: opacity .12s, transform .2s, filter .12s; }',
+  '.tab[aria-selected="true"] .lw span { opacity: 1; transform: none; filter: none;',
+  '  transition: opacity .22s .07s, transform var(--d) var(--spring) .04s, filter .22s .07s; }',
+  '',
+  'function select(i) {',
+  '  tabs.forEach((t, k) => {',
+  '    const on = k === i, lw = t.querySelector(".lw");',
+  '    t.setAttribute("aria-selected", on);',
+  '    t.tabIndex = on ? 0 : -1;',
+  '    lw.style.width = on ? lw.firstChild.scrollWidth + "px" : "0px";  // grow to the label\'s real width',
+  '  });',
+  '}',
+  '// --spring: a spring (response .36, damping .82) sampled into a CSS linear() curve'
+].join('\n');
+
 /* ---------- how it works ----------
    One short paragraph per effect, shown in the inspector under "How it works". Key: the effect's slug (slug(name)).
    Plain text; `backticks` become inline code. An effect without an entry shows no paragraph. */
@@ -24724,6 +25995,13 @@ HOW['mood-morph-slider'] = 'One value from 0 to 1 drives everything. The shape i
 HOW['time-of-day-sky-slider'] = 'The slider value maps to an hour from 5 to 23. The sky is a three stop linear gradient interpolated between eight keyframes, from dawn violet through day blue and golden hour to night, with smoothstep between keys. The sun rides an arc from 6 to 20 and the moon from 20 to 6, both placed with transforms, and the stars fade in at night. The hills take tints from the same colours. The scene follows the thumb on a soft spring (response 0.42 s), so a fast scrub still glides. While a finger is down the temperature digits change in place so they stay readable, and the soft crossfade with a 35 % slide only plays after release or when the tens digit changes.';
 HOW['depth-deck-cycle'] = 'Unlike Card stack, where the top card moves to the back, here the front card leaves toward you. Each card has one depth number (0 is the front) on a calm spring (response 0.62 s, damping 0.9), and its y offset, scale, brightness and z-index are all read from that number, so a card that moves one place changes everything at once. Every 2 seconds all targets drop by one. Below 0 the card grows, drops and fades, and once it is nearly gone it is moved unseen to the very back. The scene is drawn at 360 by 260 and scaled to fit the tile. With reduced motion the cards jump to their new places.';
 HOW['pinch-density-zoom'] = 'One row height drives the whole list through a CSS variable. Two fingers set the height to the start height times the pinch scale; one pointer uses `exp(dy / 110)`, so dragging down grows the rows. Past the smallest and largest sizes the height goes through the iOS rubber band, so it stretches a little and then stops. The list offset is recomputed every frame so the row under the fingers stays put. Titles fade in from the same height value, and the weekday and the second line only appear at the roomy size. On release the speed is projected 0.18 s ahead and the nearest of three sizes (24, 38 and 58 px) is picked on a log scale, then a spring (response 0.38 s, damping 0.8) settles on it.';
+HOW['focal-center-expanding-list'] = 'The focus is one number, pos, that can sit between two rows. Each row gets a weight w, a smoothstep of 1 minus its distance to pos, so the focused row has 1 and its neighbours fall to 0 one step away. A row\'s height is 34 px plus w times the extra room of the focused card (up to 140 px), and the rows are stacked with a 6 px gap. The list is then shifted so the point between the two nearest rows sits in the middle of the box. The same w fades the picture in, the small thumbnail out, dims the far rows to 42 % and scales up the title. A tap or an arrow key eases pos to the new row with an ease in-out cubic over 420 to 620 ms. There is no scroll container, so the wheel and a swipe always scroll the page.';
+HOW['card-deck-fan-out'] = 'Five cards share one origin, each with an offset from -2 to 2 and one spring value from 0 (stacked) to 1 (fanned). Each card\'s x offset, its drop on an arc (the offset squared, so the outer cards sit lower) and its tilt (about 10 and 20 degrees) are read from that value, with the transform origin at the bottom edge, so the cards swing out like a hand of cards. The middle card only lifts 5 px. Fanning out uses a lively spring (response 0.5 s, damping 0.66) and folding back a nearly critical one (0.38 s, 0.9). The inner pair starts 50 ms after the tap and the outer pair 45 ms later; on the way back the outer pair goes first. Before the split the whole deck squeezes 3.5 % for 70 ms, a small anticipation.';
+HOW['card-shuffle-loop'] = 'Unlike Card stack, which sends the top card to the back of a pile, here two cards swap places sideways in an endless loop. Each card has an x offset and a depth (0 in front, 1 behind), both on springs. The front card slides out to 112 px (response 0.42 s, damping 0.86). Once it is 82 % of the way out, it is clear of the other card, so the depths and the z-index swap, and it slides back in behind it (response 0.48 s, damping 0.78). The direction flips each round. Depth sets the y offset, the scale (7 % smaller) and the brightness, and the rotation follows x, so the card tilts as it moves. A light band sweeps over the front card while it rests. A tap stops the loop, settles both cards and springs in a check mark.';
+HOW['tear-to-delete'] = 'Unlike Paper crumple, which squeezes the sheet into a ball, this cuts the card into two pieces along your swipe. The first 8 px of the drag fix a straight tear line, and the line is clipped to the card to get where it enters and leaves. Along it a random walk, sampled every 4 px, makes a jagged edge. The card is drawn twice, and each copy is clipped with a `clip-path: polygon()` to one side of that edge. The photo inside is clipped a little more, so a thin white paper rim shows on the torn edge. The tear tip follows the finger on a stiff spring, and behind it the gap opens up to 6 px. On release, if more than 55 % is torn (or a fast flick tore 20 %), the tip runs to the end and the halves fall: each gets a push apart, a lift, gravity of 1500 px/s2 and a spin around its own centre, then fades. Otherwise the tear closes back up. Undo springs both halves home and closes the tear from the tip back to the edge.';
+HOW['printing-receipt-reveal'] = 'The receipt sits in a box with `overflow: hidden` just below the printer slot, pushed up by its own height, so it is out of sight. Printing moves it down in 9 short motor pulses of 70 ms with 55 ms pauses, each pulse eased out, while the printer shakes by a random pixel every frame. When it stops, the paper gets a small push on a soft spring (response 0.6 s, damping 0.32), so it swings and settles. The zigzag bottom edge is a CSS mask: a conic gradient repeated every 8 px. A tap on the receipt is a shared element move: a copy starts on the paper\'s exact rectangle and springs (response 0.5 s, damping 0.86) to the middle at a larger scale, while a blurred dim layer fades in and a Share button pops up. Reset pulls the paper back in 5 faster pulses.';
+HOW['story-progress-auto-advance'] = 'Each slide has a segment at the top. One clock adds the frame time while nothing is held, and the current segment\'s fill is `scaleX(elapsed / 3.6 s)`, with all earlier segments full and later ones empty. At the end the next card is added and both cards run Web Animations with a critically damped spring sampled into a CSS `linear()` curve (response 0.42 s): the old card moves 38 % to the left, shrinks to 0.94 and darkens, and the new one comes in from the right with a shadow on its edge. Going back is the mirror, with the returning card under the current one. Pointer down pauses at once and squeezes the frame to 0.975. A release within 260 ms and 10 px counts as a tap, and the left third goes back. A tap during a slide lands the running slide first, so every step completes.';
+HOW['label-expanding-tab-pill'] = 'Unlike Sliding tab indicator, where one highlight slides between tabs, here the selected tab itself grows. Each tab holds its icon and a label wrapper with `width: 0; overflow: hidden`. On select, JS sets the wrapper\'s width to the label\'s measured `scrollWidth`, and a CSS transition on width runs with a spring (response 0.36 s, damping 0.82) sampled into a `linear()` curve, so the pill grows to fit the exact word. The label fades in, slides 6 px and loses a 2 px blur a moment later, while the old label fades out fast. The selected tab gets its own colour as a 16 % `color-mix()` background. The page above slides 40 px in the direction of the tab. The arrow keys move the selection with a roving tabindex.';
 
 
 /* ================= shell ================= */
