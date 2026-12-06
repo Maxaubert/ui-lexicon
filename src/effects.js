@@ -242,7 +242,14 @@ var E = [
   ['feedback', 'Ice shell shatter reveal', 'thaw burst, frozen unlock, ice break reveal', 'A frozen icon cracks, its ice shell breaks into shards that fly outward, and the active icon shows underneath while the count goes up by one.', 'new'],
   ['cards', 'Wrong-way swipe hint', 'directional nudge card, wrong swipe feedback, swipe tutorial hint', 'In a swipe tutorial, dragging the card the wrong way meets resistance and a red hint card springs in from the edge. The right way flicks the card off.', 'new'],
   ['menus', 'Coachmark ring hop', 'pulsing spotlight tour, feature tour, onboarding coachmark', 'A pulsing ring highlights one icon, fades out and pops in on the next one while the caption under it crossfades, step by step through a short tour.', 'new'],
-  ['feedback', 'Reward burst pop', 'big reward moment, reward pop, level-up burst', 'A reward icon bursts in far bigger than normal over spinning rays and a ring of sparks, holds a moment with its label, then shrinks away where it is, and the counter goes up.', 'new']
+  ['feedback', 'Reward burst pop', 'big reward moment, reward pop, level-up burst', 'A reward icon bursts in far bigger than normal over spinning rays and a ring of sparks, holds a moment with its label, then shrinks away where it is, and the counter goes up.', 'new'],
+  ['text', 'Rotating word headline', 'verb carousel, rotating text, word flip headline', 'One word at the end of a headline slides up out of a clipped window and the next one rises in from below, on a loop. The window grows or shrinks to fit each word.', 'new'],
+  ['text', 'Blur-in word cascade', 'soft focus intro lines, blur reveal text, word fade-in', 'A short line appears word by word, each word going from blurred and faint to sharp as it rises a little. Then the whole line fades out and the next one comes in.', 'new'],
+  ['text', 'Digit drop-in', 'blur-resolve digits, digit fall-in, stat reveal', 'A big number builds digit by digit: each digit drops in from above and sharpens, the container gives a small pulse, and then a label fades up under it.', 'new'],
+  ['text', 'Directional number swap', 'motion-blur stepper value, up-down number swap, directional counter', 'Pressing plus or minus makes the old number blur and slide out in the direction of the change, while the new one comes in from the other side.', 'new'],
+  ['heroes', 'Pinwheel snap assembly', 'pillar-to-ring build-up, bars to ring, chart assembly intro', 'Coloured bars pulse one by one, then each bar flies to its own place in a ring, and the set snaps together as one round chart with the score in the middle.', 'new'],
+  ['heroes', 'Palette-tinted backdrop', 'artwork-tinted backdrop, colour-matched background, ambient carousel tint', 'As you swipe a carousel, the gradient behind it blends to colours that match the card in the middle, and the title and dots change with it.', 'new'],
+  ['page', 'Zipper unzip reveal', 'zip unlock splash, unzip to start, zipper gate', 'Dragging a zipper pull down splits a fabric surface in two along a curved seam with curled edges. Pulled far enough, the halves swing away and show the screen underneath.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -472,7 +479,14 @@ var META = {
   'ice-shell-shatter-reveal': { c: 2, r: 2, bg: 'ink', hint: 'click the ice to break it, and click again to freeze it', act: 'Click' },
   'wrong-way-swipe-hint': { c: 2, r: 2, bg: 'ink', hint: 'drag the card right (the wrong way) to see the hint, then left to skip it; the arrow keys work too', act: 'Drag' },
   'coachmark-ring-hop': { c: 2, r: 2, bg: 'ink', hint: 'click Next or Back, or any icon: the ring hops to it and the caption changes', act: 'Click', hc: 'tc' },
-  'reward-burst-pop': { c: 2, r: 2, bg: 'ink', hint: 'click Claim: the reward pops in big, then the counter goes up; click the counter to reset', act: 'Click', hc: 'bl' }
+  'reward-burst-pop': { c: 2, r: 2, bg: 'ink', hint: 'click Claim: the reward pops in big, then the counter goes up; click the counter to reset', act: 'Click', hc: 'bl' },
+  'rotating-word-headline': { c: 2, r: 2, bg: 'ink', hint: 'the last word changes by itself; click it to skip, hover the headline to pause', act: 'Click' },
+  'blur-in-word-cascade': { c: 2, r: 2, bg: 'ink', hint: 'the lines come in word by word on a loop; click for the next line', act: 'Click' },
+  'digit-drop-in': { c: 2, r: 2, bg: 'ink', hint: 'the number drops in digit by digit; click the orb for a new one', act: 'Click' },
+  'directional-number-swap': { c: 2, r: 2, bg: 'ink', hint: 'click plus or minus: the number slides out in the direction of the change', act: 'Click' },
+  'pinwheel-snap-assembly': { c: 2, r: 2, bg: 'ink', hint: 'the bars pulse, then snap into a ring; click to build or split it', act: 'Click', hc: 'bl' },
+  'palette-tinted-backdrop': { c: 2, r: 2, bg: 'ink', hint: 'drag or flick the cards, or click a dot: the backdrop takes the colours of the middle card', act: 'Drag or click', hc: 'bl' },
+  'zipper-unzip-reveal': { c: 2, r: 2, bg: 'ink', hint: 'drag the zipper pull down to open it; Get started zips it up again', act: 'Drag', hc: 'tr' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -674,7 +688,9 @@ var SUB = {
   'printing-receipt-reveal': 'Success and celebration',
   /* Text and numbers: Text reveals */
   'split-text-animation': 'Text reveals',
+  'blur-in-word-cascade': 'Text reveals',
   'typewriter': 'Text reveals',
+  'rotating-word-headline': 'Text reveals',
   'text-scramble': 'Text reveals',
   'dia-text-reveal': 'Text reveals',
   /* Text and numbers: Glowing and moving type */
@@ -685,18 +701,22 @@ var SUB = {
   'ghost-trails': 'Glowing and moving type',
   /* Text and numbers: Numbers and boards */
   'count-up-number': 'Numbers and boards',
+  'digit-drop-in': 'Numbers and boards',
   'odometer-number': 'Numbers and boards',
+  'directional-number-swap': 'Numbers and boards',
   'split-flap-board': 'Numbers and boards',
   /* Heroes and backgrounds: Hero section and centrepieces */
   'hero-section': 'Hero section and centrepieces',
   'reflective-floor': 'Hero section and centrepieces',
   'animated-beam': 'Hero section and centrepieces',
+  'pinwheel-snap-assembly': 'Hero section and centrepieces',
   'dotted-globe-with-arcs': 'Hero section and centrepieces',
   'point-cloud-morph': 'Hero section and centrepieces',
   'refractive-glass-sphere': 'Hero section and centrepieces',
   'liquid-mercury-metaballs': 'Hero section and centrepieces',
   /* Heroes and backgrounds: Animated backgrounds */
   'aurora-background': 'Animated backgrounds',
+  'palette-tinted-backdrop': 'Animated backgrounds',
   'retro-grid': 'Animated backgrounds',
   'cloud-shader': 'Animated backgrounds',
   'procedural-flame': 'Animated backgrounds',
@@ -728,6 +748,7 @@ var SUB = {
   'theme-toggle-reveal': 'Page and theme transitions',
   'light-beam-press-hold': 'Page and theme transitions',
   'clip-path-polygon-reveal': 'Page and theme transitions',
+  'zipper-unzip-reveal': 'Page and theme transitions',
   /* Images and media: Compare and reveal */
   'image-comparison-slider': 'Compare and reveal',
   'lens': 'Compare and reveal',
@@ -21658,4 +21679,990 @@ CODE['reward-burst-pop'] = [
   '  if (shrinking && pop.x < .01) counter.set(count + 5);   // only then does the counter tick up, with a punch',
   '  requestAnimationFrame(frame);',
   '}'
+].join('\n');
+
+/* ===== batch: rotating word headline, blur-in word cascade, digit drop-in, directional number swap, pinwheel snap assembly, palette-tinted backdrop, zipper unzip reveal ===== */
+
+/* a spring (response s, damping ratio) sampled into a CSS linear() easing; d is its length in ms */
+function b5Spring(resp, damp, fallback) {
+  var w = 2 * Math.PI / resp, z = damp, wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+  function f(t) { return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t); }
+  var D = 0, t; for (t = 0; t < 4; t += .002) if (Math.abs(1 - f(t)) > .002) D = t;
+  D += .002; var a = [], n = 48;
+  for (var i = 0; i <= n; i++) a.push(i === n ? 1 : +f(D * i / n).toFixed(4));
+  var ok = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+  return { e: ok ? 'linear(' + a.join(',') + ')' : (fallback || 'cubic-bezier(.3,1.25,.5,1)'), d: Math.round(D * 1000) };
+}
+/* a stepped spring with Apple-style parameters: response (s) and damping ratio */
+function b5Sp(resp, zeta, v) { var s = { x: v, v: 0, t: v }; b5K(s, resp, zeta); return s; }
+function b5K(s, resp, zeta) { s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * zeta / resp; }
+function b5Step(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+function b5Still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+/* ---------- rotating word headline ---------- */
+demos['rotating-word-headline'] = function (st, x) {
+  st.innerHTML = '<div class="rwh"><div class="rwh-wrap">' +
+    '<small class="rwh-eb">Acme &middot; for small teams</small>' +
+    '<h3 class="rwh-hl">Make something<br>people <button class="rwh-win" type="button" aria-label="Next word"></button>.</h3>' +
+    '<p class="rwh-sub">Ship the first version this week.</p><span class="rwh-cta">Get started</span></div>' +
+    '<span class="rwh-sr" aria-live="polite"></span><div class="rwh-hint">click the word to skip, hover pauses</div></div>';
+  var root = st.firstChild, T = iosLater(), dead = false;
+  // the window width rides the same spring and starts with the incoming word, so text and box move as one
+  var IN = b5Spring(.48, .78), IN_DELAY = 80, SHRINK_DELAY = 200;
+  root.style.setProperty('--we', IN.e); root.style.setProperty('--wd', IN.d + 'ms');
+  var WORDS = [
+    ['love', 'linear-gradient(90deg,#ff6b8b,#ff9f43)'],
+    ['share', 'linear-gradient(90deg,#5ac8fa,#7d7aff)'],
+    ['trust', 'linear-gradient(90deg,#30d158,#64d2ff)'],
+    ['remember', 'linear-gradient(90deg,#bf5af2,#ff6bd6)']
+  ];
+  var win = $('.rwh-win', root), sr = $('.rwh-sr', root), hl = $('.rwh-hl', root);
+  var els = WORDS.map(function (w) {
+    var s = document.createElement('span'); s.className = 'rwh-w'; s.textContent = w[0]; s.style.setProperty('--g', w[1]);
+    s.setAttribute('aria-hidden', 'true'); win.appendChild(s); return s;
+  });
+  var i = 0, anims = [];
+  function fit(noAnim) {
+    if (noAnim) win.style.transition = 'none';
+    win.style.setProperty('--w', els[i].offsetWidth + 'px');
+    if (noAnim) { void win.offsetWidth; win.style.transition = ''; }
+  }
+  function show(n, dir) {
+    if (n === i) return;
+    anims.forEach(function (a) { a.finish(); }); anims = [];
+    var out = els[i], inn = els[n];
+    i = n; sr.textContent = 'Make something people ' + WORDS[n][0] + '.';
+    els.forEach(function (e) { e.classList.toggle('rwh-on', e === out || e === inn); });
+    // growing starts with the incoming word; shrinking waits until the old, longer word is at least half out
+    win.style.transitionDelay = RM ? '0ms' : (inn.offsetWidth < out.offsetWidth ? SHRINK_DELAY : IN_DELAY) + 'ms';
+    fit(false);
+    if (RM) { out.classList.remove('rwh-on'); return; }
+    // the old word lifts out with a small dip first, the new one rises from below and settles with a small overshoot
+    var a1 = out.animate([
+      { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' },
+      { transform: 'translateY(' + (dir * 5) + '%)', opacity: 1, filter: 'blur(0)', offset: .14 },
+      { transform: 'translateY(' + (-dir * 105) + '%)', opacity: 0, filter: 'blur(3px)' }
+    ], { duration: 260, easing: 'cubic-bezier(.45,0,.8,.35)', fill: 'both' });
+    var a2 = inn.animate([
+      { transform: 'translateY(' + (dir * 105) + '%)', opacity: 0, filter: 'blur(3px)' },
+      { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }
+    ], { duration: IN.d, easing: IN.e, delay: IN_DELAY, fill: 'both' });
+    anims = [a1, a2];
+    a1.onfinish = function () { if (out !== els[i]) out.classList.remove('rwh-on'); a1.cancel(); };
+    a2.onfinish = function () { a2.cancel(); };
+  }
+  function next() { show((i + 1) % WORDS.length, 1); }
+  function prev() { show((i - 1 + WORDS.length) % WORDS.length, -1); }
+  var timer = 0, vis = true, hover = false;
+  function schedule() {
+    T.clear(timer); timer = 0;
+    if (!vis || hover) return;
+    timer = T.set(function () { next(); schedule(); }, RM ? 3200 : 2300);
+  }
+  x.on(win, 'click', function (e) { if (e.shiftKey) prev(); else next(); schedule(); });
+  x.on(win, 'keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { prev(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { next(); e.preventDefault(); }
+    schedule();
+  });
+  x.on(hl, 'pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+  x.on(hl, 'pointerleave', function () { hover = false; schedule(); });
+  els[0].classList.add('rwh-on'); sr.textContent = 'Make something people ' + WORDS[0][0] + '.';
+  fit(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!dead) fit(true); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fit(true); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) { vis = on; schedule(); });
+  x.offs.push(function () { dead = true; T.all(); anims.forEach(function (a) { a.cancel(); }); });
+  schedule();
+};
+CODE['rotating-word-headline'] = [
+  '<h1>Make something people <span class="win"><span class="w">love</span><span class="w">share</span>...</span>.</h1>',
+  '',
+  '/* the window clips the words and eases its width to the current word */',
+  '.win { display: inline-block; position: relative; vertical-align: top; height: 1.18em; overflow: hidden;',
+  '  width: var(--w); transition: width var(--wd) var(--spring); }',
+  '.w { position: absolute; left: 0; top: 0; white-space: nowrap; visibility: hidden; }',
+  '.w.on { visibility: visible; }',
+  '',
+  '// a spring (response .48 s, damping .78) sampled into a CSS linear() easing: see springToLinear',
+  'let i = 0;',
+  'function show(n) {',
+  '  const out = words[i], inn = words[n]; i = n;',
+  '  words.forEach(w => w.classList.toggle("on", w === out || w === inn));',
+  '  // grow at once, but shrink only once the longer old word is half way out',
+  '  win.style.transitionDelay = (inn.offsetWidth < out.offsetWidth ? 200 : 80) + "ms";',
+  '  win.style.setProperty("--w", inn.offsetWidth + "px");',
+  '  out.animate([{ transform: "translateY(0)" }, { transform: "translateY(5%)", offset: .14 },',
+  '    { transform: "translateY(-105%)", opacity: 0, filter: "blur(3px)" }],',
+  '    { duration: 260, easing: "cubic-bezier(.45,0,.8,.35)" }).onfinish = () => out.classList.remove("on");',
+  '  inn.animate([{ transform: "translateY(105%)", opacity: 0, filter: "blur(3px)" }, { transform: "none", opacity: 1, filter: "none" }],',
+  '    { duration: 560, delay: 80, easing: spring, fill: "backwards" });',
+  '}',
+  'setInterval(() => show((i + 1) % words.length), 2300);'
+].join('\n');
+
+/* ---------- blur-in word cascade ---------- */
+demos['blur-in-word-cascade'] = function (st, x) {
+  st.innerHTML = '<div class="bwc"><button type="button" class="bwc-stage" aria-label="Show the next line"><span class="bwc-eb">Getting started</span><span class="bwc-lines" aria-hidden="true"></span></button>' +
+    '<div class="bwc-dots" aria-hidden="true"></div><div class="bwc-hint">click for the next line</div><span class="bwc-sr" aria-live="polite"></span></div>';
+  var root = st.firstChild, T = iosLater(), dead = false;
+  if (RM) root.classList.add('bwc-rm');
+  /* words marked with * get the soft gradient */
+  var PHRASES = ['Your *money, at a glance.', 'Bills found before they are *due.', 'Every week, a quiet *report.', 'Ask anything, *anytime.'];
+  var STAGGER = 85, HOLD = 1900, OUT = 420;
+  var lines = $('.bwc-lines', root), dotsEl = $('.bwc-dots', root), sr = $('.bwc-sr', root), btn = $('.bwc-stage', root);
+  PHRASES.forEach(function () { var d = document.createElement('span'); d.className = 'bwc-dot'; dotsEl.appendChild(d); });
+  var dots = [].slice.call(dotsEl.children);
+  var idx = -1, cur = null, timer = 0, vis = true;
+  function build(text) {
+    var line = document.createElement('span'); line.className = 'bwc-line';
+    text.split(' ').forEach(function (w, i) {
+      var s = document.createElement('span'); s.className = 'bwc-w';
+      if (w.charAt(0) === '*') { w = w.slice(1); s.classList.add('bwc-hl'); }
+      s.textContent = w; s.style.transitionDelay = (i * STAGGER) + 'ms';
+      line.appendChild(s);
+    });
+    return line;
+  }
+  function exitCurrent() {
+    if (!cur) return;
+    var old = cur; cur = null;
+    /* the exit is one move for the whole line, so drop the per-word delays */
+    [].forEach.call(old.children, function (w) { w.style.transitionDelay = '0ms'; });
+    old.classList.add('bwc-out');
+    T.set(function () { if (old.parentNode) old.parentNode.removeChild(old); }, OUT + 60);
+  }
+  function show(next, delay) {
+    idx = next % PHRASES.length;
+    var text = PHRASES[idx], line = build(text);
+    lines.appendChild(line); cur = line;
+    sr.textContent = text.replace(/\*/g, '');
+    dots.forEach(function (d, i) { d.classList.toggle('bwc-on', i === idx); });
+    var go = function () { if (line === cur && !dead) { void line.offsetWidth; line.classList.add('bwc-in'); } };
+    if (delay) T.set(go, delay); else requestAnimationFrame(function () { requestAnimationFrame(go); });
+    T.clear(timer);
+    timer = T.set(cycle, (delay || 0) + line.children.length * STAGGER + 620 + HOLD);
+  }
+  function cycle() {
+    if (!vis || document.hidden) { timer = T.set(cycle, 600); return; } /* offscreen: hold the current line and check again soon */
+    exitCurrent();
+    show(idx + 1, RM ? OUT : 260);
+  }
+  x.on(btn, 'click', function () { T.clear(timer); exitCurrent(); show(idx + 1, RM ? 120 : 180); });
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { dead = true; T.all(); });
+  show(0, 300);
+};
+CODE['blur-in-word-cascade'] = [
+  '/* each word starts blurred, a little low and transparent, and sharpens on its own delay */',
+  '.w { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(.32em) scale(.985);',
+  '  transition: opacity .5s, filter .62s, transform .62s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }',
+  '.line.in .w { opacity: 1; filter: blur(0); transform: none; }',
+  '/* the whole line leaves as one: fade, blur and lift */',
+  '.line { transition: opacity .42s, filter .42s, transform .42s; }',
+  '.line.out { opacity: 0; filter: blur(6px); transform: translateY(-.18em); }',
+  '@media (prefers-reduced-motion: reduce) { .w, .line { filter: none !important; transform: none !important; } }',
+  '',
+  'const STAGGER = 85, HOLD = 1900;',
+  'function show(text) {',
+  '  const line = document.createElement("span"); line.className = "line";',
+  '  text.split(" ").forEach((w, i) => {',
+  '    const s = document.createElement("span"); s.className = "w"; s.textContent = w;',
+  '    s.style.transitionDelay = i * STAGGER + "ms";            // word by word',
+  '    line.append(s);',
+  '  });',
+  '  box.append(line);',
+  '  requestAnimationFrame(() => requestAnimationFrame(() => line.classList.add("in")));',
+  '  setTimeout(() => {',
+  '    [...line.children].forEach(w => w.style.transitionDelay = "0ms");',
+  '    line.classList.add("out");                                // then the next line',
+  '    setTimeout(() => line.remove(), 480);',
+  '    show(next());',
+  '  }, line.children.length * STAGGER + 620 + HOLD);',
+  '}'
+].join('\n');
+
+/* ---------- digit drop-in ---------- */
+demos['digit-drop-in'] = function (st, x) {
+  st.innerHTML = '<div class="ddi"><button type="button" class="ddi-orb" aria-label="Run the count again"><span class="ddi-fill" aria-hidden="true"></span><span class="ddi-glow" aria-hidden="true"></span>' +
+    '<span class="ddi-core"><span class="ddi-num" aria-hidden="true"></span><span class="ddi-cap">steps today</span></span></button>' +
+    '<div class="ddi-hint">click the orb to run it again</div><span class="ddi-sr" aria-live="polite"></span></div>';
+  var root = st.firstChild, T = iosLater();
+  var orb = $('.ddi-orb', root), num = $('.ddi-num', root), cap = $('.ddi-cap', root), fill = $('.ddi-fill', root), glow = $('.ddi-glow', root), sr = $('.ddi-sr', root);
+  var GOAL = 12000;
+  var DROP = b5Spring(.42, .62, 'cubic-bezier(.34,1.45,.64,1)'), PULSE = b5Spring(.36, .5, 'cubic-bezier(.34,1.45,.64,1)');
+  var STAGGER = 75, anims = [], busy = 0, lastUser = -1e9, vis = true, shown = 0;
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* keep where things are (commitStyles) so an interrupted replay leaves from the current frame, not a jump */
+  function stopAll() { anims.forEach(function (a) { try { if (a._keep) a.commitStyles(); a.cancel(); } catch (e) {} }); anims = []; T.clear(busy); }
+  function track(a, keep) { a._keep = !!keep; anims.push(a); return a; }
+  function exitOld(done) {
+    var old = [].slice.call(num.children);
+    if (!old.length) { done(); return; }
+    if (RM) { num.textContent = ''; done(); return; }
+    old.forEach(function (d, i) {
+      track(d.animate([{ opacity: 0, transform: 'translateY(.35em)', filter: 'blur(5px)' }], { duration: 170, delay: i * 18, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
+    });
+    track(cap.animate([{ opacity: 0 }], { duration: 140, fill: 'forwards' }), 1);
+    busy = T.set(function () { num.textContent = ''; done(); }, 170 + old.length * 18);
+  }
+  function play(value) {
+    stopAll();
+    shown = value;
+    sr.textContent = fmt(value) + ' steps today';
+    exitOld(function () {
+      var digits = fmt(value).split('').map(function (c) {
+        var s = document.createElement('span'); s.className = 'ddi-d' + (c === ',' ? ' ddi-sep' : ''); s.textContent = c;
+        num.appendChild(s); return s;
+      });
+      var frac = Math.min(1, value / GOAL), to = 'translateY(' + ((1 - frac) * 100).toFixed(1) + '%)';
+      if (RM) {
+        digits.forEach(function (d) { d.style.opacity = 1; });
+        track(num.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }));
+        fill.style.transform = to;
+        track(cap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'forwards' }), 1);
+        return;
+      }
+      var k = 0;
+      digits.forEach(function (d) {
+        var delay = 60 + k * STAGGER;
+        if (!d.classList.contains('ddi-sep')) k++;
+        /* each digit falls from above out of a soft blur; the spring lands it with one small overshoot */
+        track(d.animate([{ transform: 'translateY(-.62em)' }, { transform: 'translateY(0)' }], { duration: DROP.d, delay: delay, easing: DROP.e, fill: 'both' }), 1);
+        track(d.animate([{ opacity: 0, filter: 'blur(7px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 300, delay: delay, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }), 1);
+      });
+      var landed = 60 + (k - 1) * STAGGER + 260;
+      /* the orb fills while the digits arrive */
+      track(fill.animate([{ transform: getComputedStyle(fill).transform }, { transform: to }], { duration: landed + 200, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }), 1);
+      /* then one pulse of the whole orb, then the caption */
+      track(orb.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }], { duration: 110, delay: landed, easing: 'cubic-bezier(.3,0,.6,1)' }));
+      track(orb.animate([{ transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: PULSE.d, delay: landed + 110, easing: PULSE.e }));
+      track(glow.animate([{ boxShadow: 'inset 0 0 0 1.5px rgba(96,235,190,0), 0 0 0 0 rgba(96,235,190,0)' }, { boxShadow: 'inset 0 0 0 1.5px rgba(96,235,190,.75), 0 0 26px 2px rgba(96,235,190,.28)', offset: .25 }, { boxShadow: 'inset 0 0 0 1.5px rgba(96,235,190,0), 0 0 0 0 rgba(96,235,190,0)' }], { duration: 700, delay: landed, easing: 'ease-out' }));
+      track(cap.animate([{ opacity: 0, transform: 'translateY(4px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 320, delay: landed + 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }), 1);
+    });
+  }
+  function next() { var v; do { v = 4000 + Math.round(Math.random() * 9800); } while (Math.abs(v - shown) < 1500); return v; }
+  x.on(orb, 'click', function () { lastUser = performance.now(); play(next()); });
+  x.timer(function () { if (!vis || document.hidden || performance.now() - lastUser < 4500) return; play(next()); }, 4800);
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { T.all(); anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; });
+  play(8642);
+};
+CODE['digit-drop-in'] = [
+  '// split the number into one span per digit, then drop each in on a spring',
+  'const DROP = springToLinear(.42, .62);                       // lively: one visible overshoot',
+  'function play(value) {',
+  '  num.replaceChildren(...value.toLocaleString("en-US").split("").map(c => {',
+  '    const s = document.createElement("span"); s.className = "d"; s.textContent = c; return s;',
+  '  }));',
+  '  let k = 0;',
+  '  for (const d of num.children) {',
+  '    const delay = 60 + k * 75;                                // 75 ms stagger, commas ride along',
+  '    if (d.textContent !== ",") k++;',
+  '    d.animate([{ transform: "translateY(-.62em)" }, { transform: "none" }],',
+  '      { duration: DROP.ms, delay, easing: DROP.easing, fill: "both" });',
+  '    d.animate([{ opacity: 0, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0)" }],',
+  '      { duration: 300, delay, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" });',
+  '  }',
+  '  const landed = 60 + (k - 1) * 75 + 260;',
+  '  // the container gives one small pulse once the last digit lands, then the label fades up',
+  '  orb.animate([{ transform: "scale(1)" }, { transform: "scale(1.045)" }, { transform: "scale(1)" }],',
+  '    { duration: 420, delay: landed });',
+  '  label.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],',
+  '    { duration: 320, delay: landed + 120, fill: "both" });',
+  '}',
+  '',
+  '.d { display: inline-block; opacity: 0; font-variant-numeric: tabular-nums; }'
+].join('\n');
+
+/* ---------- directional number swap ---------- */
+var DNS_N = 0;
+demos['directional-number-swap'] = function (st, x) {
+  var id = 'dns' + (++DNS_N) + '-b';   // filter ids are global: one set per live copy (the tile and its dialog)
+  var defs = '';
+  [[4, 5], [3, 3.2], [2, 1.8], [1, .7]].forEach(function (b) { defs += '<filter id="' + id + b[0] + '" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="0 ' + b[1] + '"/></filter>'; });
+  st.innerHTML = '<div class="dns"><svg class="dns-defs" width="0" height="0" aria-hidden="true" focusable="false">' + defs + '</svg>' +
+    '<div class="dns-card"><div class="dns-label">Weekly goal</div><div class="dns-row">' +
+    '<button type="button" class="dns-btn" data-d="-1" aria-label="Fewer days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
+    '<div class="dns-val" role="status" aria-live="polite"><span class="dns-n">4</span></div>' +
+    '<button type="button" class="dns-btn" data-d="1" aria-label="More days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>' +
+    '</div><div class="dns-unit">days a week</div></div><div class="dns-hint">click plus or minus</div></div>';
+  var root = st.firstChild, T = iosLater();
+  var MIN = 1, MAX = 7, val = 4, lastUser = -1e9, vis = true;
+  var box = $('.dns-val', root), cur = $('.dns-n', box), btns = [].slice.call(root.querySelectorAll('.dns-btn'));
+  function F(k) { return 'url(#' + id + k + ')'; }
+  /* the vertical blur steps down 4, 3, 2, 1, none: a filter cannot tween, so a few steps read as motion blur */
+  var ENTER_F = [{ filter: F(4), offset: 0 }, { filter: F(3), offset: .18 }, { filter: F(2), offset: .34 }, { filter: F(1), offset: .5 }, { filter: 'none', offset: .66 }, { filter: 'none', offset: 1 }];
+  var EXIT_F = [{ filter: 'none', offset: 0 }, { filter: F(1), offset: .15 }, { filter: F(2), offset: .35 }, { filter: F(3), offset: .55 }, { filter: F(4), offset: 1 }];
+  var ENTER_EASE = 'cubic-bezier(.2,1.25,.35,1)', EXIT_EASE = 'cubic-bezier(.4,0,.9,.6)';
+  function sync() {
+    btns[0].setAttribute('aria-disabled', val <= MIN ? 'true' : 'false');
+    btns[1].setAttribute('aria-disabled', val >= MAX ? 'true' : 'false');
+  }
+  function yNow(el) { var m = getComputedStyle(el).transform; if (!m || m === 'none') return 0; var p = m.match(/matrix\(([^)]+)\)/); return p ? parseFloat(p[1].split(',')[5]) : 0; }
+  function change(d) {
+    var nv = val + d;
+    if (nv < MIN || nv > MAX) { bump(d); return; }
+    val = nv; sync();
+    var old = cur, h = box.clientHeight;
+    var fresh = document.createElement('span'); fresh.className = 'dns-n'; fresh.textContent = val;
+    box.appendChild(fresh); cur = fresh;
+    if (RM) { fresh.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160 }); old.remove(); return; }
+    /* going up: the old number leaves upward and the new one rises from below; going down mirrors it */
+    var dir = d > 0 ? -1 : 1, travel = h * .72;
+    var y0 = yNow(old), o0 = parseFloat(getComputedStyle(old).opacity);
+    old.getAnimations().forEach(function (a) { a.cancel(); });
+    old.style.transform = 'translateY(' + y0 + 'px)'; old.style.opacity = o0;
+    old.animate([{ transform: 'translateY(' + y0 + 'px)', opacity: o0 }, { transform: 'translateY(' + (dir * travel) + 'px)', opacity: 0 }], { duration: 200, easing: EXIT_EASE, fill: 'forwards' })
+      .finished.then(function () { old.remove(); }, function () {});
+    old.animate(EXIT_F, { duration: 200, fill: 'forwards' });
+    fresh.animate([{ transform: 'translateY(' + (-dir * travel) + 'px)', opacity: 0 }, { opacity: 1, offset: .55 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 340, easing: ENTER_EASE });
+    fresh.animate(ENTER_F, { duration: 340 });
+    /* rapid taps: never keep more than two leaving numbers */
+    var leaving = [].slice.call(box.querySelectorAll('.dns-n')).filter(function (n) { return n !== cur; });
+    while (leaving.length > 2) leaving.shift().remove();
+  }
+  function bump(d) {
+    if (RM) return;
+    /* at a limit: a short nudge toward the change and back, so the tap is still answered */
+    cur.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (d > 0 ? -7 : 7) + 'px)', offset: .3 }, { transform: 'translateY(0)' }], { duration: 300, easing: 'cubic-bezier(.3,.7,.4,1)' });
+  }
+  btns.forEach(function (b) { x.on(b, 'click', function () { lastUser = performance.now(); change(+b.dataset.d); }); });
+  x.on(root, 'pointerdown', function () { lastUser = performance.now(); });
+  sync();
+  /* auto demo: three steps up, a pause, then back down */
+  var plan = [1, 1, 1, 0, -1, -1, -1, 0], pi = 0, wait = 0;
+  x.timer(function () {
+    if (!vis || document.hidden || performance.now() - lastUser < 4000) return;
+    if (wait > 0) { wait--; return; }
+    var d = plan[pi++ % plan.length];
+    if (!d) { wait = 3; return; }
+    if (val + d < MIN || val + d > MAX) d = -d;
+    var b = btns[d > 0 ? 1 : 0];
+    b.classList.add('dns-press'); T.set(function () { b.classList.remove('dns-press'); }, 110);
+    change(d);
+  }, 420);
+  n28Vis(st, x, function (on) { vis = on; });
+  x.offs.push(function () { T.all(); });
+};
+CODE['directional-number-swap'] = [
+  '<!-- a vertical-only blur in a few strengths: filters cannot tween, so steps read as motion blur -->',
+  '<svg width="0" height="0"><filter id="b4" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="0 5"/></filter>',
+  '  <!-- b3: 0 3.2, b2: 0 1.8, b1: 0 .7 --></svg>',
+  '',
+  '.val { position: relative; width: 2.1em; height: 1.2em; overflow: hidden; font-variant-numeric: tabular-nums;',
+  '  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }',
+  '.n { position: absolute; inset: 0; text-align: center; }',
+  '',
+  'function change(d) {',
+  '  value += d;',
+  '  const old = box.querySelector(".n:last-child"), fresh = document.createElement("span");',
+  '  fresh.className = "n"; fresh.textContent = value; box.append(fresh);',
+  '  const dir = d > 0 ? -1 : 1, travel = box.clientHeight * .72; // up: leave upward, enter from below',
+  '  old.animate([{ transform: "none" }, { transform: `translateY(${dir * travel}px)`, opacity: 0 }],',
+  '    { duration: 200, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" }).finished.then(() => old.remove());',
+  '  old.animate([{ filter: "none" }, { filter: "url(#b1)", offset: .15 }, { filter: "url(#b2)", offset: .35 },',
+  '    { filter: "url(#b3)", offset: .55 }, { filter: "url(#b4)" }], { duration: 200, fill: "forwards" });',
+  '  fresh.animate([{ transform: `translateY(${-dir * travel}px)`, opacity: 0 }, { opacity: 1, offset: .55 }, { transform: "none" }],',
+  '    { duration: 340, easing: "cubic-bezier(.2,1.25,.35,1)" });     // a hair of overshoot',
+  '  fresh.animate([{ filter: "url(#b4)" }, { filter: "url(#b3)", offset: .18 }, { filter: "url(#b2)", offset: .34 },',
+  '    { filter: "url(#b1)", offset: .5 }, { filter: "none", offset: .66 }, { filter: "none" }], { duration: 340 });',
+  '}'
+].join('\n');
+
+/* ---------- pinwheel snap assembly ---------- */
+demos['pinwheel-snap-assembly'] = function (st, x) {
+  st.innerHTML = '<div class="pwa"><div class="pwa-head"><span class="pwa-ttl">Longevity</span><span class="pwa-sub">12 signals</span></div>' +
+    '<button class="pwa-stage" type="button" aria-label="Build or split the chart"><span class="pwa-core"><b>86</b><span>score</span></span></button>' +
+    '<div class="pwa-hint">click to build or split the chart</div></div>';
+  var root = st.firstChild, T = iosLater();
+  var stage = $('.pwa-stage', root), core = $('.pwa-core', root);
+  var COLS = ['#ff375f', '#ff453a', '#ff6a2c', '#ff9f0a', '#ffd60a', '#a5e046', '#30d158', '#40c8e0', '#0a84ff', '#5e5ce6', '#9a5cf0', '#d65ce6'];
+  var VALS = [.62, .86, .7, .95, .58, .8, .9, .66, .98, .74, .55, .84];
+  var N = COLS.length;
+  function lighten(hex, a) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return 'rgb(' + Math.round(r + (255 - r) * a) + ',' + Math.round(g + (255 - g) * a) + ',' + Math.round(b + (255 - b) * a) + ')';
+  }
+  var P = [];
+  for (var i = 0; i < N; i++) {
+    var el = document.createElement('i'); el.className = 'pwa-pc';
+    el.style.background = 'linear-gradient(to top, ' + COLS[i] + ', ' + lighten(COLS[i], .28) + ')';
+    stage.insertBefore(el, core);
+    P.push({ el: el, x: b5Sp(.5, .78, 0), y: b5Sp(.5, .78, 0), r: b5Sp(.5, .78, 0), len: b5Sp(.5, .82, 0), w: b5Sp(.5, .82, 0), f: b5Sp(.24, .55, 0) });
+  }
+  var ring = b5Sp(.32, .45, 0);   // a ring-wide snap pulse when the last piece lands
+  var coreA = b5Sp(.3, 1, 0);
+  var SW = 300, SH = 180, mode = 'row', KEYS = ['x', 'y', 'r', 'len', 'w'];
+  function layout(kind, i) {
+    var v = VALS[i], md = Math.min(SW, SH);
+    if (kind === 'row') {
+      var pw = Math.max(8, Math.min(15, SW * .042)), gap = pw * .6, maxH = SH * .66, base = SH * .86, h = maxH * (.45 + .55 * v);
+      return { x: SW / 2 + (i - (N - 1) / 2) * (pw + gap), y: base - h / 2, r: 0, len: h, w: pw };
+    }
+    var th = -180 + (i + .5) * 360 / N, rad = th * Math.PI / 180;
+    var R0 = md * .15, len = md * .34 * (.55 + .45 * v), bw = Math.max(12, md * .125), d = R0 + len / 2, tw = bw * .42;
+    var dx = Math.sin(rad), dy = -Math.cos(rad), px = Math.cos(rad), py = Math.sin(rad);
+    return { x: SW / 2 + dx * d + px * tw, y: SH * .5 + dy * d + py * tw, r: th + 9, len: len, w: bw };
+  }
+  function aim(i, kind, resp, zeta) { var L = layout(kind, i), p = P[i]; KEYS.forEach(function (k) { b5K(p[k], resp, zeta); p[k].t = L[k]; }); }
+  function jump(kind) { for (var i = 0; i < N; i++) { var L = layout(kind, i), p = P[i]; KEYS.forEach(function (k) { p[k].x = p[k].t = L[k]; p[k].v = 0; }); } }
+  // a small sim-time scheduler, so the sequence plays the same at any frame rate
+  var simT = 0, queue = [];
+  function at(dt, fn) { queue.push({ t: simT + dt, fn: fn }); queue.sort(function (a, b) { return a.t - b.t; }); kick(); }
+  function wave() { // each bar takes its turn: a short scale pulse
+    for (var i = 0; i < N; i++) (function (i) { at(i * .1, function () { P[i].f.t = 1; }); at(i * .1 + .16, function () { P[i].f.t = 0; }); })(i);
+    at(N * .1 + .2, build);
+  }
+  function build() {
+    mode = 'ring';
+    for (var i = 0; i < N; i++) (function (i) { at(i * .035, function () { aim(i, 'ring', .55, .7); }); })(i);
+    at((N - 1) * .035 + .42, function () { ring.v += 20; coreA.t = 1; });
+  }
+  function split() {
+    mode = 'row'; coreA.t = 0;
+    for (var i = 0; i < N; i++) (function (i) { at((N - 1 - i) * .03, function () { aim(i, 'row', .5, .82); }); })(i);
+  }
+  function tick(dt) {
+    simT += dt;
+    while (queue.length && queue[0].t <= simT) queue.shift().fn();
+    for (var i = 0; i < N; i++) { var p = P[i]; KEYS.forEach(function (k) { b5Step(p[k], dt); }); b5Step(p.f, dt); }
+    b5Step(ring, dt); b5Step(coreA, dt);
+  }
+  function render() {
+    var g = 1 + .05 * ring.x, cx = SW / 2, cy = SH * .5, anyF = 0;
+    for (var j = 0; j < N; j++) anyF = Math.max(anyF, P[j].f.x);
+    for (var i = 0; i < N; i++) {
+      var p = P[i], f = p.f.x, s = 1 + .24 * f;
+      var px = cx + (p.x.x - cx) * g, py = cy + (p.y.x - cy) * g - 8 * f, w = Math.max(1, p.w.x), h = Math.max(1, p.len.x);
+      p.el.style.width = w.toFixed(2) + 'px'; p.el.style.height = h.toFixed(2) + 'px';
+      p.el.style.transform = 'translate(' + (px - w / 2).toFixed(2) + 'px,' + (py - h / 2).toFixed(2) + 'px) rotate(' + p.r.x.toFixed(2) + 'deg) scale(' + (s * g).toFixed(4) + ')';
+      p.el.style.opacity = (1 - .45 * Math.max(0, anyF - f)).toFixed(3);
+      p.el.style.zIndex = f > .05 ? 2 : 1;
+      p.el.style.filter = f > .02 ? 'brightness(' + (1 + .25 * f).toFixed(3) + ')' : '';
+    }
+    core.style.opacity = clamp(coreA.x, 0, 1).toFixed(3);
+    core.style.transform = 'scale(' + (.85 + .15 * Math.min(1.2, coreA.x)).toFixed(4) + ')';
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() {
+    if (queue.length || !b5Still(ring, .002) || !b5Still(coreA, .002)) return true;
+    for (var i = 0; i < N; i++) { var p = P[i]; if (!b5Still(p.f, .002)) return true; for (var k = 0; k < 5; k++) if (!b5Still(p[KEYS[k]], .05)) return true; }
+    return false;
+  }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function measure() {
+    SW = stage.clientWidth || 300; SH = stage.clientHeight || 180;
+    var dirty = false;
+    for (var i = 0; i < N; i++) { var L = layout(mode, i), p = P[i]; KEYS.forEach(function (k) { if (p[k].t !== L[k]) { p[k].t = L[k]; dirty = true; } }); }
+    if (dirty) { if (RM) jump(mode); kick(); render(); }
+  }
+  function toggle() {
+    queue.length = 0;
+    for (var i = 0; i < N; i++) P[i].f.t = 0;
+    if (mode === 'ring') split(); else build();
+    if (RM) { tick(10); jump(mode); queue.length = 0; ring.x = ring.t; coreA.x = coreA.t; render(); }
+  }
+  // auto play: wave, build the ring, hold, split, again
+  var idleUntil = 0, autoT = 0;
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(Math.max(400, left)); return; }
+    if (mode === 'row') { if (RM) toggle(); else { queue.length = 0; wave(); } arm(RM ? 3000 : 4600); }
+    else { toggle(); arm(1800); }
+  }
+  x.on(stage, 'click', function () { idleUntil = Date.now() + 6000; toggle(); arm(6200); });
+  SW = stage.clientWidth || 300; SH = stage.clientHeight || 180;
+  jump('row'); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(measure); ro.observe(stage); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT) arm(700); }
+    else { T.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['pinwheel-snap-assembly'] = [
+  '// every bar has springs for x, y, angle, length and width; the chart is only a change of targets',
+  'function layout(kind, i) {',
+  '  if (kind === "row") {                                   // a bar chart along the bottom',
+  '    const h = maxH * (.45 + .55 * VALS[i]);',
+  '    return { x: W / 2 + (i - (N - 1) / 2) * (bw + gap), y: base - h / 2, r: 0, len: h, w: bw };',
+  '  }',
+  '  const th = -180 + (i + .5) * 360 / N, rad = th * Math.PI / 180;   // its own slice of the ring',
+  '  const len = md * .34 * (.55 + .45 * VALS[i]), d = md * .15 + len / 2, tw = ringW * .42;',
+  '  return { x: W / 2 + Math.sin(rad) * d + Math.cos(rad) * tw,           // offset sideways: a pinwheel',
+  '           y: H / 2 - Math.cos(rad) * d + Math.sin(rad) * tw, r: th + 9, len, w: ringW };',
+  '}',
+  'function build() {',
+  '  bars.forEach((b, i) => setTimeout(() => b.aim(layout("ring", i), .55, .7), i * 35));  // response .55 s, damping .7',
+  '  setTimeout(() => { ring.v += 20; core.show(); }, (N - 1) * 35 + 420);  // the snap: one pulse of the whole ring',
+  '}',
+  'function wave(then) {',
+  '  bars.forEach((b, i) => { setTimeout(() => b.f.t = 1, i * 100); setTimeout(() => b.f.t = 0, i * 100 + 160); });',
+  '  setTimeout(then, N * 100 + 200);',
+  '}',
+  'function frame() {',
+  '  for (const b of bars) {',
+  '    b.step(1 / 480);                                       // fixed steps, the same at any frame rate',
+  '    const s = 1 + .24 * b.f.x, g = 1 + .05 * ring.x;',
+  '    b.el.style.width = b.w.x + "px"; b.el.style.height = b.len.x + "px";',
+  '    b.el.style.transform = `translate(${b.x.x - b.w.x / 2}px, ${b.y.x - b.len.x / 2}px) rotate(${b.r.x}deg) scale(${s * g})`;',
+  '  }',
+  '  requestAnimationFrame(frame);',
+  '}',
+  'wave(build);'
+].join('\n');
+
+/* ---------- palette-tinted backdrop ---------- */
+demos['palette-tinted-backdrop'] = function (st, x) {
+  st.innerHTML = '<div class="ptb"><div class="ptb-bg" aria-hidden="true"></div>' +
+    '<div class="ptb-vp" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured games. Drag or use the arrow keys."><div class="ptb-track"></div></div>' +
+    '<div class="ptb-meta" aria-live="polite"><small class="ptb-k"></small><b class="ptb-t"></b></div>' +
+    '<div class="ptb-dots" role="tablist" aria-label="Choose a slide"></div><div class="ptb-hint">drag or flick the cards</div></div>';
+  var root = st.firstChild;
+  // each slide carries its own palette; the backdrop is blended from it by carousel position
+  var SLIDES = [
+    { k: 'New season', t: 'Skyline Drift', a: '#ff6b3d', b: '#7a2cff', art: 'linear-gradient(170deg,#ffb36b,#ff5e62 45%,#7a2cff)', m: 'radial-gradient(circle at 72% 46%,#ffe8a8 0 13%,transparent 14%),radial-gradient(140% 70% at 30% 120%,#2a0f4a 0 55%,transparent 56%)', icon: 'linear-gradient(135deg,#ff9f0a,#ff375f)' },
+    { k: 'Editors\' choice', t: 'Deep Tide', a: '#0fb5c9', b: '#1243a8', art: 'linear-gradient(180deg,#53e0ff,#0b7fd1 55%,#0a2a6e)', m: 'repeating-radial-gradient(ellipse 60% 18% at 50% 110%,rgba(255,255,255,.18) 0 3px,transparent 3px 14px)', icon: 'linear-gradient(135deg,#64d2ff,#0a84ff)' },
+    { k: 'Play together', t: 'Verdant', a: '#3ccf6b', b: '#0d6b4a', art: 'linear-gradient(160deg,#c6f56a,#34c759 45%,#0b5a3c)', m: 'radial-gradient(circle at 25% 70%,rgba(0,40,20,.55) 0 22%,transparent 23%),radial-gradient(circle at 62% 85%,rgba(0,40,20,.45) 0 26%,transparent 27%),radial-gradient(circle at 92% 72%,rgba(0,40,20,.5) 0 18%,transparent 19%)', icon: 'linear-gradient(135deg,#30d158,#0b5a3c)' },
+    { k: 'Coming soon', t: 'Ember Peak', a: '#ff3b30', b: '#ffb020', art: 'linear-gradient(180deg,#ffcf5c,#ff6a2b 50%,#7a1408)', m: 'conic-gradient(from 135deg at 50% 38%,transparent 0 25%,#3a0a05 25% 75%,transparent 75%)', icon: 'linear-gradient(135deg,#ffd60a,#ff453a)' },
+    { k: 'Arcade', t: 'Nebula Run', a: '#b14dff', b: '#ff4fa3', art: 'linear-gradient(150deg,#2b0f5e,#7b2cff 50%,#ff4fa3)', m: 'radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 45% 60%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 45%,rgba(255,255,255,.3) 0 18%,transparent 19%)', icon: 'linear-gradient(135deg,#bf5af2,#ff375f)' }
+  ];
+  var N = SLIDES.length;
+  var vp = $('.ptb-vp', root), track = $('.ptb-track', root), bg = $('.ptb-bg', root);
+  var meta = $('.ptb-meta', root), kEl = $('.ptb-k', root), tEl = $('.ptb-t', root), dotsEl = $('.ptb-dots', root);
+  // colour blending in OKLab, so two hues meet through a clean middle instead of grey
+  function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  function lin(c) { return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }
+  function gam(c) { c = clamp(c, 0, 1); return c <= .0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - .055; }
+  function toLab(h) {
+    var c = hex(h).map(lin), r = c[0], g = c[1], b = c[2];
+    var l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+  }
+  function toRgb(L) {
+    var l = Math.pow(L[0] + .3963377774 * L[1] + .2158037573 * L[2], 3), m = Math.pow(L[0] - .1055613458 * L[1] - .0638541728 * L[2], 3), s = Math.pow(L[0] - .0894841775 * L[1] - 1.291485548 * L[2], 3);
+    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(function (c) { return Math.round(gam(c) * 255); });
+  }
+  SLIDES.forEach(function (s) { s.A = toLab(s.a); s.B = toLab(s.b); });
+  function mix(P, Q, f) { return [P[0] + (Q[0] - P[0]) * f, P[1] + (Q[1] - P[1]) * f, P[2] + (Q[2] - P[2]) * f]; }
+  var cards = SLIDES.map(function (s) {
+    var c = document.createElement('div'); c.className = 'ptb-card';
+    c.style.setProperty('--art', s.art); c.style.setProperty('--motif', s.m); c.style.setProperty('--icon', s.icon);
+    c.innerHTML = '<div class="ptb-tag"><span class="ptb-ic"></span><span></span></div><span class="ptb-get">Get</span>';
+    c.querySelector('.ptb-tag span:last-child').textContent = s.t;
+    c.setAttribute('aria-hidden', 'true');
+    track.appendChild(c); return c;
+  });
+  var dots = SLIDES.map(function (s, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'ptb-dot'; d.setAttribute('role', 'tab'); d.setAttribute('aria-label', s.t); d.innerHTML = '<i></i>';
+    x.on(d, 'click', function () { touch(); goTo(i, 0); });
+    dotsEl.appendChild(d); return d;
+  });
+  var W = 360, CW = 220, GAP = 14, STEP = 234;
+  function layout() { W = root.clientWidth || 360; CW = Math.round(Math.min(230, W * .64)); STEP = CW + GAP; cards.forEach(function (c) { c.style.width = CW + 'px'; }); }
+  var pos = 0, vel = 0, target = 0, shown = -1, mode = 'rest';
+  function render() {
+    for (var i = 0; i < N; i++) {
+      var d = i - pos, ad = Math.min(1.5, Math.abs(d));
+      var cx = W / 2 - CW / 2 + d * STEP - Math.sign(d) * Math.min(1, Math.abs(d)) * CW * .05;
+      cards[i].style.transform = 'translate3d(' + cx.toFixed(2) + 'px,0,0) scale(' + (1 - .1 * Math.min(1, ad)).toFixed(4) + ')';
+      cards[i].style.filter = 'brightness(' + (1 - .35 * Math.min(1, ad)).toFixed(3) + ')';
+      cards[i].style.zIndex = 10 - Math.round(ad * 2);
+      var on = Math.max(0, 1 - Math.abs(d)), dot = dots[i].firstChild;
+      dot.style.width = (6 + 14 * on).toFixed(2) + 'px'; dot.style.opacity = (.35 + .65 * on).toFixed(3);
+    }
+    var p = clamp(pos, 0, N - 1), i0 = Math.floor(p), i1 = Math.min(N - 1, i0 + 1), f = p - i0;
+    var A = toRgb(mix(SLIDES[i0].A, SLIDES[i1].A, f)), B = toRgb(mix(SLIDES[i0].B, SLIDES[i1].B, f));
+    bg.style.background = 'radial-gradient(130% 85% at 18% -10%, rgba(' + A + ',.62), rgba(' + A + ',0) 68%),' +
+      'radial-gradient(110% 80% at 105% 15%, rgba(' + B + ',.55), rgba(' + B + ',0) 62%),' +
+      'linear-gradient(180deg, rgba(' + A + ',.16), #0f0f12 85%)';
+    var n = Math.round(p);
+    if (n !== shown) {
+      shown = n;
+      kEl.textContent = SLIDES[n].k; tEl.textContent = SLIDES[n].t;
+      if (!RM) { meta.classList.remove('ptb-swap'); void meta.offsetWidth; meta.classList.add('ptb-swap'); }
+      dots.forEach(function (d, k) { d.setAttribute('aria-selected', k === n ? 'true' : 'false'); });
+    }
+  }
+  // spring toward the target slide in fixed 240 Hz steps; damping .9 gives a soft landing like a paging scroll view
+  var raf = 0, last = 0, acc = 0, vis = true, RESP = .42, DAMP = .9;
+  function tick(t) {
+    raf = 0;
+    if (!vis) return;
+    var dt = last ? Math.min(.064, (t - last) / 1000) : 1 / 60; last = t;
+    if (mode === 'spring') {
+      var k = Math.pow(2 * Math.PI / RESP, 2), c = 4 * Math.PI * DAMP / RESP, h = 1 / 240;
+      acc += dt;
+      while (acc >= h) { vel += (-k * (pos - target) - c * vel) * h; pos += vel * h; acc -= h; }
+      if (Math.abs(pos - target) < 1e-4 && Math.abs(vel) < 1e-3) { pos = target; vel = 0; mode = 'rest'; acc = 0; }
+    }
+    render();
+    if (mode !== 'rest') raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function kick() { if (!raf && vis) raf = requestAnimationFrame(tick); }
+  function goTo(i, v) {
+    target = clamp(i, 0, N - 1);
+    if (RM) { pos = target; vel = 0; mode = 'rest'; render(); return; }
+    if (v !== undefined && v !== null) vel = v;
+    mode = 'spring'; kick();
+  }
+  // drag: one to one with the pointer, a rubber band past the ends, release speed carried into the spring
+  function rubber(o, dim) { return (1 - 1 / (Math.abs(o) * .55 / dim + 1)) * dim * Math.sign(o); }
+  var drag = null;
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    touch();
+    drag = { id: e.pointerId, x0: e.clientX, p0: pos, idx0: Math.round(pos), moved: false, samples: [[performance.now(), e.clientX]] };
+    mode = 'drag'; vel = 0;   // catching a moving carousel stops it under the pointer
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  x.on(vp, 'pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; vp.classList.add('ptb-drag'); }
+    var raw = drag.p0 - dx / STEP;
+    if (raw < 0) raw = rubber(raw * STEP, W) / STEP;
+    else if (raw > N - 1) raw = N - 1 + rubber((raw - N + 1) * STEP, W) / STEP;
+    pos = raw;
+    var now = performance.now(); drag.samples.push([now, e.clientX]);
+    while (drag.samples.length > 2 && now - drag.samples[0][0] > 90) drag.samples.shift();
+    touch(); kick();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null; vp.classList.remove('ptb-drag');
+    var s = d.samples, a = s[0], b = s[s.length - 1], dtS = (b[0] - a[0]) / 1000;
+    var v = -(dtS > .005 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / dtS : 0) / STEP; // slides per second
+    if (!d.moved) { // a tap on a side card brings it to the centre
+      var r = vp.getBoundingClientRect(), off = (e.clientX - r.left - W / 2) / STEP;
+      goTo(Math.abs(off) > .5 ? Math.round(pos + off) : Math.round(pos), 0);
+      return;
+    }
+    // where the flick would coast to, one page per swipe at most
+    var to = Math.round(pos + v * .099);
+    goTo(clamp(to, d.idx0 - 1, d.idx0 + 1), v);
+    touch();
+  }
+  x.on(vp, 'pointerup', end);
+  x.on(vp, 'pointercancel', end);
+  x.on(vp, 'keydown', function (e) {
+    if (e.key === 'ArrowRight') { goTo(Math.round(target) + 1); e.preventDefault(); touch(); }
+    if (e.key === 'ArrowLeft') { goTo(Math.round(target) - 1); e.preventDefault(); touch(); }
+  });
+  var lastUser = 0, autoDir = 1; // the idle tour walks one card at a time and turns round at the ends
+  function touch() { lastUser = Date.now(); }
+  x.timer(function () {
+    if (!vis || RM || drag || Date.now() - lastUser < 6000) return;
+    var at = Math.round(target);
+    if (at + autoDir > N - 1 || at + autoDir < 0) autoDir = -autoDir;
+    goTo(at + autoDir);
+  }, 3200);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { layout(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { if (mode !== 'rest') kick(); }
+    else { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; if (mode === 'spring') { pos = target; vel = 0; mode = 'rest'; render(); } }
+  });
+  x.offs.push(function () { vis = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  layout(); render();
+};
+CODE['palette-tinted-backdrop'] = [
+  '// each slide has two palette colours (sample them from the artwork once, or set them by hand)',
+  'const SLIDES = [{ a: "#ff6b3d", b: "#7a2cff" }, { a: "#0fb5c9", b: "#1243a8" }, { a: "#3ccf6b", b: "#0d6b4a" }];',
+  'SLIDES.forEach(s => { s.A = toOklab(s.a); s.B = toOklab(s.b); });   // mix in OKLab: no grey middle',
+  '',
+  '// pos is the carousel position in slides (1.4 = 40 % of the way from slide 1 to 2), live while dragging',
+  'function tint(pos) {',
+  '  const i0 = Math.floor(pos), i1 = Math.min(SLIDES.length - 1, i0 + 1), f = pos - i0;',
+  '  const A = fromOklab(mix(SLIDES[i0].A, SLIDES[i1].A, f)), B = fromOklab(mix(SLIDES[i0].B, SLIDES[i1].B, f));',
+  '  bg.style.background =',
+  '    `radial-gradient(130% 85% at 18% -10%, rgb(${A} / .62), rgb(${A} / 0) 68%),` +',
+  '    `radial-gradient(110% 80% at 105% 15%, rgb(${B} / .55), rgb(${B} / 0) 62%),` +',
+  '    `linear-gradient(180deg, rgb(${A} / .16), #0f0f12 85%)`;',
+  '}',
+  'const mix = (P, Q, f) => P.map((v, k) => v + (Q[k] - v) * f);',
+  '',
+  '// a paging spring (response .42 s, damping .9) moves pos to the target slide; every frame calls tint(pos)',
+  'function frame() {',
+  '  const k = (2 * Math.PI / .42) ** 2, c = 4 * Math.PI * .9 / .42;',
+  '  vel += (-k * (pos - target) - c * vel) / 60; pos += vel / 60;',
+  '  cards.forEach((card, i) => card.style.transform = `translateX(${(i - pos) * STEP}px)`);',
+  '  tint(Math.min(SLIDES.length - 1, Math.max(0, pos)));',
+  '  requestAnimationFrame(frame);',
+  '}'
+].join('\n');
+
+/* ---------- zipper unzip reveal ---------- */
+demos['zipper-unzip-reveal'] = function (st, x) {
+  st.innerHTML = '<div class="zur"><div class="zur-screen" inert><div class="zur-glow"></div><div class="zur-t1">Welcome back</div>' +
+    '<div class="zur-t2">Your memories from this week are ready.</div><button class="zur-go" type="button">Get started</button>' +
+    '<div class="zur-t3">click Get started to zip it up again</div></div>' +
+    '<canvas class="zur-cloth" aria-hidden="true"></canvas>' +
+    '<div class="zur-pull" role="slider" tabindex="0" aria-label="Zipper, drag down to open" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>' +
+    '<div class="zur-hint">pull the zipper down</div><span class="zur-finger" aria-hidden="true"></span></div>';
+  var root = st.firstChild, T = iosLater();
+  var cv = $('.zur-cloth', root), ctx = cv.getContext('2d'), pull = x.dragArea($('.zur-pull', root));   // a finger drags it only after a tap on the tile
+  var screen = $('.zur-screen', root), go = $('.zur-go', root), hint = $('.zur-hint', root), finger = $('.zur-finger', root);
+  var W = 360, H = 260, dpr = 1, cx = 180, yTop = 24, yBot = 210, pat = null;
+  var zp = b5Sp(.42, .82, 0);     // pull position along the track, 0 = closed, 1 = bottom stop
+  var open = b5Sp(.6, .86, 0);    // after a full unzip the two halves swing away
+  var drag = null, revealed = false, rezipping = false;
+  function measure() {
+    W = root.clientWidth || 360; H = root.clientHeight || 260; dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx = Math.round(W / 2); yTop = 22; yBot = H - 46;
+    // woven fabric: a small twill tile
+    var t = document.createElement('canvas'), n = Math.round(6 * dpr); t.width = t.height = n;
+    var c = t.getContext('2d');
+    c.fillStyle = '#242b42'; c.fillRect(0, 0, n, n);
+    c.strokeStyle = 'rgba(255,255,255,.055)'; c.lineWidth = dpr;
+    c.beginPath(); c.moveTo(0, n); c.lineTo(n, 0); c.moveTo(-n / 2, n / 2); c.lineTo(n / 2, -n / 2); c.moveTo(n / 2, n * 1.5); c.lineTo(n * 1.5, n / 2); c.stroke();
+    c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(0, 0, n, dpr * .5);
+    pat = ctx.createPattern(t, 'repeat');
+  }
+  function py() { return yTop + zp.x * (yBot - yTop); }
+  // half the seam gap at height y: a V that opens above the slider and levels off
+  function gapAt(y, p) {
+    var d = p - y; if (d <= 0) return 0;
+    var run = clamp((p - yTop) / 50, 0, 1), G = 22 + 40 * clamp(zp.x, 0, 1);
+    return G * (1 - Math.exp(-d / 34)) * run;
+  }
+  function rr(x0, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x0 + r, y); ctx.arcTo(x0 + w, y, x0 + w, y + h, r); ctx.arcTo(x0 + w, y + h, x0, y + h, r); ctx.arcTo(x0, y + h, x0, y, r); ctx.arcTo(x0, y, x0 + w, y, r); ctx.closePath(); }
+  function half(side, p, off) { // side -1 = left, +1 = right
+    var pts = [], i, y;
+    for (y = -4; y <= H + 4; y += 3) pts.push([cx + side * gapAt(y, p), y]);
+    var outer = side < 0 ? -4 : W + 4;
+    ctx.save(); ctx.translate(side * off, 0);
+    // the half, with a soft shadow on the screen underneath
+    ctx.beginPath(); ctx.moveTo(outer, -4);
+    for (i = 0; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.lineTo(outer, H + 4); ctx.closePath();
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 18; ctx.shadowOffsetX = -side * 4;
+    ctx.fillStyle = '#242b42'; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = pat; ctx.fill();
+    var sh = ctx.createLinearGradient(0, 0, 0, H);
+    sh.addColorStop(0, 'rgba(255,255,255,.05)'); sh.addColorStop(.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.22)');
+    ctx.fillStyle = sh; ctx.fill();
+    // curled lip: the edge rolls outward and shows the darker lining
+    ctx.beginPath();
+    for (i = 0; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    for (i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0] + side * 8, pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = '#151a29'; ctx.fill();
+    // lining highlight along the curl, wider where the seam is open
+    ctx.beginPath();
+    for (i = 0; i < pts.length; i++) ctx.lineTo(pts[i][0] + side * (8 + Math.min(7, Math.abs(pts[i][0] - cx) * .16 + off * .05) * .2), pts[i][1]);
+    for (i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0] + side * (8 + Math.min(7, Math.abs(pts[i][0] - cx) * .16 + off * .05) * 1.2), pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = 'rgba(150,160,200,.28)'; ctx.fill();
+    // stitch line beside the tape
+    ctx.beginPath();
+    for (i = 0; i < pts.length; i++) ctx.lineTo(pts[i][0] + side * (14 + Math.min(9, Math.abs(pts[i][0] - cx) * .2 + off * .06)), pts[i][1]);
+    ctx.setLineDash([3.5, 3]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(230,200,140,.35)'; ctx.stroke(); ctx.setLineDash([]);
+    // teeth: alternate sides, interlocked below the slider, riding the edge above it
+    for (var k = 0, y2 = 2; y2 < H; y2 += 5.2, k++) {
+      if ((k & 1) !== (side < 0 ? 0 : 1)) continue;
+      var e = cx + side * gapAt(y2, p), ang = 0;
+      if (p - y2 > 0) ang = Math.atan2(cx + side * gapAt(y2 + 2, p) - e, 2) * .9;
+      ctx.save(); ctx.translate(e, y2); ctx.rotate(-ang);
+      var tg = ctx.createLinearGradient(0, -2, 0, 2.4);
+      tg.addColorStop(0, '#f3e2b0'); tg.addColorStop(.55, '#c9a85e'); tg.addColorStop(1, '#7d6331');
+      ctx.fillStyle = tg; rr(side < 0 ? -6 : -1.6, -1.9, 7.6, 3.8, 1.4); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function slider(p, alpha) {
+    if (alpha <= 0) return;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx, p);
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    var bgr = ctx.createLinearGradient(-9, 0, 9, 0);
+    bgr.addColorStop(0, '#8d8f96'); bgr.addColorStop(.35, '#f2f2f4'); bgr.addColorStop(.7, '#c4c5ca'); bgr.addColorStop(1, '#7c7e85');
+    ctx.fillStyle = bgr;   // the slider body
+    ctx.beginPath(); ctx.moveTo(-10, -11); ctx.lineTo(10, -11); ctx.quadraticCurveTo(11, -11, 10.5, -8); ctx.lineTo(7, 9); ctx.quadraticCurveTo(6.5, 11, 4.5, 11);
+    ctx.lineTo(-4.5, 11); ctx.quadraticCurveTo(-6.5, 11, -7, 9); ctx.lineTo(-10.5, -8); ctx.quadraticCurveTo(-11, -11, -10, -11); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    var tg = ctx.createLinearGradient(-7, 0, 7, 0);   // the pull tab hanging from it
+    tg.addColorStop(0, '#9a9ca3'); tg.addColorStop(.4, '#fafafa'); tg.addColorStop(1, '#8a8c93');
+    ctx.fillStyle = tg; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+    rr(-7, 4, 14, 30, 6); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#242b42'; rr(-3, 22, 6, 8, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; rr(-4, 5, 8, 3, 1.5); ctx.fill();
+    ctx.restore();
+  }
+  function render() {
+    var p = py(), off = open.x * (W / 2 + 40);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (off < W / 2 + 38) { half(-1, p, off); half(1, p, off); }
+    slider(p, 1 - clamp(open.x * 1.6, 0, 1));
+    pull.style.transform = 'translate(' + cx + 'px,' + (p - 14).toFixed(1) + 'px)';
+    pull.style.visibility = open.x > .3 ? 'hidden' : '';
+    hint.style.opacity = clamp(1 - zp.x * 5 - open.x * 3, 0, 1).toFixed(3);
+    pull.setAttribute('aria-valuenow', Math.round(clamp(zp.x, 0, 1) * 100));
+  }
+  function tick(dt) {
+    if (!drag) {
+      var prev = zp.x; b5Step(zp, dt);
+      // the metal stops at both ends are walls, not springs
+      if (prev <= 1 && zp.x > 1) { zp.x = 1; zp.v = 0; }
+      if (prev >= 0 && zp.x < 0) { zp.x = 0; zp.v = 0; }
+    }
+    b5Step(open, dt);
+    if (!drag && zp.t === 1 && zp.x > .985 && !revealed && !rezipping) reveal();
+    if (rezipping && open.x < .03 && zp.t !== 0) { b5K(zp, .55, .95); zp.t = 0; }
+    if (rezipping && zp.t === 0 && zp.x < .01) rezipping = false;
+  }
+  function reveal() { revealed = true; open.t = 1; screen.inert = false; kick(); }
+  function rezip() {
+    if (!revealed) return;
+    var had = root.contains(document.activeElement);
+    revealed = false; rezipping = true; screen.inert = true; open.t = 0;
+    if (had) pull.focus({ preventScroll: true });
+    if (RM) { open.x = 0; zp.x = zp.t = 0; rezipping = false; render(); }
+    kick();
+  }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return drag || !b5Still(zp, .0005) || !b5Still(open, .0005) || rezipping; }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function down(y, real) {
+    if (revealed || rezipping) return false;
+    drag = { off: y - py(), real: real, s: [[performance.now(), zp.x]] };
+    zp.v = 0; pull.classList.add('zur-grab'); kick();
+    return true;
+  }
+  function move(y) {
+    if (!drag) return;
+    var z = (y - drag.off - yTop) / (yBot - yTop);
+    if (z < 0) z = -0.04 * (1 - Math.exp(z * 8));   // a little rubber band above the top stop instead of a hard wall
+    z = Math.min(1, z);
+    zp.x = z;
+    var now = performance.now(), s = drag.s; s.push([now, z]); while (s.length > 2 && now - s[0][0] > 80) s.shift();
+    if (z >= 1) { zp.t = 1; zp.v = 0; release(); }
+  }
+  function release() {
+    if (!drag) return;
+    var s = drag.s, v = 0;
+    if (s.length > 1 && performance.now() - s[s.length - 1][0] < 70) v = (s[s.length - 1][1] - s[0][1]) / Math.max(.001, (s[s.length - 1][0] - s[0][0]) / 1000);
+    drag = null; pull.classList.remove('zur-grab');
+    // commit on distance or on a downward flick; otherwise spring back up with the same speed
+    var commit = zp.x > .55 || (v > 1.4 && zp.x > .12) || zp.x >= 1;
+    if (v < -0.8) commit = false;
+    if (commit) { b5K(zp, .38, .9); zp.t = 1; } else { b5K(zp, .42, .8); zp.t = 0; }
+    zp.v = clamp(v, -8, 8);
+    if (RM) { zp.x = zp.t; zp.v = 0; if (commit) reveal(); render(); }
+    kick();
+  }
+  var idleUntil = 0, autoT = 0, auto = null, ptr = false;
+  x.on(pull, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); idleUntil = Date.now() + 6000; ptr = true;
+    if (!down(e.clientY - root.getBoundingClientRect().top, true)) return;
+    try { pull.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  x.on(pull, 'pointermove', function (e) { if (drag && drag.real) move(e.clientY - root.getBoundingClientRect().top); });
+  function rel() { if (!ptr) return; ptr = false; if (drag && drag.real) release(); idleUntil = Date.now() + 6000; arm(6200); }
+  x.on(pull, 'pointerup', rel);
+  x.on(pull, 'pointercancel', rel);
+  x.on(pull, 'lostpointercapture', rel);
+  x.on(pull, 'keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 6000; arm(6200);
+    if (revealed || rezipping) return;
+    b5K(zp, .38, .9); zp.t = 1; if (RM) { zp.x = 1; reveal(); render(); } kick();
+  });
+  x.on(go, 'click', function () { stopAuto(); idleUntil = Date.now() + 4000; rezip(); arm(4200); });
+  // auto demo: a short pull that springs back, then a full pull that opens, then it zips itself up
+  var plan = [.38, .72], turn = 0;
+  function ease(v) { return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { arm(Math.max(400, left)); return; }
+    if (revealed) { rezip(); arm(2600); return; }
+    if (rezipping) { arm(800); return; }
+    var to = plan[turn++ % plan.length];
+    if (RM) { if (to > .5) { zp.x = zp.t = 1; reveal(); render(); arm(3200); } else arm(1500); return; }
+    var y0 = py() + 14, y1 = yTop + to * (yBot - yTop) + 14;
+    auto = {};
+    finger.style.left = cx + 'px'; finger.style.top = y0 + 'px'; finger.classList.add('zur-on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(y0, false);
+      var t0 = performance.now(), ms = to > .5 ? 520 : 620;
+      (function goF() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), y = y0 + (y1 - y0) * (to > .5 ? p * p * (1.6 - .6 * p) : ease(p));
+        finger.style.top = y + 'px'; move(y);
+        if (p < 1 && drag) auto.raf = requestAnimationFrame(goF);
+        else auto.t = T.set(function () {
+          if (!auto) return; finger.classList.remove('zur-on'); release(); auto = null; arm(to > .5 ? 3000 : 1600);
+        }, to > .5 ? 0 : 140);
+      })();
+    }, 280);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) release(); }
+    finger.classList.remove('zur-on');
+    T.clear(autoT); autoT = 0;
+  }
+  measure(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (on) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+};
+CODE['zipper-unzip-reveal'] = [
+  '// one value z (0 = closed, 1 = at the bottom stop) draws the whole zipper on a canvas',
+  'const py = () => yTop + z * (yBot - yTop);                 // the slider height',
+  'function gapAt(y, p) {                                     // half the seam gap at height y: a V above the slider',
+  '  const d = p - y; if (d <= 0) return 0;                   // below the slider the teeth stay locked',
+  '  return (22 + 40 * z) * (1 - Math.exp(-d / 34)) * Math.min(1, (p - yTop) / 50);',
+  '}',
+  'function half(side, off) {                                 // side -1 = left, 1 = right',
+  '  const p = py();',
+  '  ctx.save(); ctx.translate(side * off, 0); ctx.beginPath();',
+  '  ctx.moveTo(side < 0 ? 0 : W, 0);',
+  '  for (let y = 0; y <= H; y += 3) ctx.lineTo(cx + side * gapAt(y, p), y);   // the curved seam',
+  '  ctx.lineTo(side < 0 ? 0 : W, H); ctx.closePath();',
+  '  ctx.shadowBlur = 18; ctx.shadowColor = "rgb(0 0 0 / .6)"; ctx.fillStyle = fabric; ctx.fill();',
+  '  // then a curled lip along the seam, a stitch line and teeth on alternate sides that follow the edge',
+  '  ctx.restore();',
+  '}',
+  '',
+  '// drag: z follows the pull; on release it commits on distance or a downward flick, else springs back',
+  'pull.onpointerup = () => {',
+  '  const commit = z > .55 || (speed > 1.4 && z > .12);',
+  '  spring.target = commit ? 1 : 0;                           // response .38 s / .42 s, damping .9 / .8',
+  '  spring.v = speed;                                         // the release speed carries into the spring',
+  '};',
+  '// at the bottom stop the two halves swing away (off goes 0 to W / 2 + 40 on a spring) and the screen is live',
+  'function frame() { ctx.clearRect(0, 0, W, H); half(-1, open * (W / 2 + 40)); half(1, open * (W / 2 + 40)); drawSlider(py()); }'
 ].join('\n');
