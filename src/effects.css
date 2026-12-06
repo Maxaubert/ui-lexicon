@@ -4345,7 +4345,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 }
 
 /* ---------- hold-to-speak blur ---------- */
-.hsb { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; border-radius: inherit; container-type: inline-size; }
+.hsb { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #ededec; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; border-radius: inherit; container-type: size; }
 .hsb *, .hsb *::before, .hsb *::after { box-sizing: border-box; }
 .hsb-bg { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
 .hsb-day { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 2px; }
@@ -4369,6 +4369,9 @@ circle.vc-l { fill: #fff; stroke: none; }
 .hsb-hint.warn { color: #ededec; }
 .hsb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @container (max-width: 300px) { .hsb-live { font-size: 15px; } }
+/* short stages: the list is in flow and the mic sits 38 px off the bottom, so drop rows the mic would cover */
+@container (max-height: 290px) { .hsb-it:nth-child(4) { display: none; } }
+@container (max-height: 240px) { .hsb-it:nth-child(3) { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hsb-live span { filter: none; transform: none; transition: opacity .15s linear; }
   .hsb-live.out { transform: none; filter: none; transition: opacity .2s linear; }
@@ -4445,7 +4448,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 @media (prefers-reduced-motion: reduce) { .spp-cnum.up, .spp-cnum.dn { animation: none; } .spp-finger { transition: none; } }
 
 /* ---------- mood morph slider ---------- */
-.mms { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #fff; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; container: mood / inline-size; }
+.mms { position: absolute; inset: 0; overflow: hidden; background: #0f0f12; color: #fff; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif; box-sizing: border-box; user-select: none; -webkit-user-select: none; container: mood / size; }
 .mms * { box-sizing: border-box; }
 .mms-bg { position: absolute; inset: 0; }
 .mms-q { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.7); }
@@ -4470,6 +4473,14 @@ circle.vc-l { fill: #fff; stroke: none; }
 @container mood (max-width: 320px) {
   .mms-slider, .mms-ends, .mms-next { left: 18px; right: 18px; }
   .mms-lab { font-size: 17px; }
+}
+/* short stages (the phone tile and dialog): a smaller shape moves the slider up so Next clears the end labels */
+@container mood (max-height: 268px) {
+  .mms-shape { top: 24px; width: 100px; height: 100px; margin-left: -50px; }
+  .mms-lab { top: 128px; }
+  .mms-slider { top: 152px; }
+  .mms-ends { top: 184px; }
+  .mms-next { bottom: 8px; height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mms-sw > span { transition: opacity .12s !important; transform: none !important; }
@@ -4706,7 +4717,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .spa .spa-top { position: absolute; top: 20px; left: 12px; display: flex; align-items: center; gap: 6px; z-index: 2; font-size: 12px; color: #fff; pointer-events: none; }
 .spa .spa-top .spa-av { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(from 200deg, #ff375f, #ff9f0a, #ff375f); }
 .spa .spa-top small { color: rgba(255,255,255,.6); font-size: 11.5px; }
-.spa .spa-hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; color: rgba(255,255,255,.62); z-index: 2; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+.spa .spa-hint { position: absolute; left: 14px; right: 100px; bottom: 10px; text-align: left; overflow: hidden; text-overflow: ellipsis; font-size: 11px; color: rgba(255,255,255,.62); z-index: 2; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
 .spa .spa-frame.spa-held .spa-hint, .spa .spa-frame.spa-held .spa-top { opacity: 0; transition: opacity .2s; }
 .spa .spa-top { transition: opacity .2s; }
 .spa .spa-paused { position: absolute; right: 14px; top: 20px; z-index: 2; display: flex; gap: 3px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .25s cubic-bezier(.3,1.5,.5,1); pointer-events: none; }

@@ -231,7 +231,7 @@ var E = [
   ['lists', 'Pinch density zoom', 'pinch to resize rows, row density zoom, calendar zoom', 'Pinching a calendar list, or dragging up and down on it, grows or shrinks every row so fewer or more days fit, then it snaps to compact, regular or roomy.', 'new'],
   ['lists', 'Focal-center expanding list', 'lens list, focal-centre list, focus picker, expanding row list', 'One row in the middle of a list is open as a big picture card. Tap another row and the list glides so that row grows into a card, while the old one shrinks back to a slim, dimmed line.', 'new'],
   ['cards', 'Card deck fan-out', 'deck split, card fan, hand of cards', 'A pile of gift cards spreads out: the middle card holds still while the cards on each side swing out and tilt, like a hand of playing cards. Another tap folds them back into the pile.', 'new'],
-  ['cards', 'Card shuffle loop', 'tuck-behind shuffle, card sorting loader, scanning cards', 'Two cards sit in a pile. The front card slides out to the side, tucks behind the other one and slides back in, over and over, so it reads as work in progress. A tap ends the sort with a check mark.', 'new'],
+  ['feedback', 'Card shuffle loop', 'tuck-behind shuffle, card sorting loader, scanning cards', 'Two cards sit in a pile. The front card slides out to the side, tucks behind the other one and slides back in, over and over, so it reads as work in progress. A tap ends the sort with a check mark.', 'new'],
   ['cards', 'Tear to delete', 'rip apart, rip to delete, torn photo', 'Swiping across a photo rips it in two along the line of the swipe. The halves fall away, a Photo deleted toast with Undo comes up, and Undo puts the photo back together.', 'new'],
   ['feedback', 'Printing receipt reveal', 'ticket printer success, printed receipt, receipt confirmation', 'When a session ends, a receipt prints out of a slot in short, jerky steps while the printer shakes. Tapping the receipt lifts it into a large card you can share.', 'new'],
   ['nav', 'Story progress auto-advance', 'story timer, story progress bars, auto-advancing slides', 'Thin bars at the top fill over each slide\'s time, then the card slides off to the left and the next one comes in. Holding pauses it, and tapping the left or right side goes back or forward.', 'new'],
@@ -470,7 +470,7 @@ var META = {
   'time-of-day-sky-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the time: the sky, the sun and moon, the temperature and the label follow', act: 'Drag', hc: 'tc' },
   'depth-deck-cycle': { c: 2, r: 2, bg: 'ink', hint: 'the front card leaves every two seconds; tap the stack to send it now', act: 'Click' },
   'pinch-density-zoom': { c: 2, r: 2, bg: 'ink', hint: 'pinch the list, or drag up and down on it, to make the rows smaller or bigger; it snaps to three sizes', act: 'Drag', hc: 'tc' },
-  'focal-center-expanding-list': { c: 2, r: 2, bg: 'ink', hint: 'click a row: the list glides and that row opens into a picture card; the arrow keys move the pick too', act: 'Click', hc: 'br' },
+  'focal-center-expanding-list': { c: 2, r: 2, bg: 'ink', hint: 'click a row: the list glides and that row opens into a picture card; the arrow keys move the pick too', act: 'Click', hc: 'tr' },
   'card-deck-fan-out': { c: 2, r: 2, bg: 'ink', hint: 'click the deck to fan the cards out, and click again to stack them', act: 'Click' },
   'card-shuffle-loop': { c: 2, r: 2, bg: 'ink', hint: 'the cards shuffle on their own; click the pile to finish the sort, and again to start over', act: 'Click' },
   'tear-to-delete': { c: 2, r: 2, bg: 'ink', hint: 'drag across the photo to tear it; a short drag closes back up, and Undo brings it back', act: 'Drag' },
@@ -492,8 +492,8 @@ var META = {
   'palette-tinted-backdrop': { c: 2, r: 2, bg: 'ink', hint: 'drag or flick the cards, or click a dot: the backdrop takes the colours of the middle card', act: 'Drag or click', hc: 'bl' },
   'zipper-unzip-reveal': { c: 2, r: 2, bg: 'ink', hint: 'drag the zipper pull down to open it; Get started zips it up again', act: 'Drag', hc: 'tr' },
   'blur-scale-screen-swap': { c: 2, r: 2, bg: 'ink', hint: 'click the tile for the next section or click a dot; the arrow keys work too', act: 'Click' },
-  'pull-down-header-morph': { c: 2, r: 2, bg: 'ink', hint: 'drag the feed down: the title turns into the score; let go and it springs back', act: 'Drag', hc: 'bl' },
-  'overscroll-back-pull': { c: 2, r: 2, bg: 'ink', hint: 'drag the thread up past its end until the arrow turns, then let go to go back', act: 'Drag', hc: 'bl' },
+  'pull-down-header-morph': { c: 2, r: 2, bg: 'ink', hint: 'drag the feed down: the title turns into the score; let go and it springs back', act: 'Drag', hc: 'tl' },
+  'overscroll-back-pull': { c: 2, r: 2, bg: 'ink', hint: 'drag the thread up past its end until the arrow turns, then let go to go back', act: 'Drag', hc: 'tr' },
   'shake-to-develop-photo': { c: 2, r: 2, bg: 'ink', hint: 'drag the photo and shake it from side to side to develop it; tap it when done for a new one', act: 'Drag' }
 };
 /* ---------- subgroups ----------
@@ -624,7 +624,6 @@ var SUB = {
   'card-stack': 'Card stacks',
   'card-deck-fan-out': 'Card stacks',
   'depth-deck-cycle': 'Card stacks',
-  'card-shuffle-loop': 'Card stacks',
   'swipeable-card-stack': 'Card stacks',
   'wrong-way-swipe-hint': 'Card stacks',
   'scroll-stack': 'Card stacks',
@@ -683,6 +682,7 @@ var SUB = {
   'spring-needle-gauge': 'Loading and progress',
   'typing-indicator': 'Loading and progress',
   'text-shimmer': 'Loading and progress',
+  'card-shuffle-loop': 'Loading and progress',
   /* Feedback and status: Badges and alerts */
   'badge': 'Badges and alerts',
   'ping-notification-dot': 'Badges and alerts',
@@ -17967,6 +17967,10 @@ CODE['paper-crumple'] = [
 
 /* ===== batch: hold-to-speak blur, light-beam press-hold, slider particle pop, mood morph slider, time-of-day sky slider, depth deck cycle, pinch density zoom ===== */
 
+/* caption verb for the new demos: 'tap' on touch screens, 'click' with a mouse (the shell chip adapts the same way) */
+var TAPW = '';
+function tapWord() { if (!TAPW) TAPW = matchMedia('(hover: none)').matches ? 'tap' : 'click'; return TAPW; }
+
 /* ---------- hold-to-speak blur ---------- */
 demos['hold-to-speak-blur'] = function (st, x) {
   st.innerHTML = '<div class="hsb">' +
@@ -18592,11 +18596,18 @@ demos['slider-particle-pop'] = function (st, x) {
     if (e.button !== 0) return;
     stopAuto(); idleUntil = Date.now() + 5000;
     try { track.setPointerCapture(e.pointerId); } catch (_) {}
-    var tb = thumb.getBoundingClientRect();
+    var tb = thumb.getBoundingClientRect(), v0 = value;
     down(e.clientX, Math.abs(e.clientX - (tb.left + tb.width / 2)) < 22, true);
+    drag.v0 = v0;
   });
   x.on(track, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
-  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 5000; arm(5400); } }
+  function rel(e) {
+    if (!drag || !drag.real) return;
+    // the browser took the touch to scroll the page: undo the jump to the press point
+    if (e && e.type === 'pointercancel') { pos.t = drag.v0; pos.v = 0; setValue(drag.v0, 0); drag = null; press.t = 0; kick(); }
+    else up();
+    idleUntil = Date.now() + 5000; arm(5400);
+  }
   x.on(track, 'pointerup', rel);
   x.on(track, 'pointercancel', rel);
   x.on(track, 'lostpointercapture', rel);
@@ -18823,10 +18834,14 @@ demos['mood-morph-slider'] = function (st, x) {
     if (e.button !== 0) return;
     stopAuto(); idleUntil = Date.now() + 6000;
     try { slider.setPointerCapture(e.pointerId); } catch (_) {}
-    down(e.clientX, true);
+    var u0 = u; down(e.clientX, true); drag.u0 = u0;
   });
   x.on(slider, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
-  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 6000; arm(6500); } }
+  function rel(e) {
+    if (!drag || !drag.real) return;
+    if (e && e.type === 'pointercancel') setU(drag.u0);   // the browser took the touch to scroll the page: undo the jump to the press point
+    up(); idleUntil = Date.now() + 6000; arm(6500);
+  }
   x.on(slider, 'pointerup', rel);
   x.on(slider, 'pointercancel', rel);
   x.on(slider, 'lostpointercapture', rel);
@@ -19076,10 +19091,14 @@ demos['time-of-day-sky-slider'] = function (st, x) {
     if (e.button !== 0) return;
     stopAuto(); idleUntil = Date.now() + 6000;
     try { slider.setPointerCapture(e.pointerId); } catch (_) {}
-    down(e.clientX, true);
+    var u0 = u; down(e.clientX, true); drag.u0 = u0;
   });
   x.on(slider, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
-  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 6000; arm(6500); } }
+  function rel(e) {
+    if (!drag || !drag.real) return;
+    if (e && e.type === 'pointercancel') setU(drag.u0);   // the browser took the touch to scroll the page: undo the jump to the press point
+    up(); idleUntil = Date.now() + 6000; arm(6500);
+  }
   x.on(slider, 'pointerup', rel);
   x.on(slider, 'pointercancel', rel);
   x.on(slider, 'lostpointercapture', rel);
@@ -19161,7 +19180,7 @@ CODE['time-of-day-sky-slider'] = [
 demos['depth-deck-cycle'] = function (st, x) {
   st.innerHTML = '<div class="ddc"><div class="ddc-stage">' +
     '<div class="ddc-pile" role="button" tabindex="0" aria-label="Four bills in a depth stack. Tap to bring the next one forward"></div>' +
-    '<div class="ddc-more">tap the stack for the next card</div>' +
+    '<div class="ddc-more">' + tapWord() + ' the stack for the next card</div>' +
     '</div><div class="ddc-sr" aria-live="polite"></div></div>';
   var root = st.firstChild, stage = $('.ddc-stage', root), pile = $('.ddc-pile', root), sr = $('.ddc-sr', root);
   var BILLS = [
@@ -19505,7 +19524,7 @@ CODE['pinch-density-zoom'] = [
 /* ---------- focal-center expanding list ---------- */
 demos['focal-center-expanding-list'] = function (st, x) {
   st.innerHTML = '<div class="fcl">' +
-    '<div class="fcl-top"><b>This weekend</b><span class="fcl-hint">tap a row</span></div><div class="fcl-sc" tabindex="0" aria-label="Weekend picks. Tap a row or use the arrow keys to change the pick"><div class="fcl-stage"></div></div><div class="fcl-sr" aria-live="polite"></div>' +
+    '<div class="fcl-top"><b>This weekend</b></div><div class="fcl-sc" tabindex="0" aria-label="Weekend picks. Tap a row or use the arrow keys to change the pick"><div class="fcl-stage"></div></div><div class="fcl-sr" aria-live="polite"></div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var sc = root.querySelector('.fcl-sc'), stage = root.querySelector('.fcl-stage'), sr = root.querySelector('.fcl-sr');
@@ -19659,7 +19678,7 @@ CODE['focal-center-expanding-list'] = [
 /* ---------- card deck fan-out ---------- */
 demos['card-deck-fan-out'] = function (st, x) {
   st.innerHTML = '<div class="cdf">' +
-    '<div class="cdf-stage"><div class="cdf-deck" role="button" tabindex="0" aria-pressed="false" aria-label="A deck of gift cards. Tap to fan it out"></div><div class="cdf-hint">tap the deck</div></div>' +
+    '<div class="cdf-stage"><div class="cdf-deck" role="button" tabindex="0" aria-pressed="false" aria-label="A deck of gift cards. Tap to fan it out"></div><div class="cdf-hint">' + tapWord() + ' the deck</div></div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var stage = root.querySelector('.cdf-stage'), deck = root.querySelector('.cdf-deck'), hint = root.querySelector('.cdf-hint');
@@ -19712,7 +19731,7 @@ demos['card-deck-fan-out'] = function (st, x) {
       sc *= 1 - .035 * press;
       c.el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + r.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
     });
-    hint.textContent = open ? 'tap again to stack' : 'tap the deck';
+    hint.textContent = tapWord() + (open ? ' again to stack' : ' the deck');
   }
   function frame(t) {
     raf = 0;
@@ -19774,7 +19793,7 @@ CODE['card-deck-fan-out'] = [
 /* ---------- card shuffle loop ---------- */
 demos['card-shuffle-loop'] = function (st, x) {
   st.innerHTML = '<div class="csl">' +
-    '<div class="csl-stage"><div class="csl-pile" role="button" tabindex="0" aria-pressed="false" aria-label="Sorting cards. Tap to finish"></div><div class="csl-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.5"/></svg></div><div class="csl-status"><span class="csl-txt">Sorting cards</span><span class="csl-dots"><i></i><i></i><i></i></span></div><div class="csl-hint">tap to finish</div></div>' +
+    '<div class="csl-stage"><div class="csl-pile" role="button" tabindex="0" aria-pressed="false" aria-label="Sorting cards. Tap to finish"></div><div class="csl-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.5"/></svg></div><div class="csl-status"><span class="csl-txt">Sorting cards</span><span class="csl-dots"><i></i><i></i><i></i></span></div><div class="csl-hint">' + tapWord() + ' to finish</div></div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var stage = root.querySelector('.csl-stage'), pile = root.querySelector('.csl-pile'), done = root.querySelector('.csl-done');
@@ -19844,7 +19863,7 @@ demos['card-shuffle-loop'] = function (st, x) {
     pile.setAttribute('aria-pressed', f ? 'true' : 'false');
     pile.setAttribute('aria-label', f ? 'Cards sorted. Tap to sort again' : 'Sorting cards. Tap to finish');
     txt.textContent = f ? 'Sorted' : 'Sorting cards';
-    hint.textContent = f ? 'tap to sort again' : 'tap to finish';
+    hint.textContent = tapWord() + (f ? ' to sort again' : ' to finish');
     if (f) { cards.forEach(function (c) { c.tx = 0; }); tb = 1; }
     else { tb = 0; phase = 'hold'; ph = .3; }
     if (RM) { tb = f ? 1 : 0; badge = tb; }
@@ -20147,7 +20166,7 @@ CODE['tear-to-delete'] = [
 /* ---------- printing receipt reveal ---------- */
 demos['printing-receipt-reveal'] = function (st, x) {
   st.innerHTML = '<div class="prr">' +
-    '<div class="prr-dev"><div class="prr-scr"><span class="prr-lbl">FOCUS</span><span class="prr-tm">25:00</span></div><button type="button" class="prr-act">End session</button><div class="prr-slot"></div></div><div class="prr-mask"><div class="prr-paper" role="button" tabindex="-1" aria-label="Receipt. Tap to expand"></div></div><div class="prr-dim"></div><div class="prr-big" aria-hidden="true"></div><button type="button" class="prr-share" tabindex="-1">Share</button><div class="prr-hint">tap End session, then tap the receipt</div>' +
+    '<div class="prr-dev"><div class="prr-scr"><span class="prr-lbl">FOCUS</span><span class="prr-tm">25:00</span></div><button type="button" class="prr-act">End session</button><div class="prr-slot"></div></div><div class="prr-mask"><div class="prr-paper" role="button" tabindex="-1" aria-label="Receipt. Tap to expand"></div></div><div class="prr-dim"></div><div class="prr-big" aria-hidden="true"></div><button type="button" class="prr-share" tabindex="-1">Share</button><div class="prr-hint">' + tapWord() + ' End session, then ' + tapWord() + ' the receipt</div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var $ = function (s) { return root.querySelector(s); };
@@ -20174,7 +20193,7 @@ demos['printing-receipt-reveal'] = function (st, x) {
     var rr = root.getBoundingClientRect(), pr = paper.getBoundingClientRect();
     return { x: pr.left - rr.left, y: pr.top - rr.top, w: pr.width };
   }
-  var src = null, dst = null;
+  var src = null, dst = null, refocus = false, byUser = false;
   function render() {
     paper.style.transform = 'translate3d(0,' + (feed - PH).toFixed(2) + 'px,0) rotate(' + sway.x.toFixed(3) + 'deg)';
     var j = jit ? ((Math.random() - .5) * 1.4) : 0;
@@ -20182,6 +20201,7 @@ demos['printing-receipt-reveal'] = function (st, x) {
     var p = ex.x, on = p > .001 || ex.t > 0;
     big.style.visibility = on ? 'visible' : 'hidden';
     paper.style.visibility = on ? 'hidden' : 'visible';
+    if (!on && refocus) { refocus = false; paper.focus({ preventScroll: true }); }
     dim.style.visibility = on ? 'visible' : 'hidden';
     dim.style.opacity = Math.max(0, Math.min(1, p)).toFixed(3);
     if (on && src && dst) {
@@ -20234,28 +20254,32 @@ demos['printing-receipt-reveal'] = function (st, x) {
     jit = 1; kick();
     stepTo(0, 5, 60, 30, function () { jit = 0; dev.style.transform = ''; done(); });
   }
-  function open() {
+  function open(focus) {
     if (state !== 'out') return;
     state = 'open'; measure();
     src = srcRect();
     var W = root.clientWidth, H = root.clientHeight, s = Math.min(1.45, (W - 40) / 172, (H - 64) / PH);
     dst = { s: s, x: (W - 172 * s) / 2, y: Math.max(10, (H - 46 - PH * s) / 2) };
     ex.t = 1; kick(); share.classList.add('prr-on'); share.tabIndex = 0;
+    byUser = !!focus; if (focus) share.focus({ preventScroll: true });   // the paper hides now, so focus moves to the card's button and Esc still reaches the demo
   }
   function close() {
     if (state !== 'open') return;
     state = 'out'; src = srcRect(); ex.t = 0; kick(); share.classList.remove('prr-on'); share.tabIndex = -1;
+    var a = document.activeElement; refocus = byUser && (a === share || a === big || a === document.body); byUser = false;   // after a user open, focus goes back to the paper once it shows again
   }
 
   var idleUntil = 0, autoT = 0;
-  function user() { idleUntil = Date.now() + 6000; arm(6000); }
+  // after the user acts, the auto demo waits longer and carries on from their step instead of undoing it
+  function user() { if (state !== 'open') lastAuto = 'print'; idleUntil = Date.now() + 12000; arm(12000); }
   x.on(act, 'click', function () { user(); if (state === 'idle') print(); else if (state === 'out') retract(); });
-  x.on(paper, 'click', function () { user(); open(); });
-  x.on(paper, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); open(); } });
-  x.on(big, 'click', function () { user(); close(); });
-  x.on(dim, 'click', function () { user(); close(); });
-  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && state === 'open') { user(); close(); } });
-  x.on(share, 'click', function () { user(); share.textContent = 'Copied'; later(function () { share.textContent = 'Share'; close(); }, 700); });
+  x.on(paper, 'click', function () { user(); open(true); });
+  x.on(paper, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); open(true); } });
+  function userClose() { user(); lastAuto = 'close'; close(); }   // the idle demo then resets instead of opening it again
+  x.on(big, 'click', userClose);
+  x.on(dim, 'click', userClose);
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && state === 'open') { e.preventDefault(); userClose(); } });
+  x.on(share, 'click', function () { user(); share.textContent = 'Copied'; later(function () { share.textContent = 'Share'; userClose(); }, 700); });
 
   // auto-demo: print, open, close, reset
   function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
@@ -20315,7 +20339,7 @@ CODE['printing-receipt-reveal'] = [
 /* ---------- story progress auto-advance ---------- */
 demos['story-progress-auto-advance'] = function (st, x) {
   st.innerHTML = '<div class="spa">' +
-    '<div class="spa-frame" tabindex="0" role="group" aria-roledescription="story" aria-label="Your year story. Hold to pause, tap the left or right side to go back or forward. Arrow keys also work, Space pauses."><div class="spa-stage"></div><div class="spa-bars" aria-hidden="true"></div><div class="spa-top" aria-hidden="true"><span class="spa-av"></span><b>Your year</b><small>2025</small></div><div class="spa-paused" aria-hidden="true"><i></i><i></i></div><div class="spa-hint">hold to pause &middot; tap a side to skip</div></div>' +
+    '<div class="spa-frame" tabindex="0" role="group" aria-roledescription="story" aria-label="Your year story. Hold to pause, tap the left or right side to go back or forward. Arrow keys also work, Space pauses."><div class="spa-stage"></div><div class="spa-bars" aria-hidden="true"></div><div class="spa-top" aria-hidden="true"><span class="spa-av"></span><b>Your year</b><small>2025</small></div><div class="spa-paused" aria-hidden="true"><i></i><i></i></div><div class="spa-hint">hold to pause &middot; ' + tapWord() + ' a side to skip</div></div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
 
@@ -20476,7 +20500,7 @@ CODE['story-progress-auto-advance'] = [
 /* ---------- label-expanding tab pill ---------- */
 demos['label-expanding-tab-pill'] = function (st, x) {
   st.innerHTML = '<div class="letp">' +
-    '<div class="letp-view" aria-live="polite"><div class="letp-pg"></div></div><div class="letp-bar" role="tablist" aria-label="Sections"></div><div class="letp-hint">click a tab, or use the arrow keys</div>' +
+    '<div class="letp-view" aria-live="polite"><div class="letp-pg"></div></div><div class="letp-bar" role="tablist" aria-label="Sections"></div><div class="letp-hint">' + tapWord() + ' a tab, or use the arrow keys</div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   function spring(resp, damp) {
@@ -20594,7 +20618,7 @@ demos['pill-to-menu-morph'] = function (st, x) {
   st.innerHTML = '<div class="ptm">' +
     '<div class="ptm-app" aria-hidden="true"><div class="ptm-title">Library</div><div class="ptm-rows"><i></i><i></i><i></i><i></i></div></div>' +
     '<div class="ptm-m" role="presentation"><button class="ptm-head" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ptm-lab"><span class="ptm-k">Sort</span> <span class="ptm-v">Recent</span></span><svg class="ptm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ptm-opts" role="menu" aria-label="Sort by"></div></div>' +
-    '<div class="ptm-hint">click the pill to open the menu</div>' +
+    '<div class="ptm-hint">' + tapWord() + ' the pill to open the menu</div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var m = $('.ptm-m', root), head = $('.ptm-head', root), optsEl = $('.ptm-opts', root), vEl = $('.ptm-v', root), hint = $('.ptm-hint', root);
@@ -20655,7 +20679,7 @@ demos['pill-to-menu-morph'] = function (st, x) {
     S.t = o ? 1 : 0;
     root.classList.toggle('ptm-open', o);
     head.setAttribute('aria-expanded', o ? 'true' : 'false');
-    hint.textContent = o ? 'pick an option, or click outside to close' : 'click the pill to open the menu';
+    hint.textContent = o ? 'pick an option, or ' + tapWord() + ' outside to close' : tapWord() + ' the pill to open the menu';
     if (!o) clearHl();
     if (RM) { S.p = S.t; S.v = 0; apply(); return; }
     kick();
@@ -20745,7 +20769,7 @@ demos['quick-action-grid-menu'] = function (st, x) {
     '<div class="qag-rw"><i style="--c:#30d158"></i><span><b>Sleep</b><small>7 h 42 min</small></span></div>' +
     '<div class="qag-rw"><i style="--c:#ff9f0a"></i><span><b>Strain</b><small>11.4</small></span></div>' +
     '<div class="qag-rw"><i style="--c:#64d2ff"></i><span><b>Steps</b><small>8,214</small></span></div></div>' +
-    '<div class="qag-scrim"></div><div class="qag-grid" role="menu" aria-label="Quick actions"></div><div class="qag-hint">tap + for quick actions</div>' +
+    '<div class="qag-scrim"></div><div class="qag-grid" role="menu" aria-label="Quick actions"></div><div class="qag-hint">' + tapWord() + ' + for quick actions</div>' +
     '<button class="qag-fab" type="button" aria-label="Quick actions" aria-expanded="false"><i></i><i></i></button><div class="qag-toast" role="status"></div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
@@ -20795,7 +20819,7 @@ demos['quick-action-grid-menu'] = function (st, x) {
     root.classList.toggle('qag-open', o);
     fab.setAttribute('aria-expanded', o ? 'true' : 'false');
     fab.setAttribute('aria-label', o ? 'Close quick actions' : 'Quick actions');
-    hint.textContent = o ? 'pick one, or tap outside' : 'tap + for quick actions';
+    hint.textContent = o ? 'pick one, or ' + tapWord() + ' outside' : tapWord() + ' + for quick actions';
     tiles.forEach(function (t) { t.tabIndex = o ? 0 : -1; t.classList.remove('qag-press'); });
   }
   function choose(i) {
@@ -20806,7 +20830,7 @@ demos['quick-action-grid-menu'] = function (st, x) {
   }
   x.on(fab, 'click', function (e) { touch(); setOpen(!open); if (open && e.detail === 0) tiles[5].focus({ preventScroll: true }); });
   x.on(scrim, 'click', function () { touch(); setOpen(false); });
-  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { touch(); setOpen(false); fab.focus({ preventScroll: true }); } });
+  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { e.preventDefault(); touch(); setOpen(false); fab.focus({ preventScroll: true }); } });
 
   // auto demo when idle: open, press one tile, it closes
   var lastUser = -1e9, vis = true, steps = [], k = 0;
@@ -20860,7 +20884,7 @@ demos['spring-needle-gauge'] = function (st, x) {
   st.innerHTML = '<div class="sng">' +
     '<div class="sng-head"><span class="sng-ttl">Readiness</span><span class="sng-day">Today</span></div>' +
     '<button class="sng-dial" type="button" aria-label="Readiness score, tap for a new reading"><svg viewBox="0 0 240 128" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="sng-ticks"></g><g class="sng-needle"><path d="M-3.2 6 L-1.1 -84 Q0 -88 1.1 -84 L3.2 6 Z"></path></g><circle class="sng-hub" cx="120" cy="118" r="7.5"></circle><circle class="sng-hubdot" cx="120" cy="118" r="2.4"></circle></svg></button>' +
-    '<div class="sng-num" aria-live="polite"><b>0</b></div><div class="sng-status">Measuring</div><div class="sng-hint">tap the gauge for a new score</div>' +
+    '<div class="sng-num" aria-live="polite"><b>0</b></div><div class="sng-status">Measuring</div><div class="sng-hint">' + tapWord() + ' the gauge for a new score</div>' +
     '</div>';
   var root = st.firstChild, T = iosLater();
   var dial = $('.sng-dial', root), needle = $('.sng-needle', root), ticksG = $('.sng-ticks', root);
@@ -20990,7 +21014,7 @@ CODE['spring-needle-gauge'] = [
 demos['ice-shell-shatter-reveal'] = function (st, x) {
   st.innerHTML = '<div class="iss"><div class="iss-stage">' +
     '<svg class="iss-svg" viewBox="0 0 360 260" role="button" tabindex="0" aria-label="Frozen streak. Tap to thaw it"></svg>' +
-    '<div class="iss-num"><span class="iss-old">41</span><span class="iss-new">42</span></div><div class="iss-lbl">streak frozen</div><div class="iss-hint">tap the ice</div>' +
+    '<div class="iss-num"><span class="iss-old">41</span><span class="iss-new">42</span></div><div class="iss-lbl">streak frozen</div><div class="iss-hint">' + tapWord() + ' the ice</div>' +
     '</div></div>';
   var root = st.firstChild, Tm = iosLater();
   var NS = 'http://www.w3.org/2000/svg', uid = 'is' + Math.random().toString(36).slice(2, 7);
@@ -21386,7 +21410,7 @@ demos['wrong-way-swipe-hint'] = function (st, x) {
 };
 CODE['wrong-way-swipe-hint'] = [
   '.stack { touch-action: pan-y; }        /* a vertical swipe still scrolls the page */',
-  '.warn { position: absolute; right: 10px; transform: translateX(240px); }   /* the red hint card waits off the edge */',
+  '.warn { position: absolute; right: 10px; transform: translateX(200px) rotate(9deg); }   /* the red hint card waits off the edge */',
   '',
   'const rubber = (d, dim) => (1 - 1 / (d * .55 / dim + 1)) * dim;   // iOS rubber band',
   'stack.addEventListener("pointermove", e => {',
@@ -21422,7 +21446,7 @@ demos['coachmark-ring-hop'] = function (st, x) {
     '<button type="button" class="crh-ic" aria-label="History"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v3.5h3.5"/></svg><span>History</span></button>' +
     '</div><div class="crh-ring" aria-hidden="true"><i></i></div>' +
     '<div class="crh-bubble"><div class="crh-arrow"></div><div class="crh-cap" aria-live="polite"></div></div>' +
-    '<div class="crh-hint">tap Next, Back or any icon</div>' +
+    '<div class="crh-hint">' + tapWord() + ' Next, Back or any icon</div>' +
     '<div class="crh-foot"><div class="crh-dots"><i></i><i></i><i></i><i></i></div><div class="crh-btns"><button type="button" class="crh-back">Back</button><button type="button" class="crh-next">Next</button></div></div>' +
     '</div></div>';
   var root = st.firstChild, stage = $('.crh-stage', root), T = iosLater();
@@ -21544,7 +21568,7 @@ demos['reward-burst-pop'] = function (st, x) {
     '<div class="rbp-bar"><span class="rbp-title">Today</span><button class="rbp-hud" type="button" aria-label="Energy 24. Tap to reset."><span class="rbp-bolt rbp-hico" aria-hidden="true"><i></i></span><span class="rbp-num" aria-hidden="true"><b>24</b></span></button></div>' +
     '<div class="rbp-card"><div class="rbp-ring" aria-hidden="true">' + BOLT + '</div><div class="rbp-txt"><strong>Daily goal met</strong><span>5 of 5 lessons done</span></div>' +
     '<button class="rbp-claim" type="button"><span class="rbp-cl">Claim +5</span><span class="rbp-done">Claimed</span></button></div>' +
-    '<div class="rbp-hint">Tap Claim. Tap the counter to reset</div>' +
+    '<div class="rbp-hint">' + tapWord() + ' Claim, then ' + tapWord() + ' the counter to reset</div>' +
     '<div class="rbp-dim" aria-hidden="true"></div><div class="rbp-fx" aria-hidden="true"><div class="rbp-rays"></div><div class="rbp-big">' + BOLT + '</div><div class="rbp-plus">+5 energy</div></div>' +
     '<div class="rbp-ghost" aria-hidden="true"></div>' +
     '</div></div>';
@@ -21717,7 +21741,7 @@ demos['rotating-word-headline'] = function (st, x) {
     '<small class="rwh-eb">Acme &middot; for small teams</small>' +
     '<h3 class="rwh-hl">Make something<br>people <button class="rwh-win" type="button" aria-label="Next word"></button>.</h3>' +
     '<p class="rwh-sub">Ship the first version this week.</p><span class="rwh-cta">Get started</span></div>' +
-    '<span class="rwh-sr" aria-live="polite"></span><div class="rwh-hint">click the word to skip, hover pauses</div></div>';
+    '<span class="rwh-sr" aria-live="polite"></span><div class="rwh-hint">' + (tapWord() === 'tap' ? 'tap the word to skip' : 'click the word to skip, hover pauses') + '</div></div>';
   var root = st.firstChild, T = iosLater(), dead = false;
   // the window width rides the same spring and starts with the incoming word, so text and box move as one
   var IN = b5Spring(.48, .78), IN_DELAY = 80, SHRINK_DELAY = 200;
@@ -21816,7 +21840,7 @@ CODE['rotating-word-headline'] = [
 /* ---------- blur-in word cascade ---------- */
 demos['blur-in-word-cascade'] = function (st, x) {
   st.innerHTML = '<div class="bwc"><button type="button" class="bwc-stage" aria-label="Show the next line"><span class="bwc-eb">Getting started</span><span class="bwc-lines" aria-hidden="true"></span></button>' +
-    '<div class="bwc-dots" aria-hidden="true"></div><div class="bwc-hint">click for the next line</div><span class="bwc-sr" aria-live="polite"></span></div>';
+    '<div class="bwc-dots" aria-hidden="true"></div><div class="bwc-hint">' + tapWord() + ' for the next line</div><span class="bwc-sr" aria-live="polite"></span></div>';
   var root = st.firstChild, T = iosLater(), dead = false;
   if (RM) root.classList.add('bwc-rm');
   /* words marked with * get the soft gradient */
@@ -21898,7 +21922,7 @@ CODE['blur-in-word-cascade'] = [
 demos['digit-drop-in'] = function (st, x) {
   st.innerHTML = '<div class="ddi"><button type="button" class="ddi-orb" aria-label="Run the count again"><span class="ddi-fill" aria-hidden="true"></span><span class="ddi-glow" aria-hidden="true"></span>' +
     '<span class="ddi-core"><span class="ddi-num" aria-hidden="true"></span><span class="ddi-cap">steps today</span></span></button>' +
-    '<div class="ddi-hint">click the orb to run it again</div><span class="ddi-sr" aria-live="polite"></span></div>';
+    '<div class="ddi-hint">' + tapWord() + ' the orb to run it again</div><span class="ddi-sr" aria-live="polite"></span></div>';
   var root = st.firstChild, T = iosLater();
   var orb = $('.ddi-orb', root), num = $('.ddi-num', root), cap = $('.ddi-cap', root), fill = $('.ddi-fill', root), glow = $('.ddi-glow', root), sr = $('.ddi-sr', root);
   var GOAL = 12000;
@@ -21998,7 +22022,7 @@ demos['directional-number-swap'] = function (st, x) {
     '<button type="button" class="dns-btn" data-d="-1" aria-label="Fewer days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
     '<div class="dns-val" role="status" aria-live="polite"><span class="dns-n">4</span></div>' +
     '<button type="button" class="dns-btn" data-d="1" aria-label="More days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>' +
-    '</div><div class="dns-unit">days a week</div></div><div class="dns-hint">click plus or minus</div></div>';
+    '</div><div class="dns-unit">days a week</div></div><div class="dns-hint">' + tapWord() + ' plus or minus</div></div>';
   var root = st.firstChild, T = iosLater();
   var MIN = 1, MAX = 7, val = 4, lastUser = -1e9, vis = true;
   var box = $('.dns-val', root), cur = $('.dns-n', box), btns = [].slice.call(root.querySelectorAll('.dns-btn'));
@@ -22086,7 +22110,7 @@ CODE['directional-number-swap'] = [
 demos['pinwheel-snap-assembly'] = function (st, x) {
   st.innerHTML = '<div class="pwa"><div class="pwa-head"><span class="pwa-ttl">Longevity</span><span class="pwa-sub">12 signals</span></div>' +
     '<button class="pwa-stage" type="button" aria-label="Build or split the chart"><span class="pwa-core"><b>86</b><span>score</span></span></button>' +
-    '<div class="pwa-hint">click to build or split the chart</div></div>';
+    '<div class="pwa-hint">' + tapWord() + ' to build or split the chart</div></div>';
   var root = st.firstChild, T = iosLater();
   var stage = $('.pwa-stage', root), core = $('.pwa-core', root);
   var COLS = ['#ff375f', '#ff453a', '#ff6a2c', '#ff9f0a', '#ffd60a', '#a5e046', '#30d158', '#40c8e0', '#0a84ff', '#5e5ce6', '#9a5cf0', '#d65ce6'];
@@ -22358,6 +22382,7 @@ demos['palette-tinted-backdrop'] = function (st, x) {
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
     var d = drag; drag = null; vp.classList.remove('ptb-drag');
+    if (e.type === 'pointercancel') { goTo(d.idx0, 0); return; }   // the browser took the touch to scroll the page: no tap, no change
     var s = d.samples, a = s[0], b = s[s.length - 1], dtS = (b[0] - a[0]) / 1000;
     var v = -(dtS > .005 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / dtS : 0) / STEP; // slides per second
     if (!d.moved) { // a tap on a side card brings it to the centre
@@ -22423,7 +22448,7 @@ CODE['palette-tinted-backdrop'] = [
 demos['zipper-unzip-reveal'] = function (st, x) {
   st.innerHTML = '<div class="zur"><div class="zur-screen" inert><div class="zur-glow"></div><div class="zur-t1">Welcome back</div>' +
     '<div class="zur-t2">Your memories from this week are ready.</div><button class="zur-go" type="button">Get started</button>' +
-    '<div class="zur-t3">click Get started to zip it up again</div></div>' +
+    '<div class="zur-t3">' + tapWord() + ' Get started to zip it up again</div></div>' +
     '<canvas class="zur-cloth" aria-hidden="true"></canvas>' +
     '<div class="zur-pull" role="slider" tabindex="0" aria-label="Zipper, drag down to open" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>' +
     '<div class="zur-hint">pull the zipper down</div><span class="zur-finger" aria-hidden="true"></span></div>';
@@ -22695,7 +22720,7 @@ demos['blur-scale-screen-swap'] = function (st, x) {
     '<div class="bss-sc" tabindex="0" role="button" aria-label="Health sections. Click or use the arrow keys to go to the next one"></div>' +
     '<div class="bss-rail" role="tablist" aria-label="Sections"><button type="button" role="tab" aria-label="Energy"></button><button type="button" role="tab" aria-label="Heart"></button>' +
     '<button type="button" role="tab" aria-label="Sleep"></button><button type="button" role="tab" aria-label="Steps"></button></div>' +
-    '<div class="bss-hint">click, or use the dots</div></div>';
+    '<div class="bss-hint">' + tapWord() + ', or use the dots</div></div>';
   var root = st.firstChild, T = iosLater();
   var sc = $('.bss-sc', root), scr = [].slice.call(root.querySelectorAll('.bss-scr')), dots = [].slice.call(root.querySelectorAll('.bss-rail button'));
   var N = scr.length, rq = 0, lastF = -1, pos = 0, anim = 0, vis = true, idleUntil = 0, autoT = 0;
@@ -22999,13 +23024,14 @@ demos['overscroll-back-pull'] = function (st, x) {
   var ind = $('.obp-ind', root), arrow = $('.obp-ind svg', root), finger = $('.obp-finger', root), card = $('.obp-open', root);
   var backBtn = $('.obp-back', root), hint = $('.obp-hint', root), sr = $('.obp-sr', root);
   var C = .55;           // the iOS rubber-band constant
-  var TH = 58;           // overscroll (shown px) that arms the back gesture
+  var PULL = 64;         // finger travel past the end (raw px) that arms the back gesture, the same at any tile size
+  var TH = 30;           // the same point in shown (rubber-banded) px, set in measure()
   var EDGE_K = Math.pow(2 * Math.PI / .45, 2), EDGE_C = 4 * Math.PI / .45;   // past an edge: response .45, no bounce, like a scroll view
   var s = 0, v = 0, H = 1, max = 0, drag = null, armed = false;
   var nav = b5Sp(.42, 1, 0);      // 0 = thread on screen, 1 = popped back to the feed
   var pop = b5Sp(.22, .5, 1);     // indicator scale kick when it arms or disarms
   var spin = b5Sp(.24, .78, 0);   // arrow angle follows the pull, with a touch of overshoot
-  function measure() { H = vp.clientHeight || 1; max = Math.max(0, list.offsetHeight - H); }
+  function measure() { H = vp.clientHeight || 1; max = Math.max(0, list.offsetHeight - H); TH = band(PULL); }
   function band(d) { return (1 - 1 / (d * C / H + 1)) * H; }
   function unband(yy) { yy = Math.min(yy, H * .98); return (H / C) * (yy / (H - yy)); }
   function rawFromShown(yy) { return yy < 0 ? -unband(-yy) : yy > max ? max + unband(yy - max) : yy; }
@@ -23021,7 +23047,7 @@ demos['overscroll-back-pull'] = function (st, x) {
     thread.style.transform = n ? 'translate3d(' + (n * w).toFixed(2) + 'px,0,0)' : '';
     home.style.transform = 'translate3d(' + ((n - 1) * w * .3).toFixed(2) + 'px,0,0)';
     dim.style.opacity = (.45 * (1 - clamp(n, 0, 1))).toFixed(3);
-    var hw = n < .5 ? 'drag the thread up past its end' : 'tap the post to open it again';   // the hint follows what is on screen
+    var hw = n < .5 ? 'drag the thread up past its end' : tapWord() + ' the post to open it again';   // the hint follows what is on screen
     if (hint.textContent !== hw) hint.textContent = hw;
   }
   var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
@@ -23062,7 +23088,7 @@ demos['overscroll-back-pull'] = function (st, x) {
     var now = performance.now(), m = drag.smp;
     s = shownFromRaw(drag.r0 + (drag.y0 - yy));
     m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 100) m.shift();
-    setArmed(s - max >= TH);
+    setArmed(s - max >= TH - .01);
     kick();
   }
   function up(cancel) {
@@ -23084,7 +23110,7 @@ demos['overscroll-back-pull'] = function (st, x) {
     kick();
   }
   function openThread() {
-    nav.t = 0; measure(); s = Math.max(0, max - 46); v = 0;
+    nav.t = 0; measure(); s = max; v = 0;   // the thread opens at its end, so the first pull up is already overscroll
     home.setAttribute('aria-hidden', 'true'); thread.removeAttribute('aria-hidden');
     var had = card === document.activeElement;
     card.tabIndex = -1; backBtn.tabIndex = 0;
@@ -23144,9 +23170,9 @@ demos['overscroll-back-pull'] = function (st, x) {
     finger.classList.remove('obp-on');
     T.clear(autoT); autoT = 0;
   }
-  measure(); s = Math.max(0, max - 46); render();
+  measure(); s = max; render();
   if ('ResizeObserver' in window) {   // the tile and the dialog have different heights: keep the list end in reach
-    var ro = new ResizeObserver(function () { if (drag) return; var was = max; measure(); if (s >= was - 47 || s > max) s = Math.max(0, max - 46); render(); });
+    var ro = new ResizeObserver(function () { if (drag) return; var was = max; measure(); if (s >= was - 1 || s > max) s = max; render(); });
     ro.observe(vp); x.offs.push(function () { ro.disconnect(); });
   }
   n28Vis(st, x, function (on) {
@@ -23158,8 +23184,9 @@ demos['overscroll-back-pull'] = function (st, x) {
 };
 CODE['overscroll-back-pull'] = [
   '// the list moves by s (shown px); past the end, the extra pull goes through the rubber-band curve',
-  'const C = .55, TH = 58;                                 // band constant, overscroll that arms "go back"',
+  'const C = .55, PULL = 64;                              // band constant, finger travel past the end that arms "go back"',
   'const band = (d) => (1 - 1 / (d * C / H + 1)) * H;     // H = view height',
+  'const TH = band(PULL);                                  // the same point in shown px, so it arms alike at any height',
   '',
   'function onDrag(raw) {                                  // raw = finger distance plus the start offset',
   '  s = raw > max ? max + band(raw - max) : raw;',
@@ -23187,7 +23214,7 @@ demos['shake-to-develop-photo'] = function (st, x) {
     '<div class="sdp-photo"><div class="sdp-scene"><i class="sdp-sun"></i><i class="sdp-m1"></i><i class="sdp-m2"></i><i class="sdp-water"></i></div>' +
     '<div class="sdp-milk"></div><div class="sdp-flash"></div></div><div class="sdp-cap">06.12</div></div>' +
     '<div class="sdp-hand" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12.5 17V6.2a2 2 0 0 1 4 0V14m0-1.2a2 2 0 0 1 4 0V15m0-1a2 2 0 0 1 4 0v1.5m0 0a2 2 0 0 1 4 0V21c0 4.4-3.2 8-7.8 8H18c-2.6 0-4.4-1-6-3l-4.3-5.4a2 2 0 0 1 3-2.6l1.8 1.9"/><path class="sdp-sw" d="M4.5 9.5c-1.6 1.6-1.6 4.4 0 6M27.5 4.5c1.6 1.6 1.6 4.4 0 6"/></svg></div>' +
-    '<div class="sdp-hint"><span class="sdp-t0">Drag the photo and shake it</span><span class="sdp-t1">Developed. Tap it to shoot again</span></div>' +
+    '<div class="sdp-hint"><span class="sdp-t0">drag the photo and shake it</span><span class="sdp-t1">developed, ' + tapWord() + ' it to shoot again</span></div>' +
     '<div class="sdp-meter" aria-hidden="true"><i></i></div></div>';
   var root = st.firstChild, card = x.dragArea($('.sdp-card', root)), scene = $('.sdp-scene', root), milk = $('.sdp-milk', root);   // a finger drags only after a tap on the tile
   var flash = $('.sdp-flash', root), meter = $('.sdp-meter i', root);
