@@ -221,7 +221,14 @@ var E = [
   ['cards', 'Notification stack expand', 'grouped notifications, collapsing pile, stacked notifications', 'Grouped notifications sit as an offset pile, fan out into a full list when tapped, and fold back into the pile again.', 'new'],
   ['menus', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A window squeezes into a funnel and is sucked into a small slot in the dock, then pours back out of it when you open it again.', 'new'],
   ['feedback', 'Siri edge glow', 'Apple Intelligence glow, screen-edge light, assistant glow', 'A soft multicolour light flows around the whole edge of the screen to show an assistant is listening. It enters from the side, swells with the voice, and the screen gives a small squeeze as it wakes.', 'new'],
-  ['cards', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new']
+  ['cards', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new'],
+  ['buttons', 'Hold-to-speak blur', 'push-to-talk button, hold to record, voice input orb', 'Holding a mic button blurs the screen behind it while your words appear one by one above it. Letting go turns the mic into a small status pill, and letting go too soon only shows a hint.', 'new'],
+  ['page', 'Light-beam press-hold', 'projector theme preview, hold to switch theme, beam reveal', 'Holding a lamp button throws a cone of light across the page that shows it in the other theme. After about a second the light floods the page and the theme switches; letting go early pulls the beam back.', 'new'],
+  ['inputs', 'Slider particle pop', 'ticket pop slider, quantity slider with particles, reward slider', 'Dragging a quantity slider up throws small golden tickets from the thumb into their slots, while the count rolls and the total steps to the new price.', 'new'],
+  ['inputs', 'Mood morph slider', 'emotion slider, mood picker, feeling slider', 'Dragging a slider morphs a glassy flower from sharp spikes to soft petals, while the background, track and button change colour from violet through blue and green to orange and the label steps from Awful to Great.', 'new'],
+  ['inputs', 'Time-of-day sky slider', 'dynamic weather slider, day and night slider, time scrubber', 'Dragging a time slider moves the sun and the moon across the sky and fades it from dawn through day blue and dusk to night, while the temperature and the weather label change in step.', 'new'],
+  ['cards', 'Depth deck cycle', 'receding card pile, depth stack, bill stack', 'A few cards sit in a pile that recedes into the distance. Every two seconds the front card grows and fades toward you and the others move up one place; a tap does it at once.', 'new'],
+  ['lists', 'Pinch density zoom', 'pinch to resize rows, row density zoom, calendar zoom', 'Pinching a calendar list, or dragging up and down on it, grows or shrinks every row so fewer or more days fit, then it snaps to compact, regular or roomy.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -430,7 +437,14 @@ var META = {
   'notification-stack-expand': { c: 2, r: 2, bg: 'ink', hint: 'tap the stack to fan it out into a list, then Show less to fold it back or X to clear it', act: 'Click' },
   'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to send it into the dock, then click its slot in the dock to pour it back out', act: 'Click', hc: 'bl' },
   'siri-edge-glow': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen to wake the assistant: the light runs in around the edge and swells with the voice; tap again to stop', act: 'Click', hc: 'tc' },
-  'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' }
+  'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' },
+  'hold-to-speak-blur': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the mic: the screen blurs and the words come in; let go to send, or too soon to see a hint', act: 'Hold', hc: 'tr' },
+  'light-beam-press-hold': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the lamp: its beam previews the other theme, and after about a second it floods the page; let go early to cancel', act: 'Hold', hc: 'tr' },
+  'slider-particle-pop': { c: 2, r: 2, bg: 'ink', hint: 'drag the slider up to add tickets: each one flies from the thumb into its slot', act: 'Drag', hc: 'tc' },
+  'mood-morph-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the slider from Awful to Great: the shape, the colours and the label change with it', act: 'Drag' },
+  'time-of-day-sky-slider': { c: 2, r: 2, bg: 'ink', hint: 'drag the time: the sky, the sun and moon, the temperature and the label follow', act: 'Drag', hc: 'tc' },
+  'depth-deck-cycle': { c: 2, r: 2, bg: 'ink', hint: 'the front card leaves every two seconds; tap the stack to send it now', act: 'Click' },
+  'pinch-density-zoom': { c: 2, r: 2, bg: 'ink', hint: 'pinch the list, or drag up and down on it, to make the rows smaller or bigger; it snaps to three sizes', act: 'Drag', hc: 'tc' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -470,6 +484,7 @@ var SUB = {
   'stateful-button': 'Confirm and change state',
   'copy-to-clipboard-feedback': 'Confirm and change state',
   'hold-to-confirm-button': 'Confirm and change state',
+  'hold-to-speak-blur': 'Confirm and change state',
   'swipe-to-confirm': 'Confirm and change state',
   'fly-to-cart-arc': 'Confirm and change state',
   /* Buttons and actions: Animated icons */
@@ -502,6 +517,9 @@ var SUB = {
   'range-slider': 'Sliders and pickers',
   'detent-tick-slider': 'Sliders and pickers',
   'stretchy-pill-slider': 'Sliders and pickers',
+  'slider-particle-pop': 'Sliders and pickers',
+  'mood-morph-slider': 'Sliders and pickers',
+  'time-of-day-sky-slider': 'Sliders and pickers',
   'wheel-picker': 'Sliders and pickers',
   'scrubbable-number': 'Sliders and pickers',
   /* Lists and collections: Lists and trees */
@@ -516,6 +534,7 @@ var SUB = {
   'swipe-actions': 'Swipe and pull',
   'rubber-band-overscroll': 'Swipe and pull',
   'pull-to-refresh-spoke-spinner': 'Swipe and pull',
+  'pinch-density-zoom': 'Swipe and pull',
   /* Lists and collections: Drag, drop and reorder */
   'drag-handle': 'Drag, drop and reorder',
   'drag-preview': 'Drag, drop and reorder',
@@ -549,6 +568,7 @@ var SUB = {
   'paper-crumple': '3D and tactile cards',
   /* Cards and panels: Card stacks */
   'card-stack': 'Card stacks',
+  'depth-deck-cycle': 'Card stacks',
   'swipeable-card-stack': 'Card stacks',
   'scroll-stack': 'Card stacks',
   'notification-stack-expand': 'Card stacks',
@@ -664,6 +684,7 @@ var SUB = {
   /* Page and scroll: Page and theme transitions */
   'view-transitions': 'Page and theme transitions',
   'theme-toggle-reveal': 'Page and theme transitions',
+  'light-beam-press-hold': 'Page and theme transitions',
   'clip-path-polygon-reveal': 'Page and theme transitions',
   /* Images and media: Compare and reveal */
   'image-comparison-slider': 'Compare and reveal',
@@ -17866,5 +17887,1540 @@ CODE['paper-crumple'] = [
   'function step(dt) {',
   '  if (holding) { hold += dt; target = 1 - Math.exp(-hold / .65); }',
   '  v += (-k * (c - target) - damp * v) * dt; c += v * dt;',
+  '}'
+].join('\n');
+
+/* ===== batch: hold-to-speak blur, light-beam press-hold, slider particle pop, mood morph slider, time-of-day sky slider, depth deck cycle, pinch density zoom ===== */
+
+/* ---------- hold-to-speak blur ---------- */
+demos['hold-to-speak-blur'] = function (st, x) {
+  st.innerHTML = '<div class="hsb">' +
+    '<div class="hsb-bg" aria-hidden="true">' +
+    '<div class="hsb-day">Today</div>' +
+    '<div class="hsb-it"><i style="background:#ff9f0a"></i><span><b>Standup</b><em>09:30 &middot; Room 2</em></span></div>' +
+    '<div class="hsb-it"><i style="background:#30d158"></i><span><b>Groceries</b><em>Milk, oats, lemons</em></span></div>' +
+    '<div class="hsb-it"><i style="background:#0a84ff"></i><span><b>Call the bank</b><em>Before 15:00</em></span></div>' +
+    '</div>' +
+    '<div class="hsb-veil" aria-hidden="true"></div>' +
+    '<p class="hsb-live" aria-hidden="true"></p>' +
+    '<span class="hsb-glow" aria-hidden="true"></span>' +
+    '<button class="hsb-mic" type="button" aria-label="Hold to speak">' +
+    '<svg class="hsb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>' +
+    '<span class="hsb-lab" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 5"/></svg>Reminder set</span>' +
+    '</button>' +
+    '<div class="hsb-hint">press and hold the mic</div>' +
+    '<div class="hsb-sr" aria-live="polite"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  function q(s) { return root.querySelector(s); }
+  var veil = q('.hsb-veil'), live = q('.hsb-live'), mic = q('.hsb-mic'), glow = q('.hsb-glow'), ico = q('.hsb-ico'), lab = q('.hsb-lab'), hint = q('.hsb-hint'), sr = q('.hsb-sr');
+  var PHRASES = ['Remind me to water the plants at six', 'Add lemons to the grocery list', 'Move standup to ten tomorrow'];
+  var LABELS = ['Reminder set', 'Added to list', 'Event moved'];
+  var pi = 0;
+
+  // Apple-style springs (response s, damping ratio), mass 1
+  function Sp(resp, zeta, x) { var s = { x: x, v: 0, t: x }; tune(s, resp, zeta); return s; }
+  function tune(s, resp, zeta) { s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * zeta / resp; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  var sc = Sp(.3, .6, 1);        // button scale: quick sink on press, springy swell when listening
+  var veilA = Sp(.35, 1, 0);     // blur veil, no bounce
+  var pill = Sp(.45, .78, 0);    // 0 = round mic, 1 = status pill: a soft overshoot on the width
+  var lvl = Sp(.12, .5, 0);      // voice level, a fast, lively spring chased by fake audio
+  var W0 = 54, W1 = 150;
+  var state = 'idle', holdT = 0, simT = 0, words = [], wi = 0, nextWord = 0, pillUntil = 0, auto = null, autoT = 0, idleUntil = 0;
+
+  function render() {
+    var s = sc.x, p = pill.x, g = cl(veilA.x, 0, 1);
+    mic.style.width = (W0 + (W1 - W0) * p).toFixed(2) + 'px';
+    mic.style.transform = 'translateX(-50%) scale(' + s.toFixed(4) + ')';
+    mic.style.background = p > .02 ? 'rgb(' + Math.round(237 - 189 * cl(p, 0, 1)) + ',' + Math.round(237 - 28 * cl(p, 0, 1)) + ',' + Math.round(236 - 148 * cl(p, 0, 1)) + ')' : '';
+    ico.style.color = g > .35 && p < .05 ? '#e5303f' : '';
+    ico.style.opacity = cl(1 - p * 2.2, 0, 1).toFixed(3);
+    ico.style.transform = 'scale(' + (1 - .4 * cl(p, 0, 1)).toFixed(3) + ')';
+    lab.style.opacity = cl((p - .45) / .4, 0, 1).toFixed(3);
+    lab.style.transform = 'translate(-50%,-50%) scale(' + (.85 + .15 * cl(p, 0, 1)).toFixed(3) + ')';
+    veil.style.opacity = cl(veilA.x, 0, 1).toFixed(3);
+    glow.style.opacity = (g * (.55 + .45 * cl(lvl.x, 0, 1))).toFixed(3);
+    glow.style.transform = 'scale(' + (s * (1.3 + 1.15 * cl(lvl.x, 0, 1.3))).toFixed(3) + ')';
+  }
+
+  function setWords(text) {
+    live.classList.remove('out');
+    live.innerHTML = '';
+    words = text.split(' ').map(function (w, i, a) {
+      var sp = document.createElement('span'); sp.textContent = w + (i < a.length - 1 ? ' ' : ''); live.appendChild(sp); return sp;
+    });
+    wi = 0;
+  }
+  function start() {
+    if (state === 'press' || state === 'listen') return;
+    state = 'press'; holdT = simT;
+    pill.t = 0;                      // a press during the pill morphs it straight back to the mic
+    sc.t = .9; tune(sc, .18, 1);     // anticipation: a quick, flat sink under the finger
+    hint.classList.remove('warn'); hint.textContent = 'keep holding';
+    kick();
+  }
+  function listen() {
+    state = 'listen';
+    sc.t = 1.16; tune(sc, .32, .55);   // swell up with a little bounce: it is listening
+    veilA.t = 1;
+    setWords(PHRASES[pi % PHRASES.length]); nextWord = simT + .16;
+    hint.textContent = 'let go to send';
+    sr.textContent = 'Listening';
+  }
+  function finish(cancel) {
+    if (state === 'press') {          // let go too soon: no recording, say how it works
+      state = 'idle'; sc.t = 1; tune(sc, .3, .6);
+      hint.textContent = 'hold it a little longer'; hint.classList.add('warn');
+      kick(); return;
+    }
+    if (state !== 'listen') return;
+    veilA.t = 0; lvl.t = 0;
+    sc.t = 1; tune(sc, .38, .72);
+    if (cancel || wi < 2) {
+      state = 'idle'; live.classList.add('out');
+      hint.textContent = 'press and hold the mic'; sr.textContent = 'Cancelled';
+    } else {
+      for (; wi < words.length; wi++) words[wi].classList.add('on');   // the rest of the sentence lands as it sends
+      live.classList.add('out');
+      lab.lastChild.nodeValue = LABELS[pi % LABELS.length];
+      W1 = Math.ceil(lab.scrollWidth + 40);
+      state = 'pill'; pill.t = 1; pillUntil = simT + 1.7;
+      sr.textContent = LABELS[pi % LABELS.length]; pi++;
+      hint.textContent = 'press and hold the mic';
+    }
+    kick();
+  }
+
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, nz = 0, nzT = 0;
+  function tick(dt) {
+    simT += dt;
+    if (state === 'press' && simT - holdT > .22) listen();
+    if (state === 'listen') {
+      if (wi < words.length && simT >= nextWord) { words[wi].classList.add('on'); wi++; nextWord = simT + .17 + .08 * ((wi * 7) % 3); }
+      if (simT >= nzT) { nzT = simT + .07 + Math.random() * .06; nz = wi < words.length ? .35 + Math.random() * .75 : Math.random() * .25; }   // fake voice level: loud while words come, quiet after
+      lvl.t = RM ? .5 : nz;   // reduced motion: a steady glow, no flicker
+    }
+    if (state === 'pill' && simT >= pillUntil) { state = 'idle'; pill.t = 0; }
+    sstep(sc, dt); sstep(veilA, dt); sstep(pill, dt); sstep(lvl, dt);
+  }
+  function busy() { return state === 'press' || state === 'listen' || state === 'pill' || !still(sc, .001) || !still(veilA, .002) || !still(pill, .001) || !still(lvl, .01); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) { last = 0; return; }
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame);
+    else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  // pointer and keyboard both drive the same hold
+  var pid = null;
+  x.on(mic, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); pid = e.pointerId;
+    try { mic.setPointerCapture(pid); } catch (_) {}
+    start();
+  });
+  function up(e) {
+    if (pid === null || (e && e.pointerId !== pid)) return;
+    pid = null; idleUntil = Date.now() + 5000; finish(e && e.type === 'pointercancel'); later();
+  }
+  x.on(mic, 'pointerup', up);
+  x.on(mic, 'pointercancel', up);
+  x.on(mic, 'lostpointercapture', up);
+  x.on(mic, 'contextmenu', function (e) { e.preventDefault(); });
+  var keyDown = false;
+  x.on(mic, 'keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault();
+    if (e.repeat || keyDown) return;
+    keyDown = true; stopAuto(); start();
+  });
+  x.on(mic, 'keyup', function (e) {
+    if (!keyDown || (e.key !== ' ' && e.key !== 'Enter')) return;
+    keyDown = false; idleUntil = Date.now() + 5000; finish(false); later();
+  });
+  x.on(mic, 'blur', function () { if (keyDown) { keyDown = false; finish(true); later(); } });
+
+  // auto-demo: hold the mic for a sentence, let go, show the pill
+  function later() { T.clear(autoT); autoT = T.set(runAuto, 5600); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || pid !== null || keyDown || state !== 'idle' || busy()) { autoT = T.set(runAuto, Math.max(500, left)); return; }
+    auto = {};
+    start();
+    auto.t = T.set(function () {
+      if (!auto) return;
+      finish(false); auto = null; autoT = T.set(runAuto, 4200);
+    }, 2300);
+  }
+  function stopAuto() {
+    if (auto) { T.clear(auto.t); auto = null; if (state === 'press' || state === 'listen') { finish(true); } }
+    T.clear(autoT); autoT = 0;
+  }
+
+  render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) autoT = T.set(runAuto, 1000); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['hold-to-speak-blur'] = [
+  '<div class="screen">...<div class="veil"></div></div>',
+  '<p class="live"></p>',
+  '<button class="mic" aria-label="Hold to speak">...</button>',
+  '',
+  '.veil { position: absolute; inset: 0; backdrop-filter: blur(12px) saturate(1.3); background: rgb(10 10 14 / .42); opacity: 0; }',
+  '.live span { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(5px); transition: .3s; }',
+  '.live span.on { opacity: 1; filter: none; transform: none; }',
+  '.mic { width: 54px; height: 54px; border-radius: 27px; touch-action: none; }',
+  '',
+  'let state = "idle", timer = 0;',
+  'mic.addEventListener("pointerdown", e => {',
+  '  mic.setPointerCapture(e.pointerId);',
+  '  state = "press"; mic.style.scale = .9;              // a quick sink under the finger',
+  '  timer = setTimeout(listen, 220);                    // a tap never starts recording',
+  '});',
+  'function listen() {',
+  '  state = "listen"; mic.style.scale = 1.16; veil.style.opacity = 1;',
+  '  live.innerHTML = words.map(w => `<span>${w} </span>`).join("");',
+  '  [...live.children].forEach((s, i) => setTimeout(() => s.classList.add("on"), 160 + i * 190));',
+  '}',
+  'mic.addEventListener("pointerup", () => {',
+  '  clearTimeout(timer); veil.style.opacity = 0; mic.style.scale = 1;',
+  '  if (state !== "listen") return hint("Hold it a little longer");',
+  '  mic.style.width = label.scrollWidth + 40 + "px";    // the round mic springs into a status pill',
+  '  mic.classList.add("pill");',
+  '  setTimeout(() => { mic.style.width = ""; mic.classList.remove("pill"); }, 1700);',
+  '});'
+].join('\n');
+
+/* ---------- light-beam press-hold ---------- */
+demos['light-beam-press-hold'] = function (st, x) {
+  st.innerHTML = '<div class="lbp">' +
+    '<div class="lbp-pg lbp-pg-a"><div class="lbp-doc"><small>Draft 3 &middot; page 1</small><h4>The night shift</h4><p>The keys were cold. She fed a fresh sheet into the platen, turned the knob twice, and waited for the first line to arrive.</p></div></div>' +
+    '<div class="lbp-haloW" aria-hidden="true"><div class="lbp-halo"></div></div>' +
+    '<div class="lbp-pg lbp-pg-b" aria-hidden="true"><div class="lbp-doc"><small>Draft 3 &middot; page 1</small><h4>The night shift</h4><p>The keys were cold. She fed a fresh sheet into the platen, turned the knob twice, and waited for the first line to arrive.</p></div></div>' +
+    '<div class="lbp-glow" aria-hidden="true"></div>' +
+    '<button class="lbp-lamp" type="button" aria-label="Hold to switch to light mode">' +
+    '<svg class="lbp-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="lbp-trk" cx="24" cy="24" r="21"/><circle class="lbp-arc" cx="24" cy="24" r="21"/></svg>' +
+    '<svg class="lbp-ic lbp-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>' +
+    '<svg class="lbp-ic lbp-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></svg>' +
+    '</button>' +
+    '<div class="lbp-hint">press and hold the lamp</div>' +
+    '<div class="lbp-sr" aria-live="polite"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  function q(s) { return root.querySelector(s); }
+  var A = q('.lbp-pg-a'), B = q('.lbp-pg-b'), glow = q('.lbp-glow'), halo = q('.lbp-halo'), lamp = q('.lbp-lamp'), arc = q('.lbp-arc'), hint = q('.lbp-hint'), sr = q('.lbp-sr');
+  var LEN = 131.95;
+
+  // Apple-style springs (response s, damping ratio), mass 1
+  function Sp(resp, zeta, x) { var s = { x: x, v: 0, t: x }; tune(s, resp, zeta); return s; }
+  function tune(s, resp, zeta) { s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * zeta / resp; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  var light = false;          // the committed theme
+  var HOLD = .95;             // seconds of holding to commit
+  var p = 0;                  // hold progress 0..1, linear in time while held
+  var beam = Sp(.16, 1, 0);   // the beam follows the hold closely; on an early release it retracts from where it is
+  var open = Sp(.5, 1, 0);    // after commit the beam swings open to a full circle and floods the page
+  var sink = Sp(.2, .9, 0);   // the lamp sinks a little under the finger
+  var held = false, state = 'idle', simT = 0, flick = 1, flickT = 0;
+  var O = { x: 0, y: 0 }, AIM = -2.2, R = 600;
+
+  function theme() {
+    A.className = 'lbp-pg lbp-pg-a ' + (light ? 'light' : 'dark');
+    B.className = 'lbp-pg lbp-pg-b ' + (light ? 'dark' : 'light');
+    chrome(light);
+    lamp.setAttribute('aria-label', light ? 'Hold to switch to dark mode' : 'Hold to switch to light mode');
+    root.style.background = light ? '#f3efe4' : '#141416';
+  }
+  function chrome(lt) { lamp.classList.toggle('lt', lt); hint.classList.toggle('lt', lt); }
+  function measure() {
+    var r = root.getBoundingClientRect(), b = lamp.getBoundingClientRect(), t = q('.lbp-pg-a p').getBoundingClientRect();
+    O.x = b.left - r.left + b.width / 2; O.y = b.top - r.top + b.height / 2;
+    AIM = Math.atan2((t.top + t.height * .45 - r.top) - O.y, (t.left + t.width * .45 - r.left) - O.x);   // aim at the paragraph
+    R = Math.hypot(r.width, r.height) * 1.2;
+  }
+  function wedge(spread, reach) {   // a fan from the lamp: the lamp point, then an arc
+    if (spread <= .001 || reach <= .5) return 'polygon(0 0, 0 0, 0 0)';
+    var n = Math.max(6, Math.ceil(spread / .12)), pts = [];
+    if (spread < 6.2) pts.push(O.x.toFixed(1) + 'px ' + O.y.toFixed(1) + 'px');
+    for (var i = 0; i <= n; i++) {
+      var a = AIM - spread / 2 + spread * i / n;
+      pts.push((O.x + Math.cos(a) * reach).toFixed(1) + 'px ' + (O.y + Math.sin(a) * reach).toFixed(1) + 'px');
+    }
+    return 'polygon(' + pts.join(', ') + ')';
+  }
+  function render() {
+    var b = cl(beam.x, 0, 1.2), o = cl(open.x, 0, 1);
+    var reach = R * cl(b * 3, 0, 1);                      // the throw lands fast, then the cone widens
+    var spread = (.05 + .55 * b) * (1 - o) + 6.3 * o;      // about 3 to 34 degrees while held, a full circle on commit
+    var clip = wedge(spread, reach);
+    B.style.clipPath = clip; glow.style.clipPath = clip;
+    // a soft penumbra: the same fan a little wider and faint, under the beam
+    // a blurred copy of the cone sits behind it (the wrapper blurs, so the clip edge itself goes soft)
+    halo.style.clipPath = wedge(spread * 1.12 + .03, reach);
+    halo.style.background = light ? 'rgba(20,20,24,.5)' : 'rgba(255,240,205,.55)';
+    halo.style.opacity = (.4 * cl(b * 2, 0, 1) * (1 - o)).toFixed(3);
+    // light falls off along the throw: the cone fades with distance, and fills in fully as it floods on commit
+    var at0 = 'circle at ' + O.x.toFixed(1) + 'px ' + O.y.toFixed(1) + 'px', far = (.3 + .7 * o).toFixed(3);
+    var mk = o > .995 ? '' : 'radial-gradient(' + at0 + ', #000 0, #000 ' + (R * .12).toFixed(0) + 'px, rgba(0,0,0,' + far + ') ' + (R * .5).toFixed(0) + 'px)';
+    B.style.webkitMaskImage = mk; B.style.maskImage = mk;
+    lamp.style.boxShadow = b > .01 && o < .99 ? '0 0 ' + (6 + 16 * cl(b, 0, 1)).toFixed(1) + 'px ' + (2 + 4 * cl(b, 0, 1)).toFixed(1) + 'px ' + (light ? 'rgba(90,90,140,' : 'rgba(255,217,138,') + (.45 * cl(b * 1.5, 0, 1) * (1 - o)).toFixed(3) + ')' : '';
+    // inside the beam: a hot spot at the lamp, falling off with distance like real throw
+    var at = 'circle at ' + O.x.toFixed(1) + 'px ' + O.y.toFixed(1) + 'px';
+    glow.style.background = light
+      ? 'radial-gradient(' + at + ', rgba(120,120,170,.22) 0, rgba(0,0,0,0) 90px, rgba(0,0,0,0) 45%, rgba(243,239,228,.1) 100%)'
+      : 'radial-gradient(' + at + ', rgba(255,247,225,.95) 0, rgba(255,247,225,0) 70px, rgba(0,0,0,0) 40%, rgba(20,18,14,.3) 100%)';
+    glow.style.opacity = (cl(b * 2, 0, 1) * (1 - o) * flick).toFixed(3);
+    arc.style.strokeDashoffset = (LEN * (1 - cl(p, 0, 1))).toFixed(2);
+    lamp.style.transform = 'scale(' + (1 - .07 * sink.x).toFixed(4) + ')';
+  }
+
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    simT += dt;
+    if (state === 'hold') {
+      p = Math.min(1, p + dt / HOLD);
+      beam.t = p;
+      if (simT >= flickT) { flickT = simT + .05 + Math.random() * .08; flick = RM ? 1 : p < .25 ? .7 + Math.random() * .3 : .92 + Math.random() * .08; }   // a projector bulb warming up
+      if (p >= 1) commit();
+    } else if (state === 'retract') {
+      p = Math.max(0, p - dt / .35); beam.t = 0; flick = 1;
+      if (p <= 0 && still(beam, .002)) state = 'idle';
+    } else if (state === 'open' && open.x > .995 && still(open, .002)) {
+      light = !light; theme();                     // the flood has covered the page: swap the base theme, clear the overlay
+      open.x = open.t = 0; open.v = 0; beam.x = beam.t = 0; beam.v = 0; p = 0; state = 'idle';
+    }
+    sink.t = held ? 1 : 0;
+    sstep(beam, dt); sstep(open, dt); sstep(sink, dt);
+  }
+  function busy() { return state !== 'idle' || !still(beam, .002) || !still(open, .002) || !still(sink, .001); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) { last = 0; return; }
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function press() {
+    if (state === 'open') return;
+    measure(); held = true; state = 'hold'; flickT = 0;
+    hint.textContent = 'keep holding';
+    kick();
+  }
+  function releaseHold() {
+    held = false;
+    if (state === 'hold') { state = 'retract'; hint.textContent = light ? 'hold the lamp for dark' : 'press and hold the lamp'; }
+    kick();
+  }
+  function commit() {
+    state = 'open'; open.t = 1; held = false; chrome(!light);
+    hint.textContent = light ? 'press and hold the lamp' : 'hold the lamp for dark';
+    sr.textContent = light ? 'Dark mode' : 'Light mode';
+  }
+
+  var pid = null, keyDown = false, idleUntil = 0;
+  x.on(lamp, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); pid = e.pointerId;
+    try { lamp.setPointerCapture(pid); } catch (_) {}
+    press();
+  });
+  function up(e) {
+    if (pid === null || e.pointerId !== pid) return;
+    pid = null; idleUntil = Date.now() + 5000; releaseHold(); later();
+  }
+  x.on(lamp, 'pointerup', up);
+  x.on(lamp, 'pointercancel', up);
+  x.on(lamp, 'lostpointercapture', up);
+  x.on(lamp, 'contextmenu', function (e) { e.preventDefault(); });
+  x.on(lamp, 'keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault();
+    if (e.repeat || keyDown) return;
+    keyDown = true; stopAuto(); press();
+  });
+  x.on(lamp, 'keyup', function (e) {
+    if (!keyDown || (e.key !== ' ' && e.key !== 'Enter')) return;
+    keyDown = false; idleUntil = Date.now() + 5000; releaseHold(); later();
+  });
+  x.on(lamp, 'blur', function () { if (keyDown) { keyDown = false; releaseHold(); } });
+
+  // auto-demo: a short peek that retracts, then a full hold that commits, then back the other way
+  var auto = null, autoT = 0, step = 0;
+  function later() { T.clear(autoT); autoT = T.set(runAuto, 5200); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || pid !== null || keyDown || busy()) { autoT = T.set(runAuto, Math.max(400, left)); return; }
+    var peek = step % 3 === 0; step++;
+    auto = {};
+    press();
+    auto.t = T.set(function () {
+      if (!auto) return;
+      if (peek) releaseHold();
+      auto = null; autoT = T.set(runAuto, peek ? 1500 : 2600);
+    }, peek ? 520 : 1150);
+  }
+  function stopAuto() {
+    if (auto) { T.clear(auto.t); auto = null; if (state === 'hold') releaseHold(); }
+    T.clear(autoT); autoT = 0;
+  }
+
+  theme(); measure(); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) autoT = T.set(runAuto, 1000); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['light-beam-press-hold'] = [
+  '<div class="page dark">...</div>',
+  '<div class="page light" style="clip-path: polygon(0 0, 0 0, 0 0)">...</div>  <!-- the other theme, on top -->',
+  '<button class="lamp">...</button>',
+  '',
+  'let p = 0, held = false, open = 0;',
+  'const HOLD = .95;                                    // seconds to commit',
+  'function fan(spread, reach) {                        // a wedge from the lamp, aimed at the text',
+  '  const pts = [`${O.x}px ${O.y}px`];',
+  '  for (let i = 0; i <= 12; i++) {',
+  '    const a = AIM - spread / 2 + spread * i / 12;',
+  '    pts.push(`${O.x + Math.cos(a) * reach}px ${O.y + Math.sin(a) * reach}px`);',
+  '  }',
+  '  return `polygon(${pts.join(",")})`;',
+  '}',
+  'function frame(dt) {',
+  '  p = held ? Math.min(1, p + dt / HOLD) : Math.max(0, p - dt / .35); // let go early: the beam pulls back',
+  '  if (p === 1 && held) { held = false; open = 1; }      // commit: the fan opens to a full circle',
+  '  const spread = open ? 6.3 : .05 + .55 * p;',
+  '  top.style.clipPath = fan(spread, R * Math.min(1, p * 3));',
+  '  top.style.maskImage = `radial-gradient(circle at ${O.x}px ${O.y}px, #000 10%, rgb(0 0 0 / .3) 50%)`;',
+  '}',
+  '// once the flood covers the page: swap the base theme and clear the clip',
+  'lamp.onpointerdown = e => { lamp.setPointerCapture(e.pointerId); held = true; };',
+  'lamp.onpointerup = () => (held = false);'
+].join('\n');
+
+/* ---------- slider particle pop ---------- */
+demos['slider-particle-pop'] = function (st, x) {
+  st.innerHTML = '<div class="spp">' +
+    '<div class="spp-card">' +
+    '<div class="spp-lbl">Concert tickets <span>450 kr each</span></div>' +
+    '<div class="spp-slots" aria-hidden="true"></div>' +
+    '<div class="spp-row1">' +
+    '<div class="spp-count"><svg class="spp-tk" viewBox="0 0 24 16" aria-hidden="true"><path d="M3 1h18a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V3a2 2 0 0 1 2-2z"></path></svg><span class="spp-cwrap"><b class="spp-cnum">3</b></span><span class="spp-unit">tickets</span></div>' +
+    '<div class="spp-total"><span>Total</span><b class="spp-tnum">1 350 kr</b></div>' +
+    '</div>' +
+    '</div>' +
+    '<div class="spp-track" role="slider" tabindex="0" aria-label="Number of tickets" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3">' +
+    '<div class="spp-rail"><i class="spp-fillbar"></i></div>' +
+    '<span class="spp-thumb"><i></i></span>' +
+    '</div>' +
+    '<div class="spp-ends"><span>1</span><span>10</span></div>' +
+    '<div class="spp-hint">drag the slider to add tickets</div>' +
+    '<canvas class="spp-fx" aria-hidden="true"></canvas>' +
+    '<span class="spp-finger" aria-hidden="true"></span>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var track = root.querySelector('.spp-track'), thumb = root.querySelector('.spp-thumb'), fillbar = root.querySelector('.spp-fillbar');
+  var cnum = root.querySelector('.spp-cnum'), tnum = root.querySelector('.spp-tnum'), cv = root.querySelector('.spp-fx'), finger = root.querySelector('.spp-finger');
+  var ctx = cv.getContext('2d');
+  var slotsEl = root.querySelector('.spp-slots'), slots = [];
+  for (var si = 0; si < 10; si++) { var sl = document.createElement('i'); slotsEl.appendChild(sl); slots.push(sl); }
+  function bump(i) { var el = slots[i]; if (!el || el.classList.contains('hit') || !el.classList.contains('on')) return; el.classList.add('hit'); T.set(function () { el.classList.remove('hit'); }, 90); }
+  function paintSlots(n, changed) {
+    for (var i = 0; i < slots.length; i++) slots[i].classList.toggle('on', i < n);
+    if (changed != null && !RM) { var el = slots[changed]; el.classList.add('hit'); T.set(function () { el.classList.remove('hit'); }, 90); }
+  }
+  var MIN = 1, MAX = 10, PRICE = 450;
+
+  function Sp(resp, zeta, x) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: x, v: 0, t: x }; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  var value = 3;
+  var pos = Sp(.3, .82, 3);          // thumb position in ticket units (snaps to a notch on release)
+  var press = Sp(.22, .62, 0);       // thumb grow when held
+  // the total ticks through whole ticket prices over 180 ms and ends exactly on the new value
+  var total = { x: 3 * PRICE, from: 3 * PRICE, t: 3 * PRICE, t0: 0 };
+  var pulse = Sp(.28, .5, 0);        // small kick on the total for each step
+  var drag = null, Wd = 1, W = 1, H = 1, dpr = 1;
+  var parts = [];
+
+  function measure() {
+    Wd = Math.max(1, track.clientWidth - 28);
+    W = root.clientWidth; H = root.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kr'; }
+  function thumbXY() {
+    var rr = root.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    return [tr.left - rr.left + 14 + (pos.x - MIN) / (MAX - MIN) * Wd, tr.top - rr.top + tr.height / 2];
+  }
+  // tokens only fly on increases. Each one leaves the thumb, rises through the empty middle of the
+  // readout row (between the count and the total, so neither is covered) and lands in its new slot
+  function spawn(slotIndex, k) {
+    if (RM || !slots[slotIndex]) return;
+    var p = thumbXY(), rr = root.getBoundingClientRect(), sr = slots[slotIndex].getBoundingClientRect();
+    var tx = sr.left - rr.left + sr.width / 2, ty = sr.top - rr.top + sr.height / 2;
+    var cr = root.querySelector('.spp-count').getBoundingClientRect(), tr = root.querySelector('.spp-total').getBoundingClientRect();
+    var midX = (cr.right + tr.left) / 2 - rr.left, midY = (cr.top + cr.bottom) / 2 - rr.top;
+    for (var i = 0; i < 3; i++) {
+      if (parts.length > 60) parts.shift();
+      var a = (Math.random() - .5);
+      parts.push({
+        p0x: p[0] + a * 12, p0y: p[1] - 8, cx: midX + a * 30, cy: midY - 6, p2x: tx + a * 6, p2y: ty,
+        k: i, x: p[0], y: p[1], r: (Math.random() - .5) * 1.2, w: (Math.random() - .5) * 6, age: -(k * .05 + i * .035), life: .36 + Math.random() * .06, s: 9 + Math.random() * 2, up: 1, fly: 1, slot: slotIndex
+      });
+    }
+  }
+  function setValue(n, vxThumb) {
+    n = clamp(n, MIN, MAX);
+    if (n === value) return;
+    var up = n > value;
+    // one burst per step crossed, so a fast drag still pops each ticket
+    if (up) for (var i = value, k = 0; i < n && k < 3; i++, k++) spawn(n - 1 - k, k);
+    value = n;
+    cnum.textContent = n;
+    cnum.classList.remove('up', 'dn'); void cnum.offsetWidth; cnum.classList.add(up ? 'up' : 'dn');
+    total.from = total.x; total.t = n * PRICE; total.t0 = performance.now(); pulse.v += up ? 150 : -80;
+    track.setAttribute('aria-valuenow', n);
+    paintSlots(n, up && !RM ? null : (up ? n - 1 : n));   // on the way up, each slot bumps when its token lands
+    kick();
+  }
+
+  function tick(dt) {
+    if (!drag || drag.glide) sstep(pos, dt);   // pressed on bare track: the thumb glides to the finger first
+    sstep(press, dt); sstep(pulse, dt);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var q = parts[i];
+      q.age += dt;
+      if (q.age >= q.life) { if (q.fly && !q.k) bump(q.slot); parts.splice(i, 1); continue; }
+      if (q.age < 0) continue;
+      var u = Math.min(1, q.age / q.life), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, m = 1 - e;
+      q.x = m * m * q.p0x + 2 * m * e * q.cx + e * e * q.p2x; q.y = m * m * q.p0y + 2 * m * e * q.cy + e * e * q.p2y;
+      q.r += q.w * dt * (1 - u);
+    }
+  }
+  function drawTicket(q) {
+    if (q.age < 0) return;
+    var u = q.age / q.life;
+    if (q.fly) {
+      var scf = Math.min(1, q.age / .07) * (1 - .45 * Math.max(0, (u - .7) / .3)), alf = u < .82 ? 1 : 1 - (u - .82) / .18;
+      return paintTicket(q, q.s * scf, q.s * .64 * scf, alf, 1);
+    }
+    var pop = Math.min(1, q.age / .09), sc = q.up ? (pop < 1 ? 1.25 * pop : 1 + .25 * Math.max(0, 1 - (q.age - .09) / .12)) : 1 - u;
+    var al = q.up ? (u < .6 ? 1 : 1 - (u - .6) / .4) : .7 * (1 - u);
+    return paintTicket(q, q.s * sc, q.s * .64 * sc, al, q.up);
+  }
+  function paintTicket(q, w, h, al, gold) {
+    if (w < .3) return;
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.globalAlpha = al;
+    var g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    if (gold) { g.addColorStop(0, '#ffe28a'); g.addColorStop(1, '#e0a11c'); } else { g.addColorStop(0, '#9b8a60'); g.addColorStop(1, '#6d6047'); }
+    ctx.fillStyle = g;
+    var x0 = -w / 2, y0 = -h / 2, r = h * .22, n = h * .2;
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + w - r, y0); ctx.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+    ctx.lineTo(x0 + w, -n); ctx.arc(x0 + w, 0, n, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(x0 + w, y0 + h - r);
+    ctx.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); ctx.lineTo(x0 + r, y0 + h); ctx.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+    ctx.lineTo(x0, n); ctx.arc(x0, 0, n, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+    ctx.fill();
+    if (gold) { ctx.globalAlpha = al * .55; ctx.fillStyle = '#fff6d6'; ctx.fillRect(x0 + w * .2, y0 + h * .18, w * .6, Math.max(.6, h * .12)); }
+    ctx.restore();
+  }
+  function render() {
+    var x = (pos.x - MIN) / (MAX - MIN) * Wd;
+    thumb.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0) scale(' + (1 + .14 * press.x).toFixed(4) + ')';
+    fillbar.style.width = Math.max(0, x).toFixed(2) + 'px';
+    var tu = RM ? 1 : Math.min(1, (performance.now() - total.t0) / 180), te = 1 - Math.pow(1 - tu, 3);
+    total.x = tu >= 1 ? total.t : Math.round((total.from + (total.t - total.from) * te) / PRICE) * PRICE;
+    tnum.textContent = fmt(total.x);
+    tnum.style.transform = 'scale(' + (1 + .012 * pulse.x).toFixed(4) + ')';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++) drawTicket(parts[i]);
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return drag || parts.length || !still(pos, .001) || !still(press, .002) || total.x !== total.t || !still(pulse, .01); }
+  function frame(t) {
+    raf = 0;
+    if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += d;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  // drag: the thumb tracks the finger 1:1, the count changes as it crosses each half-notch
+  function unitsAt(px) { var tr = track.getBoundingClientRect(); return MIN + (px - tr.left - 14) / Wd * (MAX - MIN); }
+  function down(px, onThumb, real) {
+    measure();
+    var u = clamp(unitsAt(px), MIN, MAX);
+    drag = { off: onThumb ? pos.x - u : 0, real: real, samples: [[performance.now(), px]] };
+    pos.v = 0;
+    if (!onThumb) { pos.t = Math.round(u); drag.off = 0; drag.glide = true; }
+    press.t = 1; kick();
+    move(px);
+  }
+  function move(px) {
+    if (!drag) return;
+    var now = performance.now(), s = drag.samples;
+    s.push([now, px]); while (s.length > 2 && now - s[0][0] > 90) s.shift();
+    var u = clamp(unitsAt(px) + drag.off, MIN, MAX);
+    var vx = s.length > 1 ? (s[s.length - 1][1] - s[0][1]) / Math.max(.001, (s[s.length - 1][0] - s[0][0]) / 1000) : 0;
+    if (drag.glide) pos.t = u; else pos.x = u;
+    if (drag.glide && Math.abs(u - pos.x) < .05) drag.glide = false;
+    setValue(Math.round(u), vx);
+  }
+  function up() {
+    if (!drag) return;
+    var s = drag.samples, vx = 0;
+    if (s.length > 1 && performance.now() - s[s.length - 1][0] < 60) vx = (s[s.length - 1][1] - s[0][1]) / Math.max(.001, (s[s.length - 1][0] - s[0][0]) / 1000);
+    var vu = vx / Wd * (MAX - MIN);
+    pos.v = drag.glide ? pos.v : vu;
+    // project where a flick would land, then spring there carrying the release velocity;
+    // a quick tap on the bare track keeps the notch it aimed at
+    var target = drag.glide ? clamp(Math.round(pos.t), MIN, MAX) : clamp(Math.round(pos.x + vu * .09), MIN, MAX);
+    pos.t = target; setValue(target, vx);
+    drag = null; press.t = 0; kick();
+  }
+
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(track, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { track.setPointerCapture(e.pointerId); } catch (_) {}
+    var tb = thumb.getBoundingClientRect();
+    down(e.clientX, Math.abs(e.clientX - (tb.left + tb.width / 2)) < 22, true);
+  });
+  x.on(track, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
+  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 5000; arm(5400); } }
+  x.on(track, 'pointerup', rel);
+  x.on(track, 'pointercancel', rel);
+  x.on(track, 'lostpointercapture', rel);
+  x.on(track, 'keydown', function (e) {
+    var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
+    if (k === 'Home') d = MIN - value; if (k === 'End') d = MAX - value;
+    if (!d) return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; arm(5400);
+    measure(); pos.t = clamp(value + d, MIN, MAX); setValue(value + d, d * 200);
+  });
+
+  var plan = [7, 4, 9, 2, 5], turn = 0;
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { arm(Math.max(400, left)); return; }
+    measure();
+    var rr = root.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var to = plan[turn++ % plan.length];
+    if (RM) return; // reduced motion: no ghost finger, the slider waits for you
+    var x0 = tr.left + 14 + (pos.x - MIN) / (MAX - MIN) * Wd, x1 = tr.left + 14 + (to - MIN) / (MAX - MIN) * Wd, y = tr.top + tr.height / 2 - rr.top;
+    auto = {};
+    finger.style.left = (x0 - rr.left) + 'px'; finger.style.top = y + 'px'; finger.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(x0, true, false);
+      var t0 = performance.now(), ms = 380 + Math.abs(x1 - x0) * 3.2;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), x = x0 + (x1 - x0) * ease(p);
+        finger.style.left = (x - rr.left) + 'px'; move(x);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; arm(2600); }, 160);
+      })();
+    }, 260);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(); }
+    finger.classList.remove('on');
+    T.clear(autoT); autoT = 0;
+  }
+
+  measure(); paintSlots(value); render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) arm(900); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['slider-particle-pop'] = [
+  '<div class="slots"><i></i>...</div>                   <!-- one slot per ticket -->',
+  '<b class="count">3</b> <b class="total">1 350 kr</b>',
+  '<div class="track" role="slider" aria-valuemin="1" aria-valuemax="10"><span class="thumb"></span></div>',
+  '<canvas class="fx"></canvas>',
+  '',
+  'const PRICE = 450, parts = [];',
+  'function setValue(n) {',
+  '  if (n === value) return;',
+  '  const up = n > value;',
+  '  if (up) for (let i = value; i < n; i++) spawn(i);   // tokens only fly on the way up',
+  '  value = n; count.textContent = n;',
+  '  count.classList.remove("up", "dn"); void count.offsetWidth; count.classList.add(up ? "up" : "dn");',
+  '  total.from = shown; total.to = n * PRICE; total.t0 = performance.now();',
+  '}',
+  'function spawn(slot) {                               // thumb -> gap in the readout -> slot',
+  '  for (let k = 0; k < 3; k++)',
+  '    parts.push({ a: thumbXY(), c: gapXY(), b: slotXY(slot), age: -k * .035, life: .38, slot });',
+  '}',
+  'function frame(dt) {',
+  '  for (const q of parts) {',
+  '    q.age += dt; const u = ease(q.age / q.life), m = 1 - u;   // a quadratic Bezier',
+  '    q.x = m * m * q.a.x + 2 * m * u * q.c.x + u * u * q.b.x;',
+  '    q.y = m * m * q.a.y + 2 * m * u * q.c.y + u * u * q.b.y;',
+  '    if (q.age >= q.life) slots[q.slot].classList.add("hit");  // the slot bumps on arrival',
+  '  }',
+  '  // the total steps through whole prices for 180 ms and ends exactly',
+  '  const t = Math.min(1, (performance.now() - total.t0) / 180);',
+  '  shown = t < 1 ? Math.round((total.from + (total.to - total.from) * t) / PRICE) * PRICE : total.to;',
+  '}'
+].join('\n');
+
+/* ---------- mood morph slider ---------- */
+demos['mood-morph-slider'] = function (st, x) {
+  st.innerHTML = '<div class="mms">' +
+    '<div class="mms-bg"></div>' +
+    '<div class="mms-q">How are you feeling right now?</div>' +
+    '<canvas class="mms-shape" aria-hidden="true"></canvas>' +
+    '<div class="mms-lab" aria-live="polite"><span class="mms-sw"></span></div>' +
+    '<div class="mms-slider" role="slider" tabindex="0" aria-label="Mood" aria-valuemin="0" aria-valuemax="100">' +
+    '<div class="mms-track"><div class="mms-fill"></div></div>' +
+    '<div class="mms-thumb"></div>' +
+    '</div>' +
+    '<div class="mms-ends"><span>Awful</span><span>Great</span></div>' +
+    '<button type="button" class="mms-next">Next</button>' +
+    '<div class="mms-finger" aria-hidden="true"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var $ = function (s) { return root.querySelector(s); };
+  var bg = $('.mms-bg'), cv = $('.mms-shape'), ctx = cv.getContext('2d'), labEl = $('.mms-sw');
+  var slider = $('.mms-slider'), track = $('.mms-track'), fill = $('.mms-fill'), thumb = $('.mms-thumb'), next = $('.mms-next'), finger = $('.mms-finger');
+  var LABELS = ['Awful', 'Bad', 'Okay', 'Good', 'Great'];
+  // ramp: violet, indigo, blue, teal, a clear green, lime, amber, orange
+  var STOPS = ['#7d43d9', '#5b5be6', '#3f86ee', '#36b9c9', '#34c86e', '#9bd63f', '#ffbe1a', '#ff7a2e'].map(function (c) {
+    return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+  });
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function colAt(v) {
+    var f = clamp(v, 0, 1) * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(f)), t = f - i, a = STOPS[i], b = STOPS[i + 1];
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function rgba(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+  function lift(c, k) { return [c[0] + (255 - c[0]) * k, c[1] + (255 - c[1]) * k, c[2] + (255 - c[2]) * k]; }
+  function dark(c, k) { return [c[0] * (1 - k), c[1] * (1 - k), c[2] * (1 - k)]; }
+
+  var cur = null;
+  function setLabel(t) {
+    if (cur && cur.textContent === t) return;
+    Array.prototype.slice.call(labEl.children).forEach(function (c) { if (c !== cur) c.remove(); });
+    var n = document.createElement('span'); n.textContent = t;
+    if (cur && !RM) n.className = 'pre';
+    labEl.appendChild(n);
+    if (cur) { var o = cur; o.className = 'out'; T.set(function () { o.remove(); }, 160); void n.offsetWidth; n.className = ''; }
+    cur = n;
+  }
+
+  // springs: response (s) and damping ratio, fixed step
+  function Sp(resp, zeta, x) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: x, v: 0, t: x }; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var u = .5, th = Sp(.14, 1, u), sh = Sp(.5, .82, u), press = Sp(.25, .75, 0);
+  var W = 1, drag = null, spin = 0, dpr = 1, S = 116;
+
+  function measure() {
+    W = Math.max(1, track.clientWidth);
+    dpr = Math.min(1.5, window.devicePixelRatio || 1); S = cv.clientWidth || 116;
+    cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
+  }
+  var lastLi = -1;
+  function setU(v) {
+    u = clamp(v, 0, 1); th.t = u; sh.t = u;
+    slider.setAttribute('aria-valuenow', Math.round(u * 100));
+    var li = Math.min(LABELS.length - 1, Math.floor(u * LABELS.length));
+    if (li !== lastLi) { labEl.style.setProperty('--dir', li > lastLi ? 1 : -1); lastLi = li; }
+    setLabel(LABELS[li]);
+    kick();
+  }
+
+  // petal outline: d < 0 sharp spikes, d = 0 a circle, d > 0 round petals
+  function radius(th_, d, n) {
+    var c = Math.abs(Math.cos(n * th_ / 2));
+    if (d < 0) { var a = -d * 2, p = 1 + 7 * a; return 1 - .46 * a + .46 * a * Math.pow(c, p); }
+    var b = d * 2; return 1 - .3 * b + .3 * b * Math.pow(c, .55);
+  }
+  function draw() {
+    var v = sh.x, d = clamp(v, 0, 1) - .5, col = colAt(v);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, S, S);
+    var cx = S / 2, cy = S / 2, R = S * .44 * (.9 + .1 * clamp(v, 0, 1)) * (1 + .05 * press.x);
+    ctx.globalCompositeOperation = 'screen';
+    var layers = [{ r: 1, rot: 0, a: .42, n: 9 }, { r: .86, rot: .35, a: .4, n: 9 }, { r: .66, rot: .7, a: .45, n: 9 }];
+    for (var L = 0; L < layers.length; L++) {
+      var ly = layers[L], rot = ly.rot + spin * (L % 2 ? -1 : 1) * (1 + L * .3);
+      ctx.beginPath();
+      for (var i = 0; i <= 180; i++) {
+        var a = i / 180 * Math.PI * 2, r = R * ly.r * radius(a, d, ly.n);
+        var x = cx + Math.cos(a + rot) * r, y = cy + Math.sin(a + rot) * r;
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+      var g = ctx.createRadialGradient(cx - R * .25, cy - R * .3, 0, cx, cy, R * ly.r);
+      g.addColorStop(0, rgba(lift(col, .32), ly.a + .1));
+      g.addColorStop(.6, rgba(col, ly.a));
+      g.addColorStop(1, rgba(dark(col, .25), ly.a * .7));
+      ctx.fillStyle = g; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (.18 + .06 * L) + ')'; ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    // glassy highlight
+    var hl = ctx.createRadialGradient(cx - R * .3, cy - R * .38, 0, cx - R * .3, cy - R * .38, R * .5);
+    hl.addColorStop(0, 'rgba(255,255,255,.35)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(cx, cy, R * .95, 0, Math.PI * 2); ctx.fill();
+  }
+  function render() {
+    var x = th.x * W, col = colAt(sh.x);
+    thumb.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0) scale(' + (1 + .1 * press.x).toFixed(4) + ')';
+    fill.style.width = x.toFixed(2) + 'px';
+    fill.style.background = rgba(lift(col, .1), 1);
+    bg.style.background = 'radial-gradient(120% 85% at 50% 22%,' + rgba(col, .62) + ' 0%,' + rgba(dark(col, .55), .55) + ' 52%,#0f0f12 100%)';
+    next.style.background = rgba(dark(col, .05), 1);
+    next.style.boxShadow = '0 4px 16px ' + rgba(col, .35);
+    draw();
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += dd;
+    while (acc >= DT) { sstep(th, DT); sstep(sh, DT); sstep(press, DT); acc -= DT; }
+    if (!RM) spin += dd * .12;   // a slow drift keeps the glass alive
+    render();
+    if (!RM) raf = requestAnimationFrame(frame);   // the glass drifts while on screen; with reduced motion it only redraws on change
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function valAt(px) { var r = track.getBoundingClientRect(); return (px - r.left) / W; }
+  function down(px, real) {
+    measure();
+    var tb = thumb.getBoundingClientRect(), onThumb = Math.abs(px - (tb.left + tb.width / 2)) < 22;
+    drag = { real: real, off: onThumb ? u - valAt(px) : 0 };
+    if (!onThumb) setU(valAt(px));
+    press.t = 1; kick();
+  }
+  function move(px) { if (!drag) return; setU(valAt(px) + drag.off); th.x = u; }
+  function up() { drag = null; press.t = 0; kick(); }
+
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(slider, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); idleUntil = Date.now() + 6000;
+    try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+    down(e.clientX, true);
+  });
+  x.on(slider, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
+  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 6000; arm(6500); } }
+  x.on(slider, 'pointerup', rel);
+  x.on(slider, 'pointercancel', rel);
+  x.on(slider, 'lostpointercapture', rel);
+  x.on(slider, 'keydown', function (e) {
+    var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
+    if (k === 'Home') d = -99; if (k === 'End') d = 99;
+    if (!d) return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 6000; arm(6500);
+    setU(Math.round(u * 4 + d) / 4);
+  });
+  x.on(next, 'click', function () {
+    stopAuto(); idleUntil = Date.now() + 4000; arm(4500);
+    var lab = cur ? cur.textContent : '';
+    next.textContent = 'Logged: ' + lab;
+    T.set(function () { next.textContent = 'Next'; }, 1400);
+  });
+
+  // auto-demo: a ghost finger drags from one mood to another
+  var plan = [.95, .04, .62, .3, .5], turn = 0;
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { arm(Math.max(400, left)); return; }
+    var to = plan[turn++ % plan.length];
+    if (RM) return; // reduced motion: no ghost finger, the slider waits for you
+    measure();
+    var rr = root.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var x0 = tr.left + u * W, x1 = tr.left + to * W, y = tr.top + tr.height / 2 - rr.top;
+    auto = {};
+    finger.style.left = (x0 - rr.left) + 'px'; finger.style.top = y + 'px'; finger.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(x0, false);
+      var t0 = performance.now(), ms = 800 + Math.abs(x1 - x0) * 5;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), x = x0 + (x1 - x0) * ease(p);
+        finger.style.left = (x - rr.left) + 'px'; move(x);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; arm(2400); }, 220);
+      })();
+    }, 260);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(); }
+    finger.classList.remove('on'); T.clear(autoT); autoT = 0;
+  }
+
+  measure(); setU(.5); th.x = sh.x = u; render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) arm(1200); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['mood-morph-slider'] = [
+  '<canvas class="shape"></canvas><div class="label">Okay</div>',
+  '<div class="track" role="slider" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="thumb"></div></div>',
+  '',
+  'const LABELS = ["Awful", "Bad", "Okay", "Good", "Great"];',
+  'const RAMP = ["#7d43d9", "#5b5be6", "#3f86ee", "#36b9c9", "#34c86e", "#9bd63f", "#ffbe1a", "#ff7a2e"];',
+  '',
+  '// d < 0: sharp spikes, d = 0: a circle, d > 0: round petals',
+  'function radius(a, d, n) {',
+  '  const c = Math.abs(Math.cos(n * a / 2));',
+  '  if (d < 0) { const k = -d * 2; return 1 - .46 * k + .46 * k * c ** (1 + 7 * k); }',
+  '  const k = d * 2; return 1 - .3 * k + .3 * k * c ** .55;',
+  '}',
+  'function draw(v) {                                   // v: 0..1, on a soft spring',
+  '  const col = colorAt(v, RAMP), d = v - .5;',
+  '  g.globalCompositeOperation = "screen";',
+  '  for (const L of [{ r: 1, rot: 0 }, { r: .86, rot: .35 }, { r: .66, rot: .7 }]) {',
+  '    g.beginPath();',
+  '    for (let i = 0; i <= 180; i++) {',
+  '      const a = i / 90 * Math.PI, r = R * L.r * radius(a, d, 9);',
+  '      g.lineTo(cx + Math.cos(a + L.rot + spin) * r, cy + Math.sin(a + L.rot + spin) * r);',
+  '    }',
+  '    g.fillStyle = glassGradient(col); g.fill();',
+  '  }',
+  '  bg.style.background = `radial-gradient(120% 85% at 50% 22%, ${rgba(col, .62)}, #0f0f12)`;',
+  '  label.textContent = LABELS[Math.min(4, Math.floor(v * 5))];  // fade and slide 4 px on change',
+  '}'
+].join('\n');
+
+/* ---------- time-of-day sky slider ---------- */
+demos['time-of-day-sky-slider'] = function (st, x) {
+  st.innerHTML = '<div class="tds">' +
+    '<div class="tds-sky"></div>' +
+    '<div class="tds-stars" aria-hidden="true"></div>' +
+    '<div class="tds-sun" aria-hidden="true"></div>' +
+    '<div class="tds-moon" aria-hidden="true"></div>' +
+    '<svg class="tds-hills" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path class="tds-h1" d="M0 46 C60 22 110 30 160 42 S270 18 360 34 V80 H0Z"/>' +
+    '<path class="tds-h2" d="M0 62 C70 46 130 58 200 54 S300 44 360 56 V80 H0Z"/>' +
+    '</svg>' +
+    '<div class="tds-wx">' +
+    '<div class="tds-place">Oslo <span class="tds-aqi">AQI 18 · Clean air</span></div>' +
+    '<div class="tds-temp"><span class="tds-sw tds-tnum"></span><span class="tds-deg">°</span></div>' +
+    '<div class="tds-cond"><span class="tds-sw tds-clab"></span></div>' +
+    '</div>' +
+    '<div class="tds-hint">drag the time</div>' +
+    '<div class="tds-slider" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="5" aria-valuemax="23">' +
+    '<div class="tds-track"><div class="tds-fill"></div></div>' +
+    '<div class="tds-thumb"><span class="tds-bubble"></span></div>' +
+    '</div>' +
+    '<div class="tds-finger" aria-hidden="true"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  var $ = function (s) { return root.querySelector(s); };
+  var sky = $('.tds-sky'), starsEl = $('.tds-stars'), sun = $('.tds-sun'), moon = $('.tds-moon'), h1 = $('.tds-h1'), h2 = $('.tds-h2');
+  var slider = $('.tds-slider'), track = $('.tds-track'), fill = $('.tds-fill'), thumb = $('.tds-thumb'), bubble = $('.tds-bubble');
+  var finger = $('.tds-finger'), hint = $('.tds-hint');
+  var H0 = 5, H1 = 23;
+
+  // sky colours by hour: [hour, top, bottom]
+  var KEYS = [[5, '#121631', '#2c2852'], [6.4, '#31508e', '#f19f7c'], [8.5, '#3d8ae0', '#a8d2f4'], [13, '#2b78e3', '#8bc7ff'],
+    [17.4, '#4676c2', '#f1c38e'], [19.6, '#38398a', '#ff875a'], [21, '#1a1f4e', '#56396c'], [23, '#060917', '#121732']];
+  var CONDS = [[5, 'Clear, before dawn'], [6.3, 'Sunrise'], [8.3, 'Sunny morning'], [11.5, 'Sunny'], [16.8, 'Golden hour'], [19.4, 'Sunset'], [20.7, 'Clear night']];
+  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  KEYS.forEach(function (k) { k[1] = hex(k[1]); k[2] = hex(k[2]); });
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function rgb(c) { return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function sstepf(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function skyAt(h) {
+    for (var i = 0; i < KEYS.length - 1; i++) if (h <= KEYS[i + 1][0]) {
+      var t = sstepf(KEYS[i][0], KEYS[i + 1][0], h);
+      return [mix(KEYS[i][1], KEYS[i + 1][1], t), mix(KEYS[i][2], KEYS[i + 1][2], t)];
+    }
+    var L = KEYS[KEYS.length - 1]; return [L[1], L[2]];
+  }
+  function tempAt(h) { return Math.round(9 + 9 * Math.sin(Math.PI * (h - 8.5) / 13)); }
+  function condAt(h) { var c = CONDS[0][1]; for (var i = 0; i < CONDS.length; i++) if (h >= CONDS[i][0]) c = CONDS[i][1]; return c; }
+
+  // stars
+  var stars = [], seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 34; i++) {
+    var s = document.createElement('i'); s.style.left = (rnd() * 100) + '%'; s.style.top = (rnd() * 100) + '%';
+    var z = .6 + rnd() * .9; s.style.transform = 'scale(' + z.toFixed(2) + ')'; s.dataset.a = (.35 + rnd() * .65).toFixed(2);
+    starsEl.appendChild(s); stars.push(s);
+  }
+
+  // crossfading text swapper: new text slides in from the side the value is moving toward
+  function Swap(el) { this.el = el; this.cur = null; this.val = null; }
+  Swap.prototype.set = function (text, dir, instant) {
+    if (this.val === text) return;
+    this.val = text;
+    // while a finger scrubs, the digits change in place so the number stays readable
+    if (instant && this.cur) {
+      var keep = this.cur;
+      Array.prototype.slice.call(this.el.children).forEach(function (c) { if (c !== keep) c.remove(); });
+      keep.className = ''; keep.textContent = text; return;
+    }
+    var old = this.cur, n = document.createElement('span');
+    // fast scrubs: only one outgoing ghost at a time, so digits never stack into a blur
+    Array.prototype.slice.call(this.el.children).forEach(function (c) { if (c !== old) c.remove(); });
+    n.textContent = text;
+    if (old && !RM) n.className = dir >= 0 ? 'pre-up' : 'pre-dn';
+    this.el.appendChild(n); this.cur = n;
+    if (old) {
+      old.className = dir >= 0 ? 'out-up' : 'out-dn';
+      T.set(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 340);
+      void n.offsetWidth; n.className = '';
+    }
+  };
+  var tSwap = new Swap($('.tds-tnum')), cSwap = new Swap($('.tds-clab'));
+
+  // springs (response in s, damping ratio), integrated on a fixed step
+  function Sp(resp, zeta, x) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: x, v: 0, t: x }; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+
+  var u = .5;                 // raw value 0..1 (thumb)
+  var th = Sp(.14, 1, u);     // thumb glides on track taps, tracks the finger while dragging
+  var sc = Sp(.42, .95, u);   // the scene follows softly and keeps the release velocity
+  var lastU = u, W = 1, drag = null;
+
+  function measure() { W = Math.max(1, track.clientWidth); }
+  function hourOf(v) { return H0 + v * (H1 - H0); }
+  function setU(v) { u = clamp(v, 0, 1); th.t = u; sc.t = u; slider.setAttribute('aria-valuenow', hourOf(u).toFixed(1)); kick(); }
+
+  function render() {
+    var x = th.x * W;
+    thumb.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    fill.style.width = x.toFixed(2) + 'px';
+    var hb = hourOf(th.x), mins = Math.round(hb * 60 / 5) * 5;
+    bubble.textContent = (('0' + Math.floor(mins / 60)).slice(-2)) + ':' + ('0' + (mins % 60)).slice(-2);
+    var h = hourOf(clamp(sc.x, -.02, 1.02)), col = skyAt(h), top = col[0], bot = col[1];
+    sky.style.background = 'linear-gradient(180deg,' + rgb(top) + ' 0%,' + rgb(mix(top, bot, .55)) + ' 58%,' + rgb(bot) + ' 100%)';
+    h1.style.fill = rgb(mix(top, [8, 10, 22], .62));
+    h2.style.fill = rgb(mix(bot, [6, 8, 18], .78));
+    var night = Math.max(1 - sstepf(5.2, 6.6, h), sstepf(19.9, 21.6, h));
+    for (var i = 0; i < stars.length; i++) stars[i].style.opacity = (night * stars[i].dataset.a).toFixed(3);
+    var Wr = root.clientWidth, Hr = root.clientHeight, cx = Wr / 2, base = Hr - 62, rx = Wr * .4, ry = Hr * .5;
+    // sun on an arc from 6:00 to 20:00
+    var ps = (h - 6) / 14, a = Math.PI * (1 - ps);
+    var sx = cx + rx * Math.cos(a), sy = base - ry * Math.sin(Math.max(-.2, Math.min(Math.PI + .2, a)));
+    sun.style.opacity = (sstepf(-.04, .05, ps) * (1 - sstepf(.95, 1.04, ps))).toFixed(3);
+    var low = 1 - Math.sin(clamp(a, 0, Math.PI));
+    sun.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) scale(' + (1 + low * .25).toFixed(3) + ')';
+    sun.style.filter = 'hue-rotate(' + (-low * 22).toFixed(1) + 'deg) saturate(' + (1 + low * .6).toFixed(2) + ')';
+    // moon from 20:00 to 30:00 (06:00 next day)
+    var hm = h < 12 ? h + 24 : h, pm = (hm - 20) / 10, am = Math.PI * (1 - pm);
+    moon.style.opacity = (sstepf(.04, .16, pm) * (1 - sstepf(.86, .96, pm))).toFixed(3);
+    moon.style.transform = 'translate3d(' + (cx + rx * Math.cos(am)).toFixed(1) + 'px,' + (base - ry * .9 * Math.sin(clamp(am, 0, Math.PI))).toFixed(1) + 'px,0)';
+    var dir = sc.x - lastU; lastU = sc.x;
+    var hu = hourOf(u);
+    var tv = tempAt(h), tOld = tSwap.val == null ? tv : +tSwap.val;
+    tSwap.set(String(tv), dir, !!drag && Math.floor(tv / 10) === Math.floor(tOld / 10));
+    cSwap.set(condAt(h), dir);
+  }
+
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { return drag || !still(th, .0005) || !still(sc, .0005); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { sstep(th, DT); sstep(sc, DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function valAt(px) { var r = track.getBoundingClientRect(); return (px - r.left) / W; }
+  function down(px, real) {
+    measure();
+    var tb = thumb.getBoundingClientRect(), onThumb = Math.abs(px - (tb.left + tb.width / 2)) < 22;
+    drag = { real: real, off: onThumb ? u - valAt(px) : 0 };
+    if (!onThumb) setU(valAt(px));
+    hint.classList.add('gone');
+  }
+  function move(px) {
+    if (!drag) return;
+    setU(valAt(px) + drag.off);
+    th.x = u; // finger-locked thumb while dragging: no lag under the finger
+  }
+  function up() { drag = null; kick(); }
+
+  var idleUntil = 0, autoT = 0, auto = null;
+  x.on(slider, 'pointerdown', function (e) {
+    if (e.button !== 0) return;
+    stopAuto(); idleUntil = Date.now() + 6000;
+    try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+    down(e.clientX, true);
+  });
+  x.on(slider, 'pointermove', function (e) { if (drag && drag.real) move(e.clientX); });
+  function rel() { if (drag && drag.real) { up(); idleUntil = Date.now() + 6000; arm(6500); } }
+  x.on(slider, 'pointerup', rel);
+  x.on(slider, 'pointercancel', rel);
+  x.on(slider, 'lostpointercapture', rel);
+  x.on(slider, 'keydown', function (e) {
+    var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
+    if (k === 'Home') { d = -99; } if (k === 'End') { d = 99; }
+    if (!d) return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 6000; arm(6500);
+    setU(u + d * .5 / (H1 - H0));
+  });
+
+  // auto-demo: a ghost finger scrubs the day
+  var plan = [.88, .3, .7, .05, .52], turn = 0;
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag) { arm(Math.max(400, left)); return; }
+    var to = plan[turn++ % plan.length];
+    if (RM) return; // reduced motion: no ghost finger, the slider waits for you
+    measure();
+    var rr = root.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var x0 = tr.left + u * W, x1 = tr.left + to * W, y = tr.top + tr.height / 2 - rr.top;
+    auto = {};
+    finger.style.left = (x0 - rr.left) + 'px'; finger.style.top = y + 'px'; finger.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      down(x0, false);
+      var t0 = performance.now(), ms = 700 + Math.abs(x1 - x0) * 5;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / ms), x = x0 + (x1 - x0) * ease(p);
+        finger.style.left = (x - rr.left) + 'px'; move(x);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; arm(2600); }, 200);
+      })();
+    }, 260);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; if (drag && !drag.real) up(); }
+    finger.classList.remove('on'); T.clear(autoT); autoT = 0;
+  }
+
+  measure(); setU(.5); th.x = sc.x = u; render();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) arm(1400); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['time-of-day-sky-slider'] = [
+  '<div class="sky"></div><div class="sun"></div><div class="moon"></div>',
+  '<div class="temp"><span class="num">14</span>&deg;</div>',
+  '<div class="slider" role="slider" aria-valuemin="5" aria-valuemax="23">...</div>',
+  '',
+  '// [hour, top colour, bottom colour]',
+  'const KEYS = [[5, "#121631", "#2c2852"], [6.4, "#31508e", "#f19f7c"], [13, "#2b78e3", "#8bc7ff"],',
+  '  [17.4, "#4676c2", "#f1c38e"], [19.6, "#38398a", "#ff875a"], [23, "#060917", "#121732"]];',
+  '',
+  'function render(h) {                                 // h follows the thumb on a soft spring',
+  '  const [top, bot] = skyAt(h, KEYS);                   // smoothstep between the two nearest keys',
+  '  sky.style.background = `linear-gradient(${top}, ${mix(top, bot, .55)} 58%, ${bot})`;',
+  '  const a = Math.PI * (1 - (h - 6) / 14);             // the sun: an arc from 6:00 to 20:00',
+  '  sun.style.transform = `translate(${cx + rx * Math.cos(a)}px, ${base - ry * Math.sin(a)}px)`;',
+  '  const t = Math.round(9 + 9 * Math.sin(Math.PI * (h - 8.5) / 13));',
+  '  // while the finger is down, change the digits in place so they stay readable;',
+  '  // crossfade with a slide only after release or when the tens digit changes',
+  '  if (dragging && Math.floor(t / 10) === Math.floor(shown / 10)) num.textContent = t;',
+  '  else crossfade(num, t);',
+  '  shown = t;',
+  '}'
+].join('\n');
+
+/* ---------- depth deck cycle ---------- */
+demos['depth-deck-cycle'] = function (st, x) {
+  st.innerHTML = '<div class="ddc"><div class="ddc-stage">' +
+    '<div class="ddc-pile" role="button" tabindex="0" aria-label="Four bills in a depth stack. Tap to bring the next one forward"></div>' +
+    '<div class="ddc-more">tap the stack for the next card</div>' +
+    '</div><div class="ddc-sr" aria-live="polite"></div></div>';
+  var root = st.firstChild, stage = $('.ddc-stage', root), pile = $('.ddc-pile', root), sr = $('.ddc-sr', root);
+  var BILLS = [
+    ['Electricity', 'Due Mon 8 Dec', 'kr 1 284', '#ffb020', '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>'],
+    ['Mobile', 'Due Tue 9 Dec', 'kr 349', '#3d7bff', '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'],
+    ['Internet', 'Due Thu 11 Dec', 'kr 599', '#a259ff', '<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0"/>'],
+    ['Insurance', 'Due Fri 12 Dec', 'kr 412', '#14b8a6', '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>']
+  ];
+  var N = BILLS.length;
+  /* each card has a depth d (0 = front) that springs toward a target td; everything else is read from d */
+  var cards = BILLS.map(function (b, i) {
+    var el = document.createElement('div'); el.className = 'ddc-card';
+    el.innerHTML = '<div class="ddc-row"><span class="ddc-ic" style="background:' + b[3] + '"><svg viewBox="0 0 24 24">' + b[4] + '</svg></span>' +
+      '<span class="ddc-tx"><b>' + b[0] + '</b><i>' + b[1] + '</i></span><span class="ddc-amt">' + b[2] + '</span></div>' +
+      '<div class="ddc-auto"><span>Autopay on</span><em>Pay now</em></div>';
+    pile.appendChild(el);
+    return { el: el, row: $('.ddc-row', el), auto: $('.ddc-auto', el), d: i, v: 0, td: i, name: b[0] };
+  });
+  var K = Math.pow(2 * Math.PI / (RM ? .2 : .62), 2), C = 4 * Math.PI * .9 / (RM ? .2 : .62); // response .62 s, damping .9: calm, no bounce
+  var DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true, cycT = 0;
+  /* the stacked layout at depth d. Below 0 the card leaves toward the viewer: it grows, drops and fades */
+  function at(d) {
+    if (d < 0) return { y: 168 - 46 * d, s: 1 - .05 * d, o: Math.max(0, 1 + d) };
+    return { y: 168 - 19 * d, s: 1 - .06 * d, o: d > 2 ? Math.max(0, 3 - d) : 1 };
+  }
+  function advance() { cards.forEach(function (c) { c.td -= 1; if (RM && c.td < 0) c.td = N - 1; if (RM) c.d = c.td; }); }
+  function step(dt) {
+    cycT += dt; if (cycT > 2) { cycT = 0; advance(); }
+    cards.forEach(function (c) {
+      c.v += (-K * (c.d - c.td) - C * c.v) * dt; c.d += c.v * dt;
+      if (c.td < 0 && c.d < -.97) { c.d = N; c.v = 0; c.td = N - 1; } // gone past the viewer: placed unseen at the very back
+    });
+  }
+  function render() {
+    cards.forEach(function (c) {
+      var a = at(c.d), lit = 1 - Math.min(1, Math.max(0, c.d)) * .28;
+      c.el.style.transform = 'translate(0,' + (a.y - 96).toFixed(2) + 'px) scale(' + a.s.toFixed(4) + ')';
+      c.el.style.opacity = a.o.toFixed(3);
+      c.el.style.filter = lit < .999 ? 'brightness(' + lit.toFixed(3) + ')' : '';
+      c.el.style.zIndex = Math.round(100 - c.d * 10); // back to front
+      c.auto.style.opacity = Math.max(0, 1 - Math.abs(c.d) * 1.6).toFixed(3);
+      c.row.style.opacity = Math.max(0, 1 - Math.max(0, c.d) * 1.6).toFixed(3); // cards behind show only their edge
+    });
+  }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    acc += Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render();
+    raf = requestAnimationFrame(frame); // the deck cycles on its own every 2 s while on screen
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  /* a tap sends the front card out at once, and the timer restarts so the next one waits a full beat */
+  function tapNext() { if (cards.some(function (c) { return c.td < 0; })) return; cycT = 0; advance(); kick();
+    var front = cards.filter(function (c) { return c.td === 0; })[0]; if (front) sr.textContent = front.name + ' is next'; }
+  x.on(pile, 'click', tapNext);
+  x.on(pile, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapNext(); } });
+  /* the scene is drawn at 360 x 260 and scaled to fit the tile */
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260, 1.5);
+    stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  fit(); render();
+  n28Vis(st, x, function (on) { vis = on; if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  x.offs.push(function () { vis = false; cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['depth-deck-cycle'] = [
+  '.card { position: absolute; transform-origin: 50% 100%; }',
+  '',
+  'const cards = [...pile.children].map((el, i) => ({ el, d: i, v: 0, to: i })); // d: 0 = the front',
+  'function at(d) {                                     // everything is read from the depth',
+  '  if (d < 0) return { y: 168 - 46 * d, s: 1 - .05 * d, o: Math.max(0, 1 + d) }; // leaving toward you',
+  '  return { y: 168 - 19 * d, s: 1 - .06 * d, o: d > 2 ? Math.max(0, 3 - d) : 1 };',
+  '}',
+  'setInterval(() => cards.forEach(c => c.to -= 1), 2000);',
+  'pile.onclick = () => cards.forEach(c => c.to -= 1);',
+  '',
+  'function frame(dt) {',
+  '  for (const c of cards) {',
+  '    c.v += (-k * (c.d - c.to) - damp * c.v) * dt; c.d += c.v * dt; // response .62 s, damping .9',
+  '    if (c.to < 0 && c.d < -.97) { c.d = cards.length; c.v = 0; c.to = cards.length - 1; } // to the back, unseen',
+  '    const a = at(c.d);',
+  '    c.el.style.transform = `translateY(${a.y - 96}px) scale(${a.s})`;',
+  '    c.el.style.opacity = a.o;',
+  '    c.el.style.filter = `brightness(${1 - Math.min(1, Math.max(0, c.d)) * .28})`;',
+  '    c.el.style.zIndex = Math.round(100 - c.d * 10);',
+  '  }',
+  '}'
+].join('\n');
+
+/* ---------- pinch density zoom ---------- */
+demos['pinch-density-zoom'] = function (st, x) {
+  st.innerHTML = '<div class="pdz">' +
+    '<div class="pdz-top">' +
+    '<b>December</b>' +
+    '<div class="pdz-steps" role="radiogroup" aria-label="Row density">' +
+    '<button type="button" role="radio" data-i="0" aria-label="Compact"><i></i></button>' +
+    '<button type="button" role="radio" data-i="1" aria-label="Regular"><i></i></button>' +
+    '<button type="button" role="radio" data-i="2" aria-label="Roomy"><i></i></button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="pdz-vp" tabindex="0" aria-label="Calendar. Pinch, or drag up and down, to change row size. Plus and minus keys work too">' +
+    '<div class="pdz-list"></div>' +
+    '<span class="pdz-f pdz-f1" aria-hidden="true"></span><span class="pdz-f pdz-f2" aria-hidden="true"></span>' +
+    '</div>' +
+    '<div class="pdz-hint">pinch, or drag up and down</div>' +
+    '<div class="pdz-sr" aria-live="polite"></div>' +
+    '</div>';
+  var root = st.firstChild, T = iosLater();
+  function q(s) { return root.querySelector(s); }
+  var vp = q('.pdz-vp'), list = q('.pdz-list'), f1 = q('.pdz-f1'), f2 = q('.pdz-f2'), sr = q('.pdz-sr');
+  x.dragArea(vp);   // touch-action:none: a swipe over the rows scrolls the page until the tile is tapped
+  var stepBtns = [].slice.call(root.querySelectorAll('.pdz-steps button'));
+
+  // December 2026 starts on a Tuesday
+  var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var EV = {
+    1: [['Design review', '10:00 · Studio', '#5b8cff']], 2: [['Dentist', '08:30 · Torggata 4', '#ff6b4a']],
+    4: [['Climbing', '18:00 · Klatreverket', '#30d158'], ['Dinner, Ana', '20:30', '#ffcf4d']], 5: [['Market run', '11:00', '#ffcf4d']],
+    6: [['Brunch', '12:00 · Bakehouse', '#ff6fb1']], 8: [['Sprint planning', '09:30 · Room 2', '#5b8cff']],
+    10: [['Haircut', '17:15', '#9a7bff']], 11: [['Concert', '20:00 · Rockefeller', '#ff6b4a'], ['Train home', '23:40', '#30d158']],
+    12: [['Christmas lunch', '13:00 · Office', '#ff6b4a']], 15: [['1:1 with Jo', '14:00', '#5b8cff']], 17: [['Flu shot', '16:00 · Clinic', '#30d158']],
+    18: [['Flight to Bergen', '07:05 · OSL', '#9a7bff']], 19: [['Fjord hike', '10:00', '#30d158']], 23: [['Pack gifts', '19:00', '#ff6fb1']],
+    24: [['Christmas Eve', 'All day · Mum', '#ff6b4a']], 25: [['Christmas Day', 'All day', '#ff6b4a']], 29: [['Gym', '07:00', '#30d158']], 31: [['New Year party', '21:00 · Rooftop', '#ffcf4d']]
+  };
+  var N = 31, TODAY = 6, html = '';
+  for (var d = 1; d <= N; d++) {
+    var wd = (d) % 7, e = EV[d] || [], we = wd === 5 || wd === 6;   // index 0 = Mon; Dec 1 is a Tue
+    html += '<div class="pdz-row' + (we ? ' we' : '') + (d === TODAY ? ' today' : '') + '"><div class="pdz-d"><span class="pdz-n">' + d + '</span><span class="pdz-w">' + WD[wd] + '</span></div><div class="pdz-bd">' +
+      '<div class="pdz-dots">' + e.map(function (x) { return '<i style="background:' + x[2] + '"></i>'; }).join('') + '</div>' +
+      '<div class="pdz-ev">' + (e.length ? '<span class="pdz-t" style="--c:' + e[0][2] + '">' + e[0][0] + (e.length > 1 ? ' <span style="color:#8b8b93;font-weight:400">+' + (e.length - 1) + '</span>' : '') + '</span><span class="pdz-x">' + e[0][1] + '</span>' : '<span class="pdz-free">Free</span>') + '</div></div></div>';
+  }
+  list.innerHTML = html;
+
+  // Apple-style springs (response s, damping ratio), mass 1
+  function Sp(resp, zeta, x) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: x, v: 0, t: x }; }
+  function sstep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function sm(v) { v = cl(v, 0, 1); return v * v * (3 - 2 * v); }
+
+  var STEPS = [24, 38, 58], LO = STEPS[0], HI = STEPS[2];
+  var h = Sp(.38, .8, 38);          // row height: settles onto a step with a slight overshoot
+  var off = -(TODAY - 2) * 38;      // list offset, kept so the row under the fingers stays put
+  var fy = 60, VH = 1, drag = null, step = 1;
+
+  function band(x, d) { return (1 - 1 / (x * .55 / d + 1)) * d; }   // Apple's rubber band, d = how far it may stretch at most
+  function shown(raw) { return raw > HI ? HI + band(raw - HI, 22) : raw < LO ? LO - band(LO - raw, 10) : raw; }
+
+  function setH(nh) {                // change the height, keep the row under the focal point fixed
+    var u = (fy - off) / h.x;
+    h.x = nh; off = fy - u * nh;
+  }
+  function clampOff() { var min = Math.min(0, VH - N * h.x); off = cl(off, min, 0); }
+  function render() {
+    var x = h.x;
+    root.style.setProperty('--h', x.toFixed(3));
+    root.style.setProperty('--a', sm((x - 26) / 10).toFixed(3));   // titles fade in as rows grow past compact
+    root.style.setProperty('--b', sm((x - 42) / 13).toFixed(3));   // details and weekdays need the roomy size
+    clampOff();
+    list.style.transform = 'translate3d(0,' + off.toFixed(2) + 'px,0)';
+  }
+  function mark(i) {
+    step = i;
+    stepBtns.forEach(function (b, j) { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+  }
+
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function tick(dt) {
+    if (drag) return;
+    var before = h.x;
+    sstep(h, dt);
+    var u = (fy - off) / before; off = fy - u * h.x;   // the spring also zooms around the focal point
+  }
+  function frame(t) {
+    raf = 0;
+    if (!vis) { last = 0; return; }
+    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
+    acc += dd;
+    while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (drag || !still(h, .01)) raf = requestAnimationFrame(frame);
+    else { h.x = h.t; h.v = 0; render(); last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function settle(vel) {   // pick the step from where the height is heading, not only where it is
+    var proj = h.x + vel * .18, best = 0;
+    for (var i = 1; i < STEPS.length; i++) if (Math.abs(Math.log(proj / STEPS[i])) < Math.abs(Math.log(proj / STEPS[best]))) best = i;
+    h.t = STEPS[best]; h.v = vel; mark(best);
+    sr.textContent = ['Compact', 'Regular', 'Roomy'][best] + ' rows';
+    kick();
+  }
+  function goStep(i) { fy = VH / 2; h.t = STEPS[i]; mark(i); sr.textContent = ['Compact', 'Regular', 'Roomy'][i] + ' rows'; kick(); }
+
+  // the gesture: raw height = start height x pinch scale; shown height is rubber-banded past the ends
+  function begin(focal, scaleFn) { VH = vp.clientHeight; fy = focal; drag = { h0: h.x, raw: h.x, smp: [{ t: performance.now(), h: h.x }] }; h.v = 0; kick(); }
+  function update(scale, focal) {
+    if (!drag) return;
+    if (focal != null) { var u = (fy - off) / h.x; fy = focal; off = fy - u * h.x; }
+    drag.raw = drag.h0 * scale;
+    setH(shown(drag.raw));
+    var now = performance.now(), m = drag.smp;
+    m.push({ t: now, h: h.x }); while (m.length > 2 && now - m[0].t > 100) m.shift();
+  }
+  function end(cancel) {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
+    var vel = cancel || performance.now() - z.t > 80 || dt < .012 ? 0 : (z.h - a.h) / dt;
+    drag = null; settle(vel);
+  }
+
+  var ptrs = {}, mode = null, idleUntil = 0;
+  function local(e) { var r = vp.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function pts() { return Object.keys(ptrs).map(function (k) { return ptrs[k]; }); }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) || 1; }
+  x.on(vp, 'pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.pointerType === 'touch' && !x.engaged()) return; // a finger pinches only after a tap on the tile; before that a swipe scrolls the page
+    stopAuto(); idleUntil = Date.now() + 5000;
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    ptrs[e.pointerId] = local(e);
+    var p = pts();
+    if (p.length === 2) {           // two fingers: a real pinch, around the midpoint
+      if (drag) end(true);
+      mode = { k: 'pinch', d0: dist(p[0], p[1]) };
+      begin((p[0].y + p[1].y) / 2);
+    } else if (p.length === 1) {    // one pointer: dragging down spreads the rows, up packs them
+      mode = { k: 'drag', y0: p[0].y };
+      begin(p[0].y);
+    }
+  });
+  x.on(vp, 'pointermove', function (e) {
+    if (!ptrs[e.pointerId] || !mode) return;
+    ptrs[e.pointerId] = local(e);
+    var p = pts();
+    if (mode.k === 'pinch' && p.length >= 2) update(dist(p[0], p[1]) / mode.d0, (p[0].y + p[1].y) / 2);
+    else if (mode.k === 'drag') update(Math.exp((p[0].y - mode.y0) / 110));
+  });
+  function lift(e) {
+    if (!ptrs[e.pointerId]) return;
+    delete ptrs[e.pointerId];
+    var left = pts().length;
+    if (mode && (mode.k === 'drag' || left < 2)) { end(e.type === 'pointercancel'); mode = null; }
+    if (left === 0) { idleUntil = Date.now() + 5000; later(); }
+  }
+  x.on(vp, 'pointerup', lift);
+  x.on(vp, 'pointercancel', lift);
+  x.on(vp, 'lostpointercapture', lift);
+  x.on(vp, 'keydown', function (e) {
+    var k = e.key, i = step;
+    if (k === '+' || k === '=' || k === 'ArrowUp') i = Math.min(2, step + 1);
+    else if (k === '-' || k === '_' || k === 'ArrowDown') i = Math.max(0, step - 1);
+    else return;
+    e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; later(); goStep(i);
+  });
+  stepBtns.forEach(function (b, i) {
+    x.on(b, 'click', function () { stopAuto(); idleUntil = Date.now() + 5000; later(); goStep(i); });
+    x.on(b, 'keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? Math.min(2, i + 1) : e.key === 'ArrowLeft' ? Math.max(0, i - 1) : -1;
+      if (j < 0) return; e.preventDefault(); stopAuto(); idleUntil = Date.now() + 5000; later(); goStep(j); stepBtns[j].focus({ preventScroll: true });
+    });
+  });
+
+  // auto-demo: two ghost fingers pinch the rows tighter, then spread them wide, then back to regular
+  var auto = null, autoT = 0, seq = [0, 2, 1], si = 0;
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function later() { T.clear(autoT); autoT = T.set(runAuto, 5200); }
+  function runAuto() {
+    autoT = 0;
+    if (!vis || RM) return;
+    var left = idleUntil - Date.now();
+    if (left > 0 || drag || !still(h, .01)) { autoT = T.set(runAuto, Math.max(400, left)); return; }
+    var target = STEPS[seq[si++ % seq.length]];
+    if (Math.abs(target - h.x) < 1) target = STEPS[seq[si++ % seq.length]];
+    VH = vp.clientHeight;
+    var cy = VH * .46, scale = target / h.x, gap0 = scale > 1 ? 26 : 70, gap1 = gap0 * scale * (scale > 1 ? 1.08 : .96);   // a touch past the step, so the spring has something to do
+    auto = {};
+    f1.style.top = (cy - gap0 / 2) + 'px'; f2.style.top = (cy + gap0 / 2) + 'px';
+    f1.style.left = f2.style.left = '58%';
+    f1.classList.add('on'); f2.classList.add('on');
+    auto.t = T.set(function () {
+      if (!auto) return;
+      begin(cy); drag.auto = true;
+      var t0 = performance.now(), dur = 820;
+      (function go() {
+        if (!auto) return;
+        var p = Math.min(1, (performance.now() - t0) / dur), g = gap0 + (gap1 - gap0) * ease(p);
+        f1.style.top = (cy - g / 2) + 'px'; f2.style.top = (cy + g / 2) + 'px';
+        update(g / gap0);
+        if (p < 1) auto.raf = requestAnimationFrame(go);
+        else auto.t = T.set(function () {
+          if (!auto) return;
+          f1.classList.remove('on'); f2.classList.remove('on'); end(); auto = null; autoT = T.set(runAuto, 2600);
+        }, 140);
+      })();
+    }, 260);
+  }
+  function stopAuto() {
+    if (auto) { cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null; }
+    if (drag && drag.auto) end();
+    f1.classList.remove('on'); f2.classList.remove('on');
+    T.clear(autoT); autoT = 0;
+  }
+
+  mark(1); VH = vp.clientHeight; render();
+  n28Vis(st, x, function (on) {
+    vis = on;
+    if (vis) { kick(); if (!autoT && !auto) autoT = T.set(runAuto, 1000); }
+    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['pinch-density-zoom'] = [
+  '.list { --h: 38; }',
+  '.row { height: calc(var(--h) * 1px); }',
+  '.row .title { opacity: var(--a); }      /* fades in as rows grow */',
+  '.row .detail { opacity: var(--b); }     /* only at the roomy size */',
+  '',
+  'const STEPS = [24, 38, 58], band = (x, d) => (1 - 1 / (x * .55 / d + 1)) * d;',
+  'const shown = raw => raw > 58 ? 58 + band(raw - 58, 22) : raw < 24 ? 24 - band(24 - raw, 10) : raw;',
+  '',
+  'function setH(h, focalY) {                           // keep the row under the fingers in place',
+  '  const row = (focalY - offset) / height;',
+  '  height = h; offset = focalY - row * h;',
+  '  list.style.setProperty("--h", h);',
+  '  list.style.transform = `translateY(${offset}px)`;',
+  '}',
+  '// two fingers: h = h0 * (distance / startDistance); one pointer: h = h0 * Math.exp(dy / 110)',
+  'function onMove() { setH(shown(h0 * scale), focalY); }',
+  'function onRelease(velocity) {                       // snap to the step it is heading for',
+  '  const proj = height + velocity * .18;',
+  '  const best = STEPS.reduce((a, b) => Math.abs(Math.log(proj / b)) < Math.abs(Math.log(proj / a)) ? b : a);',
+  '  springTo(best);                                   // response .38 s, damping .8',
   '}'
 ].join('\n');
