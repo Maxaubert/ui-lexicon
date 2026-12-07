@@ -33811,16 +33811,16 @@ demos['symbol-bounce'] = function (st0, ctx) {
 };
 CODE['symbol-bounce'] = [
   '// measured on WWDC23 session 10258 (29.97 fps): width per frame of .bounce.up',
-  'const F = 1000 / 29.97;',
+  'const F = 1000 / 29.97, D = 19.5 * F;              // the last sample lands at about 650 ms',
   'const UP = [1, 1.02, 1.05, 1.11, 1.17, 1.23, 1.25, 1.24, 1.2, 1.12, 1.05, .97, .93, .92, .92, .93, .94, .96, .97, .99, 1];',
   'const h = w => w >= 1 ? 1 + (w - 1) * .79 : 1 + (w - 1) * .875;   // height moves less than width',
   'const keys = (lift = 0) => UP.map((w, i) => ({',
-  '  offset: i ? (i - .5) * F / 650 : 0, easing: "linear",',
+  '  offset: i ? (i - .5) * F / D : 0, easing: "linear",   // onset half a frame before the first change',
   '  transform: `translateY(${-Math.max(0, (w - 1) / .25) * lift}px) scale(${w}, ${h(w)})`,',
   '}));',
   'function bounce(symbol) {                         // discrete: once per trigger, the symbol never changes',
-  '  base.animate(keys(), { duration: 650 });',
-  '  top?.animate(keys(3.2), { duration: 650, delay: 100 });   // by layer: 100 ms late, lifts a bit more',
+  '  base.animate(keys(), { duration: D });',
+  '  top?.animate(keys(3.2), { duration: D, delay: 100 });   // by layer: 100 ms late, lifts a bit more',
   '}',
   '// SwiftUI: Image(systemName: "heart.fill").symbolEffect(.bounce.up, value: count)'
 ].join('\n');
