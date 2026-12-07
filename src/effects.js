@@ -104,10 +104,7 @@ var E = [
   ['buttons', 'Swipe to confirm', 'slide to unlock, slide to pay, swipe button', 'A handle must be dragged across a track to complete an action and springs back if you let go early.', 'new'],
   ['lists', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
   ['feedback', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
-  ['buttons', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon scales up once in place and settles with one small undershoot to confirm a tap.', 'new'],
-  ['buttons', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
   ['buttons', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
-  ['buttons', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
   ['nav', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
   ['inputs', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
   ['cards', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
@@ -177,7 +174,6 @@ var E = [
   ['heroes', 'Falling sand', 'sand hourglass, cellular automaton sand, powder toy', 'Grains pour through the neck of an hourglass and pile up in slopes. You can pour more, and the glass flips itself when the top runs empty.', 'new'],
   ['heroes', 'Reaction-diffusion', 'Turing patterns, Gray-Scott, coral growth', 'Coral-like spots and stripes grow, branch and fill the surface from two simulated chemicals, and paths you cut through them grow back.', 'new'],
   ['page', 'Clip-path polygon reveal', 'polygon wipe, iris, easeReverse menu', 'An element is uncovered by a clip-path polygon that grows out from the centre. Closing uses a different, faster curve and can be interrupted, so open and close are not mirror images.', 'new'],
-  ['feedback', 'Dynamic Island morph', 'pill-to-expanded island, live activity pill', 'A black pill grows and shrinks to show a status or an alert, animating its width and corner radius between compact and expanded states.', 'new'],
   ['lists', 'Marquee', 'ticker, logo cloud, infinite scroll strip', 'A row of logos or words slides past in an endless loop with faded edges, and eases to a stop when you hover it.', 'keep'],
   ['heroes', 'Animated beam', 'connection beam, flow line, data flow lines', 'Glowing pulses travel along curved lines that link icons, to show data flowing from apps through a hub to the user.', 'new'],
   ['page', 'Theme toggle reveal', 'circular dark-mode reveal, animated theme toggler', 'Clicking the sun or moon makes the new theme grow outward as a circle from the button.', 'new'],
@@ -206,9 +202,7 @@ var E = [
   ['pointer', 'Slingshot drag', 'pull-to-launch, elastic release, catapult drag', 'You pull a ball back against an elastic band, and when you let go it shoots forward, bounces off the walls and settles.', 'new'],
   ['media', 'Finger smudge', 'smudge, finger smear, wet paint drag', 'Dragging a finger drags and smears the paint under it, like wet paint. A flick keeps smearing as the finger slides off, and the paint settles back after a while.', 'new'],
   ['inputs', 'Pull-cord switch', 'pull-chain toggle, lamp cord, pull to toggle', 'A small cord with a bead hangs from a lamp. Pulling it down past a click point flips a state, here the theme, and the cord recoils with a bounce.', 'new'],
-  ['cards', 'Notification stack expand', 'grouped notifications, collapsing pile, stacked notifications', 'Grouped notifications sit as an offset pile, fan out into a full list when tapped, and fold back into the pile again.', 'new'],
   ['menus', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A window squeezes into a funnel and is sucked into a small slot in the dock, then pours back out of it when you open it again.', 'new'],
-  ['feedback', 'Siri edge glow', 'Apple Intelligence glow, screen-edge light, assistant glow', 'A soft multicolour light flows around the whole edge of the screen to show an assistant is listening. It enters from the side, swells with the voice, and the screen gives a small squeeze as it wakes.', 'new'],
   ['cards', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new'],
   ['buttons', 'Hold-to-speak blur', 'push-to-talk button, hold to record, voice input orb', 'Holding a mic button blurs the screen behind it while your words appear one by one above it. Letting go turns the mic into a small status pill, and letting go too soon only shows a hint.', 'new'],
   ['page', 'Light-beam press-hold', 'projector theme preview, hold to switch theme, beam reveal', 'Holding a lamp button throws a cone of light across the page that shows it in the other theme. After about a second the light floods the page and the theme switches; letting go early pulls the beam back.', 'new'],
@@ -270,7 +264,14 @@ var E = [
   ['apple', 'Interruptible spring hand-off', 'continuous velocity, retargeting spring, default spring', 'A knob you can tap, drag and throw. It always carries its current velocity into the next spring, so tapping again mid-move redirects it smoothly with no jerk.', 'new'],
   ['apple', 'Momentum-projected corner throw', 'FaceTime PiP snap, velocity projection', 'Flick a small floating tile and it lands in the corner your flick was heading for, not the corner nearest to where you let go. Differs from Inertia flick by the projection-to-endpoint decision.', 'new'],
   ['apple', 'Pause-to-reveal app switcher', 'home swipe-up, acceleration-based pause detection', 'Slide up from the bottom edge and pause about half-way: the app-switcher cards appear at once. Keep going and you go home; slide sideways and you switch apps. All one redirectable gesture.', 'new'],
-  ['apple', 'Tapback reaction picker', 'Messages Tapback bar, emoji reaction bar, long-press reactions', 'Touch and hold, or double-tap, a message: the chat dims and blurs and a frosted bar of reactions grows in above it, with the message menu below. The bar stays when you lift. Tap a reaction to add it; tap your badge to change or remove it.', 'new']
+  ['apple', 'Tapback reaction picker', 'Messages Tapback bar, emoji reaction bar, long-press reactions', 'Touch and hold, or double-tap, a message: the chat dims and blurs and a frosted bar of reactions grows in above it, with the message menu below. The bar stays when you lift. Tap a reaction to add it; tap your badge to change or remove it.', 'new'],
+  ['apple', 'Notification stack expand', 'grouped notifications, collapsing pile, stacked notifications', 'Notifications from one app pile up at the bottom of the lock screen, with at most two plates peeking out behind the top one. Tap the pile and it fans out into a list; only Show Less folds it back. The X clears the group in two taps, and a swipe left on the pile shows Clear All.', 'new'],
+  ['apple', 'Control Center open', 'blur-dim and module pop, iOS Control Center', 'Swipe down from the top-right corner: the screen blurs and dims while the glass controls fade in where they sit, all on one curve that follows the finger. Hold a module and it presses in, then the same glass grows open in place. Swipe up or down to change page; tap empty space or swipe up from the bottom edge to close.', 'new'],
+  ['apple', 'Siri edge glow', 'Apple Intelligence glow, screen-edge light, assistant glow', 'When Siri starts listening, a soft multicolour light rises from the bottom edge, wraps the whole edge of the screen and drifts slowly in colour while the screen dims a little. When Siri stops, it fades out.', 'new'],
+  ['apple', 'Dynamic Island morph', 'pill-to-expanded island, Live Activity pill', 'The black pill around the camera grows to hold a Live Activity: compact with content on both sides, or a small circle split off when two run. Touch and hold expands it in about 0.35 s with no overshoot, while a tap only opens the app. An alert expands it by itself, then it folds back.', 'new'],
+  ['apple', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon swells and springs back once in place when something happens, without changing what it shows. It starts slowly, peaks at about 1.25 times its width, dips once below its size and rests at about 0.65 s. A symbol with layers bounces by layer: the upper layer follows a little later.', 'new'],
+  ['apple', 'Symbol wiggle', 'SF Symbols wiggle, icon wobble, attention nudge', 'An icon swings four times, each swing smaller, once, to draw the eye. It rotates about its centre, or moves back and forth along its own direction, like an arrow along the arrow. It takes about 0.87 s and ends where it started.', 'new'],
+  ['apple', 'Variable color fill', 'SF Symbols variable color, sequential layer highlight, signal bars', 'The layers of one icon, like the Wi-Fi arcs or speaker waves, light up in turn to show activity: one at a time (iterative), or building up and then clearing together (cumulative). With a value, such as the volume, each layer lights once the value passes its share.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -412,10 +413,7 @@ var META = {
   'text-roll': { c: 2, r: 2, bg: 'ink', hint: 'hover or tab to a link', act: 'Hover' },
   'swipe-to-confirm': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle all the way', act: 'Drag' },
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
-  'symbol-bounce': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: it fills and bounces once in place, tap again to undo', act: 'Click' },
-  'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: Mail rocks and counts up, the arrow nudges forward, the phone rocks', act: 'Click' },
   'boop': { c: 2, r: 2, bg: 'ink', hint: 'hover an icon and keep the pointer on it: it nudges, then settles back by itself (on a phone, tap it)', act: 'Hover' },
-  'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again, switch Iterative and Cumulative, drag the volume', act: 'Click or drag', hc: 'bl' },
   'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
   'passcode-dot-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap the keypad or type digits: each one fills a dot; 2580 unlocks, any other code shakes the row and clears it', act: 'Click or type' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
@@ -451,7 +449,6 @@ var META = {
   'glitch-text': { c: 2, r: 2, bg: 'ink', hint: 'it glitches every few seconds by itself; hover or tap it for a full glitch', act: 'Hover or click' },
   'neon-text-glow': { c: 2, r: 2, bg: 'ink', hint: 'click the sign to switch the tube off and on: it stutters as it lights', act: 'Click' },
   'crt-scanlines': { c: 2, r: 2, bg: 'ink', hint: 'the screen types by itself; click it to change the phosphor colour', act: 'Click', hc: 'bl' },
-  'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'plays by itself: the pill grows for music and a timer; click it to expand or collapse', act: 'Click' },
   'swipeable-card-stack': { c: 2, r: 2, bg: 'ink', hint: 'drag the top card left or right and let go, or use the buttons; it plays by itself when idle', act: 'Drag' },
   'retro-grid': { c: 3, r: 2, bg: 'ink', hint: 'the floor runs by itself; move the pointer sideways to steer toward the sun', act: 'Move' },
   'cloud-shader': { c: 3, r: 2, bg: 'ink', hint: 'the clouds drift by themselves; pick day, dusk or night, and tap Wind for a faster or slower sky', act: 'Click' },
@@ -463,9 +460,7 @@ var META = {
   'slingshot-drag': { c: 2, r: 2, bg: 'ink', hint: 'pull the ball back and let go: it flies, banks off the walls and scores on the target; it fires by itself when idle', act: 'Drag' },
   'finger-smudge': { c: 2, r: 2, bg: 'ink', hint: 'drag across the paint to smear it, or flick; it settles back by itself, double-click resets (on a phone, drag sideways)', act: 'Drag' },
   'pull-cord-switch': { c: 2, r: 2, bg: 'ink', hint: 'pull the bead down past the click and let go: the theme flips and the cord recoils', act: 'Drag' },
-  'notification-stack-expand': { c: 2, r: 2, bg: 'ink', hint: 'tap the stack to fan it out into a list, then Show less to fold it back or X to clear it', act: 'Click' },
   'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to send it into the dock, then click its slot in the dock to pour it back out', act: 'Click', hc: 'bl' },
-  'siri-edge-glow': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen to wake the assistant: the light runs in around the edge and swells with the voice; tap again to stop', act: 'Click', hc: 'tc' },
   'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' },
   'hold-to-speak-blur': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the mic: the screen blurs and the words come in; let go to send, or too soon to see a hint', act: 'Hold', hc: 'tr' },
   'light-beam-press-hold': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the lamp: its beam previews the other theme, and after about a second it floods the page; let go early to cancel', act: 'Hold', hc: 'tr' },
@@ -527,7 +522,14 @@ var META = {
   'interruptible-spring-hand-off': { c: 2, r: 2, bg: 'ink', hint: 'tap a track to send the knobs there, tap again while they move, or drag and throw: the velocity trace stays smooth at every hand-off. Arrow keys move them', act: 'Click or drag', hc: 'tl' },
   'momentum-projected-corner-throw': { c: 2, r: 2, bg: 'ink', hint: 'flick the small video tile: it lands in the corner the flick was heading for, not the one nearest where you let go. Arrow keys move it', act: 'Drag', hc: 'tl' },
   'pause-to-reveal-app-switcher': { c: 2, r: 2, bg: 'ink', hint: 'drag up from the bar at the bottom of the phone: pause half-way and the app cards appear, keep going for home, or slide sideways to switch apps. S, H and the left arrow do it too', act: 'Drag', hc: 'bl' },
-  'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold, or double-tap, the gray message: the bar opens and stays when you lift; tap a reaction. Tap your badge to change or remove it. Enter opens it too', act: 'Hold', hc: 'tl' }
+  'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold, or double-tap, the gray message: the bar opens and stays when you lift; tap a reaction. Tap your badge to change or remove it. Enter opens it too', act: 'Hold', hc: 'tl' },
+  'notification-stack-expand': { c: 2, r: 2, bg: 'ink', hint: 'tap the pile to fan it out; tap a message to open it, Show Less to fold the group, X and then Clear to clear it; swipe the folded pile left for Clear All', act: 'Click', hc: 'tl' },
+  'control-center-open': { c: 2, r: 2, bg: 'ink', hint: 'drag down from the top-right corner of the phone, or press Enter; tap a control, hold the media or Focus module to open it, swipe up or down to change page, tap empty space to close', act: 'Drag', hc: 'bl' },
+  'siri-edge-glow': { c: 2, r: 2, bg: 'ink', hint: 'tap the phone screen to start Siri: the light rises from the bottom edge and wraps the screen; tap again to stop', act: 'Click', hc: 'bl' },
+  'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the island to expand it, a tap only opens the app; tap outside or swipe up to fold it. Enter expands, Escape folds', act: 'Hold', hc: 'bl' },
+  'symbol-bounce': { c: 2, r: 2, bg: 'ink', hint: 'tap a symbol: it bounces once in place, and Done bounces by layer. Switch .up and .down, or turn on repeat(2)', act: 'Click', hc: 'tl' },
+  'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap a symbol: one wiggle, as for a value change. The alarm rotates, the arrow moves along itself, the plane flies at 315 degrees; pick a direction to force one', act: 'Click', hc: 'tl' },
+  'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again; switch Iterative and Cumulative, Reversing, Dim and Hide; drag the volume', act: 'Click or drag', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -573,9 +575,6 @@ var SUB = {
   'fly-to-cart-arc': 'Confirm and change state',
   /* Buttons and actions: Animated icons */
   'morphing-icon': 'Animated icons',
-  'symbol-bounce': 'Animated icons',
-  'symbol-wiggle': 'Animated icons',
-  'variable-color-fill': 'Animated icons',
   'bookmark-ribbon-fill': 'Animated icons',
   'trash-lid-delete': 'Animated icons',
   'lock-shackle-unlock': 'Animated icons',
@@ -653,7 +652,6 @@ var SUB = {
   'swipeable-card-stack': 'Card stacks',
   'wrong-way-swipe-hint': 'Card stacks',
   'scroll-stack': 'Card stacks',
-  'notification-stack-expand': 'Card stacks',
   /* Cards and panels: Surfaces and materials */
   'glassmorphism': 'Surfaces and materials',
   'neumorphism': 'Surfaces and materials',
@@ -708,8 +706,6 @@ var SUB = {
   'badge': 'Badges and alerts',
   'ping-notification-dot': 'Badges and alerts',
   'toast': 'Badges and alerts',
-  'dynamic-island-morph': 'Badges and alerts',
-  'siri-edge-glow': 'Badges and alerts',
   /* Feedback and status: Success and celebration */
   'animated-checkmark': 'Success and celebration',
   'like-heart-burst': 'Success and celebration',
@@ -834,7 +830,14 @@ var SUB = {
   'interruptible-spring-hand-off': 'Gestures and scrolling',
   'momentum-projected-corner-throw': 'Gestures and scrolling',
   'pause-to-reveal-app-switcher': 'Gestures and scrolling',
-  'tapback-reaction-picker': 'System surfaces'
+  'tapback-reaction-picker': 'System surfaces',
+  'notification-stack-expand': 'System surfaces',
+  'control-center-open': 'System surfaces',
+  'siri-edge-glow': 'System surfaces',
+  'dynamic-island-morph': 'System surfaces',
+  'symbol-bounce': 'SF Symbols',
+  'symbol-wiggle': 'SF Symbols',
+  'variable-color-fill': 'SF Symbols'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -10589,83 +10592,6 @@ CODE['crt-scanlines'] = [
   '@media (prefers-reduced-motion: reduce) { .text { animation: none; } }'
 ].join('\n');
 
-demos['dynamic-island-morph'] = function (st, x) {
-  st.innerHTML = '<div class="dyi" data-state="idle"><div class="dyi-wall" aria-hidden="true">' +
-    '<div class="dyi-sb"><span class="dyi-ic"><i></i><i></i><i></i><b></b></span></div>' +
-    '<div class="dyi-clock">9:41</div><div class="dyi-date">Saturday 5 December</div></div>' +
-    '<button class="dyi-is" type="button" aria-label="Dynamic Island. Click to expand or collapse">' +
-    '<span class="dyi-c dyi-music"><span class="dyi-art"></span><span class="dyi-eq"><i></i><i></i><i></i><i></i></span></span>' +
-    '<span class="dyi-c dyi-timer"><span class="dyi-tmi"></span><span class="dyi-tmt">12:04</span></span>' +
-    '<span class="dyi-c dyi-full"><span class="dyi-row"><span class="dyi-art big"></span><span class="dyi-meta"><b>Midnight City</b><small>M83</small></span>' +
-    '<span class="dyi-eq lg"><i></i><i></i><i></i><i></i></span></span><span class="dyi-bar"><span class="dyi-fill"></span></span>' +
-    '<span class="dyi-ctl"><i class="prev"></i><i class="pause"></i><i class="next"></i></span></span></button>' +
-    '<div class="dyi-cap"><span class="dyi-st">idle</span></div></div>';
-  var root = $('.dyi', st), island = $('.dyi-is', st), stEl = $('.dyi-st', st), tmT = $('.dyi-tmt', st), tmIc = $('.dyi-tmi', st), fill = $('.dyi-fill', st);
-  var NAMES = { idle: 'idle', music: 'compact', timer: 'compact', full: 'expanded' };
-  // the tour: idle, compact music, expanded, back to compact, idle, compact timer
-  var TOUR = [['idle', 1400], ['music', 1800], ['full', 2600], ['music', 1300], ['idle', 1200], ['timer', 2200]];
-  var k = 0, tourT = 0, tickT = 0, vis = true, userUntil = 0, compact = 'music', secs = 724, prog = 38;
-  function set(s) {
-    root.setAttribute('data-state', s);
-    stEl.textContent = NAMES[s];
-    if (s === 'music' || s === 'timer') compact = s;
-  }
-  function tour() {
-    clearTimeout(tourT); tourT = 0;
-    if (!vis || RM) return;
-    var wait = userUntil - Date.now();
-    if (wait > 0) { tourT = setTimeout(tour, wait); return; }
-    var s = TOUR[k % TOUR.length]; k++;
-    set(s[0]);
-    tourT = setTimeout(tour, s[1]);
-  }
-  function tick() {   // the timer counts down and the song plays on, once a second
-    clearTimeout(tickT); tickT = 0;
-    if (!vis) return;
-    secs = secs > 0 ? secs - 1 : 900;
-    tmT.textContent = Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2);
-    tmIc.style.setProperty('--p', Math.round(secs / 900 * 100) + '%');
-    prog = prog >= 100 ? 0 : prog + .6;
-    fill.style.width = prog + '%';
-    tickT = setTimeout(tick, 1000);
-  }
-  x.on(island, 'click', function () {
-    var s = root.getAttribute('data-state');
-    set(s === 'full' ? compact : s === 'idle' ? compact : 'full');
-    userUntil = Date.now() + 6000; k = 0;   // you drive for a while, then the tour goes on
-    if (!RM) tour();
-  });
-  x.offs.push(function () { clearTimeout(tourT); clearTimeout(tickT); });
-  n28Pause(st, x, root);
-  n28Vis(st, x, function (v) {
-    vis = v;
-    if (v) { tour(); tick(); } else { clearTimeout(tourT); clearTimeout(tickT); tourT = tickT = 0; }
-  });
-};
-CODE['dynamic-island-morph'] = [
-  '<button class="island" data-state="idle">',
-  '  <span class="c compact"><!-- album art, equaliser --></span>',
-  '  <span class="c full"><!-- title, progress, controls --></span>',
-  '</button>',
-  '',
-  '/* an overshooting curve gives the springy settle */',
-  '.island { --spring: cubic-bezier(.3, 1.45, .45, 1); position: absolute; left: 50%; top: 9px;',
-  '  translate: -50% 0; width: 92px; height: 26px; border-radius: 13px; background: #000; overflow: hidden;',
-  '  transition: width .6s var(--spring), height .6s var(--spring), border-radius .6s var(--spring); }',
-  '.island[data-state="compact"] { width: 140px; height: 30px; border-radius: 15px; }',
-  '.island[data-state="full"] { width: 310px; height: 132px; border-radius: 36px; }',
-  '/* content leaves fast and blurred, then the new content fades in after the shape has grown */',
-  '.c { position: absolute; inset: 0; opacity: 0; filter: blur(6px); scale: .92;',
-  '  transition: opacity .22s, filter .22s, scale .3s; }',
-  '.island[data-state="compact"] .compact, .island[data-state="full"] .full { opacity: 1; filter: none; scale: 1;',
-  '  transition: opacity .3s .16s, filter .3s .16s, scale .5s .12s var(--spring); }',
-  '',
-  'island.addEventListener("click", () => {',
-  '  island.dataset.state = island.dataset.state === "full" ? "compact" : "full";',
-  '});'
-].join('\n');
-
-
 demos['swipeable-card-stack'] = function (st, x) {
   var CARDS = [
     ['Lofoten', 'Norway, 2 nights', '#1d3b6e', '#6fb3ff', '#ffd9a0', '#0e2440'],
@@ -11733,282 +11659,6 @@ function iosLater(T) { // timers a demo can clear all at once on destroy: T.set(
     all: function () { ids.forEach(clearTimeout); ids = []; }
   };
 }
-
-/* ---------- SF Symbol effects: bounce, wiggle, variable color ---------- */
-/* SF Symbols bounce: no travel, the glyph swells and springs back in place. A velocity kick into an Apple-style
-   spring (response .3 s, damping ratio .5, mass 1) peaks near 1.25 after about 60 ms, dips once near .96 and rests
-   by about 450 ms. Integrated once at a fixed 1/600 s step and baked into keyframes: the same at any refresh rate. */
-var SB_BOUNCE = (function () {
-  var w = 2 * Math.PI / .3, k = w * w, c = 2 * .5 * w, p = 0, v = 9.6, dt = 1 / 600, out = [], T = .46;
-  for (var i = 0, n = Math.round(T / dt); i <= n; i++) {
-    if (i % 10 === 0) out.push({ offset: i / n, transform: 'scale(' + (1 + p).toFixed(4) + ')' });
-    v += (-k * p - c * v) * dt; p += v * dt;
-  }
-  out[out.length - 1].transform = 'scale(1)';
-  return out;
-})();
-demos['symbol-bounce'] = function (st, x) {
-  var B = [['#ff375f', 'Like', '<path class="sb-shape" d="M16 27.2S4.2 20.3 4.2 11.9A6.6 6.6 0 0 1 16 8a6.6 6.6 0 0 1 11.8 3.9C27.8 20.3 16 27.2 16 27.2z"/>'],
-    ['#ffd60a', 'Favourite', '<path class="sb-shape" d="M16 4.2l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.8l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/>'],
-    ['#0a84ff', 'Save', '<path class="sb-shape" d="M9 4.5h14a1.6 1.6 0 0 1 1.6 1.6v21.1L16 21.6l-8.6 5.6V6.1A1.6 1.6 0 0 1 9 4.5z"/>'],
-    ['#30d158', 'Done', '<circle class="sb-shape" cx="16" cy="16" r="11.6"/><path class="sb-tick" d="M10.8 16.4l3.6 3.6 7-7.4"/>']];
-  st.innerHTML = '<div class="sb"><div class="sb-card">' + B.map(function (b) {
-    return '<button type="button" class="sb-btn" style="--sb-c:' + b[0] + '" aria-pressed="false" aria-label="' + b[1] + '"><svg viewBox="0 0 32 32" aria-hidden="true">' + b[2] + '</svg><span>' + b[1] + '</span></button>';
-  }).join('') + '</div><p class="sb-hint">Tap an icon: it bounces once to confirm.</p></div>';
-  var btns = [].slice.call(st.querySelectorAll('.sb-btn')), T = iosLater(), lastUser = -1e9, i = 0, timer = 0, vis = true;
-  function bounce(b) {
-    var svg = $('svg', b);
-    svg.getAnimations().forEach(function (a) { a.cancel(); });
-    if (RM) { svg.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }); return; }
-    svg.animate(SB_BOUNCE, { duration: 460, easing: 'linear' });
-    // layers follow 30 ms late, as SF Symbols do "by layer": the tick inside Done lands a beat after its ring
-    var tick = $('.sb-tick', svg);
-    if (tick) { tick.getAnimations().forEach(function (a) { a.cancel(); }); tick.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 260, delay: 30, easing: 'cubic-bezier(.3,.7,.4,1)' }); }
-  }
-  function toggle(b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); bounce(b); }
-  btns.forEach(function (b) { x.on(b, 'click', function () { lastUser = performance.now(); toggle(b); }); });
-  /* idle: tap the icons in turn, so each fills and then empties again */
-  function tick() {
-    timer = 0;
-    if (!vis) return;
-    if (performance.now() - lastUser > 4000) { toggle(btns[i % btns.length]); i++; }
-    timer = T.set(tick, i % btns.length === 0 ? 2200 : 900);
-  }
-  n28Vis(st, x, function (on) { vis = on; if (on && !timer) timer = T.set(tick, 700); });
-  x.offs.push(T.all);
-};
-CODE['symbol-bounce'] = [
-  '<button class="sym" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 32 32">...</svg></button>',
-  '',
-  '// bake an Apple-style spring (response .3 s, damping ratio .5) into keyframes once:',
-  '// a velocity kick peaks near scale 1.25, dips once to about .96, rests by 450 ms',
-  'const BOUNCE = (() => {',
-  '  const w = 2 * Math.PI / .3, k = w * w, c = 2 * .5 * w, dt = 1 / 600, n = Math.round(.46 / dt), out = [];',
-  '  let x = 0, v = 9.6;',
-  '  for (let i = 0; i <= n; i++) {',
-  '    if (i % 10 === 0) out.push({ offset: i / n, transform: `scale(${1 + x})` });',
-  '    v += (-k * x - c * v) * dt; x += v * dt;',
-  '  }',
-  '  out.at(-1).transform = "scale(1)";',
-  '  return out;',
-  '})();',
-  '',
-  'btn.addEventListener("click", () => {',
-  '  btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") !== "true");',
-  '  const svg = btn.querySelector("svg");',
-  '  svg.getAnimations().forEach(a => a.cancel()); // a fast re-tap starts over',
-  '  svg.animate(BOUNCE, { duration: 460, easing: "linear" }); // no travel: it swells in place',
-  '});'
-].join('\n');
-
-/* a decaying rock about the centre, played once; an arrow nudges along its direction instead */
-var SW_S = 'cubic-bezier(.37, 0, .63, 1)';
-function swRock(a) {
-  return [
-    { offset: 0, transform: 'rotate(0deg)', easing: 'cubic-bezier(.3, 0, .5, 1)' },
-    { offset: .16, transform: 'rotate(' + (-a) + 'deg)', easing: SW_S },
-    { offset: .38, transform: 'rotate(' + (a * .83) + 'deg)', easing: SW_S },
-    { offset: .58, transform: 'rotate(' + (-a * .5) + 'deg)', easing: SW_S },
-    { offset: .78, transform: 'rotate(' + (a * .22) + 'deg)', easing: SW_S },
-    { offset: 1, transform: 'rotate(0deg)' }
-  ];
-}
-var SW_NUDGE = [
-  { offset: 0, transform: 'translateX(0)', easing: 'cubic-bezier(.3, 0, .5, 1)' },
-  { offset: .18, transform: 'translateX(5px)', easing: SW_S },
-  { offset: .4, transform: 'translateX(-2.5px)', easing: SW_S },
-  { offset: .62, transform: 'translateX(2.5px)', easing: SW_S },
-  { offset: .82, transform: 'translateX(-.8px)', easing: SW_S },
-  { offset: 1, transform: 'translateX(0)' }
-];
-demos['symbol-wiggle'] = function (st, x) {
-  st.innerHTML = '<div class="swg"><div class="sw-row">' +
-    '<button type="button" class="sw-btn" data-kind="mail" aria-label="Mail: new message"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><rect x="4.5" y="8" width="23" height="16.5" rx="3" fill="#ededec"/><path d="M5.6 9.6L16 17.4l10.4-7.8" fill="none" stroke="#1d1d24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b class="sw-badge" aria-hidden="true"></b></span><span class="sw-l">Mail</span></button>' +
-    '<button type="button" class="sw-btn" data-kind="arrow" aria-label="Forward"><span class="sw-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M5.5 16h19M17.5 8.5L25 16l-7.5 7.5" fill="none" stroke="#ededec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sw-l">Next</span></button>' +
-    '<button type="button" class="sw-btn" data-kind="phone" aria-label="Incoming call"><span class="sw-ic sw-green"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="sw-g"><path d="M10.6 5.5l2.6 4.9c.4.8.2 1.7-.5 2.2l-1.6 1.3c1 2.6 3.2 4.9 5.9 6l1.3-1.6c.5-.7 1.4-.9 2.2-.5l4.9 2.6c.8.4 1.1 1.3.8 2.1l-.8 2c-.6 1.5-2.2 2.4-3.8 2C14.5 25.3 6.7 17.5 5.5 10.4c-.3-1.6.5-3.2 2-3.8l2-.8c.4-.2.8-.3 1.1-.3z" fill="#fff"/></g></svg></span><span class="sw-l">Call</span></button>' +
-    '</div><p class="sw-hint">Tap an icon: it wiggles once to catch your eye.</p></div>';
-  var btns = [].slice.call(st.querySelectorAll('.sw-btn')), badge = $('.sw-badge', st), T = iosLater();
-  var count = 0, lastUser = -1e9, i = 0, timer = 0, vis = true;
-  function wiggle(b) {
-    var g = $('.sw-g', b), k = b.dataset.kind;
-    g.getAnimations().forEach(function (a) { a.cancel(); });
-    if (k === 'mail') {
-      count = count >= 3 ? 0 : count + 1;   // the fourth tap clears the badge again
-      if (count) { badge.textContent = count; badge.classList.add('sw-on'); } else badge.classList.remove('sw-on');
-      if (count) { badge.getAnimations().forEach(function (a) { a.cancel(); }); if (!RM && count > 1) badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }
-    }
-    if (RM) { g.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }
-    if (k === 'arrow') g.animate(SW_NUDGE, { duration: 560 });
-    else g.animate(swRock(12), { duration: 600 });
-  }
-  btns.forEach(function (b) { x.on(b, 'click', function () { lastUser = performance.now(); wiggle(b); }); });
-  function tick() {
-    timer = 0;
-    if (!vis) return;
-    if (performance.now() - lastUser > 4000) { wiggle(btns[i % 3]); i++; }
-    timer = T.set(tick, i % 3 === 0 ? 2400 : 1300);
-  }
-  n28Vis(st, x, function (on) { vis = on; if (on && !timer) timer = T.set(tick, 700); });
-  x.offs.push(T.all);
-};
-CODE['symbol-wiggle'] = [
-  '<button class="sym" aria-label="Mail"><svg viewBox="0 0 32 32"><g class="glyph">...</g></svg></button>',
-  '',
-  '.glyph { transform-box: view-box; transform-origin: 50% 50%; } /* rock about the centre */',
-  '',
-  '// each swing is smaller than the last, sine eased between them, about 0.6 s in all',
-  'const S = "cubic-bezier(.37, 0, .63, 1)";',
-  'const rock = a => [0, -a, a * .83, -a * .5, a * .22, 0].map((d, i) =>',
-  '  ({ offset: [0, .16, .38, .58, .78, 1][i], transform: `rotate(${d}deg)`, easing: S }));',
-  '// a directional symbol nudges along its direction instead',
-  'const nudge = [0, 5, -2.5, 2.5, -.8, 0].map((d, i) =>',
-  '  ({ offset: [0, .18, .4, .62, .82, 1][i], transform: `translateX(${d}px)`, easing: S }));',
-  '',
-  'function wiggle(glyph, isArrow) {',
-  '  glyph.getAnimations().forEach(a => a.cancel());',
-  '  if (matchMedia("(prefers-reduced-motion: reduce)").matches)',
-  '    return glyph.animate([{ opacity: .4 }, { opacity: 1 }], 220);',
-  '  glyph.animate(isArrow ? nudge : rock(12), isArrow ? 560 : 600);',
-  '}',
-  '// play it once on a state change, such as a new message arriving'
-].join('\n');
-
-demos['variable-color-fill'] = function (st, x) {
-  st.innerHTML = '<div class="vc"><div class="vc-seg" role="radiogroup" aria-label="Fill mode"><span class="vc-thumb" aria-hidden="true"></span>' +
-    '<button type="button" role="radio" aria-checked="true" data-mode="iterative">Iterative</button><button type="button" role="radio" aria-checked="false" data-mode="cumulative">Cumulative</button></div>' +
-    '<div class="vc-cards"><button type="button" class="vc-card vc-wifi" aria-label="Wi-Fi, searching. Tap to connect"><svg viewBox="0 0 40 32" aria-hidden="true">' +
-    '<circle class="vc-l" cx="20" cy="26" r="2.9"/><path class="vc-l" d="M14.6 20.6a7.6 7.6 0 0 1 10.8 0"/><path class="vc-l" d="M10.4 16.4a13.6 13.6 0 0 1 19.2 0"/><path class="vc-l" d="M6.2 12.2a19.6 19.6 0 0 1 27.6 0"/></svg>' +
-    '<span class="vc-t">Searching</span></button><div class="vc-card vc-vol"><svg viewBox="0 0 40 32" aria-hidden="true">' +
-    '<path class="vc-base" d="M5 12.4h4.6L15.8 7v18l-6.2-5.4H5a1.2 1.2 0 0 1-1.2-1.2v-4.8A1.2 1.2 0 0 1 5 12.4z"/><path class="vc-l" d="M20.2 12.6a4.6 4.6 0 0 1 0 6.8"/><path class="vc-l" d="M24.2 9.2a9.6 9.6 0 0 1 0 13.6"/><path class="vc-l" d="M28.2 5.8a14.6 14.6 0 0 1 0 20.4"/></svg>' +
-    '<input class="vc-range" type="range" min="0" max="100" value="60" aria-label="Volume"></div></div></div>';
-  var root = st.firstChild, seg = $('.vc-seg', root), wifi = $('.vc-wifi', root), wl = [].slice.call(wifi.querySelectorAll('.vc-l'));
-  var label = $('.vc-t', wifi), range = $('.vc-range', root), vl = [].slice.call(root.querySelectorAll('.vc-vol .vc-l')), T = iosLater();
-  var OFF = .28, mode = 'iterative', connected = false, visible = true, anims = [], lastUser = -1e9;
-  /* Searching: one shared clock. Iterative lights one layer at a time, inside out, each fading up fast and down
-     slower (1.2 s). Cumulative adds layer after layer, holds all, then clears (1.5 s). */
-  function stopLoop() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
-  function startLoop() {
-    stopLoop();
-    if (connected) return;
-    if (RM) { wl.forEach(function (l, i) { l.style.opacity = i < 2 ? 1 : OFF; }); return; }
-    wl.forEach(function (l) { l.style.opacity = ''; });
-    var n = wl.length, D = mode === 'iterative' ? 1200 : 1500;
-    wl.forEach(function (l, i) {
-      var k;
-      if (mode === 'iterative') {
-        var s = i / n * .8, p = s + .14, e = s + .42;
-        k = [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF, easing: 'cubic-bezier(.3,0,.2,1)' }, { offset: p, opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' }, { offset: Math.min(e, .99), opacity: OFF }, { offset: 1, opacity: OFF }];
-      } else {
-        var on = i / n * .6;
-        k = [{ offset: 0, opacity: OFF }, { offset: on, opacity: OFF, easing: 'cubic-bezier(.3,0,.2,1)' }, { offset: on + .08, opacity: 1 }, { offset: .78, opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' }, { offset: .92, opacity: OFF }, { offset: 1, opacity: OFF }];
-      }
-      var a = l.animate(k, { duration: D, iterations: Infinity });
-      if (!visible) a.pause();
-      anims.push(a);
-    });
-  }
-  function setMode(m, user) {
-    if (user) lastUser = performance.now();
-    if (m === mode) return;
-    mode = m;
-    seg.classList.toggle('vc-c', m === 'cumulative');
-    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.mode === m ? 'true' : 'false'); });
-    if (connected) setConnected(false); else startLoop();
-  }
-  function setConnected(on) {
-    connected = on;
-    wifi.classList.toggle('vc-on', on);
-    label.textContent = on ? 'Connected' : 'Searching';
-    wifi.setAttribute('aria-label', on ? 'Wi-Fi, connected. Tap to search again' : 'Wi-Fi, searching. Tap to connect');
-    if (on) { // hand over from the running loop without a jump: freeze each layer where it is, then fade to full
-      wl.forEach(function (l) { l.style.opacity = getComputedStyle(l).opacity; });
-      stopLoop();
-      void wifi.offsetWidth;
-      wl.forEach(function (l) { l.style.opacity = ''; });
-    } else startLoop();
-  }
-  x.on(seg, 'click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.mode, true); });
-  /* radio group keys: any arrow picks the other mode; the key is used here, so the dialog does not step to another effect */
-  x.on(seg, 'keydown', function (e) {
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
-    e.preventDefault(); e.stopPropagation();
-    var next = mode === 'iterative' ? 'cumulative' : 'iterative';
-    setMode(next, true); $('[data-mode="' + next + '"]', seg).focus({ preventScroll: true });
-  });
-  x.on(wifi, 'click', function () { lastUser = performance.now(); setConnected(!connected); });
-  /* volume: cumulative by value, a layer lights when the level passes its threshold (1/3, 2/3, 3/3) */
-  function paint() {
-    var v = +range.value / 100;
-    range.style.setProperty('--vc-p', range.value + '%');
-    vl.forEach(function (l, i) { l.classList.toggle('vc-lit', v > i / vl.length + .001); });
-  }
-  x.on(range, 'input', function () { lastUser = performance.now(); tween = null; paint(); });
-  paint();
-  /* idle: the volume glides to a new level now and then; Wi-Fi connects and drops again */
-  var tween = null, raf = 0, timer = 0, step = 0, LEVELS = [10, 45, 100, 72, 28, 60];
-  function frame(t) {
-    raf = 0;
-    if (!tween || !visible) return;
-    var k = Math.min(1, (t - tween.t0) / tween.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    range.value = Math.round(tween.a + (tween.b - tween.a) * e); paint();
-    if (k < 1) raf = requestAnimationFrame(frame); else tween = null;
-  }
-  function glide(to) {
-    if (RM) { range.value = to; paint(); return; }
-    tween = { a: +range.value, b: to, t0: performance.now(), d: 700 };
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-  function tick() {
-    timer = 0;
-    if (!visible) return;
-    if (performance.now() - lastUser > 5000 && document.activeElement !== range) {
-      glide(LEVELS[step % LEVELS.length]);
-      if (step % 6 === 2) setConnected(true);
-      if (step % 6 === 4) setConnected(false);
-      if (step % 12 === 5) setMode(mode === 'iterative' ? 'cumulative' : 'iterative');
-      step++;
-    }
-    timer = T.set(tick, 1700);
-  }
-  startLoop();
-  n28Vis(st, x, function (on) {
-    visible = on;
-    anims.forEach(function (a) { if (on) a.play(); else a.pause(); });
-    if (on) { if (!timer) timer = T.set(tick, 800); if (tween && !raf) { tween.t0 = performance.now(); tween.a = +range.value; raf = requestAnimationFrame(frame); } }
-  });
-  x.offs.push(function () { T.all(); stopLoop(); cancelAnimationFrame(raf); raf = 0; });
-};
-CODE['variable-color-fill'] = [
-  '<svg viewBox="0 0 40 32"><!-- one element per layer, inside out -->',
-  '  <circle class="layer" cx="20" cy="26" r="2.9"/>',
-  '  <path class="layer" d="M14.6 20.6a7.6 7.6 0 0 1 10.8 0"/>',
-  '  <path class="layer" d="M10.4 16.4a13.6 13.6 0 0 1 19.2 0"/>',
-  '  <path class="layer" d="M6.2 12.2a19.6 19.6 0 0 1 27.6 0"/>',
-  '</svg>',
-  '',
-  '.layer { opacity: .28; } /* iOS draws inactive layers at about 30 % */',
-  '.layer.lit { opacity: 1; transition: opacity .18s ease-out; }',
-  '',
-  '// searching: one shared clock, each layer offset along it',
-  'function search(layers, mode) {',
-  '  const n = layers.length, OFF = .28;',
-  '  return layers.map((l, i) => {',
-  '    const s = i / n * (mode === "iterative" ? .8 : .6);',
-  '    const k = mode === "iterative"',
-  '      ? [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF }, { offset: s + .14, opacity: 1 },',
-  '         { offset: Math.min(s + .42, .99), opacity: OFF }, { offset: 1, opacity: OFF }]  // one at a time',
-  '      : [{ offset: 0, opacity: OFF }, { offset: s, opacity: OFF }, { offset: s + .08, opacity: 1 },',
-  '         { offset: .78, opacity: 1 }, { offset: .92, opacity: OFF }, { offset: 1, opacity: OFF }]; // build up, hold, clear',
-  '    return l.animate(k, { duration: mode === "iterative" ? 1200 : 1500, iterations: Infinity });',
-  '  });',
-  '}',
-  '',
-  '// a level: a layer lights once the value passes its share',
-  'range.addEventListener("input", () => {',
-  '  const v = range.value / 100;',
-  '  volLayers.forEach((l, i) => l.classList.toggle("lit", v > i / volLayers.length + .001));',
-  '});'
-].join('\n');
 
 /* ---------- pull-to-refresh spoke spinner ---------- */
 /* Apple-style springs (response, damping ratio), mass 1 */
@@ -14965,137 +14615,6 @@ CODE['pull-cord-switch'] = [
   '}'
 ].join('\n');
 
-/* ---------- notification stack expand: a pile of grouped notifications fans out into a list and folds back ---------- */
-demos['notification-stack-expand'] = function (st, x) {
-  var MSG = [['Mia', 'now', 'Running 5 min late, save me a seat'], ['Jonas', '2m ago', 'Sent a photo'], ['Ella', '9m ago', 'Are we still on for 7?']];
-  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.3 1.3 4.3 3.4 5.6-.2 1.2-.8 2.3-1.7 3.1 1.8 0 3.4-.7 4.5-1.7.9.2 1.8.3 2.8.3 5 0 9-3.2 9-7.3S17 4 12 4z"/></svg>';
-  st.innerHTML = '<div class="nse"><div class="nse-stage"><div class="nse-clock" aria-hidden="true"><div class="nse-date">Friday 5 December</div><div class="nse-time">9:41</div></div>' +
-    '<div class="nse-head"><b>Messages</b><button type="button" class="nse-less">Show less</button>' +
-    '<button type="button" class="nse-x" aria-label="Clear group" tabindex="-1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9"/></svg></button></div>' +
-    '<div class="nse-group" role="button" tabindex="0" aria-expanded="false" aria-label="Three messages. Tap to show all">' + MSG.map(function (m) {
-      return '<div class="nse-card"><div class="nse-in"><span class="nse-ic">' + ICON + '</span><span class="nse-tx"><span class="nse-row"><b>' + m[0] + '</b><i>' + m[1] + '</i></span><span class="nse-msg">' + m[2] + '</span></span></div></div>';
-    }).join('') + '</div><div class="nse-hint">Tap the stack</div></div></div>';
-  var root = st.firstChild, stage = $('.nse-stage', root), group = $('.nse-group', root), head = $('.nse-head', root);
-  var clock = $('.nse-clock', root), hint = $('.nse-hint', root), T = iosLater();
-  var cards = [].slice.call(root.querySelectorAll('.nse-card')), inner = cards.map(function (c) { return $('.nse-in', c); });
-  /* collapsed: one full card with two plates peeking out below; expanded: a plain list under the group header */
-  var CH = 52, GAP = 6, Y0 = 112, YE = 96, PEEK = 8;
-  function yC(i) { return Y0 + i * PEEK; } // the cards scale from their bottom edge, so each plate shows PEEK px below the one in front
-  function yE(i) { return YE + i * (CH + GAP); }
-  /* SwiftUI .snappy: response 0.5 s, bounce 0.15 (damping ratio 0.85). Mass 1: k = (2 pi / response)^2, c = 4 pi ratio / response */
-  var RESP = .5, ZETA = .85, K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * ZETA / RESP;
-  var S = cards.map(function () { return { p: 0, v: 0, t: 0, at: 0 }; }); // p: 0 collapsed, 1 expanded
-  var open = false, DT = 1 / 240, raf = 0, last = 0, acc = 0, simT = 0, vis = true, idleT = 0, autoBack = 0, cleared = false, clearT = 0;
-  function set(o) {
-    if (o === open) return;
-    open = o; root.classList.toggle('nse-open', o);
-    group.setAttribute('aria-expanded', o ? 'true' : 'false');
-    group.setAttribute('aria-label', o ? 'Three messages, expanded' : 'Three messages. Tap to show all');
-    // lower cards start a beat later on the way out and a beat earlier on the way back, like a fan
-    S.forEach(function (s, i) { s.t = o ? 1 : 0; s.at = simT + (o ? i : cards.length - 1 - i) * .022; });
-    if (RM) { S.forEach(function (s) { s.p = s.t; s.v = 0; }); render(); schedule(); return; }
-    kick();
-  }
-  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
-  function frame(t) {
-    raf = 0;
-    var d = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; acc += d;
-    while (acc >= DT) { step(DT); acc -= DT; }
-    render();
-    var busy = S.some(function (s) { return Math.abs(s.p - s.t) > .0005 || Math.abs(s.v) > .005 || simT < s.at; });
-    if (busy) raf = requestAnimationFrame(frame); else { S.forEach(function (s) { s.p = s.t; s.v = 0; }); render(); schedule(); }
-  }
-  function step(dt) {
-    simT += dt;
-    S.forEach(function (s) {
-      var tg = simT >= s.at ? s.t : 1 - s.t; // before its start time a card keeps chasing the old target, so nothing jumps
-      s.v += (-K * (s.p - tg) - C * s.v) * dt; s.p += s.v * dt;
-    });
-  }
-  function L(a, b, k) { return a + (b - a) * k; }
-  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function render() {
-    cards.forEach(function (c, i) {
-      var p = S[i].p, sc = L(1 - .055 * i, 1, p), y = L(yC(i), yE(i), p);
-      c.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
-      c.style.zIndex = 10 - i;
-      if (i) {
-        inner[i].style.opacity = cl((p - .45) / .45).toFixed(3); // the text shows once the plate has room
-        var g = Math.round(L(66 - i * 8, 38, cl(p))); // stacked plates are a lighter material, as on the iOS lock screen
-        c.style.background = 'rgba(' + g + ',' + g + ',' + (g + 10) + ',' + L(.58 - i * .08, .62, cl(p)).toFixed(3) + ')';
-      }
-    });
-    var p0 = S[0].p;
-    head.style.opacity = cl((p0 - .35) / .5).toFixed(3);
-    head.style.transform = 'translateY(' + ((1 - cl(p0)) * 10).toFixed(2) + 'px)';
-    clock.style.transform = 'translateY(' + (-6 * p0).toFixed(2) + 'px) scale(' + L(1, .62, p0).toFixed(4) + ')';
-    clock.style.opacity = L(1, .7, cl(p0)).toFixed(3);
-    hint.style.opacity = (1 - cl(p0 * 2.5)).toFixed(3);
-  }
-  function fit() { // a 360 x 270 scene, scaled to fit the stage
-    var w = root.clientWidth || 360, h = root.clientHeight || 270, s = Math.min(w / 360, h / 270);
-    stage.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 270 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
-  }
-  function userToggle(o) { if (cleared) return; T.clear(autoBack); set(o); }
-  x.on(group, 'click', function () { userToggle(!open); });
-  x.on(group, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); userToggle(!open); } });
-  x.on($('.nse-less', root), 'click', function () { userToggle(false); });
-  /* the X clears the group, as on iOS; a new pile arrives 1.5 s later so the demo can be used again */
-  x.on($('.nse-x', root), 'click', function () {
-    if (cleared) return;
-    cleared = true; T.clear(autoBack); T.clear(idleT); T.clear(clearT);
-    root.classList.remove('nse-refill'); root.classList.add('nse-cleared');
-    if (root.contains(document.activeElement)) group.focus({ preventScroll: true });
-    clearT = T.set(function () {
-      open = false; root.classList.remove('nse-open'); // fold the empty group out of sight, no animation
-      group.setAttribute('aria-expanded', 'false'); group.setAttribute('aria-label', 'Three messages. Tap to show all');
-      S.forEach(function (s) { s.p = s.t = 0; s.v = 0; s.at = simT; }); render();
-      clearT = T.set(function () {
-        cleared = false; root.classList.remove('nse-cleared'); root.classList.add('nse-refill');
-        clearT = T.set(function () { root.classList.remove('nse-refill'); }, 450);
-        schedule();
-      }, 1250);
-    }, RM ? 0 : 250);
-  });
-  x.on(root, 'pointerdown', function () { T.clear(autoBack); schedule(); }); // any touch restarts the idle clock
-  /* idle: expand, hold, fold back */
-  function schedule() {
-    T.clear(idleT);
-    if (RM || !vis) return;
-    idleT = T.set(function () {
-      if (!vis || cleared) return;
-      set(!open);
-      if (open) autoBack = T.set(function () { set(false); }, 2200);
-    }, open ? 3600 : 2600);
-  }
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
-  n28Vis(st, x, function (v) { vis = v; if (!v) { T.clear(idleT); T.clear(autoBack); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { kick(); schedule(); } });
-  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
-  fit(); render(); schedule();
-};
-CODE['notification-stack-expand'] = [
-  '<div class="group" role="button" aria-expanded="false"><div class="card">...</div><div class="card">...</div><div class="card">...</div></div>',
-  '.card { position: absolute; left: 0; right: 0; height: 52px; border-radius: 18px; transform-origin: 50% 100%;',
-  '  background: rgba(38, 38, 48, .62); backdrop-filter: blur(22px) saturate(1.7); }',
-  '',
-  '// One spring per card on p: 0 = piled, 1 = listed. SwiftUI .snappy: response .5 s, damping .85',
-  'const K = (2 * Math.PI / .5) ** 2, C = 4 * Math.PI * .85 / .5, PEEK = 8, CH = 52, GAP = 6;',
-  'function toggle(open) {',
-  '  cards.forEach((c, i) => { c.target = open ? 1 : 0;',
-  '    c.startAt = now + (open ? i : cards.length - 1 - i) * .022; }); // a 22 ms fan: lower cards lag on the way out',
-  '}',
-  'function render() {',
-  '  cards.forEach((c, i) => {',
-  '    const scale = lerp(1 - .055 * i, 1, c.p);             // piled plates shrink from their bottom edge',
-  '    const y = lerp(Y0 + i * PEEK, YE + i * (CH + GAP), c.p); // so each one peeks 8 px below the one in front',
-  '    c.el.style.transform = `translateY(${y}px) scale(${scale})`;',
-  '    c.el.style.zIndex = 10 - i;',
-  '    if (i) c.inner.style.opacity = clamp((c.p - .45) / .45, 0, 1); // text fades in once the plate has room',
-  '  });',
-  '  header.style.opacity = clamp((cards[0].p - .35) / .5, 0, 1);    // "Messages  Show less" fades in above the list',
-  '}'
-].join('\n');
-
 /* ---------- genie effect: the window is drawn once to a bitmap, then warped row by row into the dock slot ---------- */
 demos['genie-effect'] = function (st, x) {
   st.innerHTML = '<div class="gne"><div class="gne-bar"><b>Notes</b><span>File</span><span>Edit</span><em class="gne-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the window, then the dock</em></div>' +
@@ -15216,85 +14735,6 @@ CODE['genie-effect'] = [
   '    g.drawImage(bmp, 0, v * bmp.height, bmp.width, bmp.height / h, lx, y, rx - lx, 1);',
   '  }',
   '}'
-].join('\n');
-
-/* ---------- Siri edge glow: three blurred rings of one rotating conic gradient, masked to the screen edge ---------- */
-demos['siri-edge-glow'] = function (st, x) {
-  st.innerHTML = '<div class="sig"><div class="sig-screen"><div class="sig-content"><div class="sig-bar"><span>9:41</span><i></i></div><div class="sig-clock">9:41</div>' +
-    '<div class="sig-date">Friday 5 December</div><div class="sig-widgets"><div class="sig-w"><b>12&deg;</b><span>Partly cloudy</span></div><div class="sig-w"><b>3</b><span>reminders today</span></div></div></div>' +
-    '<div class="sig-dim"></div><div class="sig-glow" aria-hidden="true"><div class="sig-l sig-l3"><div class="sig-ring"></div></div><div class="sig-l sig-l2"><div class="sig-ring"></div></div><div class="sig-l sig-l1"><div class="sig-ring"></div></div></div>' +
-    '<div class="sig-say" aria-hidden="true">Listening...</div><div class="sig-hint">Tap the screen</div>' +
-    '<button type="button" class="sig-hit" aria-label="Start or stop the assistant" aria-pressed="false"></button></div></div>';
-  var root = st.firstChild, hit = $('.sig-hit', root), content = $('.sig-content', root), T = iosLater();
-  (function () { // the wake squeeze springs back on a real spring (response 0.5 s, damping 0.6), sampled into a CSS linear() curve
-    var k = Math.pow(2 * Math.PI / .5, 2), c = 4 * Math.PI * .6 / .5, v = 0, xv = 0, dt = 1 / 600, pts = [], n = Math.round(.55 / dt);
-    for (var i = 0; i <= n; i++) { if (i % 12 === 0) pts.push(xv.toFixed(4)); v += (-k * (xv - 1) - c * v) * dt; xv += v * dt; }
-    pts[pts.length - 1] = '1';
-    if (window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)')) root.style.setProperty('--sig-spring', 'linear(' + pts.join(', ') + ')');
-  })();
-  var on = false, vis = true, idleT = 0, offT = 0, userUntil = 0;
-  function set(o) {
-    on = o; root.classList.toggle('sig-on', o); hit.setAttribute('aria-pressed', o ? 'true' : 'false');
-    if (o && !RM) { content.classList.add('sig-squish'); T.set(function () { content.classList.remove('sig-squish'); }, 110); } // a quick 110 ms squeeze, then the spring back
-    if (o) startVoice();
-  }
-  x.on(hit, 'click', function () { T.clear(offT); root.classList.add('sig-used'); userUntil = performance.now() + 6000; set(!on); schedule(); });
-  /* the voice level: syllable-like bursts, followed with a fast attack and a slower release */
-  var raf = 0, last = 0, lvl = 0, tgt = 0, nextSyl = 0;
-  function startVoice() { if (!raf && !RM && vis) { last = 0; raf = requestAnimationFrame(voice); } }
-  function voice(t) {
-    raf = 0;
-    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-    if (on) {
-      nextSyl -= dt;
-      if (nextSyl <= 0) { var gap = Math.random() < .18; tgt = gap ? .05 : .35 + Math.random() * .65; nextSyl = gap ? .25 + Math.random() * .3 : .09 + Math.random() * .16; }
-    } else tgt = 0;
-    lvl += (tgt - lvl) * (1 - Math.exp(-dt * (tgt > lvl ? 22 : 9)));
-    root.style.setProperty('--sig-v', lvl.toFixed(3));
-    if ((on || lvl > .004) && vis) raf = requestAnimationFrame(voice);
-    else if (!on) root.style.setProperty('--sig-v', '0');
-  }
-  /* idle: wake, listen for a moment, let go */
-  function schedule() {
-    T.clear(idleT);
-    if (RM || !vis) return;
-    idleT = T.set(function () {
-      if (!vis) return;
-      if (performance.now() < userUntil) { schedule(); return; }
-      if (on) { set(false); schedule(); return; }
-      set(true); offT = T.set(function () { if (performance.now() < userUntil) return; set(false); schedule(); }, 3200);
-    }, Math.max(on ? 4200 : 2400, userUntil - performance.now()));
-  }
-  n28Vis(st, x, function (v) {
-    vis = v; root.classList.toggle('sig-off', !v);
-    if (!v) { T.clear(idleT); T.clear(offT); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-    else { if (on) startVoice(); schedule(); }
-  });
-  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
-  schedule();
-};
-CODE['siri-edge-glow'] = [
-  '@property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }   /* animatable angles */',
-  '@property --r { syntax: "<angle>"; inherits: true; initial-value: 0deg; }',
-  '.glow { position: absolute; inset: 0; border-radius: inherit; opacity: 0;',
-  '  /* the light enters from the right edge: a conic mask that opens to 400deg */',
-  '  mask: conic-gradient(from 270deg, transparent calc(180deg - var(--r) / 2 - 22deg), #000 calc(180deg - var(--r) / 2),',
-  '    #000 calc(180deg + var(--r) / 2), transparent calc(180deg + var(--r) / 2 + 22deg));',
-  '  transition: opacity .38s, --r 0s .4s; }',
-  '.on .glow { opacity: 1; --r: 400deg; transition: opacity .18s, --r .62s cubic-bezier(.25, .8, .3, 1); }',
-  '.ring { position: absolute; inset: 0; border-radius: inherit; padding: var(--w);  /* only the padding shows */',
-  '  background: conic-gradient(from var(--a), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #c686ff, #bc82f3);',
-  '  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);',
-  '  animation: spin var(--d) linear infinite; }',
-  '.l1 .ring { --w: calc(3px + var(--v) * 2px); --d: 5s; }                             /* thin and sharp */',
-  '.l2 { filter: blur(5px); }  .l2 .ring { --w: calc(7px + var(--v) * 5px); --d: 3.6s; animation-direction: reverse; }',
-  '.l3 { filter: blur(16px); } .l3 .ring { --w: calc(16px + var(--v) * 12px); --d: 6.5s; } /* wide haze */',
-  '@keyframes spin { to { --a: 360deg; } }',
-  '.content.squish { transform: scale(.975); transition: transform .11s; }   /* the wake squeeze */',
-  '',
-  '// --v: the voice level 0 to 1, fast attack, slow release',
-  'level += (target - level) * (1 - Math.exp(-dt * (target > level ? 22 : 9)));',
-  'screen.style.setProperty("--v", level);'
 ].join('\n');
 
 /* ---------- paper crumple: a WebGL sheet bent by a field of fold lines that deepens the longer you hold ---------- */
@@ -26930,4 +26370,1110 @@ CODE['tapback-reaction-picker'] = [
   '// lifting the finger leaves the bar open; a separate tap picks. One Tapback per message:',
   '// a new pick replaces it, tapping the highlighted one removes it',
   'function pick(i) { cur = i === cur ? -1 : i; badge.land(); close(); }'
+].join('\n');
+
+/* ===== Apple native: the rest of System surfaces, then SF Symbols (recipes from the Apple audit) ===== */
+
+/* ---------- notification stack expand ---------- */
+demos['notification-stack-expand'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="ans" role="application" aria-label="Notification stack. Tap the stack to expand it. Show Less folds it back. The X needs two taps to clear. Swipe the folded stack left for Clear All."><div class="st"><div class="clk" aria-hidden="true"><div class="dt">Friday 5 December</div><div class="tm">9:41</div></div><div class="hd"><b>Messages</b><button type="button" class="less">Show Less</button><button type="button" class="xb" aria-label="Clear group"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9"/></svg><span>Clear</span></button></div><div class="acts" aria-hidden="true"><span class="op">Options</span><span class="ca">Clear All</span></div><div class="grp" role="button" tabindex="0" aria-expanded="false" aria-label="Three messages from Messages. Tap to show all"></div><div class="ans-hint">Tap the stack</div><div class="gf" aria-hidden="true"></div><div class="ans-sr" aria-live="polite"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), grp = $('.grp'), hd = $('.hd'), less = $('.less'), xb = $('.xb'), acts = $('.acts'), gf = $('.gf'), sr = $('.ans-sr');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MSG = [['Mia', 'now', 'Running 5 min late, save me a seat'], ['Jonas', '2m ago', 'Sent a photo'], ['Ella', '9m ago', 'Are we still on for 7?']];
+  var ICON = '<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.3 1.3 4.3 3.4 5.6-.2 1.2-.8 2.3-1.7 3.1 1.8 0 3.4-.7 4.5-1.7.9.2 1.8.3 2.8.3 5 0 9-3.2 9-7.3S17 4 12 4z"/></svg>';
+  grp.innerHTML = MSG.map(function (m) { return '<div class="cd"><div class="in"><span class="ic">' + ICON + '</span><span class="tx"><span class="rw"><b>' + m[0] + '</b><i>' + m[1] + '</i></span><span class="mg">' + m[2] + '</span></span></div></div>'; }).join('');
+  var cards = [].slice.call(root.querySelectorAll('.cd')), inner = cards.map(function (c) { return c.querySelector('.in'); });
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+
+  /* geometry [estimated]: the stack sits at the BOTTOM of the lock screen, where notifications roll in [doc];
+     expanded, the list grows upward. At most two plates show behind the top card. */
+  var CH = 48, GAP = 6, BOT = 250, PEEK = 8, SCL = .055;
+  var Y0 = BOT - 2 * PEEK - CH;                       // collapsed top card
+  function yC(i) { return Y0 + Math.min(i, 2) * PEEK; }
+  function yE(i) { return BOT - (cards.length - i) * (CH + GAP) + GAP; }
+  var HY = yE(0) - 28;
+  /* spring [estimated: SwiftUI .snappy, response 0.5 s, damping ratio 0.85; SpringBoard values are not published].
+     Apple mapping: k = (2 pi / response)^2, c = 4 pi zeta / response */
+  function sp(resp, z, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * z / resp, x: p, v: 0, t: p, at: 0 }; }
+  function step(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  var S = cards.map(function () { return sp(.5, .85, 0); });
+  var F = cards.map(function () { return sp(.25, .7, 1); });   // press flash per card (stands for "opens the app")
+  var SW = sp(.4, .9, 0);                                      // swipe-left offset of the folded stack
+  var IN = sp(.5, .85, 1);                                     // roll-in from below; 1 = in place
+  var GONE = sp(.3, 1, 0);                                     // clear: 1 = gone
+  var open = false, armed = false, revealed = false, cleared = false, simT = 0;
+  function L(a, b, k) { return a + (b - a) * k; }
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function say(t) { sr.textContent = t; }
+  function setOpen(o) {
+    if (o === open) return;
+    open = o; st.classList.toggle('open', o);
+    grp.setAttribute('aria-expanded', o ? 'true' : 'false');
+    grp.setAttribute('aria-label', o ? 'Three messages, expanded' : 'Three messages from Messages. Tap to show all');
+    S.forEach(function (s, i) { s.t = o ? 1 : 0; s.at = simT + (o ? i : cards.length - 1 - i) * .022; });   // 22 ms fan stagger [estimated]
+    arm(false); kick();
+  }
+  function arm(a) { armed = a; xb.classList.toggle('arm', a); xb.setAttribute('aria-label', a ? 'Clear, tap again to confirm' : 'Clear group'); }
+  function reveal(r) { revealed = r; SW.t = r ? -150 : 0; kick(); }
+  function clearAll() {
+    if (cleared) return;
+    cleared = true; arm(false); reveal(false); GONE.t = 1; say('Notifications cleared'); kick();
+    later(function () {
+      open = false; st.classList.remove('open'); S.forEach(function (s) { s.x = s.t = 0; s.v = 0; });
+      GONE.x = GONE.t = 0; GONE.v = 0; SW.x = SW.t = 0;
+      IN.x = 0; IN.t = 1; IN.v = 0; cleared = false; say('New notifications'); kick();   // new ones roll in from the bottom [doc]
+    }, RM ? 400 : 1500);
+  }
+  function flash(i) { F[i].x = .965; F[i].v = 0; F[i].t = 1; say('Opens ' + MSG[i][0] + ' in Messages'); kick(); }
+  var timers = [];
+  function later(fn, ms) { var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms); timers.push(id); return id; }
+
+  function render() {
+    var g = cl(GONE.x), inY = (1 - IN.x) * 110;
+    cards.forEach(function (c, i) {
+      var p = S[i].x, sc = L(i > 2 ? 1 - SCL * 2 : 1 - SCL * i, 1, p) * F[i].x, y = L(yC(i), yE(i), p) + inY;
+      var tx = open ? 0 : SW.x;
+      c.style.transform = 'translate(' + (tx - g * 30).toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+      c.style.opacity = ((1 - g) * (i > 2 ? cl(p) : 1)).toFixed(3);
+      c.style.zIndex = 10 - i;
+      if (i) {
+        inner[i].style.opacity = cl((p - .45) / .45).toFixed(3);
+        var gg = Math.round(L(66 - i * 8, 38, cl(p)));
+        c.style.background = 'rgba(' + gg + ',' + gg + ',' + (gg + 10) + ',' + L(.58 - i * .08, .62, cl(p)).toFixed(3) + ')';
+      }
+    });
+    var p0 = S[0].x;
+    hd.style.opacity = ((1 - g) * cl((p0 - .35) / .5)).toFixed(3);
+    hd.style.transform = 'translateY(' + (HY + (1 - cl(p0)) * 10).toFixed(2) + 'px)';
+    acts.style.transform = 'translateY(' + Y0 + 'px)';
+    acts.style.opacity = open ? 0 : cl(-SW.x / 120).toFixed(3);
+    acts.style.pointerEvents = revealed ? 'auto' : 'none';
+  }
+  var DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true;
+  function all() { return S.concat(F, [SW, IN, GONE]); }
+  function frame(ts) {
+    raf = 0; var d = last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts; acc += d;
+    while (acc >= DT) {
+      simT += DT;
+      S.forEach(function (s) { var t = s.t; if (simT < s.at) s.t = 1 - t; step(s, DT); s.t = t; });   // before its start a card keeps the old target
+      F.forEach(function (s) { step(s, DT); }); if (!drag) step(SW, DT); step(IN, DT); step(GONE, DT);
+      acc -= DT;
+    }
+    if (A.on) runAuto(d);
+    render();
+    var busy = A.on || drag || S.some(function (s) { return !still(s, .0005) || simT < s.at; }) || all().some(function (s) { return !still(s, .002); });
+    if (busy && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  /* hit test in scene coordinates, shared by the pointer and the ghost finger */
+  function bx(el, slop) { var r = el.getBoundingClientRect(), s = st.getBoundingClientRect(); slop = slop || 0; return { l: (r.left - s.left) / SC - slop, t: (r.top - s.top) / SC - slop, r: (r.right - s.left) / SC + slop, b: (r.bottom - s.top) / SC + slop }; }
+  function inb(p, b) { return p.x >= b.l && p.x <= b.r && p.y >= b.t && p.y <= b.b; }
+  function hit(p) {
+    if (cleared) return 'none';
+    if (open && inb(p, bx(xb, 4))) return 'x';
+    if (open && inb(p, bx(less, 4))) return 'less';
+    if (revealed && inb(p, bx(acts.lastChild))) return 'clearall';
+    if (revealed && inb(p, bx(acts.firstChild))) return 'options';
+    for (var i = 0; i < cards.length; i++) if (inb(p, bx(cards[i]))) return i;
+    return 'none';
+  }
+  function tap(p) {
+    var h = hit(p);
+    if (armed && h !== 'x') { arm(false); return; }            // tap elsewhere: the Clear pill turns back into an X
+    if (revealed) { if (h === 'clearall') clearAll(); else reveal(false); return; }
+    if (h === 'x') { if (armed) clearAll(); else { arm(true); kick(); } return; }   // two steps: X, then Clear [doc]
+    if (h === 'less') { setOpen(false); return; }               // only Show Less folds the group [doc]
+    if (typeof h === 'number') { if (!open) setOpen(true); else flash(h); }       // open: a tap opens that notification, the group stays
+  }
+  var drag = null;
+  function pdown(p) { drag = { x0: p.x, y0: p.y, sw0: SW.x, mode: 'tap', h: hit(p) }; if (typeof drag.h === 'number') F[drag.h].t = .975; kick(); }
+  function pmove(p) {
+    if (!drag) return;
+    var dx = p.x - drag.x0, dy = p.y - drag.y0;
+    if (drag.mode === 'tap' && Math.hypot(dx, dy) > 8) {
+      drag.mode = (!open && !cleared && (typeof drag.h === 'number' || revealed) && Math.abs(dx) > Math.abs(dy)) ? 'swipe' : 'none';
+      F.forEach(function (f) { f.t = 1; });
+    }
+    if (drag.mode === 'swipe') { var v = drag.sw0 + dx; SW.x = v > 0 ? v * .25 : v < -190 ? -190 + (v + 190) * .25 : v; SW.v = 0; kick(); }
+  }
+  function pup(p) {
+    if (!drag) return;
+    var d = drag; drag = null; F.forEach(function (f) { f.t = 1; });
+    if (d.mode === 'tap') tap(p);
+    else if (d.mode === 'swipe') reveal(SW.x < -60);
+    kick();
+  }
+  var pid = null;
+  ctx.on(root, 'pointerdown', function (e) { if (e.button > 0) return; userTouch(); pid = e.pointerId; pdown(P(e)); });
+  ctx.on(root, 'pointermove', function (e) { if (e.pointerId === pid) pmove(P(e)); });
+  ctx.on(root, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; pup(P(e)); });
+  ctx.on(root, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; drag = null; F.forEach(function (f) { f.t = 1; }); if (!revealed) SW.t = 0; kick(); });
+  [less, xb].forEach(function (b) { ctx.on(b, 'click', function (e) { if (e.detail !== 0) return; userTouch(); var r = bx(b); tap({ x: (r.l + r.r) / 2, y: (r.t + r.b) / 2 }); }); });
+  ctx.on(grp, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); userTouch(); if (!open) setOpen(true); else flash(0); } });
+  ctx.on(root, 'keydown', function (e) {   // Escape steps back one level; with nothing to close it goes on to the page
+    if (e.key !== 'Escape' || !(armed || revealed || open)) return;
+    e.preventDefault(); if (armed) arm(false); else if (revealed) reveal(false); else setOpen(false);
+  });
+
+  /* idle: a ghost finger taps the stack, opens one message, arms and cancels the X, then taps Show Less.
+     The real stack never moves on its own; this is only a gallery preview and stops on your first touch. */
+  function ctr(el) { var b = bx(el); return { x: (b.l + b.r) / 2, y: (b.t + b.b) / 2 }; }
+  var SEQ = [
+    { to: function () { return { x: 180, y: Y0 + 24 }; }, mv: .7, hold: .1, after: 1.2 },
+    { to: function () { return { x: 170, y: yE(1) + 24 }; }, mv: .5, hold: .12, after: .9 },
+    { to: function () { return ctr(xb); }, mv: .55, hold: .1, after: 1.0 },
+    { to: function () { return { x: 120, y: yE(2) + 24 }; }, mv: .5, hold: .1, after: .8 },
+    { to: function () { return ctr(less); }, mv: .55, hold: .1, after: 1.3 },
+    { to: function () { return { x: 250, y: Y0 + 24 }; }, mv: .6, hold: 0, drag: -150, dr: .45, after: 1.3 },
+    { to: function () { return { x: 120, y: 120 }; }, mv: .5, hold: .1, after: 1.4 }
+  ];
+  var A = { on: false, i: 0, t: 0, p: { x: 330, y: 250 } }, idleTimer = 0;
+  function userTouch() { if (A.on) { if (A.dn) { drag = null; F.forEach(function (f) { f.t = 1; }); } A.on = false; A.dn = false; gf.style.opacity = 0; } clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 10000); }
+  function startAuto() { if (RM || !vis || drag) return; if (open) setOpen(false); A.on = true; A.i = 0; A.to = null; A.dn = false; kick(); }
+  function runAuto(dt) {
+    var s = SEQ[A.i];
+    if (!A.to) { A.from = { x: A.p.x, y: A.p.y }; A.to = s.to(); A.t = 0; }
+    A.t += dt;
+    var u = Math.min(1, A.t / s.mv), e = u * u * (3 - 2 * u), dr = s.drag ? s.dr : 0;
+    if (A.t <= s.mv) A.p = { x: A.from.x + (A.to.x - A.from.x) * e, y: A.from.y + (A.to.y - A.from.y) * e };
+    var end = s.mv + s.hold + dr + .05, dn = A.t > s.mv && A.t < end;
+    if (dn && !A.dn) pdown(A.p);
+    if (dn && s.drag) { var v = Math.min(1, (A.t - s.mv) / s.dr), q = v * v * (3 - 2 * v); A.p = { x: A.to.x + s.drag * q, y: A.to.y }; pmove(A.p); }
+    if (!dn && A.dn) pup(A.p);
+    A.dn = dn;
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + A.p.x + 'px,' + A.p.y + 'px)'; gf.classList.toggle('dn', dn);
+    if (A.t > end + s.after) { A.i++; A.to = null; if (A.i >= SEQ.length) { A.on = false; gf.style.opacity = 0; if (revealed) reveal(false); idleTimer = setTimeout(startAuto, 2500); } }
+  }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) { kick(); if (!A.on) { clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1600); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } });   // re-arm the preview when the tile scrolls into view
+  ctx.offs.push(function () { vis = false; if (raf) cancelAnimationFrame(raf); raf = 0; clearTimeout(idleTimer); });
+  IN.x = 0; IN.t = 1;   // first arrival rolls in from the bottom
+  render(); kick();
+  idleTimer = setTimeout(startAuto, 1600);
+};
+CODE['notification-stack-expand'] = [
+  '// Apple documents the behaviour (iPhone User Guide, iOS 26), not the motion: every number here is an estimate',
+  'const snappy = { response: 0.5, damping: 0.85 };   // SwiftUI .snappy, one spring per card on p (0 piled, 1 listed)',
+  'const PEEK = 8, STEP = 0.055, STAGGER = 0.022;      // px peek, scale step per plate, s between cards',
+  'function setOpen(open) {                            // only a tap on the pile opens, only Show Less closes',
+  '  cards.forEach((c, i) => { c.target = open ? 1 : 0;',
+  '    c.startAt = now + (open ? i : cards.length - 1 - i) * STAGGER; });',
+  '}',
+  'function render() {                                 // the pile sits at the bottom; the list grows upward',
+  '  cards.forEach((c, i) => {',
+  '    const y = lerp(Y0 + Math.min(i, 2) * PEEK, BOTTOM - (n - i) * (CH + GAP) + GAP, c.p);',
+  '    const s = lerp(1 - STEP * Math.min(i, 2), 1, c.p);   // at most two plates show behind the top card',
+  '    c.el.style.transform = `translateY(${y}px) scale(${s})`;   // transform-origin: 50% 100%',
+  '  });',
+  '}',
+  '// X then Clear: the first tap turns the X into a Clear pill, the second clears the group',
+  'xButton.onclick = () => armed ? clearGroup() : arm(true);',
+  '// a swipe left on the folded pile past 60 px shows Options and Clear All'
+].join('\n');
+
+/* ---------- Control Center open ---------- */
+demos['control-center-open'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="acn" tabindex="0" role="application" aria-label="Control Center open. Drag down from the top right corner of the phone, or press Enter. Tap a control to switch it. Press and hold the media or Focus module to open it. Drag up or down in the middle to change page. Tap empty space or swipe up from the bottom edge to close."><div class="st"><div class="tx"><div class="h1">Pull from the top right corner</div><div class="h2">Blur, dim and glass controls arrive together. Hold a module: it presses in, then the same glass grows open in place. Swipe up or down to change page. Swipe up from the bottom edge to close.</div><div class="acn-rd">closed</div></div><svg class="arw" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 26 C 14 24, 26 18, 33 6" /><path d="M27 7 L33 5 L35 11"/></svg><div class="ph"><div class="acn-sc"><div class="home"><div class="wp"></div><div class="acn-hsb"><span>9:41</span><span class="hr"><i class="bars"></i><i class="bat"></i></span></div><div class="wid"><b>Tuesday</b><small>No events today</small></div><div class="icons"></div><div class="acn-dock"></div></div><div class="shade"></div><div class="di"></div><div class="chrome"><div class="ccsb"><span>No SIM <i class="wf"></i></span><span class="hr">74%<i class="bat"></i></span></div><i class="acn-cb plus"></i><i class="acn-cb pwr"></i><div class="pi"></div></div><div class="cc"><div class="pages"></div></div><div class="xdim"></div><div class="xp"><div class="xold"></div><div class="xin"></div><i class="xhl"></i></div><div class="hm"></div><div class="zc"></div></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), sc = $('.acn-sc'), home = $('.home'), shade = $('.shade'), chrome = $('.chrome'), pages = $('.pages'), xp = $('.xp'), xin = $('.xin'), xold = $('.xold'), xhl = $('.xhl'), xdim = $('.xdim'), pi = $('.pi');
+  var gf = $('.gf'), rd = $('.acn-rd'), arw = $('.arw');
+  ctx.dragArea($('.zc')); ctx.dragArea(sc);   // touch-action:none: a finger swipe scrolls the page until the tile is tapped
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+  var SX = 218, SY = 10, SW = 112, SH = 240;
+  function L(p) { return { x: p.x - SX, y: p.y - SY }; }
+
+  var IC = ['#34c759', '#0a84ff', '#ff9f0a', '#ff375f', '#5e5ce6', '#64d2ff', '#ffd60a', '#bf5af2', '#ff453a', '#30d158', '#8e8e93', '#ff9f0a', '#0a84ff', '#ff2d55', '#32ade6', '#ac8e68', '#34c759', '#5856d6', '#ff6482', '#ffcc00'];
+  $('.icons').innerHTML = IC.map(function (c) { return '<i style="background:linear-gradient(160deg,' + c + ',' + c + 'aa)"></i>'; }).join('');
+  $('.acn-dock').innerHTML = ['#34c759', '#0a84ff', '#ffffff', '#ff9f0a'].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+
+  // small line glyphs (not SF Symbols), 24 unit box
+  var G = {
+    mirror: 'M3 5h13v9H3zM8 19h13v-9', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', cam: 'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 .01 0',
+    calc: 'M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01', sun: 'M12 8a4 4 0 1 0 .01 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
+    vol: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6', moon: 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z', torch: 'M8 3h8v3l-2 4v11h-4V10L8 6zM12 13v2',
+    rot: 'M19 12a7 7 0 1 1-3-5.7M16 3v3.5h-3.5M9.5 11h5v5h-5zM10.5 11V9.5a1.5 1.5 0 0 1 3 0V11', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', timer: 'M12 7a7 7 0 1 0 .01 0M12 10v4M10 3h4',
+    plus: 'M12 4v16M4 12h16', pwr: 'M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0', heart: 'M12 20s-7.6-4.5-7.6-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.6 2.7C19.6 15.5 12 20 12 20z',
+    dot: 'M12 7a5 5 0 1 0 .01 0', note: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3M20 16a3 3 0 1 1-3-3', ant: 'M12 11v10M8 7a5.5 5.5 0 0 1 8 0M5 4a10 10 0 0 1 14 0M12 9.5h.01',
+    plane: 'M12 3v18M3 13l9-4 9 4M8 20l4-1.5 4 1.5', cell: 'M5 19v-3M10 19v-6M15 19v-9M20 19V7', wifi: 'M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 20h.01',
+    bt: 'M7 7l10 10-5 4V3l5 4L7 17', drop: 'M12 4a8 8 0 1 0 .01 0M12 9a3 3 0 1 0 .01 0', hot: 'M8 15a5 5 0 1 1 8 0M5 18a9 9 0 1 1 14 0M12 12v.01', homek: 'M4 11l8-7 8 7M6 10v10h12V10',
+    bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z', lockk: 'M7 11h10v9H7zM9 11V8a3 3 0 0 1 6 0v3', fan: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C10 6 12 3 15 4M14 12c4-2 7 0 6 3M12 14c2 4 0 7-3 6M10 12c-4 2-7 0-6-3'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24"><path d="' + G[k] + '"/></svg>'; }
+  $('.plus').innerHTML = svg('plus'); $('.pwr').innerHTML = svg('pwr');
+  var PI = ['heart', 'dot', 'note', 'ant'];
+  pi.innerHTML = PI.map(function (k, i) { return '<i class="' + k + (i ? '' : ' cur') + '">' + svg(k) + '</i>'; }).join('');
+
+  /* page 0 layout read from iOS 26 footage (o_075.png, screen 380 px wide scaled by 0.295 to 112 px):
+     2 x 2 round buttons, two tall sliders, Focus and Torch pills, Orientation pill + two round buttons, media card */
+  var D = 19;
+  function rdb(cx, cy, g, extra) { return Object.assign({ t: 'rb', x: cx - D / 2, y: cy - D / 2, w: D, h: D, g: g }, extra || {}); }
+  var PAGES = [
+    [rdb(21.5, 42, 'mirror'), rdb(45, 42, 'qr'), rdb(20.6, 65.5, 'cam'), rdb(44, 65.5, 'calc'),
+      { t: 'sl', x: 58.4, y: 33.6, w: 20.6, h: 43.7, g: 'sun', v: .55 }, { t: 'sl', cls: 'vol', x: 82, y: 33.6, w: 20.6, h: 43.7, g: 'vol', v: .8 },
+      { t: 'pl', x: 10.6, y: 80.2, w: 42.5, h: 18.3, g: 'moon', lb: 'Focus', exp: 'focus' }, { t: 'pl', x: 57.8, y: 80.2, w: 43.1, h: 18.3, g: 'torch', lb: 'Torch', sub: ['Off', 'On'] },
+      { t: 'pl', x: 10.6, y: 104.4, w: 42.5, h: 18.6, g: 'rot', lb: 'Orientation', sub: ['Unlocked', 'Locked'] }, rdb(67, 113.6, 'bell'), rdb(90.6, 113.6, 'timer', { on: 1, or: 1 }),
+      { t: 'media', x: 8.3, y: 127.4, w: 90.5, h: 91.5, exp: 'media' }],
+    [{ t: 'pl', x: 10.6, y: 40, w: 42.5, h: 18.3, g: 'bulb', lb: 'Lamp', sub: ['Off', 'On'] }, { t: 'pl', x: 57.8, y: 40, w: 43.1, h: 18.3, g: 'lockk', lb: 'Front Door', sub: ['Unlocked', 'Locked'] },
+      { t: 'pl', x: 10.6, y: 64, w: 42.5, h: 18.3, g: 'fan', lb: 'Fan', sub: ['Off', 'On'] }, { t: 'pl', x: 57.8, y: 64, w: 43.1, h: 18.3, g: 'homek', lb: 'Scenes' }],
+    [{ t: 'media', x: 8.3, y: 40, w: 90.5, h: 120, exp: 'media' }],
+    [rdb(21.5, 48, 'plane', { col: '#ff9f0a' }), rdb(45, 48, 'cell', { on: 1, col: '#30d158' }), rdb(68.5, 48, 'wifi', { on: 1, col: '#0a84ff' }), rdb(92, 48, 'bt', { on: 1, col: '#0a84ff' }),
+      rdb(21.5, 72, 'drop', { col: '#0a84ff' }), rdb(45, 72, 'hot', { col: '#30d158' })]
+  ];
+  var MODS = [];
+  PAGES.forEach(function (list, pg) {
+    var pe = document.createElement('div'); pe.className = 'pg'; pe.style.top = pg * SH + 'px'; pages.appendChild(pe);
+    list.forEach(function (m) {
+      m.pg = pg; var el = document.createElement('div');
+      el.className = 'm ' + m.t + (m.cls ? ' ' + m.cls : '') + (m.on ? ' on' : '') + (m.or ? ' or' : '');
+      el.style.cssText = 'left:' + m.x + 'px;top:' + m.y + 'px;width:' + m.w + 'px;height:' + m.h + 'px';
+      if (m.t === 'media') el.innerHTML = '<div class="np"><div class="art"></div><b>Low Orbit</b><small>Sola</small><div class="acn-bar"></div><div class="ctl"><i style="transform:scaleX(-1)"></i><i style="border-left-width:6px;border-top-width:4px;border-bottom-width:4px"></i><i></i></div><div class="vb"></div><div class="acn-ap">AirPlay</div></div>';
+      else if (m.t === 'sl') el.innerHTML = '<div class="f" style="height:' + m.v * 100 + '%"></div>' + svg(m.g);
+      else if (m.t === 'pl') el.innerHTML = svg(m.g) + '<span class="lb">' + m.lb + (m.sub ? '<small>' + m.sub[m.on ? 1 : 0] + '</small>' : '') + '</span>';
+      else el.innerHTML = svg(m.g);
+      if (m.on && m.col) { el.style.background = m.col; }
+      el.insertAdjacentHTML('beforeend', '<i class="hl"></i>');
+      pe.appendChild(el); m.el = el; MODS.push(m);
+    });
+  });
+  function setOn(m, on) {
+    m.on = on; m.el.classList.toggle('on', !!on);
+    m.el.style.background = on && m.col ? m.col : '';
+    var sm = m.el.querySelector('small'); if (sm && m.sub) sm.textContent = m.sub[on ? 1 : 0];
+  }
+
+  /* springs, Apple mapping: k = (2 pi / response)^2, c = 4 pi zeta / response.
+     iOS 26 footage at 60 fps: 92 % of the visible change 50 ms after the first change, settled about 0.2 s [measured].
+     response 0.25 s and zeta 1 [estimated] settle a tap-open in about 0.2 s. */
+  function sp(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var OPEN = sp(0.25, 1.0), FLICK = sp(0.25, 0.9), PAGE = sp(0.35, 1.0);
+  /* hold: press-in is a small shrink (response 0.2 s, zeta 1), the pop is ONE critically damped progress e (response 0.35 s, zeta 1),
+     so neither can overshoot and nothing grows, shrinks and grows again [estimated: UIKit/SwiftUI press feedback; no hold footage found] */
+  var POP = sp(0.35, 1.0), PRESS = sp(0.2, 1.0), PRESS_SCALE = 0.965, HL_MAX = 0.12;
+  var S = { x: 0, v: 0, T: 0, p: OPEN };     // Control Center progress 0..1
+  var E = { x: 0, v: 0, T: 0, p: POP };      // expanded module 0..1
+  var Q = { x: 1, v: 0, T: 1, p: PRESS };    // pressed module scale
+  var PG = { x: 0, v: 0, T: 0, p: PAGE };    // page index
+  var TRAVEL = 120;                          // px of finger travel for a full open; progress follows the finger 1:1 [doc WWDC18-803]
+  var HOLD = 0.5;                            // long-press threshold [estimated: UIKit default]
+  function rubber(d, dim) { return (1 - 1 / (d * 0.55 / dim + 1)) * dim; }
+  var RATE = 0.998; function project(v) { return (v / 1000) * RATE / (1 - RATE); }   // [estimated for Control Center]
+
+  var now = 0, g = null, trail = [], expMod = null, pressMod = null, lastPress = null;
+  function vel() {
+    var n = trail.length; if (n < 2) return 0;
+    var a = trail[n - 1]; if (now - a.t > 0.1) return 0;
+    var b = a; for (var i = n - 2; i >= 0; i--) { b = trail[i]; if (a.t - b.t >= 0.05) break; }
+    var dt = a.t - b.t; return dt > 0.008 ? (a.y - b.y) / dt : 0;
+  }
+  var cur = 0;
+  function modAt(q) { var oy = PG.x * SH; for (var i = 0; i < MODS.length; i++) { var m = MODS[i], y = m.y + m.pg * SH - oy; if (q.x >= m.x && q.x <= m.x + m.w && q.y >= y && q.y <= y + m.h) return m; } return null; }
+  function status(s) { rd.textContent = s; }
+  var OPENMSG = 'open: tap empty space or swipe up from the bottom edge to close';
+  function goPage(n) { n = Math.max(0, Math.min(PAGES.length - 1, n)); PG.T = n; cur = n; [].forEach.call(pi.children, function (c, i) { c.classList.toggle('cur', i === n); }); status('page ' + (n + 1) + ' of ' + PAGES.length + ': ' + ['favourites', 'Home', 'Music', 'connectivity'][n]); }
+  function setS(t, p) { S.T = t; S.p = p || OPEN; if (!t) { goPage(0); PG.x = PG.T; } status(t ? OPENMSG : 'closed'); }
+
+  function down(p) {
+    var q = L(p);
+    if (q.x < -4 || q.x > SW + 4 || q.y < -4 || q.y > SH + 4) return false;
+    trail = [{ y: p.y, t: now }];
+    if (E.T > 0.5) { var fr = xHit(q); g = { kind: fr ? 'xtoggle' : 'xclose', el: fr }; return true; }
+    if (S.T > 0.5 || S.x > 0.5) {
+      if (q.y > SH - 20) { g = { kind: 'close', x0: q.x, y0: q.y, s0: S.x, moved: false }; return true; }       // bottom edge: the close gesture [doc]
+      if (q.x > SW - 12 && q.y > 90 && q.y < 150) { var k = Math.floor((q.y - 92) / 14); g = { kind: 'pi', k: k }; return true; }   // right-edge page icons
+      if (q.y < 16 && q.x < 24) { g = { kind: 'plus' }; return true; }
+      if (q.y < 16 && q.x > SW - 22) { g = { kind: 'pwr', t0: now }; return true; }
+      var m = modAt(q);
+      if (m) {
+        g = { kind: 'press', m: m, x0: q.x, y0: q.y, t0: now, slider: m.t === 'sl' };
+        pressMod = m; m.el.classList.add('pr');
+        if (!g.slider) Q.T = PRESS_SCALE;                                       // immediate small press-in, eased by the PRESS spring
+        return true;
+      }
+      g = { kind: 'space', x0: q.x, y0: q.y, pg0: PG.x, moved: false }; return true;
+    }
+    if (q.x > SW * 0.6 && q.y < 26) { g = { kind: 'open', x0: q.x, y0: q.y, s0: S.x, moved: false }; return true; }   // top right corner [doc]
+    return false;
+  }
+  function move(p) {
+    if (!g) return;
+    var q = L(p); trail.push({ y: p.y, t: now }); if (trail.length > 30) trail.shift();
+    if (g.kind === 'open' || g.kind === 'close') {
+      var dy = q.y - g.y0;
+      if (!g.moved && Math.abs(dy) > 10) { g.moved = true; g.y0 = q.y; dy = 0; }
+      if (!g.moved) return;
+      var raw = g.s0 + dy / TRAVEL; g.raw = raw;
+      S.x = S.T = raw > 1 ? 1 + rubber((raw - 1) * TRAVEL, SH) / TRAVEL : raw < 0 ? 0 : raw; S.v = 0;
+      status('tracking your finger 1:1');
+    } else if (g.kind === 'space' || (g.kind === 'press' && !g.slider && g.paging)) {
+      var d2 = q.y - g.y0;
+      if (!g.moved && Math.abs(d2) > 10) { g.moved = true; g.y0 = q.y; d2 = 0; }
+      if (!g.moved) return;
+      var v = g.pg0 - d2 / SH;                                                // swipe up: next page down the column [doc iOS 18]
+      PG.x = PG.T = v < 0 ? -rubber(-v * SH, SH) / SH : v > PAGES.length - 1 ? PAGES.length - 1 + rubber((v - PAGES.length + 1) * SH, SH) / SH : v; PG.v = 0;
+    } else if (g.kind === 'press') {
+      if (g.slider) {
+        var m = g.m; m.v = Math.max(0, Math.min(1, m.v - (q.y - (g.ly == null ? g.y0 : g.ly)) / m.h)); g.ly = q.y;
+        m.el.querySelector('.f').style.height = m.v * 100 + '%';
+      } else if (Math.hypot(q.x - g.x0, q.y - g.y0) > 10) {             // moved off a tile: it becomes a page swipe
+        cancelPress(); g = { kind: 'space', x0: q.x, y0: q.y, pg0: PG.x, moved: true };
+      }
+    }
+  }
+  function cancelPress() { if (pressMod) { pressMod.el.classList.remove('pr'); pressMod = null; } Q.T = 1; if (g && g.kind === 'press') g.kind = 'none'; }
+  function up(p, cancel) {
+    if (!g) return;
+    var k = g.kind, gg = g; g = null;
+    if (k === 'open' || k === 'close') {
+      if (cancel) { S.T = gg.s0 > 0.5 ? 1 : 0; S.v = 0; return; }
+      if (!gg.moved) { if (k === 'open') setS(1); return; }
+      var v = vel(), proj = S.x + project(v) / TRAVEL;
+      S.v = v / TRAVEL; setS(proj > 0.5 ? 1 : 0, Math.abs(v) > 300 ? FLICK : OPEN);
+      if (k === 'open' && S.T && gg.raw > 1.5) goPage(2);                    // keep pulling down: the next groups (Music) [doc]
+    } else if (k === 'space') {
+      if (cancel) { goPage(Math.round(PG.x)); return; }
+      if (!gg.moved) { setS(0); return; }                                     // tap on empty space closes [doc]
+      var pv = -vel() / SH, target = Math.round(PG.x + Math.max(-.5, Math.min(.5, pv * .15)));
+      PG.v = pv; goPage(target);
+    } else if (k === 'pi') { if (!cancel && gg.k >= 0 && gg.k < PAGES.length) goPage(gg.k); }
+    else if (k === 'plus') { if (!cancel) status('+ adds or rearranges controls'); }
+    else if (k === 'pwr') { if (!cancel) status(now - gg.t0 > 0.8 ? 'held until the vibration: slide to power off' : 'power: touch and hold until you feel a vibration'); }
+    else if (k === 'press') {
+      var m = gg.m, held = now - gg.t0 >= HOLD; cancelPress();
+      if (cancel || gg.popped || gg.slider) return;
+      if (held) { status('held: options, no toggle'); return; }              // past the hold threshold the release does not toggle
+      if (m.t === 'rb' || (m.t === 'pl' && m.sub)) setOn(m, !m.on);
+      else if (m.exp) status('tap: opens the app; hold to expand');
+    } else if (k === 'xtoggle') { if (!cancel && gg.el) { [].forEach.call(xin.querySelectorAll('.fr'), function (f) { f.classList.toggle('on', f === gg.el && !f.classList.contains('on')); }); } }
+    else if (k === 'xclose') { if (!cancel) { collapse(); status(OPENMSG); } }
+  }
+
+  /* expanded module: ONE glass element morphs from the pressed module's frame to a panel anchored on that module.
+     frame = lerp(A, B, (e - eA) / (eB - eA)) with e the single POP spring; A and B are fixed for the whole segment, so the
+     frame is monotonic whenever e is. The module tile is hidden while .xp stands in for it (same glass, same rect at e = 0). */
+  var PR = { x: 8, y: 40, w: 96, h: 150 }, SEG = null, HL0 = 0;
+  function modRest(m) { return { x: m.x, y: m.y + m.pg * SH - PG.x * SH, w: m.w, h: m.h }; }
+  function scaled(r, k) { return { x: r.x + r.w * (1 - k) / 2, y: r.y + r.h * (1 - k) / 2, w: r.w * k, h: r.h * k }; }
+  function lerpR(a, b, u) { return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, w: a.w + (b.w - a.w) * u, h: a.h + (b.h - a.h) * u }; }
+  function curRect() { var A = SEG.A === 'rest' ? modRest(expMod) : SEG.A; return lerpR(A, SEG.B, cl((E.x - SEG.eA) / Math.max(1e-4, SEG.eB - SEG.eA))); }
+  function panelFor(m) {                                                  // 96 x 150 panel centred on the held module, kept on screen [estimated size]
+    var r = modRest(m), w = 96, h = 150;
+    return { x: Math.max(8, Math.min(SW - 8 - w, r.x + r.w / 2 - w / 2)), y: Math.max(30, Math.min(SH - 16 - h, r.y + r.h / 2 - h / 2)), w: w, h: h };
+  }
+  function collapse() {                                                   // same element, same spring, run back to the module's resting frame
+    if (!expMod || !SEG) { E.T = 0; return; }
+    SEG = { A: 'rest', eA: 0, B: curRect(), eB: Math.max(1e-3, E.x), back: true }; E.T = 0;
+  }
+  function xHit(q) { var els = xin.querySelectorAll('.fr'); for (var i = 0; i < els.length; i++) { var t = PR.y + els[i].offsetTop, l = PR.x + els[i].offsetLeft; if (q.x >= l && q.x <= l + els[i].offsetWidth && q.y >= t && q.y <= t + 22) return els[i]; } return null; }
+  function pop(m) {
+    var qs = Q.x, again = expMod === m && SEG && E.x > 0.001;
+    var start = again ? curRect() : scaled(modRest(m), qs);             // start exactly where the user sees the pressed module
+    if (!again) { E.x = 0; E.v = 0; }
+    HL0 = HL_MAX * cl((1 - qs) / (1 - PRESS_SCALE));
+    expMod = m; PR = panelFor(m); SEG = { A: start, eA: again ? E.x : 0, B: PR, eB: 1, qs: qs }; E.T = 1;
+    m.el.classList.remove('pr'); pressMod = null; lastPress = null; Q.x = Q.T = 1; Q.v = 0;   // tile is hidden now; its press scale lives on in SEG.A
+    xold.className = 'xold m ' + m.t; xold.style.width = m.w + 'px'; xold.style.height = m.h + 'px';
+    xold.innerHTML = m.el.innerHTML; var oh = xold.querySelector('.hl'); if (oh) oh.remove();
+    xin.style.width = PR.w + 'px'; xin.style.height = PR.h + 'px';
+    if (m.exp === 'media') xin.innerHTML = '<div class="np"><div class="art"></div><b>Low Orbit</b><small>Sola</small><div class="acn-bar"></div><div class="ctl"><i style="transform:scaleX(-1)"></i><i></i><i></i></div><div class="vb"></div></div>';
+    else xin.innerHTML = '<div style="height:4px"></div>' + ['Do Not Disturb', 'Personal', 'Sleep', 'Work'].map(function (n) { return '<div class="fr">' + n + '</div>'; }).join('');
+    status('module open: tap outside it to close');
+  }
+
+  var pid = null;
+  ctx.on(st, 'pointerdown', function (e) {
+    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
+    if (!down(P(e))) return;
+    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+  });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
+  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
+  ctx.on(root, 'keydown', function (e) {
+    if (['Enter', ' ', 'Escape', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== 'Enter' && e.key !== ' ' && !S.T && E.T <= 0.5) return;   // closed: Escape and the arrows go on to the page
+    e.preventDefault(); userTouch();
+    if (E.T > 0.5) { collapse(); return; }
+    if (e.key === 'ArrowDown' && S.T) { goPage(cur + 1); return; }
+    if (e.key === 'ArrowUp' && S.T) { goPage(cur - 1); return; }
+    if (e.key === 'Escape') setS(0); else if (e.key === 'Enter' || e.key === ' ') setS(S.T > 0.5 ? 0 : 1);
+  });
+
+  // ---- auto demo: [time, stageX, stageY, down] ----
+  function s2(x, y) { return [SX + x, SY + y]; }
+  var KF = [
+    [0, 330, 60, 0], [0.6].concat(s2(100, 8), [0]), [0.75].concat(s2(100, 8), [1]), [0.95].concat(s2(98, 40), [1]), [1.15].concat(s2(96, 82), [1]),
+    [1.3].concat(s2(95, 112), [1]), [1.31].concat(s2(95, 113), [0]),                                            // flick down from the corner, let go
+    [2.4].concat(s2(79, 89), [0]), [2.5].concat(s2(79, 89), [1]), [2.6].concat(s2(79, 89), [0]),                   // tap Torch
+    [3.5].concat(s2(53, 170), [0]), [3.6].concat(s2(53, 170), [1]), [4.4].concat(s2(53, 170), [1]), [4.42].concat(s2(53, 170), [0]),   // hold the media card: grows, pops open
+    [5.4].concat(s2(56, 214), [0]), [5.5].concat(s2(56, 214), [1]), [5.6].concat(s2(56, 214), [0]),                // tap outside the module
+    [6.4].concat(s2(50, 160), [0]), [6.5].concat(s2(50, 160), [1]), [6.75].concat(s2(50, 95), [1]), [6.76].concat(s2(50, 94), [0]),   // swipe up mid screen: next page
+    [7.9].concat(s2(106, 101), [0]), [8.0].concat(s2(106, 101), [1]), [8.1].concat(s2(106, 101), [0]),             // tap the heart: back to page one
+    [9.0].concat(s2(56, 238), [0]), [9.1].concat(s2(56, 236), [1]), [9.25].concat(s2(56, 200), [1]), [9.4].concat(s2(57, 150), [1]), [9.41].concat(s2(57, 148), [0]),   // swipe up from the bottom edge: close
+    [10.4, 330, 60, 0]
+  ];
+  var A = { on: false, t: 0, dn: false }, idleAt = 0;
+  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 7; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        if (!a[3]) u = u * u * (3 - 2 * u);
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    A.t += dt;
+    var k = kfAt(A.t), p = { x: k.x, y: k.y };
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; gf.classList.toggle('dn', k.d);
+    if (k.d && !A.dn) { if (!down(p)) k.d = false; } else if (k.d) move(p); else if (A.dn) up(p);
+    A.dn = k.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  }
+
+  // ---- physics and render ----
+  function step(s, h) {
+    if (RM) { s.x = s.T; s.v = 0; return; }
+    var a = -s.p.k * (s.x - s.T) - s.p.c * s.v; s.v += a * h; s.x += s.v * h;
+    if (Math.abs(s.x - s.T) < 0.0005 && Math.abs(s.v) < 0.005) { s.x = s.T; s.v = 0; }
+  }
+  function physics(h) {
+    if (!(g && (g.kind === 'open' || g.kind === 'close') && g.moved)) step(S, h);
+    if (!(g && g.kind === 'space' && g.moved)) step(PG, h);
+    if (g && g.kind === 'press' && !g.slider && !g.popped && g.m.exp && now - g.t0 >= HOLD) { var pm = g.m; g.popped = true; g = null; pop(pm); }   // hold threshold: one pop, no reset of the press scale
+    step(Q, h); step(E, h);
+    if (S.T === 0 && S.x < 0.02 && (E.T || E.x)) { E.T = 0; E.x = 0; E.v = 0; SEG = null; }
+  }
+  function cl(x) { return Math.max(0, Math.min(1, x)); }
+  function ease(x) { x = cl(x); return 1 - Math.pow(1 - x, 2); }
+  function render() {
+    var p = S.x, pc = cl(p);
+    /* one progress curve drives blur, dim and the glass together: no frame shows a blurred wallpaper without controls [measured] */
+    var b = ease(pc), to = ease(pc * 1.3);
+    home.style.filter = b > 0.001 ? 'blur(' + (8 * b).toFixed(2) + 'px)' : 'none';   // radius [estimated]
+    shade.style.opacity = (0.2 * b).toFixed(3);                                       // dim 15-25 % [estimated from footage]
+    chrome.style.opacity = to.toFixed(3);
+    arw.style.opacity = pc > 0.05 ? 0 : 1;
+    root.classList.toggle('ccopen', S.T > 0.5);
+    pages.style.transform = 'translateY(' + (-PG.x * SH).toFixed(2) + 'px)';
+    /* tiles fade and scale slightly IN PLACE (no travel from the corner); overshoot capped near 2 %, rest scale exactly 1 */
+    var sx = S.x, s = 0.92 + 0.08 * Math.min(1, sx) + 0.08 * Math.max(0, sx - 1) * 0.25;
+    var e = E.x, ec = cl(e), xon = !!(expMod && SEG && (e > 0.001 || E.T));
+    if (expMod && !xon && !E.T) { expMod = null; SEG = null; }
+    var bl = xon ? (5 * ec) : 0;                                          // other modules fade to 0.35 and blur 5 px [estimated]
+    MODS.forEach(function (m) {
+      var ps = (pressMod === m || m === lastPress) ? Q.x : 1;
+      m.el.style.transform = 'scale(' + (s * ps).toFixed(4) + ')';
+      var hl = m.el.lastChild; hl.style.opacity = ps < 1 ? (HL_MAX * cl((1 - ps) / (1 - PRESS_SCALE))).toFixed(3) : 0;   // highlight follows the press spring, no flash
+      if (xon && m === expMod) { m.el.style.opacity = 0; m.el.style.filter = ''; return; }
+      m.el.style.opacity = (to * (1 - 0.65 * (xon ? ec : 0))).toFixed(3);
+      m.el.style.filter = bl > 0.01 ? 'blur(' + bl.toFixed(2) + 'px)' : '';
+    });
+    if (pressMod) lastPress = pressMod; else if (Math.abs(Q.x - 1) < 0.0005) lastPress = null;
+    if (xon) {
+      var r = curRect(), m = expMod;
+      xp.style.transform = 'translate(' + r.x.toFixed(3) + 'px,' + r.y.toFixed(3) + 'px)';
+      xp.style.width = r.w.toFixed(3) + 'px'; xp.style.height = r.h.toFixed(3) + 'px';
+      xp.style.borderRadius = (10 + 6 * ec).toFixed(2) + 'px';
+      xp.style.opacity = cl(S.x * 2).toFixed(3);
+      var k = Math.min(r.w / m.w, r.h / m.h);                               // old content rides on the same surface and fades out over e 0..0.3
+      xold.style.transform = 'scale(' + k.toFixed(4) + ')';
+      xold.style.opacity = (1 - cl(e / 0.3)).toFixed(3);
+      xin.style.transform = 'translate(' + ((r.w - PR.w) / 2).toFixed(2) + 'px,' + ((r.h - PR.h) / 2).toFixed(2) + 'px)';
+      xin.style.opacity = cl((e - 0.5) / 0.5).toFixed(3);                   // new content fades in over e 0.5..1
+      xhl.style.opacity = SEG.back ? 0 : (HL0 * (1 - cl(e / 0.3))).toFixed(3);
+      xdim.style.opacity = (0.2 * ec).toFixed(3);
+    } else { xp.style.opacity = 0; xdim.style.opacity = 0; }
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !g && !RM && now > idleAt) { A.on = true; A.t = 0; A.dn = false; if (S.T) { collapse(); setS(0); } }
+    if (A.on) runAuto(d);
+    acc += d; while (acc >= DT) { physics(DT); acc -= DT; }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  render(); start();
+};
+CODE['control-center-open'] = [
+  '// open: swipe down from the top-right corner; the finger drives one progress p, 1:1 over 120 px',
+  'const OPEN = { response: 0.25, damping: 1 };       // settles in about 0.2 s (60 fps footage)',
+  'function render(p) {                               // blur, dim and the glass all come from p: no empty blurred frame',
+  '  const b = 1 - (1 - p) ** 2, t = 1 - (1 - Math.min(1, p * 1.3)) ** 2;',
+  '  home.style.filter = `blur(${8 * b}px)`;           // 8 px blur, 0.2 dim: estimates',
+  '  shade.style.opacity = 0.2 * b;',
+  '  tiles.forEach(m => { m.style.opacity = t;          // tiles fade and scale in place, no travel',
+  '    m.style.transform = `scale(${0.92 + 0.08 * p})`; });',
+  '}',
+  '// hold a module: one surface, one curve. Press-in first, then the same glass grows open',
+  'const PRESS = { response: 0.2, damping: 1 }, PRESS_SCALE = 0.965, HOLD = 0.5;   // estimates',
+  'const POP = { response: 0.35, damping: 1 };        // no overshoot, so the panel never bounces',
+  'function pop(m) {                                  // start from the pressed tile as you see it',
+  '  from = scaled(rectOf(m), pressScale);            // the press scale is never reset to 1',
+  '  to = panelCentredOn(m, 96, 150);',
+  '  e.target = 1;                                    // frame = lerp(from, to, e)',
+  '}',
+  '// old content fades out over e 0..0.3, new content in over e 0.5..1; other tiles fade to 0.35 and blur 5 px'
+].join('\n');
+
+/* ---------- Siri edge glow ---------- */
+demos['siri-edge-glow'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="asi"><div class="st"><div class="tx"><div class="h1">Tap the screen</div><div class="h2">Stands in for a double-tap on the bottom edge (Type to Siri) or &quot;Hey Siri&quot;. The light rises from the bottom edge, wraps the screen and drifts in colour while Siri listens. Tap again to stop.</div><div class="asi-rd">idle</div></div><div class="scr"><div class="ct" aria-hidden="true"><div class="asi-bar"><span>9:41</span><i></i></div><div class="clock">9:41</div><div class="date">Friday 5 December</div><div class="wd"><div class="w"><b>12&deg;</b><span>Partly cloudy</span></div><div class="w"><b>3</b><span>reminders</span></div></div></div><div class="dim"></div><div class="glow" aria-hidden="true"><div class="l l3"><div class="ring"></div></div><div class="l l2"><div class="ring"></div></div><div class="l l1"><div class="ring"></div></div></div><button type="button" class="hit" aria-label="Start or stop Siri" aria-pressed="false"></button></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), hit = root.querySelector('.hit'), rd = root.querySelector('.asi-rd');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  var on = false, vis = true, idleT = 0, offT = 0, userUntil = 0;
+  var fadeT = 0;
+  function set(o) {
+    clearTimeout(fadeT);
+    if (!o && on) { st.classList.add('fade'); fadeT = setTimeout(function () { st.classList.remove('fade'); }, 450); }   // keep drifting while it fades out
+    if (o) st.classList.remove('fade');
+    on = o; st.classList.toggle('on', o); hit.setAttribute('aria-pressed', o ? 'true' : 'false'); rd.textContent = o ? 'listening' : 'idle'; }
+  ctx.on(hit, 'click', function () { clearTimeout(offT); userUntil = performance.now() + 6000; set(!on); schedule(); });
+  /* idle preview: wake, listen for a moment, let go */
+  function schedule() {
+    clearTimeout(idleT);
+    if (RM || !vis) return;
+    idleT = setTimeout(function () {
+      if (!vis) return;
+      if (performance.now() < userUntil) { schedule(); return; }
+      if (on) { set(false); schedule(); return; }
+      set(true); offT = setTimeout(function () { if (performance.now() < userUntil) return; set(false); schedule(); }, 3200);
+    }, Math.max(on ? 4200 : 1800, userUntil - performance.now()));
+  }
+  n28Vis(st0, ctx, function (on) {
+    vis = on; st.classList.toggle('paused', !vis);
+    if (!vis) { clearTimeout(idleT); clearTimeout(offT); } else schedule();
+  });
+  ctx.offs.push(function () { vis = false; });
+  schedule();
+};
+CODE['siri-edge-glow'] = [
+  '@property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }',
+  '@property --r { syntax: "<angle>"; inherits: true; initial-value: 0deg; }',
+  '/* wake: a conic mask centred on the bottom edge (180deg) opens both ways, about 0.45 s */',
+  '.glow { position: absolute; inset: 0; border-radius: inherit; opacity: 0; --r: 0deg; --a: 180deg;',
+  '  mask: conic-gradient(transparent calc(180deg - var(--r) / 2 - 22deg), #000 calc(180deg - var(--r) / 2),',
+  '    #000 calc(180deg + var(--r) / 2), transparent calc(180deg + var(--r) / 2 + 22deg));',
+  '  transition: opacity .38s cubic-bezier(.4, 0, .2, 1), --r 0s .4s; }',
+  '.on .glow { opacity: 1; --r: 400deg; animation: drift 3.6s linear infinite;',
+  '  transition: opacity .18s ease-out, --r .45s cubic-bezier(.25, .8, .3, 1); }',
+  '/* three rings of one conic gradient: thin at the rim, a soft haze inward (widths and blurs are estimates) */',
+  '.ring { position: absolute; inset: 0; border-radius: inherit; padding: var(--w);',
+  '  background: conic-gradient(from calc(var(--a) - 20deg), #8d9fff, #bc82f3, #c686ff, #ffba71, #ff6778, #f5b9ea, #8d9fff);',
+  '  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }',
+  '.l1 .ring { --w: 3px; }  .l2 { filter: blur(5px); } .l2 .ring { --w: 7px; }',
+  '.l3 { filter: blur(14px); opacity: .7; } .l3 .ring { --w: 16px; }',
+  '@keyframes drift { from { --a: 180deg; } to { --a: -180deg; } }   /* blue leads at the bottom */',
+  '.on .dim { opacity: .24; }   /* a warm dim, #241022 */'
+].join('\n');
+
+/* ---------- Dynamic Island morph ---------- */
+demos['dynamic-island-morph'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="adi" role="application" aria-label="Dynamic Island. A tap opens the app. Press and hold the island to expand it. Tap outside or swipe up to collapse."><div class="st"><div class="scr"><div class="wall" aria-hidden="true"></div><div class="adi-sb" aria-hidden="true"><span>9:41</span><span class="ic"><i></i><i></i><i></i><b></b></span></div><div class="clock" aria-hidden="true">9:41</div><div class="date" aria-hidden="true">Saturday 5 December</div><button class="is" type="button" aria-label="Music Live Activity. Press and hold to expand. Enter expands, Escape collapses."><span class="c adi-cm"><span class="art"></span><span class="eq"><i></i><i></i><i></i><i></i></span></span><span class="c mn"><span class="art sm"></span></span><span class="c full"><span class="row"><span class="art big"></span><span class="meta"><b>Midnight City</b><small>M83</small></span><span class="eq lg"><i></i><i></i><i></i><i></i></span></span><span class="adi-bar"><span class="fill"></span></span><span class="ctl"><i class="prev"></i><i class="pause"></i><i class="next"></i></span></span></button><span class="dt" aria-hidden="true"><span class="ring"></span></span><div class="cap"><span class="adi-stt">idle</span><span class="hn">press and hold the island</span></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), scr = $('.scr'), is = $('.is'), cm = $('.adi-cm'), mn = $('.mn'), full = $('.full'), dt = $('.dt'), ring = $('.ring'), stt = $('.adi-stt'), hn = $('.hn'), gf = $('.gf'), fill = $('.fill');
+  ctx.dragArea(is);   // touch-action:none: a finger swipe over it scrolls the page until the tile is tapped
+  ctx.offs.push(function () { clearInterval(tick); });
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = scr.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+
+  /* sizes: HIG Live Activities table for a 393 x 852 pt screen, drawn at 0.73 px per pt (screen 287 px wide).
+     idle pill ~126 x 37 pt [community]; compact 52.33 + sensor + 52.33 wide, SAME 36.67 pt height [doc];
+     minimal circle 36.67 pt [doc]; expanded 371 x 84-160 pt [doc], here 150 pt tall. Corner radius of expanded [estimated]. */
+  var SW = 287, K = .73;
+  var G = {
+    idle: { w: 126 * K, h: 36.67 * K, r: 36.67 * K / 2 },
+    compact: { w: (126 + 2 * 52.33) * K, h: 36.67 * K, r: 36.67 * K / 2 },
+    minimal: { w: (126 + 36.67) * K, h: 36.67 * K, r: 36.67 * K / 2 },
+    full: { w: 371 * K, h: 150 * K, r: 44 * K }
+  };
+  /* one spring per dimension, damping ratio 1 (no overshoot visible in WWDC23-10194 footage), response 0.39 s so the
+     shape reaches 98 % in about 0.36 s [measured 0.33-0.40 s]. Apple mapping: k = (2 pi / response)^2, c = 4 pi zeta / response */
+  function sp(resp, z, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * z / resp, x: p, v: 0, t: p }; }
+  function step(s, d) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * d; s.x += s.v * d; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  var W = sp(.39, 1, G.idle.w), H = sp(.39, 1, G.idle.h), R = sp(.39, 1, G.idle.r);
+  var SWL = sp(.25, .8, 1);      // press swell [estimated 1.04]
+  var BL = sp(.15, 1, 0);        // content blur while pressed
+  var DTx = sp(.39, 1, 0);       // detached minimal bubble, 0..1
+  var state = 'idle', alert = false, press = null, holdT = 0, simT = 0, secs = 724, prog = 38;
+  var HOLD = .5;                 // UILongPressGestureRecognizer default [doc]; island value [estimated]
+  function setState(s, why) {
+    state = s; alert = why === 'alert';
+    var g = G[s]; W.t = g.w; H.t = g.h; R.t = g.r; DTx.t = s === 'minimal' ? 1 : 0;
+    stt.textContent = s === 'full' ? (alert ? 'expanded (alert)' : 'expanded') : s;
+    kick();
+  }
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function render() {
+    var w = W.x, h = H.x, sw = SWL.x, cx = SW / 2;
+    is.style.left = (cx - w / 2).toFixed(2) + 'px';
+    is.style.width = w.toFixed(2) + 'px'; is.style.height = h.toFixed(2) + 'px'; is.style.borderRadius = R.x.toFixed(2) + 'px';
+    is.style.transform = 'scale(' + sw.toFixed(4) + ')';
+    // key line in the activity tint, only with an activity on a dark backdrop [doc HIG]
+    is.style.boxShadow = state === 'idle' ? 'none' : '0 0 0 1px rgba(190,120,255,.32)';
+    var p = cl((h - G.compact.h) / (G.full.h - G.compact.h));           // growth toward expanded
+    var b = BL.x * 3;
+    var cmo = state === 'compact' || (state === 'full' && p < .99) || (state === 'idle' && w > G.idle.w + 4) ? 1 - cl(p / .3) : 0;
+    if (state === 'idle') cmo = cl((w - G.idle.w) / (G.compact.w - G.idle.w));
+    if (state === 'minimal') cmo = 0;
+    cm.style.opacity = cmo.toFixed(3); cm.style.filter = 'blur(' + (b + cl(p / .3) * 4).toFixed(2) + 'px)';
+    var fo = cl((p - .6) / .4);                                         // new content arrives at ~60 % of the growth and sharpens [measured]
+    full.style.opacity = fo.toFixed(3); full.style.filter = 'blur(' + ((1 - fo) * 6 + (state === 'full' ? b : 0)).toFixed(2) + 'px)';
+    var mo = state === 'minimal' ? cl((w - G.idle.w) / (G.minimal.w - G.idle.w)) : 0;
+    mn.style.opacity = mo.toFixed(3);
+    var d = DTx.x;
+    dt.style.opacity = cl(d).toFixed(3);
+    dt.style.left = (cx + w / 2 - 27 + d * 32).toFixed(2) + 'px';
+    dt.style.transform = 'scale(' + (.4 + .6 * cl(d)).toFixed(3) + ')';
+  }
+  var DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var d = last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts; acc += d;
+    while (acc >= DT) {
+      simT += DT;
+      if (press && !press.fired && simT - press.t0 >= HOLD && (state === 'compact' || state === 'minimal')) { press.fired = true; SWL.t = 1; setState('full', 'hold'); }
+      [W, H, R, SWL, BL, DTx].forEach(function (s) { step(s, DT); });
+      acc -= DT;
+    }
+    if (A.on) runAuto(d);
+    render();
+    var busy = A.on || press || [W, H, R, SWL, BL, DTx].some(function (s) { return !still(s, .01); });
+    if (busy && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  var capT = 0;
+  function flashCap(t) { hn.textContent = t; clearTimeout(capT); capT = setTimeout(function () { hn.textContent = 'press and hold the island'; }, 1600); }
+
+  function onIsland(p) { var r = is.getBoundingClientRect(), s = scr.getBoundingClientRect(); return p.x >= (r.left - s.left) / SC - 6 && p.x <= (r.right - s.left) / SC + 6 && p.y >= (r.top - s.top) / SC - 6 && p.y <= (r.bottom - s.top) / SC + 6; }
+  function pdown(p) {
+    if (onIsland(p) && state !== 'idle') {
+      press = { t0: simT, fired: state === 'full', y0: p.y };
+      if (state !== 'full') { SWL.t = 1.04; BL.t = 1; }                 // finger lands: the island swells and its content blurs
+      kick(); return true;
+    }
+    if (state === 'full') { press = { outside: true, y0: p.y }; return true; }
+    return false;
+  }
+  function pmove(p) {
+    if (press && state === 'full' && press.y0 - p.y > 24) { press = null; SWL.t = 1; BL.t = 0; setState(lastCompact(), 'swipe'); }   // swipe up collapses [estimated]
+  }
+  function pup(p) {
+    if (!press) return;
+    var pr = press; press = null; SWL.t = 1; BL.t = 0; kick();
+    if (pr.outside) { setState(lastCompact(), 'tap'); return; }         // tap outside collapses [estimated]
+    if (!pr.fired) flashCap('tap: opens Music');                        // a tap opens the app; nothing else changes [doc]
+    else if (state === 'full' && simT - pr.t0 < HOLD) flashCap('tap: opens Music');
+  }
+  var hasTimer = false;
+  function lastCompact() { return hasTimer ? 'minimal' : 'compact'; }
+  var pid = null;
+  ctx.on(root, 'pointerdown', function (e) { if (e.button > 0) return; userTouch(); if (pdown(P(e))) { pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {} } });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId === pid) pmove(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; pup(P(e)); });
+  ctx.on(st, 'pointercancel', function () { pid = null; press = null; SWL.t = 1; BL.t = 0; kick(); });
+  ctx.on(root, 'contextmenu', function (e) { e.preventDefault(); });
+  ctx.on(is, 'keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && state !== 'full' && state !== 'idle') { e.preventDefault(); userTouch(); setState('full', 'key'); }
+    else if (e.key === 'Escape' && state === 'full') { e.preventDefault(); userTouch(); setState(lastCompact(), 'key'); }
+  });
+  ctx.on(is, 'click', function (e) { if (e.detail === 0) e.preventDefault(); });
+
+  /* idle preview: an activity starts, an alert expands it by itself and it folds back, then a ghost finger
+     taps (opens the app), presses and holds (expands), taps outside; a second activity splits into minimal. */
+  var SEQ = [
+    { wait: 1.0, act: function () { setState('idle'); hasTimer = false; } },
+    { wait: 1.4, act: function () { setState('compact', 'start'); } },
+    { wait: 1.6, act: function () { setState('full', 'alert'); } },
+    { wait: 3.5, act: function () { setState('compact', 'auto'); } },          // alert expansion collapses by itself [doc], delay [estimated]
+    { wait: 1.0, tap: true, to: function () { return { x: SW / 2 + 40, y: 21 }; }, hold: .12, after: 1.0 },
+    { wait: 0, tap: true, to: function () { return { x: SW / 2 - 40, y: 21 }; }, hold: .9, after: 1.6 },
+    { wait: 0, tap: true, to: function () { return { x: SW / 2, y: 205 }; }, hold: .1, after: 1.2 },
+    { wait: .2, act: function () { hasTimer = true; setState('minimal', 'second'); } },
+    { wait: 2.6, act: function () { hasTimer = false; setState('compact', 'timer ended'); } },
+    { wait: 2.0, act: function () { setState('idle', 'ended'); } },
+    { wait: 1.2 }
+  ];
+  var A = { on: false, i: 0, t: 0, p: { x: SW / 2 + 90, y: 210 } }, idleTimer = 0;
+  function userTouch() { if (A.on) { if (A.dn) { press = null; SWL.t = 1; BL.t = 0; } A.on = false; A.dn = false; gf.style.opacity = 0; } clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 10000); if (state === 'idle') setState('compact', 'start'); }
+  function startAuto() { if (RM || !vis || press) return; A.on = true; A.i = 0; A.t = 0; A.to = null; A.dn = false; kick(); }
+  function runAuto(d) {
+    var s = SEQ[A.i]; A.t += d;
+    if (!s.tap) {
+      if (A.t >= (s.wait || 0)) { if (s.act) s.act(); next(); }
+      return;
+    }
+    if (!A.to) { A.from = { x: A.p.x, y: A.p.y }; A.to = s.to(); }
+    var mv = .6, u = Math.min(1, A.t / mv), e = u * u * (3 - 2 * u);
+    A.p = { x: A.from.x + (A.to.x - A.from.x) * e, y: A.from.y + (A.to.y - A.from.y) * e };
+    var dn = A.t > mv && A.t < mv + s.hold;
+    if (dn && !A.dn) pdown(A.p); else if (!dn && A.dn) pup(A.p);
+    A.dn = dn;
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + (A.p.x + 36.5) + 'px,' + A.p.y + 'px)'; gf.classList.toggle('dn', dn);
+    if (A.t > mv + s.hold + s.after) next();
+  }
+  function next() { A.i++; A.t = 0; A.to = null; if (A.i >= SEQ.length) A.i = 0; if (!SEQ[A.i].tap) gf.style.opacity = 0; }
+  var tick = setInterval(function () {      // the song plays on and the timer counts down
+    if (!vis) return;
+    secs = secs > 0 ? secs - 1 : 900; ring.style.setProperty('--p', Math.round(secs / 900 * 100) + '%');
+    prog = prog >= 100 ? 0 : prog + .6; fill.style.width = prog + '%';
+  }, 1000);
+  n28Vis(st0, ctx, function (on) { vis = on; root.classList.toggle('adi-off', !on); if (vis) { kick(); if (!A.on) { clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 600); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } });   // re-arm the preview when the tile scrolls into view
+  ctx.offs.push(function () { vis = false; if (raf) cancelAnimationFrame(raf); raf = 0; clearTimeout(idleTimer); });
+  render();
+  if (RM) setState('compact', 'start');
+  idleTimer = setTimeout(startAuto, 600);
+};
+CODE['dynamic-island-morph'] = [
+  '// sizes from the HIG Live Activities table (393 x 852 pt screen), in pt',
+  'const G = { idle: [126, 36.67], compact: [126 + 2 * 52.33, 36.67],   // same height as idle',
+  '            minimal: [126 + 36.67, 36.67], full: [371, 150] };        // expanded is 371 x 84-160',
+  '// one spring per dimension: damping 1 and response 0.39 s, 98 % in about 0.36 s, no overshoot',
+  'const W = spring(0.39, 1), H = spring(0.39, 1), R = spring(0.39, 1);',
+  'island.onpointerdown = () => {                    // the finger lands: a small swell, the content blurs',
+  '  swell.target = 1.04; blur.target = 1;',
+  '  holdTimer = setTimeout(() => setState("full"), 500);   // touch and hold expands',
+  '};',
+  'island.onpointerup = () => {',
+  '  swell.target = 1; blur.target = 0;',
+  '  if (!expanded()) { clearTimeout(holdTimer); openApp(); }   // a tap opens the app, the shape stays',
+  '};',
+  'function render() {                               // p: growth from compact to expanded',
+  '  const p = clamp((H.x - G.compact[1]) / (G.full[1] - G.compact[1]));',
+  '  compact.style.opacity = 1 - clamp(p / 0.3);       // old content goes over the first 30 %',
+  '  full.style.opacity = clamp((p - 0.6) / 0.4);       // new content arrives at 60 % and sharpens',
+  '}'
+].join('\n');
+
+/* ---------- symbol bounce ---------- */
+demos['symbol-bounce'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="asb"><div class="st"><div class="asb-card"><button type="button" class="b" style="--c:#ff375f" aria-label="Heart, one layer. Tap to bounce"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="base"><path class="sh" d="M16 27.2S4.2 20.3 4.2 11.9A6.6 6.6 0 0 1 16 8a6.6 6.6 0 0 1 11.8 3.9C27.8 20.3 16 27.2 16 27.2z"/></g></svg><span>Heart</span></button><button type="button" class="b" style="--c:#ffd60a" aria-label="Star, one layer. Tap to bounce"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="base"><path class="sh" d="M16 4.2l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.8l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></g></svg><span>Star</span></button><button type="button" class="b" style="--c:#0a84ff" aria-label="Bookmark, one layer. Tap to bounce"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="base"><path class="sh" d="M9 4.5h14a1.6 1.6 0 0 1 1.6 1.6v21.1L16 21.6l-8.6 5.6V6.1A1.6 1.6 0 0 1 9 4.5z"/></g></svg><span>Save</span></button><button type="button" class="b" style="--c:#30d158" aria-label="Check mark in a circle, two layers. Tap to bounce"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="base"><circle class="sh" cx="16" cy="16" r="11.6"/></g><g class="top"><path class="tk" d="M10.8 16.4l3.6 3.6 7-7.4"/></g></svg><span>Done</span></button></div><div class="ctl"><div class="asb-seg" role="group" aria-label="Direction"><button type="button" class="on" data-d="up" aria-pressed="true">.up</button><button type="button" data-d="down" aria-pressed="false">.down</button></div><button type="button" class="tg" aria-pressed="false">repeat(2)</button></div><div class="asb-hint">Tap a symbol: it bounces once. Done bounces by layer</div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), btns = [].slice.call(root.querySelectorAll('.b')), segs = root.querySelectorAll('.asb-seg button'), tg = root.querySelector('.tg');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  /* Measured on WWDC23-10258 (29.97 fps, bbox width per frame, two symbols, every repeat identical).
+     .bounce.up: slow start, width peak 1.25 at about 170 ms, trough .92 at about 400 ms (held 3 frames), rest at 650 ms.
+     Height moves less than width: peak about 1.19 to 1.20, trough about .93. Linear between the 33 ms samples. */
+  var F = 1000 / 29.97;
+  var UP_W = [1, 1.02, 1.05, 1.11, 1.17, 1.23, 1.25, 1.24, 1.20, 1.12, 1.05, .97, .93, .92, .92, .93, .94, .96, .97, .99, 1];
+  var UP_T = UP_W.map(function (_, i) { return i === 0 ? 0 : (i - .5) * F; });       // onset half a frame before the first changed frame
+  /* .bounce.down: shrinks first to about .74 at 230 ms, overshoots to about 1.10 at 450 ms, rests at 650 ms */
+  var DN_W = [1, .99, .95, .86, .80, .75, .80, .90, 1, 1.08, 1.10, 1.06, 1.02, 1];
+  var DN_T = [0, 46, 92, 138, 184, 230, 274, 318, 362, 406, 450, 517, 583, 650];
+  function hOf(w) { return w >= 1 ? 1 + (w - 1) * .79 : 1 + (w - 1) * .875; }
+  function frames(W, T, lift) {
+    var D = T[T.length - 1];
+    return W.map(function (w, i) {
+      var ty = lift ? -Math.max(0, (w - 1) / .25) * lift : 0;      // upper layer lifts beyond the base as it swells
+      return { offset: T[i] / D, transform: 'translateY(' + ty.toFixed(2) + 'px) scale(' + w.toFixed(3) + ',' + hOf(w).toFixed(3) + ')', easing: 'linear' };
+    });
+  }
+  var dir = 'up', rep2 = false, vis = false, userUntil = 0, timer = 0, k = 0;
+  function bounce(b) {
+    var base = b.querySelector('.base'), top = b.querySelector('.top');
+    [base, top].forEach(function (g) { if (g) g.getAnimations().forEach(function (a) { a.cancel(); }); });   // a re-tap starts over [demo choice, not documented]
+    if (RM) { [base, top].forEach(function (g) { if (g) g.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }); }); return; }   // [estimated]
+    var W = dir === 'up' ? UP_W : DN_W, T = dir === 'up' ? UP_T : DN_T, D = T[T.length - 1], n = rep2 ? 2 : 1;
+    base.animate(frames(W, T, 0), { duration: D, iterations: n });
+    // by layer: the upper layer follows the base about 3 frames (100 ms) late and lifts about 14% of the symbol size further (32-unit box: 3.2 units)
+    if (top) top.animate(frames(W, T, 3.2), { duration: D, delay: 100, iterations: n });
+  }
+  btns.forEach(function (b) { ctx.on(b, 'click', function () { userUntil = Date.now() + 5000; bounce(b); }); });
+  for (var i = 0; i < segs.length; i++) ctx.on(segs[i], 'click', function () {
+    userUntil = Date.now() + 5000; dir = this.getAttribute('data-d');
+    for (var j = 0; j < segs.length; j++) { var on = segs[j] === this; segs[j].classList.toggle('on', on); segs[j].setAttribute('aria-pressed', on); }
+  });
+  ctx.on(tg, 'click', function () { userUntil = Date.now() + 5000; rep2 = !rep2; tg.setAttribute('aria-pressed', rep2); });
+  /* idle helper: replay one bounce at a time; a real symbol only bounces on a trigger */
+  function tick() {
+    clearTimeout(timer); timer = 0;
+    if (!vis) return;
+    if (Date.now() >= userUntil) bounce(btns[k++ % btns.length]);
+    timer = setTimeout(tick, k % btns.length === 0 ? 2200 : 1300);
+  }
+  function setVis(v) { vis = v; if (v) { if (!timer) timer = setTimeout(tick, 700); } else { clearTimeout(timer); timer = 0; } }
+  n28Vis(st0, ctx, setVis);
+  ctx.offs.push(function () { setVis(false); });
+};
+CODE['symbol-bounce'] = [
+  '// measured on WWDC23 session 10258 (29.97 fps): width per frame of .bounce.up',
+  'const F = 1000 / 29.97;',
+  'const UP = [1, 1.02, 1.05, 1.11, 1.17, 1.23, 1.25, 1.24, 1.2, 1.12, 1.05, .97, .93, .92, .92, .93, .94, .96, .97, .99, 1];',
+  'const h = w => w >= 1 ? 1 + (w - 1) * .79 : 1 + (w - 1) * .875;   // height moves less than width',
+  'const keys = (lift = 0) => UP.map((w, i) => ({',
+  '  offset: i ? (i - .5) * F / 650 : 0, easing: "linear",',
+  '  transform: `translateY(${-Math.max(0, (w - 1) / .25) * lift}px) scale(${w}, ${h(w)})`,',
+  '}));',
+  'function bounce(symbol) {                         // discrete: once per trigger, the symbol never changes',
+  '  base.animate(keys(), { duration: 650 });',
+  '  top?.animate(keys(3.2), { duration: 650, delay: 100 });   // by layer: 100 ms late, lifts a bit more',
+  '}',
+  '// SwiftUI: Image(systemName: "heart.fill").symbolEffect(.bounce.up, value: count)'
+].join('\n');
+
+/* ---------- symbol wiggle ---------- */
+demos['symbol-wiggle'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="asw"><div class="st"><div class="row"><button type="button" class="w" data-def="cw" aria-label="Alarm, default wiggle rotates. Tap to wiggle once"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="g"><circle cx="16" cy="17.5" r="9.2" class="ln"/><path class="ln" d="M16 12.5 V17.8 L19.4 19.8"/><path class="ln" d="M5.2 9.2 A5.6 5.6 0 0 1 9.6 4.8 M26.8 9.2 A5.6 5.6 0 0 0 22.4 4.8"/><path class="ln" d="M9.8 25.6 L8 27.6 M22.2 25.6 L24 27.6"/></g></svg></span><span class="l">alarm</span></button><button type="button" class="w" data-def="right" aria-label="Arrow right in a circle, default wiggle follows the arrow. Tap to wiggle once"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="g"><circle cx="16" cy="16" r="13" class="ln"/><path class="ln" d="M9.6 16 H22 M17.2 11 L22.2 16 L17.2 21"/></g></svg></span><span class="l">arrow.right.circle</span></button><button type="button" class="w" data-def="a315" aria-label="Paper plane, custom angle 315 degrees. Tap to wiggle once"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="g"><path class="ln" d="M27.4 4.6 L4.8 14.2 L14 17.9 L17.8 27.2 Z M27.4 4.6 L14 17.9"/></g></svg></span><span class="l">custom(315)</span></button></div><div class="asw-seg" role="group" aria-label="Wiggle direction"><button type="button" class="on" data-d="def" aria-pressed="true">Default</button><button type="button" data-d="left" aria-pressed="false" aria-label="Left">&#8592;</button><button type="button" data-d="right" aria-pressed="false" aria-label="Right">&#8594;</button><button type="button" data-d="up" aria-pressed="false" aria-label="Up">&#8593;</button><button type="button" data-d="down" aria-pressed="false" aria-label="Down">&#8595;</button><button type="button" data-d="cw" aria-pressed="false" aria-label="Clockwise">&#8635;</button><button type="button" data-d="ccw" aria-pressed="false" aria-label="Counterclockwise">&#8634;</button></div><div class="asw-hint">Tap a symbol: one wiggle per value change</div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), btns = [].slice.call(root.querySelectorAll('.w')), segs = root.querySelectorAll('.asw-seg button');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  /* Measured on WWDC24-10188 (29.97 fps, alarm and arrow.right.circle, 3 plays each, all identical): 870 ms,
+     four swings of alternating sign about 170 ms apart (peaks at 117, 287, 464, 634 ms), then a plain ease-out to rest.
+     Rotation about the centre, clockwise first: 9.5, -7.5, 5.75, -4.75 deg.
+     Translation along the direction first: 6.9, -4.7, 3.4, -3.0 percent of the symbol width. */
+  var D = 870, OFF = [0, .134, .33, .533, .73, 1], S = 'cubic-bezier(.37, 0, .63, 1)', OUT = 'cubic-bezier(.25, .1, .25, 1)';
+  var ROT = [0, 9.5, -7.5, 5.75, -4.75, 0], NUD = [0, .069, -.047, .034, -.030, 0], SYMW = 26;   // symbol about 26 of 32 units wide
+  function keys(dir) {
+    return OFF.map(function (o, i) {
+      var tf;
+      if (dir === 'cw' || dir === 'ccw') tf = 'rotate(' + (ROT[i] * (dir === 'cw' ? 1 : -1)) + 'deg)';
+      else {
+        var a = { right: 0, left: 180, down: 90, up: 270, a315: 315 }[dir] * Math.PI / 180, d = NUD[i] * SYMW;
+        tf = 'translate(' + (Math.cos(a) * d).toFixed(3) + 'px,' + (Math.sin(a) * d).toFixed(3) + 'px)';
+      }
+      return { offset: o, transform: tf, easing: i === 4 ? OUT : S };
+    });
+  }
+  var pick = 'def', vis = false, userUntil = 0, timer = 0, k = 0;
+  function wiggle(b) {
+    var g = b.querySelector('.g');
+    g.getAnimations().forEach(function (a) { a.cancel(); });   // a new value while running restarts [estimated: not documented]
+    if (RM) { g.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }   // [estimated]
+    g.animate(keys(pick === 'def' ? b.getAttribute('data-def') : pick), { duration: D });
+  }
+  btns.forEach(function (b) { ctx.on(b, 'click', function () { userUntil = Date.now() + 5000; wiggle(b); }); });
+  for (var i = 0; i < segs.length; i++) ctx.on(segs[i], 'click', function () {
+    userUntil = Date.now() + 5000; pick = this.getAttribute('data-d');
+    for (var j = 0; j < segs.length; j++) { var on = segs[j] === this; segs[j].classList.toggle('on', on); segs[j].setAttribute('aria-pressed', on); }
+  });
+  /* idle helper only: plays one wiggle at a time, as if a value changed; a real symbol never wiggles on its own */
+  function tick() {
+    clearTimeout(timer); timer = 0;
+    if (!vis) return;
+    if (Date.now() >= userUntil) wiggle(btns[k++ % btns.length]);
+    timer = setTimeout(tick, k % btns.length === 0 ? 2400 : 1500);
+  }
+  function setVis(v) { vis = v; if (v) { if (!timer) timer = setTimeout(tick, 700); } else { clearTimeout(timer); timer = 0; } }
+  n28Vis(st0, ctx, setVis);
+  ctx.offs.push(function () { setVis(false); });
+};
+CODE['symbol-wiggle'] = [
+  '// measured on WWDC24 session 10188 (29.97 fps): 870 ms, four swings, peaks at 117, 287, 464 and 634 ms',
+  'const OFF = [0, .134, .33, .533, .73, 1];',
+  'const ROT = [0, 9.5, -7.5, 5.75, -4.75, 0];            // deg, clockwise first',
+  'const NUDGE = [0, .069, -.047, .034, -.03, 0];         // share of the symbol width, along its direction first',
+  'const S = "cubic-bezier(.37, 0, .63, 1)", OUT = "cubic-bezier(.25, .1, .25, 1)";',
+  'function keys(dir, width) {                            // dir: "cw", "ccw" or an angle in degrees',
+  '  return OFF.map((offset, i) => {',
+  '    const easing = i === 4 ? OUT : S;                  // sine between peaks, a plain ease-out to rest',
+  '    if (dir === "cw" || dir === "ccw") return { offset, easing, transform: `rotate(${ROT[i] * (dir === "cw" ? 1 : -1)}deg)` };',
+  '    const a = dir * Math.PI / 180, d = NUDGE[i] * width;',
+  '    return { offset, easing, transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)` };',
+  '  });',
+  '}',
+  'glyph.animate(keys(0, 26), 870);   // an arrow pointing right; transform-origin at the centre',
+  '// SwiftUI: .symbolEffect(.wiggle, value: n), or .wiggle.custom(angle: 315) for a paper plane'
+].join('\n');
+
+/* ---------- variable color fill ---------- */
+demos['variable-color-fill'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="avc"><div class="st"><div class="ctl"><div class="avc-seg" role="group" aria-label="Fill mode"><button type="button" class="on" data-m="iterative" aria-pressed="true">Iterative</button><button type="button" data-m="cumulative" aria-pressed="false">Cumulative</button></div><button type="button" class="tg rev" aria-pressed="false">Reversing</button><div class="avc-seg avc-dh" role="group" aria-label="Inactive layers"><button type="button" class="on" data-i="dim" aria-pressed="true">Dim</button><button type="button" data-i="hide" aria-pressed="false">Hide</button></div></div><div class="cards"><button type="button" class="avc-card wifi" aria-label="Wi-Fi, searching. Tap to connect"><svg viewBox="0 0 40 32" aria-hidden="true"><path class="l w0" d="M20 29.4 L15.6 25 A6.2 6.2 0 0 1 24.4 25 Z"/><path class="l arc" d="M11.5 20.5 A12 12 0 0 1 28.5 20.5"/><path class="l arc" d="M6.6 15.6 A19 19 0 0 1 33.4 15.6"/></svg><span class="t">Searching</span></button><div class="avc-card vol"><svg viewBox="0 0 40 32" aria-hidden="true"><path class="base" d="M5 12.4h4.6L15.8 7v18l-6.2-5.4H5a1.2 1.2 0 0 1-1.2-1.2v-4.8A1.2 1.2 0 0 1 5 12.4z"/><path class="v arc" d="M20.2 12.6a4.6 4.6 0 0 1 0 6.8"/><path class="v arc" d="M24.2 9.2a9.6 9.6 0 0 1 0 13.6"/><path class="v arc" d="M28.2 5.8a14.6 14.6 0 0 1 0 20.4"/></svg><input class="rng" type="range" min="0" max="100" value="60" aria-label="Volume, variable value"></div></div><div class="avc-hint">Tap Wi-Fi to connect or search. Drag the volume</div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), wifi = root.querySelector('.wifi'), wl = [].slice.call(wifi.querySelectorAll('.l')), label = root.querySelector('.t');
+  var rng = root.querySelector('.rng'), vl = [].slice.call(root.querySelectorAll('.v')), rev = root.querySelector('.rev');
+  var modeB = root.querySelectorAll('.avc-seg:not(.avc-dh) button'), inB = root.querySelectorAll('.avc-dh button');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  var mode = 'iterative', reversing = false, inact = 'dim', connected = false, vis = false, started = false, anims = [], hand = 0;
+  function rest() { return inact === 'hide' ? 0 : .24; }
+  /* Measured on WWDC23-10197 (3-layer wifi, 29.97 fps):
+     iterative: one step = 333 ms, cycle = (n + 1) steps = 1333 ms; each pulse rest -> 1 in 300 ms and back in 300 ms,
+       smooth S-ease, neighbours cross near 50%. Reversing: slots 0, 1, 2, 1 (outer and wedge once, inner twice), same cycle.
+     cumulative: cycle 2333 ms (7 steps); layer i ramps from i x 333 ms over 300 ms, all held full to 1660 ms,
+       all fade together over 300 ms, then about 0.4 s at rest. */
+  var STEP = 1000 / 3, RISE = 300;
+  function sine(x) { return .5 - .5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x))); }
+  function bump(t, start) { var u = t - start; if (u <= 0 || u >= 2 * RISE) return 0; return u < RISE ? sine(u / RISE) : sine((2 * RISE - u) / RISE); }
+  function level(i, t, n, D) {
+    if (mode === 'iterative') {
+      var slots = reversing ? [0, 1, 2, 1] : [0, 1, 2], best = 0;
+      for (var s = 0; s < slots.length; s++) if (slots[s] === i) { best = Math.max(best, bump(t, s * STEP), bump(t + D, s * STEP)); }
+      return best;   // t + D catches the tail of the last slot wrapping into the next cycle
+    }
+    var on = Math.max(0, Math.min(1, (t - i * STEP) / RISE)), off = 1 - Math.max(0, Math.min(1, (t - 1660) / RISE));
+    return Math.min(on, off);
+  }
+  function stopLoop() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+  function startLoop() {
+    stopLoop();
+    if (connected) return;
+    var n = wl.length, D = mode === 'iterative' ? (reversing ? 4 : n + 1) * STEP : 7 * STEP, lo = rest();
+    if (RM) { wl.forEach(function (l, i) { l.style.opacity = i < 2 ? 1 : lo; }); return; }   // [estimated] static partial state
+    wl.forEach(function (l, i) {
+      var k = [];
+      for (var j = 0; j <= 160; j++) { var t = D * j / 160; k.push({ offset: j / 160, opacity: +(lo + (1 - lo) * level(i, t, n, D)).toFixed(4) }); }
+      l.style.opacity = '';
+      var a = l.animate(k, { duration: D, iterations: Infinity, easing: 'linear' });
+      if (!vis) a.pause();
+      anims.push(a);
+    });
+  }
+  // starting from the lit state: layers fall to rest in about 0.18 s (measured), then the loop starts; its first peak comes 0.3 s later
+  function search() {
+    clearTimeout(hand); stopLoop();
+    var lo = rest(), cur = wl.map(function (l) { return +getComputedStyle(l).opacity; });
+    if (RM || cur.every(function (c) { return Math.abs(c - lo) < .02; })) { startLoop(); return; }
+    wl.forEach(function (l, i) { l.style.opacity = lo; anims.push(l.animate([{ opacity: cur[i] }, { opacity: lo }], { duration: 180, easing: 'ease-out' })); });
+    hand = setTimeout(startLoop, 180);
+  }
+  function setConnected(on) {
+    connected = on; clearTimeout(hand);
+    label.textContent = on ? 'Connected' : 'Searching';
+    wifi.setAttribute('aria-label', on ? 'Wi-Fi, connected. Tap to search again' : 'Wi-Fi, searching. Tap to connect');
+    if (on) {   // isActive = false: the effect ends without a jump; each layer goes from where it is to full [estimated 250 ms]
+      var cur = wl.map(function (l) { return getComputedStyle(l).opacity; });
+      stopLoop();
+      wl.forEach(function (l, i) { l.style.opacity = 1; l.animate([{ opacity: cur[i] }, { opacity: 1 }], { duration: RM ? 1 : 250, easing: 'ease-out' }); });
+    } else search();
+  }
+  function group(btns, attr, val) { for (var j = 0; j < btns.length; j++) { var on = btns[j].getAttribute(attr) === val; btns[j].classList.toggle('on', on); btns[j].setAttribute('aria-pressed', on); } }
+  for (var i = 0; i < modeB.length; i++) ctx.on(modeB[i], 'click', function () {
+    userUntil = Date.now() + 6000; mode = this.getAttribute('data-m'); group(modeB, 'data-m', mode);
+    rev.disabled = mode !== 'iterative';    // cumulative reversing exists in the API but was not measured
+    if (!connected) startLoop();            // the mode only matters while the effect runs; it never changes the connection
+  });
+  for (var i2 = 0; i2 < inB.length; i2++) ctx.on(inB[i2], 'click', function () {
+    userUntil = Date.now() + 6000; inact = this.getAttribute('data-i'); group(inB, 'data-i', inact); root.setAttribute('data-inact', inact);
+    if (!connected) startLoop();
+  });
+  ctx.on(rev, 'click', function () { userUntil = Date.now() + 6000; reversing = !reversing; rev.setAttribute('aria-pressed', reversing); if (!connected) startLoop(); });
+  ctx.on(wifi, 'click', function () { userUntil = Date.now() + 6000; setConnected(!connected); });
+  /* variable value: no layer lit at 0; each layer lights when the value passes its threshold.
+     Apple says the thresholds are system-defined from the number of layers: thirds here are [estimated], as is the 0.18 s crossfade. */
+  function paint() { var v = +rng.value / 100; rng.style.setProperty('--p', rng.value + '%'); vl.forEach(function (l, i) { l.classList.toggle('lit', v > i / vl.length + .001); }); }
+  var userUntil = 0, tween = null, raf = 0, timer = 0, step = 0, LEVELS = [10, 45, 100, 72, 0, 60];
+  ctx.on(rng, 'input', function () { userUntil = Date.now() + 6000; tween = null; paint(); });
+  paint();
+  function frame(t) {
+    raf = 0; if (!tween || !vis) return;
+    var k = Math.min(1, (t - tween.t0) / tween.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    rng.value = Math.round(tween.a + (tween.b - tween.a) * e); paint();
+    if (k < 1) raf = requestAnimationFrame(frame); else tween = null;
+  }
+  function glide(to) { if (RM) { rng.value = to; paint(); return; } tween = { a: +rng.value, b: to, t0: performance.now(), d: 700 }; if (!raf) raf = requestAnimationFrame(frame); }
+  /* idle helper: the volume moves now and then, and Wi-Fi connects after a while and searches again */
+  function tick() {
+    clearTimeout(timer); timer = 0;
+    if (!vis) return;
+    if (Date.now() >= userUntil && document.activeElement !== rng) {
+      glide(LEVELS[step % LEVELS.length]);
+      if (step % 6 === 3) setConnected(true);
+      if (step % 6 === 5) setConnected(false);
+      step++;
+    }
+    timer = setTimeout(tick, 1800);
+  }
+  function setVis(v) {
+    vis = v;
+    if (v && !started) { started = true; startLoop(); }
+    anims.forEach(function (a) { if (v) a.play(); else a.pause(); });
+    if (v) { if (!timer) timer = setTimeout(tick, 2400); } else { clearTimeout(timer); timer = 0; }
+  }
+  n28Vis(st0, ctx, setVis);
+  ctx.offs.push(function () { setVis(false); stopLoop(); clearTimeout(hand); if (raf) cancelAnimationFrame(raf); raf = 0; tween = null; });
+};
+CODE['variable-color-fill'] = [
+  '// measured on WWDC23 session 10197 (Wi-Fi, 3 layers, 29.97 fps): rest opacity .24, step 333 ms',
+  'const STEP = 1000 / 3, RISE = 300, REST = .24;          // Hide (hideInactiveLayers) rests at 0',
+  'const sine = x => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));',
+  'const bump = (t, s) => { const u = t - s; return u <= 0 || u >= 2 * RISE ? 0 : sine(u < RISE ? u / RISE : (2 * RISE - u) / RISE); };',
+  'function level(i, t, mode, D) {',
+  '  if (mode === "iterative")                            // cycle (n + 1) steps = 1333 ms, one layer at a time',
+  '    return Math.max(bump(t, i * STEP), bump(t + D, i * STEP));',
+  '  const on = Math.min(1, Math.max(0, (t - i * STEP) / RISE));   // cumulative: 2333 ms, all full to 1660 ms',
+  '  return Math.min(on, 1 - Math.min(1, Math.max(0, (t - 1660) / RISE)));',
+  '}',
+  'layers.forEach((l, i) => {                            // sample each layer into one looping animation',
+  '  const k = [];',
+  '  for (let j = 0; j <= 160; j++) k.push({ offset: j / 160, opacity: REST + (1 - REST) * level(i, D * j / 160, mode, D) });',
+  '  l.animate(k, { duration: D, iterations: Infinity });',
+  '});',
+  '// SwiftUI: .symbolEffect(.variableColor.iterative.reversing, isActive: searching)'
 ].join('\n');
