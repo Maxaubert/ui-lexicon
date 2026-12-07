@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-227 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
+227 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -27,6 +27,12 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
+| the second key right of `P` | Apple native | 0 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
+
+Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
+values from Apple's documentation and WWDC sessions: controls, Liquid Glass, sheets and navigation, gestures, system
+surfaces, SF Symbols effects, and the Mac, iPad and Watch. It is being filled in; a group or subsection with no
+effects yet stays hidden on the page, and an empty group is dimmed in the sidebar.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
@@ -38,8 +44,8 @@ Open `index.html` in a browser. There is no install step, no framework and no bu
 HTML, CSS and JavaScript.
 
 All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
-The sidebar is an icon rail with the 12 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
-group name, its count, its key (groups 1 to 10; 11 and 12 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+The sidebar is an icon rail with the 13 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
+group name, its count, its key (groups 1 to 10; 11 to 13 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
 and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
@@ -55,6 +61,7 @@ button to go back.
 | `C` | Copy the code of the open effect |
 | `1` to `9`, `0` | Jump to groups 1 to 10 |
 | The two keys right of `0` | Jump to groups 11 and 12 (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
+| The second key right of `P` | Jump to group 13, Apple native (also by key position; `]` on a US board, `¨` on a Norwegian one) |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 

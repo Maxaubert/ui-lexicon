@@ -24,7 +24,8 @@ var CATS = [
   { id: 'heroes', title: 'Heroes and backgrounds', blurb: 'The opening block of a page and what sits behind content: the hero and its centrepiece, animated backgrounds, 3D backdrops, and simulations that react to the pointer.', color: '#5b9dff' },
   { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
-  { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' }
+  { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' },
+  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: controls and inputs, Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, SF Symbols, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' }
 ];
 var E = [
   ['nav', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
@@ -511,7 +512,8 @@ var SUBS = {
   heroes: ['Hero section and centrepieces', 'Animated backgrounds', '3D backdrops', 'Interactive simulations'],
   page: ['Scroll reveals and progress', 'Pinned and paged scrolling', 'Page and theme transitions'],
   media: ['Compare and reveal', 'Distort and filter'],
-  pointer: ['Cursors and trails', 'Grab and throw']
+  pointer: ['Cursors and trails', 'Grab and throw'],
+  apple: ['Controls and inputs', 'Liquid Glass', 'Sheets and navigation', 'Gestures and scrolling', 'System surfaces', 'SF Symbols', 'Mac, iPad and Watch']
 };
 var SUB = {
   /* Buttons and actions: Button basics */
