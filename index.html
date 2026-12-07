@@ -5572,7 +5572,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 
 /* ===== Apple native: Controls and inputs, and the interactive glass button ===== */
 /* segmented control */
-.asg { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); background: #0f0f12; color: #ededec;
+.asg { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; background: #0f0f12; color: #ededec;
   border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
   -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .asg .asg-scr { position: relative; height: 100%; border-radius: 22px; background: #f2f2f7; padding: 18px 14px 0; box-sizing: border-box; }
@@ -5599,10 +5599,10 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asg .asg-touch { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; z-index: 5;
   background: rgba(60,60,67,.14); box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .asg .asg-touch.on { opacity: 1; }
-@media (max-width: 320px) { .asg .asg-bars { height: 52px; } }
+@container (max-width: 320px) { .asg .asg-bars { height: 52px; } }
 
 /* wheel picker */
-.awp { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); background: #0f0f12; color: #fff;
+.awp { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; background: #0f0f12; color: #fff;
   border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 12px 14px 0; font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
   -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .awp .awp-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 6px; }
@@ -5622,7 +5622,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .awp .awp-hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 11.5px; color: #8e8e93; }
 
 /* key magnifier bubble */
-.akm { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); box-sizing: border-box; border-radius: 16px; overflow: hidden;
+.akm { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; box-sizing: border-box; border-radius: 16px; overflow: hidden;
   font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y;
   /* iOS 26 dark [source: seokdok PR #104, sampled]: keys 61/255, balloon 84/255, no shadow, function keys share the key fill, pressed function key 125/255 */
   --bg: #0f0f12; --kbbg: #1f1f21; --key: #3d3d3d; --pop: #545454; --fnd: #7d7d7d; --ink: #fff; --field: #1c1c1e; --ph: #8e8e93; background: var(--bg); color: var(--ink); }
@@ -5656,7 +5656,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 @media (prefers-reduced-motion: reduce) { .akm .akm-caret { animation: none; } }
 
 /* section index scrubber */
-.aix { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); box-sizing: border-box; border-radius: 16px; overflow: hidden;
+.aix { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; box-sizing: border-box; border-radius: 16px; overflow: hidden;
   background: #0f0f12; color: #fff; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .aix .aix-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 6px; }
 .aix .aix-head b { font-size: 20px; font-weight: 700; }
@@ -5677,7 +5677,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .aix .aix-fin.on { opacity: 1; }
 
 /* detent tick slider */
-.adt { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); box-sizing: border-box; padding: 14px; border-radius: 16px; overflow: hidden;
+.adt { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; box-sizing: border-box; padding: 14px; border-radius: 16px; overflow: hidden;
   background: #0f0f12; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y;
   --scr: #f2f2f7; --ink: #000; --card: rgba(255,255,255,.62); --fill: #3a3a3c; --rail: rgba(120,120,128,.35); --tick: rgba(60,60,67,.35); --sub: #3c3c4399; }
 @media (prefers-color-scheme: dark) {
@@ -5708,10 +5708,10 @@ circle.vc-l { fill: #fff; stroke: none; }
 .adt .adt-fin { position: absolute; left: 0; top: 0; z-index: 5; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none;
   background: rgba(60,60,67,.16); box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); opacity: 0; transition: opacity .15s; }
 .adt .adt-fin.on { opacity: 1; }
-@media (max-width: 320px) { .adt .adt-sample { height: 96px; } }
+@container (max-width: 320px) { .adt .adt-sample { height: 96px; } }
 
 /* stretchy pill slider */
-.asp { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); box-sizing: border-box; border-radius: 16px; overflow: hidden;
+.asp { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; box-sizing: border-box; border-radius: 16px; overflow: hidden;
   background: radial-gradient(110% 90% at 30% 0%, #3a3550 0%, #1b1a24 60%, #0f0f12 100%); color: #fff; font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
   -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .asp .asp-stage { position: absolute; left: 0; right: 0; top: 0; bottom: 34px; display: flex; justify-content: center; align-items: center; gap: 26px; }
@@ -5729,7 +5729,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asp .asp-fin.on { opacity: 1; }
 
 /* interactive glass button */
-.agb { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); border-radius: 16px; overflow: hidden;
+.agb { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: min(260px, 100%); container-type: size; border-radius: 16px; overflow: hidden;
   background: #0f0f12; color: #ededec; box-sizing: border-box; padding: 14px; font-family: -apple-system, system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
 .agb .agb-stage { position: relative; height: 100%; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: space-around; padding-bottom: 22px; box-sizing: border-box;
   background: radial-gradient(120% 90% at 0% 100%, #e9e9eb 0%, #c9c9cc 38%, rgba(160,162,168,0) 70%), linear-gradient(100deg, #d4d4d7 0%, #a9abb0 45%, #7d8388 75%, #5f666d 100%);
@@ -5760,7 +5760,17 @@ circle.vc-l { fill: #fff; stroke: none; }
 .agb .agb-touch { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
   background: rgba(40,40,46,.16); box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .agb .agb-touch.on { opacity: 1; }
-@media (max-width: 330px) { .agb .agb-hint { font-size: 11.5px; } }
+@container (max-width: 330px) { .agb .agb-hint { font-size: 11.5px; } }
+/* a short box (the compact grid makes tiles about 252 x 189): the in-demo hint lines go (the tile chip and the dialog still
+   say what to do) and the tallest parts shrink, so nothing overlaps */
+@container (max-height: 230px) {
+  .asg .asg-hint, .awp .awp-hint, .asp .asp-hint, .agb .agb-hint { display: none; }
+  .asg .asg-scr { padding-top: 12px; } .asg .asg-view { margin-top: 8px; } .asg .asg-bars { height: 44px; }
+  .awp .awp-wheel { height: calc(100cqh - 46px); }
+  .adt .adt-sample { height: calc(100cqh - 124px); margin-top: 6px; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+  .asp .asp-stage { bottom: 0; }
+  .agb .agb-stage { padding-bottom: 0; }
+}
 
 </style>
 </head>
