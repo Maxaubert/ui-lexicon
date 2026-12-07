@@ -105,13 +105,11 @@ var E = [
   ['lists', 'Swipe actions', 'swipe to reveal, swipeable row, swipe to delete', 'Dragging a list row sideways slides it away to show action buttons like Archive and Delete, and a long swipe deletes it at once.', 'new'],
   ['feedback', 'Ping notification dot', 'live dot, pulsing badge, ripple indicator', 'A small dot sends a ring outward on a loop to show live status or something new.', 'new'],
   ['buttons', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
-  ['nav', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
   ['inputs', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
   ['cards', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['buttons', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
   ['buttons', 'Evasive dodge button', 'catch-me button, cursor-fleeing button, runaway button', 'A button runs away as the pointer comes near, shows taunts like Catch me, and springs back home when the pointer leaves. After enough tries it gives up and can be clicked.', 'new'],
   ['media', 'Spotlight reveal', 'flashlight reveal, SVG mask reveal, cursor mask', 'A hidden layer shows only where the cursor passes, like a flashlight in the dark.', 'keep'],
-  ['nav', 'Dock magnification', 'macOS dock zoom', 'Icons grow as the cursor nears them, and their neighbours grow a little too.', 'keep'],
   ['pointer', 'Blob cursor', 'lagging blob, liquid cursor, goo cursor', 'The cursor is a soft blob that lags behind and stretches toward things you can click.', 'new'],
   ['pointer', 'Fluid cursor', 'splash cursor, WebGL fluid, ink splash', 'Moving the pointer stirs a real-time fluid simulation on the page, with splashes on click.', 'new'],
   ['pointer', 'Gravity trail', 'physics image trail, cursor drop trail', 'Images drop from the cursor as you move, get flung by your speed, then fall out of the box.', 'new'],
@@ -202,7 +200,6 @@ var E = [
   ['pointer', 'Slingshot drag', 'pull-to-launch, elastic release, catapult drag', 'You pull a ball back against an elastic band, and when you let go it shoots forward, bounces off the walls and settles.', 'new'],
   ['media', 'Finger smudge', 'smudge, finger smear, wet paint drag', 'Dragging a finger drags and smears the paint under it, like wet paint. A flick keeps smearing as the finger slides off, and the paint settles back after a while.', 'new'],
   ['inputs', 'Pull-cord switch', 'pull-chain toggle, lamp cord, pull to toggle', 'A small cord with a bead hangs from a lamp. Pulling it down past a click point flips a state, here the theme, and the cord recoils with a bounce.', 'new'],
-  ['menus', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A window squeezes into a funnel and is sucked into a small slot in the dock, then pours back out of it when you open it again.', 'new'],
   ['cards', 'Paper crumple', 'hold-to-crumple paper, paper crumple discard', 'Holding a flat sheet of paper crumples it into a loose ball, with creases and light on the folds. Letting go smooths it flat again, and faint creases stay for a moment.', 'new'],
   ['buttons', 'Hold-to-speak blur', 'push-to-talk button, hold to record, voice input orb', 'Holding a mic button blurs the screen behind it while your words appear one by one above it. Letting go turns the mic into a small status pill, and letting go too soon only shows a hint.', 'new'],
   ['page', 'Light-beam press-hold', 'projector theme preview, hold to switch theme, beam reveal', 'Holding a lamp button throws a cone of light across the page that shows it in the other theme. After about a second the light floods the page and the theme switches; letting go early pulls the beam back.', 'new'],
@@ -271,7 +268,14 @@ var E = [
   ['apple', 'Dynamic Island morph', 'pill-to-expanded island, Live Activity pill', 'The black pill around the camera grows to hold a Live Activity: compact with content on both sides, or a small circle split off when two run. Touch and hold expands it in about 0.35 s with no overshoot, while a tap only opens the app. An alert expands it by itself, then it folds back.', 'new'],
   ['apple', 'Symbol bounce', 'SF Symbols bounce, icon hop', 'An icon swells and springs back once in place when something happens, without changing what it shows. It starts slowly, peaks at about 1.25 times its width, dips once below its size and rests at about 0.65 s. A symbol with layers bounces by layer: the upper layer follows a little later.', 'new'],
   ['apple', 'Symbol wiggle', 'SF Symbols wiggle, icon wobble, attention nudge', 'An icon swings four times, each swing smaller, once, to draw the eye. It rotates about its centre, or moves back and forth along its own direction, like an arrow along the arrow. It takes about 0.87 s and ends where it started.', 'new'],
-  ['apple', 'Variable color fill', 'SF Symbols variable color, sequential layer highlight, signal bars', 'The layers of one icon, like the Wi-Fi arcs or speaker waves, light up in turn to show activity: one at a time (iterative), or building up and then clearing together (cumulative). With a value, such as the volume, each layer lights once the value passes its share.', 'new']
+  ['apple', 'Variable color fill', 'SF Symbols variable color, sequential layer highlight, signal bars', 'The layers of one icon, like the Wi-Fi arcs or speaker waves, light up in turn to show activity: one at a time (iterative), or building up and then clearing together (cumulative). With a value, such as the volume, each layer lights once the value passes its share.', 'new'],
+  ['apple', 'Dock launch bounce', 'app launch hop, macOS Dock bounce, requestUserAttention bounce', 'Click an app in the macOS Dock and its icon hops once, rigid, about half its height in 0.7 s, and its window cuts in as it lands. A slow app keeps hopping, and an app asking for attention bounces until you click it.', 'new'],
+  ['apple', 'Dock magnification', 'macOS dock zoom, Dock largesize', 'While the pointer is over the macOS Dock, the icon under it grows to the largest size set in Dock settings (2x here) and its neighbours grow a little less and slide apart. It stops when the pointer leaves the Dock.', 'keep'],
+  ['apple', 'Genie effect', 'genie minimize, funnel collapse, macOS minimise', 'A macOS window squeezes into a funnel and pours into its tile in the Dock, fast at first with a long slow settle, then pours back out when you open it again. Scale, the other Dock setting, just shrinks it into the tile.', 'new'],
+  ['apple', 'Stage Manager window swap', 'Stage Manager, Center Stage', 'Click a window thumbnail in the left strip. It swings out in perspective and grows to the centre while the old centre window tilts back and shrinks into the strip.', 'new'],
+  ['apple', 'iPad pointer morph and snap', 'Adaptive Precision, pointer magnetism and inertia', 'A gray circle pointer glides over a row of buttons. At a button\'s hit edge it morphs into that button\'s rounded rectangle, lightens and slides behind the icon. A fast flick glides on inertia and snaps to the nearest control in that direction.', 'new'],
+  ['apple', 'iPad pointer lift and highlight', 'UIPointerEffect .lift and .highlight, specular and radiosity', 'Hovering an app icon makes it rise, grow and cast a coloured glow and shadow. Toolbar buttons get a light pill that follows the pointer with parallax.', 'new'],
+  ['apple', 'Digital Crown list fisheye', 'watchOS list edge scaling, ListStyle.elliptical', 'In a watchOS list (List View, .elliptical), rows roll off a rounded surface at the top and bottom: they scale down gently toward the edges (1.0 to about 0.86) with no fade, and rows near the middle stay full size. Scales measured at 30 fps.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -291,7 +295,6 @@ var META = {
   'magnetic-button': { c: 2, r: 2, hint: 'come near', act: 'Move' },
   'evasive-dodge-button': { c: 2, r: 2, bg: 'ink', hint: 'try to click the button: it runs from the pointer and taunts you, and gives up after a few tries (on a phone, tap near it)', act: 'Move', hc: 'bl' },
   'spotlight-reveal': { c: 2, r: 2, hint: 'sweep the dark', act: 'Move' },
-  'dock-magnification': { c: 2, r: 1, bg: 'ink', hint: 'slide across', act: 'Move' },
   'blob-cursor': { c: 2, r: 2, bg: 'ink', hint: 'move, then hover a button', act: 'Move' },
   'pixel-trail': { c: 2, r: 2, bg: 'ink', hint: 'draw with the cursor', act: 'Move' },
   'direction-aware-hover': { c: 2, r: 2, hint: 'enter from each side', act: 'Hover' },
@@ -414,7 +417,6 @@ var META = {
   'swipe-to-confirm': { c: 2, r: 2, bg: 'ink', hint: 'drag the handle all the way', act: 'Drag' },
   'ping-notification-dot': { c: 2, r: 1, hint: 'click the bell, then Live', act: 'Click' },
   'boop': { c: 2, r: 2, bg: 'ink', hint: 'hover an icon and keep the pointer on it: it nudges, then settles back by itself (on a phone, tap it)', act: 'Hover' },
-  'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
   'passcode-dot-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap the keypad or type digits: each one fills a dot; 2580 unlocks, any other code shakes the row and clears it', act: 'Click or type' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
   'text-shimmer': { c: 2, r: 2, bg: 'ink', hint: 'click a line to finish it', act: 'Click' },
@@ -460,7 +462,6 @@ var META = {
   'slingshot-drag': { c: 2, r: 2, bg: 'ink', hint: 'pull the ball back and let go: it flies, banks off the walls and scores on the target; it fires by itself when idle', act: 'Drag' },
   'finger-smudge': { c: 2, r: 2, bg: 'ink', hint: 'drag across the paint to smear it, or flick; it settles back by itself, double-click resets (on a phone, drag sideways)', act: 'Drag' },
   'pull-cord-switch': { c: 2, r: 2, bg: 'ink', hint: 'pull the bead down past the click and let go: the theme flips and the cord recoils', act: 'Drag' },
-  'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to send it into the dock, then click its slot in the dock to pour it back out', act: 'Click', hc: 'bl' },
   'paper-crumple': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the paper to crumple it, longer for more creases; let go and it smooths flat', act: 'Hold' },
   'hold-to-speak-blur': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the mic: the screen blurs and the words come in; let go to send, or too soon to see a hint', act: 'Hold', hc: 'tr' },
   'light-beam-press-hold': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the lamp: its beam previews the other theme, and after about a second it floods the page; let go early to cancel', act: 'Hold', hc: 'tr' },
@@ -529,7 +530,14 @@ var META = {
   'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the island to expand it, a tap only opens the app; tap outside or swipe up to fold it. Enter expands, Escape folds', act: 'Hold', hc: 'bl' },
   'symbol-bounce': { c: 2, r: 2, bg: 'ink', hint: 'tap a symbol: it bounces once in place, and Done bounces by layer. Switch .up and .down, or turn on repeat(2)', act: 'Click', hc: 'tl' },
   'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap a symbol: one wiggle, as for a value change. The alarm rotates, the arrow moves along itself, the plane flies at 315 degrees; pick a direction to force one', act: 'Click', hc: 'tl' },
-  'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again; switch Iterative and Cumulative, Reversing, Dim and Hide; drag the volume', act: 'Click or drag', hc: 'bl' }
+  'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again; switch Iterative and Cumulative, Reversing, Dim and Hide; drag the volume', act: 'Click or drag', hc: 'bl' },
+  'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops once and its window opens as it lands; click it again to bring it forward. Quit stands in for Cmd-Q, and Request attention bounces a background app until you click it (Terminal is the slow one)', act: 'Click', hc: 'bl' },
+  'dock-magnification': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer along the Dock: the icon under it grows to 2x and its neighbours less; it only magnifies while the pointer is over the Dock', act: 'Move', hc: 'tl' },
+  'genie-effect': { c: 2, r: 2, bg: 'ink', hint: 'click the window to minimise it into the Dock, then click its tile to pour it back out; Shift-click plays it in slow motion, and Genie or Scale switches the effect', act: 'Click', hc: 'bl' },
+  'stage-manager-window-swap': { c: 2, r: 2, bg: 'ink', hint: 'click a window in the left strip: it swings to the centre while the old window tilts back and lands at the bottom of the strip', act: 'Click', hc: 'bl' },
+  'ipad-pointer-morph-and-snap': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer over the buttons: the circle morphs into each highlight; drag and flick, and it snaps to the button ahead. This is the iPadOS 13.4 to 18 pointer', act: 'Move or drag', hc: 'tr' },
+  'ipad-pointer-lift-and-highlight': { c: 2, r: 2, bg: 'ink', hint: 'point at a toolbar button for the highlight platter, or at a Dock icon to lift it; click to press', act: 'Move', hc: 'tr' },
+  'digital-crown-list-fisheye': { c: 2, r: 2, bg: 'ink', hint: 'drag the list or the crown, or hover and scroll to turn the crown; the arrow keys move one row. Rows shrink toward the edges with no fade', act: 'Drag or scroll', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -659,8 +667,6 @@ var SUB = {
   'gooey-filter': 'Surfaces and materials',
   /* Navigation: Bars and docks */
   'sticky-header': 'Bars and docks',
-  'dock-magnification': 'Bars and docks',
-  'dock-launch-bounce': 'Bars and docks',
   /* Navigation: Tabs and view switches */
   'tab-underline-on-hover': 'Tabs and view switches',
   'sliding-tab-indicator': 'Tabs and view switches',
@@ -692,7 +698,6 @@ var SUB = {
   /* Menus and overlays: Drawers, sheets and windows */
   'drawer': 'Drawers, sheets and windows',
   'bottom-sheet': 'Drawers, sheets and windows',
-  'genie-effect': 'Drawers, sheets and windows',
   /* Feedback and status: Loading and progress */
   'spinner': 'Loading and progress',
   'skeleton-loader': 'Loading and progress',
@@ -837,7 +842,15 @@ var SUB = {
   'dynamic-island-morph': 'System surfaces',
   'symbol-bounce': 'SF Symbols',
   'symbol-wiggle': 'SF Symbols',
-  'variable-color-fill': 'SF Symbols'
+  'variable-color-fill': 'SF Symbols',
+  /* Apple native: Mac, iPad and Watch */
+  'dock-launch-bounce': 'Mac, iPad and Watch',
+  'dock-magnification': 'Mac, iPad and Watch',
+  'genie-effect': 'Mac, iPad and Watch',
+  'stage-manager-window-swap': 'Mac, iPad and Watch',
+  'ipad-pointer-morph-and-snap': 'Mac, iPad and Watch',
+  'ipad-pointer-lift-and-highlight': 'Mac, iPad and Watch',
+  'digital-crown-list-fisheye': 'Mac, iPad and Watch'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -1063,34 +1076,6 @@ demos['spotlight-reveal'] = function (st, x) {
   });
 };
 CODE['spotlight-reveal'] = '@property --r { syntax: "<length>"; initial-value: 0px; inherits: true; }\n.reveal {\n  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%);\n  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%);\n  transition: --r .5s cubic-bezier(.16, 1, .3, 1);\n}\n\n// JS\nbox.addEventListener("pointerenter", () => reveal.style.setProperty("--r", "120px"));\nbox.addEventListener("pointerleave", () => reveal.style.setProperty("--r", "0px"));\nbox.addEventListener("pointermove", e => {\n  const r = box.getBoundingClientRect();\n  box.style.setProperty("--x", e.clientX - r.left + "px");\n  box.style.setProperty("--y", e.clientY - r.top + "px");\n});';
-
-demos['dock-magnification'] = function (st, x) {
-  var cols = ['#c8ff2e', '#ff4fa3', '#3de0ff', '#ffd23a', '#9a7bff', '#ff7a3d'], h = '';
-  cols.forEach(function (c, i) { h += '<div class="dk" style="background:' + c + '">' + mkIcon(GLOW_ICONS[i]) + '</div>'; });
-  st.innerHTML = '<div class="dockwrap"><div class="dock">' + h + '</div></div>';
-  // Every icon keeps a fixed 42px slot, so the bar never resizes. Icons only scale visually (up from the
-  // bottom edge) and neighbours slide apart to make room, like the macOS dock.
-  var BASE = 42, PEAK = 30, SPREAD = 42, GAP = 8;   // side padding (40px) holds the spread, so icons stay inside the bar
-  var dock = $('.dock', st), pad = parseFloat(getComputedStyle(dock).paddingLeft) || 0;
-  var items = [].slice.call(st.querySelectorAll('.dk')), size = items.map(function () { return BASE; }), mx = null;
-  x.on(st, 'pointermove', function (e) { mx = e.clientX; });
-  x.on(st, 'pointerleave', function () { mx = null; });
-  x.loop(function () {
-    var dr = dock.getBoundingClientRect(), k = dr.width / (dock.offsetWidth || 1), extra = [], total = 0; // k: any CSS scale on the dock
-    items.forEach(function (it, i) {
-      var c = dr.left + (pad + i * (BASE + GAP) + BASE / 2) * k, tgt = BASE;   // fixed slot centre, unaffected by the animation
-      if (mx !== null) { var d = (mx - c) / k; tgt = BASE + PEAK * Math.exp(-(d * d) / (2 * SPREAD * SPREAD)); }
-      size[i] += (tgt - size[i]) * .22;
-      extra[i] = size[i] - BASE; total += extra[i];
-    });
-    var run = 0;
-    items.forEach(function (it, i) {
-      var shift = run + extra[i] / 2 - total / 2; run += extra[i];
-      it.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + (size[i] / BASE).toFixed(4) + ')';
-    });
-  });
-};
-CODE['dock-magnification'] = '/* Fixed slots: the bar never resizes; icons scale up from the bottom and push neighbours aside */\n.dock { display: flex; align-items: flex-end; gap: 8px; }\n.dock > * { width: 42px; height: 42px; flex: none; transform-origin: 50% 100%; will-change: transform; }\n\nconst BASE = 42, PEAK = 30, SPREAD = 42, GAP = 8, icons = [...dock.children], size = icons.map(() => BASE);\nlet mouseX = null;\ndock.addEventListener("pointermove", e => mouseX = e.clientX);\ndock.addEventListener("pointerleave", () => mouseX = null);\n\n(function frame() {\n  const left = icons[0].getBoundingClientRect().left;\n  const extra = icons.map((icon, i) => {\n    const d = mouseX === null ? 1e9 : mouseX - (left + i * (BASE + GAP) + BASE / 2); // fixed slot centre\n    const target = BASE + PEAK * Math.exp(-(d * d) / (2 * SPREAD * SPREAD));\n    size[i] += (target - size[i]) * 0.22;\n    return size[i] - BASE;\n  });\n  const total = extra.reduce((a, b) => a + b, 0);\n  let run = 0;\n  icons.forEach((icon, i) => {\n    const shift = run + extra[i] / 2 - total / 2; run += extra[i];\n    icon.style.transform = "translateX(" + shift + "px) scale(" + size[i] / BASE + ")";\n  });\n  requestAnimationFrame(frame);\n})();';
 
 demos['blob-cursor'] = function (st, x) {
   st.innerHTML = '<div class="bc"><div class="bc-targets"><button class="bc-t">Say hello</button><button class="bc-t">Open menu</button><button class="bc-t">Buy now</button></div><div class="bc-blob"></div></div>';
@@ -11665,153 +11650,6 @@ function iosLater(T) { // timers a demo can clear all at once on destroy: T.set(
 function iosSp(resp, zeta, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: p, v: 0, t: p }; }
 function iosStep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
 function iosStill(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
-/* ---------- dock launch bounce ---------- */
-demos['dock-launch-bounce'] = function (st, x) {
-  var APPS = [['notes', 'Notes', '<rect x="9" y="13" width="22" height="2.4" rx="1.2"/><rect x="9" y="19" width="22" height="2.4" rx="1.2"/><rect x="9" y="25" width="15" height="2.4" rx="1.2"/>'],
-    ['music', 'Music', '<path d="M16 27.5V13.2l12-2.7v14.3"/><circle cx="13.2" cy="27.6" r="3.2"/><circle cx="25.2" cy="24.9" r="3.2"/>'],
-    ['maps', 'Maps', '<path d="M20 9c-4.4 0-7.6 3.3-7.6 7.4 0 5.4 7.6 13.6 7.6 13.6s7.6-8.2 7.6-13.6C27.6 12.3 24.4 9 20 9z"/><circle cx="20" cy="16.6" r="2.9"/>'],
-    ['photos', 'Photos', '<g transform="translate(20 20)"><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff9f0a"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ffd60a" transform="rotate(45)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#30d158" transform="rotate(90)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#64d2ff" transform="rotate(135)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#0a84ff" transform="rotate(180)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#bf5af2" transform="rotate(225)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff375f" transform="rotate(270)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff453a" transform="rotate(315)"/></g>'],
-    ['term', 'Terminal, a slow app', '<path d="M11 15l5.5 4.5L11 24"/><rect x="18.5" y="23" width="9" height="2.4" rx="1.2"/>']];
-  st.innerHTML = '<div class="dlb"><div class="dlb-win" aria-hidden="true"><div class="dlb-tb"><i></i><i></i><i></i><span class="dlb-wt">Notes</span></div><div class="dlb-wb"><span></span><span></span><span></span></div></div>' +
-    '<div class="dlb-dock" role="toolbar" aria-label="Dock">' + APPS.map(function (a) {
-      return '<button class="dlb-app" type="button" data-app="' + a[0] + '" aria-label="' + a[1] + '"><span class="dlb-ic"><svg viewBox="0 0 40 40" aria-hidden="true">' + a[2] + '</svg></span><b class="dlb-run"></b></button>';
-    }).join('') + '</div><div class="dlb-sr" aria-live="polite"></div></div>';
-  var root = st.firstChild, win = $('.dlb-win', root), wt = $('.dlb-wt', root), sr = $('.dlb-sr', root), Tm = iosLater();
-  var NAMES = { notes: 'Notes', music: 'Music', maps: 'Maps', photos: 'Photos', term: 'Terminal' };
-  var COLORS = { notes: '#ffd84a', music: '#ff5a72', maps: '#7fc9ff', photos: '#bf5af2', term: '#e6e6e6' };
-  var LOAD = { notes: .3, music: .4, maps: 1.2, photos: .35, term: 2.6 };   // seconds until the app is "ready"
-  var G = 400;   // px/s^2, set from the icon size in H0(): one hop of half an icon takes about .65 s up and down, the slow Dock beat
-  var apps = [].slice.call(root.querySelectorAll('.dlb-app')).map(function (b) {
-    return { b: b, ic: $('.dlb-ic', b), id: b.dataset.app, y: 0, vy: 0, air: false, crouch: 0, loading: false, ready: 0, on: false,
-      q: iosSp(.22, .42, 0) };   // q: squash (minus) and stretch (plus), a soft jelly spring
-  });
-  var front = null, ws = iosSp(.42, .82, 0), simT = 0;   // ws: window open amount, a quick spring with a hint of overshoot
-  function H0() { var h = apps[0].b.offsetHeight * .5; G = 8 * h / (.65 * .65); return h; }
-  function takeoff(a) { var h = H0(); a.vy = Math.sqrt(2 * G * h); a.air = true; a.q.v += .45; }   // nearly rigid: only a hint of stretch
-  function launch(a) {
-    a.loading = true; a.ready = simT + LOAD[a.id]; a.on = true; a.b.classList.add('on');
-    sr.textContent = 'Opening ' + NAMES[a.id];
-    if (RM) { a.loading = false; open(a); return; }
-    a.crouch = .07; a.q.t = -.03;   // anticipation: sink a little before the first hop
-  }
-  function open(a) {
-    front = a; wt.textContent = NAMES[a.id]; win.style.setProperty('--wc', COLORS[a.id]);
-    var r = root.getBoundingClientRect(), ib = a.b.getBoundingClientRect();
-    win.style.transformOrigin = (ib.left + ib.width / 2 - r.left - win.offsetLeft) + 'px ' + (ib.top - r.top - win.offsetTop) + 'px';
-    ws.t = 1; sr.textContent = NAMES[a.id] + ' is open';
-  }
-  function quit(a) {
-    a.on = false; a.loading = false; a.b.classList.remove('on');
-    if (front === a) {
-      var other = apps.filter(function (o) { return o.on && !o.loading; })[0];
-      ws.t = 0; front = null;
-      if (other) Tm.set(function () { if (other.on && !front) { open(other); kick(); } }, 260);
-    }
-    sr.textContent = NAMES[a.id] + ' quit';
-  }
-  function tap(a) { if (a.on) { if (!a.loading) quit(a); return; } launch(a); }
-  function hop(a, dt) {
-    if (a.crouch > 0) { a.crouch -= dt; if (a.crouch <= 0) { a.q.t = 0; takeoff(a); } }
-    if (a.loading && simT >= a.ready) { a.loading = false; open(a); }   // done: finish the hop in the air, then settle
-    if (a.air) {
-      a.vy -= G * dt; a.y += a.vy * dt;
-      if (a.y <= 0) {
-        var hit = -a.vy; a.y = 0;
-        a.q.v -= hit * .0016;               // landing: a squash of only a few percent
-        if (a.loading) takeoff(a);          // still loading: hop again at the same height
-        else { a.air = false; a.vy = 0; }   // ready: it lands from its last hop and stays down
-      }
-    }
-    iosStep(a.q, dt);
-  }
-  function tick(dt) { simT += dt; for (var i = 0; i < apps.length; i++) hop(apps[i], dt); iosStep(ws, dt); }
-  function busy() {
-    if (!iosStill(ws, .002)) return true;
-    for (var i = 0; i < apps.length; i++) { var a = apps[i]; if (a.air || a.crouch > 0 || a.loading || !iosStill(a.q, .002)) return true; }
-    return false;
-  }
-  function render() {
-    for (var i = 0; i < apps.length; i++) {
-      var a = apps[i], q = Math.max(-.3, Math.min(.3, a.q.x));
-      a.ic.style.transform = 'translate3d(0,' + (-a.y).toFixed(2) + 'px,0) scale(' + (1 - q * .55).toFixed(4) + ',' + (1 + q).toFixed(4) + ')';
-    }
-    var o = Math.max(0, ws.x);
-    win.style.opacity = Math.min(1, o * 1.6).toFixed(3);
-    win.style.transform = 'scale(' + (.2 + .8 * o).toFixed(4) + ')';
-  }
-  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
-  function frame(t) {
-    raf = 0;
-    if (!vis) return;
-    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
-    acc += d;
-    while (acc >= DT) { tick(DT); acc -= DT; }
-    render();
-    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
-  }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
-  var idleUntil = 0, autoT = 0, turn = 0;
-  apps.forEach(function (a) {
-    x.on(a.b, 'pointerdown', function (e) { if (e.button === 0) a.b.classList.add('press'); });
-    x.on(a.b, 'pointerup', function () { a.b.classList.remove('press'); });
-    x.on(a.b, 'pointerleave', function () { a.b.classList.remove('press'); });
-    x.on(a.b, 'click', function () { idleUntil = Date.now() + 6000; tap(a); kick(); arm(6000); });
-  });
-  // auto-demo: open an app, let it settle, quit it, move on to the next
-  function runAuto() {
-    autoT = 0;
-    if (!vis || RM) return;
-    var left = idleUntil - Date.now();
-    if (left > 0) { arm(left + 200); return; }
-    var running = apps.filter(function (a) { return a.on; });
-    if (running.length) { running.forEach(function (a) { if (!a.loading) quit(a); }); kick(); arm(1400); return; }
-    var a = apps[[1, 3, 0, 2, 4][turn++ % 5]];
-    a.b.classList.add('press'); Tm.set(function () { a.b.classList.remove('press'); }, 140);
-    tap(a); kick(); arm(a.id === 'term' ? 5200 : 3400);
-  }
-  function arm(ms) { Tm.clear(autoT); autoT = Tm.set(runAuto, ms); }
-  render();
-  x.offs.push(function () { Tm.all(); cancelAnimationFrame(raf); raf = 0; });
-  n28Vis(st, x, function (on) {
-    vis = on;
-    if (on) { kick(); if (!autoT) arm(800); }
-    else { Tm.clear(autoT); autoT = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  });
-};
-CODE['dock-launch-bounce'] = [
-  '<button class="app"><span class="icon">...</span></button>',
-  '.icon { display: block; transform-origin: 50% 100%; } /* squash and stretch from the base */',
-  '',
-  '// gravity hop: half an icon high, about .65 s up and down, the slow Dock beat',
-  'const h = app.offsetHeight * .5, G = 8 * h / (.65 * .65), DT = 1 / 480;',
-  'let y = 0, vy = 0, air = false, loading = false, sq = 0, sqv = 0;',
-  'const takeoff = () => { vy = Math.sqrt(2 * G * h); air = true; sqv += .45; };',
-  '',
-  'function launch() {',
-  '  loading = true; takeoff();',
-  '  openApp().then(() => { loading = false; }); // the hop in the air finishes, then it stays down',
-  '}',
-  'function step(dt) {',
-  '  if (air) {',
-  '    vy -= G * dt; y += vy * dt;',
-  '    if (y <= 0) {',
-  '      y = 0; sqv -= -vy * .0016;               // a squash of only a few percent on landing',
-  '      if (loading) takeoff(); else air = false; // same height every hop while loading, no decaying bounces',
-  '    }',
-  '  }',
-  '  // a soft spring for squash (minus) and stretch (plus): response .22 s, damping .42',
-  '  const k = (2 * Math.PI / .22) ** 2, c = 4 * Math.PI * .42 / .22;',
-  '  sqv += (-k * sq - c * sqv) * dt; sq += sqv * dt;',
-  '}',
-  'let acc = 0, last = 0;',
-  '(function frame(t) {',
-  '  acc += Math.min(.05, (t - (last || t)) / 1000); last = t;',
-  '  while (acc >= DT) { step(DT); acc -= DT; }  // fixed steps: the same at any refresh rate',
-  '  icon.style.transform = `translateY(${-y}px) scale(${1 - sq * .55}, ${1 + sq})`;',
-  '  requestAnimationFrame(frame);',
-  '})(0);'
-].join('\n');
-
 /* ---------- passcode dot fill: the lock screen code entry ---------- */
 demos['passcode-dot-fill'] = function (st, x) {
   var KEYS = [['1', '&nbsp;'], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ']];
@@ -14612,128 +14450,6 @@ CODE['pull-cord-switch'] = [
   '  const hx = AX + x, hy = AY + L + y, d = Math.hypot(hx - AX, hy - AY);',
   '  rope.setAttribute("d", d < L ? `M${AX} ${AY} Q${sagX} ${sagY} ${hx} ${hy}` : `M${AX} ${AY} L${hx} ${hy}`);',
   '  bead.setAttribute("transform", `translate(${hx} ${hy}) rotate(${Math.atan2(hx - AX, hy - AY) * -57.3})`);',
-  '}'
-].join('\n');
-
-/* ---------- genie effect: the window is drawn once to a bitmap, then warped row by row into the dock slot ---------- */
-demos['genie-effect'] = function (st, x) {
-  st.innerHTML = '<div class="gne"><div class="gne-bar"><b>Notes</b><span>File</span><span>Edit</span><em class="gne-hint">' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the window, then the dock</em></div>' +
-    '<div class="gne-dock"><i style="--c1:#5ac8fa;--c2:#007aff"></i><i style="--c1:#ffd60a;--c2:#ff9f0a"></i><i style="--c1:#ff6482;--c2:#ff2d55"></i><i style="--c1:#64d2ff;--c2:#30b0c7"></i><span class="gne-sep"></span><span class="gne-slot"></span></div>' +
-    '<canvas class="gne-cv" aria-hidden="true"></canvas><button type="button" class="gne-sr">Minimise or restore the window</button></div>';
-  var root = st.firstChild, cv = $('.gne-cv', root), ctx = cv.getContext('2d'), slot = $('.gne-slot', root), sr = $('.gne-sr', root), T = iosLater();
-  var W = 360, H = 270, DPR = 1, M = 14; // M: the shadow margin baked into the window bitmap
-  var win = { x: 0, y: 0, w: 0, h: 0 }, tgt = { x: 0, y: 0, w: 0, h: 0 }, bmp = document.createElement('canvas');
-  var p = 0, dir = 0, DUR = .5, raf = 0, last = 0, vis = true, idleT = 0, userUntil = 0;
-  function rr(c, rx, ry, w, h, r) { c.beginPath(); c.moveTo(rx + r, ry); c.arcTo(rx + w, ry, rx + w, ry + h, r); c.arcTo(rx + w, ry + h, rx, ry + h, r); c.arcTo(rx, ry + h, rx, ry, r); c.arcTo(rx, ry, rx + w, ry, r); c.closePath(); }
-  function paintWindow(w, h) { // the window is drawn once into a bitmap, shadow included
-    bmp.width = Math.round((w + 2 * M) * DPR); bmp.height = Math.round((h + 2 * M) * DPR);
-    var c = bmp.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, M * DPR, M * DPR);
-    c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16; c.shadowOffsetY = 5;
-    rr(c, 0, 0, w, h, 9); c.fillStyle = '#1e1e24'; c.fill(); c.restore();
-    c.save(); rr(c, 0, 0, w, h, 9); c.clip();
-    c.fillStyle = '#26262d'; c.fillRect(0, 0, w, 20);
-    c.fillStyle = '#1a1a1f'; c.fillRect(0, 20, w * .3, h - 20);
-    [['#ff5f57', 12], ['#febc2e', 24], ['#28c840', 36]].forEach(function (t) { c.fillStyle = t[0]; c.beginPath(); c.arc(t[1], 10, 4, 0, 7); c.fill(); });
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '600 9px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('Notes', w / 2, 13.5);
-    for (var i = 0; i < 4; i++) { c.fillStyle = i === 0 ? 'rgba(255,214,10,.85)' : 'rgba(255,255,255,.16)'; rr(c, 8, 30 + i * 14, w * .3 - 16, 6, 3); c.fill(); }
-    var mx = w * .3 + 10, mw = w - mx - 10;
-    c.fillStyle = '#ededec'; c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'left'; c.fillText('Weekend plan', mx, 36);
-    var g = c.createLinearGradient(mx, 44, mx + mw, 44 + h * .32); g.addColorStop(0, '#ff9f0a'); g.addColorStop(.5, '#ff375f'); g.addColorStop(1, '#5e5ce6');
-    c.fillStyle = g; rr(c, mx, 44, mw, Math.max(20, h * .3), 6); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(mx + mw * .75, 44 + h * .1, 6, 0, 7); c.fill();
-    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.moveTo(mx, 44 + h * .3); c.lineTo(mx + mw * .4, 44 + h * .14); c.lineTo(mx + mw * .7, 44 + h * .3); c.fill();
-    var ly = 52 + h * .3;
-    for (var j = 0; j < 4 && ly + j * 11 < h - 8; j++) { c.fillStyle = 'rgba(255,255,255,' + (j ? .2 : .35) + ')'; rr(c, mx, ly + j * 11, mw * [1, .85, .92, .6][j], 5, 2.5); c.fill(); }
-    c.restore();
-    c.setTransform(DPR, 0, 0, DPR, M * DPR, M * DPR); rr(c, .5, .5, w - 1, h - 1, 9); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; c.stroke();
-  }
-  function size() {
-    W = Math.max(200, root.clientWidth); H = Math.max(150, root.clientHeight); DPR = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    var ww = Math.round(Math.min(W * .54, (H - 90) / .7)), wh = Math.round(Math.min(H * .5, ww * .7)); // grows with a big stage, clear of the dock
-    paintWindow(ww, wh);
-    win.x = Math.round(W * .15) - M; win.y = 30 - M; win.w = ww + 2 * M; win.h = wh + 2 * M;
-    var r = root.getBoundingClientRect(), s = slot.getBoundingClientRect(), k = r.width ? W / r.width : 1; // k undoes a scaled parent
-    var sw = s.width * k, tw = sw + 10, th = tw * win.h / win.w; // the thumbnail keeps the window's shape
-    tgt.x = (s.left - r.left) * k + sw / 2 - tw / 2; tgt.y = (s.top - r.top) * k + s.height * k / 2 - th / 2; tgt.w = tw; tgt.h = th;
-    draw();
-  }
-  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ss(v) { v = cl(v); return v * v * (3 - 2 * v); }
-  function io(v) { v = cl(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
-  function L(a, b, k) { return a + (b - a) * k; }
-  /* two overlapping phases on one clock.
-     stretch (first 45 %): the bottom edge is pulled down to the slot and the sides bend into a funnel that starts at the
-     bottom and creeps up to the top edge. pour (from 30 %): the top edge slides down the funnel and the content squeezes
-     into the slot. Restore plays the same path backwards. */
-  function draw() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    if (p <= 0) { ctx.drawImage(bmp, win.x * DPR, win.y * DPR, win.w * DPR, win.h * DPR); return; }
-    var s = io(p / .45), q = io((p - .3) / .7);
-    var top = L(win.y, tgt.y, q), bot = L(win.y + win.h, tgt.y + tgt.h, s), h = Math.max(.5, bot - top);
-    var yA = L(win.y + win.h, win.y, s), yB = Math.max(yA + 1, tgt.y);
-    var y0 = Math.floor(top * DPR), y1 = Math.ceil(bot * DPR), sh = bmp.height / (h * DPR), bw = bmp.width;
-    for (var y = y0; y < y1; y++) { // one device-pixel row at a time
-      var cy = (y + .5) / DPR, v = (cy - top) / h;
-      if (v < 0 || v >= 1) continue;
-      var b = ss((cy - yA) / (yB - yA)); // 0 above the bend, 1 at the slot
-      var lx = L(win.x, tgt.x, b), rx = L(win.x + win.w, tgt.x + tgt.w, b);
-      ctx.drawImage(bmp, 0, v * bmp.height, bw, Math.max(1, sh), lx * DPR, y, (rx - lx) * DPR, 1);
-    }
-  }
-  function kick() { if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  function frame(t) {
-    raf = 0;
-    var dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
-    p = cl(p + dir * dt / DUR);
-    draw();
-    if ((dir > 0 && p < 1) || (dir < 0 && p > 0)) raf = requestAnimationFrame(frame);
-    else { dir = 0; schedule(); }
-  }
-  function go(d) { // 1 minimise, -1 restore; a click mid-way turns it around from where it is
-    dir = d;
-    if (RM) { p = d > 0 ? 1 : 0; dir = 0; draw(); schedule(); return; }
-    kick();
-  }
-  function toggle() { go(dir ? -dir : (p >= 1 ? -1 : 1)); }
-  function inR(px, py, r, pad) { return px >= r.x - pad && px <= r.x + r.w + pad && py >= r.y - pad && py <= r.y + r.h + pad; }
-  function hitAt(e) {
-    var r = root.getBoundingClientRect(), k = r.width ? W / r.width : 1, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
-    if (dir) return true;
-    if (p <= 0) return inR(px, py, { x: win.x + M, y: win.y + M, w: win.w - 2 * M, h: win.h - 2 * M }, 0);
-    return inR(px, py, tgt, 6);
-  }
-  x.on(root, 'click', function (e) { if (e.target !== sr && hitAt(e)) { T.clear(idleT); userUntil = performance.now() + 6000; toggle(); } });
-  x.on(root, 'pointermove', function (e) { root.style.cursor = hitAt(e) ? 'pointer' : ''; });
-  x.on(sr, 'click', function () { T.clear(idleT); userUntil = performance.now() + 6000; toggle(); });
-  /* idle: minimise, wait in the dock, pour back out; a real click keeps it away for 6 s */
-  function schedule() {
-    T.clear(idleT);
-    if (RM || !vis) return;
-    idleT = T.set(function () { if (!vis || dir) return; if (performance.now() < userUntil) { schedule(); return; } go(p >= 1 ? -1 : 1); }, Math.max(p >= 1 ? 1300 : 2600, userUntil - performance.now()));
-  }
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
-  n28Vis(st, x, function (v) { vis = v; if (!v) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { if (dir) kick(); else schedule(); } });
-  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
-  size(); schedule();
-};
-CODE['genie-effect'] = [
-  '// Draw the window once into an offscreen canvas (bmp), then each frame copy it one row at a time,',
-  '// squeezed and shifted toward the dock slot (tgt). p runs 0 to 1 in .5 s; restore runs it back.',
-  'const ss = v => (v = clamp(v, 0, 1), v * v * (3 - 2 * v));',
-  'const io = v => (v = clamp(v, 0, 1), v < .5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2);',
-  'function draw(p) {',
-  '  const s = io(p / .45);                 // stretch: the bottom edge reaches the slot, the funnel climbs up',
-  '  const q = io((p - .3) / .7);           // pour: the top edge slides down the funnel',
-  '  const top = lerp(win.y, tgt.y, q), bot = lerp(win.y + win.h, tgt.y + tgt.h, s), h = bot - top;',
-  '  const yA = lerp(win.y + win.h, win.y, s), yB = Math.max(yA + 1, tgt.y);  // where the bend starts and ends',
-  '  g.clearRect(0, 0, W, H);',
-  '  for (let y = Math.floor(top); y < bot; y++) {',
-  '    const v = (y + .5 - top) / h;                  // which row of the window lands on this line',
-  '    const b = ss((y + .5 - yA) / (yB - yA));       // 0 above the bend, 1 at the slot',
-  '    const lx = lerp(win.x, tgt.x, b), rx = lerp(win.x + win.w, tgt.x + tgt.w, b);',
-  '    g.drawImage(bmp, 0, v * bmp.height, bmp.width, bmp.height / h, lx, y, rx - lx, 1);',
-  '  }',
   '}'
 ].join('\n');
 
@@ -27476,4 +27192,1094 @@ CODE['variable-color-fill'] = [
   '  l.animate(k, { duration: D, iterations: Infinity });',
   '});',
   '// SwiftUI: .symbolEffect(.variableColor.iterative.reversing, isActive: searching)'
+].join('\n');
+
+/* ---------- Dock launch bounce (Apple native, macOS) ---------- */
+demos['dock-launch-bounce'] = function (st0, fx) {
+  st0.innerHTML = '<div class="adl"><div class="st"><div class="top"><span class="adl-hint">Click an app; Quit stands in for Cmd-Q</span><button type="button" class="adl-tb att">Request attention</button><button type="button" class="adl-tb quit" disabled>Quit</button></div><div class="win" aria-hidden="true"><div class="wtb"><i></i><i></i><i></i><span class="wt">Notes</span></div><div class="wb"><span></span><span></span><span></span></div></div><div class="adl-dock" role="toolbar" aria-label="Dock"></div><div class="adl-sr" aria-live="polite"></div></div></div>';
+  var root = st0.firstChild;
+  var st = root.querySelector('.st'), dock = root.querySelector('.adl-dock'), win = root.querySelector('.win'), wt = root.querySelector('.wt'), sr = root.querySelector('.adl-sr');
+  var quitB = root.querySelector('.quit'), attB = root.querySelector('.att');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); fx.offs.push(function () { ro.disconnect(); }); }
+  var APPS = [['notes', 'Notes', '<rect x="9" y="13" width="22" height="2.4" rx="1.2"/><rect x="9" y="19" width="22" height="2.4" rx="1.2"/><rect x="9" y="25" width="15" height="2.4" rx="1.2"/>'],
+    ['music', 'Music', '<path d="M16 27.5V13.2l12-2.7v14.3"/><circle cx="13.2" cy="27.6" r="3.2"/><circle cx="25.2" cy="24.9" r="3.2"/>'],
+    ['maps', 'Maps', '<path d="M20 9c-4.4 0-7.6 3.3-7.6 7.4 0 5.4 7.6 13.6 7.6 13.6s7.6-8.2 7.6-13.6C27.6 12.3 24.4 9 20 9z"/><circle cx="20" cy="16.6" r="2.9"/>'],
+    ['photos', 'Photos', '<g transform="translate(20 20)"><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff9f0a"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ffd60a" transform="rotate(45)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#30d158" transform="rotate(90)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#64d2ff" transform="rotate(135)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#0a84ff" transform="rotate(180)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#bf5af2" transform="rotate(225)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff375f" transform="rotate(270)"/><ellipse rx="3.6" ry="7" cy="-6.4" fill="#ff453a" transform="rotate(315)"/></g>'],
+    ['term', 'Terminal', '<path d="M11 15l5.5 4.5L11 24"/><rect x="18.5" y="23" width="9" height="2.4" rx="1.2"/>']];
+  dock.innerHTML = APPS.map(function (a) {
+    return '<button class="app" type="button" data-app="' + a[0] + '" aria-label="' + a[1] + '"><span class="mv"><span class="adl-ic"><svg viewBox="0 0 40 40" aria-hidden="true">' + a[2] + '</svg></span><span class="adl-lb">' + a[1] + '</span></span><b class="run"></b></button>';
+  }).join('');
+  var COLORS = { notes: '#ffd84a', music: '#ff5a72', maps: '#7fc9ff', photos: '#bf5af2', term: '#e6e6e6' };
+  var LOAD = { notes: .3, music: .4, maps: .6, photos: .35, term: 2.2 };   // s until "ready"; Terminal is a slow launch [estimated: multi-hop not seen in footage]
+  var timers = [];
+  function later(fn, ms) { var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms); timers.push(id); return id; }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+  var apps = [].slice.call(dock.children).map(function (b, i) {
+    return { b: b, mv: b.querySelector('.mv'), id: b.dataset.app, name: APPS[i][1], y: 0, vy: 0, air: false, loading: false, ready: 0, on: false, attn: false };
+  });
+  var front = null, simT = 0;
+  // one hop: a rigid gravity parabola, apex 0.45 of the icon height, 0.70 s up and down [measured, one app, one Big Sur recording]
+  var HOP_T = .70, HOP_H = .45, G = 1;
+  function takeoff(a) { var h = a.b.offsetHeight * HOP_H; G = 8 * h / (HOP_T * HOP_T); a.vy = Math.sqrt(2 * G * h); a.air = true; }
+  function say(t) { sr.textContent = t; }
+  function setFront(a) {
+    front = a; quitB.disabled = !a;
+    if (!a) { win.classList.remove('show'); return; }
+    wt.textContent = a.name; win.style.setProperty('--wc', COLORS[a.id]); win.classList.add('show');
+  }
+  function launch(a) {
+    a.loading = true; a.ready = simT + LOAD[a.id]; say('Opening ' + a.name);
+    later(function () { if (a.loading || a.on || front === a) { a.on = true; a.b.classList.add('adl-on'); } }, 230);   // running dot 0.23 s after release
+    if (RM) { a.loading = false; a.on = true; a.b.classList.add('adl-on'); setFront(a); return; }
+    takeoff(a); kick();
+  }
+  function landed(a) {   // the window appears in the same frames as the landing
+    if (!a.loading && !a.attn) { a.air = false; a.vy = 0; if (!a.wantFront) return; a.wantFront = false; setFront(a); say(a.name + ' is open'); }
+  }
+  function activate(a) {   // a click on a running app brings it forward; it does not bounce or quit
+    a.attn = false; if (a.air) a.wantFront = true; else setFront(a);
+    say(a.name + ' is active');
+  }
+  function quit(a) {
+    if (!a) return;
+    a.on = false; a.loading = false; a.attn = false; a.b.classList.remove('adl-on');
+    if (front === a) setFront(null);
+    say(a.name + ' quit');
+  }
+  function tap(a) {
+    if (a.on || a.loading) { if (!a.loading) activate(a); return; }
+    a.wantFront = true; launch(a);
+  }
+  // attention: a critical request bounces until the app becomes active [doc: NSApplication.requestUserAttention]
+  function requestAttention(a) {
+    if (!a.on) { a.on = true; a.b.classList.add('adl-on'); }   // the app must be running in the background
+    a.attn = true; if (RM) { say(a.name + ' requests attention'); return; }
+    if (!a.air) takeoff(a); kick(); say(a.name + ' requests attention');
+  }
+  function step(a, dt) {
+    if (a.loading && simT >= a.ready) a.loading = false;
+    if (!a.air) return;
+    a.vy -= G * dt; a.y += a.vy * dt;
+    if (a.y <= 0) {
+      a.y = 0;
+      if (a.loading || a.attn) takeoff(a);   // still loading, or still asking: hop again at the same height [estimated for slow launch]
+      else landed(a);
+    }
+  }
+  function render() { for (var i = 0; i < apps.length; i++) apps[i].mv.style.transform = 'translate3d(0,' + (-apps[i].y).toFixed(2) + 'px,0)'; }
+  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
+  function busy() { for (var i = 0; i < apps.length; i++) if (apps[i].air) return true; return false; }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
+    while (acc >= DT) { simT += DT; for (var i = 0; i < apps.length; i++) step(apps[i], DT); acc -= DT; }
+    render();
+    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  var idleUntil = 0, autoT = 0, turn = 0;
+  function user() { idleUntil = Date.now() + 6000; stopAuto(); arm(6000); }
+  apps.forEach(function (a) {
+    a.b.addEventListener('pointerdown', function (e) { if (e.button === 0) a.b.classList.add('adl-press'); });
+    a.b.addEventListener('pointerup', function () { a.b.classList.remove('adl-press'); });
+    a.b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { apps.forEach(function (o) { o.b.classList.remove('lab'); }); a.b.classList.add('lab'); } });
+    a.b.addEventListener('pointerleave', function () { a.b.classList.remove('adl-press'); a.b.classList.remove('lab'); });
+    a.b.addEventListener('click', function () { user(); tap(a); });   // the hop starts on release
+  });
+  quitB.addEventListener('click', function () { user(); quit(front); });   // demo shortcut for Cmd-Q
+  root.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'q' || e.key === 'Q') && front) { e.preventDefault(); user(); quit(front); } });
+  attB.addEventListener('click', function () {
+    user();
+    var c = apps.filter(function (a) { return a !== front && !a.attn; });
+    var a = c.filter(function (o) { return o.on; })[0] || c[0]; if (a) requestAttention(a);
+  });
+  // auto-demo: launch, let it settle, quit through the demo's own quit path; every fourth turn shows an attention request
+  function stopAuto() { clearAll(); autoT = 0; apps.forEach(function (a) { a.b.classList.remove('adl-press'); if (a.auto) { a.auto = false; a.b.classList.remove('lab'); } }); }
+  function autoClick(a, then) {
+    apps.forEach(function (o) { o.b.classList.remove('lab'); o.auto = false; }); a.auto = true; a.b.classList.add('lab');
+    a.b.classList.add('adl-press');
+    later(function () { a.b.classList.remove('adl-press'); tap(a); then && then(); }, 85);   // an 85 ms click, as measured
+  }
+  function runAuto() {
+    autoT = 0;
+    if (!vis) return;
+    var left = idleUntil - Date.now();
+    if (left > 0) { arm(left + 200); return; }
+    var running = apps.filter(function (a) { return a.on || a.loading; });
+    if (running.length) { running.forEach(function (a) { if (!a.loading) quit(a); a.b.classList.remove('lab'); }); arm(1200); return; }
+    var k = turn++ % 4;
+    if (k === 3) {   // attention: Music runs in front, Notes asks for attention, then the pointer clicks Notes
+      autoClick(apps[1]);
+      later(function () { requestAttention(apps[0]); apps[1].b.classList.remove('lab'); }, 1600);
+      later(function () { autoClick(apps[0]); }, 4200);
+      arm(6200); return;
+    }
+    var a = apps[[1, 3, 4][k]];
+    autoClick(a); arm(a.id === 'term' ? 4800 : 3000);
+  }
+  function arm(ms) { clearTimeout(autoT); autoT = setTimeout(runAuto, ms); }
+  render();
+  n28Vis(st0, fx, function (v) {
+    vis = v;
+    if (vis) { kick(); if (!autoT) arm(800); }
+    else { clearTimeout(autoT); autoT = 0; clearAll(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  });
+  fx.offs.push(function () { vis = false; clearTimeout(autoT); autoT = 0; clearAll(); if (raf) cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['dock-launch-bounce'] = [
+  '// macOS Dock launch bounce, measured from a 59.94 fps Big Sur recording (no Apple API publishes these numbers)',
+  'const HOP_T = 0.70, HOP_H = 0.45;                 // one hop: 0.70 s up and down, apex 0.45 of the icon height',
+  'function takeoff(app) {                           // a rigid gravity parabola: no squash, stretch or crouch',
+  '  const h = app.el.offsetHeight * HOP_H;',
+  '  app.g = 8 * h / (HOP_T * HOP_T);                // gravity that makes one hop take HOP_T',
+  '  app.vy = Math.sqrt(2 * app.g * h); app.air = true;',
+  '}',
+  'function step(app, dt) {                          // fixed 1/480 s steps',
+  '  app.vy -= app.g * dt; app.y += app.vy * dt;',
+  '  if (app.y <= 0) {',
+  '    app.y = 0;',
+  '    if (app.loading || app.attention) takeoff(app); // still loading, or a critical requestUserAttention: same height again',
+  '    else { app.air = false; showWindow(app); }      // the window cuts in (50 ms fade, no scale) on the landing frame',
+  '  }',
+  '  app.el.style.transform = `translate3d(0, ${-app.y}px, 0)`; // the Dock label rides along in the same wrapper',
+  '}',
+  'icon.onpointerdown = () => icon.classList.add("press");   // press: about 55 % black over the icon, no scale',
+  'icon.onclick = () => {                            // the hop starts on release',
+  '  icon.classList.remove("press");',
+  '  if (app.running) return activate(app);          // a running app comes forward; it does not bounce or quit',
+  '  app.loading = true; takeoff(app);',
+  '  setTimeout(() => dot.classList.add("on"), 230); // running dot 0.23 s after release, mid-rise',
+  '};'
+].join('\n');
+
+/* ---------- Dock magnification (Apple native, macOS Dock with a pointer) ---------- */
+demos['dock-magnification'] = function (st0, fx) {
+  st0.innerHTML = '<div class="adm"><div class="st"><div class="adm-dockwrap"><div class="adm-dock" role="toolbar" aria-label="Dock"></div></div><svg class="adm-cur" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5 V17 L5.4 13.4 L8 19.6 L10.6 18.5 L8 12.5 H13.4 Z"/></svg><div class="adm-hint">Move the pointer along the Dock</div></div></div>';
+  var root = st0.firstChild;
+  var st = root.querySelector('.st'), dock = root.querySelector('.adm-dock'), cur = root.querySelector('.adm-cur');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); fx.offs.push(function () { ro.disconnect(); }); }
+  var ICONS = ['M4 12l5 5L20 6', 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.2L12 17l-5.4 3 1-6.2L3.2 9.5l6.1-.9z', 'M13 3L5 14h6l-1 7 8-11h-6z',
+    'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z', 'M4 5h16v11H9l-5 4z', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'];
+  var cols = ['#c8ff2e', '#ff4fa3', '#3de0ff', '#ffd23a', '#9a7bff', '#ff7a3d'];
+  dock.innerHTML = cols.map(function (c, i) { return '<div class="adm-dk" style="background:' + c + '"><svg viewBox="0 0 24 24"><path d="' + ICONS[i] + '"/></svg></div>'; }).join('');
+  // Peak = largesize / tilesize [doc: Dock payload keys]; 2.0x is the community default 128 / 64.
+  // Falloff (Gaussian, sigma one icon), the smoothing time and the shelf behaviour are [estimated].
+  var BASE = 34, PEAK = 2.0, SPREAD = 34, GAP = 7, TAU = .067;
+  var pad = 38, items = [].slice.call(dock.children), size = items.map(function () { return BASE; }), mx = null, vis = true, raf = 0, last = 0;
+  function local(e) { var r = st.getBoundingClientRect(), s = r.width / 360 || 1; return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s }; }
+  function dockBox() { var r = st.getBoundingClientRect(), s = r.width / 360 || 1, d = dock.getBoundingClientRect(); return { l: (d.left - r.left) / s, r: (d.right - r.left) / s, t: (d.top - r.top) / s, b: (d.bottom - r.top) / s }; }
+  // Magnify only while the pointer is over the Dock strip. The zone grows upward with the magnified icons,
+  // so the pointer on a grown icon stays inside [estimated: the exact vertical hover zone is not documented].
+  function inZone(p) {
+    var b = dockBox(), grow = Math.max.apply(null, size) - BASE;
+    return p.x >= b.l && p.x <= b.r && p.y >= b.t - grow && p.y <= b.b;
+  }
+  var userUntil = 0, autoOn = false;
+  st.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' && !e.buttons) return;
+    userUntil = Date.now() + 4000; stopAuto();
+    var p = local(e); mx = inZone(p) ? p.x : null; kick();
+  });
+  st.addEventListener('pointerleave', function () { mx = null; kick(); });
+  st.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { mx = null; kick(); } });
+  function step(dt) {
+    var k = RM ? 1 : 1 - Math.exp(-dt / TAU), extra = [], total = 0, moving = false, l = mx !== null ? dockBox().l : 0;
+    items.forEach(function (it, i) {
+      var c = pad + i * (BASE + GAP) + BASE / 2, tgt = BASE;   // fixed slot centre in dock coordinates
+      if (mx !== null) { var d = mx - (l + 1 + c); tgt = BASE + (PEAK - 1) * BASE * Math.exp(-(d * d) / (2 * SPREAD * SPREAD)); }
+      size[i] += (tgt - size[i]) * k;
+      if (Math.abs(tgt - size[i]) > .05) moving = true;
+      extra[i] = size[i] - BASE; total += extra[i];
+    });
+    var run = 0;
+    items.forEach(function (it, i) {
+      var shift = run + extra[i] / 2 - total / 2; run += extra[i];
+      it.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + (size[i] / BASE).toFixed(4) + ')';
+    });
+    return moving;
+  }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t;
+    if (step(dt) || mx !== null) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
+  // idle auto-demo: a pointer enters the Dock, sweeps along it and leaves
+  var at = 0, autoRaf = 0;
+  function stopAuto() { if (autoOn) { autoOn = false; cancelAnimationFrame(autoRaf); autoRaf = 0; cur.style.opacity = 0; mx = null; kick(); } clearTimeout(at); at = 0; schedule(); }
+  function schedule() { clearTimeout(at); if (vis) at = setTimeout(runAuto, 1600); }
+  function runAuto() {
+    at = 0; if (!vis) return;
+    if (Date.now() < userUntil) return schedule();
+    var b = dockBox(), y = (b.t + b.b) / 2, path = [[b.l - 30, y - 70], [b.l + 30, y], [b.r - 30, y], [(b.l + b.r) / 2, y], [(b.l + b.r) / 2 + 10, y - 90]], durs = [700, 1800, 1100, 700];
+    autoOn = true; cur.style.opacity = 1; var seg = 0, t0 = performance.now();
+    if (RM) { mx = (b.l + b.r) / 2; kick(); cur.style.transform = 'translate(' + mx + 'px,' + y + 'px)'; at = setTimeout(function () { autoOn = false; mx = null; kick(); cur.style.opacity = 0; schedule(); }, 2000); return; }
+    function f(now) {
+      var t = Math.min(1, (now - t0) / durs[seg]), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var a = path[seg], c = path[seg + 1], p = { x: a[0] + (c[0] - a[0]) * e, y: a[1] + (c[1] - a[1]) * e };
+      cur.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)';
+      mx = inZone(p) ? p.x : null; kick();
+      if (t >= 1) { seg++; t0 = now; if (seg >= durs.length) { autoOn = false; autoRaf = 0; cur.style.opacity = 0; mx = null; kick(); schedule(); return; } }
+      autoRaf = requestAnimationFrame(f);
+    }
+    autoRaf = requestAnimationFrame(f);
+  }
+  n28Vis(st0, fx, function (v) {
+    vis = v;
+    if (vis) { kick(); schedule(); } else { clearTimeout(at); at = 0; cancelAnimationFrame(autoRaf); autoRaf = 0; autoOn = false; cur.style.opacity = 0; mx = null; cancelAnimationFrame(raf); raf = 0; last = 0;
+      size = size.map(function () { return BASE; }); step(1); }
+  });
+  fx.offs.push(function () { vis = false; clearTimeout(at); cancelAnimationFrame(autoRaf); cancelAnimationFrame(raf); });
+  step(1);
+};
+CODE['dock-magnification'] = [
+  '/* macOS Dock magnification. Only the peak is documented: largesize / tilesize (Dock payload keys) */',
+  '.dock { display: flex; align-items: flex-end; gap: 7px; padding: 7px 38px; }   /* fixed shelf: padding holds the push-out */',
+  '.dock > * { width: 34px; height: 34px; flex: none; transform-origin: 50% 100%; }',
+  '',
+  'const BASE = 34, PEAK = 2.0;      // 2.0x = the community default 128 / 64',
+  'const SPREAD = 34, TAU = 0.067;   // Gaussian sigma of one icon and 67 ms smoothing: estimates, no footage was found',
+  'let mouseX = null;                // set only while the pointer is over the Dock strip, null when it leaves',
+  'function step(dt) {',
+  '  const k = 1 - Math.exp(-dt / TAU);                        // the same at 60 and 120 Hz',
+  '  icons.forEach((icon, i) => {',
+  '    const d = mouseX === null ? 1e9 : mouseX - slotCentre(i);  // fixed slot centres, not the moved ones',
+  '    const target = BASE + (PEAK - 1) * BASE * Math.exp(-d * d / (2 * SPREAD * SPREAD));',
+  '    size[i] += (target - size[i]) * k;',
+  '  });',
+  '  const extra = size.map(s => s - BASE), total = extra.reduce((a, b) => a + b, 0);',
+  '  let run = 0;',
+  '  icons.forEach((icon, i) => {                              // grow from the bottom and push neighbours apart',
+  '    const shift = run + extra[i] / 2 - total / 2; run += extra[i];',
+  '    icon.style.transform = `translateX(${shift}px) scale(${size[i] / BASE})`;',
+  '  });',
+  '}'
+].join('\n');
+
+/* ---------- Genie effect (Apple native, macOS minimise): the window is drawn once to a bitmap, then warped row by row into the Dock ---------- */
+demos['genie-effect'] = function (st0, fx) {
+  st0.innerHTML = '<div class="agn"><div class="st"><div class="agn-bar"><b>Notes</b><span>File</span><span>Edit</span><em class="agn-hint">Click the window. Shift-click: slow motion</em></div><div class="agn-seg" role="radiogroup" aria-label="Minimise effect"><button type="button" role="radio" aria-checked="true" data-m="genie">Genie</button><button type="button" role="radio" aria-checked="false" data-m="scale">Scale</button></div><div class="agn-dock"><i style="--c1:#5ac8fa;--c2:#007aff"></i><i style="--c1:#ffd60a;--c2:#ff9f0a"></i><i style="--c1:#ff6482;--c2:#ff2d55"></i><i style="--c1:#64d2ff;--c2:#30b0c7"></i><span class="sep"></span><span class="slot"></span></div><canvas class="cv" aria-hidden="true"></canvas><button type="button" class="agn-sr">Minimise or restore the window</button></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), cv = root.querySelector('.cv'), ctx = cv.getContext('2d'), slot = root.querySelector('.slot'), sr = root.querySelector('.agn-sr');
+  var hint = root.querySelector('.agn-hint'), segs = [].slice.call(root.querySelectorAll('.agn-seg button'));
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 360, H = 260, DPR = 1, M = 14, S = 1; // M: the shadow margin baked into the window bitmap
+  var win = { x: 0, y: 0, w: 0, h: 0 }, tgt = { x: 0, y: 0, w: 0, h: 0 }, bmp = document.createElement('canvas');
+  // DUR 0.65 s [estimated: between Harshil's 0.7 s and a footage guess; no source gives real seconds]. Shift = about 4x slower [secondary sources].
+  var p = 0, dir = 0, DUR = .65, slow = 1, mode = 'genie', raf = 0, last = 0, vis = true, idleT = 0, userUntil = 0, TILE = 0;
+  function rr(c, rx, ry, w, h, r) { c.beginPath(); c.moveTo(rx + r, ry); c.arcTo(rx + w, ry, rx + w, ry + h, r); c.arcTo(rx + w, ry + h, rx, ry + h, r); c.arcTo(rx, ry + h, rx, ry, r); c.arcTo(rx, ry, rx + w, ry, r); c.closePath(); }
+  function paintWindow(w, h) { // the window is drawn once into a bitmap, shadow included: it warps as a rigid picture
+    bmp.width = Math.round((w + 2 * M) * DPR); bmp.height = Math.round((h + 2 * M) * DPR);
+    var c = bmp.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, M * DPR, M * DPR);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16; c.shadowOffsetY = 5;
+    rr(c, 0, 0, w, h, 9); c.fillStyle = '#1e1e24'; c.fill(); c.restore();
+    c.save(); rr(c, 0, 0, w, h, 9); c.clip();
+    c.fillStyle = '#26262d'; c.fillRect(0, 0, w, 20);
+    c.fillStyle = '#1a1a1f'; c.fillRect(0, 20, w * .3, h - 20);
+    [['#ff5f57', 12], ['#febc2e', 24], ['#28c840', 36]].forEach(function (t) { c.fillStyle = t[0]; c.beginPath(); c.arc(t[1], 10, 4, 0, 7); c.fill(); });
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '600 9px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('Notes', w / 2, 13.5);
+    for (var i = 0; i < 4; i++) { c.fillStyle = i === 0 ? 'rgba(255,214,10,.85)' : 'rgba(255,255,255,.16)'; rr(c, 8, 30 + i * 14, w * .3 - 16, 6, 3); c.fill(); }
+    var mx = w * .3 + 10, mw = w - mx - 10;
+    c.fillStyle = '#ededec'; c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'left'; c.fillText('Weekend plan', mx, 36);
+    var g = c.createLinearGradient(mx, 44, mx + mw, 44 + h * .32); g.addColorStop(0, '#ff9f0a'); g.addColorStop(.5, '#ff375f'); g.addColorStop(1, '#5e5ce6');
+    c.fillStyle = g; rr(c, mx, 44, mw, Math.max(20, h * .3), 6); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(mx + mw * .75, 44 + h * .1, 6, 0, 7); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.moveTo(mx, 44 + h * .3); c.lineTo(mx + mw * .4, 44 + h * .14); c.lineTo(mx + mw * .7, 44 + h * .3); c.fill();
+    var ly = 52 + h * .3;
+    for (var j = 0; j < 4 && ly + j * 11 < h - 8; j++) { c.fillStyle = 'rgba(255,255,255,' + (j ? .2 : .35) + ')'; rr(c, mx, ly + j * 11, mw * [1, .85, .92, .6][j], 5, 2.5); c.fill(); }
+    c.restore();
+    c.setTransform(DPR, 0, 0, DPR, M * DPR, M * DPR); rr(c, .5, .5, w - 1, h - 1, 9); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; c.stroke();
+  }
+  function local(r) { var o = st.getBoundingClientRect(), k = o.width / 360 || S; return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; }   // k, not S: right even while the card itself is scaled
+  function size() {   // the 360 x 260 design, scaled to fit the box and centred; the canvas keeps device pixels
+    var bw = root.clientWidth || 360, bh = root.clientHeight || 260; S = Math.min(bw / 360, bh / 260) || 1;
+    st.style.transform = 'translate(' + ((bw - 360 * S) / 2).toFixed(2) + 'px,' + ((bh - 260 * S) / 2).toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
+    DPR = Math.min(2, window.devicePixelRatio || 1) * S;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    var ww = 194, wh = 136;
+    paintWindow(ww, wh);
+    win.x = 54 - M; win.y = 30 - M; win.w = ww + 2 * M; win.h = wh + 2 * M;
+    // the thumbnail is about Dock-icon size (29 px tall) and keeps the window's shape; the tile opens beside the separator
+    var th = 29 * win.h / (wh), tw = th * win.w / win.h; TILE = Math.round(29 * ww / wh) + 6;
+    tgt.w = tw; tgt.h = th; place();
+    draw();
+  }
+  function place() {   // measure where the tile ends up once the Dock has opened it (again before each run: the page may have moved the card)
+    var keep = slot.style.width; slot.style.width = TILE + 'px';
+    var s = local(slot.getBoundingClientRect()); slot.style.width = keep;
+    tgt.x = s.x + 6 + (TILE - 6) / 2 - tgt.w / 2; tgt.y = s.y + s.h / 2 - tgt.h / 2;
+  }
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ss(v) { v = cl(v); return v * v * (3 - 2 * v); }
+  function qio(v) { v = cl(v); return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }   // Harshil's quadratic in-out for the funnel sides
+  function L(a, b, k) { return a + (b - a) * k; }
+  /* Time warp from the measured velocity profile of a slow-motion clip (BsiCTT-HkW8, frame-difference energy):
+     a short ramp-up (10 % of the span), full speed to 36 %, then a long decaying tail as the sliver settles [estimated curve shape]. */
+  var WARP = (function () {
+    var n = 400, acc = [0], sum = 0;
+    for (var i = 1; i <= n; i++) { var t = (i - .5) / n, v = t < .1 ? t / .1 : t < .36 ? 1 : Math.pow(1 - (t - .36) / .64, 2); sum += v; acc.push(sum); }
+    return acc.map(function (a) { return a / sum; });
+  })();
+  function warp(t) { t = cl(t) * 400; var i = Math.floor(t); return i >= 400 ? 1 : L(WARP[i], WARP[i + 1], t - i); }
+  function setSlot(k) { slot.style.width = (TILE * k).toFixed(2) + 'px'; }
+  function badge(x, y, a) {   // small app badge on the thumbnail's corner
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var g = ctx.createLinearGradient(0, y, 0, y + 12); g.addColorStop(0, '#ffd60a'); g.addColorStop(1, '#ff9f0a');
+    ctx.fillStyle = g; rr(ctx, x, y, 12, 12, 3); ctx.fill(); ctx.restore();
+  }
+  /* Genie, two overlapping phases on one warped clock [source: Harshil Shah's recreation, his own estimates]:
+     stretch (0 to 50 %): the bottom edge is pulled to the slot and the sides bend into a funnel (quadratic in-out);
+     pour (40 to 100 %): the top edge slides down the funnel and the content squeezes into the tile. Restore = reverse. */
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    var w = warp(p);
+    setSlot(ss(w / .5));
+    if (p <= 0) { ctx.drawImage(bmp, win.x * DPR, win.y * DPR, win.w * DPR, win.h * DPR); return; }
+    if (mode === 'scale') {   // Scale: a plain uniform shrink toward the tile
+      ctx.drawImage(bmp, L(win.x, tgt.x, w) * DPR, L(win.y, tgt.y, w) * DPR, L(win.w, tgt.w, w) * DPR, L(win.h, tgt.h, w) * DPR);
+    } else {
+      var s = qio(w / .5), q = cl((w - .4) / .6);
+      var top = L(win.y, tgt.y, q), bot = L(win.y + win.h, tgt.y + tgt.h, s), h = Math.max(.5, bot - top);
+      var yA = L(win.y + win.h, win.y, s), yB = Math.max(yA + 1, tgt.y);
+      var y0 = Math.floor(top * DPR), y1 = Math.ceil(bot * DPR), sh = bmp.height / (h * DPR), bw = bmp.width;
+      for (var y = y0; y < y1; y++) { // one device-pixel row at a time
+        var cy = (y + .5) / DPR, v = (cy - top) / h;
+        if (v < 0 || v >= 1) continue;
+        var b = qio((cy - yA) / (yB - yA)); // 0 above the bend, 1 at the slot
+        var lx = L(win.x, tgt.x, b), rx = L(win.x + win.w, tgt.x + tgt.w, b);
+        ctx.drawImage(bmp, 0, v * bmp.height, bw, Math.max(1, sh), lx * DPR, y, (rx - lx) * DPR, 1);
+      }
+    }
+    badge(tgt.x + tgt.w - M * tgt.w / win.w - 8, tgt.y + tgt.h - M * tgt.h / win.h - 8, cl((w - .9) / .1));
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0;
+    var dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
+    p = cl(p + dir * dt / (DUR * slow));
+    draw();
+    if ((dir > 0 && p < 1) || (dir < 0 && p > 0)) raf = requestAnimationFrame(frame);
+    else { dir = 0; slow = 1; schedule(); }
+  }
+  function go(d) { // 1 minimise, -1 restore; a click mid-way turns it around from where it is [estimated]
+    if (!dir && p <= 0) place();
+    dir = d;
+    if (RM) { p = d > 0 ? 1 : 0; dir = 0; draw(); schedule(); return; }
+    kick();
+  }
+  function toggle() { go(dir ? -dir : (p >= 1 ? -1 : 1)); }
+  function inR(px, py, r, pad) { return px >= r.x - pad && px <= r.x + r.w + pad && py >= r.y - pad && py <= r.y + r.h + pad; }
+  function hitAt(e) {
+    var r = st.getBoundingClientRect(), k = r.width / 360 || S, px = (e.clientX - r.left) / k, py = (e.clientY - r.top) / k;
+    if (dir) return true;
+    if (p <= 0) return inR(px, py, { x: win.x + M, y: win.y + M, w: win.w - 2 * M, h: win.h - 2 * M }, 0);
+    return inR(px, py, tgt, 6);
+  }
+  function userGo(e) { clearTimeout(idleT); userUntil = performance.now() + 6000; hint.textContent = 'Click the window. Shift-click: slow motion'; slow = e && e.shiftKey ? 4 : 1; toggle(); }
+  st.addEventListener('click', function (e) { if (e.target !== sr && !e.target.closest('.agn-seg') && hitAt(e)) userGo(e); });
+  st.addEventListener('pointermove', function (e) { st.style.cursor = hitAt(e) ? 'pointer' : ''; });
+  sr.addEventListener('click', function (e) { userGo(e); });
+  segs.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.m; segs.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); }); userUntil = performance.now() + 6000; draw(); }); });
+  /* idle: a labelled demonstration loop (the real effect is only user-triggered); a real click keeps it away for 6 s */
+  function schedule() {
+    clearTimeout(idleT);
+    if (RM || !vis) return;
+    idleT = setTimeout(function () {
+      if (!vis || dir) return; if (performance.now() < userUntil) { schedule(); return; }
+      hint.textContent = 'Demo loop. Click the window to try it'; go(p >= 1 ? -1 : 1);
+    }, Math.max(p >= 1 ? 1300 : 2600, userUntil - performance.now()));
+  }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(size); ro.observe(root); fx.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st0, fx, function (v) { vis = v; if (!vis) { clearTimeout(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { if (dir) kick(); else schedule(); } });
+  fx.offs.push(function () { vis = false; clearTimeout(idleT); if (raf) cancelAnimationFrame(raf); raf = 0; });
+  size(); schedule();
+};
+CODE['genie-effect'] = [
+  '// macOS Genie minimise: no public API, so the window bitmap is warped one row at a time on a canvas',
+  'const DUR = 0.65;                                  // seconds, estimated (Harshil Shah: about 0.7 s); Shift-click is 4x slower',
+  '// time warp from slow-motion footage: 10 % ramp-up, full speed to 36 %, then a long decaying tail (fast in, long ease-out)',
+  'const speed = t => t < .1 ? t / .1 : t < .36 ? 1 : (1 - (t - .36) / .64) ** 2;   // integrate and normalise into warp(t)',
+  'const qio = v => v < .5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2;                 // funnel sides, quadratic in-out',
+  'function draw(p) {                                 // p 0..1; restore plays it backwards',
+  '  const w = warp(p);',
+  '  slot.style.width = TILE * smoothstep(w / .5) + "px";   // the Dock opens the tile during the stretch',
+  '  const s = qio(w / .5);                           // stretch 0..50 %: bottom edge to the slot, sides bend into a funnel',
+  '  const q = clamp((w - .4) / .6);                  // pour 40..100 %: the top edge slides down the funnel',
+  '  const top = lerp(win.y, tgt.y, q), bot = lerp(win.y + win.h, tgt.y + tgt.h, s);',
+  '  const yA = lerp(win.y + win.h, win.y, s), yB = Math.max(yA + 1, tgt.y);',
+  '  for (let y = top; y < bot; y++) {                // one device-pixel row at a time',
+  '    const v = (y - top) / (bot - top), b = qio((y - yA) / (yB - yA));   // 0 above the bend, 1 at the slot',
+  '    const lx = lerp(win.x, tgt.x, b), rx = lerp(win.x + win.w, tgt.x + tgt.w, b);',
+  '    ctx.drawImage(bitmap, 0, v * bitmap.height, bitmap.width, 1, lx, y, rx - lx, 1);',
+  '  }',
+  '}',
+  '// Scale (the other Dock setting): one uniform shrink and move to the tile on the same clock'
+].join('\n');
+
+/* ---------- Stage Manager window swap (Apple native, macOS Ventura and later) ---------- */
+demos['stage-manager-window-swap'] = function (st0, fx) {
+  st0.innerHTML = '<div class="asm"><div class="st"><div class="mac"><div class="scr"><div class="wall"></div><div class="asm-menu"><i class="asm-b"></i><i></i><i></i><i></i><i class="asm-r"></i></div><div class="wins"></div><div class="asm-dock"><i style="background:#3b8cf5"></i><i style="background:#f6c344"></i><i style="background:#fb5b5b"></i><i style="background:#ef8a2e"></i><i style="background:#56c26a"></i><i style="background:#a7a7ad"></i></div></div></div><div class="asm-hint">Click a window in the left strip</div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), wins = root.querySelector('.wins');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); fx.offs.push(function () { ro.disconnect(); }); }
+  var photos = '';
+  var pc = ['#e7a86b', '#7aa6d8', '#5f8f5a', '#d46a5a', '#c9b38a', '#3e6a8f', '#e8d27a', '#8a6fb0', '#9cc3a0', '#b65f3c', '#4f7c6c', '#d9a0b8', '#6b8ec9', '#c7c2b8', '#a8573a', '#7d9c6a', '#d8b26e', '#5a6f9c'];
+  for (var q = 0; q < 18; q++) photos += '<i style="background:' + pc[q] + '"></i>';
+  var APPS = [
+    ['mail', 'Mail', '<div class="asm-side"></div><div class="list"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="asm-read"><b></b></div>', 'linear-gradient(#5fb4ff,#1a6ff0)'],
+    ['doc', 'Pages', '<div class="pg"><b>Monthly News</b><i></i><s></s><s></s><s></s></div><div class="asm-insp"></div>', 'linear-gradient(#ffb340,#f07a12)'],
+    ['pho', 'Photos', '<div class="gr">' + photos + '</div>', 'conic-gradient(#ff9f0a,#ffd60a,#30d158,#64d2ff,#5e5ce6,#ff375f,#ff9f0a)'],
+    ['note', 'Notes', '<div class="asm-side"><i></i><i></i><i></i><i></i></div><div class="txt"><b></b></div>', 'linear-gradient(#fff 0 30%,#f7d64a 30%)']
+  ];
+  // perspective: ~800 px on a real ~1470 px wide screen, scaled to this 322 px screen = 180 px [estimated]
+  // Screen is 322 x 200. Centre window about 72 % of the SCREEN width (Pages 376 of a 517 px screen in the footage) = 232 x 155
+  // (aspect about 1.49), centred on the screen, about 5 px above its centre, clear of the Dock [measured].
+  var H = 155, SW = 322, SH = 200;
+  var CENTER = { x: SW / 2 - 116, y: SH / 2 - 5, s: 1, r: 0 };
+  // Strip: a column centred on the screen height; thumbnails about 8-9 % of the screen width; pitch 1.05 x thumbnail height [measured];
+  // rotateY about 28 deg [estimated]. The column re-centres when its count changes.
+  var TS = .15, PITCH = 1.05 * H * TS + 4;
+  function slot(i, n) { return { x: 9, y: SH / 2 - (n - 1) * PITCH / 2 + i * PITCH, s: TS, r: 28 }; }
+  // spring: Apple mapping, response 0.4 s, damping ratio 1 [estimated: fitted to the measured window-area curve]
+  var RESP = .4, DR = 1, STEP = 1 / 240;
+  function sp(resp) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * DR / resp }; }
+  var BASE = sp(RESP);
+  var strip = [];   // ordered strip, top to bottom
+  var W = APPS.map(function (a, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'w ' + a[0];
+    b.innerHTML = '<span class="body"><span class="asm-tb"><i></i><i></i><i></i></span>' + a[2] + '</span><span class="asm-ic" style="background:' + a[3] + '"></span>';
+    wins.appendChild(b);
+    var w = { el: b, name: a[1], ic: b.querySelector('.asm-ic'), v: {}, p: {}, sp: { x: BASE, y: BASE, s: BASE, r: BASE } };
+    if (i > 0) strip.push(w);
+    return w;
+  });
+  var center = W[0];
+  function layout() {
+    center.t = CENTER;
+    strip.forEach(function (w, i) { w.t = slot(i, strip.length); });
+  }
+  layout();
+  W.forEach(function (w) { ['x', 'y', 's', 'r'].forEach(function (k) { w.p[k] = w.t[k]; w.v[k] = 0; }); });
+  function label() {
+    W.forEach(function (w) {
+      var c = w === center, at = strip.indexOf(w);
+      w.el.setAttribute('data-center', c ? '1' : '0');
+      w.el.setAttribute('aria-label', c ? w.name + ' window, in the centre' : w.name + ' window in the strip. Click to bring it to the centre');
+      w.el.style.zIndex = c ? 20 : (w.out ? 15 : 10 - at);   // the incoming window passes in front of the outgoing one
+    });
+  }
+  function draw() {
+    W.forEach(function (w) {
+      var p = w.p;
+      w.el.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + (p.y - H / 2).toFixed(2) + 'px,0) perspective(180px) rotateY(' + p.r.toFixed(2) + 'deg) scale(' + p.s.toFixed(4) + ')';
+      var c = Math.max(0, Math.min(1, (p.s - TS) / (1 - TS)));
+      w.ic.style.opacity = (1 - c * 2.2) > 0 ? (1 - c * 2.2).toFixed(3) : 0;   // app badge shows only on thumbnails
+    });
+  }
+  var raf = 0, last = 0, acc = 0;
+  function frame(now) {
+    var dt = Math.min(.064, (now - last) / 1000); last = now; acc += dt;
+    var moving = false;
+    while (acc >= STEP) {
+      acc -= STEP;
+      W.forEach(function (w) {
+        ['x', 'y', 's', 'r'].forEach(function (k) {
+          var a = -w.sp[k].k * (w.p[k] - w.t[k]) - w.sp[k].c * w.v[k];
+          w.v[k] += a * STEP; w.p[k] += w.v[k] * STEP;
+        });
+      });
+    }
+    W.forEach(function (w) { var still = true; ['x', 'y', 's', 'r'].forEach(function (k) {
+      var sc = k === 's' ? 100 : 1;
+      if (Math.abs(w.p[k] - w.t[k]) * sc > .02 || Math.abs(w.v[k]) * sc > .05) { moving = true; still = false; } else { w.p[k] = w.t[k]; w.v[k] = 0; }
+    }); if (still && w.out) { w.out = false; w.sp = { x: BASE, y: BASE, s: BASE, r: BASE }; label(); } });
+    draw();
+    raf = moving && vis ? requestAnimationFrame(frame) : 0;
+    if (!raf && moving) snap();   // left the screen mid-swap: land everything so it is not frozen half-way
+  }
+  function kick() { if (!raf) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function snap() { W.forEach(function (o) { ['x', 'y', 's', 'r'].forEach(function (k) { o.p[k] = o.t[k]; o.v[k] = 0; }); o.out = false; }); draw(); label(); }
+  function bring(w) {
+    if (w === center) return;
+    var old = center;
+    strip.splice(strip.indexOf(w), 1); strip.push(old);   // the old window lands at the BOTTOM of the strip; the rest slide up
+    center = w; old.out = true;
+    // the outgoing window sinks down and left on a curve: its x settles faster than its y [estimated path shape]
+    old.sp = { x: sp(.32), y: sp(.46), s: BASE, r: BASE };
+    layout(); label();
+    if (RM) {   // Reduce Motion: a short cross-dissolve instead of the move [estimated: Apple's Reduce Motion behaviour not verified]
+      wins.classList.add('fade'); setTimeout(function () { snap(); wins.classList.remove('fade'); }, 200); return;
+    }
+    kick();
+  }
+  var userUntil = 0, timer = 0, vis = true;
+  W.forEach(function (w) { w.el.addEventListener('click', function () { userUntil = Date.now() + 6000; bring(w); }); });
+  label(); draw();
+  // auto demo: click the TOP strip thumbnail every 2.4 s while idle, so the order follows the re-flow rule
+  function tick() {
+    clearTimeout(timer); timer = 0;
+    if (!vis) return;
+    if (Date.now() >= userUntil) bring(strip[0]);
+    timer = setTimeout(tick, 2400);
+  }
+  n28Vis(st0, fx, function (v) { vis = v; if (vis) { if (!timer) timer = setTimeout(tick, 1600); } else { clearTimeout(timer); timer = 0; } });
+  fx.offs.push(function () { vis = false; clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['stage-manager-window-swap'] = [
+  '// macOS Stage Manager: click a strip thumbnail and it swaps with the centre window (timing fitted to an Apple Support clip)',
+  'const spring = r => ({ k: (2 * Math.PI / r) ** 2, c: 4 * Math.PI / r });   // response r, damping 1: no overshoot',
+  'const BASE = spring(0.4);                       // response 0.4 s, settled in about 0.45 s (estimated fit)',
+  'const CENTER = { x: 45, y: 95, s: 1, r: 0 };    // about 72 % of the screen width, centred on the screen',
+  'const TS = 0.15, PITCH = 1.05 * 155 * TS + 4;   // thumbnail scale and pitch',
+  'const slot = (i, n) => ({ x: 9, y: 100 - (n - 1) * PITCH / 2 + i * PITCH, s: TS, r: 28 });  // column centred on the screen height',
+  'function bring(w) {',
+  '  strip.splice(strip.indexOf(w), 1); strip.push(center);   // the old window goes to the BOTTOM; the rest slide up',
+  '  center.sp = { x: spring(0.32), y: spring(0.46) };        // it sinks down and left on a curve (x faster than y)',
+  '  center = w;',
+  '  center.t = CENTER; strip.forEach((s, i) => s.t = slot(i, strip.length));',
+  '}',
+  '// each frame, every window: spring x, y, s and r to its target, then',
+  'el.style.transform = `translate3d(${x}px, ${y - 77.5}px, 0) perspective(180px) rotateY(${r}deg) scale(${s})`;',
+  '/* .w { transform-origin: 0 50%; }   hinged on its left edge; the incoming window is drawn in front */'
+].join('\n');
+
+/* ---------- iPad pointer morph and snap (Apple native, iPadOS 13.4 to 18 pointer) ---------- */
+demos['ipad-pointer-morph-and-snap'] = function (st0, fx) {
+  st0.innerHTML = '<div class="apm"><div class="st"><div class="pad"><div class="scr" aria-label="iPad media controls. Move the pointer over the buttons, or drag and flick to glide" role="group"><div class="np"><i class="art"></i><span><b>Northern Lights</b><small>Aurora Quartet</small></span></div><div class="apm-bar"><i></i></div><div class="ptr" aria-hidden="true"></div><button type="button" class="ctl" data-i="0" aria-label="Rewind"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M19 3.2 V20.8 C19 22 17.7 22.6 16.8 21.9 L5.4 13.3 C4.6 12.7 4.6 11.3 5.4 10.7 L16.8 2.1 C17.7 1.4 19 2 19 3.2 Z M35 3.2 V20.8 C35 22 33.7 22.6 32.8 21.9 L21.4 13.3 C20.6 12.7 20.6 11.3 21.4 10.7 L32.8 2.1 C33.7 1.4 35 2 35 3.2 Z"/></svg></button><button type="button" class="ctl" data-i="1" aria-label="Pause"><svg viewBox="0 0 40 24" aria-hidden="true"><g class="pause"><rect x="12" y="1.5" width="6" height="21" rx="1.8"/><rect x="22" y="1.5" width="6" height="21" rx="1.8"/></g><path class="play" d="M14 2.6 V21.4 C14 22.6 15.3 23.3 16.3 22.6 L30 13.3 C30.9 12.7 30.9 11.3 30 10.7 L16.3 1.4 C15.3 0.7 14 1.4 14 2.6 Z"/></svg></button><button type="button" class="ctl" data-i="2" aria-label="Fast forward"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M21 3.2 V20.8 C21 22 22.3 22.6 23.2 21.9 L34.6 13.3 C35.4 12.7 35.4 11.3 34.6 10.7 L23.2 2.1 C22.3 1.4 21 2 21 3.2 Z M5 3.2 V20.8 C5 22 6.3 22.6 7.2 21.9 L18.6 13.3 C19.4 12.7 19.4 11.3 18.6 10.7 L7.2 2.1 C6.3 1.4 5 2 5 3.2 Z"/></svg></button></div></div><div class="apm-hint">iPadOS 13.4 to 18 pointer. Move over the buttons, flick</div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), scr = root.querySelector('.scr'), ptr = root.querySelector('.ptr'), btns = [].slice.call(root.querySelectorAll('.ctl'));
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; S = Math.min(w / 360, h / 260) || 1;
+    st.style.transform = 'translate(' + ((w - 360 * S) / 2).toFixed(2) + 'px,' + ((h - 260 * S) / 2).toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); fx.offs.push(function () { ro.disconnect(); }); }
+  // Era: the iPadOS 13.4 to 18 circle pointer and flat highlight. iPadOS 26 uses an arrow and a Liquid Glass highlight (HIG); not drawn here.
+  // Colours are the light-mode pair measured from a light clip; the dark-mode pair is not modelled.
+  // screen is 316 x 190. Targets: centre, highlight size (icon + padding), hit region (regions touch, no gaps between them)
+  var CY = 140, T = [68, 158, 248].map(function (x) { return { x: x, y: CY, w: 80, h: 54, hit: { l: x - 45, r: x + 45, t: CY - 40, b: CY + 40 } }; });
+  var DOT = 30;   // resting pointer: a fingertip-sized gray circle [estimated: Apple gives no size]
+  // highlight corner: UIPointerShape.roundedRect default 8 pt on a 37 pt toolbar height [doc], scaled to the 54 px highlight = 11.7 px
+  var RAD = 8 / 37 * 54, HIDE_MS = 1000, TOUCH_MS = 120;   // auto-hide delay [estimated]; "finger on the trackpad" window for a mouse [estimated]
+  var svgs = btns.map(function (b) { return b.querySelector('svg'); }), lastMove = 0, hideT = 0;
+  // pointer shape springs, Apple mapping: response 0.15 s, damping ratio 1 (no overshoot)
+  function spring(resp) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI / resp }; }
+  var MORPH = spring(.15), FOLLOW = spring(.035), STEP = 1 / 240;   // 0.15 s from 4-5 frames at 30 fps [measured, one clip]; FOLLOW [estimated]
+  var P = { x: { v: 40, d: 0 }, y: { v: 94, d: 0 }, w: { v: DOT, d: 0 }, h: { v: DOT, d: 0 }, c: { v: 0, d: 0 }, k: { v: 1, d: 0 }, ox: { v: 0, d: 0 }, oy: { v: 0, d: 0 } };   // c: 0 circle colour, 1 highlight colour
+  var m = { x: 40, y: 94 }, snapped = -1, lastChange = 0, raf = 0, last = 0, acc = 0, vis = true, pressed = false;
+  function hitTest(p) { for (var i = 0; i < T.length; i++) { var h = T[i].hit; if (p.x >= h.l && p.x <= h.r && p.y >= h.t && p.y <= h.b) return i; } return -1; }
+  function touching() { return !!drag || performance.now() - lastMove < TOUCH_MS || !!glide; }
+  function targets() {
+    var s = hitTest(m);
+    if (s !== snapped) { snapped = s; lastChange = performance.now(); }
+    if (s < 0) return { x: m.x, y: m.y, w: DOT, h: DOT, c: 0, k: pressed ? .85 : 1, ox: 0, oy: 0 };   // a pressed bare circle shrinks [estimated .85]
+    var t = T[s], ox = 0, oy = 0;
+    // while the finger is on the trackpad the true position shows as a small parallax; on lift it recentres [doc WWDC20-10640]
+    if (touching()) { ox = Math.max(-4, Math.min(4, (m.x - t.x) * .12)); oy = Math.max(-3, Math.min(3, (m.y - t.y) * .12)); }   // gain and clamp [estimated]
+    return { x: t.x + ox, y: t.y + oy, w: t.w, h: t.h, c: 1, k: pressed ? .95 : 1, ox: ox, oy: oy };   // press: highlight and icon scale down [estimated .95]
+  }
+  function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+  function paint() {
+    var w = P.w.v, h = P.h.v, c = Math.max(0, Math.min(1, P.c.v));
+    var r = Math.min(w, h) / 2 + (RAD - Math.min(w, h) / 2) * c;   // circle radius to the 8 pt corner of the highlight
+    // fill #b5b5b5 (circle) to #e8e8e8 (highlight), measured from the WWDC20 clip; a press darkens [estimated amounts]
+    var g = lerp(0xb5, 0xe8, c) + (pressed ? (snapped >= 0 ? -18 : -30) : 0), k = P.k.v;
+    // light effect on top of the highlight, tied to the true pointer position while touching [estimated size and strength]
+    var lx = (m.x - (P.x.v - w / 2)), ly = (m.y - (P.y.v - h / 2)), light = c > .5 && touching() ? 'radial-gradient(40px 40px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px,#ffffff99,#fff0),' : '';
+    ptr.style.cssText = 'transform:translate(' + (P.x.v - w / 2).toFixed(2) + 'px,' + (P.y.v - h / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ');width:' + w.toFixed(2) + 'px;height:' + h.toFixed(2) + 'px;border-radius:' + r.toFixed(2) + 'px;background:' + light + 'rgb(' + g + ',' + g + ',' + g + ')';
+    // highlight effect: the icon scales up and moves with the pointer at half the highlight's offset [estimated 1.1 and .5]
+    svgs.forEach(function (sv, i) {
+      var on = i === snapped ? c : 0, sc = (1 + .1 * on) * (i === snapped ? k : 1);
+      sv.style.transform = on > .001 ? 'translate(' + (P.ox.v * .5 * on).toFixed(2) + 'px,' + (P.oy.v * .5 * on).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')' : '';
+    });
+  }
+  function frame(now) {
+    var dt = Math.min(.064, (now - last) / 1000); last = now; acc += dt;
+    stepGlide(now);
+    var tg = targets(), free = snapped < 0 && now - lastChange > 180, moving = false;   // 180 ms free-follow delay [estimated]
+    while (acc >= STEP) {
+      acc -= STEP;
+      for (var k in P) {
+        var sp = (k === 'x' || k === 'y') && free ? FOLLOW : MORPH;
+        if (RM) { P[k].v = tg[k]; P[k].d = 0; continue; }
+        var a = -sp.k * (P[k].v - tg[k]) - sp.c * P[k].d;
+        P[k].d += a * STEP; P[k].v += P[k].d * STEP;
+      }
+    }
+    for (var k2 in P) if (Math.abs(P[k2].v - tg[k2]) > .01 || Math.abs(P[k2].d) > .05) moving = true;
+    paint();
+    raf = (moving || glide) && vis ? requestAnimationFrame(frame) : 0;
+  }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function active() {   // any pointer activity shows the pointer and restarts the auto-hide timer
+    lastMove = performance.now(); root.setAttribute('data-hidden', '0'); clearTimeout(hideT);
+    hideT = setTimeout(function hide() { if (drag || glide) { hideT = setTimeout(hide, 300); return; } root.setAttribute('data-hidden', '1'); }, HIDE_MS);
+    clearTimeout(settleT); settleT = setTimeout(kick, TOUCH_MS + 10);   // re-run the springs when "touching" ends, so the highlight recentres
+  }
+  var settleT = 0;
+  // inertia and magnetism: on lift, project where inertia lands (pos + v * 0.25 s), then pick the nearest target in the flick direction within ~80 px
+  var glide = null, TAU = 250;
+  function flick(vx, vy) {   // px per ms
+    var sp = Math.hypot(vx, vy);
+    if (sp < .25) return false;
+    var proj = { x: m.x + vx * TAU, y: m.y + vy * TAU }, best = -1, bd = 80;
+    T.forEach(function (t, i) {
+      var dx = t.x - m.x, dy = t.y - m.y;
+      if (dx * vx + dy * vy <= 0 && hitTest(m) !== i) return;   // only targets ahead in the swipe direction
+      var d = Math.hypot(t.x - proj.x, t.y - proj.y);
+      if (d < bd) { bd = d; best = i; }
+    });
+    // magnetism: with a target in reach the model pointer moves there the moment the finger lifts [doc WWDC20-10640 12:38];
+    // the 0.15 s morph spring carries the visible shape. The inertia glide is only for the no-target case.
+    if (best >= 0) { m.x = T[best].x; m.y = T[best].y; active(); kick(); return true; }
+    var end = { x: Math.max(8, Math.min(308, proj.x)), y: Math.max(8, Math.min(182, proj.y)) };
+    glide = { t0: performance.now(), from: { x: m.x, y: m.y }, to: end };
+    active(); kick();
+    return true;
+  }
+  function stepGlide(now) {
+    if (!glide) return;
+    // exponential decay with time constant 0.25 s: starts at the flick speed, lands on the target after ~0.75 s
+    var t = (now - glide.t0) / TAU, e = RM || t >= 3 ? 1 : (1 - Math.exp(-t)) / (1 - Math.exp(-3));
+    m.x = glide.from.x + (glide.to.x - glide.from.x) * e;
+    m.y = glide.from.y + (glide.to.y - glide.from.y) * e;
+    if (e >= 1) glide = null;
+  }
+  // input
+  function local(e) { var r = scr.getBoundingClientRect(); return { x: (e.clientX - r.left) / S, y: (e.clientY - r.top) / S }; }
+  var drag = null, userUntil = 0;
+  function user() { userUntil = Date.now() + 5000; stopAuto(); }
+  scr.addEventListener('pointermove', function (e) {
+    var p = local(e);
+    if (drag && drag.id === e.pointerId) {
+      // trackpad style: the pointer moves by the finger's motion
+      var now = performance.now(), dx = p.x - drag.p.x, dy = p.y - drag.p.y;
+      m.x = Math.max(4, Math.min(312, m.x + dx)); m.y = Math.max(4, Math.min(186, m.y + dy));
+      var dtm = Math.max(1, now - drag.t);
+      drag.vx = drag.vx * .5 + dx / dtm * .5; drag.vy = drag.vy * .5 + dy / dtm * .5;
+      drag.p = p; drag.t = now; if (Math.hypot(p.x - drag.s.x, p.y - drag.s.y) > 6) drag.moved = true;
+      user(); glide = null; active(); kick(); return;
+    }
+    if (e.pointerType === 'mouse' && !glide) { m.x = p.x; m.y = p.y; user(); active(); kick(); }
+  });
+  scr.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    var p = local(e);
+    drag = { id: e.pointerId, p: p, s: p, t: performance.now(), vx: 0, vy: 0, moved: false };
+    if (e.pointerType === 'mouse') { m.x = p.x; m.y = p.y; }
+    glide = null; pressed = true; user(); active(); kick();
+    try { scr.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  function end(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    var d = drag; drag = null; pressed = false;
+    if (performance.now() - d.t > 60) { d.vx = 0; d.vy = 0; }   // held still before lifting: no flick
+    if (!(d.moved && flick(d.vx, d.vy)) && !d.moved && e.type === 'pointerup') {
+      var i = e.pointerType === 'mouse' ? snapped : hitTest(local(e));
+      if (e.pointerType !== 'mouse') { var p = local(e); m.x = p.x; m.y = p.y; i = hitTest(m); }
+      if (i >= 0) activate(i);
+    }
+    active(); kick();
+  }
+  scr.addEventListener('pointerup', end); scr.addEventListener('pointercancel', end);
+  scr.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) { userUntil = Date.now() + 2500; } });
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function (e) { if (e.detail === 0) activate(i); });   // keyboard
+    b.addEventListener('focus', function () { if (!drag) { m.x = T[i].x; m.y = T[i].y; kick(); } });
+  });
+  function activate(i) {
+    if (i === 1) { var p = root.getAttribute('data-paused') !== '1'; root.setAttribute('data-paused', p ? '1' : '0'); btns[1].setAttribute('aria-label', p ? 'Play' : 'Pause'); }
+    pressed = true; active(); kick(); setTimeout(function () { pressed = false; kick(); }, 140);
+  }
+  // auto demo: glide across the row, rest on a button, then a flick that snaps to the far button
+  var timer = 0, autoRaf = 0, step = 0;
+  function stopAuto() { cancelAnimationFrame(autoRaf); autoRaf = 0; clearTimeout(timer); timer = setTimeout(autoNext, 5200); }
+  function moveTo(x, y, ms, done) {
+    var a = { x: m.x, y: m.y }, t0 = performance.now();
+    function f(now) {
+      var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      m.x = a.x + (x - a.x) * e; m.y = a.y + (y - a.y) * e; active(); kick();
+      if (t < 1) autoRaf = requestAnimationFrame(f); else { autoRaf = 0; done(); }
+    }
+    autoRaf = requestAnimationFrame(f);
+  }
+  function wait(ms, fn) { timer = setTimeout(fn, ms); }
+  function autoNext() {
+    timer = 0;
+    if (!vis || Date.now() < userUntil) { timer = setTimeout(autoNext, 1500); return; }
+    var s = step++ % 4;
+    if (s === 0) moveTo(16, 94, 700, function () { wait(500, autoNext); });
+    else if (s === 1) moveTo(150, 142, 1500, function () { wait(900, autoNext); });            // slides over rewind, onto pause
+    else if (s === 2) moveTo(40, 94, 800, function () { wait(500, autoNext); });              // off the row, back to a circle
+    else { flick(.9, .25); wait(1800, autoNext); }                                           // flick right: glides and snaps to fast forward
+  }
+  paint();
+  n28Vis(st0, fx, function (v) {
+    vis = v;
+    if (vis) { kick(); if (!timer && !autoRaf) timer = setTimeout(autoNext, 900); } else { clearTimeout(timer); timer = 0; cancelAnimationFrame(autoRaf); autoRaf = 0; }
+  });
+  fx.offs.push(function () { vis = false; clearTimeout(timer); clearTimeout(hideT); clearTimeout(settleT); cancelAnimationFrame(autoRaf); if (raf) cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['ipad-pointer-morph-and-snap'] = [
+  '// iPadOS 13.4 to 18 pointer (iPadOS 26 draws an arrow and a Liquid Glass highlight). Native: UIPointerInteraction,',
+  '// UIPointerStyle(effect: .highlight(preview), shape: .roundedRect(frame, radius: 8)), WWDC20 sessions 10640 and 10093',
+  'const spring = r => ({ k: (2 * Math.PI / r) ** 2, c: 4 * Math.PI / r });  // response r, damping 1',
+  'const MORPH = spring(0.15);           // circle to rounded rect in 4 to 5 frames at 30 fps (one clip)',
+  'const DOT = 30, RADIUS = 8 / 37 * 54; // circle size is an estimate; corner = 8 pt default on a 37 pt toolbar, scaled',
+  'function target() {                   // snapping starts at the HIT region edge (padding around the button), not the visible edge',
+  '  const t = targets.find(t => inside(model, t.hit));       // hit regions touch, so the pointer flows between buttons',
+  '  if (!t) return { x: model.x, y: model.y, w: DOT, h: DOT, grey: 0xb5 };',
+  '  const par = touching ? 0.12 : 0;    // parallax only while the finger is on the trackpad; on lift it recentres',
+  '  return { x: t.x + (model.x - t.x) * par, y: t.y + (model.y - t.y) * par, w: t.w, h: t.h, grey: 0xe8 };  // lighter, behind the icon',
+  '}',
+  'function onFlickEnd(vx, vy) {         // magnetism: project the glide (0.25 s), take the nearest target ahead within 80 px',
+  '  const proj = { x: model.x + vx * 250, y: model.y + vy * 250 };',
+  '  const t = nearestAhead(proj, vx, vy, 80);',
+  '  if (t) { model.x = t.x; model.y = t.y; }  // jump at lift; the 0.15 s morph spring carries the shape there',
+  '  else glideTo(proj);                  // no target in reach: an exponential glide',
+  '}',
+  '// press: a bare circle scales to 0.85 and darkens, a highlight and its icon to 0.95; the pointer hides after 1 s idle'
+].join('\n');
+
+/* ---------- iPad pointer lift and highlight (Apple native, iPadOS 13.4 and later) ---------- */
+demos['ipad-pointer-lift-and-highlight'] = function (st0, fx) {
+  st0.innerHTML = '<div class="apl"><div class="st"><div class="ip-dev"><div class="ip-scr" role="application" aria-label="iPad screen. Move the pointer over the toolbar buttons and the Dock icons, click to press."><div class="ip-bar"><span class="ip-btn ip-hl" data-kind="hl"><span class="ip-in"><i class="ip-chev"></i>Back</span></span><b class="ip-title">Notes</b><span class="ip-right"><span class="ip-btn ip-hl ip-sq" data-kind="hl"><span class="ip-in"><i class="ip-share"></i></span></span><span class="ip-btn ip-hl ip-sq" data-kind="hl"><span class="ip-in"><i class="ip-plus"></i></span></span></span></div><div class="ip-doc"><i style="width:62%"></i><i style="width:84%"></i><i style="width:71%"></i><i style="width:40%"></i></div><div class="ip-doc2" aria-hidden="true"></div><div class="ip-dock"><span class="ip-ic ip-msg" data-kind="lift" data-c="#34c759"><span class="ip-g"></span></span><span class="ip-ic ip-saf" data-kind="lift" data-c="#1e90ff"><span class="ip-g"></span></span><span class="ip-ic ip-mus" data-kind="lift" data-c="#ff3b5c"><span class="ip-g"></span></span><span class="ip-ic ip-mail" data-kind="lift" data-c="#2f8cff"><span class="ip-g"></span></span><span class="ip-ic ip-fil" data-kind="lift" data-c="#3aa3ff"><span class="ip-g"></span></span></div><div class="ip-plat" aria-hidden="true"><span class="ip-spec"></span></div></div></div><p class="ip-hint">Point at a toolbar button or a Dock icon</p></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var stw = root.querySelector('.st');
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260) || 1;
+    stw.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro0 = new ResizeObserver(fit); ro0.observe(root); fx.offs.push(function () { ro0.disconnect(); }); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scr = root.querySelector('.ip-scr'), plat = root.querySelector('.ip-plat'), spec = root.querySelector('.ip-spec');
+  // Spring with Apple's response/damping mapping, fixed 240 Hz steps so 60 and 144 Hz behave the same.
+  function Spring(x, resp, damp) { this.x = x; this.t = x; this.v = 0; this.acc = 0; this.set(resp, damp); }
+  Spring.prototype.set = function (r, d) { this.k = Math.pow(2 * Math.PI / r, 2); this.c = 4 * Math.PI * d / r; };
+  Spring.prototype.step = function (dt) { var h = 1 / 240; this.acc += dt; while (this.acc >= h) { var a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; this.acc -= h; } };
+  Spring.prototype.done = function () { return Math.abs(this.x - this.t) < 1e-3 && Math.abs(this.v) < 1e-2; };
+  // spec: ~0.2 s ease-out [estimated]; a critically damped spring with response 0.2 s settles in ~0.2 s
+  var R = 0.2, D = 1;
+  function S(x) { return new Spring(x, R, D); }
+  function off(el) { var x = 0, y = 0, e = el; while (e && e !== scr) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight }; }
+  var targets = [].map.call(root.querySelectorAll('[data-kind]'), function (el) {
+    return { el: el, kind: el.getAttribute('data-kind'), inner: el.querySelector('.ip-in'), r: null, l: S(0), p: S(0), px: S(0), py: S(0) };
+  });
+  targets.forEach(function (t) { if (t.kind === 'lift') t.el.style.setProperty('--c', t.el.getAttribute('data-c')); });
+  function measure() { targets.forEach(function (t) { t.r = off(t.el); }); }
+  measure();
+  // platter (the pointer itself): x, y, w, h, radius, alpha
+  var P = { x: S(150), y: S(90), w: S(12), h: S(12), r: S(6), a: S(0), g: S(0) };
+  var ptr = { x: 150, y: 90, in: false, down: false }, cur = null;
+  // hit padding: about 24 pt around unbezelled (toolbar glyphs, highlight) and 12 pt around bezelled elements (icons, lift) [doc HIG, WWDC20-10640],
+  // scaled by k = 0.4 (this 300 px screen stands for an 820 pt iPad). Overlaps go to the nearest centre.
+  var KS = .4;
+  function hit(x, y) {
+    var best = null, bd = 1e9;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], r = t.r, pad = (t.kind === 'hl' ? 24 : 12) * KS;
+      if (x >= r.x - pad && x <= r.x + r.w + pad && y >= r.y - pad && y <= r.y + r.h + pad) {
+        var d = Math.hypot(x - r.x - r.w / 2, y - r.y - r.h / 2); if (d < bd) { bd = d; best = t; }
+      }
+    }
+    return best;
+  }
+  var lastMove = 0, IDLE_HIDE = 1.5, TOUCH = .12;   // idle hide delay and the "finger on the trackpad" window [estimated]
+  function idleFor() { return (performance.now() - lastMove) / 1000; }
+  var last = 0, raf = 0, vis = true;
+  function frame(now) {
+    raf = -1; /* kicks during a frame are no-ops: one loop only */ var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    auto(dt);
+    cur = ptr.in ? hit(ptr.x, ptr.y) : null;
+    var D0 = 12; // pointer diameter in this scaled screen
+    if (cur && cur.kind === 'hl') {
+      var r = cur.r, cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = ptr.x - cx, dy = ptr.y - cy;
+      var press = cur.p.x, touching = autoOn || idleFor() < TOUCH || ptr.down;
+      // highlight: the pointer becomes the platter, contents scale up and follow with gentle parallax while touching;
+      // when the finger lifts everything recentres [doc WWDC20-10640 ~10:11]. On click all three layers scale down to the centre.
+      var sq = 1 - .06 * press;   // [estimated]
+      P.w.t = (r.w + 4) * sq; P.h.t = (r.h + 2) * sq; P.r.t = 8;   // outset +4/+2 px and parallax .08/.1 [estimated]
+      var par = touching ? 1 - press : 0;
+      P.x.t = cx + dx * 0.08 * par; P.y.t = cy + dy * 0.1 * par;
+      P.a.t = 1; P.g.t = 1;
+    } else if (cur && cur.kind === 'lift') {
+      // lift: the pointer hides under the element
+      P.w.t = 4; P.h.t = 4; P.r.t = 2; P.x.t = ptr.x; P.y.t = ptr.y; P.a.t = 0; P.g.t = 0;
+    } else {
+      // the plain circle auto-hides after a short idle delay [doc: 'after a short delay'; 1.5 s estimated]
+      P.w.t = D0; P.h.t = D0; P.r.t = D0 / 2; P.x.t = ptr.x; P.y.t = ptr.y; P.a.t = ptr.in && (autoOn || idleFor() < IDLE_HIDE) ? 1 : 0; P.g.t = 0;
+    }
+    var moving = false;
+    for (var k in P) { if (RM) { P[k].x = P[k].t; P[k].v = 0; } else P[k].step(dt); if (!P[k].done()) moving = true; }
+    // pointer itself snaps to the true position when it is a plain circle
+    if (!cur) { P.x.x = ptr.x; P.y.x = ptr.y; P.x.v = P.y.v = 0; }
+    var g = P.g.x;
+    plat.style.width = P.w.x + 'px'; plat.style.height = P.h.x + 'px'; plat.style.borderRadius = P.r.x + 'px';
+    plat.style.transform = 'translate(' + (P.x.x - P.w.x / 2) + 'px,' + (P.y.x - P.h.x / 2) + 'px)';
+    plat.style.opacity = Math.max(0, Math.min(1, P.a.x));
+    // light grey platter for highlight, darker grey dot for the plain pointer
+    var gg = Math.max(0, Math.min(1, g)), pr = cur && cur.kind === 'hl' ? cur.p.x : 0;
+    // grey dot for the plain pointer, light translucent platter with a soft shadow for the highlight
+    plat.style.background = 'rgba(' + Math.round(60 + 195 * gg) + ',' + Math.round(60 + 195 * gg) + ',' + Math.round(67 + 188 * gg) + ',' + (0.42 + 0.13 * gg).toFixed(3) + ')';
+    plat.style.boxShadow = gg > .01 ? 'inset 0 0 0 1px rgba(255,255,255,' + (.9 * gg).toFixed(2) + '), 0 2px 8px rgba(0,0,0,' + (.12 * gg).toFixed(3) + '), 0 0 0 .5px rgba(0,0,0,' + (.06 * gg).toFixed(3) + ')' : 'none';
+    plat.className = 'ip-plat' + (gg > .5 ? ' apl-hl' : '');
+    plat.style.overflow = 'hidden';
+    spec.style.opacity = (0.9 * gg * (1 - pr)).toFixed(3);   // the light fades on click
+    spec.style.transform = 'translate(' + (ptr.x - (P.x.x - P.w.x / 2)) + 'px,' + (ptr.y - (P.y.x - P.h.x / 2)) + 'px)';
+    targets.forEach(function (t) {
+      var on = cur === t;
+      t.l.t = on ? 1 : 0; t.p.t = on && ptr.down ? 1 : 0;
+      var r = t.r, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+      if (t.kind === 'hl') {
+        var tch = autoOn || idleFor() < TOUCH || ptr.down;   // content parallax .14/.16 [estimated], only while touching
+        t.px.t = on && tch ? (ptr.x - cx) * 0.14 * (1 - t.p.x) : 0; t.py.t = on && tch ? (ptr.y - cy) * 0.16 * (1 - t.p.x) : 0;
+      }
+      [t.l, t.p, t.px, t.py].forEach(function (s) { if (RM) { s.x = s.t; s.v = 0; } else s.step(dt); if (!s.done()) moving = true; });
+      if (t.kind === 'hl') {
+        var sc = (1 + 0.1 * t.l.x) * (1 - .06 * t.p.x);   // scales down with the platter on click [estimated]
+        t.inner.style.transform = 'translate(' + t.px.x.toFixed(2) + 'px,' + t.py.x.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+      } else {
+        t.el.style.setProperty('--l', Math.max(0, t.l.x).toFixed(4));
+        t.el.style.setProperty('--p', Math.max(0, t.p.x).toFixed(4));
+        if (on) { t.el.style.setProperty('--sx', ((ptr.x - r.x) / r.w * 100).toFixed(1) + '%'); t.el.style.setProperty('--sy', ((ptr.y - r.y) / r.h * 100).toFixed(1) + '%'); }
+      }
+    });
+    raf = 0; if (vis && (moving || autoOn || (ptr.in && idleFor() < IDLE_HIDE + .5))) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf && vis) { raf = requestAnimationFrame(frame); } }
+  // ---------- auto demo: a scripted pointer tour when idle ----------
+  var autoOn = false, idleT = 0, path = [], seg = 0, segT = 0, from = null;
+  function buildPath() {
+    var b = targets[0].r, sh = targets[1].r, pl = targets[2].r, d = targets.slice(3).map(function (t) { return t.r; });
+    function c(r, fx, fy) { return { x: r.x + r.w * (fx == null ? .5 : fx), y: r.y + r.h * (fy == null ? .5 : fy) }; }
+    var W = scr.clientWidth, H = scr.clientHeight;
+    path = [
+      { p: { x: W * .45, y: H * .42 }, d: .5, hold: .4 },
+      { p: c(b, .35), d: .7, hold: .5 },
+      { p: c(b, .7, .35), d: .6, hold: .2 },
+      { p: c(b, .55), d: .3, hold: .1, click: 1 },
+      { p: c(sh), d: .8, hold: .35 },
+      { p: c(pl, .65, .4), d: .35, hold: .5 },
+      { p: { x: W * .5, y: H * .55 }, d: .6, hold: .1 },
+      { p: c(d[0], .3, .3), d: .7, hold: .5 },
+      { p: c(d[0], .7, .7), d: .5, hold: .2 },
+      { p: c(d[1]), d: .45, hold: .4 },
+      { p: c(d[2], .35, .35), d: .4, hold: .3 },
+      { p: c(d[2], .5), d: .2, hold: .1, click: 1 },
+      { p: c(d[3]), d: .45, hold: .4 },
+      { p: c(d[4], .6, .4), d: .45, hold: .5 },
+      { p: { x: W * .6, y: H * .45 }, d: .8, hold: .8 }
+    ];
+  }
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function auto(dt) {
+    if (!autoOn) return;
+    var s = path[seg]; if (!s) return;
+    if (!from) from = { x: ptr.x, y: ptr.y };
+    segT += dt;
+    var k = Math.min(1, segT / s.d), e = ease(k);
+    ptr.in = true; ptr.x = from.x + (s.p.x - from.x) * e; ptr.y = from.y + (s.p.y - from.y) * e;
+    ptr.down = !!s.click && k >= 1 && segT < s.d + 0.16;
+    if (segT >= s.d + s.hold) { seg = (seg + 1) % path.length; segT = 0; from = null; ptr.down = false; }
+  }
+  function startAuto() { if (RM) return; measure(); buildPath(); autoOn = true; seg = 0; segT = 0; from = null; kick(); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (vis) startAuto(); }, 3500); }
+  function user() { autoOn = false; ptr.down = false; idle(); }
+  function pos(e) { var b = scr.getBoundingClientRect(); ptr.x = (e.clientX - b.left) * scr.clientWidth / b.width; ptr.y = (e.clientY - b.top) * scr.clientHeight / b.height; }
+  scr.addEventListener('pointermove', function (e) { user(); pos(e); ptr.in = true; lastMove = performance.now(); kick(); });
+  scr.addEventListener('pointerenter', function (e) { user(); pos(e); ptr.in = true; kick(); });
+  scr.addEventListener('pointerleave', function () { if (autoOn) return; ptr.in = false; ptr.down = false; kick(); });
+  scr.addEventListener('pointerdown', function (e) { user(); pos(e); ptr.in = true; ptr.down = true; lastMove = performance.now(); kick(); });
+  fx.on(window, 'pointerup', function () { if (ptr.down && !autoOn) { ptr.down = false; if (!matchMedia('(hover: hover)').matches) setTimeout(function () { if (!autoOn) { ptr.in = false; kick(); } }, 900); kick(); } });
+  fx.on(window, 'resize', function () { measure(); if (autoOn) buildPath(); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); if (autoOn) { buildPath(); from = null; } }); ro.observe(scr); fx.offs.push(function () { ro.disconnect(); }); }
+  n28Vis(st0, fx, function (v) {
+    vis = v;
+    if (vis) { measure(); if (!autoOn && !ptr.in) startAuto(); kick(); } else { clearTimeout(idleT); }
+  });
+  fx.offs.push(function () { vis = false; autoOn = false; clearTimeout(idleT); if (raf > 0) cancelAnimationFrame(raf); raf = 0; });
+};
+CODE['ipad-pointer-lift-and-highlight'] = [
+  '// iPadOS pointer effects (UIPointerEffect). Apple publishes no scales or timings: these numbers are estimates',
+  '// .highlight (bar buttons, tab bars, segmented controls): the pointer slides under the control and becomes a platter',
+  '// .lift (app icons, standalone glass controls): the pointer hides behind the element, which rises',
+  'const spring = (r = 0.2) => ({ k: (2 * Math.PI / r) ** 2, c: 4 * Math.PI / r });  // about 0.2 s, no overshoot',
+  'const PAD = { highlight: 24, lift: 12 };   // hit padding in pt (WWDC20 10640, HIG): regions touch, so no gaps',
+  'function highlight(t, ptr, touching) {',
+  '  platter.target = { w: t.w + 4, h: t.h + 2, radius: 8 };      // default corner radius 8 pt',
+  '  const par = touching ? 1 : 0;                                 // parallax only while the finger is down; on lift it recentres',
+  '  platter.target.x = t.cx + (ptr.x - t.cx) * 0.08 * par;',
+  '  content.style.transform = `translate(${(ptr.x - t.cx) * 0.14 * par}px, ${(ptr.y - t.cy) * 0.16 * par}px) scale(1.1)`;',
+  '}',
+  '/* lift: scale, a shadow along the icon outline (shadowPath), the icon colour bleeding below (radiosity),',
+  '   and a specular light at the true pointer position on top. Layers, top to bottom: specular, icon, radiosity, shadow */',
+  '.icon { transform: scale(calc(1 + .1 * var(--l))); box-shadow: 0 calc(5px * var(--l)) calc(10px * var(--l)) rgb(0 0 0 / calc(.26 * var(--l))); }',
+  '.icon::before { inset: -3px; background: var(--c); filter: blur(12px); opacity: calc(.45 * var(--l)); z-index: -1; }',
+  '.icon::after { background: radial-gradient(circle at var(--sx) var(--sy), #fff9, #fff3 30%, #fff0 58%); opacity: var(--l); }'
+].join('\n');
+
+/* ---------- Digital Crown list fisheye (Apple native, watchOS) ---------- */
+demos['digital-crown-list-fisheye'] = function (st0, fx) {
+  st0.innerHTML = '<div class="adc"><div class="st"><div class="cl-watch"><div class="cl-case"><div class="cl-scr" tabindex="0" role="listbox" aria-label="Apps list. Drag, scroll or turn the crown; arrow keys move one row."><div class="cl-list"></div></div></div><div class="cl-crown" aria-hidden="true"></div><div class="cl-btn"></div></div><p class="cl-hint">Turn the crown (drag it or scroll) or drag the list</p></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var stw = root.querySelector('.st');
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 360, h / 260) || 1;
+    stw.style.transform = 'translate(' + ((w - 360 * s) / 2).toFixed(2) + 'px,' + ((h - 260 * s) / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro0 = new ResizeObserver(fit); ro0.observe(root); fx.offs.push(function () { ro0.disconnect(); }); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scr = root.querySelector('.cl-scr'), list = root.querySelector('.cl-list'), crown = root.querySelector('.cl-crown');
+  var APPS = [['Activity', '#111'], ['Alarms', '#ff9f0a'], ['App Store', '#0a84ff'], ['Audio&shy;books', '#ff9500'], ['Calcu&shy;lator', '#636366'], ['Calen&shy;dar', '#ff3b30'], ['Camera Remote', '#8e8e93'],
+    ['Compass', '#3a3a3c'], ['Con&shy;tacts', '#a2845e'], ['Heart Rate', '#ff375f'], ['Maps', '#30d158'], ['Mes&shy;sages', '#30d158'], ['Music', '#fa2d55'], ['News', '#ff453a'],
+    ['Noise', '#ffd60a'], ['Phone', '#34c759'], ['Photos', '#bf5af2'], ['Pod&shy;casts', '#9b59ff'], ['Remind&shy;ers', '#0a84ff'], ['Set&shy;tings', '#8e8e93'], ['Sleep', '#00c7be'],
+    ['Stocks', '#2c2c2e'], ['Timers', '#ff9f0a'], ['Tips', '#ffcc00'], ['Weath&shy;er', '#40a8ff'], ['Work&shy;out', '#a5f03a']];
+  var ROW = 44,   // pitch about 0.25 of the screen height, about 4 rows visible [measured]
+      rows = APPS.map(function (a, i) {
+    var el = document.createElement('div'); el.className = 'cl-r'; el.setAttribute('role', 'option');
+    el.innerHTML = '<span class="cl-ic" style="--b:' + a[1] + '"></span><span class="cl-n">' + a[0] + '</span>';
+    list.appendChild(el); return el;
+  });
+  function Spring(x, resp, damp) { this.x = x; this.t = x; this.v = 0; this.acc = 0; this.k = Math.pow(2 * Math.PI / resp, 2); this.c = 4 * Math.PI * damp / resp; }
+  Spring.prototype.step = function (dt) { var h = 1 / 240; this.acc += dt; while (this.acc >= h) { var a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; this.acc -= h; } };
+  Spring.prototype.done = function () { return Math.abs(this.x - this.t) < 0.05 && Math.abs(this.v) < 1; };
+  var H = 0, MIN = 0, MAX = 0;
+  function layout() { H = scr.clientHeight; MIN = H / 2 - 36; MAX = (rows.length - 1) * ROW - (H / 2 - 28); } // first row sits under the clock, last row near the bottom
+  layout();
+  // y = scroll offset of the list: row i sits at H/2 + i*ROW - y. Row 0 starts centred.
+  var pos = new Spring(ROW * 2, 0.4, 1), vel = 0   /* settle spring 0.4 s [estimated] */, fling = false, drag = null, raw = 0;
+  function band(over, dim) { var s = over < 0 ? -1 : 1, d = Math.abs(over); return s * (1 - 1 / (d * 0.55 / dim + 1)) * dim; }
+  function clampBand(v) { return v > MAX ? MAX + band(v - MAX, H) : v < MIN ? MIN + band(v - MIN, H) : v; }
+  var last = 0, raf = 0, vis = true, rot = 0;
+  function frame(now) {
+    raf = -1; /* kicks during a frame are no-ops: one loop only */ var dtms = last ? Math.min(50, now - last) : 16.7, dt = dtms / 1000; last = now;
+    auto(dt);
+    if (fling && RM) { pos.t = Math.max(MIN, Math.min(MAX, pos.x - vel / Math.log(0.998))); fling = false; }
+    if (fling) {
+      // momentum, deceleration 0.998 per ms and edge factor 0.85 [estimated: UIScrollView.DecelerationRate.normal borrowed, not measured on watchOS]
+      var decay = Math.pow(0.998, dtms), f = (decay - 1) / Math.log(0.998);
+      pos.x += vel * f; vel *= decay;
+      var out = pos.x > MAX || pos.x < MIN;
+      if (out) vel *= Math.pow(0.85, dtms / 16.7);
+      if (Math.abs(vel) < 0.02 || (out && Math.abs(vel) < 0.2)) {
+        fling = false; pos.t = Math.max(MIN, Math.min(MAX, pos.x)); pos.v = out ? vel * 1000 : 0; if (!out) pos.t = pos.x;
+      }
+      rot -= vel * dtms * 0.3;
+    } else if (!drag) {
+      var before = pos.x; if (RM) { pos.x = pos.t; pos.v = 0; } else pos.step(dt); rot -= (pos.x - before) * 0.3;
+    }
+    var half = H / 2;
+    for (var i = 0; i < rows.length; i++) {
+      var u = (i * ROW - pos.x) / half, au = Math.abs(u), el = rows[i];
+      // ListStyle.elliptical: rows roll off a rounded surface. No fade [measured: text stays 255 white]. Pitch compresses a little toward
+      // the edges (about 0.93 at the bottom row [measured, one frame]): f(u) = u - 0.14 (u - 0.5)^2 past 0.5 half-heights.
+      var fu = au <= .5 ? au : au <= 1.5 ? au - 0.14 * (au - .5) * (au - .5) : 1.36 + 0.72 * (au - 1.5), y = half + (u < 0 ? -fu : fu) * half, d = fu;
+      if (y < -ROW || y > H + ROW) { el.style.visibility = 'hidden'; continue; }
+      el.style.visibility = 'visible';
+      // gentle scale: 1.0 to 0.33 H, 0.96 at 0.5 H, 0.94 at 0.67 H, 0.91 at 0.78 H [measured]; about 0.86 at the edge [estimated, extrapolated]
+      var k = Math.max(0, Math.min(1, (d - 0.33) / 0.67)), s = 1 - 0.14 * Math.pow(k, 0.9);
+      el.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+    }
+    crown.style.setProperty('--rot', rot.toFixed(1) + 'px');
+    var moving = fling || drag || !pos.done();
+    raf = 0; if (vis && (moving || autoOn)) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
+  var idleT = 0, autoOn = false;
+  function user() { autoOn = false; clearTimeout(idleT); idleT = setTimeout(function () { if (vis) startAuto(); }, 4500); }
+  function startDrag(e, el, dir) {
+    user(); fling = false; raw = pos.x; drag = { y: e.clientY, dir: dir, s: [{ t: performance.now(), y: e.clientY }] };
+    el.setPointerCapture(e.pointerId); kick();
+  }
+  function moveDrag(e) {
+    if (!drag) return; var b = scr.getBoundingClientRect(), sc = H / b.height;
+    var dy = (e.clientY - drag.y) * sc * drag.dir; drag.y = e.clientY;
+    raw -= dy; pos.x = pos.t = clampBand(raw); pos.v = 0; rot += dy * 0.3;
+    drag.s.push({ t: performance.now(), y: e.clientY }); if (drag.s.length > 6) drag.s.shift(); kick();
+  }
+  function endDrag() {
+    if (!drag) return; var a = drag.s[0], b = drag.s[drag.s.length - 1], dt = Math.max(1, b.t - a.t), sc = H / scr.getBoundingClientRect().height;
+    vel = performance.now() - b.t > 80 ? 0 : -(b.y - a.y) / dt * sc * drag.dir; drag = null;
+    if (pos.x > MAX || pos.x < MIN || Math.abs(vel) < 0.02) { pos.t = Math.max(MIN, Math.min(MAX, pos.x)); pos.v = (pos.x > MAX || pos.x < MIN) ? vel * 1000 : 0; }
+    else fling = true;
+    kick();
+  }
+  // touch: until the tile is tapped, a swipe that starts on the list or the crown scrolls the page (x.dragArea);
+  // after one tap a finger turns the list. Mouse and pen turn it at once.
+  fx.dragArea(scr); fx.dragArea(crown);
+  function press(e, el, dir) {
+    if (e.pointerType === 'touch' && !fx.engaged()) { user(); return; }
+    startDrag(e, el, dir);
+  }
+  scr.addEventListener('pointerdown', function (e) { press(e, scr, 1); });
+  scr.addEventListener('pointermove', moveDrag); scr.addEventListener('pointerup', endDrag); scr.addEventListener('pointercancel', endDrag);
+  // dragging the crown up scrolls the list down, like turning it
+  crown.addEventListener('pointerdown', function (e) { press(e, crown, 1.6); });
+  crown.addEventListener('pointermove', moveDrag); crown.addEventListener('pointerup', endDrag); crown.addEventListener('pointercancel', endDrag);
+  // the wheel turns the crown only once the tile is engaged (hover a moment, or click); at either end it goes back to the page
+  fx.wheel(root.querySelector('.cl-watch'), function (e) {
+    var tgt = Math.max(MIN, Math.min(MAX, pos.t + e.deltaY * 0.5));
+    if (tgt === pos.t && !fling) return;
+    e.preventDefault(); user(); fling = false; pos.t = tgt; kick();
+  });
+  scr.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+    var tgt = Math.max(MIN, Math.min(MAX, pos.t + d * ROW)); if (tgt === pos.t && !fling) return;   // at either end the key goes back to the page
+    e.preventDefault(); user(); fling = false;
+    pos.t = tgt; kick();   // one pitch per key, no snapping: the real list stops anywhere
+  });
+  var aT = 0, aI = 0, SEQ = [[1.0, function () { fling = true; vel = 0.9; }], [2.2, function () { fling = true; vel = -0.6; }], [2.0, function () { pos.t = MAX; fling = false; }],
+    [1.8, function () { fling = true; vel = 1.2; }], [1.6, function () { pos.t = ROW * 2; fling = false; }], [1.6, function () {}]];
+  function auto(dt) { if (!autoOn) return; aT += dt; if (aT >= SEQ[aI][0]) { aT = 0; SEQ[aI][1](); aI = (aI + 1) % SEQ.length; } }
+  function startAuto() { if (RM) return; autoOn = true; aT = 0; aI = 0; kick(); }
+  fx.on(window, 'resize', function () { layout(); kick(); });
+  n28Vis(st0, fx, function (v) { vis = v; if (vis) { layout(); if (!autoOn) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); } kick(); } else { clearTimeout(idleT); } });
+  fx.offs.push(function () { vis = false; autoOn = false; clearTimeout(idleT); if (raf > 0) cancelAnimationFrame(raf); raf = 0; });
+  frame(performance.now());
+};
+CODE['digital-crown-list-fisheye'] = [
+  '// watchOS list, .listStyle(.elliptical): rows roll off a rounded surface at the top and bottom. No fade, only scale',
+  '// (scales measured from 30 fps footage; 0.86 at the edge is extrapolated). transform-origin: 50% 50%',
+  'function place(row, i) {',
+  '  const half = H / 2, u = (i * ROW - scrollY) / half, au = Math.abs(u);  // offset from the screen centre, in half-heights',
+  '  const f = au <= .5 ? au : au <= 1.5 ? au - 0.14 * (au - .5) ** 2 : 1.36 + 0.72 * (au - 1.5);  // pitch compresses a little',
+  '  const y = half + Math.sign(u) * f * half;',
+  '  const k = Math.min(1, Math.max(0, (f - 0.33) / 0.67));',
+  '  const s = 1 - 0.14 * k ** 0.9;        // 1.00 to 0.33 H, 0.96 at 0.5 H, 0.94 at 0.67 H, about 0.91 at 0.78 H',
+  '  row.style.transform = `translateY(${y}px) scale(${s})`;   // opacity stays 1: labels stay pure white',
+  '}',
+  '// the crown, a drag or a flick moves scrollY; momentum 0.998 per ms (UIScrollView value, borrowed); rows do not snap'
 ].join('\n');
