@@ -28577,7 +28577,7 @@ CODE['watch-honeycomb-app-grid'] = [
   '// return: grid from 2.5x centred on the app icon, excess decays 0.56 per frame'
 ].join('\n');
 
-/* ---------- venom-button (video batch 1) ---------- */
+/* ---------- venom button ---------- */
 demos['venom-button'] = function (st, x) {
   st.innerHTML = '<div class="vnb"><div class="vnb-stage"><div class="vnb-title" aria-hidden="true">SLIME</div><svg class="vnb-sv" aria-hidden="true" focusable="false"><defs></defs><g class="vnb-goo"><rect class="vnb-pill"></rect></g></svg><button class="vnb-btn" type="button"><span>Get tickets</span><svg class="vnb-tk" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3.5v2M15 7v2M15 10.5v2" stroke="currentColor" stroke-width="1.6"/></svg></button><p class="vnb-cap">Members go free.<br>Timed entry every 20 minutes.</p><canvas class="vnb-cv" aria-hidden="true"></canvas></div><div class="vnb-hint">Bring the cursor close, then pull away to snap the goo</div></div>';
   var NS = 'http://www.w3.org/2000/svg', uid = 0, root = st.firstChild;
@@ -29010,9 +29010,14 @@ demos['venom-button'] = function (st, x) {
     /* touch: a swipe scrolls the page. Only a tap (short, still) arms the tile; then a finger drags the glove.
        The tile disarms itself after 4 s without a touch, so the page scrolls again */
     var tdown = null, disarmT = 0;
+    function disarm() {   /* also hands the swipe back to the page (the tile stops taking the finger) */
+      clearTimeout(disarmT); if (!armed) return;
+      armed = false; root.classList.remove('vnb-armed'); hint.textContent = HINT; sgSet(st, false);
+    }
+    x.onEngage(function (on) { if (!on) disarm(); });
     function disarmLater() {
       clearTimeout(disarmT);
-      disarmT = setTimeout(function () { armed = false; root.classList.remove('vnb-armed'); hint.textContent = HINT; }, 4000);
+      disarmT = setTimeout(disarm, 4000);
     }
     x.on(stage, 'pointermove', function (e) {
       if (e.pointerType === 'touch') { if (!armed) return; disarmLater(); }
@@ -29080,7 +29085,7 @@ CODE['venom-button'] = [
   'for (let it = 0; it < 10; it++) keepSegmentLengths(p, s.L / 13);'
 ].join('\n');
 
-/* ---------- ruler-picker-rolling-digits (video batch 1) ---------- */
+/* ---------- ruler picker, rolling digits ---------- */
 demos['ruler-picker-rolling-digits'] = function (st, x) {
   st.innerHTML = '<div class="rlp"><canvas class="rlp-bg" aria-hidden="true"></canvas><canvas class="rlp-cv" role="slider" tabindex="0" aria-label="Age. Drag or flick the wheel, or use the arrow keys." aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-valuetext="25 years old"></canvas><p class="rlp-hint">Drag or flick the wheel</p></div>';
   var root = st.firstChild;
@@ -29099,14 +29104,14 @@ demos['ruler-picker-rolling-digits'] = function (st, x) {
   var W = 360, H = 260, dpr = 1, S = 1, R = 170, CX = 180;
   var FONT = '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif';
   var NUMPX = 64, slotW = 36;
-  var A_YR = .055;            // wheel angle per year (radians): about 29 years to the rim, like the video
+  var A_YR = .055;            // wheel angle per year (radians): about 29 years to the rim, as in the reference footage
   var PERSP = 4;              // viewer distance in wheel radii
 
   /* Momentum: iOS decay, speed x 0.998 per ms (k = 2.0 per s), so a free flick would travel v / k years.
-     Video (read by eye at 30 fps): 43 to 71 in about 1.2 s and 71 to 25 in about 1.3 s, tail decay k about 2.5 to 3. */
+     Reference footage (read by eye at 30 fps): 43 to 71 in about 1.2 s and 71 to 25 in about 1.3 s, tail decay k about 2.5 to 3. */
   var K = -Math.log(.998) * 1000;
   var VMAX = 220;             // years per second, only a guard
-  var C0 = 10;                // years/s^2 of constant friction on top of the iOS decay (less for gentle flicks), so the landing is brisk like the video
+  var C0 = 10;                // years/s^2 of constant friction on top of the iOS decay (less for gentle flicks), so the landing is brisk, as in the reference footage
 
   /* state: p = wheel position in years (the needle reads p), v = years per second */
   var p = START, v = 0, mode = 'rest';        // rest | drag | glide | spring
@@ -29337,7 +29342,7 @@ demos['ruler-picker-rolling-digits'] = function (st, x) {
     var mid = MID, half = HALF, pw = pitch(), th;
     var span = Math.ceil(Math.PI / 2 / A_YR) + 1, y0 = Math.floor(p) - span, y1 = Math.ceil(p) + span;
     /* motion blur: half a frame of travel in total (a quarter on each side), capped so neighbours never merge into a band;
-       the cross-fade starts late, so ticks stay crisp through most of a glide like the video */
+       the cross-fade starts late, so ticks stay crisp through most of a glide, as in the reference footage */
     var topY = TOPY, smearPx = sv * pw / 60 * .25;
     ctx.font = '600 ' + (10.5 * s).toFixed(2) + 'px ' + FONT;
     for (var yr = y0; yr <= y1; yr++) {
@@ -29572,7 +29577,7 @@ CODE['ruler-picker-rolling-digits'] = [
   '}'
 ].join('\n');
 
-/* ---------- image-accordion (video batch 1) ---------- */
+/* ---------- image accordion ---------- */
 demos['image-accordion'] = function (st, x) {
   /* Photos: Wikimedia Commons, all CC0 or public domain (no attribution required, credited anyway):
      Matterhorn: "Matterhorn sunset 2016" by Sam Ferrara (CC0). Elbrus: "Mount Elbrus May 2008" by JukoFF (public domain).
@@ -29861,7 +29866,7 @@ CODE['image-accordion'] = [
   '.row > :hover { flex: 3.15; }'
 ].join('\n');
 
-/* ---------- depth-map-parallax (video batch 1) ---------- */
+/* ---------- depth-map parallax ---------- */
 demos['depth-map-parallax'] = function (st, x) {
   st.innerHTML = '<div class="dmp"><div class="dmp-stage"><div class="dmp-card"><div class="dmp-top"><span><b>No. 14</b> The winter issue</span><span class="dmp-nav">Stories <i>Stockists</i> <em>Subscribe</em></span></div><div class="dmp-copy"><h3>Come in from the cold</h3><p>Twelve glasshouses to spend the winter in, at 26&nbsp;&deg;C</p><span class="dmp-btn">Read the issue</span></div><div class="dmp-photo" tabindex="0" role="img" aria-label="A flat photo with a depth map. Move the pointer over it, or use the arrow keys, and near parts shift more than far parts."><svg class="dmp-cur" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.2-1-2.6-5.4H12z" fill="#fff" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/></svg></div><div class="dmp-foot"><span class="dmp-hint">move over the photo</span><button type="button" class="dmp-chip" aria-pressed="false">depth map</button></div></div></div></div>';
   var root = st.firstChild, gone = false;
@@ -30086,8 +30091,9 @@ demos['depth-map-parallax'] = function (st, x) {
   /* touch: the photo keeps touch-action pan-y, so a vertical swipe always scrolls the page. A clean tap arms it,
      then horizontal drags steer it. It releases on a double tap, 4 s after the last lift, when the browser takes
      the gesture for a scroll (pointercancel) and when it leaves the viewport */
-  var tdown = null, disarmT = 0, lastTap = 0, justReleased = false;
-  function disarm() { clearTimeout(disarmT); if (!armed) return; armed = false; photo.classList.remove('is-armed'); setHint(baseHint()); kick(); }
+  var tdown = null, disarmT = 0, sgT = 0, lastTap = 0, justReleased = false;
+  function disarm() { clearTimeout(disarmT); if (!armed) return; armed = false; photo.classList.remove('is-armed'); setHint(baseHint()); kick(); sgSet(st, false); clearTimeout(sgT); sgT = setTimeout(function () { if (!armed && !gone) sgSet(st, false); }, 400); }   // the page gets the swipe back (again after the tap's click, which engages the tile)
+  x.onEngage(function (on) { if (!on) disarm(); });   // a tap elsewhere releases it too
   function arm() { armed = true; photo.classList.add('is-armed'); setHint('double-tap to release', true); }
   x.on(photo, 'pointerdown', function (e) {
     if (e.pointerType === 'mouse') { fromEvent(e); return; }
@@ -30130,7 +30136,7 @@ demos['depth-map-parallax'] = function (st, x) {
     var idle = !reduced && !hovering && !armed && now() - lastUser > 2500;
     while (acc >= DT) {
       acc -= DT; t += DT;
-      if (idle) { // slow roaming cursor, as in the video
+      if (idle) { // slow roaming cursor
         tx = Math.sin(t * .55) * .75 + Math.sin(t * 1.3) * .12; ty = Math.sin(t * .83 + 1) * .55;
       }
       if (reduced) { px = tx; py = ty; vx = 0; vy = 0; show = showT; }   // user-driven only: no glide, no roam
@@ -30173,7 +30179,7 @@ demos['depth-map-parallax'] = function (st, x) {
   } else { near = true; start(); }
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
   fit();
-  x.offs.push(function () { gone = true; visible = false; clearTimeout(disarmT); clearTimeout(wakeT); release(); });
+  x.offs.push(function () { gone = true; visible = false; clearTimeout(disarmT); clearTimeout(sgT); clearTimeout(wakeT); release(); });
 };
 CODE['depth-map-parallax'] = [
   '// fragment shader: one quad, the photo and its depth map (white = near)',
