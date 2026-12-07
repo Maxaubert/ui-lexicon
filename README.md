@@ -9,14 +9,14 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-249 effects in 13 groups and 48 subsections. The groups follow what you are building (a button, a form, a list,
+253 effects in 13 groups and 48 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
-| `1` | Buttons and actions | 26 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
-| `2` | Inputs and forms | 23 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `1` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `2` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
 | `3` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
 | `4` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
 | `5` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
@@ -25,7 +25,7 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
 | `9` | Heroes and backgrounds | 25 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
-| the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
+| the key right of `0` | Images and media | 14 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 | the second key right of `P` | Apple native | 22 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Mac, iPad and Watch |
 
