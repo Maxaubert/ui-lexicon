@@ -275,7 +275,9 @@ var E = [
   ['apple', 'Stage Manager window swap', 'Stage Manager, Center Stage', 'Click a window thumbnail in the left strip. It swings out in perspective and grows to the centre while the old centre window tilts back and shrinks into the strip.', 'new'],
   ['apple', 'iPad pointer morph and snap', 'Adaptive Precision, pointer magnetism and inertia', 'A gray circle pointer glides over a row of buttons. At a button\'s hit edge it morphs into that button\'s rounded rectangle, lightens and slides behind the icon. A fast flick glides on inertia and snaps to the nearest control in that direction.', 'new'],
   ['apple', 'iPad pointer lift and highlight', 'UIPointerEffect .lift and .highlight, specular and radiosity', 'Hovering an app icon makes it rise, grow and cast a coloured glow and shadow. Toolbar buttons get a light pill that follows the pointer with parallax.', 'new'],
-  ['apple', 'Digital Crown list fisheye', 'watchOS list edge scaling, ListStyle.elliptical', 'In a watchOS list (List View, .elliptical), rows roll off a rounded surface at the top and bottom: they scale down gently toward the edges (1.0 to about 0.86) with no fade, and rows near the middle stay full size. Scales measured at 30 fps.', 'new']
+  ['apple', 'Digital Crown list fisheye', 'watchOS list edge scaling, ListStyle.elliptical', 'In a watchOS list (List View, .elliptical), rows roll off a rounded surface at the top and bottom: they scale down gently toward the edges (1.0 to about 0.86) with no fade, and rows near the middle stay full size. Scales measured at 30 fps.', 'new'],
+  ['apple', 'Smart Stack', 'watchOS 10 widget stack, crown raise', 'Turn the Digital Crown or swipe up on the watch face: the face blurs and a stack of widgets rises from the bottom. More crown turns scroll the widgets; pressing the crown goes back. A tap on the face does nothing; on a real watch a tap on a widget opens its app (the demo shows only the press).', 'new'],
+  ['apple', 'Watch honeycomb app grid', 'watchOS grid view, hex icon cluster', 'Press the crown: the face dims and the honeycomb of round app icons slides up into place. Only the centre icon is full size; icons shrink with distance and collapse to tiny icons at the top and bottom edge. Drag or turn the crown to scroll; it settles with an app at the centre. Tap an app to zoom into it.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -537,7 +539,9 @@ var META = {
   'stage-manager-window-swap': { c: 2, r: 2, bg: 'ink', hint: 'click a window in the left strip: it swings to the centre while the old window tilts back and lands at the bottom of the strip', act: 'Click', hc: 'bl' },
   'ipad-pointer-morph-and-snap': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer over the buttons: the circle morphs into each highlight; drag and flick, and it snaps to the button ahead. This is the iPadOS 13.4 to 18 pointer', act: 'Move or drag', hc: 'tr' },
   'ipad-pointer-lift-and-highlight': { c: 2, r: 2, bg: 'ink', hint: 'point at a toolbar button for the highlight platter, or at a Dock icon to lift it; click to press', act: 'Move', hc: 'tr' },
-  'digital-crown-list-fisheye': { c: 2, r: 2, bg: 'ink', hint: 'drag the list or the crown, or hover and scroll to turn the crown; the arrow keys move one row. Rows shrink toward the edges with no fade', act: 'Drag or scroll', hc: 'tl' }
+  'digital-crown-list-fisheye': { c: 2, r: 2, bg: 'ink', hint: 'drag the list or the crown, or hover and scroll to turn the crown; the arrow keys move one row. Rows shrink toward the edges with no fade', act: 'Drag or scroll', hc: 'tl' },
+  'smart-stack': { c: 2, r: 2, bg: 'ink', hint: 'turn the crown (drag it, or hover and scroll) or swipe up from the bottom of the face: the face blurs and the widgets rise; turn more to scroll them, press the crown to go back. A tap on the face does nothing. Arrow keys and Escape work too', act: 'Drag or scroll', hc: 'tl' },
+  'watch-honeycomb-app-grid': { c: 2, r: 2, bg: 'ink', hint: 'press the crown to open the grid, then drag it or turn the crown (drag it, or hover and scroll) to scroll; tap an app to zoom into it and press the crown to go back. Arrow keys scroll, Enter opens the centre app', act: 'Click', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -850,7 +854,9 @@ var SUB = {
   'stage-manager-window-swap': 'Mac, iPad and Watch',
   'ipad-pointer-morph-and-snap': 'Mac, iPad and Watch',
   'ipad-pointer-lift-and-highlight': 'Mac, iPad and Watch',
-  'digital-crown-list-fisheye': 'Mac, iPad and Watch'
+  'digital-crown-list-fisheye': 'Mac, iPad and Watch',
+  'smart-stack': 'Mac, iPad and Watch',
+  'watch-honeycomb-app-grid': 'Mac, iPad and Watch'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -28282,4 +28288,504 @@ CODE['digital-crown-list-fisheye'] = [
   '  row.style.transform = `translateY(${y}px) scale(${s})`;   // opacity stays 1: labels stay pure white',
   '}',
   '// the crown, a drag or a flick moves scrollY; momentum 0.998 per ms (UIScrollView value, borrowed); rows do not snap'
+].join('\n');
+/* ---------- Smart Stack (Apple native, watchOS 10 and later) ---------- */
+demos['smart-stack'] = function (st0, fx) {
+  st0.innerHTML = '<div class="wss"><div class="st"><div class="ss-watch"><div class="ss-case">' +
+    '<div class="ss-scr" tabindex="0" role="application" aria-label="Watch face. Turn the crown, scroll over the watch, swipe up from the bottom or use the arrow keys to open and scroll the Smart Stack. Press the crown or Escape to go back.">' +
+    '<div class="ss-wall"><i class="ss-hair"></i><i class="ss-face"></i><i class="ss-body"></i></div>' +
+    '<div class="ss-big"><span class="ss-bd">MON 5</span><span class="ss-bt">10:09</span></div>' +
+    '<div class="ss-raised"><span class="ss-rd">MON<br>JUN<br>5</span><span class="ss-ring"></span><b>10:09</b></div>' +
+    '<div class="ss-compact"><span>MON 5</span><span>10:09</span></div>' +
+    '<div class="ss-edge t" aria-hidden="true"></div><div class="ss-edge b" aria-hidden="true"></div>' +
+    '<div class="ss-list">' +
+    '<div class="ss-w ss-cal"><i></i><b>11:30AM-12:30PM</b><strong>Yoga Class</strong><small>Fitness Center</small></div>' +
+    '<div class="ss-w ss-wx"><b>&#10148; 76&deg; H:88&deg; L:57&deg;</b><span class="ss-suns"><i></i><i></i><i></i><i></i><i></i></span><small><em>NOW</em><em>11AM</em><em>12PM</em><em>1PM</em><em>2PM</em></small></div>' +
+    '<div class="ss-w ss-act"><span class="ss-rings"><i></i><i></i><i></i></span><span class="ss-at"><b>325/400CAL</b><b>15/30MIN</b><b>3/12HRS</b></span></div>' +
+    '<div class="ss-w ss-cmp"><span>10:09<small>CUP</small></span><span>1:09<small>TYO</small></span><span>1:09<small>TOK</small></span></div>' +
+    '</div></div></div>' +
+    '<div class="ss-crown" role="slider" aria-label="Digital Crown. Drag up or down to turn." aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" tabindex="-1"></div><div class="ss-btn"></div></div>' +
+    '<p class="ss-hint">Turn the crown, swipe up, press the crown to go back</p></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var stw = root.querySelector('.st');
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, sc = Math.min(w / 360, h / 260) || 1;
+    stw.style.transform = 'translate(' + ((w - 360 * sc) / 2).toFixed(2) + 'px,' + ((h - 260 * sc) / 2).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro0 = new ResizeObserver(fit); ro0.observe(root); fx.offs.push(function () { ro0.disconnect(); }); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var q = function (s) { return root.querySelector(s); };
+  var scr = q('.ss-scr'), wall = q('.ss-wall'), big = q('.ss-big'), raisedH = q('.ss-raised'), compact = q('.ss-compact'), crown = q('.ss-crown');
+  var ws = [].slice.call(root.querySelectorAll('.ss-w'));
+  function Spring(x, resp, damp) { this.x = x; this.t = x; this.v = 0; this.acc = 0; this.k = Math.pow(2 * Math.PI / resp, 2); this.c = 4 * Math.PI * damp / resp; }
+  Spring.prototype.step = function (dt) { var h = 1 / 240; this.acc += dt; while (this.acc >= h) { var a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; this.acc -= h; } };
+  Spring.prototype.done = function () { return Math.abs(this.x - this.t) < 1e-3 && Math.abs(this.v) < 1e-2; };
+  var H = 0, GAP = 5, WH = 52, Y0 = 0, Y1 = 20;
+  // Measured on WWDC23-10309 at 29.97 fps: the face (time included) blurs and fades over about 5 frames (0.17 s); the first widget
+  // starts rising 1 to 2 frames after the blur starts (overlapping it) and settles about frame 36; the small header fades in from
+  // about frame 23 to 36.
+  var BLUR_T = 5 / 29.97, RISE_DELAY = 0.05, HDR_AT = 0.15, HDR_T = 0.45;
+  var r = { x: 0, t: 0 };                 // blur progress, tweened over BLUR_T
+  var hp = { x: 0, t: 0, at: 0 };         // header progress: from 0.4 to 1 over 0.45 s, starting 0.15 s after the trigger
+  var rise = new Spring(1, 0.58, 0.95);   // 1 = widgets below the screen, 0 = risen; settles about 0.55 s [estimated spring]
+  var s = new Spring(0, 0.4, 1);          // stack scroll position; one hop about 0.4 to 0.5 s ease-out [measured]
+  var raised = false, riseAt = 0, MAXS = 3, clock = 0;
+  function layout() { H = scr.clientHeight; Y0 = Math.round(H * 0.47); Y1 = 20; }   // first widget rests with its top at about 47 % of the screen [estimated from the frame]
+  layout();
+  function setRaised(on) {
+    if (on === raised) return; raised = on;
+    if (on) { r.t = 1; riseAt = clock + (RM ? 0 : RISE_DELAY); s.t = 0; hp.at = clock + (RM ? 0 : HDR_AT); }
+    else { r.t = 0; rise.t = 1; riseAt = 0; s.t = 0; hp.x = 0; }
+    kick();
+  }
+  function stepTo(dir) {
+    if (!raised) { if (dir > 0) setRaised(true); return; }
+    var n = Math.round(s.t) + dir;
+    if (n < 0) { setRaised(false); return; }   // scrolling back above the first widget lowers the stack [estimated]
+    s.t = Math.min(MAXS, n); kick();
+  }
+  // continuous crown: the stack follows the crown while it turns, then snaps to the nearest widget after 150 ms without input [estimated]
+  var snapT = 0;
+  function scrollBy(d) {
+    if (!raised) { if (d > 0) setRaised(true); return; }
+    s.t = clamp(s.t + d, -0.6, MAXS + .3);
+    if (s.t <= -0.55) { setRaised(false); return; }
+    clearTimeout(snapT); snapT = setTimeout(function () { s.t = clamp(Math.round(s.t), 0, MAXS); kick(); }, 150);
+    kick();
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  var last = 0, raf = 0, vis = true, rot = 0;
+  function frame(now) {
+    raf = -1; /* kicks during a frame are no-ops: one loop only */ var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now; clock += dt;
+    auto(dt);
+    if (RM) { r.x = r.t; } else { var d = dt / BLUR_T; r.x = r.t > r.x ? Math.min(r.t, r.x + d) : Math.max(r.t, r.x - d); }
+    if (raised && clock >= hp.at) hp.x = RM ? 1 : Math.min(1, hp.x + dt / HDR_T);
+    if (raised && clock >= riseAt) rise.t = 0;
+    if (RM) { rise.x = rise.t; rise.v = 0; s.x = s.t; s.v = 0; } else { rise.step(dt); s.step(dt); }
+    var re = 1 - Math.pow(1 - r.x, 3);   // ease-out
+    var c = clamp(s.x, 0, 1);
+    // face: the wallpaper blurs and looks washed and lighter, not darker [estimated by eye]; the big time blurs and fades with it (no shrink)
+    wall.style.filter = re > 0.001 ? 'blur(' + (12 * re).toFixed(2) + 'px) brightness(' + (1 + 0.04 * re).toFixed(3) + ') saturate(' + (1 - .1 * re).toFixed(3) + ')' : 'none';
+    big.style.filter = re > 0.001 ? 'blur(' + (8 * re).toFixed(2) + 'px)' : 'none';
+    big.style.opacity = (1 - re).toFixed(3);
+    var hv = raised && clock >= hp.at ? 0.4 + 0.6 * hp.x : 0;
+    raisedH.style.opacity = (Math.min(re, hv) * (1 - c)).toFixed(3);
+    raisedH.style.transform = 'translateY(' + (-10 * c).toFixed(2) + 'px) scale(' + (1 - 0.3 * c).toFixed(3) + ')';
+    compact.style.opacity = (re * c).toFixed(3);
+    var step = WH + GAP, off = rise.x * (H - Y0 + 10), baseY = s.x < 1 ? lerp(Y0, Y1, s.x) : Y1 - (s.x - 1) * step;
+    var rp = clamp(1 - rise.x, 0, 1), since = raised ? clock - riseAt : 1;
+    for (var i = 0; i < ws.length; i++) {
+      // at rest on the first widget the next one waits below the screen edge; it slides in as the crown scrolls
+      var push = i > 0 ? (1 - c) * Math.max(0, H + 4 - (Y0 + step)) : 0;
+      var y = baseY + i * step + off + push, u = clamp((Y1 - y) / step, 0, 1), sc = 1 - 0.18 * u;
+      var yy = y < Y1 ? Y1 - u * 14 : y;
+      // while rising the widget is narrower and widens to full width (0.9 to 1), and fades in over its first 4 frames [estimated]
+      var gr = 0.9 + 0.1 * rp, fin = clamp(since / (4 / 29.97), 0, 1);
+      ws[i].style.transformOrigin = u > 0 ? '50% 0' : '50% 100%';
+      ws[i].style.transform = 'translateY(' + yy.toFixed(2) + 'px) scale(' + (sc * gr).toFixed(4) + ')';
+      ws[i].style.opacity = ((1 - u) * (RM ? 1 : fin)).toFixed(3);
+      ws[i].style.visibility = (yy > H + 2 || u >= 1) ? 'hidden' : 'visible';
+    }
+    crown.style.setProperty('--rot', rot.toFixed(1) + 'px');
+    crown.setAttribute('aria-valuenow', raised ? Math.round(s.t) + 1 : 0);
+    var moving = r.x !== r.t || !rise.done() || !s.done() || (raised && clock < riseAt);
+    raf = 0; if (vis && (moving || autoOn)) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
+  // ---------- input ----------
+  var idleT = 0, autoOn = false, aT = 0, aI = 0;
+  function user() { autoOn = false; clearTimeout(idleT); idleT = setTimeout(function () { if (vis) startAuto(); }, 4000); }
+  function turn(dir) { rot += dir * 6; stepTo(dir); }
+  // touch: until the tile is tapped, a swipe that starts on the crown or an edge strip scrolls the page (x.dragArea);
+  // the rest of the screen always leaves vertical swipes to the page. Mouse and pen work at once.
+  fx.dragArea(crown); [].forEach.call(root.querySelectorAll('.ss-edge'), function (n) { fx.dragArea(n); });
+  var drag = null;
+  crown.addEventListener('pointerdown', function (e) { user(); drag = { y: e.clientY, y0: e.clientY, moved: false }; try { crown.setPointerCapture(e.pointerId); } catch (er) {} });
+  crown.addEventListener('pointermove', function (e) {
+    if (!drag) return; var dy = drag.y - e.clientY; drag.y = e.clientY; rot -= dy; if (Math.abs(e.clientY - drag.y0) > 4) drag.moved = true;
+    if (drag.moved) scrollBy(dy / 40); kick();   // 40 px of crown drag = one widget
+  });
+  // a short press on the crown (no turn) goes back to the watch face [doc]
+  crown.addEventListener('pointerup', function () { if (drag && !drag.moved && raised) setRaised(false); drag = null; });
+  crown.addEventListener('pointercancel', function () { drag = null; });
+  // the wheel turns the crown only once the tile is engaged (hover a moment, or click); when there is nothing left to
+  // scroll (face down and scrolling up, or the last widget and scrolling down) it goes back to the page
+  fx.wheel(q('.ss-watch'), function (e) {
+    var dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+    if (!dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (!raised && dy < 0) return;
+    if (raised && dy > 0 && s.t >= MAXS - 1e-3) return;
+    e.preventDefault(); user();
+    rot -= dy * .1;
+    scrollBy(dy / 120); kick();
+  });
+  // a tap on the face does nothing; a tap on a widget gives a small press (it would open its app) [doc]
+  // swipe up from the bottom 20 % opens the stack; swipe down at the top closes it [doc / estimated]
+  var sw = null;
+  scr.addEventListener('pointerdown', function (e) {
+    var b = scr.getBoundingClientRect(), fy = (e.clientY - b.top) / b.height;
+    sw = { y: e.clientY, fy: fy, h: b.height, done: false };
+    var w = e.target.closest && e.target.closest('.ss-w'); if (w && raised) { w.classList.add('ss-press'); setTimeout(function () { w.classList.remove('ss-press'); }, 160); }
+  });
+  scr.addEventListener('pointermove', function (e) {
+    if (!sw || sw.done || !e.buttons) return; var dy = (e.clientY - sw.y) / sw.h;
+    if (!raised && sw.fy > 0.8 && dy < -0.12) { sw.done = true; user(); setRaised(true); }
+    else if (raised && Math.round(s.t) === 0 && dy > 0.15) { sw.done = true; user(); setRaised(false); }
+  });
+  scr.addEventListener('pointerup', function () { sw = null; });
+  scr.addEventListener('pointercancel', function () { sw = null; });
+  scr.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { if (raised && Math.round(s.t) >= MAXS) return; user(); turn(1); e.preventDefault(); }   // at the last widget the key goes back to the page
+    else if (e.key === 'ArrowUp') { if (!raised) return; user(); turn(-1); e.preventDefault(); }
+    else if (e.key === 'Escape') { user(); setRaised(false); }
+  });
+  // ---------- auto demo ----------
+  var SEQ = [[1.6, 1], [1.5, 1], [1.1, 1], [1.1, 1], [1.4, 'down'], [0.9, 'press']];
+  function auto(dt) {
+    if (!autoOn) return; aT += dt; var stp = SEQ[aI];
+    if (aT >= stp[0]) { aT = 0; aI = (aI + 1) % SEQ.length; if (stp[1] === 1) turn(1); else if (stp[1] === 'press') { crown.style.transform = 'translateX(-2px)'; setTimeout(function () { crown.style.transform = ''; }, 140); setRaised(false); } else { turn(-1); turn(-1); } }
+  }
+  function startAuto() { if (RM) return; autoOn = true; aT = 0; aI = 0; if (raised) setRaised(false); kick(); }
+  fx.on(window, 'resize', function () { layout(); kick(); });
+  n28Vis(st0, fx, function (v) { vis = v; if (vis) { layout(); if (!autoOn) { clearTimeout(idleT); idleT = setTimeout(startAuto, 600); } kick(); } else clearTimeout(idleT); });
+  fx.offs.push(function () { vis = false; autoOn = false; clearTimeout(idleT); clearTimeout(snapT); if (raf > 0) cancelAnimationFrame(raf); raf = 0; });
+  frame(performance.now());
+};
+CODE['smart-stack'] = [
+  '// watchOS Smart Stack: turn the crown (or swipe up) on the face, the face blurs and the first widget rises.',
+  '// Timings measured on WWDC23-10309 at 29.97 fps; the springs are fitted, Apple publishes none.',
+  'const BLUR_T = 5 / 29.97;              // face, big time included, blurs and fades in about 0.17 s (no shrink)',
+  'const RISE_DELAY = 0.05;               // widget starts 1 to 2 frames after the blur',
+  'const rise = spring({ response: 0.58, damping: 0.95 });   // settles about 0.55 s, little overshoot',
+  'const hop  = spring({ response: 0.4,  damping: 1 });      // one crown hop between widgets, 0.4 to 0.5 s',
+  'wall.style.filter = `blur(${12 * p}px) brightness(${1 + 0.04 * p}) saturate(${1 - 0.1 * p})`;  // lighter, not darker',
+  'bigTime.style.filter = `blur(${8 * p}px)`; bigTime.style.opacity = 1 - p;',
+  '// first widget rests with its top at 47 % of the screen; it scales 0.9 -> 1 (origin bottom centre) as it rises',
+  'widget.style.transform = `translateY(${restY + rise.x * travel}px) scale(${1 - 0.1 * rise.x})`;',
+  '// header (date + dotted ring) fades from 0.4 to 1 over 0.45 s, starting 0.15 s after the trigger',
+  '// close: press the crown; a tap on the face does nothing, a tap on a widget opens its app'
+].join('\n');
+/* ---------- Watch honeycomb app grid (Apple native, watchOS 10 and 11) ---------- */
+demos['watch-honeycomb-app-grid'] = function (st0, fx) {
+  st0.innerHTML = '<div class="whc"><div class="st"><div class="hc-band hc-bt"></div><div class="hc-band hc-bb"></div><div class="hc-watch"><div class="hc-case"><div class="hc-scr" role="application" aria-label="Apple Watch app grid. Press the crown to open or close it. Drag, or turn the crown, to scroll. Tap an app to open it. Arrow keys scroll, Enter opens the centre app."><svg class="hc-face" viewBox="0 0 100 120" aria-hidden="true"></svg><div class="hc-field"></div><div class="hc-app" aria-hidden="true"><div class="hc-ah"><span class="hc-at"></span><span class="hc-tm">10:09</span></div><i></i><i></i><i></i><i></i></div><div class="hc-dot"></div></div></div><button class="hc-crown" type="button" aria-label="Digital Crown. Click to press, drag up or down to turn."></button></div><p class="hc-hint">Press the crown, drag or turn it, tap an app</p></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  fx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var stw = root.querySelector('.st');
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, sc = Math.min(w / 360, h / 260) || 1;
+    stw.style.transform = 'translate(' + ((w - 360 * sc) / 2).toFixed(2) + 'px,' + ((h - 260 * sc) / 2).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro0 = new ResizeObserver(fit); ro0.observe(root); fx.offs.push(function () { ro0.disconnect(); }); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scr = root.querySelector('.hc-scr'), field = root.querySelector('.hc-field'), face = root.querySelector('.hc-face'), crown = root.querySelector('.hc-crown');
+  var appEl = root.querySelector('.hc-app'), dot = root.querySelector('.hc-dot');
+  scr.tabIndex = 0;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  // ---------- watch face: plain analogue face (only seen as it dims to black before the grid) ----------
+  (function () {
+    var s = '<rect width="100" height="120" fill="#000"/>';
+    for (var k = 0; k < 60; k++) { var a = k * Math.PI / 30, big = k % 5 === 0, r0 = big ? 38 : 41, r1 = 44;
+      s += '<line x1="' + (50 + r0 * Math.sin(a)).toFixed(2) + '" y1="' + (60 - r0 * Math.cos(a)).toFixed(2) + '" x2="' + (50 + r1 * Math.sin(a)).toFixed(2) + '" y2="' + (60 - r1 * Math.cos(a)).toFixed(2) + '" stroke="' + (big ? '#fff' : '#6c6c70') + '" stroke-width="' + (big ? 2 : .8) + '"/>'; }
+    function hand(deg, len, w, c) { var a = deg * Math.PI / 180; return '<line x1="50" y1="60" x2="' + (50 + len * Math.sin(a)).toFixed(2) + '" y2="' + (60 - len * Math.cos(a)).toFixed(2) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+    s += hand(304.5, 23, 3.4, '#fff') + hand(54, 34, 2.6, '#fff') + hand(180, 38, 1, '#ff9f0a') + '<circle cx="50" cy="60" r="2.2" fill="#ff9f0a"/>';
+    face.innerHTML = s;
+  })();
+  // ---------- apps: fixed order, rows of 3 and 4 alternating (watchOS 10/11 grid view) [measured: Foxy Tech Tips, Series 10] ----------
+  // Generic flat glyphs in a 40 x 40 box; the circle is the element's own clip. No ids, no gradients.
+  var W_ = '#fff';
+  function c(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>'; }
+  function ring(x, y, r, col, w, extra) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
+  function p(d, f, extra) { return '<path d="' + d + '" fill="' + f + '"' + (extra || '') + '/>'; }
+  function sp(d, col, w) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function petals(n, r, rx, ry, cols) { var s = ''; for (var k = 0; k < n; k++) s += '<ellipse cx="20" cy="' + (20 - r) + '" rx="' + rx + '" ry="' + ry + '" fill="' + cols[k % cols.length] + '" transform="rotate(' + (k * 360 / n) + ' 20 20)"/>'; return s; }
+  var APPS = [
+    ['Phone', '#30d158', p('M13 10.5c1.2-1.2 2.8-1 3.6.2l2 3c.6 1 .4 2-.4 2.8l-1.1 1c1 2.2 2.9 4.1 5 5l1-1.1c.8-.8 1.9-1 2.8-.4l3 2c1.2.8 1.4 2.4.2 3.6l-1.3 1.3c-1.5 1.5-3.7 1.8-5.6 1-4.6-2-8.3-5.7-10.3-10.3-.8-1.9-.5-4.1 1-5.6z', W_)],
+    ['Mail', '#1a8cff', '<rect x="9" y="12.5" width="22" height="15" rx="2" fill="#fff"/>' + sp('M10 14l10 7.5 10-7.5', '#1a8cff', 1.6)],
+    ['Messages', '#30d158', '<ellipse cx="20" cy="19" rx="11" ry="8.6" fill="#fff"/>' + p('M12 24l-2 5 6-3z', W_)],
+    ['Mindfulness', '#3db7c6', petals(6, 4.6, 4.4, 4.4, ['none']).replace(/fill="none"/g, 'fill="none" stroke="#fff" stroke-width="1.3"')],
+    ['Activity', '#000', ring(20, 20, 13.5, '#fa114f', 4.2) + ring(20, 20, 8.9, '#a6ff00', 4.2) + ring(20, 20, 4.4, '#00e4ff', 4) + c(20, 20, 1.6, '#000')],
+    ['Workout', '#c4f42a', c(23.5, 9, 2.6, '#111') + sp('M21.5 13l-3 8 5 4-2 7M19 15l-5 3M21.5 13l5 4 4-1M18.5 21l-4 6-5 0', '#111', 2.6)],
+    ['Settings', '#8e8e93', ring(20, 20, 11.5, '#fff', 4, ' stroke-dasharray="3 2.42"') + ring(20, 20, 8, '#fff', 2.4) + sp('M20 20v-6M20 20l5.2 3M20 20l-5.2 3', '#fff', 2)],
+    ['Timer', '#ff9500', ring(20, 21, 10, '#fff', 2.4) + sp('M20 21l-5-5', '#fff', 2.4) + sp('M20 8.5v2.5', '#fff', 2.4)],
+    ['Calendar', '#fff', '<text x="20" y="15.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#ff3b30" font-family="-apple-system,system-ui,sans-serif">Sun</text><text x="20" y="31" text-anchor="middle" font-size="15" font-weight="300" fill="#111" font-family="-apple-system,system-ui,sans-serif">29</text>'],
+    ['Stopwatch', '#ff9500', ring(20, 22, 10, '#fff', 2.4) + sp('M20 22v-7M20 8v3.5M27 12l1.5-1.5', '#fff', 2.4)],
+    ['World Clock', '#ff9500', ring(20, 20, 10, '#fff', 1.8) + '<ellipse cx="20" cy="20" rx="4.4" ry="10" fill="none" stroke="#fff" stroke-width="1.5"/>' + sp('M10.5 16.5h19M10.5 23.5h19M20 10v20', '#fff', 1.5)],
+    ['Maps', '#9fd86a', p('M0 22L22 40H0z', '#f47fb5') + '<rect x="17" y="0" width="6" height="40" fill="#f2f2f2"/>' + p('M26 0h14v12z', '#ffd84d') + c(20, 20, 9.5, '#1a8cff') + p('M20 13.5l4.6 11.5-4.6-2.6-4.6 2.6z', W_)],
+    ['Weather', '#1e7cf2', c(25, 15, 6, '#ffd60a') + p('M11 30c-3 0-5-2.2-5-4.8 0-2.6 2-4.6 4.6-4.8.8-3.2 3.6-5.4 7-5.4 3.2 0 6 2.2 6.8 5.2 2.8.2 5 2.4 5 5 0 2.8-2.2 4.8-5 4.8z', W_)],
+    ['Alarm', '#ff9500', ring(20, 21.5, 9.5, '#fff', 2.3) + sp('M20 21.5v-5M20 21.5l3.5 2M10.5 13l3.5-3M29.5 13l-3.5-3M14 30l-2 2.5M26 30l2 2.5', '#fff', 2.3)],
+    ['Compass', '#fff', ring(20, 20, 13, '#9a9aa0', 2.5, ' stroke-dasharray="1 2.4"') + p('M20 8l4 12h-8z', '#ff3b30') + p('M20 32l4-12h-8z', '#c7c7cc')],
+    ['Photos', '#fff', petals(8, 6.5, 3.6, 6.5, ['#ff9500', '#ffcc00', '#a5d64a', '#34c7a5', '#32a8e8', '#6e6ce8', '#c45ad8', '#ff4f6d']).replace(/fill="(#[0-9a-f]+)"/g, 'fill="$1" fill-opacity=".85"')],
+    ['Sleep', '#2fc1c8', '<rect x="9" y="17" width="22" height="7" rx="2" fill="#fff"/><rect x="11" y="13.5" width="7" height="4" rx="1.6" fill="#fff"/>' + sp('M9 14v13M31 22v5', '#fff', 2)],
+    ['Books', '#ff8a00', p('M20 13c-3-2-7-2.4-10-1.6v16c3-.8 7-.4 10 1.6 3-2 7-2.4 10-1.6v-16c-3-.8-7-.4-10 1.6z', W_) + sp('M20 13v16', '#ff8a00', 1.2)],
+    ['Music', '#fb3c58', p('M16 11.5l11-2.5v15', 'none', ' stroke="#fff" stroke-width="2.4"') + sp('M16 11.5v15', '#fff', 2.4) + '<ellipse cx="13.5" cy="27" rx="3.6" ry="3" fill="#fff"/><ellipse cx="24.5" cy="24.5" rx="3.6" ry="3" fill="#fff"/>'],
+    ['ECG', '#fff', sp('M7 21h7l2-5 3 11 3-15 3 9h8', '#ff2d55', 2.2)],
+    ['Heart Rate', '#ff2d55', p('M20 30s-10-6-10-12.5c0-3.4 2.4-5.5 5-5.5 2.3 0 3.9 1.4 5 3 1.1-1.6 2.7-3 5-3 2.6 0 5 2.1 5 5.5C30 24 20 30 20 30z', W_)],
+    ['Podcasts', '#9d4ff2', sp('M13 25a9 9 0 1 1 14 0', '#fff', 2.2) + sp('M16 22a5 5 0 1 1 8 0', '#fff', 2) + c(20, 19, 2, W_) + sp('M20 22.5v7', '#fff', 2.6)],
+    ['Medications', '#f2f2f7', '<g transform="rotate(-40 20 20)"><rect x="9.5" y="15" width="21" height="10" rx="5" fill="#2f8af5"/><rect x="20" y="15" width="10.5" height="10" rx="0" fill="#fff"/><path d="M25.5 15a5 5 0 0 1 0 10H20V15z" fill="#fff" stroke="#c7c7cc" stroke-width=".6"/></g>'],
+    ['Noise', '#1c1c1e', sp('M7 20h4l2-4 2 9 3-14 3 18 3-12 2 6 2-3h5', '#e5e5ea', 1.6)],
+    ['Cycle Tracking', '#fff', petals(12, 9.5, 1.6, 1.6, ['#ff375f', '#ff6482', '#ff8fa3'])],
+    ['Hearing', '#ffd60a', sp('M15 17a6 6 0 1 1 10 4.5c-2 1.6-3 3-3 5a3.5 3.5 0 0 1-6 2', '#1c1c1e', 2.6) + sp('M18 18a2.3 2.3 0 1 1 3.6 1.8', '#1c1c1e', 2)],
+    ['Camera Remote', '#8e8e93', '<rect x="9" y="14" width="22" height="15" rx="3" fill="#fff"/><rect x="16" y="11" width="8" height="4" rx="1.5" fill="#fff"/>' + c(20, 21.5, 4.8, '#8e8e93') + c(20, 21.5, 3, W_)],
+    ['Translate', '#0a3d91', '<rect x="8" y="10" width="15" height="12" rx="3" fill="#fff"/><rect x="17" y="18" width="15" height="12" rx="3" fill="#1a8cff"/><text x="15.5" y="19.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0a3d91" font-family="-apple-system,system-ui,sans-serif">A</text>' + sp('M21.5 22.5h6M24.5 21.5v2M22 27c2.5-.6 4.5-2.4 5-4.5M24 24.5c.6 1.3 1.8 2.3 3.5 2.6', '#fff', 1.1)],
+    ['Find People', '#30d158', c(15, 12, 2.8, W_) + c(25, 12, 2.8, W_) + sp('M15 16v14M25 16v14M15 17l-4 7M25 17l4 7M15 17h10', '#fff', 2.6)],
+    ['App Store', '#1a8cff', sp('M20.5 10l-9 16M19.5 10l9 16M10 22.5h20', '#fff', 2.8)],
+    ['Home', '#fff', p('M20 10L9 19.5h3V30h16V19.5h3z', '#ff9500') + '<rect x="17.5" y="23" width="5" height="7" fill="#fff"/>'],
+    ['Contacts', '#c7c7cc', c(20, 16, 5.2, '#8e8e93') + p('M10 31c0-5.5 4.5-9 10-9s10 3.5 10 9z', '#8e8e93') + '<rect x="33" y="0" width="7" height="40" fill="#ff9f0a"/>'],
+    ['Walkie-Talkie', '#ffd60a', '<rect x="12" y="10" width="16" height="22" rx="4" fill="#1c1c1e"/>' + c(20, 24, 4.6, '#ffd60a') + c(20, 24, 2.4, '#1c1c1e') + '<rect x="15" y="13.5" width="10" height="3.5" rx="1.5" fill="#ffd60a"/>'],
+    ['Tips', '#ffb300', p('M20 9a8 8 0 0 0-4.5 14.6V26h9v-2.4A8 8 0 0 0 20 9z', W_) + '<rect x="16" y="27.5" width="8" height="2.2" rx="1" fill="#fff"/><rect x="17" y="31" width="6" height="2" rx="1" fill="#fff"/>'],
+    ['Memoji', '#6cc6e0', c(20, 22, 9.5, '#f3c39a') + p('M10 20c0-8 4.5-11 10-11s10 3 10 11c-2-3.5-5-5-10-5s-8 1.5-10 5z', '#8a4b22') + c(16.5, 22, 1.4, '#3a2418') + c(23.5, 22, 1.4, '#3a2418') + sp('M16.5 26.5c2 1.8 5 1.8 7 0', '#a4462e', 1.3)],
+    ['Reminders', '#fff', c(12, 13, 2.6, '#1a8cff') + c(12, 20, 2.6, '#ff3b30') + c(12, 27, 2.6, '#ff9500') + sp('M17 13h13M17 20h13M17 27h13', '#c7c7cc', 1.6)],
+    ['Shortcuts', '#151a52', '<rect x="12" y="10" width="15" height="15" rx="3.5" fill="#ff4fa0" transform="rotate(45 19.5 17.5)"/><rect x="13" y="15" width="15" height="15" rx="3.5" fill="#3478f6" fill-opacity=".9" transform="rotate(45 20.5 22.5)"/>'],
+    ['Voice Memos', '#1c1c1e', sp('M8 20v0M11 17v6M14 13v14M17 15v10M20 10v20M23 14v12M26 17v6M29 19v2', '#ff3b30', 1.8) + sp('M21.5 8v24', '#1a8cff', 1)]
+  ];
+  var ROWS = 11, Rh = Math.sqrt(3) / 2;   // hex rows: 3, 4, 3, 4 ... 3 (38 apps); the 3-rows hold the centre column
+  var icons = [], ai = 0;
+  for (var r = 0; r < ROWS; r++) {
+    var n = r % 2 ? 4 : 3;
+    for (var i = 0; i < n; i++) {
+      var A = APPS[ai++], el = document.createElement('div');
+      el.className = 'hc-i'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<svg viewBox="0 0 40 40" xmlns="' + SVGNS + '"><rect width="40" height="40" fill="' + A[1] + '"/>' + A[2] + '</svg>';
+      field.appendChild(el);
+      icons.push({ el: el, name: A[0], bg: A[1], ux: i - (n - 1) / 2, uy: r * Rh, row: r, px: 0, py: 0, pr: 0 });
+    }
+  }
+  // rest states: a 3-row centred, so one icon sits exactly at the screen centre [measured: 4 rest states, all centred within 2 px]
+  var SNAPS = []; for (var k = 2; k <= ROWS - 3; k += 2) SNAPS.push(k * Rh);
+  var YMIN = SNAPS[0], YMAX = SNAPS[SNAPS.length - 1];
+  // ---------- size and position by SCREEN position (units of D0 = the centre icon diameter) ----------
+  // [measured, Foxy Tech Tips Series 10 frames fa/0100 and fc/0252] d/D0 vs distance r/D0: 1.00 at 0, 0.81 to 0.93 at 1.05,
+  // 0.72 to 0.80 at 1.7, 0.67 to 0.69 at 2.0; then a collapse to about 0.21 near the top and bottom bezel (vertical only:
+  // side icons near the glass stay about 0.75). Gutter about 0.125 D0, kept by pulling the smaller icons inward.
+  // The curve between 0.69 and 0.21 was not measured [estimated: smoothstep over 1.88 to 2.1 D0 of vertical distance].
+  var GUT = 0.125;
+  function sm(a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function sizeAt(x, y) {
+    var e = Math.abs(y) + 1.2 * Math.pow(Math.max(0, Math.abs(x) - 0.6), 2);   // rounded rectangle: the corners collapse first
+    var corner = 1 - sm(0.9, 1.05, Math.abs(x)) * sm(1.85, 1.95, Math.abs(y));   // only the 2 inner mini icons show in the bezel gap [measured]
+    return corner * (1 - 0.7 * sm(1.88, 2.1, e)) * (1 - sm(2.2, 2.3, e)) / (1 + 0.16 * Math.pow(Math.hypot(x, y), 1.45));
+  }
+  function cost(x, y) { return sizeAt(x, y) + GUT * (1 - 0.65 * sm(1.75, 2.05, Math.abs(y))); }   // mini icons tuck close under the last row [measured y 2.08 D0]
+  function place1(ux, uy, out) {   // walk out from the centre along the ray; each lattice step costs (size + gutter) on screen
+    var R = Math.hypot(ux, uy);
+    if (R < 1e-6) { out.x = 0; out.y = 0; out.s = sizeAt(0, 0); return; }
+    var nx = ux / R, ny = uy / R, rr = 0, N = 16, h = R / N;
+    for (var q = 0; q < N; q++) { var a = cost(nx * rr, ny * rr), rm = rr + a * h / 2; rr += cost(nx * rm, ny * rm) * h; }
+    var x = nx * rr, y = ny * rr; x *= 1 - 0.07 * Math.max(0, Math.abs(x) - 0.6);   // outer columns sit at 1.4 D0, not 1.5 [measured]
+    out.x = x; out.y = y; out.s = sizeAt(x, y);
+  }
+  // ---------- springs: fixed 240 Hz step, stiffness (2 pi / response)^2, damping 4 pi zeta / response ----------
+  function Spring(x, resp, z) { this.x = x; this.t = x; this.v = 0; this.set(resp, z); }
+  Spring.prototype.set = function (resp, z) { this.k = Math.pow(2 * Math.PI / resp, 2); this.c = 4 * Math.PI * z / resp; };
+  Spring.prototype.step = function (h) { var a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * h; this.x += this.v * h; if (this.done()) this.snap(); };   // land exactly, so no tail resumes later
+  Spring.prototype.done = function () { return Math.abs(this.x - this.t) < 5e-4 && Math.abs(this.v) < 5e-3; };
+  Spring.prototype.snap = function () { this.x = this.t; this.v = 0; };
+  // scroll: release glide is close to exponential, 0.75 per frame at 30 fps (time constant about 0.12 s), no overshoot [measured]
+  var WG = -Math.log(0.75) * 30;   // 8.6 per s
+  var sy = new Spring(SNAPS[0], 2 * Math.PI / WG, 1), sx = new Spring(0, 2 * Math.PI / WG, 1);
+  // open: grid enters at 1.34x and 1.62 D0 low, eases to 1 [measured fa 82 to 96; fitted spring response 0.4 s, zeta 0.75,
+  // entering with velocity: residual 1, .59, .31, .13, .03, -.02, -.04 per frame]
+  var ent = new Spring(0, 0.4, 0.75);
+  // return from an app: grid from 2.5x to 1, excess decays 0.56 per frame, no overshoot [measured fc 42 to 51]
+  var WR = -Math.log(0.56) * 30, zs = new Spring(1, 2 * Math.PI / WR, 1);
+  var mode = 'face', mt = 0, gT = 1, launched = null, anc = { x: 0, y: 0 };
+  var D = 38, Wd = 148, Hd = 182, tmp = { x: 0, y: 0, s: 0 };
+  function layout() { Wd = scr.clientWidth || 148; Hd = scr.clientHeight || 182; D = Wd * 0.26; field.style.setProperty('--d', D.toFixed(2) + 'px'); }   // D0 about a quarter of the display width [measured 0.25 to 0.27]
+  layout();
+  function band(over, dim) { var s = over < 0 ? -1 : 1, d = Math.abs(over); return s * (1 - 1 / (d * 0.55 / dim + 1)) * dim; }   // rubber band at the ends [estimated]
+  function bandY(v) { return v < YMIN ? YMIN + band(v - YMIN, 1.2) : v > YMAX ? YMAX + band(v - YMAX, 1.2) : v; }
+  function nearestSnap(v) { var b = SNAPS[0]; for (var q = 0; q < SNAPS.length; q++) if (Math.abs(SNAPS[q] - v) < Math.abs(b - v)) b = SNAPS[q]; return b; }
+  // release: aim at the nearest rest state to where the exponential glide would end, then decay to it at the measured rate,
+  // keeping the release velocity (no separate fling stage, so nothing competes) [method estimated; rate measured]
+  function glide(v) {
+    var y = sy.x, out = y < YMIN || y > YMAX, tgt = out ? Math.max(YMIN, Math.min(YMAX, y)) : nearestSnap(y + v / WG), w = WG, d = tgt - y;
+    if (!out && Math.abs(d) > 0.02 && v * d > 0) w = Math.max(5, Math.min(16, v / d));
+    sy.set(2 * Math.PI / w, 1); sy.t = tgt; sy.v = v;
+    sx.set(2 * Math.PI / WG, 1); sx.t = 0;
+    kick();
+  }
+  // ---------- per-frame visuals ----------
+  function fz(Z) { return Math.pow(Math.min(1, Math.max(0, (Z - 1) / 1.5)), 0.7); }   // the tapped icon moves toward the centre as it grows
+  function place() {
+    var face_ = 0, faceS = 1, grid = 1, app = 0, appS = 1, Z = 1;
+    if (mode === 'face') { face_ = 1; grid = 0; }
+    else if (mode === 'opening') { face_ = 1 - sm(0, 0.133, mt); grid = 0; }   // face dims to black in 4 frames, 4 black frames [measured]
+    else if (mode === 'grid') { grid = sm(0, 0.067, gT); }   // icons fade in over 2 frames [measured]
+    else if (mode === 'launch') { Z = 1 + 3 * Math.pow(Math.min(1, mt / 0.12), 1.4); grid = 1 - sm(0.07, 0.13, mt); app = sm(0.08, 0.14, mt); appS = 1 - 0.1 * Math.exp(-Math.max(0, mt - 0.1) / 0.06); }
+    else if (mode === 'app') { grid = 0; app = 1; }
+    else if (mode === 'return') { Z = zs.x; grid = sm(0, 0.1, mt); app = 1 - sm(0, 0.13, mt); appS = 1 + 0.06 * sm(0, 0.13, mt); }
+    else if (mode === 'closing') { Z = 1 + 0.25 * sm(0, 0.2, mt); grid = 1 - sm(0, 0.18, mt); face_ = sm(0.1, 0.3, mt); faceS = 1.06 - 0.06 * sm(0.1, 0.3, mt); }   // [estimated: not in the footage]
+    face.style.opacity = face_.toFixed(3); face.style.transform = 'scale(' + faceS.toFixed(4) + ')';
+    face.style.visibility = face_ > 0.002 ? 'visible' : 'hidden';
+    field.style.opacity = grid.toFixed(3); field.style.visibility = grid > 0.002 ? 'visible' : 'hidden';
+    appEl.style.opacity = app.toFixed(3); appEl.style.transform = 'scale(' + appS.toFixed(4) + ')';
+    var se = 1 + 0.34 * ent.x, ty = 1.62 * ent.x, f = fz(Z), hw = Wd / 2, hh = Hd / 2;
+    for (var q = 0; q < icons.length; q++) {
+      var ic = icons[q]; place1(ic.ux + sx.x, ic.uy - sy.x, tmp);
+      var s1 = tmp.s * Z * se, x1 = (tmp.x - anc.x * f) * Z * se, y1 = (tmp.y - anc.y * f) * Z * se + ty;
+      var px = x1 * D, py = y1 * D, pr = s1 * D / 2;
+      ic.px = px; ic.py = py; ic.pr = pr; ic.s = tmp.s; ic.rx = tmp.x; ic.ry = tmp.y;
+      var show = tmp.s > 0.03 && Math.abs(px) - pr < hw && Math.abs(py) - pr < hh;
+      if (show !== ic.on) { ic.el.style.display = show ? '' : 'none'; ic.on = show; }
+      if (show) { ic.el.style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) scale(' + s1.toFixed(4) + ')'; ic.el.style.opacity = Math.min(1, tmp.s / 0.08).toFixed(3); }
+    }
+  }
+  function setMode(m) { mode = m; mt = 0; }
+  var H = 1 / 240, acc = 0;
+  function tick(h) {
+    mt += h; gT += h; auto(h);
+    if (mode === 'opening' && mt >= 0.267) { setMode('grid'); gT = 0; ent.x = 1; ent.t = 0; ent.v = -13.5; }   // grid appears at frame 82 [measured]
+    if (mode === 'launch' && mt >= 0.4) setMode('app');   // about 10 frames from first movement to the full-screen app [measured]
+    if (mode === 'return' && mt >= 0.5) { setMode('grid'); gT = 1; }
+    if (mode === 'closing' && mt >= 0.32) { setMode('face'); sy.t = sy.x = SNAPS[0]; sy.v = 0; sx.snap(); }
+    ent.step(h); zs.step(h);
+    if (!drag) { sy.step(h); sx.step(h); }
+    if (RM) { ent.snap(); zs.snap(); if (!drag) { sy.snap(); sx.snap(); } if (mode === 'opening' || mode === 'launch' || mode === 'return' || mode === 'closing') mt += 1; gT += 1; }
+  }
+  function busy() { return drag || mode === 'opening' || mode === 'launch' || mode === 'return' || mode === 'closing' || (mode === 'grid' && gT < 0.1) || !ent.done() || !zs.done() || !sy.done() || !sx.done(); }
+  var last = 0, raf = 0, vis = true;
+  function frame(now) {
+    raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    acc += dt; while (acc >= H) { tick(H); acc -= H; }
+    place();
+    if (vis && (busy() || autoOn)) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
+  // ---------- actions ----------
+  function open() { if (mode !== 'face') return; setMode('opening'); ent.snap(); kick(); }
+  function close() { setMode('closing'); kick(); }
+  function launch(ic) {
+    if (mode !== 'grid' || !ic) return;
+    launched = ic; anc.x = ic.rx; anc.y = ic.ry;
+    var acc_ = ic.bg === '#fff' || ic.bg === '#f2f2f7' || ic.bg === '#000' || ic.bg === '#1c1c1e' ? '#ff9f0a' : ic.bg;
+    appEl.style.setProperty('--a', acc_); appEl.querySelector('.hc-at').textContent = ic.name;
+    sy.t = nearestSnap(Math.max(YMIN, Math.min(YMAX, sy.x))); sy.snap(); sx.t = 0; sx.snap(); ent.snap();
+    setMode('launch'); kick();
+  }
+  function back() { setMode('return'); zs.x = 2.5; zs.t = 1; zs.v = -WR * 1.5; kick(); }   // pure exponential: v0 = -w * excess
+  function pressCrown() {
+    if (mode === 'face') open();
+    else if (mode === 'app' || mode === 'launch') back();   // from an app the crown goes back to the grid [doc]
+    else if (mode === 'grid' || mode === 'opening' || mode === 'return') close();
+    else if (mode === 'closing') { setMode('face'); open(); }
+  }
+  function iconAt(cx, cy) {
+    var b = scr.getBoundingClientRect(), k = Wd / b.width, x = (cx - b.left) * k - Wd / 2, y = (cy - b.top) * k - Hd / 2, best = null, bd = 1e9;
+    icons.forEach(function (ic) { if (!ic.on || ic.s < 0.3) return; var d = Math.hypot(ic.px - x, ic.py - y); if (d < ic.pr + 2 && d < bd) { bd = d; best = ic; } });
+    return best;
+  }
+  function centreIcon() { var best = null; icons.forEach(function (ic) { if (ic.on && (!best || Math.hypot(ic.px, ic.py) < Math.hypot(best.px, best.py))) best = ic; }); return best; }
+  function showDot(x, y) { dot.style.left = x + 'px'; dot.style.top = y + 'px'; dot.style.opacity = '1'; setTimeout(function () { dot.style.opacity = '0'; }, 260); }
+  // ---------- input ----------
+  var idleT = 0, autoOn = false, drag = null, samples = [];
+  function user() { autoOn = false; clearTimeout(idleT); idleT = setTimeout(function () { if (vis) startAuto(); }, 6000); }
+  // touch: until the tile is tapped, a swipe on the screen or the crown scrolls the page (x.dragArea); a clean first tap
+  // only arms it. Mouse and pen drag at once.
+  fx.dragArea(scr); fx.dragArea(crown);
+  function pxToU() { var b = scr.getBoundingClientRect(); return (Wd / b.width) / (D * 1.06); }   // screen px to lattice units near the centre
+  scr.addEventListener('pointerdown', function (e) {
+    user(e.pointerType === 'touch'); if (mode !== 'grid') return;
+    drag = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), moved: false, rawY: sy.x, rawX: sx.x, touch: e.pointerType === 'touch' };
+    sy.t = sy.x; sy.v = 0; sx.t = sx.x; sx.v = 0;   // a touch on a moving grid stops it where it is
+    samples = [{ t: performance.now(), y: e.clientY }];
+    try { scr.setPointerCapture(e.pointerId); } catch (er) {}
+    scr.classList.add('hc-drag'); kick();
+  });
+  scr.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 4) drag.moved = true;
+    if (drag.touch && !fx.engaged()) return;   // unarmed touch: the page keeps the swipe
+    var k = pxToU();
+    drag.rawY -= (e.clientY - drag.y) * k; drag.rawX += (e.clientX - drag.x) * k; drag.x = e.clientX; drag.y = e.clientY;
+    sy.x = sy.t = bandY(drag.rawY); sx.x = sx.t = band(drag.rawX, 1.2); sy.v = sx.v = 0;   // no columns beyond the edges: sideways only bands
+    samples.push({ t: performance.now(), y: e.clientY }); if (samples.length > 6) samples.shift();
+    kick();
+  });
+  function endDrag(e) {
+    if (!drag) return; var d = drag; drag = null; scr.classList.remove('hc-drag');
+    if (e && e.type === 'pointerup' && !d.moved && performance.now() - d.t0 < 600) {
+      if (d.touch && !fx.engaged()) { glide(0); return; }   // a clean tap arms touch
+      var ic = iconAt(e.clientX, e.clientY); glide(0); if (ic) launch(ic); return;
+    }
+    if (!e || e.type === 'pointercancel') { glide(0); return; }
+    var a = samples[0], b = samples[samples.length - 1], dt = Math.max(1, b.t - a.t), v = 0;
+    if (performance.now() - b.t < 80) v = -(b.y - a.y) / dt * 1000 * pxToU();
+    glide(v);
+  }
+  scr.addEventListener('pointerup', endDrag); scr.addEventListener('pointercancel', endDrag);
+  // crown: press opens and closes; turning it scrolls the grid (watchOS 10 and 11: "turn the Digital Crown to see more apps") [doc]
+  var cd = null, rot = 0, cT = 0;
+  function crownTurn(du) { if (mode !== 'grid') return; sy.set(2 * Math.PI / WG, 1); sy.t = bandY(sy.t + du); kick(); clearTimeout(cT); cT = setTimeout(function () { glide(0); }, 160); }
+  crown.addEventListener('pointerdown', function (e) { user(e.pointerType === 'touch'); cd = { y: e.clientY, moved: 0 }; try { crown.setPointerCapture(e.pointerId); } catch (er) {} crown.classList.add('hc-press'); });
+  crown.addEventListener('pointermove', function (e) {
+    if (!cd) return; var dy = cd.y - e.clientY; cd.y = e.clientY; cd.moved += Math.abs(dy); rot -= dy; crown.style.setProperty('--rot', rot + 'px');
+    if (cd.moved > 4) crownTurn(dy * 0.04);
+  });
+  function crownUp() { if (!cd) return; crown.classList.remove('hc-press'); if (cd.moved <= 4) pressCrown(); cd = null; }
+  crown.addEventListener('pointerup', crownUp); crown.addEventListener('pointercancel', function () { cd = null; crown.classList.remove('hc-press'); });
+  crown.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { user(false); e.preventDefault(); pressCrown(); } });
+  // the wheel turns the crown only once the tile is engaged (hover a moment, or click); off the grid, or at the first or
+  // last rest state, it goes back to the page
+  fx.wheel(root.querySelector('.hc-watch'), function (e) {
+    var dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+    if (mode !== 'grid' || !dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if ((dy < 0 && sy.t <= YMIN + 1e-3) || (dy > 0 && sy.t >= YMAX - 1e-3)) return;
+    e.preventDefault(); user(false); rot -= dy * 0.1; crown.style.setProperty('--rot', rot + 'px'); crownTurn(dy * 0.006);
+  });
+  scr.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { user(false); e.preventDefault(); if (mode === 'grid') launch(centreIcon()); else pressCrown(); return; }
+    if (e.key === 'Escape') { user(false); if (mode !== 'face') pressCrown(); return; }
+    var m = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!m || mode !== 'grid') return;
+    var t = nearestSnap(sy.t), q = SNAPS.indexOf(t) + m; if (q < 0 || q > SNAPS.length - 1) return;   // at either end the key goes back to the page
+    user(false); e.preventDefault(); glide(WG * (SNAPS[q] - sy.x));
+  });
+  // ---------- idle auto demo: crown press, two flicks, tap an app, crown back, flick home, crown to the face ----------
+  function flickTo(q) { glide(WG * (SNAPS[q] - sy.x)); }
+  function tapIcon(name) { var ic = icons.filter(function (x) { return x.name === name; })[0]; if (!ic || !ic.on) return; showDot(Wd / 2 + ic.px, Hd / 2 + ic.py); setTimeout(function () { if (autoOn) launch(ic); }, 120); }
+  var aT = 0, aI = 0, SEQ = [
+    [0.8, function () { if (mode !== 'face') close(); }],
+    [0.6, function () { open(); }],
+    [1.5, function () { flickTo(1); }],
+    [1.3, function () { flickTo(2); }],
+    [1.4, function () { tapIcon('Music'); }],
+    [1.5, function () { back(); }],
+    [1.3, function () { flickTo(0); }],
+    [1.4, function () { tapIcon('Workout'); }],
+    [1.4, function () { back(); }],
+    [1.4, function () { close(); }]
+  ];
+  function auto(h) { if (!autoOn) return; aT += h; if (aT >= SEQ[aI][0]) { aT = 0; SEQ[aI][1](); aI = (aI + 1) % SEQ.length; } }
+  function startAuto() { if (RM) return; autoOn = true; aT = 0; aI = 0; kick(); }
+  fx.on(window, 'resize', function () { layout(); place(); });
+  n28Vis(st0, fx, function (v) {
+    vis = v;
+    if (vis) { layout(); clearTimeout(idleT); if (!autoOn) idleT = setTimeout(startAuto, 500); kick(); }
+    else { clearTimeout(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } last = 0; }
+  });
+  fx.offs.push(function () { vis = false; autoOn = false; clearTimeout(idleT); clearTimeout(cT); if (raf) cancelAnimationFrame(raf); raf = 0; });
+  place();
+};
+CODE['watch-honeycomb-app-grid'] = [
+  '// watchOS 10/11 grid view: rows alternate 3 and 4 round icons; a 3-row is centred at rest. Units: D0 = centre icon',
+  '// diameter, about 0.26 of the display width. Sizes measured on 30 fps footage of a Series 10.',
+  'const GUT = 0.125;                                  // gutter between icons, in D0',
+  'const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };',
+  'function sizeAt(x, y) {                             // size by SCREEN position: 1 / 0.87 / 0.75 / 0.68, then 0.21 at the bezel',
+  '  const e = Math.abs(y) + 1.2 * Math.max(0, Math.abs(x) - 0.6) ** 2;',
+  '  const corner = 1 - sm(0.9, 1.05, Math.abs(x)) * sm(1.85, 1.95, Math.abs(y));   // only 2 mini icons show',
+  '  return corner * (1 - 0.7 * sm(1.88, 2.1, e)) * (1 - sm(2.2, 2.3, e)) / (1 + 0.16 * Math.hypot(x, y) ** 1.45);',
+  '}',
+  '// place each lattice point by walking out from the centre: every step costs (size + gutter), so smaller icons pull inward',
+  '// open: face to black 0.13 s, black 0.13 s, then the grid enters at 1.34x and 1.62 D0 low',
+  'const enter = spring({ response: 0.4, damping: 0.75 });   // fitted to the measured curve, small overshoot',
+  '// release: exponential glide, 0.75 per frame at 30 fps (rate 8.6 per s), to the nearest 3-row rest state, no overshoot',
+  'const glide = spring({ response: 2 * Math.PI / 8.6, damping: 1 });',
+  '// launch: scale the whole grid about a point that brings the tapped icon to the centre, cross-dissolve to the app (0.33 s)',
+  '// return: grid from 2.5x centred on the app icon, excess decays 0.56 per frame'
 ].join('\n');

@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-247 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
+249 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -27,12 +27,11 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
-| the second key right of `P` | Apple native | 42 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
+| the second key right of `P` | Apple native | 44 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions: controls, Liquid Glass, sheets and navigation, gestures, system
-surfaces, SF Symbols effects, and the Mac, iPad and Watch. It is being filled in; a group or subsection with no
-effects yet stays hidden on the page, and an empty group is dimmed in the sidebar. So far it has the iOS controls
+surfaces, SF Symbols effects, and the Mac, iPad and Watch. It has the iOS controls
 (segmented control, wheel picker, key magnifier bubble, section index scrubber, detent tick slider and stretchy pill
 slider, moved here from Navigation, Inputs and forms, and Lists and collections, and redone to match iOS) and Liquid
 Glass: the interactive glass button, glass switch knob lift, glass slider thumb, liquid glass (moved here from Cards and
@@ -49,7 +48,8 @@ from Feedback and status), all redone to match iOS. SF Symbols has symbol bounce
 (moved here from Buttons and actions and retimed from the WWDC session videos). Mac, iPad and Watch has the Dock
 launch bounce and Dock magnification (both moved here from Navigation), the genie effect (moved here from Menus and
 overlays), all redone for macOS, then the Stage Manager window swap, the iPad pointer morph and snap, the iPad pointer
-lift and highlight, and the Digital Crown list fisheye. Section index scrubber was called Index scrubber bubble; old links to it still work.
+lift and highlight, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid
+(watchOS 10 and 11 grid view). Section index scrubber was called Index scrubber bubble; old links to it still work.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
