@@ -84,12 +84,10 @@ var SUBICON = {
   'Cursors and trails': 'M16 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10.5 13.5L4 20M14 15.5L9.5 20M8.5 10L4 14.5',
   'Grab and throw': 'M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L8 16',
   /* Apple native */
-  'Controls and inputs': 'M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7zM10 7v10M14 7v10',
   'Liquid Glass': 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM9 14a3 3 0 0 0 3 3',
   'Sheets and navigation': 'M6 3h12v18H6zM6 10h12M11 12.5h2',
   'Gestures and scrolling': 'M16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 12h9M6 9l-3 3 3 3',
   'System surfaces': 'M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 14.5h14M7 18h10',
-  'SF Symbols': 'M5 20v-3M9.5 20v-7M14 20V10M18.5 20V4',
   'Mac, iPad and Watch': 'M3 4h18v12H3zM7 13h10M12 16v4M8 20h8',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
@@ -920,7 +918,7 @@ try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); lo
    most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
    moved to. Effect links (#all/tilt-card) keep working; an effect that was renamed keeps its old id in OLD_ID. */
 var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
-var OLD_ID = { 'index-scrubber-bubble': 'section-index-scrubber' };   // old effect id: new id (renamed with the Apple native group, 2026-12)
+var OLD_ID = { 'section-index-scrubber': 'index-scrubber-bubble' };   // old effect id: current id (Section index scrubber, 2026-12, went back to Index scrubber bubble)
 var OLD_SUB = {
   'sub-essentials-navigation': ['nav', 'Steps and paths'],
   'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
