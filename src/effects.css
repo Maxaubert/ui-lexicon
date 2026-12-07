@@ -3243,8 +3243,6 @@ body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the c
 }
 
 /* the ghost finger that plays the idle demos of the iOS controls */
-.iosf { position: absolute; left: 0; top: 0; z-index: 6; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .55), rgba(255, 255, 255, .18) 60%, rgba(255, 255, 255, 0) 72%); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .35); opacity: 0; transform: scale(.7); transition: opacity .2s, transform .2s; pointer-events: none; }
-.iosf.on { opacity: 1; transform: scale(1); }
 
 /* passcode dot fill */
 .pcd { --k: min(46px, calc((100cqw - 140px) / 3)); container-type: inline-size; position: absolute; inset: 0; overflow: hidden; overflow: clip; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 0 12px; outline: none; -webkit-user-select: none; user-select: none;
@@ -3275,7 +3273,7 @@ body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the c
 .pcd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .iosf, .pcd-shackle { transition: none; }
+  .pcd-shackle { transition: none; }
   .pcd-dots i.pcd-on::after { animation: none; }
 }
 
@@ -5661,7 +5659,7 @@ body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the c
 .atp .atp-bdg svg{width:14px;height:14px}
 .atp .atp-bdg .e{font-size:12px;line-height:1}
 .atp .atp-bar{/* the bar: light frosted pill, near full width, above the message; coloured glyphs; scrolls left to suggested emoji */position:absolute;left:10px;right:10px;top:66px;height:40px;z-index:4;border-radius:20px;background:rgba(246,246,248,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 4px 18px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform-origin:22% 100%;overflow:hidden}
-.atp .rx{display:flex;align-items:center;gap:2px;height:40px;padding:0 6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.atp .rx{display:flex;align-items:center;gap:2px;height:40px;padding:0 6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .atp .rx::-webkit-scrollbar{display:none}
 .atp .rx i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-style:normal}
 .atp .rx i svg{width:22px;height:22px}

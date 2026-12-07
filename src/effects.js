@@ -237,7 +237,7 @@ var E = [
   ['apple', 'Segmented control', 'button group, pill toggle, iOS segmented picker, UISegmentedControl', 'A row of joined segments where exactly one is selected, used to switch a view. On iOS 26 the thumb lifts into a bigger glass lens while you press or drag it, then settles back into a flat white thumb.', 'keep'],
   ['apple', 'Wheel picker', 'drum picker, iOS time picker, UIPickerView, UIDatePicker wheels', 'Spinning columns of values that snap to a highlighted centre row and curve away toward the edges, like a drum. A flick coasts and lands on a row, and the hour and minute wheels go round endlessly.', 'new'],
   ['apple', 'Key magnifier bubble', 'keyboard key pop-up, character preview, key balloon', 'Pressing a letter on the iPhone keyboard shows a balloon with the letter above the key, grown out of the key itself. The letter types when you let go, and the balloon vanishes about 50 ms later.', 'new'],
-  ['apple', 'Section index scrubber', 'section index, A to Z index, alphabet scrubber, table index', 'A thin A to Z strip on the edge of a list. Sliding a finger along it jumps the list to the section for each letter, with a haptic tick per letter, and the strip tints while you drag.', 'new'],
+  ['apple', 'Section index scrubber', 'section index, A to Z index, alphabet scrubber, table index, index scrubber bubble', 'A thin A to Z strip on the edge of a list. Sliding a finger along it jumps the list to the section for each letter, with a haptic tick per letter, and the strip tints while you drag.', 'new'],
   ['apple', 'Detent tick slider', 'notched slider, stepped slider, Text Size slider, Slider with step', 'A slider whose glass thumb snaps from notch to notch, with tiny tick dots under the track and a selection haptic for each new step, like the iOS Text Size slider.', 'new'],
   ['apple', 'Stretchy pill slider', 'Control Center slider, elastic volume slider, brightness pill', 'A chunky vertical pill that fills from the bottom as you drag it. Pull past the top or bottom and the whole pill stretches, then springs back when you let go.', 'new'],
   ['apple', 'Interactive glass button', 'glassEffect(.regular.interactive()), UIGlassEffect.isInteractive, UIButtonConfiguration.glass()', 'A round glass button lights up white from under the fingertip, swells slightly and bounces when pressed, then relaxes back to quiet glass. Menu rows inside glass light up the same way.', 'new'],
@@ -20665,7 +20665,7 @@ demos['section-index-scrubber'] = function (st, x) {
   x.on(strip, 'pointerup', end);
   x.on(strip, 'pointercancel', end);
   x.on(strip, 'keydown', function (e) {
-    var d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key], i = active < 0 ? 0 : active;
+    var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 5, PageUp: -5 }[e.key], i = active < 0 ? 0 : active;
     if (e.key === 'Home') d = -i; if (e.key === 'End') d = 25 - i;
     if (d === undefined) return;
     e.preventDefault(); user(); setActive(Math.max(0, Math.min(25, i + d)), false);
@@ -21699,9 +21699,13 @@ demos['liquid-glass'] = function (st, ctx) {
   var M = 0, mT = -1;        // materialize 0 to 1: light bending and lensing ramp in, not an alpha fade [doc 219 2:55]; 400 ms [estimated]
   var pressed = false, ptr = [0, 0], gx = 0, gy = 0;
 
+  var texKey = '';
   function paintTex() {
+    var key = cv.width + 'x' + cv.height + '@' + dpr + '/' + (document.fonts ? document.fonts.status : '');
+    if (key === texKey) return;   // same size and fonts: the uploaded texture is still right
+    texKey = key;
     off.width = cv.width; off.height = cv.height;
-    var g = off.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var g = off.getContext('2d', { willReadFrequently: true }); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; g.beginPath();
     for (var i = .5; i < W; i += 24) { g.moveTo(i, 0); g.lineTo(i, H); }
     for (var j = .5; j < H; j += 24) { g.moveTo(0, j); g.lineTo(W, j); }
@@ -21772,6 +21776,8 @@ demos['liquid-glass'] = function (st, ctx) {
     segs.forEach(function (b) { var on = b.getAttribute('data-v') === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
   }
   segs.forEach(function (b) { ctx.on(b, 'click', function () { user(); variant(b.getAttribute('data-v')); }); });
+  var segKey = (function (list) { return function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); var i = list.indexOf(e.currentTarget), n = list[(i + d + list.length) % list.length]; n.focus(); n.click(); }; })(segs);   // radio group: arrows move the choice (and stop the inspector flipping)
+  segs.forEach(function (b) { ctx.on(b, 'keydown', segKey); });
   ctx.on(cv, 'webglcontextlost', function (e) { e.preventDefault(); fallback(); });
 
   // loop: runs only while something moves and the tile is on screen
@@ -21987,7 +21993,7 @@ demos['glass-menu-bubble'] = function (st, ctx) {
   ctx.on(scr, 'click', function (e) { if (open && !blob.contains(e.target)) { user(); setOpen(false); idleSoon(); } });
   ctx.on(blob, 'keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); setOpen(!open); idleSoon(); }
-    if (e.key === 'Escape' && open) { user(); setOpen(false); idleSoon(); }
+    if (e.key === 'Escape' && open) { e.preventDefault(); user(); setOpen(false); idleSoon(); }
   });
   measure(); render();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(scr); ctx.offs.push(function () { ro.disconnect(); }); }
@@ -22238,6 +22244,8 @@ demos['glass-toolbar-morph'] = function (st, ctx) {
 
   ctx.on(page, 'click', function () { user(); next(); });
   navs.forEach(function (b, i) { ctx.on(b, 'click', function () { user(); if (i !== cur) go(i); }); });
+  var navKey = (function (list) { return function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); var i = list.indexOf(e.currentTarget), n = list[(i + d + list.length) % list.length]; n.focus(); n.click(); }; })(navs);   // tablist: arrows move to the next or previous tab
+  navs.forEach(function (b) { ctx.on(b, 'keydown', navKey); });
   measure(); go(0, true);
   if ('ResizeObserver' in window) {
     var ro = new ResizeObserver(function () {
@@ -22459,6 +22467,8 @@ demos['tab-bar-minimize-on-scroll'] = function (st, ctx) {
     render();
   });
   ctx.on(srch, 'click', function () { user(); });
+  var tabKey = (function (list) { return function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); var i = list.indexOf(e.currentTarget), n = list[(i + d + list.length) % list.length]; n.focus(); n.click(); }; })(tabs);   // tablist: arrows move to the next or previous tab (a no-op while minimized, like a tap)
+  tabs.forEach(function (b) { ctx.on(b, 'keydown', tabKey); });
   tabs.forEach(function (x, i) { x.classList.toggle('on', i === sel); x.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
   // the idle demo: flick the content up, wait, flick it back down
   var auto = null, idleT = 0;
@@ -22671,7 +22681,7 @@ demos['glass-merging'] = function (st, ctx) {
   ctx.on(btn, 'pointerleave', function () { if (press.t) pressUp(); });
   ctx.on(btn, 'click', function () { user(); if (!press.t) { pressDown(); pressUp(); } setOpen(!open); idleSoon(); });   // click fires on release
   items.forEach(function (it) { ctx.on(it.el, 'click', function () { user(); setOpen(false); idleSoon(); }); });
-  ctx.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { user(); setOpen(false); btn.focus(); } });
+  ctx.on(root, 'keydown', function (e) { if (e.key === 'Escape' && open) { e.preventDefault(); user(); setOpen(false); btn.focus(); } });
   place(); render();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { place(); }); ro.observe(scr); ctx.offs.push(function () { ro.disconnect(); }); }
 
@@ -24290,7 +24300,7 @@ CODE['long-press-lift'] = [
 
 /* ---------- lock screen button press hint ---------- */
 demos['lock-screen-button-press-hint'] = function (st0, ctx) {
-  st0.innerHTML = '<div class="alh" tabindex="0" role="application" aria-label="Lock screen button press hint. Touch and hold the flashlight or camera button: nothing shows for a moment, then it grows and turns on. A quick tap does nothing but a small bounce. Slide off to cancel. Swipe left on the screen for the camera. Keys: F holds the flashlight, C holds the camera, M switches between today&#39;s press and hold and the 2018 3D Touch press."><div class="alh-st"><div class="alh-tx"><div class="alh-h1">Touch and hold</div><div class="alh-h2">Nothing shows at first. Then the button grows, holds, and turns on. A quick tap only bounces. Slide off to cancel.</div><div class="alh-md" role="group" aria-label="Era"><button type="button" class="alh-mb on" data-m="hold">iOS 18-26</button><button type="button" class="alh-mb" data-m="3d">2018 3D Touch</button></div><div class="alh-rd" aria-live="polite">idle</div></div><div class="alh-ph"><div class="alh-sc"><div class="alh-wp"></div><div class="alh-light"></div><div class="alh-nt"><i></i><div><b>Messages</b><small>See you at 7?</small></div><em>now</em></div><div class="alh-ntm">No Older Notifications</div><div class="alh-bn" data-b="torch"><i class="alh-hl"></i><svg viewBox="0 0 24 24"><path d="M8 3h8v3l-2 4v11h-4V10L8 6zM12 13v2"/></svg></div><div class="alh-bn" data-b="cam"><i class="alh-hl"></i><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 .01 0"/></svg></div><div class="alh-hi"></div><div class="alh-camv"><div class="alh-vf"></div><div class="alh-cbar"><i class="alh-sh"></i></div><div class="alh-cx">Tap to close</div></div></div></div><div class="alh-gf" aria-hidden="true"></div></div></div>';
+  st0.innerHTML = '<div class="alh" tabindex="0" role="application" aria-label="Lock screen button press hint. Touch and hold the flashlight or camera button: nothing shows for a moment, then it grows and turns on. A quick tap does nothing but a small bounce. Slide off to cancel. Swipe left on the screen for the camera. Keys: F holds the flashlight, C holds the camera, M switches between today&#39;s press and hold and the 2018 3D Touch press."><div class="alh-st"><div class="alh-tx"><div class="alh-h1">Touch and hold</div><div class="alh-h2">Nothing shows at first. Then the button grows, holds, and turns on. A quick tap only bounces. Slide off to cancel.</div><div class="alh-md" role="group" aria-label="Era"><button type="button" class="alh-mb on" data-m="hold">iOS 18-26</button><button type="button" class="alh-mb" data-m="3d">2018 3D Touch</button></div><div class="alh-rd" aria-live="polite">idle</div></div><div class="alh-ph"><div class="alh-sc"><div class="alh-wp"></div><div class="alh-light"></div><div class="alh-nt"><i></i><div><b>Messages</b><small>See you at 7?</small></div><em>now</em></div><div class="alh-ntm">No Older Notifications</div><div class="alh-bn sg-t" data-b="torch"><i class="alh-hl"></i><svg viewBox="0 0 24 24"><path d="M8 3h8v3l-2 4v11h-4V10L8 6zM12 13v2"/></svg></div><div class="alh-bn sg-t" data-b="cam"><i class="alh-hl"></i><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 0 .01 0"/></svg></div><div class="alh-hi"></div><div class="alh-camv"><div class="alh-vf"></div><div class="alh-cbar"><i class="alh-sh"></i></div><div class="alh-cx">Tap to close</div></div></div></div><div class="alh-gf" aria-hidden="true"></div></div></div>';
   var root = st0.firstChild;
   var tms = [];   // every timeout this demo starts, so destroy can clear them all
   function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
@@ -27600,6 +27610,8 @@ demos['genie-effect'] = function (st0, fx) {
   st.addEventListener('pointermove', function (e) { st.style.cursor = hitAt(e) ? 'pointer' : ''; });
   sr.addEventListener('click', function (e) { userGo(e); });
   segs.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.m; segs.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); }); userUntil = performance.now() + 6000; draw(); }); });
+  var segKey = (function (list) { return function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); var i = list.indexOf(e.currentTarget), n = list[(i + d + list.length) % list.length]; n.focus(); n.click(); }; })(segs);   // radio group: arrows move the choice (and stop the inspector flipping)
+  segs.forEach(function (b) { b.addEventListener('keydown', segKey); });
   /* idle: a labelled demonstration loop (the real effect is only user-triggered); a real click keeps it away for 6 s */
   function schedule() {
     clearTimeout(idleT);
@@ -28412,6 +28424,12 @@ demos['smart-stack'] = function (st0, fx) {
   // a short press on the crown (no turn) goes back to the watch face [doc]
   crown.addEventListener('pointerup', function () { if (drag && !drag.moved && raised) setRaised(false); drag = null; });
   crown.addEventListener('pointercancel', function () { drag = null; });
+  crown.addEventListener('keydown', function (e) {
+    var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    if (d > 0 && !(raised && Math.round(s.t) >= MAXS)) { user(); turn(1); }
+    else if (d < 0 && raised) { user(); turn(-1); }
+  });
   // the wheel turns the crown only once the tile is engaged (hover a moment, or click); when there is nothing left to
   // scroll (face down and scrolling up, or the last widget and scrolling down) it goes back to the page
   fx.wheel(q('.ss-watch'), function (e) {
@@ -28578,7 +28596,17 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     var nx = ux / R, ny = uy / R, rr = 0, N = 16, h = R / N;
     for (var q = 0; q < N; q++) { var a = cost(nx * rr, ny * rr), rm = rr + a * h / 2; rr += cost(nx * rm, ny * rm) * h; }
     var x = nx * rr, y = ny * rr; x *= 1 - 0.07 * Math.max(0, Math.abs(x) - 0.6);   // outer columns sit at 1.4 D0, not 1.5 [measured]
+    // the 2 mini icons in the bezel gap keep their lattice column (about 0.55 D0, under the gaps of the last 3-row)
+    // instead of following the ray inward [measured fc/0252: about 0.57 D0]; fades in with the same smoothstep that shrinks them
+    var w = sm(1.75, 2.05, Math.abs(y));
+    if (w > 0) x += (colX(ux) - x) * w;
     out.x = x; out.y = y; out.s = sizeAt(x, y);
+  }
+  function colX(ux) {   // where lattice column ux sits on the centre row: the same walk, along x only
+    var a = Math.abs(ux), rr = 0, N = 16, h = a / N;
+    for (var q = 0; q < N; q++) { var c0 = cost(rr, 0), rm = rr + c0 * h / 2; rr += cost(rm, 0) * h; }
+    rr *= 1 - 0.07 * Math.max(0, rr - 0.6);
+    return ux < 0 ? -rr : rr;
   }
   // ---------- springs: fixed 240 Hz step, stiffness (2 pi / response)^2, damping 4 pi zeta / response ----------
   function Spring(x, resp, z) { this.x = x; this.t = x; this.v = 0; this.set(resp, z); }
