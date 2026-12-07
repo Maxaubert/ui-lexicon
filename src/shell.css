@@ -46,7 +46,7 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .ni[aria-current="true"] .ic, .ni:hover .ic { color: var(--c, var(--fg)); }
 .ni .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 .ni .ct { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
-/* the twelve groups; each one folds out a rail of its subsections */
+/* the thirteen groups; each one folds out a rail of its subsections */
 .nc .ni .chev { width: 16px; height: 16px; display: grid; place-items: center; margin-right: -4px; color: var(--dim); opacity: .55; transition: transform .3s var(--ease), opacity .15s; }
 .nc .ni .chev svg { width: 12px; height: 12px; stroke-width: 2; }
 .nc .ni:hover .chev, .nc.open .ni .chev { opacity: 1; }
@@ -350,7 +350,7 @@ body.inspecting .insp { opacity: 1; transform: none; transition: opacity .2s, tr
 .in-how { padding: 12px 14px; border-radius: 10px; background: var(--ink2); border: 1px solid var(--hair); }
 .in-how h3 { margin: 0 0 5px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cat); }
 .in-how p { margin: 0; color: #c4c1cf; font-size: 13.5px; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
-.in-how code { font: 500 12px/1 var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--ink3); color: var(--fg); }
+.in-how code { font: 500 12px/1 var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--ink3); color: var(--fg); overflow-wrap: anywhere; }
 .in-stage { aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--hair); flex: none; }
 .code { border-radius: 12px; border: 1px solid var(--hair); background: #08080b; overflow: hidden; flex: none; }
 .code-h { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--hair); font-size: 12.5px; color: var(--dim); }

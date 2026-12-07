@@ -9,28 +9,51 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-227 effects in 12 groups and 43 subsections. The groups follow what you are building (a button, a form, a list,
+249 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
-| `1` | Buttons and actions | 26 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
-| `2` | Inputs and forms | 23 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `3` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
-| `4` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
-| `5` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
-| `6` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
-| `7` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
+| `1` | Buttons and actions | 23 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `2` | Inputs and forms | 19 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `3` | Lists and collections | 26 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `4` | Cards and panels | 21 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `5` | Navigation | 8 | Bars and docks · Tabs and view switches · Steps and paths |
+| `6` | Menus and overlays | 17 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `7` | Feedback and status | 17 | Loading and progress · Badges and alerts · Success and celebration |
 | `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
 | `9` | Heroes and backgrounds | 25 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
+| the second key right of `P` | Apple native | 44 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
+
+Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
+values from Apple's documentation and WWDC sessions: controls, Liquid Glass, sheets and navigation, gestures, system
+surfaces, SF Symbols effects, and the Mac, iPad and Watch. It has the iOS controls
+(segmented control, wheel picker, key magnifier bubble, section index scrubber, detent tick slider and stretchy pill
+slider, moved here from Navigation, Inputs and forms, and Lists and collections, and redone to match iOS) and Liquid
+Glass: the interactive glass button, glass switch knob lift, glass slider thumb, liquid glass (moved here from Cards and
+panels and redone to match iOS 26), glass menu bubble, glass toolbar morph, tab bar minimize on scroll and glass
+merging. Sheets and navigation has sheet recede (moved here from Menus and overlays and redone from the WWDC footage), the
+Now Playing card expand, the zoom navigation transition, the interruptible push and edge-swipe back, and the app open and
+close zoom. Gestures and scrolling has long-press lift (moved here from Menus and overlays and redone to match the
+iOS context menu), the lock screen button press hint, jiggle mode, rubber-band overscroll and the pull-to-refresh spoke
+spinner (all three moved here from Lists and collections and redone to match iOS), the interruptible spring hand-off,
+the momentum-projected corner throw and the pause-to-reveal app switcher. System surfaces has the Tapback reaction
+picker (moved here from Menus and overlays and redone from Messages footage), the notification stack expand (moved
+here from Cards and panels), Control Center open, the Siri edge glow and the Dynamic Island morph (both moved here
+from Feedback and status), all redone to match iOS. SF Symbols has symbol bounce, symbol wiggle and variable color fill
+(moved here from Buttons and actions and retimed from the WWDC session videos). Mac, iPad and Watch has the Dock
+launch bounce and Dock magnification (both moved here from Navigation), the genie effect (moved here from Menus and
+overlays), all redone for macOS, then the Stage Manager window swap, the iPad pointer morph and snap, the iPad pointer
+lift and highlight, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid
+(watchOS 10 and 11 grid view). Section index scrubber was called Index scrubber bubble; old links to it still work.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
-(window open and close) is in Menus and overlays, not Page and scroll.
+(window minimise and restore) is in Apple native, under Mac, iPad and Watch, not Menus and overlays.
 
 ## Use it
 
@@ -38,8 +61,8 @@ Open `index.html` in a browser. There is no install step, no framework and no bu
 HTML, CSS and JavaScript.
 
 All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
-The sidebar is an icon rail with the 12 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
-group name, its count, its key (groups 1 to 10; 11 and 12 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+The sidebar is an icon rail with the 13 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
+group name, its count, its key (groups 1 to 10; 11 to 13 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
 and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
@@ -55,6 +78,7 @@ button to go back.
 | `C` | Copy the code of the open effect |
 | `1` to `9`, `0` | Jump to groups 1 to 10 |
 | The two keys right of `0` | Jump to groups 11 and 12 (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
+| The second key right of `P` | Jump to group 13, Apple native (also by key position; `]` on a US board, `¨` on a Norwegian one) |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 
