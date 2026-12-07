@@ -28404,7 +28404,7 @@ demos['smart-stack'] = function (st0, fx) {
   // the rest of the screen always leaves vertical swipes to the page. Mouse and pen work at once.
   fx.dragArea(crown); [].forEach.call(root.querySelectorAll('.ss-edge'), function (n) { fx.dragArea(n); });
   var drag = null;
-  crown.addEventListener('pointerdown', function (e) { user(); drag = { y: e.clientY, y0: e.clientY, moved: false }; try { crown.setPointerCapture(e.pointerId); } catch (er) {} });
+  crown.addEventListener('pointerdown', function (e) { user(); drag = { y: e.clientY, y0: e.clientY, moved: false }; if (e.pointerType !== 'touch' || fx.engaged()) try { crown.setPointerCapture(e.pointerId); } catch (er) {} });   // an unengaged finger stays the page's: no capture
   crown.addEventListener('pointermove', function (e) {
     if (!drag) return; var dy = drag.y - e.clientY; drag.y = e.clientY; rot -= dy; if (Math.abs(e.clientY - drag.y0) > 4) drag.moved = true;
     if (drag.moved) scrollBy(dy / 40); kick();   // 40 px of crown drag = one widget
@@ -28441,7 +28441,7 @@ demos['smart-stack'] = function (st0, fx) {
   scr.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') { if (raised && Math.round(s.t) >= MAXS) return; user(); turn(1); e.preventDefault(); }   // at the last widget the key goes back to the page
     else if (e.key === 'ArrowUp') { if (!raised) return; user(); turn(-1); e.preventDefault(); }
-    else if (e.key === 'Escape') { user(); setRaised(false); }
+    else if (e.key === 'Escape') { if (!raised) return; user(); e.preventDefault(); setRaised(false); }   // handled: the inspector stays open
   });
   // ---------- auto demo ----------
   var SEQ = [[1.6, 1], [1.5, 1], [1.1, 1], [1.1, 1], [1.4, 'down'], [0.9, 'press']];
@@ -28471,7 +28471,7 @@ CODE['smart-stack'] = [
 ].join('\n');
 /* ---------- Watch honeycomb app grid (Apple native, watchOS 10 and 11) ---------- */
 demos['watch-honeycomb-app-grid'] = function (st0, fx) {
-  st0.innerHTML = '<div class="whc"><div class="st"><div class="hc-band hc-bt"></div><div class="hc-band hc-bb"></div><div class="hc-watch"><div class="hc-case"><div class="hc-scr" role="application" aria-label="Apple Watch app grid. Press the crown to open or close it. Drag, or turn the crown, to scroll. Tap an app to open it. Arrow keys scroll, Enter opens the centre app."><svg class="hc-face" viewBox="0 0 100 120" aria-hidden="true"></svg><div class="hc-field"></div><div class="hc-app" aria-hidden="true"><div class="hc-ah"><span class="hc-at"></span><span class="hc-tm">10:09</span></div><i></i><i></i><i></i><i></i></div><div class="hc-dot"></div></div></div><button class="hc-crown" type="button" aria-label="Digital Crown. Click to press, drag up or down to turn."></button></div><p class="hc-hint">Press the crown, drag or turn it, tap an app</p></div></div>';
+  st0.innerHTML = '<div class="whc"><div class="st"><div class="hcg-band hcg-bt"></div><div class="hcg-band hcg-bb"></div><div class="hcg-watch"><div class="hcg-case"><div class="hcg-scr" role="application" aria-label="Apple Watch app grid. Press the crown to open or close it. Drag, or turn the crown, to scroll. Tap an app to open it. Arrow keys scroll, Enter opens the centre app."><svg class="hcg-face" viewBox="0 0 100 120" aria-hidden="true"></svg><div class="hcg-field"></div><div class="hcg-app" aria-hidden="true"><div class="hcg-ah"><span class="hcg-at"></span><span class="hcg-tm">10:09</span></div><i></i><i></i><i></i><i></i></div><div class="hcg-dot"></div></div></div><button class="hcg-crown" type="button" aria-label="Digital Crown. Click to press, drag up or down to turn."></button></div><p class="hcg-hint">Press the crown, drag or turn it, tap an app</p></div></div>';
   var root = st0.firstChild;
   var tms = [];   // every timeout this demo starts, so destroy can clear them all
   function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
@@ -28483,8 +28483,8 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
   }
   fit(); if (window.ResizeObserver) { var ro0 = new ResizeObserver(fit); ro0.observe(root); fx.offs.push(function () { ro0.disconnect(); }); }
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scr = root.querySelector('.hc-scr'), field = root.querySelector('.hc-field'), face = root.querySelector('.hc-face'), crown = root.querySelector('.hc-crown');
-  var appEl = root.querySelector('.hc-app'), dot = root.querySelector('.hc-dot');
+  var scr = root.querySelector('.hcg-scr'), field = root.querySelector('.hcg-field'), face = root.querySelector('.hcg-face'), crown = root.querySelector('.hcg-crown');
+  var appEl = root.querySelector('.hcg-app'), dot = root.querySelector('.hcg-dot');
   scr.tabIndex = 0;
   var SVGNS = 'http://www.w3.org/2000/svg';
   // ---------- watch face: plain analogue face (only seen as it dims to black before the grid) ----------
@@ -28550,7 +28550,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     var n = r % 2 ? 4 : 3;
     for (var i = 0; i < n; i++) {
       var A = APPS[ai++], el = document.createElement('div');
-      el.className = 'hc-i'; el.setAttribute('aria-hidden', 'true');
+      el.className = 'hcg-i'; el.setAttribute('aria-hidden', 'true');
       el.innerHTML = '<svg viewBox="0 0 40 40" xmlns="' + SVGNS + '"><rect width="40" height="40" fill="' + A[1] + '"/>' + A[2] + '</svg>';
       field.appendChild(el);
       icons.push({ el: el, name: A[0], bg: A[1], ux: i - (n - 1) / 2, uy: r * Rh, row: r, px: 0, py: 0, pr: 0 });
@@ -28664,7 +28664,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     if (mode !== 'grid' || !ic) return;
     launched = ic; anc.x = ic.rx; anc.y = ic.ry;
     var acc_ = ic.bg === '#fff' || ic.bg === '#f2f2f7' || ic.bg === '#000' || ic.bg === '#1c1c1e' ? '#ff9f0a' : ic.bg;
-    appEl.style.setProperty('--a', acc_); appEl.querySelector('.hc-at').textContent = ic.name;
+    appEl.style.setProperty('--a', acc_); appEl.querySelector('.hcg-at').textContent = ic.name;
     sy.t = nearestSnap(Math.max(YMIN, Math.min(YMAX, sy.x))); sy.snap(); sx.t = 0; sx.snap(); ent.snap();
     setMode('launch'); kick();
   }
@@ -28694,8 +28694,8 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     drag = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), moved: false, rawY: sy.x, rawX: sx.x, touch: e.pointerType === 'touch' };
     sy.t = sy.x; sy.v = 0; sx.t = sx.x; sx.v = 0;   // a touch on a moving grid stops it where it is
     samples = [{ t: performance.now(), y: e.clientY }];
-    try { scr.setPointerCapture(e.pointerId); } catch (er) {}
-    scr.classList.add('hc-drag'); kick();
+    if (!drag.touch || fx.engaged()) try { scr.setPointerCapture(e.pointerId); } catch (er) {}   // an unengaged finger stays the page's: no capture
+    scr.classList.add('hcg-drag'); kick();
   });
   scr.addEventListener('pointermove', function (e) {
     if (!drag) return;
@@ -28708,7 +28708,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     kick();
   });
   function endDrag(e) {
-    if (!drag) return; var d = drag; drag = null; scr.classList.remove('hc-drag');
+    if (!drag) return; var d = drag; drag = null; scr.classList.remove('hcg-drag');
     if (e && e.type === 'pointerup' && !d.moved && performance.now() - d.t0 < 600) {
       if (d.touch && !fx.engaged()) { glide(0); return; }   // a clean tap arms touch
       var ic = iconAt(e.clientX, e.clientY); glide(0); if (ic) launch(ic); return;
@@ -28722,17 +28722,17 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
   // crown: press opens and closes; turning it scrolls the grid (watchOS 10 and 11: "turn the Digital Crown to see more apps") [doc]
   var cd = null, rot = 0, cT = 0;
   function crownTurn(du) { if (mode !== 'grid') return; sy.set(2 * Math.PI / WG, 1); sy.t = bandY(sy.t + du); kick(); clearTimeout(cT); cT = setTimeout(function () { glide(0); }, 160); }
-  crown.addEventListener('pointerdown', function (e) { user(e.pointerType === 'touch'); cd = { y: e.clientY, moved: 0 }; try { crown.setPointerCapture(e.pointerId); } catch (er) {} crown.classList.add('hc-press'); });
+  crown.addEventListener('pointerdown', function (e) { user(e.pointerType === 'touch'); cd = { y: e.clientY, moved: 0 }; if (e.pointerType !== 'touch' || fx.engaged()) try { crown.setPointerCapture(e.pointerId); } catch (er) {} crown.classList.add('hcg-press'); });
   crown.addEventListener('pointermove', function (e) {
     if (!cd) return; var dy = cd.y - e.clientY; cd.y = e.clientY; cd.moved += Math.abs(dy); rot -= dy; crown.style.setProperty('--rot', rot + 'px');
     if (cd.moved > 4) crownTurn(dy * 0.04);
   });
-  function crownUp() { if (!cd) return; crown.classList.remove('hc-press'); if (cd.moved <= 4) pressCrown(); cd = null; }
-  crown.addEventListener('pointerup', crownUp); crown.addEventListener('pointercancel', function () { cd = null; crown.classList.remove('hc-press'); });
+  function crownUp() { if (!cd) return; crown.classList.remove('hcg-press'); if (cd.moved <= 4) pressCrown(); cd = null; }
+  crown.addEventListener('pointerup', crownUp); crown.addEventListener('pointercancel', function () { cd = null; crown.classList.remove('hcg-press'); });
   crown.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { user(false); e.preventDefault(); pressCrown(); } });
   // the wheel turns the crown only once the tile is engaged (hover a moment, or click); off the grid, or at the first or
   // last rest state, it goes back to the page
-  fx.wheel(root.querySelector('.hc-watch'), function (e) {
+  fx.wheel(root.querySelector('.hcg-watch'), function (e) {
     var dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1);
     if (mode !== 'grid' || !dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if ((dy < 0 && sy.t <= YMIN + 1e-3) || (dy > 0 && sy.t >= YMAX - 1e-3)) return;
@@ -28740,7 +28740,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
   });
   scr.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { user(false); e.preventDefault(); if (mode === 'grid') launch(centreIcon()); else pressCrown(); return; }
-    if (e.key === 'Escape') { user(false); if (mode !== 'face') pressCrown(); return; }
+    if (e.key === 'Escape') { if (mode === 'face') return; user(false); e.preventDefault(); pressCrown(); return; }   // handled: the inspector stays open
     var m = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!m || mode !== 'grid') return;
     var t = nearestSnap(sy.t), q = SNAPS.indexOf(t) + m; if (q < 0 || q > SNAPS.length - 1) return;   // at either end the key goes back to the page
     user(false); e.preventDefault(); glide(WG * (SNAPS[q] - sy.x));
