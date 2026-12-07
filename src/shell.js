@@ -918,8 +918,9 @@ insp.addEventListener('keydown', function (ev) {
 try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); localStorage.removeItem('fx-side'); } catch (err) {}   // fx-side: the old expanded or collapsed choice; the rail is the only desktop layout now
 /* links from before the regroup (2026-12): the nine old category ids (#cursor, or the anchor #cat-cursor) go to the group
    most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
-   moved to. Effect links (#all/tilt-card) never changed. */
+   moved to. Effect links (#all/tilt-card) keep working; an effect that was renamed keeps its old id in OLD_ID. */
 var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
+var OLD_ID = { 'index-scrubber-bubble': 'section-index-scrubber' };   // old effect id: new id (renamed with the Apple native group, 2026-12)
 var OLD_SUB = {
   'sub-essentials-navigation': ['nav', 'Steps and paths'],
   'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
@@ -956,6 +957,7 @@ var OLD_SUB = {
 };
 function route(start) {
   var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+  if (h0[1] && OLD_ID[h0[1]]) { h0[1] = OLD_ID[h0[1]]; history.replaceState(null, '', '#' + h0.join('/')); }
   if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
   S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
   if (!start && S.cur && h0[1] !== S.cur) closeInsp(true);   // the page behind an open dialog is locked, so close it before a jump

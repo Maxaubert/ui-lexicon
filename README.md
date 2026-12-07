@@ -9,17 +9,17 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-227 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
+228 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
 | `1` | Buttons and actions | 26 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
-| `2` | Inputs and forms | 23 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `3` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `2` | Inputs and forms | 19 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `3` | Lists and collections | 29 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
 | `4` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
-| `5` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
+| `5` | Navigation | 10 | Bars and docks · Tabs and view switches · Steps and paths |
 | `6` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `7` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
 | `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
@@ -27,12 +27,15 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
-| the second key right of `P` | Apple native | 0 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
+| the second key right of `P` | Apple native | 7 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions: controls, Liquid Glass, sheets and navigation, gestures, system
 surfaces, SF Symbols effects, and the Mac, iPad and Watch. It is being filled in; a group or subsection with no
-effects yet stays hidden on the page, and an empty group is dimmed in the sidebar.
+effects yet stays hidden on the page, and an empty group is dimmed in the sidebar. So far it has the iOS controls
+(segmented control, wheel picker, key magnifier bubble, section index scrubber, detent tick slider and stretchy pill
+slider, moved here from Navigation, Inputs and forms, and Lists and collections, and redone to match iOS) and the
+interactive glass button. Section index scrubber was called Index scrubber bubble; old links to it still work.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
