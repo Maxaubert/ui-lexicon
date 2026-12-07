@@ -108,11 +108,8 @@ var E = [
   ['buttons', 'Symbol wiggle', 'icon wobble, attention nudge', 'An icon rocks side to side with a shrinking angle, once, to draw the eye without a loud alert. An arrow nudges along its direction instead.', 'new'],
   ['buttons', 'Boop', 'boop transition, springy nudge, hover nudge', 'On hover an icon gets a short springy rotate or scale nudge that snaps back by itself, even while the pointer stays on it.', 'new'],
   ['buttons', 'Variable color fill', 'sequential layer highlight, signal bars', 'The layers of one icon, like Wi-Fi arcs or speaker waves, light up one after another to show searching or a level.', 'new'],
-  ['lists', 'Jiggle mode', 'iOS edit-mode wiggle, home screen wobble', 'Icons in an edit state rock a degree or two, each out of phase, to show they can be moved or deleted. A small delete badge pops in on each corner, and you drag an icon to a new place.', 'new'],
-  ['lists', 'Pull-to-refresh spoke spinner', 'iOS refresh control, elastic pull', 'Pulling a list down reveals a 12-spoke spinner one spoke at a time. Past the threshold it spins, then shrinks away when loading ends and the new mail slides in.', 'new'],
   ['nav', 'Dock launch bounce', 'app launch hop', 'An app icon hops off the Dock at a steady height while the app loads, then lands and stays down once the app is open.', 'new'],
   ['inputs', 'Passcode dot fill', 'PIN entry dots, lock screen passcode', 'Each digit you tap fills one dot with a small pop. A wrong code shakes the row and clears the dots, as on the iPhone lock screen.', 'new'],
-  ['menus', 'Tapback reaction picker', 'emoji reaction bar, long-press reactions', 'Holding a message pops a row of reactions that spring in one by one. The one under the finger grows, and the pick lands on the message as a badge.', 'new'],
   ['cards', 'Cursor glow border', 'spotlight card, spotlight border', 'A soft light follows the cursor over a card, and the border lights up only near the pointer.', 'keep'],
   ['buttons', 'Magnetic button', 'magnetic pull, cursor attraction', 'An element drifts toward the cursor when it gets close, then springs back when you leave.', 'keep'],
   ['buttons', 'Evasive dodge button', 'catch-me button, cursor-fleeing button, runaway button', 'A button runs away as the pointer comes near, shows taunts like Catch me, and springs back home when the pointer leaves. After enough tries it gives up and can be clicked.', 'new'],
@@ -138,7 +135,6 @@ var E = [
   ['text', 'Kinetic typography on scroll', 'scroll-driven type, scroll-choreographed text', 'Large type moves, scales or rotates in step with scroll for the whole page, not just once.', 'new'],
   ['media', 'Thread unravel', 'image strips, ribbon peel, loom effect', 'An image is cut into many horizontal bands that each slide out at their own speed and flutter, like threads pulled loose.', 'new'],
   ['page', 'Section hijack', 'observer paging, fullpage scroll, wheel and swipe snap', 'One wheel tick, swipe or arrow key moves exactly one full panel with a timed wipe. Extra input is ignored until the move ends.', 'new'],
-  ['lists', 'Rubber-band overscroll', 'elastic overscroll, iOS bounce, bounce scroll', 'Dragging past the end of a list stretches it with growing resistance, then it springs back.', 'new'],
   ['page', 'Scroll progress bar', 'reading progress indicator, page progress line', 'A thin bar at the top grows as you scroll down the page or container.', 'new'],
   ['text', 'Text scramble', 'decode effect, encrypted text, hyper text', 'Text starts as random characters and resolves letter by letter into the real words.', 'keep'],
   ['text', 'Split text animation', 'scroll float, letter stagger, kinetic reveal', 'Words or letters animate in one by one, in an order like start, centre-out or edges-in.', 'keep'],
@@ -267,7 +263,14 @@ var E = [
   ['apple', 'Interruptible push and edge-swipe back', 'navigation slide, interactivePopGestureRecognizer, interactiveContentPopGestureRecognizer', 'Pushing a screen slides it in from the right. A swipe from the left edge, or since iOS 26 anywhere on the content, drags the screen back under the finger, and it can be grabbed, reversed or tapped through mid-flight.', 'new'],
   ['apple', 'App open and close zoom', 'icon to app launch animation', 'Tapping a home-screen icon makes a rounded rectangle grow out of that exact icon, the icon crossfading into the app\'s first screen, until it fills the display. The swipe-up close reverses it, and either direction can be interrupted.', 'new'],
   ['apple', 'Long-press lift', 'context lift, press-and-hold lift, UIContextMenuInteraction preview', 'Hold a photo and it sinks a little, then grows back while a soft shadow comes in. At about 0.6 s the page dims and blurs, the photo pops to about 1.15x and the menu opens beside it. Let go early and it springs back.', 'new'],
-  ['apple', 'Lock screen button press hint', 'flashlight and camera buttons, touch-down highlight and cancel', 'Touch and hold the lock screen flashlight or camera button: nothing shows for a moment, then it grows to about 1.65x, holds and turns on. A light tap only bounces. Also shows the iOS tap model: highlight on touch-down, fire on lift inside, cancel by dragging out, highlight again on re-enter.', 'new']
+  ['apple', 'Lock screen button press hint', 'flashlight and camera buttons, touch-down highlight and cancel', 'Touch and hold the lock screen flashlight or camera button: nothing shows for a moment, then it grows to about 1.65x, holds and turns on. A light tap only bounces. Also shows the iOS tap model: highlight on touch-down, fire on lift inside, cancel by dragging out, highlight again on re-enter.', 'new'],
+  ['apple', 'Jiggle mode', 'home screen edit mode, iOS wiggle, icon wobble', 'Hold an app and its menu opens; Edit Home Screen starts the wiggle. Each icon rocks about a degree and bobs up to 2 pt on its own random clock, a minus appears on each, and you drag icons to new places. Done ends it.', 'new'],
+  ['apple', 'Rubber-band overscroll', 'elastic overscroll, iOS bounce, UIScrollView bounces', 'Dragging a list past its end stretches it less and less the further you pull. Let go still and it eases back fast; flick it and it coasts, then bounces off the end.', 'new'],
+  ['apple', 'Pull-to-refresh spoke spinner', 'UIRefreshControl, iOS refresh control, elastic pull', 'At the top of a list, pulling down reveals a 12-spoke spinner one spoke at a time. Past the line it starts turning while the finger is still down. Let go and the list rests under it while it loads, then it shrinks away and the new mail slides in.', 'new'],
+  ['apple', 'Interruptible spring hand-off', 'continuous velocity, retargeting spring, default spring', 'A knob you can tap, drag and throw. It always carries its current velocity into the next spring, so tapping again mid-move redirects it smoothly with no jerk.', 'new'],
+  ['apple', 'Momentum-projected corner throw', 'FaceTime PiP snap, velocity projection', 'Flick a small floating tile and it lands in the corner your flick was heading for, not the corner nearest to where you let go. Differs from Inertia flick by the projection-to-endpoint decision.', 'new'],
+  ['apple', 'Pause-to-reveal app switcher', 'home swipe-up, acceleration-based pause detection', 'Slide up from the bottom edge and pause about half-way: the app-switcher cards appear at once. Keep going and you go home; slide sideways and you switch apps. All one redirectable gesture.', 'new'],
+  ['apple', 'Tapback reaction picker', 'Messages Tapback bar, emoji reaction bar, long-press reactions', 'Touch and hold, or double-tap, a message: the chat dims and blurs and a frosted bar of reactions grows in above it, with the message menu below. The bar stays when you lift. Tap a reaction to add it; tap your badge to change or remove it.', 'new']
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -413,11 +416,8 @@ var META = {
   'symbol-wiggle': { c: 2, r: 2, bg: 'ink', hint: 'tap an icon: Mail rocks and counts up, the arrow nudges forward, the phone rocks', act: 'Click' },
   'boop': { c: 2, r: 2, bg: 'ink', hint: 'hover an icon and keep the pointer on it: it nudges, then settles back by itself (on a phone, tap it)', act: 'Hover' },
   'variable-color-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap Wi-Fi to connect or search again, switch Iterative and Cumulative, drag the volume', act: 'Click or drag', hc: 'bl' },
-  'jiggle-mode': { c: 2, r: 2, bg: 'ink', hint: 'hold an icon until they all wiggle, then drag it to a new place; tap a minus to remove one, Done to stop. It plays by itself when idle', act: 'Hold', hc: 'tc' },
-  'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list down, the spokes appear one by one; let go past the line and it refreshes', act: 'Drag', hc: 'br' },
   'dock-launch-bounce': { c: 2, r: 2, bg: 'ink', hint: 'click an app: it hops while it loads, then its window opens; click it again to quit (Terminal is the slow one)', act: 'Click' },
   'passcode-dot-fill': { c: 2, r: 2, bg: 'ink', hint: 'tap the keypad or type digits: each one fills a dot; 2580 unlocks, any other code shakes the row and clears it', act: 'Click or type' },
-  'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the gray message, slide to a reaction and let go; pick the same one again to remove it. Enter opens it too', act: 'Hold' },
   'odometer-number': { c: 2, r: 2, bg: 'ink', hint: 'press plus, minus or shuffle', act: 'Click' },
   'text-shimmer': { c: 2, r: 2, bg: 'ink', hint: 'click a line to finish it', act: 'Click' },
   'scroll-progress-bar': { c: 2, r: 2, bg: 'ink', hint: 'auto scrolls the article: the bar under the header fills with it', act: 'Watch', hc: 'br' },
@@ -452,7 +452,6 @@ var META = {
   'neon-text-glow': { c: 2, r: 2, bg: 'ink', hint: 'click the sign to switch the tube off and on: it stutters as it lights', act: 'Click' },
   'crt-scanlines': { c: 2, r: 2, bg: 'ink', hint: 'the screen types by itself; click it to change the phosphor colour', act: 'Click', hc: 'bl' },
   'dynamic-island-morph': { c: 2, r: 2, bg: 'ink', hint: 'plays by itself: the pill grows for music and a timer; click it to expand or collapse', act: 'Click' },
-  'rubber-band-overscroll': { c: 2, r: 2, bg: 'ink', hint: 'a ghost finger plays it: drag the list past either end and let go, it stretches and springs back', act: 'Drag', hc: 'bl' },
   'swipeable-card-stack': { c: 2, r: 2, bg: 'ink', hint: 'drag the top card left or right and let go, or use the buttons; it plays by itself when idle', act: 'Drag' },
   'retro-grid': { c: 3, r: 2, bg: 'ink', hint: 'the floor runs by itself; move the pointer sideways to steer toward the sun', act: 'Move' },
   'cloud-shader': { c: 3, r: 2, bg: 'ink', hint: 'the clouds drift by themselves; pick day, dusk or night, and tap Wind for a faster or slower sky', act: 'Click' },
@@ -521,7 +520,14 @@ var META = {
   'interruptible-push-and-edge-swipe-back': { c: 3, r: 2, bg: 'ink', hint: 'tap a row to push the next screen; swipe right from the left edge, or on the content, to go back, even while it is still sliding', act: 'Click or swipe', hc: 'bl' },
   'app-open-and-close-zoom': { c: 3, r: 2, bg: 'ink', hint: 'tap an app icon: the app grows out of it; swipe up from the bottom edge of the app to close it back into the icon', act: 'Click or swipe', hc: 'bl' },
   'long-press-lift': { c: 2, r: 2, bg: 'ink', hint: 'press and hold a photo: it sinks, grows back with a shadow, then the page dims and the menu opens; let go early and it springs back. Right-click or Enter opens it at once', act: 'Hold', hc: 'bl' },
-  'lock-screen-button-press-hint': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the flashlight or camera button: nothing shows at first, then it grows to 1.65x and turns on; a quick tap only bounces, and sliding off cancels', act: 'Hold', hc: 'bl' }
+  'lock-screen-button-press-hint': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the flashlight or camera button: nothing shows at first, then it grows to 1.65x and turns on; a quick tap only bounces, and sliding off cancels', act: 'Hold', hc: 'bl' },
+  'jiggle-mode': { c: 2, r: 2, bg: 'ink', hint: 'hold an app for its menu and choose Edit Home Screen, or hold empty space: the icons wiggle; drag one to move it, tap a minus to remove it, Done to stop. E edits, D is Done', act: 'Hold', hc: 'bl' },
+  'rubber-band-overscroll': { c: 2, r: 2, bg: 'ink', hint: 'drag the list past either end: it stretches less and less and springs back; let go still and it eases back, flick it and it coasts into the end. Arrow keys fling it', act: 'Drag', hc: 'bl' },
+  'pull-to-refresh-spoke-spinner': { c: 2, r: 2, bg: 'ink', hint: 'pull the list down at its top: the spokes appear one by one, and past the line the spinner turns; let go and it loads. R refreshes with no pull', act: 'Drag', hc: 'bl' },
+  'interruptible-spring-hand-off': { c: 2, r: 2, bg: 'ink', hint: 'tap a track to send the knobs there, tap again while they move, or drag and throw: the velocity trace stays smooth at every hand-off. Arrow keys move them', act: 'Click or drag', hc: 'tl' },
+  'momentum-projected-corner-throw': { c: 2, r: 2, bg: 'ink', hint: 'flick the small video tile: it lands in the corner the flick was heading for, not the one nearest where you let go. Arrow keys move it', act: 'Drag', hc: 'tl' },
+  'pause-to-reveal-app-switcher': { c: 2, r: 2, bg: 'ink', hint: 'drag up from the bar at the bottom of the phone: pause half-way and the app cards appear, keep going for home, or slide sideways to switch apps. S, H and the left arrow do it too', act: 'Drag', hc: 'bl' },
+  'tapback-reaction-picker': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold, or double-tap, the gray message: the bar opens and stays when you lift; tap a reaction. Tap your badge to change or remove it. Enter opens it too', act: 'Hold', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -606,8 +612,6 @@ var SUB = {
   'empty-state': 'Lists and trees',
   /* Lists and collections: Swipe and pull */
   'swipe-actions': 'Swipe and pull',
-  'rubber-band-overscroll': 'Swipe and pull',
-  'pull-to-refresh-spoke-spinner': 'Swipe and pull',
   'pull-down-header-morph': 'Swipe and pull',
   'overscroll-back-pull': 'Swipe and pull',
   'pinch-density-zoom': 'Swipe and pull',
@@ -616,7 +620,6 @@ var SUB = {
   'drag-preview': 'Drag, drop and reorder',
   'drag-indicator': 'Drag, drop and reorder',
   'drag-autoscroll': 'Drag, drop and reorder',
-  'jiggle-mode': 'Drag, drop and reorder',
   'drop-zone': 'Drag, drop and reorder',
   /* Lists and collections: Grids and panes */
   'bento-grid': 'Grids and panes',
@@ -683,7 +686,6 @@ var SUB = {
   'command-palette': 'Site menus and launchers',
   'keyboard-key-hint': 'Site menus and launchers',
   /* Menus and overlays: Press-and-hold menus */
-  'tapback-reaction-picker': 'Press-and-hold menus',
   'radial-menu': 'Press-and-hold menus',
   /* Menus and overlays: Dialogs and banners */
   'backdrop': 'Dialogs and banners',
@@ -825,7 +827,14 @@ var SUB = {
   'interruptible-push-and-edge-swipe-back': 'Sheets and navigation',
   'app-open-and-close-zoom': 'Sheets and navigation',
   'long-press-lift': 'Gestures and scrolling',
-  'lock-screen-button-press-hint': 'Gestures and scrolling'
+  'lock-screen-button-press-hint': 'Gestures and scrolling',
+  'jiggle-mode': 'Gestures and scrolling',
+  'rubber-band-overscroll': 'Gestures and scrolling',
+  'pull-to-refresh-spoke-spinner': 'Gestures and scrolling',
+  'interruptible-spring-hand-off': 'Gestures and scrolling',
+  'momentum-projected-corner-throw': 'Gestures and scrolling',
+  'pause-to-reveal-app-switcher': 'Gestures and scrolling',
+  'tapback-reaction-picker': 'System surfaces'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -10657,191 +10666,6 @@ CODE['dynamic-island-morph'] = [
 ].join('\n');
 
 
-demos['rubber-band-overscroll'] = function (st, x) {
-  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Bjarne', '#ffd23a'], ['Hedy', '#ff7a3d'], ['Tim', '#c8ff2e'], ['Edsger', '#9a7bff'], ['Frances', '#ff4fa3'], ['Guido', '#4dffb0'], ['Joan', '#3de0ff']];
-  st.innerHTML = '<div class="rbo"><div class="rbo-ph"><div class="rbo-bar"><b>Inbox</b><span class="rbo-meter" aria-hidden="true"><i></i></span></div>' +
-    '<div class="rbo-vp"><div class="rbo-list">' + PEOPLE.map(function (p, i) {
-      return '<div class="rbo-row"><span class="rbo-av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="rbo-tx"><b>' + p[0] + '</b><span style="width:' + (50 + (i * 37) % 45) + '%"></span></span><span class="rbo-tm">' + (9 + i) % 24 + ':0' + (i % 6) + '</span></div>';
-    }).join('') + '</div><span class="rbo-fin" aria-hidden="true"></span></div></div></div>';
-  var vp = $('.rbo-vp', st), list = $('.rbo-list', st), finger = $('.rbo-fin', st), meter = $('.rbo-meter i', st);
-  x.dragArea(vp);   // touch-action:none: a finger drags the list only after a tap, before that a swipe scrolls the page
-  var C = .55;   // Apple's rubber-band constant
-  var s = 0, v = 0, drag = null, raf = 0, last = 0, vis = true, idleUntil = 0, H = 1, max = 0;   // s: the shown offset, may sit outside 0..max
-  function measure() { H = vp.clientHeight || 1; max = Math.max(0, list.offsetHeight - H); }
-  function band(d) { return (1 - 1 / (d * C / H + 1)) * H; }   // overscroll d shown as a damped distance
-  function unband(y) { y = Math.min(y, H * .98); return (H / C) * (y / (H - y)); }
-  function rawFromShown(y) { return y < 0 ? -unband(-y) : y > max ? max + unband(y - max) : y; }
-  function shownFromRaw(r) { return r < 0 ? -band(-r) : r > max ? max + band(r - max) : r; }
-  function render(y) {
-    if (y == null) y = s;
-    list.style.transform = 'translate3d(0,' + (-y).toFixed(2) + 'px,0)';
-    var over = y < 0 ? -y : y > max ? y - max : 0;
-    meter.style.width = Math.min(100, over / (H * .45) * 100) + '%';
-  }
-  // after release, in fixed 120 Hz steps so it feels the same at 60 and 144 Hz:
-  // iOS-style friction inside the bounds (speed x 0.998 per ms), a damped spring outside them
-  var DT = 1 / 120, acc = 0;
-  function phys(dt) {
-    if (s < 0 || s > max) {
-      var b = s < 0 ? 0 : max, k = 170, c = 2 * Math.sqrt(k) * .95;
-      v += (-k * (s - b) - c * v) * dt; s += v * dt;
-      if (Math.abs(s - b) < .3 && Math.abs(v) < 8) { s = b; v = 0; }
-    } else {
-      v *= Math.pow(.998, dt * 1000); s += v * dt;
-      if (Math.abs(v) < 6) v = 0;
-    }
-  }
-  function frame(t) {
-    raf = 0;
-    if (!vis) return;
-    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
-    if (!drag) {
-      acc += d;
-      var s0 = s;
-      while (acc >= DT) { s0 = s; phys(DT); acc -= DT; }
-      render(s0 + (s - s0) * (acc / DT));   // drawn between the last two steps: smooth at any refresh rate
-      if (v === 0 && s >= 0 && s <= max) { last = 0; acc = 0; return; }
-    }
-    raf = requestAnimationFrame(frame);
-  }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
-  // one drag, shared by the pointer and the demo finger. The release speed is the speed of what you see, from the
-  // last 100 ms: past the edge the list moves slower than the finger, so a flick while stretched carries less, as on iOS
-  function down(y) { measure(); drag = { y0: y, r0: rawFromShown(s), smp: [{ t: performance.now(), s: s }] }; v = 0; acc = 0; }
-  function move(y) {
-    if (!drag) return;
-    var now = performance.now(), m = drag.smp;
-    s = shownFromRaw(drag.r0 + (drag.y0 - y));
-    m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 100) m.shift();
-    render();
-  }
-  function up(cancel) {
-    if (!drag) return;
-    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
-    v = cancel || performance.now() - z.t > 80 || dt < .012 ? 0 : (z.s - a.s) / dt;   // held still, or the page took the swipe: no fling
-    drag = null;
-    if (RM) { v = 0; s = clamp(s, 0, max); render(); return; }   // reduced motion: no glide and no bounce, it just lets go
-    kick();
-  }
-  x.on(vp, 'pointerdown', function (e) {
-    if (e.button > 0) return;
-    stopAuto(); idleUntil = Date.now() + 5000;
-    try { vp.setPointerCapture(e.pointerId); } catch (err) {}
-    vp.classList.add('grab');
-    down(e.clientY);
-  });
-  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
-  function release(e) { if (drag && !drag.auto) { vp.classList.remove('grab'); idleUntil = Date.now() + 5000; up(e.type === 'pointercancel'); } }
-  x.on(vp, 'pointerup', release); x.on(vp, 'pointercancel', release);
-  // the demo: a ghost finger pulls past the top, flings to the end, stretches the bottom, flings back, and again
-  var auto = null, autoT = 0;
-  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
-  function gesture(from, to, ms, lin, done) {
-    var base = vp.getBoundingClientRect().top, t0 = performance.now();
-    finger.style.top = from + 'px'; finger.classList.add('on');
-    down(base + from); drag.auto = true;
-    (function go() {
-      if (!auto) return;
-      var p = Math.min(1, (performance.now() - t0) / ms), y = from + (to - from) * (lin ? p : ease(p));
-      finger.style.top = y + 'px';
-      move(base + y);
-      if (p < 1) auto.raf = requestAnimationFrame(go);
-      else { finger.classList.remove('on'); up(); auto.t = setTimeout(done, 0); }
-    })();
-  }
-  function wait(ms, fn) { return function () { if (auto) auto.t = setTimeout(fn, ms); }; }
-  function runAuto() {
-    autoT = 0;
-    if (!vis || RM) return;
-    var left = idleUntil - Date.now();
-    if (left > 0 || drag) { autoT = setTimeout(runAuto, Math.max(300, left)); return; }
-    measure();
-    auto = {};
-    var h = H, i = 0, steps = [
-      function (n) { gesture(h * .2, h * .95, 1100, false, n); },   // pull down past the top
-      function (n) { gesture(h * .92, h * .15, 90, true, n); },     // a fast flick to the end: it overshoots and bounces
-      function (n) { gesture(h * .85, h * .1, 1100, false, n); },   // stretch past the bottom
-      function (n) { gesture(h * .08, h * .85, 90, true, n); }      // flick back to the top
-    ];
-    (function next() {
-      if (!auto) return;
-      if (i >= steps.length) { auto = null; autoT = setTimeout(runAuto, 1400); return; }
-      steps[i++](wait(1500, next));
-    })();
-  }
-  function stopAuto() {
-    if (auto) { cancelAnimationFrame(auto.raf); clearTimeout(auto.t); auto = null; }
-    if (drag && drag.auto) { drag = null; kick(); }
-    finger.classList.remove('on');
-    clearTimeout(autoT); autoT = 0;
-  }
-  x.offs.push(function () { stopAuto(); cancelAnimationFrame(raf); raf = 0; });
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(vp); x.offs.push(function () { ro.disconnect(); }); }
-  measure(); render();
-  n28Vis(st, x, function (on) {
-    vis = on;
-    if (on) { kick(); if (!autoT && !auto) autoT = setTimeout(runAuto, 700); }
-    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  });
-};
-CODE['rubber-band-overscroll'] = [
-  '<div class="view"><div class="list"><!-- rows --></div></div>',
-  '',
-  '.view { position: relative; overflow: hidden; touch-action: none; }',
-  '.list { position: absolute; left: 0; right: 0; top: 0; }',
-  '',
-  'const C = 0.55; // the rubber-band constant iOS uses',
-  'const H = view.clientHeight, max = Math.max(0, list.offsetHeight - H);',
-  '// past an edge, a pull of d px shows as less and less: never more than H',
-  'const band = d => (1 - 1 / (d * C / H + 1)) * H;',
-  'const unband = y => (H / C) * (Math.min(y, H * .98) / (H - Math.min(y, H * .98)));',
-  'const shown = r => r < 0 ? -band(-r) : r > max ? max + band(r - max) : r;',
-  'const raw = y => y < 0 ? -unband(-y) : y > max ? max + unband(y - max) : y;',
-  'const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;',
-  '',
-  'let s = 0, v = 0, drag = null, raf = 0, last = 0, acc = 0; // s: what you see, may sit past 0 or max',
-  'view.addEventListener("pointerdown", e => {',
-  '  cancelAnimationFrame(raf); v = 0;',
-  '  drag = { y0: e.clientY, r0: raw(s), smp: [{ t: performance.now(), s }] };',
-  '  view.setPointerCapture(e.pointerId);',
-  '});',
-  'view.addEventListener("pointermove", e => {',
-  '  if (!drag) return;',
-  '  const now = performance.now();',
-  '  s = shown(drag.r0 + drag.y0 - e.clientY);',
-  '  drag.smp.push({ t: now, s });',
-  '  while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift(); // keep the last 100 ms',
-  '  draw(s);',
-  '});',
-  'view.addEventListener("pointerup", () => {',
-  '  const a = drag.smp[0], z = drag.smp.at(-1), dt = (z.t - a.t) / 1000;',
-  '  // the speed of what you see: past an edge a flick carries less, as on iOS',
-  '  v = performance.now() - z.t > 80 || dt < .012 ? 0 : (z.s - a.s) / dt;',
-  '  drag = null;',
-  '  if (RM) { v = 0; s = Math.min(max, Math.max(0, s)); draw(s); return; }',
-  '  last = 0; acc = 0; raf = requestAnimationFrame(frame);',
-  '});',
-  '// fixed 120 Hz steps: iOS friction inside the list, a damped spring past either end',
-  'const DT = 1 / 120;',
-  'function frame(t) {',
-  '  acc += last ? Math.min(.05, (t - last) / 1000) : DT; last = t;',
-  '  while (acc >= DT) {',
-  '    acc -= DT;',
-  '    if (s < 0 || s > max) {',
-  '      const b = s < 0 ? 0 : max, k = 170, c = 2 * Math.sqrt(k) * .95;',
-  '      v += (-k * (s - b) - c * v) * DT; s += v * DT;',
-  '      if (Math.abs(s - b) < .3 && Math.abs(v) < 8) { s = b; v = 0; }',
-  '    } else {',
-  '      v *= Math.pow(.998, DT * 1000); s += v * DT;',
-  '      if (Math.abs(v) < 6) v = 0;',
-  '    }',
-  '  }',
-  '  draw(s);',
-  '  if (v || s < 0 || s > max) raf = requestAnimationFrame(frame);',
-  '}',
-  'function draw(y) { list.style.transform = `translateY(${-y}px)`; }'
-].join('\n');
-
 demos['swipeable-card-stack'] = function (st, x) {
   var CARDS = [
     ['Lofoten', 'Norway, 2 nights', '#1d3b6e', '#6fb3ff', '#ffd9a0', '#0e2440'],
@@ -11910,438 +11734,6 @@ function iosLater(T) { // timers a demo can clear all at once on destroy: T.set(
   };
 }
 
-/* ---------- jiggle mode: the HMS dashboard wiggle (LayoutGrid.svelte), hold to edit, drag to reorder ---------- */
-var JM_G = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
-var JM_APPS = [
-  ['Messages', 'linear-gradient(#67f57d,#0bbd2a)', '<path d="M15 6.5c-5.2 0-9.3 3.4-9.3 7.6 0 2.4 1.3 4.5 3.4 5.9-.2 1.6-1 3-2.2 4 2.3 0 4.2-.9 5.6-2.1.8.2 1.6.3 2.5.3 5.2 0 9.3-3.4 9.3-7.6S20.2 6.5 15 6.5z" fill="#fff"/>'],
-  ['Weather', 'linear-gradient(#4aa8ff,#1d5fe0)', '<circle cx="12" cy="12" r="4.4" fill="#ffd23a"/><path d="M11 23.5h10.5a4 4 0 0 0 .3-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 11 23.5z" fill="#fff"/>'],
-  ['Music', 'linear-gradient(#ff6b85,#fa2d48)', '<path d="M12 21V8.5l10-2.3V19" ' + JM_G + '/><circle cx="9.6" cy="21" r="2.6" fill="#fff"/><circle cx="19.6" cy="19" r="2.6" fill="#fff"/>'],
-  ['Notes', 'linear-gradient(#fff 0 26%,#ffd60a 26% 30%,#fffbe8 30%)', '<path d="M8 15h14M8 19.5h14M8 24h9" stroke="#c9c2a6" stroke-width="1.6" stroke-linecap="round"/>'],
-  ['Camera', 'linear-gradient(#e4e4e8,#9c9ca3)', '<rect x="5" y="9" width="20" height="14" rx="3" fill="#3a3a3f"/><circle cx="15" cy="16" r="4.2" fill="#9c9ca3" stroke="#1c1c1e" stroke-width="1.6"/><rect x="11" y="6.5" width="8" height="3.5" rx="1" fill="#3a3a3f"/>'],
-  ['Maps', 'linear-gradient(135deg,#9ce59a 0 45%,#f2f0e8 45% 55%,#7ec7ff 55%)', '<path d="M15 6c-3.6 0-6 2.6-6 5.8 0 4.3 6 11.2 6 11.2s6-6.9 6-11.2C21 8.6 18.6 6 15 6z" fill="#ff3b30"/><circle cx="15" cy="12" r="2.2" fill="#fff"/>'],
-  ['Photos', '#fff', '<g transform="translate(15 15)"><ellipse rx="3.2" ry="6" cy="-5" fill="#ffb800" opacity=".9"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff7a00" opacity=".85" transform="rotate(45)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff3b6b" opacity=".85" transform="rotate(90)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#c44dff" opacity=".85" transform="rotate(135)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#4f6bff" opacity=".85" transform="rotate(180)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#22b8ff" opacity=".85" transform="rotate(225)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#2dd36f" opacity=".85" transform="rotate(270)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#b8e000" opacity=".85" transform="rotate(315)"/></g>'],
-  ['Settings', 'linear-gradient(#a8a8ae,#6c6c72)', '<circle cx="15" cy="15" r="7.2" ' + JM_G.replace('#fff', '#2c2c2e').replace('2.2', '3.4') + ' stroke-dasharray="2.4 2.2"/><circle cx="15" cy="15" r="5.2" fill="#d8d8dc"/><circle cx="15" cy="15" r="2" fill="#6c6c72"/>']
-];
-/* Same hash as jiggle() in LayoutGrid.svelte: each icon's own start in the wiggle, 0 to 0.99 s in. */
-function jmPhase(id) {
-  var h = 2166136261;
-  for (var i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
-  h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;
-  return (-(h % 100) / 100).toFixed(2) + 's';
-}
-demos['jiggle-mode'] = function (st, x) {
-  st.innerHTML = '<div class="jm"><div class="jm-bar"><span class="jm-plus" aria-hidden="true">+</span><button type="button" class="jm-btn">Edit</button></div>' +
-    '<div class="jm-grid" role="list" aria-label="Home screen"></div><p class="jm-hint">Hold an icon, then drag to rearrange.</p></div>';
-  var root = st.firstChild, grid = $('.jm-grid', root), btn = $('.jm-btn', root), hint = $('.jm-hint', root), T = iosLater();
-  var HINT_IDLE = 'Hold an icon, then drag to rearrange.', HINT_EDIT = 'Drag to rearrange. Tap a minus to remove.';
-  var HOLD_MS = 450, PRESS_MS = 150, SLOP = 8, PICK = 3, DWELL = 180;
-  /* Apple-style spring: response 0.35 s, damping ratio 0.8 (unit mass) */
-  var RESP = 0.35, DAMP = 0.8, K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * DAMP / RESP;
-  var now = function () { return performance.now(); };
-  var apps = JM_APPS.map(function (d, i) {
-    var a = document.createElement('div');
-    a.className = 'jm-app'; a.setAttribute('role', 'listitem'); a.setAttribute('aria-label', d[0]);
-    a.style.setProperty('--jiggle-at', jmPhase(d[0]));
-    a.style.setProperty('--jm-badge', (i * 0.018).toFixed(3) + 's');
-    a.innerHTML = '<div class="jm-wig"><div class="jm-icw"><button type="button" class="jm-del" tabindex="-1" aria-label="Remove ' + d[0] + '"></button>' +
-      '<span class="jm-ic" style="background:' + d[1] + '"><svg viewBox="0 0 30 30" aria-hidden="true">' + d[2] + '</svg></span></div><span class="jm-name">' + d[0] + '</span></div>';
-    grid.appendChild(a);
-    return { el: a, icw: $('.jm-icw', a), nm: $('.jm-name', a), name: d[0], x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, gone: false, rmT: 0 };
-  });
-  var order = apps.slice();  // reading order, removed apps keep their place in it
-  function shown() { return order.filter(function (a) { return !a.gone; }); }
-
-  /* ---------- layout: 4 x 2 slots that fill the tile ---------- */
-  var L = { cell: 80, icon: 56, pitch: 90, top: 0, w: 320, h: 180 };
-  function layout() {
-    var W = grid.clientWidth, H = grid.clientHeight;
-    if (!W || !H) return;
-    var cell = W / 4, lab = 20;  // 5 px gap + 15 px label
-    var icon = Math.round(Math.max(40, Math.min(62, cell * 0.7, (H - 2 * lab - 12) / 2)));
-    var row = icon + lab, gap = Math.max(8, Math.min(26, H - 2 * row - 10));
-    L = { cell: cell, icon: icon, pitch: row + gap, top: Math.max(0, (H - 2 * row - gap) / 2) - 2, w: W, h: H };
-    root.style.setProperty('--jm-cell', cell + 'px');
-    root.style.setProperty('--jm-icon', icon + 'px');
-    retarget(true);
-  }
-  function slot(i) { return [(i % 4) * L.cell, L.top + Math.floor(i / 4) * L.pitch]; }
-  function place(a) { a.el.style.transform = 'translate3d(' + a.x.toFixed(2) + 'px,' + a.y.toFixed(2) + 'px,0)'; }
-  function snapTo(a) { a.x = a.tx; a.y = a.ty; a.vx = a.vy = 0; place(a); a.settle = false; a.el.classList.remove('jm-settling'); }
-  function retarget(snap) {
-    shown().forEach(function (a, i) {
-      var p = slot(i); a.tx = p[0]; a.ty = p[1];
-      if ((snap || RM) && !(drag && drag.a === a)) snapTo(a);
-    });
-    kick();
-  }
-
-  /* ---------- springs: frame-rate independent (fixed 1/240 s substeps), interruptible, keep velocity ---------- */
-  var raf = 0, last = 0, inView = true;
-  function kick() { if (!raf && inView) { last = 0; raf = requestAnimationFrame(tick); } }
-  function step(a, dt) {
-    var n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
-    for (var i = 0; i < n; i++) {
-      a.vx += (-K * (a.x - a.tx) - C * a.vx) * h; a.x += a.vx * h;
-      a.vy += (-K * (a.y - a.ty) - C * a.vy) * h; a.y += a.vy * h;
-    }
-    if (Math.abs(a.x - a.tx) < 0.05 && Math.abs(a.y - a.ty) < 0.05 && Math.abs(a.vx) < 3 && Math.abs(a.vy) < 3) { snapTo(a); return false; }
-    place(a);
-    return true;
-  }
-  function tick(t) {
-    raf = 0;
-    var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
-    var busy = false;
-    apps.forEach(function (a) {
-      if (drag && drag.a === a) return;
-      if (a.settle || a.x !== a.tx || a.y !== a.ty || a.vx || a.vy) busy = step(a, dt) || busy;
-    });
-    if (drag) { busy = true; dwell(); }
-    if (busy) raf = requestAnimationFrame(tick);
-  }
-
-  /* ---------- drag: follows the pointer 1:1, others make room after a short dwell ---------- */
-  var drag = null, relayout = false;
-  function gridPt(cx, cy) { var r = grid.getBoundingClientRect(); return [cx - r.left, cy - r.top]; }
-  function lift(a, gx, gy, id, demo) {
-    if (drag) drop(false);  // one drag at a time, so no icon is ever left lifted
-    a.el.classList.remove('jm-holding', 'jm-settling');
-    drag = { a: a, id: id, gx: gx - a.x, gy: gy - a.y, s: [], before: order.slice(), pend: -1, pendT: 0, demo: !!demo };
-    a.vx = a.vy = 0;
-    a.el.classList.add('jm-lifted'); root.classList.add('jm-dragging');
-    sample(gx, gy); kick();
-  }
-  function follow(gx, gy) {
-    var a = drag.a;
-    var m = (L.cell - L.icon) / 2;  // the icon sits centred in its cell
-    a.x = Math.max(-m - 6, Math.min(L.w - L.cell + m + 6, gx - drag.gx));
-    a.y = Math.max(-L.icon * 0.15, Math.min(L.h - L.icon - 6, gy - drag.gy));
-    place(a); sample(gx, gy);
-  }
-  function sample(gx, gy) {
-    var t = now(), s = drag.s; s.push([t, gx, gy]);
-    while (s.length > 2 && t - s[0][0] > 100) s.shift();
-  }
-  function releaseV(d) {
-    var s = d.s, t = now(); if (s.length < 2) return [0, 0];
-    var b = s[s.length - 1]; if (t - b[0] > 60) return [0, 0];
-    var a = s[0], dt = (b[0] - a[0]) / 1000; if (dt < 0.008) return [0, 0];
-    var cl = function (v) { return Math.max(-2500, Math.min(2500, v)); };
-    return [cl((b[1] - a[1]) / dt), cl((b[2] - a[2]) / dt)];
-  }
-  function hovered() {
-    var a = drag.a, cx = a.x + L.cell / 2, cy = a.y + L.icon / 2, n = shown().length, best = -1, bd = 1e9;
-    for (var i = 0; i < n; i++) {
-      var p = slot(i), d = Math.hypot(p[0] + L.cell / 2 - cx, p[1] + L.icon / 2 - cy);
-      if (d < bd) { bd = d; best = i; }
-    }
-    return best;
-  }
-  function dwell() {
-    var cur = shown().indexOf(drag.a), s = hovered(), t = now();
-    if (s < 0 || s === cur) { drag.pend = -1; return; }
-    if (s !== drag.pend) { drag.pend = s; drag.pendT = t; return; }
-    if (t - drag.pendT >= DWELL) { moveSlot(drag.a, s); drag.pend = -1; }
-  }
-  function moveSlot(a, to) {
-    var vis = shown(), k = 0;
-    vis.splice(vis.indexOf(a), 1); vis.splice(to, 0, a);
-    order = order.map(function (o) { return o.gone ? o : vis[k++]; });
-    retarget(false);
-  }
-  function drop(cancel) {
-    if (!drag) return;
-    var d = drag, a = d.a;
-    if (!cancel) { var s = hovered(), cur = shown().indexOf(a); if (s >= 0 && s !== cur) moveSlot(a, s); }  // a quick flick still lands where it was let go
-    drag = null;
-    if (cancel) order = d.before;
-    if (!d.demo) lastUser = now();
-    var v = releaseV(d); a.vx = v[0]; a.vy = v[1];
-    a.el.classList.remove('jm-lifted'); a.el.classList.add('jm-settling'); a.settle = true;
-    root.classList.remove('jm-dragging');
-    if (d.demo) stopDemoPath();
-    retarget(false);
-    unlisten();
-    if (relayout) { relayout = false; layout(); }
-  }
-
-  /* ---------- editing ---------- */
-  /* userEditing: the person, not the idle demo, owns edit mode; the demo never touches it then */
-  var editing = false, userEditing = false, stopT = 0, lastUser = -1e9;
-  function own() { if (editing && !userEditing) { userEditing = true; root.classList.add('jm-user'); } }
-  function setEditing(on, user) {
-    if (user) lastUser = now();
-    if (on && user) { userEditing = true; root.classList.add('jm-user'); }
-    if (on === editing) return;
-    if (!on) {
-      stopHold(); clearPress(); drop(false); unlisten();
-      if (userEditing) lastUser = now() + 3000;  // after a real edit session the demo waits 8 s, not 5
-      userEditing = false; root.classList.remove('jm-user');
-    }
-    editing = on;
-    T.clear(stopT);
-    btn.textContent = on ? 'Done' : 'Edit'; btn.classList.toggle('jm-done', on);
-    hint.textContent = on ? HINT_EDIT : HINT_IDLE;
-    apps.forEach(function (a) { $('.jm-del', a.el).tabIndex = on ? 0 : -1; a.el.tabIndex = on ? 0 : -1; });
-    if (on) {
-      if (!RM) apps.forEach(function (a) { a.el.classList.add('jm-run'); });
-      void root.offsetWidth;  // start the clocks at amp 0, then ease the amp in
-      root.classList.add('jm-editing');
-    } else {
-      root.classList.remove('jm-editing');
-      // the amp eases to zero first (0.25 s), then the clocks stop, so nothing jumps
-      stopT = T.set(function () { apps.forEach(function (a) { a.el.classList.remove('jm-run'); }); }, 300);
-      restoreAll();
-    }
-  }
-  x.on(btn, 'click', function () { setEditing(!editing, true); });
-
-  function remove(a) {
-    if (!editing || a.gone || a.rmT || (drag && drag.a === a)) return;
-    a.el.classList.add('jm-gone');
-    var opt = { duration: RM ? 120 : 220, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' };
-    a.icw.animate([{ transform: 'none', opacity: 1 }, { transform: RM ? 'none' : 'scale(.2)', opacity: 0 }], opt);
-    a.nm.animate([{ opacity: 1 }, { opacity: 0 }], opt);
-    a.rmT = T.set(function () { a.rmT = 0; a.gone = true; a.el.style.visibility = 'hidden'; retarget(false); }, opt.duration);
-  }
-  function restoreAll() {
-    var back = apps.filter(function (a) { return a.gone || a.rmT; });
-    if (!back.length) return;
-    back.forEach(function (a) {
-      T.clear(a.rmT); a.rmT = 0; a.pop = a.gone; a.gone = false;
-      a.el.classList.remove('jm-gone'); a.el.style.visibility = '';
-      a.icw.getAnimations().forEach(function (n) { n.cancel(); });
-      a.nm.getAnimations().forEach(function (n) { n.cancel(); });
-    });
-    retarget(false);
-    back.forEach(function (a, i) {
-      if (!a.pop) return;
-      snapTo(a);
-      if (RM) return;
-      var d = { duration: 420, delay: 120 + i * 40, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' };
-      a.icw.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], d);
-      a.nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d.delay, fill: 'backwards' });
-    });
-  }
-
-  /* ---------- pointer input: mouse, pen and touch ---------- */
-  var hold = null, press = null, listening = false;
-  function listen() {
-    if (listening) return; listening = true;
-    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onCancel);
-    window.addEventListener('keydown', onKey, true); window.addEventListener('blur', onBlur);
-  }
-  function unlisten(force) {
-    if (!listening || (!force && (hold || press || (drag && !drag.demo)))) return; listening = false;
-    window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onCancel);
-    window.removeEventListener('keydown', onKey, true); window.removeEventListener('blur', onBlur);
-  }
-  function capture(a, id) { try { a.el.setPointerCapture(id); } catch (_) {} }
-  function clearPress() { if (press) { T.clear(press.t); press = null; } }
-  function stopHold() {
-    if (!hold) return;
-    T.clear(hold.t); hold.a.el.classList.remove('jm-holding'); hold = null; unlisten();
-  }
-  /* held still for 450 ms (HOLD_MS in the dashboard): edit mode starts and the icon is already in the hand */
-  function held() {
-    var h = hold; if (!h) return;
-    hold = null;
-    setEditing(true, true);
-    var p = gridPt(h.cx, h.cy);
-    lift(h.a, p[0], p[1], h.id);
-    capture(h.a, h.id);
-  }
-  function onMove(e) {
-    if (hold && e.pointerId === hold.id) {
-      lastUser = now();
-      if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > SLOP) {
-        if (e.pointerType !== 'mouse') return stopHold();  // a finger that moves is scrolling the page
-        // a mouse has no scroll to protect: press and drag picks the icon up at once
-        var h = hold; T.clear(h.t); hold = null;
-        setEditing(true, true);
-        var q = gridPt(h.x, h.y); lift(h.a, q[0], q[1], h.id); capture(h.a, h.id);
-      } else { hold.cx = e.clientX; hold.cy = e.clientY; return; }
-    }
-    if (press && e.pointerId === press.id) {
-      lastUser = now();
-      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < PICK) return;
-      var pa = press.a, p0 = gridPt(press.x, press.y); clearPress();
-      lift(pa, p0[0], p0[1], e.pointerId);
-    }
-    if (drag && !drag.demo && e.pointerId === drag.id) {
-      lastUser = now();
-      if (e.pointerType === 'mouse' && e.buttons === 0) return drop(false);
-      var p = gridPt(e.clientX, e.clientY); follow(p[0], p[1]);
-    }
-  }
-  function onUp(e) {
-    if ((hold && e.pointerId === hold.id) || (press && e.pointerId === press.id) || (drag && !drag.demo && e.pointerId === drag.id)) lastUser = now();
-    if (hold && e.pointerId === hold.id) stopHold();
-    if (press && e.pointerId === press.id) { clearPress(); unlisten(); }
-    if (drag && !drag.demo && e.pointerId === drag.id) drop(false);
-  }
-  function onCancel(e) { onUp(e); }
-  function onBlur() { stopHold(); clearPress(); if (drag && !drag.demo) drop(true); unlisten(); }
-  function onKey(e) { if (e.key === 'Escape' && drag && !drag.demo) { e.preventDefault(); e.stopPropagation(); drop(true); } } // Esc puts the icon back, and keeps the dialog open
-
-  apps.forEach(function (a) {
-    x.on(a.el, 'contextmenu', function (e) { e.preventDefault(); });
-    /* a touch on the icon body can be retargeted to the minus by the browser's touch adjustment:
-       only a point on the badge itself (or its hit area up and to the left) counts as a delete */
-    var del = $('.jm-del', a.el);
-    function onDel(e) { var r = del.getBoundingClientRect(); return e.clientX >= r.left - 10 && e.clientX <= r.right && e.clientY >= r.top - 10 && e.clientY <= r.bottom; }
-    x.on(del, 'click', function (e) { e.stopPropagation(); if (e.detail && !onDel(e)) return; lastUser = now(); remove(a); });
-    x.on(a.el, 'pointerdown', function (e) {
-      lastUser = now();
-      if (e.button !== 0 || hold || press || (drag && !drag.demo) || a.gone || a.rmT || (e.target.closest('.jm-del') && onDel(e))) return;
-      if (drag) drop(false);  // a running demo drag lets go
-      if (!editing) {
-        hold = { a: a, id: e.pointerId, x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, t: T.set(held, HOLD_MS) };
-        a.el.classList.add('jm-holding');
-      } else {
-        // in edit mode the icon lifts as soon as it moves, or after a short still press, as on the phone
-        press = { a: a, id: e.pointerId, x: e.clientX, y: e.clientY };
-        press.t = T.set(function () { var pr = press; if (!pr || pr.a !== a || drag) return; press = null; var q = gridPt(pr.x, pr.y); lift(a, q[0], q[1], pr.id); }, PRESS_MS);
-        capture(a, e.pointerId);
-      }
-      listen();
-    });
-    /* outside edit mode the page still scrolls from a tile; once an icon is in the hand the finger drags it instead */
-    x.on(a.el, 'touchmove', function (e) { if (((drag && !drag.demo) || press || userEditing) && e.cancelable) e.preventDefault(); }, { passive: false });
-    /* keyboard: in edit mode an app takes focus and the arrow keys move it one slot */
-    x.on(a.el, 'keydown', function (e) {
-      if (!editing || drag || a.gone || a.rmT || e.target !== a.el) return;
-      var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 }[e.key]; if (!d) return;
-      e.preventDefault();
-      var n = shown().length, i = shown().indexOf(a), to = i + d;
-      if (to < 0 || to >= n) return;
-      moveSlot(a, to);
-    });
-  });
-  /* tap on empty space ends editing, as on the phone */
-  x.on(root, 'click', function (e) { if (editing && !drag && !e.target.closest('.jm-app, .jm-btn')) setEditing(false, true); });
-  x.on(root, 'keydown', function (e) { if (e.key === 'Escape' && editing && !drag) { e.preventDefault(); e.stopPropagation(); setEditing(false, true); btn.focus({ preventScroll: true }); } });
-  /* any touch of the tile stops the demo. If the demo was editing: a finger ends that edit mode (so a swipe that
-     starts on an icon scrolls, or becomes a normal hold), a mouse, pen or a tap on a minus takes it over */
-  x.on(root, 'pointerdown', function (e) {
-    lastUser = now(); resetDemo();
-    if (!editing || userEditing || e.target.closest('.jm-btn')) return;
-    if (e.pointerType === 'touch' && !e.target.closest('.jm-del')) setEditing(false); else own();
-  }, true);
-  x.on(root, 'keydown', function () { lastUser = now(); resetDemo(); own(); }, true);
-
-  /* ---------- auto-demo when idle: hold, lift, drag across the grid, drop, remove one, Done ---------- */
-  var demoStep = 0, demoT = 0, demoA = null, demoRaf = 0, demoFrom = 1, demoTo = 6;
-  function center(i) { var p = slot(i); return [p[0] + L.cell / 2, p[1] + L.icon / 2]; }
-  function stopDemoPath() { cancelAnimationFrame(demoRaf); demoRaf = 0; }
-  function demoPath(ms) {
-    var a = center(demoFrom), b = center(demoTo), t0 = now();
-    (function f() {
-      if (!drag || !drag.demo) return;
-      var k = Math.min(1, (now() - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      var up = Math.sin(Math.PI * e) * L.icon * 0.35;
-      follow(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - up);
-      if (k < 1) demoRaf = requestAnimationFrame(f);
-    })();
-  }
-  function resetDemo() {
-    if (demoA) demoA.el.classList.remove('jm-holding');
-    if (drag && drag.demo) drop(false);
-    demoStep = 0;
-  }
-  /* the demo runs only when nobody is using the tile: no hold, press or drag, no edit mode of their own, 5 s idle */
-  function demo() {
-    demoT = 0;
-    if (!inView) return;
-    if (hold || press || (drag && !drag.demo) || userEditing || now() - lastUser < 5000) {
-      if (demoStep) { resetDemo(); if (editing && !userEditing) setEditing(false); }
-      return schedule(1200);
-    }
-    var steps = [
-      function () {
-        if (editing) { setEditing(false); return -1; }
-        var n = shown().length; if (n < 2) return -1;
-        demoFrom = Math.min(demoFrom, n - 1); demoTo = Math.min(demoTo, n - 1);
-        if (demoFrom === demoTo) demoTo = demoFrom ? 0 : n - 1;
-        demoA = shown()[demoFrom]; demoA.el.classList.add('jm-holding'); return HOLD_MS;
-      },
-      function () { if (!demoA || demoA.gone || demoA.rmT) return -1; setEditing(true); var c = center(demoFrom); lift(demoA, c[0], c[1], -1, true); return 260; },
-      function () {
-        if (!drag || !drag.demo) return -1;
-        if (RM) { var c = center(demoTo); follow(c[0], c[1]); return 1420; }  // reduced motion: no glide, it lands in one step
-        demoPath(1000); return 1000 + 420;
-      },
-      function () { if (drag && drag.demo) drop(false); return 1300; },
-      function () { var c = shown().filter(function (o) { return o !== demoA; }); if (c.length > 1) remove(c[Math.floor(Math.random() * c.length)]); return 1600; },
-      function () { setEditing(false); var t = demoFrom; demoFrom = demoTo; demoTo = t; return 3200; }
-    ];
-    var wait;
-    try { wait = steps[demoStep](); } catch (_) { wait = -1; }
-    if (wait < 0) { resetDemo(); if (editing && !userEditing) setEditing(false); return schedule(3000); }
-    demoStep = (demoStep + 1) % steps.length;
-    schedule(wait);
-  }
-  function schedule(ms) { T.clear(demoT); demoT = T.set(demo, ms); }
-
-  layout();
-  schedule(1400);
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { if (drag) { relayout = true; return; } layout(); }); ro.observe(grid); x.offs.push(function () { ro.disconnect(); }); }
-  n28Vis(st, x, function (on) {
-    inView = on;
-    root.classList.toggle('jm-paused', !on);
-    if (!on) {
-      if (drag && drag.demo) drop(false);
-      cancelAnimationFrame(raf); raf = 0;
-      apps.forEach(function (a) { if (!(drag && drag.a === a)) snapTo(a); });
-    } else {
-      kick();
-      if (!demoT) schedule(800);
-    }
-  });
-  x.offs.push(function () { T.all(); hold = press = null; drag = null; unlisten(true); cancelAnimationFrame(raf); raf = 0; stopDemoPath(); });
-};
-CODE['jiggle-mode'] = [
-  '<div class="grid"><div class="app" style="--jiggle-at: -0.37s"><div class="wig"><button class="del"></button><span class="icon"></span></div></div>...</div>',
-  '',
-  '/* three clocks of about 1/8 s, so the motion never reads as one loop (HMS dashboard values) */',
-  '@property --amp { syntax: "<angle>"; inherits: false; initial-value: 0deg; }',
-  '@property --shift { syntax: "<length>"; inherits: false; initial-value: 0px; }',
-  '.wig { transform-origin: 50% 40%; transition: --amp .25s ease, --shift .25s ease; }',
-  '.editing .wig {',
-  '  --amp: 1.72deg; --shift: .4px;     /* eases in through the registered properties */',
-  '  animation:',
-  '    wig-x .134s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate,',
-  '    wig-y .142s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate,',
-  '    wig-r .128s cubic-bezier(.37, 0, .63, 1) var(--jiggle-at) infinite alternate;',
-  '  animation-composition: replace, add, replace;',
-  '}',
-  '@keyframes wig-x { from { translate: calc(var(--shift) * -1) 0; } to { translate: var(--shift) 0; } }',
-  '@keyframes wig-y { from { translate: 0 calc(var(--shift) * -1); } to { translate: 0 var(--shift); } }',
-  '@keyframes wig-r { from { rotate: calc(var(--amp) * -1); } to { rotate: var(--amp); } }',
-  '.editing .lifted .wig { --amp: 0deg; --shift: 0px; scale: 1.13; }  /* still in the hand */',
-  '@media (prefers-reduced-motion: reduce) { .editing .wig { animation: none; } }',
-  '',
-  '// each icon starts at its own point of the wiggle: a hash of its id, 0 to -0.99 s',
-  'function jiggleAt(id) {',
-  '  let h = 2166136261;',
-  '  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);',
-  '  h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;',
-  '  return -(h % 100) / 100 + "s";',
-  '}',
-  '',
-  '// hold 450 ms to start editing; moving more than 8 px first cancels (the finger is scrolling)',
-  'app.addEventListener("pointerdown", e => {',
-  '  const x0 = e.clientX, y0 = e.clientY;',
-  '  const t = setTimeout(() => { grid.classList.add("editing"); pickUp(app, e); }, 450);',
-  '  const move = m => { if (Math.hypot(m.clientX - x0, m.clientY - y0) > 8) end(); };',
-  '  const end = () => { clearTimeout(t); removeEventListener("pointermove", move); removeEventListener("pointerup", end); };',
-  '  addEventListener("pointermove", move); addEventListener("pointerup", end);',
-  '});',
-  '',
-  '// while dragging: the icon follows 1:1; after 180 ms over another slot the others',
-  '// spring to their new places (response .35 s, damping .8), and the drop lands in the nearest slot'
-].join('\n');
-
 /* ---------- SF Symbol effects: bounce, wiggle, variable color ---------- */
 /* SF Symbols bounce: no travel, the glyph swells and springs back in place. A velocity kick into an Apple-style
    spring (response .3 s, damping ratio .5, mass 1) peaks near 1.25 after about 60 ms, dips once near .96 and rests
@@ -12623,181 +12015,6 @@ CODE['variable-color-fill'] = [
 function iosSp(resp, zeta, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * zeta / resp, x: p, v: 0, t: p }; }
 function iosStep(s, dt) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
 function iosStill(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
-demos['pull-to-refresh-spoke-spinner'] = function (st, x) {
-  st.innerHTML = '<div class="ptr"><div class="ptr-ph"><div class="ptr-bar"><b>Inbox</b><span class="ptr-st">Updated just now</span></div>' +
-    '<div class="ptr-vp" aria-label="Message list. Pull down to refresh"><div class="ptr-spin" aria-hidden="true"></div><div class="ptr-list"></div><span class="ptr-fin" aria-hidden="true"></span></div></div>' +
-    '<div class="ptr-sr" aria-live="polite"></div></div>';
-  var root = st.firstChild, vp = $('.ptr-vp', root), list = $('.ptr-list', root), spin = $('.ptr-spin', root);
-  var finger = $('.ptr-fin', root), stamp = $('.ptr-st', root), sr = $('.ptr-sr', root), Tm = iosLater();
-  x.dragArea(vp);   // touch-action:none: a finger pulls the list only after a tap, before that a swipe scrolls the page
-  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Edsger', '#ff7a3d']];
-  var next = 5, clock = 9 * 60 + 41;
-  function rowHtml(p, i, t) {
-    return '<div><div class="ptr-in"><span class="ptr-dot"></span><span class="ptr-av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="ptr-tx"><b>' + p[0] + '</b><span style="width:' + (48 + (i * 37) % 45) + '%"></span></span><span class="ptr-tm">' + t + '</span></div></div>';
-  }
-  function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
-  for (var r = 0; r < 5; r++) { var d = document.createElement('div'); d.className = 'ptr-row'; d.innerHTML = rowHtml(PEOPLE[r], r, hm(clock - 7 - r * 11)); list.appendChild(d); }
-  var spokes = [];
-  for (var k = 0; k < 12; k++) { var s = document.createElement('i'); s.style.transform = 'rotate(' + k * 30 + 'deg)'; spin.appendChild(s); spokes.push(s); }
-  var T = 58;    // pull past this (shown px) and the refresh starts
-  var L = 46;    // the list rests this far down while it loads
-  var C = .55;   // Apple's rubber-band constant: y = (1 - 1 / (x C / D + 1)) D, about x times .55 at first
-  var D = 1;
-  var y = iosSp(.4, 1, 0);       // list offset: smooth spring (response .4, no bounce), like a scroll view settling
-  var sc = iosSp(.3, .8, 1);     // spinner scale
-  var state = 'idle', simT = 0, spinT0 = 0, loadT = 0, endReady = false, drag = null;
-  function measure() { D = Math.max(260, vp.clientHeight * 2); }
-  function band(v) { return v <= 0 ? 0 : (1 - 1 / (v * C / D + 1)) * D; }
-  function unband(v) { v = Math.min(Math.max(0, v), D * .98); return (D / C) * (v / (D - v)); }
-  function render() {
-    var yy = Math.max(0, y.x);
-    list.style.transform = 'translate3d(0,' + yy.toFixed(2) + 'px,0)';
-    if (state === 'idle') {
-      var n = Math.max(0, Math.min(12, Math.ceil((yy - 10) / (T - 10) * 12)));   // one spoke per step of pull
-      for (var i = 0; i < 12; i++) spokes[i].style.opacity = i < n ? .55 : 0;
-      spin.style.transform = 'scale(' + (0.86 + 0.14 * Math.min(1, yy / T)).toFixed(3) + ')';
-      spin.style.opacity = '1';
-    } else {
-      var head = Math.floor((simT - spinT0) * 12) % 12;   // 12 discrete steps a second, like UIActivityIndicatorView
-      for (var j = 0; j < 12; j++) { var behind = (head - j + 12) % 12; spokes[j].style.opacity = (.22 + .78 * Math.max(0, 1 - behind / 9)).toFixed(3); }
-      spin.style.transform = 'scale(' + Math.max(0, sc.x).toFixed(3) + ')';
-      spin.style.opacity = Math.max(0, Math.min(1, sc.x * 1.4)).toFixed(3);
-    }
-  }
-  function finish() { // loading done: shrink the spinner, put the list back, add the new mail on top
-    state = 'ending'; sc.t = 0; y.t = 0; endReady = false;
-    var p = PEOPLE[next % PEOPLE.length], row = document.createElement('div');
-    row.className = 'ptr-row ptr-enter ptr-unread'; clock += 1;
-    row.innerHTML = rowHtml(p, next, hm(clock)); next++;
-    list.insertBefore(row, list.firstChild);
-    void row.offsetHeight; row.classList.remove('ptr-enter');
-    var rows = list.querySelectorAll('.ptr-row'); if (rows.length > 7) list.removeChild(rows[rows.length - 1]);
-    Tm.set(function () { row.classList.remove('ptr-unread'); }, 2600);
-    stamp.textContent = '1 new message'; stamp.classList.add('ptr-new');
-    Tm.set(function () { stamp.textContent = 'Updated just now'; stamp.classList.remove('ptr-new'); }, 2200);
-    sr.textContent = 'Refreshed, 1 new message';
-  }
-  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
-  function tick(dt) {
-    simT += dt;
-    if (!drag) { y.t = state === 'refreshing' ? L : 0; iosStep(y, dt); }
-    iosStep(sc, dt);
-    if (state === 'refreshing' && simT >= loadT) endReady = true;
-    if (state === 'refreshing' && endReady && !drag) finish();
-    if (state === 'ending' && sc.x < .02 && Math.abs(y.x) < .4 && Math.abs(y.v) < 8) { state = 'idle'; y.x = 0; y.v = 0; sc.x = sc.t = 1; sc.v = 0; }
-  }
-  function busy() { return drag || state !== 'idle' || !iosStill(y, .05); }
-  function frame(t) {
-    raf = 0;
-    if (!vis) return;
-    var dd = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
-    acc += dd;
-    while (acc >= DT) { tick(DT); acc -= DT; }
-    render();
-    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
-  }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
-  // one drag, shared by the pointer and the ghost finger
-  function down(py) { measure(); drag = { y0: py, r0: unband(y.x), smp: [{ t: performance.now(), y: y.x }] }; y.v = 0; kick(); }
-  function move(py) {
-    if (!drag) return;
-    var now = performance.now(), m = drag.smp;
-    y.x = band(drag.r0 + (py - drag.y0)); y.t = y.x;
-    m.push({ t: now, y: y.x }); while (m.length > 2 && now - m[0].t > 90) m.shift();
-    if (state === 'idle' && y.x >= T) {   // threshold crossed while still pulling: start now
-      state = 'refreshing'; spinT0 = simT; loadT = simT + 1.5; endReady = false;
-      sc.x = 1; sc.v = RM ? 0 : 4; sc.t = 1;   // a small pop, the visual stand-in for the haptic tick
-      sr.textContent = 'Refreshing';
-    }
-  }
-  function up() {
-    if (!drag) return;
-    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = (z.t - a.t) / 1000;
-    y.v = performance.now() - z.t > 80 || dt < .012 ? 0 : (z.y - a.y) / dt;   // release speed of what you see
-    drag = null; kick();
-  }
-  var idleUntil = 0, auto = null, autoT = 0;
-  x.on(vp, 'pointerdown', function (e) {
-    if (e.button > 0) return;
-    stopAuto(); idleUntil = Date.now() + 5000;
-    try { vp.setPointerCapture(e.pointerId); } catch (err) {}
-    vp.classList.add('grab'); down(e.clientY);
-  });
-  x.on(vp, 'pointermove', function (e) { if (drag && !drag.auto) move(e.clientY); });
-  function release() { if (drag && !drag.auto) { vp.classList.remove('grab'); idleUntil = Date.now() + 5000; up(); Tm.clear(autoT); autoT = Tm.set(runAuto, 5200); } }
-  x.on(vp, 'pointerup', release); x.on(vp, 'pointercancel', release); x.on(vp, 'lostpointercapture', release);
-  // auto-demo: a ghost finger pulls the list just past the threshold, holds a moment, lets go
-  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
-  function runAuto() {
-    autoT = 0;
-    if (!vis || RM) return;
-    var left = idleUntil - Date.now();
-    if (left > 0 || drag || state !== 'idle') { autoT = Tm.set(runAuto, Math.max(400, left)); return; }
-    measure();
-    var h = vp.clientHeight, base = vp.getBoundingClientRect().top, from = h * .16, to = Math.min(h - 8, from + unband(T) + 22);
-    auto = {};
-    finger.style.top = from + 'px'; finger.classList.add('on');
-    auto.t = Tm.set(function () {
-      if (!auto) return;
-      down(base + from); drag.auto = true;
-      var t0 = performance.now();
-      (function go() {
-        if (!auto) return;
-        var p = Math.min(1, (performance.now() - t0) / 900), py = from + (to - from) * ease(p);
-        finger.style.top = py + 'px'; move(base + py);
-        if (p < 1) auto.raf = requestAnimationFrame(go);
-        else auto.t = Tm.set(function () { if (!auto) return; finger.classList.remove('on'); up(); auto = null; autoT = Tm.set(runAuto, 5200); }, 260);
-      })();
-    }, 220);
-  }
-  function stopAuto() {
-    if (auto) { cancelAnimationFrame(auto.raf); Tm.clear(auto.t); auto = null; }
-    if (drag && drag.auto) up();
-    finger.classList.remove('on');
-    Tm.clear(autoT); autoT = 0;
-  }
-  x.offs.push(function () { stopAuto(); Tm.all(); cancelAnimationFrame(raf); raf = 0; });
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); render(); }); ro.observe(vp); x.offs.push(function () { ro.disconnect(); }); }
-  measure(); render();
-  n28Vis(st, x, function (on) {
-    vis = on;
-    if (on) { kick(); if (!autoT && !auto) autoT = Tm.set(runAuto, 900); }
-    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  });
-};
-CODE['pull-to-refresh-spoke-spinner'] = [
-  '<div class="view"><div class="spinner"><!-- 12 <i> spokes --></div><div class="list">...</div></div>',
-  '',
-  '.view { position: relative; overflow: hidden; touch-action: none; }',
-  '.spinner i { position: absolute; width: 2.6px; height: 7.4px; border-radius: 1.3px;',
-  '  background: #a1a1a8; transform-origin: 50% 12.4px; } /* rotate(k * 30deg) each */',
-  '',
-  'const T = 58, LOAD_Y = 46, C = .55;            // threshold, resting offset while loading, rubber band',
-  'const D = view.clientHeight * 2;',
-  'const band = x => x <= 0 ? 0 : (1 - 1 / (x * C / D + 1)) * D; // about x * .55 at first, then stiffer',
-  'let y = 0, state = "idle", y0 = 0;',
-  '',
-  'view.addEventListener("pointerdown", e => { y0 = e.clientY; view.setPointerCapture(e.pointerId); });',
-  'view.addEventListener("pointermove", e => {',
-  '  if (!e.buttons) return;',
-  '  y = band(e.clientY - y0);',
-  '  list.style.transform = `translateY(${y}px)`;',
-  '  if (state === "idle") {',
-  '    const n = Math.min(12, Math.ceil((y - 10) / (T - 10) * 12)); // one spoke per step of pull',
-  '    spokes.forEach((s, i) => s.style.opacity = i < n ? .55 : 0);',
-  '    if (y >= T) { state = "refreshing"; load().then(done); }   // crossing the line starts it',
-  '  }',
-  '});',
-  'view.addEventListener("pointerup", () => springTo(state === "refreshing" ? LOAD_Y : 0));',
-  '',
-  '// while refreshing: 12 steps a second, a fading tail behind the bright spoke',
-  'function spinFrame(t) {',
-  '  const head = Math.floor(t / 1000 * 12) % 12;',
-  '  spokes.forEach((s, j) => s.style.opacity = .22 + .78 * Math.max(0, 1 - ((head - j + 12) % 12) / 9));',
-  '}',
-  'function done() { state = "idle"; springTo(0); /* shrink the spinner, insert the new rows */ }'
-].join('\n');
-
 /* ---------- dock launch bounce ---------- */
 demos['dock-launch-bounce'] = function (st, x) {
   var APPS = [['notes', 'Notes', '<rect x="9" y="13" width="22" height="2.4" rx="1.2"/><rect x="9" y="19" width="22" height="2.4" rx="1.2"/><rect x="9" y="25" width="15" height="2.4" rx="1.2"/>'],
@@ -13068,260 +12285,6 @@ CODE['passcode-dot-fill'] = [
   '    row.style.transform = `translateX(${x}px)`;',
   '    if (Math.abs(x) > .05 || Math.abs(v) > 2) requestAnimationFrame(frame); else row.style.transform = "";',
   '  })();',
-  '}'
-].join('\n');
-
-/* ---------- tapback reaction picker: hold a message, slide to a reaction ---------- */
-demos['tapback-reaction-picker'] = function (st, x) {
-  var TH = 'M4 10.4h3v9.2H4zM8.6 19.6h7.9c.9 0 1.6-.6 1.8-1.4l1.5-5.8c.3-1.1-.6-2.2-1.7-2.2h-4.4l.7-3.5c.2-1.1-.6-2-1.7-2h-.3L8.6 10.3z', F = 'font-family="system-ui, -apple-system, sans-serif" font-weight="800"';
-  var RX = [['Heart', '<path d="M12 20.3s-7.6-4.5-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.7-7.6 10.2-7.6 10.2z"/>'], ['Thumbs up', '<path d="' + TH + '"/>'],
-    ['Thumbs down', '<path transform="rotate(180 12 12)" d="' + TH + '"/>'], ['Ha ha', '<g transform="rotate(-14 12 12)" ' + F + ' font-size="8.6" text-anchor="middle"><text x="12" y="11">HA</text><text x="12" y="19.5">HA</text></g>'],
-    ['Exclamation', '<text x="12" y="18.5" ' + F + ' font-size="17" text-anchor="middle" letter-spacing="-1">!!</text>'], ['Question', '<text x="12" y="19" ' + F + ' font-size="18" text-anchor="middle">?</text>']];
-  st.innerHTML = '<div class="tbk"><div class="tbk-chat"><div class="tbk-msg tbk-me">Are you free tonight?</div>' +
-    '<div class="tbk-msg tbk-them" tabindex="0" role="button" aria-haspopup="true" aria-label="Message: Dinner at 7, my place? Press and hold, or press Enter, to react">Dinner at 7, my place?</div>' +
-    '<div class="tbk-msg tbk-me">Should I bring something?</div></div><div class="tbk-dim" aria-hidden="true"></div><div class="tbk-rx" role="menu" aria-label="Reactions">' +
-    RX.map(function (r) { return '<i role="menuitem" aria-label="' + r[0] + '"><svg viewBox="0 0 24 24">' + r[1] + '</svg></i>'; }).join('') +
-    '</div><span class="tbk-badge" aria-hidden="true"><b></b></span><p class="tbk-hint">Press and hold the gray bubble, then slide to a reaction.</p><span class="iosf" aria-hidden="true"></span><div class="tbk-sr" aria-live="polite"></div></div>';
-  var root = st.firstChild, bub = $('.tbk-them', root), bar = $('.tbk-rx', root), dimEl = $('.tbk-dim', root), T = iosLater();
-  var badge = $('.tbk-badge', root), badgeIc = $('b', badge), finger = $('.iosf', root), sr = $('.tbk-sr', root);
-  x.dragArea(bub); // a swipe that starts on the message scrolls the page until the tile is tapped; a still long-press works at once
-  var items = [].slice.call(bar.querySelectorAll('i')).map(function (el, i) {
-    return { el: el, i: i, s: iosSp(.34, .62, 0), m: iosSp(.18, .8, 1), cx: 0, cy: 0 }; // s: pops in (bouncy), m: grows under the finger (interactive)
-  });
-  var bs = iosSp(.32, .6, 1);  // bubble scale: sinks while held, springs past 1 when the menu opens
-  var dim = iosSp(.3, 1, 0), op = iosSp(.34, .7, 0);
-  var bx = iosSp(.42, .7, 0), by = iosSp(.42, .7, 0), bsc = iosSp(.36, .55, 0); // the pick flies to its corner and lands with a bounce
-  var state = 'idle', simT = 0, openT = 0, holdT = 0, cur = -1, ptr = null, moved = 0, startPt = null, barX = 0, barY = 0;
-  function rel(cx, cy) { var r = root.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; }
-  function geom() {
-    var r = root.getBoundingClientRect(), b = bub.getBoundingClientRect(), bl = b.left - r.left, bt = b.top - r.top;
-    barX = Math.max(8, Math.min(bl - 4, r.width - bar.offsetWidth - 8)); barY = bt - bar.offsetHeight - 8;
-    bar.style.left = barX + 'px'; bar.style.top = barY + 'px';
-    items.forEach(function (it) { it.cx = barX + it.el.offsetLeft + it.el.offsetWidth / 2; it.cy = barY + it.el.offsetTop + it.el.offsetHeight / 2; });
-    return { x: bl + b.width - 6, y: bt - 4 }; // the badge corner: top right of the bubble
-  }
-  function open() {
-    if (state === 'open' || state === 'menu') return;
-    state = 'open'; openT = simT; moved = 0; geom();
-    bs.t = 1; bs.v += RM ? 0 : 1.2; // a little pop as the menu appears
-    dim.t = 1; op.t = 1;
-    items.forEach(function (it) { it.el.classList.toggle('tbk-sel', it.i === cur); it.el.classList.remove('tbk-hot'); it.m.t = 1; });
-    bar.style.visibility = 'visible'; sr.textContent = 'Reactions open'; kick();
-  }
-  function close() {
-    state = 'idle'; dim.t = 0; op.t = 0; bs.t = 1;
-    items.forEach(function (it) { it.s.t = 0; it.m.t = 1; it.el.classList.remove('tbk-hot'); });
-    kick();
-  }
-  function pick(i) {
-    var it = items[i];
-    if (i === cur) { cur = -1; bsc.t = 0; sr.textContent = 'Reaction removed'; }
-    else {
-      var corner = geom();
-      cur = i; badgeIc.innerHTML = it.el.innerHTML;
-      bx.x = it.cx; by.x = it.cy; bx.v = by.v = 0; // it starts where the reaction sits in the menu, at its grown size
-      bsc.x = Math.max(.6, it.s.x * it.m.x) * 1.2; bsc.v = 0;
-      bx.t = corner.x; by.t = corner.y; bsc.t = 1;
-      sr.textContent = 'Reacted with ' + RX[i][0];
-    }
-    close();
-  }
-  function hover(p) { // the reaction nearest the finger grows, with a falloff to its neighbours
-    var gated = p.y > barY - 46 && p.y < barY + bar.offsetHeight + 40, best = -1, bd = 1e9;
-    items.forEach(function (it) {
-      var dx = p.x - it.cx, f = gated ? Math.max(0, 1 - Math.abs(dx) / 50) : 0;
-      it.m.t = 1 + .6 * f * f;
-      if (gated && Math.abs(dx) < bd) { bd = Math.abs(dx); best = it.i; }
-    });
-    if (bd > 21 || p.y > barY + bar.offsetHeight + 6) best = -1; // only a finger on the bar (or above it) picks; on the bubble it just previews
-    items.forEach(function (it) { it.el.classList.toggle('tbk-hot', it.i === best); });
-    return best;
-  }
-  function tick(dt) {
-    simT += dt;
-    if (state === 'press' && simT - holdT > .42) open(); // the long-press threshold, close to iOS haptic touch
-    if (state === 'open' || state === 'menu') items.forEach(function (it) { if (simT - openT > it.i * .028) it.s.t = 1; }); // staggered pop-in
-    iosStep(bs, dt); iosStep(dim, dt); iosStep(op, dt); iosStep(bx, dt); iosStep(by, dt); iosStep(bsc, dt);
-    items.forEach(function (it) { iosStep(it.s, dt); iosStep(it.m, dt); });
-  }
-  function busy() {
-    if (state === 'press' || ptr !== null) return true;
-    if (!iosStill(bs, .001) || !iosStill(dim, .002) || !iosStill(op, .002) || !iosStill(bx, .05) || !iosStill(by, .05) || !iosStill(bsc, .002)) return true;
-    return items.some(function (it) { return !iosStill(it.s, .002) || !iosStill(it.m, .002); });
-  }
-  function render() {
-    bub.style.transform = 'scale(' + bs.x.toFixed(4) + ')';
-    dimEl.style.opacity = Math.max(0, Math.min(1, dim.x)).toFixed(3);
-    var o = Math.max(0, op.x);
-    bar.style.opacity = Math.min(1, o * 1.8).toFixed(3);
-    bar.style.transform = 'scale(' + (.3 + .7 * o).toFixed(4) + ')';
-    if (state === 'idle' && o < .01) bar.style.visibility = 'hidden';
-    items.forEach(function (it) {
-      var sc = Math.max(0, it.s.x) * it.m.x, lift = (it.m.x - 1) * 16;
-      it.el.style.transform = 'translate3d(0,' + (-lift).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      it.el.style.zIndex = it.m.x > 1.05 ? 2 : 1;
-    });
-    var bk = Math.max(0, bsc.x);
-    badge.style.opacity = bk > .01 ? 1 : 0;
-    badge.style.transform = 'translate3d(' + bx.x.toFixed(2) + 'px,' + by.x.toFixed(2) + 'px,0) scale(' + bk.toFixed(4) + ')';
-  }
-  var DT = 1 / 480, acc = 0, last = 0, raf = 0, vis = true;
-  function frame(t) {
-    raf = 0;
-    if (!vis) return;
-    var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t;
-    acc += d;
-    while (acc >= DT) { tick(DT); acc -= DT; }
-    render();
-    if (busy()) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
-  }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
-  /* one gesture, shared by the pointer and the ghost finger: press, hold, slide, release */
-  function pDown(p) {
-    if (state === 'menu') { // the menu is already open: a tap picks or dismisses
-      var hit = -1; items.forEach(function (it) { if (Math.hypot(p.x - it.cx, p.y - it.cy) < 22) hit = it.i; });
-      if (hit >= 0) pick(hit); else close();
-      return false;
-    }
-    state = 'press'; holdT = simT; startPt = p; bs.t = .96; kick();
-    return true;
-  }
-  function pMove(p) {
-    if (state === 'press' && Math.hypot(p.x - startPt.x, p.y - startPt.y) > 10) { state = 'idle'; bs.t = 1; kick(); return; } // moved too soon: not a long press
-    if (state === 'open') { moved = Math.max(moved, Math.hypot(p.x - startPt.x, p.y - startPt.y)); hover(p); }
-  }
-  function pUp(p) {
-    if (state === 'press') { state = 'idle'; bs.t = 1; kick(); return; }
-    if (state !== 'open') return;
-    var h = hover(p);
-    if (h >= 0) pick(h);
-    else if (moved < 12) { state = 'menu'; items.forEach(function (it) { it.m.t = 1; it.el.classList.remove('tbk-hot'); }); } // lifted in place: the menu stays for a tap
-    else close();
-  }
-  var idleUntil = 0;
-  function user() { stopAuto(); idleUntil = Date.now() + 6000; arm(6500); }
-  x.on(root, 'pointerdown', function (e) {
-    if (e.button !== 0) return;
-    var onBub = e.target.closest('.tbk-them');
-    if (state !== 'menu' && !onBub) return;
-    user();
-    if (pDown(rel(e.clientX, e.clientY)) && onBub) { ptr = e.pointerId; try { bub.setPointerCapture(e.pointerId); } catch (err) {} }
-  });
-  x.on(bub, 'pointermove', function (e) { if (ptr === e.pointerId) pMove(rel(e.clientX, e.clientY)); });
-  x.on(bub, 'pointerup', function (e) { if (ptr !== e.pointerId) return; ptr = null; pUp(rel(e.clientX, e.clientY)); idleUntil = Date.now() + 6000; arm(6500); kick(); });
-  x.on(root, 'pointermove', function (e) { if (state === 'menu' && e.pointerType === 'mouse') { hover(rel(e.clientX, e.clientY)); kick(); } }); // the bar still magnifies under a mouse
-  x.on(bub, 'pointercancel', function (e) { if (ptr === e.pointerId) { ptr = null; if (state === 'press') { state = 'idle'; bs.t = 1; } else if (state === 'open') close(); kick(); } });
-  /* once the long-press has opened the bar, the slide picks a reaction instead of scrolling the page; a swipe before that still scrolls */
-  x.on(bub, 'touchmove', function (e) { if (state === 'open' && e.cancelable) e.preventDefault(); }, { passive: false });
-  x.on(root, 'contextmenu', function (e) { e.preventDefault(); });
-  function esc(e) { if (e.key === 'Escape' && state !== 'idle') { e.preventDefault(); e.stopPropagation(); close(); bub.focus({ preventScroll: true }); return true; } } // Esc closes the menu, not the dialog
-  x.on(bub, 'keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); open(); state = 'menu'; items[cur >= 0 ? cur : 0].el.focus({ preventScroll: true }); }
-    else esc(e);
-  });
-  items.forEach(function (it) {
-    it.el.tabIndex = -1;
-    x.on(it.el, 'keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(it.i); bub.focus({ preventScroll: true }); }
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); items[(it.i + (e.key === 'ArrowRight' ? 1 : 5)) % 6].el.focus({ preventScroll: true }); }
-      else esc(e);
-    });
-  });
-  /* idle: a ghost finger long-presses the bubble, slides across the reactions and lets go on one */
-  var auto = null, autoT = 0, turn = 0;
-  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-  function arm(ms) { T.clear(autoT); autoT = T.set(runAuto, ms); }
-  function runAuto() {
-    autoT = 0;
-    if (!vis || RM) return;
-    var left = idleUntil - Date.now();
-    if (left > 0 || ptr !== null || state === 'press' || state === 'open') { arm(Math.max(500, left)); return; }
-    if (state === 'menu') { close(); arm(900); return; } // a menu left open: put it away, then play again
-    var target = [0, 3, 3, 1][turn++ % 4]; // heart, ha ha, ha ha again (removes it), thumbs up
-    var r = root.getBoundingClientRect(), b = bub.getBoundingClientRect();
-    var p0 = { x: b.left - r.left + b.width * .45, y: b.top - r.top + b.height * .55 };
-    auto = {};
-    finger.style.left = p0.x + 'px'; finger.style.top = p0.y + 'px'; finger.classList.add('on');
-    function glide(from, to, ms, done) {
-      var t0 = performance.now();
-      (function go() {
-        if (!auto) return;
-        var k = Math.min(1, (performance.now() - t0) / ms), q = ease(k), p = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q };
-        finger.style.left = p.x + 'px'; finger.style.top = p.y + 'px'; pMove(p);
-        if (k < 1) auto.raf = requestAnimationFrame(go); else done(p);
-      })();
-    }
-    auto.t = T.set(function () {
-      if (!auto) return;
-      pDown(p0);
-      auto.t = T.set(function () {
-        if (!auto) return;
-        var far = items[Math.min(items.length - 1, target + 2)], it = items[target];
-        glide(p0, { x: far.cx, y: far.cy + 4 }, 520, function (p1) {
-          auto.t = T.set(function () {
-            if (!auto) return;
-            glide(p1, { x: it.cx, y: it.cy + 4 }, 380, function (p2) {
-              auto.t = T.set(function () { if (!auto) return; finger.classList.remove('on'); pUp(p2); auto = null; kick(); arm(3000); }, 240);
-            });
-          }, 120);
-        });
-      }, 620);
-    }, 300);
-  }
-  function stopAuto() {
-    if (auto) {
-      cancelAnimationFrame(auto.raf); T.clear(auto.t); auto = null;
-      if (state === 'press') { state = 'idle'; bs.t = 1; } else if (state === 'open') close();
-      kick();
-    }
-    finger.classList.remove('on');
-    T.clear(autoT); autoT = 0;
-  }
-  geom(); render();
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { var c = geom(); if (cur >= 0) { bx.x = bx.t = c.x; by.x = by.t = c.y; } render(); }); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
-  n28Vis(st, x, function (on) {
-    vis = on;
-    if (on) { kick(); if (!autoT && !auto) arm(900); }
-    else { stopAuto(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  });
-  x.offs.push(function () { vis = false; stopAuto(); T.all(); cancelAnimationFrame(raf); raf = 0; });
-};
-CODE['tapback-reaction-picker'] = [
-  '<div class="bubble" tabindex="0" role="button" aria-haspopup="true">Dinner at 7?</div>',
-  '<div class="bar" role="menu"><i role="menuitem" aria-label="Heart">...</i> ...</div>',
-  '',
-  '// Apple-style springs (response, damping ratio), stepped at a fixed rate in one rAF loop',
-  'const sp = (resp, zeta, x) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * zeta / resp, x, v: 0, t: x });',
-  'const items = [...bar.children].map(el => ({ el, pop: sp(.34, .62, 0), grow: sp(.18, .8, 1) }));',
-  'let holdT = 0, opened = false;',
-  '',
-  'bubble.addEventListener("pointerdown", e => {',
-  '  bubble.setPointerCapture(e.pointerId);',
-  '  holdT = setTimeout(() => {                         // held 420 ms: the bar opens',
-  '    opened = true;',
-  '    items.forEach((it, i) => setTimeout(() => it.pop.t = 1, i * 28)); // staggered spring pop-in',
-  '  }, 420);',
-  '});',
-  'bubble.addEventListener("pointermove", e => {      // the reaction under the finger grows, neighbours less',
-  '  if (!opened) return;',
-  '  items.forEach(it => {',
-  '    const r = it.el.getBoundingClientRect(), f = Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / 50);',
-  '    it.grow.t = 1 + .6 * f * f;',
-  '  });',
-  '});',
-  'bubble.addEventListener("pointerup", () => {',
-  '  clearTimeout(holdT);',
-  '  const pick = items.reduce((a, b) => b.grow.x > a.grow.x ? b : a);',
-  '  if (opened && pick.grow.x > 1.3) flyToCorner(pick); // a spring with a bounce carries it to the badge',
-  '  items.forEach(it => { it.pop.t = 0; it.grow.t = 1; }); opened = false;',
-  '});',
-  '',
-  'function frame() {',
-  '  for (const it of items) {',
-  '    for (const s of [it.pop, it.grow]) for (let i = 0; i < 8; i++) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) / 480; s.x += s.v / 480; }',
-  '    it.el.style.transform = `translateY(${-(it.grow.x - 1) * 16}px) scale(${Math.max(0, it.pop.x) * it.grow.x})`;',
-  '  }',
-  '  requestAnimationFrame(frame);',
   '}'
 ].join('\n');
 
@@ -26384,4 +25347,1587 @@ CODE['lock-screen-button-press-hint'] = [
   '}',
   '// lift before QUIET: a bounce hint (spring response 0.3 s, damping 0.8, kick 3.5 /s)',
   '// slide out past the button + 10 px: cancel; slide back in: the hold starts again'
+].join('\n');
+
+/* ===== Apple native: the rest of Gestures and scrolling, then System surfaces (recipes from the Apple audit) ===== */
+
+/* ---------- jiggle mode ---------- */
+demos['jiggle-mode'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="ajg" tabindex="0" role="application" aria-label="Jiggle mode, the home screen edit mode. Touch and hold an app for its menu, then choose Edit Home Screen, or hold empty space. The icons wiggle; drag one to move it, tap a minus to remove it, tap Done to stop. Keys: E edits, Escape or D is Done."><div class="st"><div class="hs"><div class="ajg-bar"><button type="button" class="bb ed" tabindex="-1">Edit</button><button type="button" class="bb dn" tabindex="-1">Done</button></div><div class="apps"></div><div class="hi" aria-hidden="true"></div><div class="dim" aria-hidden="true"></div><ul class="ajg-menu" role="menu"><li data-a="edit">Edit Home Screen<svg viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.5"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.5"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.5"/><path d="M11 16.5l1-3 3.5-3.5 2 2-3.5 3.5z"/></svg></li><li data-a="share">Share App<svg viewBox="0 0 20 20"><path d="M10 12.5V3M6.8 6.2L10 3l3.2 3.2M6.5 9H5.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 14.5 9h-1"/></svg></li><li data-a="remove" class="red">Remove App<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M7 10h6"/></svg></li></ul><div class="ajg-al" role="alertdialog" aria-label="Remove app"><b class="at"></b><small>Removing from Home Screen will keep the app in your App Library.</small><button type="button" data-r="delete" class="red">Delete App</button><button type="button" data-r="home">Remove from Home Screen</button><button type="button" data-r="cancel">Cancel</button></div></div><div class="ajg-rd" aria-live="polite">Touch and hold an app.</div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), hs = $('.hs'), appsEl = $('.apps'), menu = $('.ajg-menu'), al = $('.ajg-al'), rd = $('.ajg-rd'), gf = $('.gf');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = hs.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }   // home-screen coords
+  var G = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  var APPS = [
+    ['Messages', 'linear-gradient(#67f57d,#0bbd2a)', '<path d="M15 6.5c-5.2 0-9.3 3.4-9.3 7.6 0 2.4 1.3 4.5 3.4 5.9-.2 1.6-1 3-2.2 4 2.3 0 4.2-.9 5.6-2.1.8.2 1.6.3 2.5.3 5.2 0 9.3-3.4 9.3-7.6S20.2 6.5 15 6.5z" fill="#fff"/>'],
+    ['Weather', 'linear-gradient(#4aa8ff,#1d5fe0)', '<circle cx="12" cy="12" r="4.4" fill="#ffd23a"/><path d="M11 23.5h10.5a4 4 0 0 0 .3-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 11 23.5z" fill="#fff"/>'],
+    ['Music', 'linear-gradient(#ff6b85,#fa2d48)', '<path d="M12 21V8.5l10-2.3V19" ' + G + '/><circle cx="9.6" cy="21" r="2.6" fill="#fff"/><circle cx="19.6" cy="19" r="2.6" fill="#fff"/>'],
+    ['Notes', 'linear-gradient(#fff 0 26%,#ffd60a 26% 30%,#fffbe8 30%)', '<path d="M8 15h14M8 19.5h14M8 24h9" stroke="#c9c2a6" stroke-width="1.6" stroke-linecap="round"/>'],
+    ['Camera', 'linear-gradient(#e4e4e8,#9c9ca3)', '<rect x="5" y="9" width="20" height="14" rx="3" fill="#3a3a3f"/><circle cx="15" cy="16" r="4.2" fill="#9c9ca3" stroke="#1c1c1e" stroke-width="1.6"/><rect x="11" y="6.5" width="8" height="3.5" rx="1" fill="#3a3a3f"/>'],
+    ['Maps', 'linear-gradient(135deg,#9ce59a 0 45%,#f2f0e8 45% 55%,#7ec7ff 55%)', '<path d="M15 6c-3.6 0-6 2.6-6 5.8 0 4.3 6 11.2 6 11.2s6-6.9 6-11.2C21 8.6 18.6 6 15 6z" fill="#ff3b30"/><circle cx="15" cy="12" r="2.2" fill="#fff"/>'],
+    ['Photos', '#fff', '<g transform="translate(15 15)"><ellipse rx="3.2" ry="6" cy="-5" fill="#ffb800"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff7a00" opacity=".85" transform="rotate(60)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#ff3b6b" opacity=".85" transform="rotate(120)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#c44dff" opacity=".85" transform="rotate(180)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#22b8ff" opacity=".85" transform="rotate(240)"/><ellipse rx="3.2" ry="6" cy="-5" fill="#2dd36f" opacity=".85" transform="rotate(300)"/></g>'],
+    ['Settings', 'linear-gradient(#a8a8ae,#6c6c72)', '<circle cx="15" cy="15" r="7.2" fill="none" stroke="#2c2c2e" stroke-width="3.4" stroke-dasharray="2.4 2.2"/><circle cx="15" cy="15" r="5.2" fill="#d8d8dc"/><circle cx="15" cy="15" r="2" fill="#6c6c72"/>']
+  ];
+  // ---- the wiggle. No Apple value exists (SpringBoard is private). Community recreations [source: open-source AlexGivens UIView+Wiggle gist]:
+  // rotation +-0.02 rad (+-1.15 deg), one-way 0.14 s +-0.025 s random per icon; vertical bob 0 to 2 pt, one-way 0.18 s +-0.025 s;
+  // autoreverse, ease-in-out, infinite. Each icon gets its own random durations, so icons drift in and out of phase.
+  var ROT = 0.02 * 180 / Math.PI, BOB = 2;
+  var apps = APPS.map(function (d, i) {
+    var el = document.createElement('div'); el.className = 'app';
+    el.innerHTML = '<div class="wig"><span class="ic" style="background:' + d[1] + '"><svg viewBox="0 0 30 30" aria-hidden="true">' + d[2] + '</svg></span><i class="del" aria-label="Remove ' + d[0] + '"></i></div><span class="nm">' + d[0] + '</span>';
+    appsEl.appendChild(el);
+    return { n: d[0], el: el, wig: el.querySelector('.wig'), x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, gone: false,
+      rp: 0.14 + (Math.random() * 0.05 - 0.025), bp: 0.18 + (Math.random() * 0.05 - 0.025), ph: Math.random() * 2, amp: 0 };
+  });
+  var order = apps.slice();
+  function shown() { return order.filter(function (a) { return !a.gone; }); }
+  function slot(i) { return [10 + (i % 4) * 80, 50 + Math.floor(i / 4) * 78]; }    // app box top-left; icon is centred in the 80 px cell
+  function center(i) { var p = slot(i); return [p[0] + 40, p[1] + 23]; }
+  function retarget(snap) { shown().forEach(function (a, i) { var p = slot(i); a.tx = p[0]; a.ty = p[1]; if (snap && !(drag && drag.a === a)) { a.x = a.tx; a.y = a.ty; a.vx = a.vy = 0; } }); }
+  retarget(true);
+  // drop and make-room spring: response 0.35 s, damping 0.8 [estimated: WWDC18-803 only gives ~80 % damping for motion with momentum]
+  var K = Math.pow(2 * Math.PI / 0.35, 2), CD = 4 * Math.PI * 0.8 / 0.35;
+  var HOLD = 0.5;    // s still hold for the app menu [estimated: about the 0.5 s long-press default, not documented for SpringBoard]
+  var SLOP = 10;     // px a finger may move before a hold cancels (allowableMovement 10 pt) [doc for UILongPressGestureRecognizer]
+  var PRESS = 0.15, PICK = 4, DWELL = 0.18;   // edit-mode pickup and the neighbour dwell [estimated]
+
+  var editing = false, mode = 'idle', g = null, drag = null, menuApp = null, alApp = null, now = 0, amp = 0;
+  function say(t) { rd.textContent = t; }
+  var autoActing = false;
+  function setEditing(on) {
+    if (on === editing) return; editing = on; root.classList.toggle('ed', on);
+    root.classList.toggle('own', on && !autoActing);   // only an edit session the person started takes touch-drags from the page
+    [].forEach.call(root.querySelectorAll('.bb'), function (b) { b.tabIndex = on ? 0 : -1; });
+    if (!on) { if (drag) drop(); say('Done: editing ends'); }
+    else say('Editing: drag to move, tap a minus to remove, Done to stop.');
+  }
+  function openMenu(a) {
+    menuApp = a; mode = 'menu'; a.el.classList.remove('hold'); a.el.classList.add('sel'); root.classList.add('mn');
+    var c = [a.x + 40, a.y + 23], mx = Math.max(6, Math.min(334 - 150, c[0] - 30)), my = c[1] + 30;
+    if (my + 86 > 222) my = c[1] - 30 - 86;
+    menu.style.left = mx + 'px'; menu.style.top = my + 'px'; menu.style.transformOrigin = (c[0] - mx) + 'px ' + (my > c[1] ? 0 : 86) + 'px';
+    say('App menu: Edit Home Screen starts the wiggle');
+  }
+  function closeMenu() { if (menuApp) menuApp.el.classList.remove('sel'); menuApp = null; root.classList.remove('mn'); [].forEach.call(menu.children, function (li) { li.classList.remove('hot'); }); if (mode === 'menu') mode = 'idle'; }
+  function menuAct(act) {
+    var a = menuApp; closeMenu();
+    if (act === 'edit') setEditing(true);
+    else if (act === 'remove') askRemove(a);
+    else say('Share App: the share sheet would open');
+  }
+  function askRemove(a) { alApp = a; $('.at').textContent = 'Remove "' + a.n + '"?'; root.classList.add('alo'); mode = 'alert'; say('Remove asks first'); }
+  function alAct(r) {
+    var a = alApp; root.classList.remove('alo'); alApp = null; mode = 'idle';
+    [].forEach.call(al.querySelectorAll('button'), function (b) { b.classList.remove('hot'); });
+    if (r === 'cancel' || !a) { say('Cancelled'); return; }
+    var opt = { duration: RM ? 120 : 220, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' };   // shrink [estimated]
+    a.wig.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: RM ? 'scale(1)' : 'scale(.2)', opacity: 0 }], opt);
+    a.el.querySelector('.nm').animate([{ opacity: 1 }, { opacity: 0 }], opt);
+    a.el.classList.add('gone');
+    setTimeout(function () { a.gone = true; a.el.style.visibility = 'hidden'; retarget(false); }, opt.duration);
+    say(r === 'delete' ? a.n + ' deleted' : a.n + ' removed from the Home Screen (still in the App Library)');
+  }
+  function restoreAll() {   // demo only: puts removed apps back so the loop can repeat
+    apps.forEach(function (a) { if (!a.gone) return; a.gone = false; a.el.classList.remove('gone'); a.el.style.visibility = ''; a.wig.getAnimations().forEach(function (n) { n.cancel(); }); a.el.querySelector('.nm').getAnimations().forEach(function (n) { n.cancel(); }); });
+    retarget(true);
+  }
+  // ---- drag
+  function lift(a, p) { drag = { a: a, ox: a.x - p.x, oy: a.y - p.y, s: [], pend: -1, pt: 0 }; a.el.classList.add('lift'); a.vx = a.vy = 0; sample(p); say('Moving ' + a.n); }
+  function sample(p) { var s = drag.s; s.push([now, p.x, p.y]); while (s.length > 2 && now - s[0][0] > 0.1) s.shift(); }
+  function follow(p) { var a = drag.a; a.x = Math.max(-20, Math.min(280, p.x + drag.ox)); a.y = Math.max(20, Math.min(170, p.y + drag.oy)); sample(p); }
+  function hovered() { var a = drag.a, best = -1, bd = 1e9, n = shown().length; for (var i = 0; i < n; i++) { var c = center(i), d = Math.hypot(c[0] - (a.x + 40), c[1] - (a.y + 23)); if (d < bd) { bd = d; best = i; } } return best; }
+  function moveSlot(a, to) { var vis = shown(), k = 0; vis.splice(vis.indexOf(a), 1); vis.splice(to, 0, a); order = order.map(function (o) { return o.gone ? o : vis[k++]; }); retarget(false); }
+  function dwell() { var cur = shown().indexOf(drag.a), s = hovered(); if (s < 0 || s === cur) { drag.pend = -1; return; } if (s !== drag.pend) { drag.pend = s; drag.pt = now; return; } if (now - drag.pt >= DWELL) { moveSlot(drag.a, s); drag.pend = -1; } }
+  function drop() {
+    if (!drag) return; var d = drag, a = d.a, s = hovered(), cur = shown().indexOf(a);
+    if (s >= 0 && s !== cur) moveSlot(a, s);
+    var q = d.s, v = [0, 0]; if (q.length > 1 && now - q[q.length - 1][0] < 0.06) { var dt = q[q.length - 1][0] - q[0][0]; if (dt > 0.008) v = [(q[q.length - 1][1] - q[0][1]) / dt, (q[q.length - 1][2] - q[0][2]) / dt]; }
+    a.vx = Math.max(-2500, Math.min(2500, v[0])); a.vy = Math.max(-2500, Math.min(2500, v[1]));   // release velocity kept
+    a.el.classList.remove('lift'); drag = null; retarget(false); say('Dropped');
+  }
+  // ---- hit tests in home-screen coords
+  function appAt(p) { var vis = shown(); for (var i = 0; i < vis.length; i++) { var a = vis[i]; if (p.x > a.x + 14 && p.x < a.x + 66 && p.y > a.y - 4 && p.y < a.y + 50) return a; } return null; }
+  function delAt(p) { var vis = shown(); for (var i = 0; i < vis.length; i++) { var a = vis[i]; if (Math.hypot(p.x - (a.x + 17), p.y - (a.y + 3)) < 12) return a; } return null; }
+  function inEl(el, p) { var r = el.getBoundingClientRect(), h = hs.getBoundingClientRect(); var x = (r.left - h.left) / SC, y = (r.top - h.top) / SC; return p.x >= x && p.x <= x + r.width / SC && p.y >= y && p.y <= y + r.height / SC; }
+
+  function down(p) {
+    if (mode === 'alert') { var bs = al.querySelectorAll('button'); for (var i = 0; i < bs.length; i++) if (inEl(bs[i], p)) { g = { k: 'al', r: bs[i].getAttribute('data-r'), el: bs[i] }; bs[i].classList.add('hot'); return; } g = { k: 'none' }; return; }
+    if (mode === 'menu') { for (var j = 0; j < menu.children.length; j++) if (inEl(menu.children[j], p)) { g = { k: 'mi', a: menu.children[j].getAttribute('data-a'), el: menu.children[j] }; menu.children[j].classList.add('hot'); return; } closeMenu(); g = { k: 'none' }; say('Menu closed'); return; }
+    if (editing) {
+      if (inEl($('.dn'), p)) { g = { k: 'done' }; return; }
+      if (inEl($('.ed'), p)) { g = { k: 'editbtn' }; return; }
+      var dA = delAt(p); if (dA) { g = { k: 'del', a: dA }; return; }
+      var a = appAt(p); if (a) { g = { k: 'press', a: a, x: p.x, y: p.y, t: now }; return; }
+      if (p.y > 205) { g = { k: 'home', y: p.y }; return; }
+      g = { k: 'none' }; return;
+    }
+    var b = appAt(p);
+    if (b) { g = { k: 'hold', a: b, x: p.x, y: p.y, t: now }; b.el.classList.add('hold'); return; }
+    g = { k: 'hold', a: null, x: p.x, y: p.y, t: now };   // empty wallpaper also enters editing
+  }
+  function move(p) {
+    if (!g) return;
+    if (g.k === 'hold' && Math.hypot(p.x - g.x, p.y - g.y) > SLOP) { if (g.a) g.a.el.classList.remove('hold'); g = { k: 'none' }; return; }   // a moving finger is a scroll
+    if (g.k === 'menuheld' && Math.hypot(p.x - g.x, p.y - g.y) > SLOP) {   // drag out of the menu: editing starts with the app in hand
+      var a = menuApp; closeMenu(); setEditing(true); lift(a, { x: g.x, y: g.y }); g = { k: 'drag' }; follow(p); return;
+    }
+    if (g.k === 'press' && Math.hypot(p.x - g.x, p.y - g.y) > PICK) { var pa = g.a; g = { k: 'drag' }; lift(pa, p); return; }
+    if (g.k === 'drag' && drag) follow(p);
+  }
+  function up(p, cancel) {
+    if (!g) return; var gg = g; g = null;
+    if (gg.k === 'hold' && gg.a) gg.a.el.classList.remove('hold');
+    if (gg.k === 'drag') drop();
+    if (cancel) return;
+    if (gg.k === 'al') { gg.el.classList.remove('hot'); if (inEl(gg.el, p)) alAct(gg.r); }
+    else if (gg.k === 'mi') { gg.el.classList.remove('hot'); if (inEl(gg.el, p)) menuAct(gg.a); }
+    else if (gg.k === 'menuheld') say('Menu stays open after you let go');
+    else if (gg.k === 'done') setEditing(false);
+    else if (gg.k === 'editbtn') say('Edit opens wallpaper, widget and icon options (not shown)');
+    else if (gg.k === 'del' && Math.hypot(p.x - (gg.a.x + 17), p.y - (gg.a.y + 3)) < 14) askRemove(gg.a);
+    else if (gg.k === 'home' && gg.y - p.y > 30) setEditing(false);
+  }
+  function tick() {   // hold timers
+    if (g && g.k === 'hold' && now - g.t >= HOLD) {
+      if (g.a) { var a = g.a; g = { k: 'menuheld', x: g.x, y: g.y }; openMenu(a); }
+      else { g = { k: 'none' }; setEditing(true); }
+    }
+    if (g && g.k === 'press' && now - g.t >= PRESS) { var pa = g.a; g = { k: 'drag' }; lift(pa, { x: pa.x + 40, y: pa.y + 23 }); }
+  }
+
+  var pid = null;
+  ctx.on(st, 'pointerdown', function (e) {
+    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
+    var p = P(e); if (p.x < 0 || p.y < 0 || p.x > 340 || p.y > 226) return;
+    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+    down(p);
+  });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
+  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
+  ctx.on(st, 'contextmenu', function (e) { e.preventDefault(); });
+  // keyboard: Enter or Space on the focused Done, Edit and alert buttons (pointer taps go through down/up above)
+  ctx.on($('.dn'), 'click', function (e) { if (e.detail === 0) { userTouch(); setEditing(false); } });
+  ctx.on($('.ed'), 'click', function (e) { if (e.detail === 0) say('Edit opens wallpaper, widget and icon options (not shown)'); });
+  [].forEach.call(al.querySelectorAll('button'), function (b) { ctx.on(b, 'click', function (e) { if (e.detail === 0 && mode === 'alert') alAct(b.getAttribute('data-r')); }); });
+  ctx.on(root, 'keydown', function (e) {
+    var k = e.key.toLowerCase(); now = performance.now() / 1000;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === 'escape' && mode !== 'alert' && mode !== 'menu' && !editing) return;   // nothing to close: Escape goes on to the page
+    if (k === 'e' || k === 'd' || k === 'escape') e.preventDefault();
+    if (k === 'e') { userTouch(); closeMenu(); setEditing(true); }
+    else if (k === 'escape' || k === 'd') { userTouch(); if (mode === 'alert') alAct('cancel'); else if (mode === 'menu') closeMenu(); else setEditing(false); }
+  });
+
+  // ---- auto demo: hold an app, menu, Edit Home Screen, drag one, tap a minus, confirm, Done
+  var A = { on: false, t: 0, dn: false }, idleAt = 0, KF = null;
+  function buildKF() {
+    var c1 = center(1), c6 = center(6), c4 = center(4), at = 0, K2 = [];
+    function k(dt, x, y, d) { at += dt; K2.push([at, x, y, d]); }
+    k(0, 170, 240, 0); k(0.6, c1[0], c1[1], 0); k(0.1, c1[0], c1[1], 1); k(HOLD + 0.25, c1[0], c1[1], 1); k(0.01, c1[0], c1[1], 0);   // hold: menu
+    var mi = [Math.max(6, Math.min(184, c1[0] - 30)) + 60, c1[1] + 30 + 14];
+    k(0.8, mi[0], mi[1], 0); k(0.1, mi[0], mi[1], 1); k(0.1, mi[0], mi[1], 0);                         // Edit Home Screen
+    k(1.0, c1[0], c1[1], 0); k(0.1, c1[0], c1[1], 1); k(0.25, c1[0] + 6, c1[1] + 4, 1); k(1.0, c6[0], c6[1], 1); k(0.5, c6[0], c6[1], 1); k(0.01, c6[0], c6[1], 0);   // drag
+    k(1.1, c4[0] - 23, c4[1] - 20, 0); k(0.1, c4[0] - 23, c4[1] - 20, 1); k(0.1, c4[0] - 23, c4[1] - 20, 0);   // minus
+    k(1.0, 170, 34 + 24 + 30 + 26 + 13, 0); k(0.1, 170, 34 + 24 + 30 + 26 + 13, 1); k(0.1, 170, 34 + 24 + 30 + 26 + 13, 0);   // Remove from Home Screen
+    k(1.5, 310, 20, 0); k(0.1, 310, 20, 1); k(0.1, 310, 20, 0);   // Done
+    k(2.0, 170, 240, 0);
+    return K2;
+  }
+  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; closeMenu(); if (mode === 'alert') alAct('cancel'); if (editing) setEditing(false); } idleAt = now + 6; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) { var a = KF[i], b = KF[i + 1]; if (t <= b[0]) { var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0]))); u = u * u * (3 - 2 * u); return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) }; } }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    if (A.t === 0) { restoreAll(); setEditing(false); closeMenu(); KF = buildKF(); }
+    A.t += dt; var q = kfAt(A.t), p = { x: q.x, y: q.y };
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + (p.x + 10) + 'px,' + (p.y + 8) + 'px)'; gf.classList.toggle('dn', q.d);
+    autoActing = true;
+    if (q.d && !A.dn) down(p); else if (q.d) move(p); else if (A.dn) up(p);
+    autoActing = false;
+    A.dn = q.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.2; }
+  }
+
+  function physics(h) {
+    tick();
+    if (drag && !(g && g.k === 'drag')) {}
+    if (drag) dwell();
+    amp += ((editing ? 1 : 0) - amp) * Math.min(1, h / 0.08);   // ease into and out of the wiggle [estimated]
+    apps.forEach(function (a) {
+      if (drag && drag.a === a) return;
+      if (RM) { a.x = a.tx; a.y = a.ty; a.vx = a.vy = 0; return; }
+      a.vx += (-K * (a.x - a.tx) - CD * a.vx) * h; a.x += a.vx * h;
+      a.vy += (-K * (a.y - a.ty) - CD * a.vy) * h; a.y += a.vy * h;
+      if (Math.abs(a.x - a.tx) < 0.05 && Math.abs(a.y - a.ty) < 0.05 && Math.abs(a.vx) < 3 && Math.abs(a.vy) < 3) { a.x = a.tx; a.y = a.ty; a.vx = a.vy = 0; }
+    });
+  }
+  function sine(t, half) { return -Math.cos(Math.PI * t / half); }   // ease-in-out back and forth, one-way time = half
+  function render() {
+    apps.forEach(function (a) {
+      a.el.style.transform = 'translate(' + a.x.toFixed(2) + 'px,' + a.y.toFixed(2) + 'px)';
+      var w = RM || (drag && drag.a === a) ? 0 : amp;
+      if (w < 0.002) { a.wig.style.transform = ''; return; }
+      var r = ROT * sine(now + a.ph, a.rp) * w, y = BOB * (0.5 - 0.5 * sine(now + a.ph * 1.3, a.bp)) * w;
+      a.wig.style.transform = 'translateY(' + y.toFixed(2) + 'px) rotate(' + r.toFixed(3) + 'deg)';
+    });
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !g && !RM && now > idleAt && mode !== 'alert') { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    acc += d; while (acc >= DT) { physics(DT); acc -= DT; }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  now = performance.now() / 1000; idleAt = now + 0.6;
+  render(); start();
+};
+CODE['jiggle-mode'] = [
+  '// no Apple numbers exist (SpringBoard is private); values from an open-source recreation (UIView+Wiggle gist)',
+  'const ROT = 0.02 * 180 / Math.PI;                 // +-0.02 rad, about 1.15 deg',
+  'const BOB = 2;                                    // 0 to 2 pt up and down',
+  'for (const icon of icons) {                       // each icon its own random clock: they drift in and out of phase',
+  '  icon.rp = 0.14 + (Math.random() * 0.05 - 0.025);   // one-way rotation time, s',
+  '  icon.bp = 0.18 + (Math.random() * 0.05 - 0.025);   // one-way bob time, s',
+  '  icon.ph = Math.random() * 2;',
+  '}',
+  'const wave = (t, half) => -Math.cos(Math.PI * t / half);   // ease-in-out, back and forth',
+  'function frame(now, amp) {                        // amp eases 0 -> 1 when editing starts',
+  '  for (const i of icons) {',
+  '    const r = ROT * wave(now + i.ph, i.rp) * amp;',
+  '    const y = BOB * (0.5 - 0.5 * wave(now + i.ph * 1.3, i.bp)) * amp;',
+  '    i.el.style.transform = `translateY(${y}px) rotate(${r}deg)`;',
+  '  }',
+  '}',
+  '// in: hold an app (~0.5 s, estimated) for its menu, then Edit Home Screen; or hold empty wallpaper',
+  '// out: Done or a swipe up on the home bar. A minus asks first: Delete App / Remove from Home Screen / Cancel'
+].join('\n');
+
+/* ---------- rubber-band overscroll ---------- */
+demos['rubber-band-overscroll'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="arb" tabindex="0" role="application" aria-label="Rubber-band overscroll. Drag the list past either end: it stretches less and less, and springs back when you let go. Flick it to coast and bounce at the end. On touch, tap the list once first so a swipe drags it instead of the page. Arrow keys fling it."><div class="st"><div class="tx"><div class="h1">Drag past the end</div><div class="h2">Past an edge the list moves less than your finger. Let go still: it decays back fast. Flick: it coasts, then bounces at the end.</div><div class="arb-rd" aria-live="polite">at rest</div><div class="arb-arm">Touch: tap the list once, then drag.</div></div><div class="ph"><div class="arb-bar"><b>Inbox</b></div><div class="vp"><div class="list"></div><i class="ind"></i></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), vp = $('.vp'), list = $('.list'), ind = $('.ind'), gf = $('.gf'), rd = $('.arb-rd');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Bjarne', '#ffd23a'], ['Hedy', '#ff7a3d'], ['Tim', '#c8ff2e'], ['Edsger', '#9a7bff'], ['Frances', '#ff4fa3'], ['Guido', '#4dffb0'], ['Joan', '#3de0ff']];
+  list.innerHTML = PEOPLE.map(function (p, i) {
+    return '<div class="row"><span class="av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="arb-tt"><b>' + p[0] + '</b><span style="width:' + (50 + (i * 37) % 45) + '%"></span></span><span class="tm">' + (9 + i) % 24 + ':0' + (i % 6) + '</span></div>';
+  }).join('');
+  var VX = 187.5, VY = 44, H = 204.5, LH = PEOPLE.length * 34, MAX = LH - H;   // viewport in stage px
+
+  // ---- the recipe. Apple documents that rubber-banding exists (UIScrollView.bounces, WWDC18-803 17:05, 31:05) but publishes no number.
+  var C = 0.55;                    // stretch b = (1 - 1/(d C / H + 1)) H [source: open-source, chpwn gist / ktiays fluid-scroll, community-measured]
+  var RATE = 0.998;                // speed x 0.998 per ms inside the bounds: UIScrollView.DecelerationRate.normal header value [source: fluid-scroll, Flutter]
+  var VSTOP = 10;                  // px/s: below this the fling stops [source: fluid-scroll 0.01 px/ms]
+  var HALF = 0.07;                 // s: a still release from a stretch decays exponentially with this half-life [source: Flutter BouncingScrollPhysics, tuned against iOS]
+  var STILL = 50;                  // px/s: release slower than this counts as still [estimated]
+  var W = Math.sqrt(100 / 0.5), Z = 1.1;   // fling into an edge: spring mass 0.5, stiffness 100 (omega 14.1), damping ratio 1.1 [source: Flutter ScrollSpringSimulation]
+  var VCAP = 5000;                 // px/s: velocity handed to the edge spring is capped [source: Flutter maxSpringTransferVelocity]
+  var SLOP = 3.5;                  // px before the drag starts [estimated: Flutter's eyeballed iOS value]
+  function band(d) { return (1 - 1 / (d * C / H + 1)) * H; }
+  function unband(y) { y = Math.min(y, H * 0.98); return (H / C) * (y / (H - y)); }
+  function rawFromShown(y) { return y < 0 ? -unband(-y) : y > MAX ? MAX + unband(y - MAX) : y; }
+  function shownFromRaw(r) { return r < 0 ? -band(-r) : r > MAX ? MAX + band(r - MAX) : r; }
+
+  var s = 0, v = 0, phase = 'rest', decay = null, drag = null, now = 0, lastSay = '';
+  function say(t) { if (t !== lastSay) { rd.textContent = t; lastSay = t; } }
+  function render() {
+    list.style.transform = 'translate3d(0,' + (-s).toFixed(2) + 'px,0)';
+    // scroll indicator: its length shrinks while the list is stretched [estimated look]
+    var over = s < 0 ? -s : s > MAX ? s - MAX : 0, len = Math.max(8, H * H / LH - over * 0.9);
+    var pos = Math.max(0, Math.min(1, s / MAX)) * (H - len);
+    ind.style.height = len.toFixed(1) + 'px'; ind.style.transform = 'translateY(' + pos.toFixed(1) + 'px)';
+    ind.classList.toggle('on', !!drag || phase !== 'rest');
+  }
+  function edge() { return s < 0 ? 0 : MAX; }
+  function out() { return s < 0 || s > MAX; }
+  function startRelease(vr) {
+    v = vr;
+    if (out()) {
+      if (Math.abs(v) < STILL) { phase = 'decay'; decay = { b: edge(), s0: s, t: 0 }; v = 0; say('let go still: exponential decay, half-life 70 ms'); }
+      else { phase = 'spring'; v = Math.max(-VCAP, Math.min(VCAP, v)); say('let go moving: spring, omega 14.1, damping 1.1'); }
+    } else if (Math.abs(v) > VSTOP) { phase = 'fling'; say('fling: speed x 0.998 per ms'); }
+    else { phase = 'rest'; v = 0; }
+  }
+  function phys(h) {
+    if (phase === 'decay') {
+      decay.t += h; s = decay.b + (decay.s0 - decay.b) * Math.pow(2, -decay.t / HALF);
+      if (Math.abs(s - decay.b) < 0.1) { s = decay.b; phase = 'rest'; say('back at the edge'); }
+    } else if (phase === 'spring') {
+      var b = edge(), a = -W * W * (s - b) - 2 * Z * W * v; v += a * h; s += v * h;
+      if (Math.abs(s - b) < 0.1 && Math.abs(v) < 5) { s = b; v = 0; phase = 'rest'; say('back at the edge'); }
+    } else if (phase === 'fling') {
+      var s0 = s; v *= Math.pow(RATE, h * 1000); s += v * h;
+      if (out()) {                // crossed an edge: hand the remaining speed to the edge spring, capped
+        v = Math.max(-VCAP, Math.min(VCAP, v)); phase = 'spring'; say('fling hit the end: spring takes the speed');
+      } else if (Math.abs(v) < VSTOP) { v = 0; phase = 'rest'; say('coasted to a stop'); }
+    }
+  }
+  // ---- one drag, used by the pointer and the ghost finger. A new touch stops any motion where it is.
+  function down(y) { drag = { y0: y, r0: 0, on: false, smp: [{ t: now, s: s }] }; v = 0; phase = 'rest'; }
+  function move(y) {
+    if (!drag) return;
+    if (!drag.on) { if (Math.abs(y - drag.y0) < SLOP) return; drag.on = true; drag.y0 = y; drag.r0 = rawFromShown(s); }
+    s = shownFromRaw(drag.r0 + (drag.y0 - y));
+    var m = drag.smp; m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 0.1) m.shift();
+    if (out()) { var d = Math.abs(rawFromShown(s) - edge()); say('pull ' + Math.round(d) + ' px, shows ' + Math.round(Math.abs(s - edge())) + ' px'); }
+    else say('tracking 1:1');
+  }
+  function up(cancel) {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = z.t - a.t;
+    // release speed is the speed of what you see over the last 100 ms (damped past the edge) [estimated]
+    var vr = cancel || now - z.t > 0.08 || dt < 0.012 ? 0 : (z.s - a.s) / dt;
+    drag = null; startRelease(vr);
+  }
+  // pointer: mouse and pen drag at once; a finger drags the list only after a tap on the tile (the shell's drag area),
+  // so a page swipe still scrolls the page
+  ctx.dragArea(vp);
+  var pid = null, idleAt = 0;
+  ctx.on(vp, 'pointerdown', function (e) {
+    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
+    pid = e.pointerId; try { vp.setPointerCapture(pid); } catch (_) {}
+    vp.classList.add('grab'); down(P(e).y);
+  });
+  ctx.on(vp, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e).y); });
+  function rel(e) { if (e.pointerId !== pid) return; pid = null;
+    // before the tile is tapped, a finger swipe is pointercancel (touch-action pan-y) and keeps scrolling the page
+    now = performance.now() / 1000; vp.classList.remove('grab'); idleAt = now + 6; up(e.type === 'pointercancel'); }
+  ctx.on(vp, 'pointerup', rel); ctx.on(vp, 'pointercancel', rel);
+  ctx.on(root, 'keydown', function (e) {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); now = performance.now() / 1000; userTouch(); idleAt = now + 6;
+    startRelease(e.key === 'ArrowDown' ? 1800 : -1800);
+  });
+
+  // ---- ghost finger: pull past the top, release still; flick to the end; stretch the bottom; flick back
+  var KF = [], at = 0, gx = 300;
+  function k(dt, y, d) { at += dt; KF.push([at, gx, y, d]); }
+  k(0, 236, 0); k(0.5, 90, 0); k(0.1, 90, 1); k(1.0, 200, 1); k(0.35, 200, 1); k(0.01, 200, 0);    // pull down, hold still, let go: decay
+  k(1.2, 220, 0); k(0.1, 220, 1); k(0.09, 120, 1); k(0.01, 110, 0);                                   // fast flick up: coasts and bounces at the end
+  k(2.2, 200, 0); k(0.1, 200, 1); k(1.0, 80, 1); k(0.3, 80, 1); k(0.01, 80, 0);                       // stretch past the bottom, let go still
+  k(1.2, 70, 0); k(0.1, 70, 1); k(0.09, 170, 1); k(0.01, 180, 0);                                     // flick back to the top
+  k(2.2, 236, 0);
+  var A = { on: false, t: 0, dn: false };
+  function userTouch() { if (A.on) { if (A.dn) up(true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 6; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        if (!a[3]) u = u * u * (3 - 2 * u); else if (b[0] - a[0] > 0.2) u = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    A.t += dt;
+    var q = kfAt(A.t);
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)'; gf.classList.toggle('dn', q.d);
+    if (q.d && !A.dn) down(q.y); else if (q.d) move(q.y); else if (A.dn) up(false);
+    A.dn = q.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    // reduced motion: no ghost finger; the physics stays, since it only answers your own drag
+    if (!A.on && !drag && !RM && now > idleAt && phase === 'rest') { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    if (!drag) { acc += d; while (acc >= DT) { phys(DT); acc -= DT; } } else acc = 0;
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  render(); start();
+};
+CODE['rubber-band-overscroll'] = [
+  '// Apple documents the bounce (UIScrollView.bounces) but no numbers; these are the community values',
+  'const C = 0.55;                                    // past an edge, pulling d shows only b:',
+  'const band = (d, H) => (1 - 1 / (d * C / H + 1)) * H;   // H = viewport height',
+  '// inside the bounds the content tracks the finger 1:1',
+  '',
+  '// let go still (under 50 px/s): exponential decay to the edge, half-life 0.07 s (Flutter BouncingScrollPhysics)',
+  'const decay = (b0, t) => b0 * Math.pow(2, -t / 0.07);',
+  '// fling: speed x 0.998 per ms (DecelerationRate.normal), stop under 10 px/s',
+  'v *= Math.pow(0.998, dt * 1000);',
+  '// fling into an edge: the speed left (capped at 5000 px/s) feeds a spring, omega 14.1, damping ratio 1.1',
+  'const W = 14.1, Z = 1.1;',
+  'v += (-W * W * (s - edge) - 2 * Z * W * v) * dt; s += v * dt;',
+  '// a new touch stops the motion where it is'
+].join('\n');
+
+/* ---------- pull-to-refresh spoke spinner ---------- */
+demos['pull-to-refresh-spoke-spinner'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="apr" tabindex="0" role="application" aria-label="Pull to refresh with the spoke spinner. Scroll the list to its top, then pull down past the line: the spinner starts turning. Let go and the list rests below the spinner while it loads, then a new message slides in. On touch, tap the list once first. Key R refreshes without a pull."><div class="st"><div class="tx"><div class="h1">Pull down at the top</div><div class="h2">Spokes appear as you pull. Past the line the spinner turns. Let go: the list rests under it while it loads.</div><div class="apr-rd" aria-live="polite">at the top</div><div class="apr-arm">Touch: tap the list once, then pull.</div></div><div class="ph"><div class="apr-bar"><b>Inbox</b><span class="stp">Updated just now</span></div><div class="vp"><div class="spin" aria-hidden="true"></div><div class="list"></div><i class="ln" aria-hidden="true"></i></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), vp = $('.vp'), list = $('.list'), spin = $('.spin'), gf = $('.gf'), rd = $('.apr-rd'), stp = $('.stp'), ln = $('.ln');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+  var PEOPLE = [['Ada', '#ff7a3d'], ['Linus', '#3de0ff'], ['Grace', '#c8ff2e'], ['Alan', '#ff4fa3'], ['Margaret', '#9a7bff'], ['Dennis', '#ffd23a'], ['Barbara', '#4dffb0'], ['Ken', '#ff9ecf'], ['Radia', '#3de0ff'], ['Edsger', '#ff7a3d'], ['Hedy', '#c8ff2e'], ['Tim', '#9a7bff']];
+  var next = 9, clock = 9 * 60 + 41;
+  function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+  function rowHtml(p, i, t) { return '<div><div class="in"><span class="dot"></span><span class="av" style="background:' + p[1] + '">' + p[0][0] + '</span><span class="apr-tt"><b>' + p[0] + '</b><span style="width:' + (48 + (i * 37) % 45) + '%"></span></span><span class="tm">' + t + '</span></div></div>'; }
+  for (var r = 0; r < 9; r++) { var d0 = document.createElement('div'); d0.className = 'row'; d0.innerHTML = rowHtml(PEOPLE[r], r, hm(clock - 7 - r * 11)); list.appendChild(d0); }
+  var spokes = [];
+  for (var k = 0; k < 12; k++) { var sk = document.createElement('i'); sk.style.transform = 'rotate(' + k * 30 + 'deg)'; spin.appendChild(sk); spokes.push(sk); }
+
+  // ---- recipe. UIRefreshControl: drag the top of the content down, the control is revealed, starts animating and
+  // notifies the app [doc]. It turns until the app calls endRefreshing(), then hides with an animation [doc].
+  // None of the numbers below is published or measured: all [estimated].
+  var T = 36;                  // px of visible pull that arms the control, just past the spinner, about 0.18 x the viewport; reached after about 69 px of finger travel [estimated]
+  var L = 36;                  // px the list rests below the top while loading, under the 22 px spinner; never deeper than the arm line [estimated]
+  var LOAD = 1.5;              // s of loading after release (app-controlled in iOS) [estimated]
+  var H = 204.5;               // demo viewport height (the list scrolls inside it)
+  var D = 700;                 // d in the rubber-band formula: the height of the phone screen this list stands for (about 700 pt), not the small tile, so a short pull arms it like on a phone [estimated]
+  var C = 0.55;                // rubber band (1 - 1/(x C/d + 1)) d [source: open-source community formula]
+  var HALF = 0.07, STILL = 50, W = Math.sqrt(200), Z = 1.1, RATE = 0.998, VSTOP = 10;   // same scroll physics as rubber-band-overscroll [source: Flutter / fluid-scroll]
+  var STEPS = 12;              // spinner steps a second, like UIActivityIndicatorView [estimated]
+  function LH() { return list.offsetHeight; }
+  function MAX() { return Math.max(0, LH() - H); }
+  function band(x) { return (1 - 1 / (x * C / D + 1)) * D; }
+  function unband(y) { y = Math.min(y, D * 0.98); return (D / C) * (y / (D - y)); }
+  // s: content offset. s < 0 is pulled down past the top. While refreshing the top edge is -L, not 0.
+  var s = 0, v = 0, phase = 'rest', dec = null, drag = null, now = 0;
+  var state = 'idle', spinT0 = 0, loadT = 0, endT = 0, pop = { x: 1, v: 0 };
+  function top() { return state === 'refreshing' ? -L : 0; }
+  function raw(y) { var t = top(), m = MAX(); return y < t ? t - unband(t - y) : y > m ? m + unband(y - m) : y; }
+  function shown(q) { var t = top(), m = MAX(); return q < t ? t - band(t - q) : q > m ? m + band(q - m) : q; }
+  function say(t) { if (rd.textContent !== t) rd.textContent = t; }
+  function render() {
+    list.style.transform = 'translate3d(0,' + (-s).toFixed(2) + 'px,0)';
+    var pull = Math.max(0, -s);
+    ln.classList.toggle('on', !!drag && state === 'idle' && pull > 4);
+    if (state === 'idle') {
+      // spokes fill in one by one as the pull grows [estimated mapping]
+      var n = Math.max(0, Math.min(12, Math.ceil((pull - 10) / (T - 10) * 12)));
+      for (var i = 0; i < 12; i++) spokes[i].style.opacity = i < n ? 0.55 : 0;
+      spin.style.transform = 'scale(' + (0.86 + 0.14 * Math.min(1, pull / T)).toFixed(3) + ')'; spin.style.opacity = 1;
+    } else {
+      var head = Math.floor((now - spinT0) * STEPS) % 12;
+      for (var j = 0; j < 12; j++) { var b = (head - j + 12) % 12; spokes[j].style.opacity = (0.22 + 0.78 * Math.max(0, 1 - b / 9)).toFixed(3); }
+      var e = state === 'ending' ? Math.max(0, 1 - (now - endT) / 0.3) : 1;   // hide: shrink and fade over ~0.3 s [estimated]
+      spin.style.transform = 'scale(' + (pop.x * e).toFixed(3) + ')'; spin.style.opacity = e.toFixed(3);
+    }
+  }
+  function arm(fromKey) {   // past the line: the spinner starts turning at once, with a small pop standing in for the haptic tick
+    state = 'armed'; spinT0 = now; pop.x = 1; pop.v = RM ? 0 : 4;
+    say(fromKey ? 'beginRefreshing(): spinner on, no pull' : 'armed: spinner turns (haptic tick). Let go to refresh');
+  }
+  function commit() {       // on release: the list rests under the spinner and loading starts now
+    state = 'refreshing'; loadT = now + LOAD; say('refreshing: the list rests under the spinner');
+  }
+  function finish() {       // endRefreshing(): hide the control, slide the list back, add the new mail
+    state = 'ending'; endT = now; if (s < 0) startRelease(0, true);
+    var p = PEOPLE[next % PEOPLE.length], row = document.createElement('div');
+    row.className = 'row ent un'; clock += 1; row.innerHTML = rowHtml(p, next, hm(clock)); next++;
+    list.insertBefore(row, list.firstChild); void row.offsetHeight; row.classList.remove('ent');
+    var rows = list.querySelectorAll('.row'); if (rows.length > 11) list.removeChild(rows[rows.length - 1]);
+    setTimeout(function () { row.classList.remove('un'); }, 2600);
+    stp.textContent = '1 new message'; stp.classList.add('nw');
+    setTimeout(function () { stp.textContent = 'Updated just now'; stp.classList.remove('nw'); }, 2200);
+    say('endRefreshing(): spinner hides, 1 new message');
+  }
+  function edge() { return state === 'refreshing' && s <= 0 ? -L : s < top() ? top() : MAX(); }
+  function out() { return s < top() || s > MAX() || (state === 'refreshing' && s < 0 && Math.abs(s + L) > 0.1); }
+  function startRelease(vr, force) {
+    v = vr;
+    if (force || out()) {
+      if (Math.abs(v) < STILL) { phase = 'decay'; dec = { b: edge(), s0: s, t: 0 }; v = 0; }
+      else { phase = 'spring'; v = Math.max(-5000, Math.min(5000, v)); }
+    } else if (Math.abs(v) > VSTOP) phase = 'fling'; else { phase = 'rest'; v = 0; }
+  }
+  function phys(h) {
+    pop.v += (-Math.pow(2 * Math.PI / 0.3, 2) * (pop.x - 1) - 4 * Math.PI * 0.8 / 0.3 * pop.v) * h; pop.x += pop.v * h;
+    if (state === 'refreshing' && now >= loadT && !drag) finish();
+    if (state === 'ending' && now - endT > 0.32 && phase === 'rest') state = 'idle';
+    if (drag) return;
+    if (phase === 'decay') {
+      dec.b = edge(); dec.t += h; s = dec.b + (dec.s0 - dec.b) * Math.pow(2, -dec.t / HALF);
+      if (Math.abs(s - dec.b) < 0.1) { s = dec.b; phase = 'rest'; }
+    } else if (phase === 'spring') {
+      var b = edge(), a = -W * W * (s - b) - 2 * Z * W * v; v += a * h; s += v * h;
+      if (Math.abs(s - b) < 0.1 && Math.abs(v) < 5) { s = b; v = 0; phase = 'rest'; }
+    } else if (phase === 'fling') {
+      v *= Math.pow(RATE, h * 1000); s += v * h;
+      if (out()) { phase = 'spring'; v = Math.max(-5000, Math.min(5000, v)); }
+      else if (Math.abs(v) < VSTOP) { v = 0; phase = 'rest'; }
+    }
+  }
+  // ---- one drag. The pull only engages at the top: scrolled down, a downward drag scrolls first.
+  function down(y) { drag = { y0: y, q0: raw(s), smp: [{ t: now, s: s }], on: false }; v = 0; phase = 'rest'; if (state === 'ending') state = 'idle'; }
+  function move(y) {
+    if (!drag) return;
+    if (!drag.on) { if (Math.abs(y - drag.y0) < 3.5) return; drag.on = true; drag.y0 = y; drag.q0 = raw(s); }
+    s = shown(drag.q0 + (drag.y0 - y));
+    var m = drag.smp; m.push({ t: now, s: s }); while (m.length > 2 && now - m[0].t > 0.1) m.shift();
+    if (state === 'idle') { if (-s >= T) arm(false); else if (s < 0) say('pulling: ' + Math.round(-s) + ' of ' + T + ' px'); else say(s > 0 ? 'scrolling: the pull only starts at the top' : 'at the top'); }
+    else if (state === 'refreshing') say('refreshing: no second pull, it settles back under the spinner');
+  }
+  function up(cancel) {
+    if (!drag) return;
+    var m = drag.smp, a = m[0], z = m[m.length - 1], dt = z.t - a.t;
+    var vr = cancel || now - z.t > 0.08 || dt < 0.012 ? 0 : (z.s - a.s) / dt;
+    drag = null;
+    if (state === 'armed') { if (cancel) { state = 'idle'; } else commit(); }
+    else if (state === 'idle' && s < 0) say('let go before the line: springs back');
+    startRelease(vr);
+  }
+  // a finger pulls the list only after a tap on the tile (the shell's drag area), so a page swipe still scrolls the page
+  ctx.dragArea(vp);
+  var pid = null, idleAt = 0;
+  ctx.on(vp, 'pointerdown', function (e) {
+    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
+    pid = e.pointerId; try { vp.setPointerCapture(pid); } catch (_) {}
+    vp.classList.add('grab'); down(P(e).y);
+  });
+  ctx.on(vp, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e).y); });
+  function rel(e) { if (e.pointerId !== pid) return; pid = null;
+    // before the tile is tapped, a finger swipe is pointercancel (touch-action pan-y) and keeps scrolling the page
+    now = performance.now() / 1000; vp.classList.remove('grab'); idleAt = now + 6; up(e.type === 'pointercancel'); }
+  ctx.on(vp, 'pointerup', rel); ctx.on(vp, 'pointercancel', rel);
+  ctx.on(root, 'keydown', function (e) {
+    if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey || e.altKey || state !== 'idle' || drag) return;
+    now = performance.now() / 1000; userTouch(); idleAt = now + 6;
+    arm(true); commit(); if (s <= 0) startRelease(0, true);   // programmatic beginRefreshing(): at the top the list moves to the rest inset; scrolled, it stays put
+  });
+
+  // ---- ghost finger: scroll down a little, pull at the top (spring back short), then pull past the line, hold, let go
+  var KF = [], at = 0, gx = 300;
+  function kk(dt, y, dn) { at += dt; KF.push([at, gx, y, dn]); }
+  kk(0, 236, 0); kk(0.5, 200, 0); kk(0.1, 200, 1); kk(0.5, 140, 1); kk(0.01, 140, 0);       // scroll down: no pull
+  kk(0.5, 90, 0); kk(0.1, 90, 1); kk(0.8, 195, 1); kk(0.4, 195, 1); kk(0.01, 195, 0);       // drag down: scrolls back first, short pull, springs back
+  kk(0.9, 70, 0); kk(0.1, 70, 1); kk(0.9, 236, 1); kk(0.7, 236, 1); kk(0.01, 236, 0);       // pull past the line, hold armed, let go
+  kk(3.4, 236, 0);
+  var A = { on: false, t: 0, dn: false };
+  function userTouch() { if (A.on) { if (A.dn) up(true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 6; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        u = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    A.t += dt;
+    var q = kfAt(A.t);
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)'; gf.classList.toggle('dn', q.d);
+    if (q.d && !A.dn) down(q.y); else if (q.d) move(q.y); else if (A.dn) up(false);
+    A.dn = q.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !drag && !RM && now > idleAt && state === 'idle' && phase === 'rest') { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    acc += d; while (acc >= DT) { phys(DT); acc -= DT; }
+    if (RM && !drag && phase !== 'rest') { s = edge(); v = 0; phase = 'rest'; }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  render(); start();
+};
+CODE['pull-to-refresh-spoke-spinner'] = [
+  '// UIRefreshControl: only at the top; it turns until the app calls endRefreshing(). Numbers are estimates',
+  'const T = 36;      // px of visible pull that arms it (about 69 px of finger travel)',
+  'const L = 36;      // px the list rests below the top while loading',
+  'const D = 700;     // rubber band on the phone height, not the small view',
+  'const band = x => (1 - 1 / (x * 0.55 / D + 1)) * D;',
+  'function onPull(fingerDy) {',
+  '  const pull = band(fingerDy);',
+  '  const n = Math.max(0, Math.min(12, Math.ceil((pull - 10) / (T - 10) * 12)));',
+  '  spokes.forEach((s, i) => s.style.opacity = i < n ? 0.55 : 0);   // spokes appear one by one',
+  '  if (pull >= T && state === "idle") { state = "armed"; spinFrom = now; }   // turns while the finger is down',
+  '}',
+  'function onRelease() {',
+  '  if (state === "armed") { state = "refreshing"; restAt(-L); load().then(endRefreshing); }',
+  '  else springBack();',
+  '}',
+  '// spinning: 12 steps a second, a trail that fades over 9 spokes; endRefreshing: shrink and fade over 0.3 s'
+].join('\n');
+
+/* ---------- interruptible spring hand-off ---------- */
+demos['interruptible-spring-hand-off'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="ash" tabindex="0" role="application" aria-label="Interruptible spring hand-off. Tap a track to send the three knobs there, tap again while they move, or drag and throw. Left and right arrow keys also move them."><div class="st"><div class="ash-hint">Tap a track, tap again mid-move, or drag and throw</div><canvas class="cv" width="720" height="520" aria-hidden="true"></canvas><div class="row" data-i="0"><div class="lb"><b>bounce 0</b><small>.smooth</small></div><div class="tr"><i class="tg"></i><i class="kn"></i></div></div><div class="row" data-i="1"><div class="lb"><b>bounce 0.15</b><small>.snappy</small></div><div class="tr"><i class="tg"></i><i class="kn"></i></div></div><div class="row" data-i="2"><div class="lb"><b>bounce 0.3</b><small>.bouncy</small></div><div class="tr"><i class="tg"></i><i class="kn"></i></div></div><div class="ft"><span>duration 0.5 s, velocity kept. Taps: bounce 0</span><span class="md">at rest</span></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), cv = root.querySelector('.cv'), cx = cv.getContext('2d');
+  var gf = root.querySelector('.gf'), mdEl = root.querySelector('.md');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+
+  // Apple spring mapping [doc WWDC23-10158 19:26, checked against Apple's Spring doc examples:
+  // Spring(duration 0.5, bounce 0.3) = mass 1, stiffness 157.9, damping 17.6]: stiffness (2pi/duration)^2,
+  // damping 4pi(1 - bounce)/duration for bounce >= 0. Same as response/dampingRatio with ratio = 1 - bounce.
+  // Base bounce of .smooth / .snappy / .bouncy is 0 / 0.15 / 0.3, default duration 0.5 [doc: Animation.smooth/snappy/bouncy(duration:extraBounce:)].
+  // Animation.default is a different spring: response 0.55, dampingFraction 1.0 [doc Animation.default].
+  function sp(response, ratio) { return { k: Math.pow(2 * Math.PI / response, 2), c: 4 * Math.PI * ratio / response }; }
+  var BOUNCE = [0, 0.15, 0.3];
+  var DEF = BOUNCE.map(function (b) { return sp(0.5, 1 - b); });   // Spring(duration 0.5, bounce b)
+  var INTER = sp(0.15, 0.86);                                       // .interactiveSpring default: response 0.15, damping 0.86, blendDuration 0.25 [doc]
+  var BLEND = 0.25;                                                 // the first 0.25 s of a drag blends response 0.5 -> 0.15 [doc value; linear blend curve is estimated]
+  var TX = 100, TW = 244, PAD = 14, L0 = TX + PAD, L1 = TX + TW - PAD, LEN = L1 - L0;
+  var rows = [].map.call(root.querySelectorAll('.row'), function (el, i) {
+    return { el: el, kn: el.querySelector('.kn'), tg: el.querySelector('.tg'), x: 0.2 * LEN, v: 0, T: 0.2 * LEN, p: DEF[i], hist: [] };
+  });
+  // a slider-like knob stops at the track ends, as UISlider does (rubber-banding is a scroll-view behaviour)
+  function clampT(x) { return Math.max(0, Math.min(LEN, x)); }
+
+  var drag = null, mode = 'at rest', now = 0;
+  var trail = [];                                     // finger samples for release velocity (60 ms window, 50 ms stale cut-off: estimated; Apple only says to use the touch history)
+  function vel() {
+    var n = trail.length; if (n < 2) return 0;
+    var a = trail[n - 1]; if (now - a.t > 0.05) return 0;
+    var b = a; for (var i = n - 2; i >= 0; i--) { b = trail[i]; if (a.t - b.t >= 0.06) break; }
+    var dt = a.t - b.t; return dt > 0.008 ? (a.x - b.x) / dt : 0;
+  }
+  function inField(p) { return p.x > TX - 8 && p.x < TX + TW + 8 && p.y > 40 && p.y < 216; }
+  function setAll(x, params) { rows.forEach(function (r, i) { r.T = x; r.p = params || DEF[i]; }); }
+
+  function down(p) {
+    if (!inField(p)) return false;
+    drag = { x0: p.x, moved: false, off: 0, t0: now };
+    trail = [{ x: p.x, t: now }];
+    root.classList.add('pr');                                // feedback at touch-down [doc WWDC18-803 50:24]
+    // catch: a finger that lands on a moving knob grabs it at once, no hysteresis, offset kept
+    // [estimated: follows WWDC18-803 "touch and content move as one"; a custom control's catch rule is app code]
+    var k = rows[Math.max(0, Math.min(2, Math.round((p.y - 62) / 62)))];
+    if (Math.abs(k.v) > 1 && Math.abs((k.x + L0) - p.x) < 22) {
+      drag.moved = true; drag.off = (k.x + L0) - p.x;
+      setAll(clampT(p.x + drag.off - L0), INTER); mode = 'caught mid-flight';
+    }
+    return true;
+  }
+  function move(p) {
+    if (!drag) return;
+    trail.push({ x: p.x, t: now }); if (trail.length > 30) trail.shift();
+    if (!drag.moved && Math.abs(p.x - drag.x0) > 10) {        // 10 pt hysteresis before a drag starts
+      drag.moved = true; drag.off = (rows[1].x + L0) - drag.x0;
+      if (Math.abs(drag.off) > 22) drag.off = 0;              // grabbed the track, not the knob
+      drag.t0 = now;
+    }
+    if (drag.moved) { setAll(clampT(p.x + drag.off - L0), INTER); mode = 'interactive spring, retargeting'; }
+  }
+  function up(p, cancel) {
+    if (!drag) return;
+    root.classList.remove('pr');
+    if (cancel) { drag = null; setAll(Math.max(0, Math.min(LEN, rows[1].T))); return; }
+    var target;
+    if (drag.moved) {
+      var v = vel();
+      // throw: coast with the scroll deceleration rate 0.998 and land there, clamped to the track
+      target = (p.x + drag.off - L0) + (v / 1000) * 0.998 / (1 - 0.998);
+      mode = 'released, spring keeps ' + Math.round(Math.abs(v)) + ' pt/s';
+    } else if (!inField(p)) { drag = null; mode = 'dragged out: tap cancelled'; return; }   // confirm only on touch-up inside [doc WWDC18-803 51:12]
+    else { target = p.x - L0; mode = 'tap, spring retargets'; }
+    setAll(Math.max(0, Math.min(LEN, target)));
+    drag = null;
+  }
+
+  // ---- pointer input, only after pointerdown on the demo ----
+  var pid = null;
+  ctx.on(st, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    userTouch();
+    now = performance.now() / 1000;
+    if (!down(P(e))) return;
+    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+  });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
+  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
+  ctx.on(root, 'keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      userTouch(); e.preventDefault();
+      setAll(e.key === 'ArrowLeft' ? 0 : LEN); mode = 'key, spring retargets';
+    }
+  });
+
+  // ---- auto demo: the same down/move/up calls, driven by a ghost finger ----
+  var ROWY = 125;
+  var KF = [ // t, x, y, down
+    [0, 300, 236, 0], [0.5, L0 + 0.85 * LEN, ROWY, 0], [0.62, L0 + 0.85 * LEN, ROWY, 1], [0.7, L0 + 0.85 * LEN, ROWY, 0],
+    [0.95, L0 + 0.12 * LEN, ROWY + 6, 0], [1.02, L0 + 0.12 * LEN, ROWY + 6, 1], [1.1, L0 + 0.12 * LEN, ROWY + 6, 0],
+    [2.6, L0 + 0.12 * LEN, ROWY, 0], [2.9, L0 + 0.12 * LEN, ROWY, 1], [3.3, L0 + 0.32 * LEN, ROWY, 1],
+    [3.42, L0 + 0.58 * LEN, ROWY, 1], [3.43, L0 + 0.6 * LEN, ROWY, 0],
+    [5.2, L0 + 0.5 * LEN, ROWY + 30, 0], [5.4, L0 + 0.45 * LEN, ROWY, 0], [5.5, L0 + 0.45 * LEN, ROWY, 1], [5.58, L0 + 0.45 * LEN, ROWY, 0],
+    [5.75, L0 + 0.05 * LEN, ROWY - 4, 0], [5.8, L0 + 0.05 * LEN, ROWY - 4, 1], [5.88, L0 + 0.05 * LEN, ROWY - 4, 0],
+    [7.6, 300, 236, 0]
+  ];
+  var A = { on: false, t: 0, dn: false }, idleAt = 0, IDLE = 3.2;
+  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 6; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); u = Math.max(0, Math.min(1, u));
+        if (!a[3]) u = u * u * (3 - 2 * u);
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    A.t += dt;
+    var k = kfAt(A.t), p = { x: k.x, y: k.y };
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+    gf.classList.toggle('dn', k.d);
+    if (k.d && !A.dn) down(p); else if (k.d) move(p); else if (A.dn) up(p);
+    A.dn = k.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  }
+
+  // ---- fixed-step physics, the same at 60 and 144 Hz ----
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, sampT = 0;
+  // exact damped-spring solution over h, mass 1, from (x - T, v)
+  function exact(r, k, c, h) {
+    var w = Math.sqrt(k), z = c / (2 * w), x0 = r.x - r.T, v0 = r.v, e, x, v;
+    if (z < 0.9999) {
+      var wd = w * Math.sqrt(1 - z * z), A = x0, B = (v0 + z * w * x0) / wd, co = Math.cos(wd * h), si = Math.sin(wd * h);
+      e = Math.exp(-z * w * h);
+      x = e * (A * co + B * si); v = e * ((B * wd - z * w * A) * co - (A * wd + z * w * B) * si);
+    } else if (z < 1.0001) {
+      var B1 = v0 + w * x0; e = Math.exp(-w * h);
+      x = (x0 + B1 * h) * e; v = (B1 - w * (x0 + B1 * h)) * e;
+    } else {
+      var q = w * Math.sqrt(z * z - 1), r1 = -z * w + q, r2 = -z * w - q, C2 = (v0 - r1 * x0) / (r2 - r1), C1 = x0 - C2;
+      var e1 = Math.exp(r1 * h), e2 = Math.exp(r2 * h);
+      x = C1 * e1 + C2 * e2; v = C1 * r1 * e1 + C2 * r2 * e2;
+    }
+    r.x = r.T + x; r.v = v;
+  }
+  function physics(h) {
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (RM) { r.x = r.T; r.v = 0; continue; }
+      var pk = r.p.k, pc = r.p.c;
+      if (r.p === INTER && drag && drag.moved && now - drag.t0 < BLEND) {   // blendDuration: response 0.5 -> 0.15
+        var u = (now - drag.t0) / BLEND, resp = 0.5 + (0.15 - 0.5) * u;
+        pk = Math.pow(2 * Math.PI / resp, 2); pc = 4 * Math.PI * 0.86 / resp;
+      }
+      exact(r, pk, pc, h);                           // closed-form step: exact overshoot at any dt
+      if (Math.abs(r.x - r.T) < 0.001 && Math.abs(r.v) < 0.01) { r.x = r.T; r.v = 0; }
+    }
+  }
+  function render() {
+    var moving = false;
+    rows.forEach(function (r) {
+      r.kn.style.transform = 'translateX(' + (PAD + r.x).toFixed(2) + 'px)';
+      r.tg.style.transform = 'translateX(' + (PAD + r.T).toFixed(2) + 'px)';
+      if (r.v !== 0) moving = true;
+    });
+    if (!moving && !drag && mode !== 'at rest' && mode.indexOf('settled') < 0 && mode.indexOf('cancelled') < 0) mode = 'settled';
+    mdEl.textContent = mode;
+    // velocity trace under each track: a smooth line means no velocity jumps at hand-off
+    cx.setTransform(2, 0, 0, 2, 0, 0); cx.clearRect(0, 0, 360, 260);
+    rows.forEach(function (r, i) {
+      var y0 = 42 + i * 62 + 45, h = r.hist;
+      cx.strokeStyle = '#ffffff12'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(TX, y0); cx.lineTo(TX + TW, y0); cx.stroke();
+      if (h.length < 2) return;
+      cx.strokeStyle = ['#64d2ff', '#5e9cff', '#bf5af2'][i]; cx.lineWidth = 1.4; cx.beginPath();
+      for (var j = 0; j < h.length; j++) {
+        var x = TX + TW - (h.length - 1 - j) * (TW / 120), y = y0 - Math.max(-9, Math.min(9, h[j] / 70));
+        if (j) cx.lineTo(x, y); else cx.moveTo(x, y);
+      }
+      cx.stroke();
+    });
+  }
+  function frame(ts) {
+    raf = 0;
+    var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !drag && !RM && now > idleAt) { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    acc += d;
+    while (acc >= DT) { physics(DT); acc -= DT; }
+    sampT += d;
+    while (sampT >= 1 / 60) {                       // trace sampled on a fixed clock
+      sampT -= 1 / 60;
+      rows.forEach(function (r) { r.hist.push(r.v); if (r.hist.length > 121) r.hist.shift(); });
+    }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  render(); start();
+};
+CODE['interruptible-spring-hand-off'] = [
+  '// Apple spring mapping (WWDC23-10158): stiffness (2 pi / duration)^2, damping 4 pi (1 - bounce) / duration',
+  'const spring = (dur, bounce) => ({ k: (2 * Math.PI / dur) ** 2, c: 4 * Math.PI * (1 - bounce) / dur });',
+  'const SMOOTH = spring(0.5, 0), SNAPPY = spring(0.5, 0.15), BOUNCY = spring(0.5, 0.3);',
+  'const INTERACTIVE = { k: (2 * Math.PI / 0.15) ** 2, c: 4 * Math.PI * 0.86 / 0.15 };   // .interactiveSpring',
+  '',
+  '// the key: a new target never resets the velocity',
+  'function retarget(knob, target, p) { knob.T = target; knob.p = p; }   // knob.v is kept',
+  'function step(knob, dt) {',
+  '  const a = -knob.p.k * (knob.x - knob.T) - knob.p.c * knob.v;',
+  '  knob.v += a * dt; knob.x += knob.v * dt;',
+  '}',
+  '// drag: after 10 pt, each move retargets the interactive spring (offset kept)',
+  '// release: one spring with the carried velocity; a throw aims at the projected stop',
+  'const projected = x + (v / 1000) * 0.998 / (1 - 0.998);'
+].join('\n');
+
+/* ---------- momentum-projected corner throw ---------- */
+demos['momentum-projected-corner-throw'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="amt" tabindex="0" role="application" aria-label="Momentum-projected corner throw. Flick the small video tile and it lands in the corner the flick was heading for. Arrow keys send it to a corner."><div class="st"><div class="tx"><div class="h1">Flick the small tile</div><div class="h2">It lands where the flick was heading, not at the corner nearest your release.</div><div class="lg"><span class="lt">teaching overlay, not drawn on the phone</span><span><i class="d rel"></i>release point</span><span><i class="d prj"></i>projected stop (0.998)</span><span><i class="d nr"></i>nearest to release</span></div><div class="amt-rd">at rest</div></div><div class="ph"><div class="amt-sc"><div class="far"><i class="hd"></i><i class="bd"></i></div><div class="amt-sb"><span>9:41</span><span class="bt"></span></div><i class="slot" data-c="0"></i><i class="slot" data-c="1"></i><i class="slot" data-c="2"></i><i class="slot" data-c="3"></i><div class="pip"><i class="hd"></i><i class="bd"></i><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4zM9.5 12.5a3 3 0 0 1 5-1.5M14.5 15.5a3 3 0 0 1-5 1.2M14.5 9.6v1.6h-1.6M9.5 18v-1.6h1.6"/></svg></div></div></div><svg class="ov" viewBox="0 0 360 260" aria-hidden="true"><line class="ln" x1="0" y1="0" x2="0" y2="0"/><circle class="rel" r="3.5"/><circle class="prj" r="4"/><rect class="nr" rx="5" ry="5"/></svg><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var st = root.querySelector('.st'), pip = root.querySelector('.pip'), gf = root.querySelector('.gf'), rd = root.querySelector('.amt-rd');
+  var ov = { ln: root.querySelector('.ov .ln'), rel: root.querySelector('.ov circle.rel'), prj: root.querySelector('.ov circle.prj'), nr: root.querySelector('.ov rect.nr') };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+
+  // Phone screen at 126 css px for a 375 pt wide screen: 1 pt = 0.336 px.
+  // Tile ~1/3 of the screen width, aspect ~0.55, flip-camera glyph at the bottom [measured by eye, rough: WWDC18-803 FaceTime frames pip-throw-1/3].
+  // Margins 23 / 25 pt from the safe area [source: open-source Pip.swift, the talk author's demo, not Apple's FaceTime].
+  var PT = 126 / 375, SX = 213, SY = 13, SW = 126, SH = 234;
+  var HW = 21, HH = 38, MX = 23 * PT, MY = 25 * PT, SAT = 44 * PT, SAB = 34 * PT;
+  var CORN = [[SX + MX + HW, SY + SAT + MY + HH], [SX + SW - MX - HW, SY + SAT + MY + HH], [SX + MX + HW, SY + SH - SAB - MY - HH], [SX + SW - MX - HW, SY + SH - SAB - MY - HH]];
+  [].forEach.call(root.querySelectorAll('.slot'), function (s, i) { s.style.left = (CORN[i][0] - SX) + 'px'; s.style.top = (CORN[i][1] - SY) + 'px'; });
+  ov.nr.setAttribute('width', 2 * HW + 6); ov.nr.setAttribute('height', 2 * HH + 6);
+
+  // Apple response/damping mapping: stiffness (2pi/response)^2, damping 4pi*ratio/response, mass 1.
+  // One spring for every release: damping 1.0, response 0.4, release velocity carried [source: open-source Pip.swift + Spring.swift].
+  // (The talk's 80 % damping rule is about the Music mini-player, not PiP.)
+  function sp(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var SNAP = sp(0.4, 1.0);
+  var RATE = 0.998;                                    // UIScrollView.DecelerationRate.normal raw value; Apple's page lists no number [source: Pip.swift, UIKit header]
+  function project(v) { return (v / 1000) * RATE / (1 - RATE); }   // pt and px cancel out: the formula is linear
+  var X = { x: CORN[3][0], v: 0, T: CORN[3][0] }, Y = { x: CORN[3][1], v: 0, T: CORN[3][1] }, prm = SNAP;
+  var drag = null, now = 0, trail = [], fadeAt = -1;
+
+  // release velocity: least-squares slope over the last ~100 ms of samples, zero if the last sample is older than 50 ms
+  // [estimated: an approximation of UIPanGestureRecognizer.velocity, which uses the touch history]
+  function vel() {
+    var n = trail.length; if (n < 2) return { x: 0, y: 0 };
+    var a = trail[n - 1]; if (now - a.t > 0.05) return { x: 0, y: 0 };
+    var S = [], i; for (i = n - 1; i >= 0 && a.t - trail[i].t <= 0.1; i--) S.push(trail[i]);
+    if (S.length < 2 || a.t - S[S.length - 1].t < 0.008) return { x: 0, y: 0 };
+    var mt = 0, mx = 0, my = 0; S.forEach(function (q) { mt += q.t; mx += q.x; my += q.y; }); mt /= S.length; mx /= S.length; my /= S.length;
+    var stt = 0, sx = 0, sy = 0; S.forEach(function (q) { var d = q.t - mt; stt += d * d; sx += d * (q.x - mx); sy += d * (q.y - my); });
+    return stt > 0 ? { x: sx / stt, y: sy / stt } : { x: 0, y: 0 };
+  }
+  function nearest(x, y) {
+    var bi = 0, bd = 1e9;
+    CORN.forEach(function (c, i) { var d = (c[0] - x) * (c[0] - x) + (c[1] - y) * (c[1] - y); if (d < bd) { bd = d; bi = i; } });
+    return bi;
+  }
+  function hitPip(p) { return Math.abs(p.x - X.x) < HW + 10 && Math.abs(p.y - Y.x) < HH + 10; }
+  function showOv(on) { ['ln', 'rel', 'prj', 'nr'].forEach(function (k) { ov[k].style.opacity = on; }); }
+
+  function down(p) {
+    if (hitPip(p)) {
+      drag = { sx: p.x, sy: p.y, ox: X.x - p.x, oy: Y.x - p.y, moved: false };
+      trail = [{ x: p.x, y: p.y, t: now }];
+      return true;
+    }
+    return false;
+  }
+  function move(p) {
+    if (!drag) return;
+    trail.push({ x: p.x, y: p.y, t: now }); if (trail.length > 40) trail.shift();
+    if (!drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) > 10 * PT) {   // ~10 pt pan slop [estimated: UIKit pan default, not in the talk or Pip.swift]
+      drag.moved = true; drag.ox = X.x - p.x; drag.oy = Y.x - p.y;          // pick up where the tile is, no jump
+      showOv(0); fadeAt = -1;
+    }
+    if (drag.moved) {   // the tile follows the finger 1:1 while held
+      var nx = p.x + drag.ox, ny = p.y + drag.oy;
+      if (now > (drag.lt || 0)) { X.v = (nx - X.x) / Math.max(1 / 240, now - (drag.lt || now - 1 / 60)); Y.v = (ny - Y.x) / Math.max(1 / 240, now - (drag.lt || now - 1 / 60)); }
+      drag.lt = now; X.x = X.T = nx; Y.x = Y.T = ny;
+    }
+  }
+  function release(p) {
+    var v = vel(), cx = X.x, cy = Y.x;
+    var px = cx + project(v.x), py = cy + project(v.y);
+    var tgt = nearest(px, py), nr = nearest(cx, cy);
+    var speedPt = Math.hypot(v.x, v.y) / PT;
+    prm = SNAP;
+    X.v = v.x; Y.v = v.y;                    // the release velocity is carried into the spring
+    X.T = CORN[tgt][0]; Y.T = CORN[tgt][1];
+    // teaching overlay: where you let go, where it would coast to, and the corner a nearest-point rule would pick
+    ov.rel.setAttribute('cx', cx); ov.rel.setAttribute('cy', cy);
+    var qx = Math.max(-40, Math.min(400, px)), qy = Math.max(-40, Math.min(300, py));
+    ov.prj.setAttribute('cx', qx); ov.prj.setAttribute('cy', qy);
+    ov.ln.setAttribute('x1', cx); ov.ln.setAttribute('y1', cy); ov.ln.setAttribute('x2', qx); ov.ln.setAttribute('y2', qy);
+    ov.nr.setAttribute('x', CORN[nr][0] - HW - 3); ov.nr.setAttribute('y', CORN[nr][1] - HH - 3);
+    showOv(1); ov.nr.style.opacity = nr !== tgt ? 1 : 0; fadeAt = now + 2.2;
+    rd.textContent = 'flick ' + Math.round(speedPt) + ' pt/s, coasts ' + Math.round(Math.hypot(project(v.x), project(v.y)) / PT) + ' pt' +
+      (nr !== tgt ? '. Nearest corner was elsewhere.' : '.') + ' Spring response 0.4, damping 1.0.';
+  }
+  function up(p, cancel) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (!d.moved) return;
+    release(p);   // ended and cancelled take the same path: project, then nearest corner [source: Pip.swift]
+  }
+
+  var pid = null;
+  ctx.on(st, 'pointerdown', function (e) {
+    if (e.button > 0) return;
+    now = performance.now() / 1000; userTouch();
+    if (!down(P(e))) return;
+    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+  });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
+  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
+  // arrow keys: a keyboard convenience of this demo, not part of the iOS recipe
+  ctx.on(root, 'keydown', function (e) {
+    var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!m) return; e.preventDefault(); userTouch();
+    var i = nearest(X.T, Y.T), col = i % 2, row = i >> 1;
+    col = Math.max(0, Math.min(1, col + m[0])); row = Math.max(0, Math.min(1, row + m[1]));
+    X.T = CORN[row * 2 + col][0]; Y.T = CORN[row * 2 + col][1]; prm = SNAP;
+  });
+
+  // ---- auto demo: release near one corner while flicking toward another ----
+  var c0 = CORN, KF = [
+    [0, 190, 230, 0], [0.7, c0[3][0], c0[3][1], 0], [0.85, c0[3][0], c0[3][1], 1],
+    [1.5, 302, 200, 1], [1.62, 300, 200, 1], [1.72, 282, 201, 1], [1.73, 281, 201, 0],   // near bottom-right, flick left: lands bottom-left
+    [3.3, 190, 150, 0], [3.7, c0[2][0], c0[2][1], 0], [3.85, c0[2][0], c0[2][1], 1],
+    [4.4, 240, 186, 1], [4.6, 262, 150, 1], [4.61, 262, 150, 0],    // released lower half, flick up-right: top-right
+    [6.3, 190, 120, 0], [6.7, c0[1][0], c0[1][1], 0], [6.85, c0[1][0], c0[1][1], 1],
+    [7.6, 296, 150, 1], [8.1, 296, 150, 1], [8.12, 296, 150, 0],                            // slow drop: no momentum, nearest corner
+    [9.6, 300, 180, 0], [10.0, c0[3][0], c0[3][1], 0], [10.15, c0[3][0], c0[3][1], 1], [10.35, c0[3][0] + 0.5, c0[3][1] - 12, 1], [10.36, c0[3][0], c0[3][1] - 12, 0],
+    [11.0, 190, 230, 0]
+  ];
+  var A = { on: false, t: 0, dn: false }, idleAt = 0;
+  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 6; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        if (!a[3]) u = u * u * (3 - 2 * u);
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    A.t += dt;
+    var k = kfAt(A.t), p = { x: k.x, y: k.y };
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; gf.classList.toggle('dn', k.d);
+    if (k.d && !A.dn) { if (!down(p)) k.d = false; } else if (k.d) move(p); else if (A.dn) up(p);
+    A.dn = k.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.2; }
+  }
+
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function step(s, h) {
+    if (RM) { s.x = s.T; s.v = 0; return; }
+    var a = -prm.k * (s.x - s.T) - prm.c * s.v;
+    s.v += a * h; s.x += s.v * h;
+  }
+  function physics(h) {
+    if (drag && drag.moved) return;
+    step(X, h); step(Y, h);
+    if (Math.abs(X.x - X.T) < 0.001 && Math.abs(Y.x - Y.T) < 0.001 && Math.abs(X.v) < 0.01 && Math.abs(Y.v) < 0.01) { X.x = X.T; Y.x = Y.T; X.v = Y.v = 0; }
+  }
+  function render() {
+    pip.style.transform = 'translate(' + (X.x - SX).toFixed(2) + 'px,' + (Y.x - SY).toFixed(2) + 'px)';
+    if (fadeAt > 0 && now > fadeAt) { showOv(0); fadeAt = -1; }
+  }
+  function frame(ts) {
+    raf = 0;
+    var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !drag && !RM && now > idleAt) { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    acc += d; while (acc >= DT) { physics(DT); acc -= DT; }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  render(); start();
+};
+CODE['momentum-projected-corner-throw'] = [
+  '// release: project where the flick would coast to, then pick the corner nearest THAT point (WWDC18-803)',
+  'const RATE = 0.998;                                  // UIScrollView.DecelerationRate.normal',
+  'const project = v => (v / 1000) * RATE / (1 - RATE);   // v in pt/s -> distance in pt',
+  'function release(x, y, vx, vy) {',
+  '  const px = x + project(vx), py = y + project(vy);',
+  '  const c = corners.reduce((a, b) => dist(b, px, py) < dist(a, px, py) ? b : a);',
+  '  springTo(c, { vx, vy, response: 0.4, damping: 1.0 });   // one spring, release velocity carried',
+  '}',
+  '// velocity: least-squares slope over the last 100 ms, zero if the last sample is over 50 ms old',
+  '// tile follows the finger 1:1 with the grab offset kept; ~10 pt slop before it moves (estimated)'
+].join('\n');
+
+/* ---------- pause-to-reveal app switcher ---------- */
+demos['pause-to-reveal-app-switcher'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="aps" tabindex="0" role="application" aria-label="Pause-to-reveal app switcher. Drag up from the bar at the bottom of the phone. Pause half-way to see the app switcher, keep going to go home, or slide sideways to switch apps. Keys: S switcher, H home, left arrow previous app."><div class="st"><div class="tx"><div class="h1">Drag up from the bottom bar</div><div class="h2">Pause half-way: the app cards appear at once. Flick up for home. Slide along the bottom to switch apps.</div><div class="aps-rd">in app</div><div class="vm"><span>finger speed</span><i><b></b></i></div></div><div class="ph"><div class="aps-sc"><div class="home"><div class="wp"></div><div class="aps-hsb"><span>9:41</span><span class="bat"></span></div><div class="icons"></div><div class="aps-dock"></div></div><div class="cards"></div><div class="hi"></div><div class="grab"></div></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), cardsEl = $('.cards'), homeEl = $('.home'), gf = $('.gf'), rd = $('.aps-rd'), vmb = $('.vm b'), hi = $('.hi');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+  var SX = 218, SY = 10, SW = 112, SH = 240, PT = SW / 390;   // 1 pt = 0.287 px on this phone
+
+  // apps: drawn in CSS, made-up content
+  var APPS = [
+    { n: 'Notes', c: '#ffd60a', bg: '#fffdf5', fg: '#000', body: '<div class="ttl">Notes</div>' + ['Groceries|eggs, oats, coffee', 'Trip ideas|Lofoten in June', 'Gift list|3 items', 'Reading|chapter 7'].map(function (s, i) { s = s.split('|'); return '<div class="ln" style="top:' + (56 + i * 26) + 'px">' + s[0] + '<small>' + s[1] + '</small></div>'; }).join(''), ic: 'linear-gradient(#fff 0 30%,#ffd60a 30%)', slot: 0 },
+    { n: 'Maps', c: '#34c759', bg: '#dfe9d8', fg: '#000', body: '<div class="ab" style="background:linear-gradient(115deg,transparent 46%,#fff 46% 50%,transparent 50%),linear-gradient(25deg,transparent 60%,#fff 60% 63%,transparent 63%),linear-gradient(80deg,transparent 30%,#ffd36b 30% 33%,transparent 33%),radial-gradient(circle at 70% 75%,#9fd3f5 0 18%,transparent 19%),#e3ecd9"></div><div class="ab" style="top:auto;height:70px;background:#fffffff0;border-radius:14px 14px 0 0;padding:10px;box-sizing:border-box;font-size:9px;font-weight:600">Search Maps</div>', ic: 'linear-gradient(135deg,#7ed957,#34c759 50%,#0a84ff 50%)', slot: 5 },
+    { n: 'Music', c: '#ff2d55', bg: '#fff', fg: '#000', body: '<div class="ttl">Listen Now</div><div class="ab" style="left:9px;right:9px;top:56px;height:94px;border-radius:8px;background:conic-gradient(from 40deg,#ff375f,#ff9f0a,#5e5ce6,#ff375f)"></div><div class="ln" style="top:158px">Low Orbit<small>Sola</small></div>', ic: 'linear-gradient(#ff5e7a,#ff2d55)', slot: 10 }
+  ];
+  var ICONS = ['#fff', '#0a84ff', '#ff9f0a', '#5e5ce6', '#64d2ff', '#34c759', '#ffd60a', '#bf5af2', '#ff453a', '#30d158', '#ff2d55', '#8e8e93', '#ac8e68', '#32ade6', '#ff6482', '#ffcc00'];
+  function iconPos(slot) { var c = slot % 4, r = slot >> 2; return { x: 9 + c * 25.5 + 8.75, y: 30 + r * 26.5 + 8.75 }; }
+  $('.icons').innerHTML = ICONS.map(function (col, i) {
+    var a = null; APPS.forEach(function (ap) { if (ap.slot === i) a = ap; });
+    var p = iconPos(i);
+    return '<i style="left:' + (p.x - 8.75) + 'px;top:' + (p.y - 8.75) + 'px;background:' + (a ? a.ic : 'linear-gradient(160deg,' + col + ',' + col + 'aa)') + '"></i>';
+  }).join('');
+  $('.aps-dock').innerHTML = ['#34c759', '#0a84ff', '#fff', '#ff9f0a'].map(function (c, i) { return '<i style="left:' + (7 + i * 24.5) + 'px;top:5px;background:' + c + '"></i>'; }).join('');
+  APPS.forEach(function (a) {
+    var el = document.createElement('div'); el.className = 'aps-card';
+    el.innerHTML = '<div class="ab" style="background:' + a.bg + ';color:' + a.fg + '"><div class="nsb"><span>9:41</span><span class="bat" style="border-color:#000a;background:linear-gradient(90deg,#000 80%,transparent 80%)"></span></div>' + a.body + '</div><i class="ic" style="background:' + a.ic + '"></i>';
+    cardsEl.appendChild(el); a.el = el;
+    var lb = document.createElement('div'); lb.className = 'lbl'; lb.textContent = a.n; a.lbl = lb; el.appendChild(lb);
+  });
+  var order = [0, 1, 2];   // order[0] is the app on screen, then the most recent ones
+
+  // Springs, not curves [doc WWDC18-803 20:42]. Real SpringBoard values are not public: 0.4 / 1.0 calm, 0.4 / 0.8 with
+  // momentum [estimated; the community recreation uses damping 0.8, response 0.3 for the release]
+  function sp(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
+  var CALM = sp(0.4, 1.0), FLICK = sp(0.4, 0.8);
+  function S(x) { return { x: x, v: 0, T: x, p: CALM }; }
+  var X = S(0), Y = S(0), K = S(1), R = S(0), H = S(0);   // card x, y, scale; switcher reveal; home
+  var STRIP = 0, STRIPS = S(0);                          // switcher scroll (cards) for app switching
+  var mode = 'app', g = null, now = 0, trail = [];
+  var SWK = 0.58;                                        // card scale in the switcher [measured: WWDC18-803 held-finger frame at 10:57, 365 / 633 px]
+  var GAP = 0.04 * SW;                                   // gap to the previous card, ~4 % of screen width [measured, same frame]
+  var SWY = 0.38 * SH - 120;                             // card centre ~38 % down, bottom ~67 % [measured, same frame]
+  var HOME_PT = 0.6 * SH / PT, SWITCH_PT = 0.25 * SH / PT, FLICK_PT = 500;   // release thresholds [estimated: Apple publishes none]
+  function say(s) { rd.textContent = s; }
+  function vel() {
+    var n = trail.length; if (n < 2) return { x: 0, y: 0 };
+    var a = trail[n - 1]; if (now - a.t > 0.05) return { x: 0, y: 0 };
+    var b = a; for (var i = n - 2; i >= 0; i--) { b = trail[i]; if (a.t - b.t >= 0.05) break; }
+    var dt = a.t - b.t; return dt > 0.008 ? { x: (a.x - b.x) / dt, y: (a.y - b.y) / dt } : { x: 0, y: 0 };
+  }
+  function L(p) { return { x: p.x - SX, y: p.y - SY }; }
+  function setAll(p) { [X, Y, K, R, H, STRIPS].forEach(function (s) { s.p = p; }); }
+
+  function cardIndexAt(q) {   // in the switcher: which card is under the finger
+    for (var k = 0; k < 3; k++) {
+      var c = cardGeom(k);
+      if (Math.abs(q.x - (56 + c.x)) < 56 * c.s && Math.abs(q.y - (120 + c.y)) < 120 * c.s) return k;
+    }
+    return -1;
+  }
+  function down(p) {
+    var q = L(p);
+    if (q.x < 0 || q.x > SW || q.y < 0 || q.y > SH) return false;
+    trail = [{ x: q.x, y: q.y, t: now }];
+    if (mode === 'app' && q.y > SH - 24) {             // the home indicator area
+      g = { kind: 'swipe', x0: q.x, y0: q.y, moved: false, paused: false, vh: [] };
+      return true;
+    }
+    if (mode === 'switcher') { g = { kind: 'tapcard', k: cardIndexAt(q), x0: q.x, y0: q.y }; return true; }
+    if (mode === 'home') {
+      for (var i = 0; i < APPS.length; i++) { var ip = iconPos(APPS[i].slot); if (Math.abs(q.x - ip.x) < 11 && Math.abs(q.y - ip.y) < 11) { g = { kind: 'icon', a: i }; return true; } }
+      return false;
+    }
+    return false;
+  }
+  function move(p) {
+    if (!g) return;
+    var q = L(p); trail.push({ x: q.x, y: q.y, t: now }); if (trail.length > 40) trail.shift();
+    if (g.kind === 'tapcard' && Math.hypot(q.x - g.x0, q.y - g.y0) > 10) g.k = -2;
+    if (g.kind !== 'swipe') return;
+    var dx = q.x - g.x0, dy = q.y - g.y0;
+    if (!g.moved && Math.hypot(dx, dy) > 10 * PT) g.moved = true;   // 10 pt hysteresis [doc WWDC18-803: general to iOS swipes]
+    if (!g.moved) return;
+    g.dx = dx; g.dy = dy;
+    var up = Math.max(0, -dy);
+    // the card follows the finger in both axes; it shrinks as it rises [estimated mapping]
+    K.T = K.x = Math.max(0.42, 1 - up / (SH * 0.9));
+    Y.T = Y.x = dy + 120 * (1 - K.x); X.T = X.x = dx;          // the card's bottom edge stays under the finger
+    K.v = X.v = Y.v = 0;
+    mode = 'drag';
+  }
+  // Pause detection. Apple reads a spike in the finger's deceleration, not a timer or a low-speed wait [doc WWDC18-803 10:41-11:17].
+  // Thresholds from a community recreation (nathangitter/fluid-interfaces Acceleration.swift): 7 velocity samples, the newest
+  // under 100 pt/s, offset over 50 pt, more than 90 % of the speed lost over the window [source: open-source, not Apple's numbers].
+  // Velocity is a least-squares slope over the last 60 ms of pointer samples (event time), so event jitter does not fake a stop;
+  // a finger that stops dead sends no events, so a stale trail (> 50 ms) reads as zero speed.
+  function vy() {
+    var n = trail.length; if (n < 2) return 0;
+    var a = trail[n - 1]; if (now - a.t > 0.05) return 0;
+    var S = []; for (var i = n - 1; i >= 0 && a.t - trail[i].t <= 0.06; i--) S.push(trail[i]);
+    if (S.length < 2) return 0;
+    var mt = 0, my = 0; S.forEach(function (q) { mt += q.t; my += q.y; }); mt /= S.length; my /= S.length;
+    var stt = 0, sy = 0; S.forEach(function (q) { var d = q.t - mt; stt += d * d; sy += d * (q.y - my); });
+    return stt > 1e-7 ? sy / stt : 0;
+  }
+  function pauseCheck() {
+    if (!g || g.kind !== 'swipe' || !g.moved || g.paused) return;
+    var v = vy() / PT;                            // pt/s
+    g.vh.push(v); if (g.vh.length > 7) g.vh.shift(); else return;
+    var off = -(g.dy || 0) / PT;
+    if (Math.abs(v) > 100 || Math.abs(g.vh[5]) > 100 || off < 50) return;   // low speed held for two samples
+    var v0 = Math.max(Math.abs(g.vh[0]), Math.abs(g.vh[1]));
+    if (v0 > 1 && (v0 - Math.abs(v)) / v0 > 0.9) {
+      g.paused = true; R.T = 1; R.p = CALM; say('pause detected: cards appear while your finger is still down');
+    }
+  }
+  function goApp(p) { mode = 'app'; X.T = 0; Y.T = 0; K.T = 1; R.T = 0; H.T = 0; setAll(p || CALM); say('in ' + APPS[order[0]].n); }
+  function goHome(p) {
+    mode = 'home'; var ip = iconPos(APPS[order[0]].slot);
+    X.T = ip.x - 56; Y.T = ip.y - 120; K.T = 17.5 / 112; R.T = 0; H.T = 1; setAll(p || CALM); say('home: the card flies into its icon');
+  }
+  function goSwitcher(p) { mode = 'switcher'; X.T = 0; Y.T = SWY; K.T = SWK; R.T = 1; H.T = 0; setAll(p || CALM); say('app switcher: tap a card, or tap empty space for home'); }
+  var exitId = null;
+  function switchTo(dir, v) {     // slide right: the most recent app comes in from the left, this one leaves to the right
+    if (dir < 0) { goApp(FLICK); X.v = v || 0; say('no newer app: springs back'); return; }
+    var old = order[0], id = order.splice(1, 1)[0]; order.unshift(id); exitId = old;
+    X.x = X.x - (SW * K.x + GAP);   // continuous: the new card starts where the strip had it
+    mode = 'app'; X.T = 0; Y.T = 0; K.T = 1; R.T = 0; H.T = 0; setAll(FLICK);
+    X.v = v || 0;
+    say('switched to ' + APPS[order[0]].n);
+  }
+  function up(p, cancel) {
+    if (!g) return;
+    var gg = g; g = null;
+    if (gg.kind === 'swipe') {
+      if (!gg.moved || cancel) { goApp(); return; }
+      var v = vel(), vxPt = v.x / PT, vyPt = v.y / PT, dx = gg.dx || 0, upd = -(gg.dy || 0);
+      var mom = Math.hypot(vxPt, vyPt) > FLICK_PT, updPt = upd / PT;
+      K.v = v.y / (SH * 0.9); X.v = v.x; Y.v = v.y - 120 * K.v;
+      if (Math.abs(dx) > upd && (Math.abs(vxPt) > 300 || Math.abs(dx) > 30)) switchTo(dx > 0 ? 1 : -1, v.x);
+      else if (-vyPt > FLICK_PT) goHome(FLICK);                  // flick up: home
+      else if (gg.paused) goSwitcher(mom ? FLICK : CALM);         // paused: stay in the switcher
+      else if (updPt > HOME_PT) goHome(mom ? FLICK : CALM);       // dragged high and let go slowly: home [estimated]
+      else if (updPt > SWITCH_PT) goSwitcher(CALM);               // slow release near the middle: switcher ("swipe to the middle and hold") [doc HT202070, threshold estimated]
+      else goApp(mom ? FLICK : CALM);
+      return;
+    }
+    if (cancel) return;
+    if (gg.kind === 'tapcard') {
+      if (gg.k === -2) return;
+      if (gg.k < 0) { goHome(); return; }
+      if (gg.k > 0) {                         // bring that card to the front, from where it sits in the strip
+        var c = cardGeom(gg.k);
+        var id = order.splice(gg.k, 1)[0]; order.unshift(id);
+        X.x = c.x; Y.x = c.y; K.x = c.s; R.x = 0;
+      }
+      goApp(); return;
+    }
+    if (gg.kind === 'icon') {                 // open from the icon
+      var id2 = gg.a, ip = iconPos(APPS[id2].slot);
+      order.splice(order.indexOf(id2), 1); order.unshift(id2);
+      X.x = ip.x - 56; Y.x = ip.y - 120; K.x = 17.5 / 112; X.v = Y.v = K.v = 0;
+      goApp();
+    }
+  }
+
+  var pid = null;
+  ctx.on(st, 'pointerdown', function (e) {
+    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
+    if (!down(P(e))) return;
+    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+  });
+  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
+  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
+  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
+  ctx.on(root, 'keydown', function (e) {
+    var k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === 's') { userTouch(); goSwitcher(); }
+    else if (k === 'h') { userTouch(); goHome(); }
+    else if (k === 'arrowleft') { e.preventDefault(); userTouch(); switchTo(1, 0); }
+    else if (k === 'enter' && mode !== 'app') { userTouch(); goApp(); }
+  });
+
+  // card layout: card 0 is the gesture card; the others sit to its left in a strip
+  function cardGeom(k) {
+    var s = K.x, x = X.x, y = Y.x;
+    if (k === 0) return { x: x, y: y, s: s };
+    // neighbours slide into the strip as the switcher reveals [estimated: footage is a held pose only, reveal timing unmeasured]
+    var off = k * (SW * s + GAP) + (1 - R.x) * SW * 0.5 * (1 - cl(Math.abs(X.x) / 30));
+    return { x: x - off, y: y, s: s };
+  }
+
+  // ---- auto demo ----
+  function s2(x, y) { return [SX + x, SY + y]; }
+  var KF = [
+    [0, 150, 240, 0], [0.6].concat(s2(56, 232), [0]), [0.7].concat(s2(56, 232), [1]),
+    [1.05].concat(s2(56, 180), [1]), [1.25].concat(s2(56, 152), [1]), [1.33].concat(s2(56, 148), [1]),     // up, then stop dead
+    [2.1].concat(s2(56, 148), [1]), [2.11].concat(s2(56, 148), [0]),                                          // pause: switcher, let go
+    [3.0].concat(s2(8, 91), [0]), [3.1].concat(s2(8, 91), [1]), [3.2].concat(s2(8, 91), [0]),         // tap the previous card
+    [4.4].concat(s2(20, 232), [0]), [4.5].concat(s2(20, 232), [1]), [4.75].concat(s2(60, 230), [1]), [4.85].concat(s2(84, 230), [1]), [4.86].concat(s2(86, 230), [0]),  // slide along the bottom
+    [6.0].concat(s2(56, 232), [0]), [6.1].concat(s2(56, 232), [1]), [6.3].concat(s2(56, 190), [1]), [6.38].concat(s2(56, 150), [1]), [6.39].concat(s2(56, 146), [0]),  // flick up: home
+    [7.6].concat(s2(iconPos(0).x, iconPos(0).y), [0]), [7.7].concat(s2(iconPos(0).x, iconPos(0).y), [1]), [7.8].concat(s2(iconPos(0).x, iconPos(0).y), [0]),       // open Notes
+    [8.8, 150, 240, 0]
+  ];
+  var A = { on: false, t: 0, dn: false }, idleAt = 0;
+  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 7; }
+  function kfAt(t) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (t <= b[0]) {
+        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        if (!a[3]) u = u * u * (3 - 2 * u);
+        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
+      }
+    }
+    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  }
+  function runAuto(dt) {
+    if (A.t === 0 && (mode !== 'app' || order[0] !== 0)) { order = [0, 1, 2]; goApp(); }
+    A.t += dt;
+    var k = kfAt(A.t), p = { x: k.x, y: k.y };
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; gf.classList.toggle('dn', k.d);
+    if (k.d && !A.dn) { if (!down(p)) k.d = false; } else if (k.d) move(p); else if (A.dn) up(p);
+    A.dn = k.d;
+    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  }
+
+  function step(s, h) {
+    if (RM) { s.x = s.T; s.v = 0; return; }
+    var a = -s.p.k * (s.x - s.T) - s.p.c * s.v; s.v += a * h; s.x += s.v * h;
+    if (Math.abs(s.x - s.T) < 0.001 && Math.abs(s.v) < 0.01) { s.x = s.T; s.v = 0; }
+  }
+  function physics(h) {
+    var dragging = g && g.kind === 'swipe' && g.moved;
+    if (!dragging) { step(X, h); step(Y, h); step(K, h); }
+    step(R, h); step(H, h);
+  }
+  function cl(x) { return Math.max(0, Math.min(1, x)); }
+  function render() {
+    for (var k = 0; k < 3; k++) {
+      var a = APPS[order[k]], c = cardGeom(k), el = a.el;
+      if (order[k] === exitId) {
+        if (Math.abs(X.x) < 0.5 || mode !== 'app') exitId = null;
+        else { c = { x: X.x + (SW * K.x + GAP), y: Y.x, s: K.x }; el.style.zIndex = 9; el.style.transform = 'translate(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')'; el.style.opacity = 1; el.style.visibility = 'visible'; continue; }
+      }
+      el.style.zIndex = 10 - k;
+      el.style.transform = 'translate(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')';
+      var show = k === 0 ? 1 : (Math.max(R.x, cl(Math.abs(X.x) / 30)) > 0.01 ? 1 : 0);
+      if (k > 0 && mode === 'home') show = 0;
+      // shrinking into the icon: content cross-fades to the icon colour
+      var toIcon = k === 0 ? cl((0.42 - c.s) / 0.22) * cl(H.x * 1.5) : 0;
+      el.querySelector('.ic').style.opacity = toIcon.toFixed(3);
+      el.style.opacity = (k === 0 ? (H.T && c.s < 0.2 ? cl((c.s - 17.5 / 112) / 0.04 + 0.0) : 1) : show).toFixed(3);
+      // corner radius ~11 % of the card width in the switcher [measured]: 0.11 * 112 = 12.3 px before scaling
+      el.style.borderRadius = (19 + (12.3 - 19) * cl(R.x) + 10 * toIcon).toFixed(2) + 'px';
+      el.style.boxShadow = c.s < 0.99 ? '0 4px 18px #0006' : 'none';
+      a.lbl.style.opacity = (k === 0 ? R.x : show * R.x).toFixed(3);
+      el.style.visibility = (k > 0 && show < 0.01) ? 'hidden' : 'visible';
+    }
+    if (mode === 'home' && K.x < 17.5 / 112 + 0.004) APPS[order[0]].el.style.opacity = 0;
+    homeEl.style.transform = 'scale(' + (1.06 - 0.06 * cl(Math.max(H.x, 1 - K.x))).toFixed(4) + ')';
+    // behind the switcher the home screen is blurred but not dimmed [by eye: WWDC18-803 frame at 10:57]; blur amount [estimated]
+    homeEl.style.filter = R.x > 0.01 ? 'blur(' + (2.5 * R.x).toFixed(2) + 'px)' : 'none';
+    hi.style.background = mode === 'home' || mode === 'switcher' ? '#fff' : '#000';
+    var v = g && g.kind === 'swipe' ? Math.min(1, Math.abs(vy()) / PT / 1500) : 0;
+    vmb.style.width = (v * 100).toFixed(1) + '%';
+  }
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, pc = 0;
+  function frame(ts) {
+    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
+    if (!A.on && !g && !RM && now > idleAt) { A.on = true; A.t = 0; A.dn = false; }
+    if (A.on) runAuto(d);
+    pc += d; while (pc >= 1 / 60) { pc -= 1 / 60; pauseCheck(); }
+    acc += d; while (acc >= DT) { physics(DT); acc -= DT; }
+    render();
+    if (vis) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
+  ctx.offs.push(function () { vis = false; stop(); });
+  idleAt = performance.now() / 1000 + 0.6;
+  goApp(); X.x = 0; Y.x = 0; K.x = 1; render(); start();
+};
+CODE['pause-to-reveal-app-switcher'] = [
+  '// one two-axis gesture from the home indicator (WWDC18-803); the card follows and shrinks',
+  '// a pause is a spike in deceleration, not a timer (WWDC18-803 10:41). Thresholds: Acceleration.swift',
+  'function paused(samples, offsetPt) {     // the last 7 velocity samples in pt/s, one per frame',
+  '  if (samples.length < 7 || offsetPt < 50) return false;',
+  '  const v = Math.abs(samples[6]);',
+  '  if (v > 100 || Math.abs(samples[5]) > 100) return false;   // slow for two samples',
+  '  const v0 = Math.max(Math.abs(samples[0]), Math.abs(samples[1]));',
+  '  return v0 > 1 && (v0 - v) / v0 > 0.9;                       // lost over 90 % of its speed',
+  '}',
+  '// on a pause the cards appear while the finger is still down: scale 0.58, centre 38 % down',
+  '// release: sideways -> switch app; flick up (> 500 pt/s) -> home; paused -> switcher;',
+  '// slow release past a quarter of the screen -> switcher. Springs 0.4 s, damping 1.0 (0.8 with momentum)'
+].join('\n');
+
+/* ---------- tapback reaction picker ---------- */
+demos['tapback-reaction-picker'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="atp" role="application" aria-label="Tapback reactions. Touch and hold, or double-tap, the gray message. The bar stays open when you lift: tap a reaction. Tap your reaction badge to change or remove it."><div class="st"><div class="scr"><div class="chat"><div class="hdr"><span class="av"></span><b>Mia</b></div><div class="msg me m1">Are you free tonight?</div><div class="msg me m3">Should I bring something?</div></div><div class="ov" aria-hidden="true"></div><div class="msg them" tabindex="0" role="button" aria-haspopup="menu" aria-label="Message from Mia: Dinner at 7, my place? Press and hold, double-tap or press Enter to react">Dinner at 7, my place?<span class="atp-bdg" aria-hidden="true"></span></div><div class="atp-bar" role="menu" aria-label="Tapbacks"><div class="rx"></div></div><div class="emo" aria-hidden="true"><i class="d1"></i><i class="d2"></i><span class="sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#8e8e93" stroke-width="1.6"/><circle cx="9" cy="10" r="1.2" fill="#8e8e93"/><circle cx="15" cy="10" r="1.2" fill="#8e8e93"/><path d="M7.8 13.6c1 2.2 7.4 2.2 8.4 0" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="atp-cm" role="menu" aria-label="Message actions"></div><div class="eg" aria-label="Emoji"></div></div><div class="gf" aria-hidden="true"></div><div class="atp-sr" aria-live="polite"></div></div></div>';
+  var root = st0.firstChild;
+  var tms = [];   // every timeout this demo starts, so destroy can clear them all
+  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
+  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
+  var $ = function (s) { return root.querySelector(s); };
+  var st = $('.st'), scr = $('.scr'), bub = $('.them'), ov = $('.ov'), bar = $('.atp-bar'), rx = $('.rx'), emo = $('.emo'), cm = $('.atp-cm'), eg = $('.eg'), bdg = $('.atp-bdg'), gf = $('.gf'), sr = $('.atp-sr');
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SC = 1;
+  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
+    st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
+  function P(e) { var r = scr.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
+  /* glyphs: order heart, thumbs up, thumbs down, HA HA, !!, ? [doc]; colours from iOS 18/26 footage, light mode
+     (sampled through video compression and the dim, then resaturated: [estimated hex]) */
+  var TH = 'M4 10.4h3v9.2H4zM8.6 19.6h7.9c.9 0 1.6-.6 1.8-1.4l1.5-5.8c.3-1.1-.6-2.2-1.7-2.2h-4.4l.7-3.5c.2-1.1-.6-2-1.7-2h-.3L8.6 10.3z', F = 'font-family="system-ui,-apple-system,sans-serif" font-weight="800"';
+  var RX = [
+    ['Heart', '<path fill="#f46aa9" d="M12 20.3s-7.6-4.5-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.7-7.6 10.2-7.6 10.2z"/>'],
+    ['Thumbs up', '<path fill="#f3a531" d="' + TH + '"/>'],
+    ['Thumbs down', '<path fill="#ee8a3a" transform="rotate(180 12 12)" d="' + TH + '"/>'],
+    ['Ha ha', '<g fill="#3aa6f0" transform="rotate(-10 12 12)" ' + F + ' font-size="8.6" text-anchor="middle"><text x="12" y="11">HA</text><text x="12" y="19.5">HA</text></g>'],
+    ['Exclamation', '<text fill="#ef4848" x="12" y="18.5" ' + F + ' font-size="17" text-anchor="middle" letter-spacing="-1">!!</text>'],
+    ['Question', '<text fill="#8a6cf0" x="12" y="19" ' + F + ' font-size="18" text-anchor="middle">?</text>']
+  ];
+  var SUG = ['\u{1F602}', '\u2764\ufe0f', '\u{1F60D}', '\u{1F614}', '\u{1F44C}', '\u{1F60A}', '\u{1F525}', '\u{1F44F}'];   // suggested emoji after a swipe left [doc]
+  var ALL = SUG.concat(['\u{1F600}', '\u{1F923}', '\u{1F642}', '\u{1F609}', '\u{1F618}', '\u{1F914}', '\u{1F62E}', '\u{1F622}', '\u{1F621}', '\u{1F389}', '\u{1F64C}', '\u{1F44D}', '\u{1F64F}', '\u{1F4AF}', '\u{1F37E}', '\u{1F355}', '\u{1F308}', '\u2b50', '\u{1F31F}', '\u{1F60E}', '\u{1F634}', '\u{1F92F}']);
+  function glyph(i) { return i < 6 ? '<svg viewBox="0 0 24 24">' + RX[i][1] + '</svg>' : '<span class="e">' + SUG[i - 6] + '</span>'; }
+  rx.innerHTML = RX.concat(SUG.map(function (e) { return [e]; })).map(function (r, i) { return '<i role="menuitemradio" aria-checked="false" data-i="' + i + '" aria-label="' + (i < 6 ? r[0] : 'Emoji ' + r[0]) + '">' + glyph(i) + '</i>'; }).join('');
+  var items = [].slice.call(rx.querySelectorAll('i'));
+  cm.innerHTML = [['Reply', '\u21a9'], ['Add Sticker', '\u25c7'], ['Copy', '\u29c9'], ['Translate', 'A\u6587'], ['More...', '\u2026']].map(function (m) { return '<b role="menuitem">' + m[0] + '<span>' + m[1] + '</span></b>'; }).join('');   // iOS 18 context menu, in order [measured]
+  eg.innerHTML = ALL.map(function (e) { return '<i>' + e + '</i>'; }).join('');
+
+  /* springs, Apple mapping k = (2 pi / response)^2, c = 4 pi zeta / response.
+     open: ~0.35 s total at 30 fps, no overshoot seen [measured] -> zeta 1, response 0.3 s [estimated] */
+  function sp(resp, z, p) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * z / resp, x: p, v: 0, t: p }; }
+  function step(s, d) { if (RM) { s.x = s.t; s.v = 0; return; } s.v += (-s.k * (s.x - s.t) - s.c * s.v) * d; s.x += s.v * d; }
+  function still(s, e) { return Math.abs(s.x - s.t) < e && Math.abs(s.v) < e * 20; }
+  var O = sp(.3, 1, 0);           // open progress of dim, blur, bar, menu
+  var B = sp(.4, .6, 0);          // badge landing [estimated bounce]
+  var state = 'idle', cur = -1, press = null, lastTap = -1, simT = 0;
+  var HOLD = .5;                  // long-press default [doc UILongPressGestureRecognizer]; footage 0.5-0.6 s
+  function setBadge() {
+    if (cur < 0) { B.t = 0; return; }
+    bdg.innerHTML = cur < 6 ? '<svg viewBox="0 0 24 24">' + RX[cur][1].replace(/fill="#[0-9a-f]+"/, 'fill="#fff"') + '</svg>' : '<span class="e">' + (cur < 100 ? SUG[cur - 6] : ALL[cur - 100]) + '</span>';
+    B.x = .2; B.v = 0; B.t = 1;
+  }
+  function open(why) {
+    if (state === 'open') return;
+    state = 'open'; O.t = 1; eg.classList.remove('on'); cm.style.display = '';
+    items.forEach(function (it, i) { var on = i === cur; it.classList.toggle('sel', on); it.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    rx.scrollLeft = 0;
+    bar.style.visibility = emo.style.visibility = cm.style.visibility = 'visible';
+    say(why === 'badge' ? 'Your Tapback is highlighted. Tap it to remove, or tap another' : 'Tapbacks open'); kick();
+  }
+  function close() { state = 'idle'; O.t = 0; eg.classList.remove('on'); items.forEach(function (it) { it.classList.remove('hl'); }); kick(); }
+  function pick(i) {
+    if (i === cur) { cur = -1; B.t = 0; say('Tapback removed'); }        // tap the highlighted one to remove it [doc]
+    else { cur = i; setBadge(); say('Reacted with ' + (i < 6 ? RX[i][0] : 'an emoji')); }   // one Tapback per message: a new one replaces it [doc]
+    close();
+  }
+  function say(t) { sr.textContent = t; }
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function render() {
+    var o = O.x, oc = cl(o);
+    ov.style.opacity = oc.toFixed(3);
+    ov.style.pointerEvents = state === 'open' ? 'auto' : 'none';
+    bar.style.opacity = cl(o * 2).toFixed(3);
+    bar.style.transform = 'scale(' + (.3 + .7 * o).toFixed(4) + ')';     // grows from a small blob near the message
+    rx.style.filter = 'blur(' + ((1 - oc) * 4).toFixed(2) + 'px)';       // icons blurred and small, then sharp [measured]
+    emo.style.opacity = cl(o * 2).toFixed(3); emo.style.transform = 'scale(' + (.2 + .8 * o).toFixed(4) + ')';
+    cm.style.opacity = oc.toFixed(3); cm.style.transform = 'scale(' + (.6 + .4 * o).toFixed(4) + ')';
+    if (state === 'idle' && o < .01) bar.style.visibility = emo.style.visibility = cm.style.visibility = 'hidden';
+    var b = Math.max(0, B.x); bdg.style.transform = 'scale(' + b.toFixed(4) + ')'; bdg.style.opacity = b > .02 ? 1 : 0;
+  }
+  var DT = 1 / 240, raf = 0, last = 0, acc = 0, vis = true;
+  function frame(ts) {
+    raf = 0; var d = last ? Math.min(.05, (ts - last) / 1000) : DT; last = ts; acc += d;
+    while (acc >= DT) {
+      simT += DT;
+      if (press && press.kind === 'bub' && !press.fired && simT - press.t0 >= HOLD) { press.fired = true; open('hold'); }
+      step(O, DT); step(B, DT); acc -= DT;
+    }
+    if (A.on) runAuto(d);
+    render();
+    if ((A.on || press || !still(O, .002) || !still(B, .002)) && vis) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+  }
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function bx(el) { var r = el.getBoundingClientRect(), s = scr.getBoundingClientRect(); return { l: (r.left - s.left) / SC, t: (r.top - s.top) / SC, r: (r.right - s.left) / SC, b: (r.bottom - s.top) / SC }; }
+  function inb(p, b, m) { m = m || 0; return p.x >= b.l - m && p.x <= b.r + m && p.y >= b.t - m && p.y <= b.b + m; }
+  function hitList(p, list) { for (var i = 0; i < list.length; i++) if (inb(p, bx(list[i]))) return i; return -1; }
+  function pdown(p) {
+    if (state === 'open') {
+      if (eg.classList.contains('on') && inb(p, bx(eg))) { press = { kind: 'eg', i: hitList(p, eg.children) }; return; }
+      if (inb(p, bx(bar))) { var i = hitList(p, items); press = { kind: 'rx', i: i, x0: p.x }; if (i >= 0) items[i].classList.add('hl'); return; }
+      if (inb(p, bx(emo.querySelector('.sm')), 3)) { press = { kind: 'emo' }; return; }
+      if (cm.style.display !== 'none' && inb(p, bx(cm))) { var m = hitList(p, cm.children); press = { kind: 'cm', i: m }; if (m >= 0) cm.children[m].classList.add('hl'); return; }
+      press = { kind: 'out' }; return;
+    }
+    if (cur >= 0 && inb(p, bx(bdg), 3)) { press = { kind: 'badge' }; return; }
+    if (inb(p, bx(bub))) { press = { kind: 'bub', t0: simT, fired: false, x0: p.x, y0: p.y }; kick(); }
+  }
+  function pmove(p) {
+    if (!press) return;
+    if (press.kind === 'bub' && !press.fired && Math.hypot(p.x - press.x0, p.y - press.y0) > 10) press = null;   // moved: not a long press
+    if (press && press.kind === 'rx' && Math.abs(p.x - press.x0) > 8 && press.i >= 0) { items[press.i].classList.remove('hl'); press.i = -1; }   // a swipe scrolls the bar
+  }
+  function pup(p) {
+    if (!press) return;
+    var pr = press; press = null;
+    items.forEach(function (it) { it.classList.remove('hl'); }); [].forEach.call(cm.children, function (c) { c.classList.remove('hl'); });
+    if (pr.kind === 'bub') {
+      if (pr.fired) return;                                   // lifted after the hold: the bar STAYS open; nothing is picked [measured]
+      var tn = performance.now() / 1000;
+      if (tn - lastTap < .3) { lastTap = -1; open('double'); return; }   // double-tap also opens it [doc]; gap [estimated]
+      lastTap = tn; return;
+    }
+    if (pr.kind === 'badge') { open('badge'); return; }        // tap your Tapback to change or remove it [doc]
+    if (pr.kind === 'rx') { if (pr.i >= 0) pick(pr.i); return; }
+    if (pr.kind === 'emo') { cm.style.display = 'none'; eg.classList.add('on'); say('Emoji picker'); return; }
+    if (pr.kind === 'eg') { if (pr.i >= 0) { cur = 100 + pr.i; setBadge(); say('Reacted with an emoji'); close(); } return; }
+    if (pr.kind === 'cm') { if (pr.i >= 0) say(cm.children[pr.i].firstChild.textContent); close(); return; }
+    if (pr.kind === 'out') close();
+  }
+  var pid = null;
+  ctx.on(root, 'pointerdown', function (e) { if (e.button > 0) return; userTouch(); pid = e.pointerId; pdown(P(e)); kick(); });
+  ctx.on(root, 'pointermove', function (e) { if (e.pointerId === pid) pmove(P(e)); });
+  ctx.on(root, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; pup(P(e)); kick(); });
+  ctx.on(root, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; press = null; items.forEach(function (it) { it.classList.remove('hl'); }); });
+  ctx.on(root, 'contextmenu', function (e) { e.preventDefault(); });
+  ctx.on(bub, 'keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); userTouch(); open('key'); items[cur >= 0 && cur < items.length ? cur : 0].tabIndex = 0; items[cur >= 0 && cur < items.length ? cur : 0].focus({ preventScroll: true }); }
+  });
+  items.forEach(function (it, i) {
+    it.tabIndex = -1;
+    ctx.on(it, 'keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); bub.focus({ preventScroll: true }); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = items[(i + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length]; n.tabIndex = 0; n.focus(); }
+    });
+  });
+  ctx.on(root, 'keydown', function (e) { if (e.key === 'Escape' && state === 'open') { e.preventDefault(); close(); bub.focus({ preventScroll: true }); } });
+
+  /* idle preview with a ghost finger: hold and lift (the bar stays), tap the heart; double-tap and switch to ha ha;
+     tap the badge and tap ha ha again to remove it */
+  function c(el) { var b = bx(el); return { x: (b.l + b.r) / 2, y: (b.t + b.b) / 2 }; }
+  function onB() { var b = bx(bub); return { x: b.l + (b.r - b.l) * .42, y: (b.t + b.b) / 2 }; }
+  var SEQ = [
+    { to: onB, hold: .75, after: .7 },
+    { to: function () { return c(items[0]); }, hold: .1, after: 1.4 },
+    { to: onB, hold: .08, after: .1 },
+    { to: onB, mv: .05, hold: .08, after: .8 },
+    { to: function () { return c(items[3]); }, hold: .1, after: 1.4 },
+    { to: function () { return c(bdg); }, hold: .1, after: .9 },
+    { to: function () { return c(items[3]); }, hold: .1, after: 1.6 }
+  ];
+  var A = { on: false, i: 0, t: 0, p: { x: 300, y: 240 } }, idleTimer = 0;
+  function userTouch() { if (A.on) { if (A.dn) press = null; A.on = false; A.dn = false; gf.style.opacity = 0; } clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 8000); }
+  function startAuto() { if (RM || !vis || press) return; if (state === 'open') close(); if (cur >= 0) { cur = -1; B.t = 0; } A.on = true; A.i = 0; A.t = 0; A.to = null; A.dn = false; kick(); }
+  function runAuto(d) {
+    var s = SEQ[A.i]; A.t += d;
+    if (!A.to) { A.from = { x: A.p.x, y: A.p.y }; A.to = s.to(); }
+    var mv = s.mv || .6, u = Math.min(1, A.t / mv), e = u * u * (3 - 2 * u);
+    A.p = { x: A.from.x + (A.to.x - A.from.x) * e, y: A.from.y + (A.to.y - A.from.y) * e };
+    var dn = A.t > mv && A.t < mv + s.hold;
+    if (dn && !A.dn) pdown(A.p); else if (!dn && A.dn) pup(A.p);
+    A.dn = dn;
+    gf.style.opacity = 1; gf.style.transform = 'translate(' + (A.p.x + 8) + 'px,' + (A.p.y + 8) + 'px)'; gf.classList.toggle('dn', dn);
+    if (A.t > mv + s.hold + s.after) { A.i++; A.t = 0; A.to = null; if (A.i >= SEQ.length) { A.on = false; gf.style.opacity = 0; idleTimer = setTimeout(startAuto, 2000); } }
+  }
+  n28Vis(st0, ctx, function (on) { vis = on; if (vis) { kick(); if (!A.on) { clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 900); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } });   // re-arm the preview when the tile scrolls into view
+  ctx.offs.push(function () { vis = false; if (raf) cancelAnimationFrame(raf); raf = 0; clearTimeout(idleTimer); });
+  render();
+  idleTimer = setTimeout(startAuto, 900);
+};
+CODE['tapback-reaction-picker'] = [
+  '// Messages: touch and hold (0.5 s, the long-press default) or double-tap a message',
+  'const HOLD = 0.5, DOUBLE = 0.3;                  // s; the double-tap gap is an estimate',
+  'const open = spring({ response: 0.3, damping: 1 });   // ~0.35 s, no overshoot (footage)',
+  'function render(o) {                             // o: open progress 0..1',
+  '  dim.style.opacity = o;                         // grey dim and 5 px blur on all but the message',
+  '  bar.style.transform = `scale(${0.3 + 0.7 * o})`;   // grows from a small blob by the message',
+  '  icons.style.filter = `blur(${(1 - o) * 4}px)`;     // icons blurred, then sharp',
+  '  menu.style.transform = `scale(${0.6 + 0.4 * o})`;  // Reply, Add Sticker, Copy, Translate, More...',
+  '}',
+  '// lifting the finger leaves the bar open; a separate tap picks. One Tapback per message:',
+  '// a new pick replaces it, tapping the highlighted one removes it',
+  'function pick(i) { cur = i === cur ? -1 : i; badge.land(); close(); }'
 ].join('\n');

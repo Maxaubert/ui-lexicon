@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-239 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
+242 effects in 13 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -17,17 +17,17 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 |---|---|---|---|
 | `1` | Buttons and actions | 26 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
 | `2` | Inputs and forms | 19 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `3` | Lists and collections | 29 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `3` | Lists and collections | 26 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
 | `4` | Cards and panels | 22 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
 | `5` | Navigation | 10 | Bars and docks · Tabs and view switches · Steps and paths |
-| `6` | Menus and overlays | 19 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `6` | Menus and overlays | 18 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `7` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
 | `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
 | `9` | Heroes and backgrounds | 25 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | `0` | Page and scroll | 13 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 12 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
-| the second key right of `P` | Apple native | 21 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
+| the second key right of `P` | Apple native | 28 | Controls and inputs · Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · SF Symbols · Mac, iPad and Watch |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions: controls, Liquid Glass, sheets and navigation, gestures, system
@@ -39,8 +39,11 @@ Glass: the interactive glass button, glass switch knob lift, glass slider thumb,
 panels and redone to match iOS 26), glass menu bubble, glass toolbar morph, tab bar minimize on scroll and glass
 merging. Sheets and navigation has sheet recede (moved here from Menus and overlays and redone from the WWDC footage), the
 Now Playing card expand, the zoom navigation transition, the interruptible push and edge-swipe back, and the app open and
-close zoom. Gestures and scrolling so far has long-press lift (moved here from Menus and overlays and redone to match the
-iOS context menu) and the lock screen button press hint. Section index scrubber was called Index scrubber bubble; old links to it still work.
+close zoom. Gestures and scrolling has long-press lift (moved here from Menus and overlays and redone to match the
+iOS context menu), the lock screen button press hint, jiggle mode, rubber-band overscroll and the pull-to-refresh spoke
+spinner (all three moved here from Lists and collections and redone to match iOS), the interruptible spring hand-off,
+the momentum-projected corner throw and the pause-to-reveal app switcher. System surfaces so far has the Tapback
+reaction picker (moved here from Menus and overlays and redone from Messages footage). Section index scrubber was called Index scrubber bubble; old links to it still work.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
