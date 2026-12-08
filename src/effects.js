@@ -25,7 +25,8 @@ var CATS = [
   { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
   { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' },
-  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' }
+  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
+  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' }
 ];
 var E = [
   ['nav', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
@@ -263,6 +264,7 @@ var E = [
   ['apple', 'Glass toolbar morph', 'toolbar shape-shift between screens', 'When the screen changes, the floating glass pills in the toolbar reshape into the next screen\'s pills (a circle becomes a three-icon capsule) while icons blur-cross-fade, as one continuous floating plane.', 'new'],
   ['apple', 'Tab bar minimize on scroll', 'tabBarMinimizeBehavior .onScrollDown, floating glass tab bar', 'Scroll content and the floating tab bar collapses into a small glass circle with only the selected tab icon, search kept as a circle at the right. Scroll the other way and it expands again.', 'new'],
   ['apple', 'Glass merging', 'GlassEffectContainer, glassEffectID morph', 'Tapping a glass button makes a column of glass badges pour out of it as one merging liquid shape. Tapping again absorbs them back into the button.', 'new'],
+  ['apple', 'Glass dialog morph from source button', 'iOS 26 glass menu grows out of its button, alert or popover from its glass control', 'In iOS 26 a menu, alert or popover does not fade in at the screen centre. It flows out of the Liquid Glass button that opened it, refracting the photo behind it, and flows back into that button when it closes.', 'new'],
   ['apple', 'Now Playing card expand', 'mini player to full player, damping follows gesture momentum', 'Tapping the mini bar lifts the full Now Playing card with no overshoot. Swiping it down dismisses it with a small bounce and squish. On iOS 26, scrolling the list moves the mini player inline with the minimized tab bar.', 'new'],
   ['apple', 'Zoom navigation transition', 'navigationTransition(.zoom), matchedTransitionSource', 'Tap a card and that exact card grows into the full detail screen. Dragging down on the detail shrinks it back into the same card, at any moment. Close to View transitions, but the interactive drag-back with source re-lookup is the Apple part.', 'new'],
   ['apple', 'Interruptible push and edge-swipe back', 'navigation slide, interactivePopGestureRecognizer, interactiveContentPopGestureRecognizer', 'Pushing a screen slides it in from the right. A swipe from the left edge, or since iOS 26 anywhere on the content, drags the screen back under the finger, and it can be grabbed, reversed or tapped through mid-flight.', 'new'],
@@ -270,14 +272,26 @@ var E = [
   ['apple', 'Lock screen button press hint', 'flashlight and camera buttons, touch-down highlight and cancel', 'Touch and hold the lock screen flashlight or camera button: nothing shows for a moment, then it grows to about 1.65x, holds and turns on. A light tap only bounces. Also shows the iOS tap model: highlight on touch-down, fire on lift inside, cancel by dragging out, highlight again on re-enter.', 'new'],
   ['apple', 'Interruptible spring hand-off', 'continuous velocity, retargeting spring, default spring', 'A knob you can tap, drag and throw. It always carries its current velocity into the next spring, so tapping again mid-move redirects it smoothly with no jerk.', 'new'],
   ['apple', 'Momentum-projected corner throw', 'FaceTime PiP snap, velocity projection', 'Flick a small floating tile and it lands in the corner your flick was heading for, not the corner nearest to where you let go. Differs from Inertia flick by the projection-to-endpoint decision.', 'new'],
-  ['apple', 'Pause-to-reveal app switcher', 'home swipe-up, acceleration-based pause detection', 'Slide up from the bottom edge and pause about half-way: the app-switcher cards appear at once. Keep going and you go home; slide sideways and you switch apps. All one redirectable gesture.', 'new'],
+  ['apple', 'iOS swipe-up: Home or switcher', 'Home gesture, swipe up and pause for the app switcher, swipe along the bottom to switch apps, pause-to-reveal app switcher', 'The one gesture that leaves an app on iPhone, and the decision it hides. Swipe up from the bar at the bottom and the app shrinks into a card under your finger, over the blurred Home Screen. Flick up and the card zooms back into its icon. Slow down and stop part way and the other app cards slide in, so letting go leaves you in the app switcher. Slide sideways along the bottom and the previous app takes over. Its twin in Android native is Android swipe-up: Home or Recents.', 'new'],
   ['apple', 'Control Center open', 'blur-dim and module pop, iOS Control Center', 'Swipe down from the top-right corner: the screen blurs and dims while the glass controls fade in where they sit, all on one curve that follows the finger. Hold a module and it presses in, then the same glass grows open in place. Swipe up or down to change page; tap empty space or swipe up from the bottom edge to close.', 'new'],
+  ['apple', 'Dynamic Island Live Activity expand', 'Live Activity expanded presentation, the black pill, touch and hold the island', 'The black pill at the top of the iPhone screen, here with a voice recording: a red waveform on the left and the running time on the right. Touch and hold it and it stretches into a wide card where the same waveform and time grow larger and a stop button fades in. Tap anywhere outside and it shrinks back. A short tap only makes it bulge.', 'new'],
+  ['apple', 'iOS26 Control Center (full)', 'Control Center, pull down from the top-right, Liquid Glass controls', 'The full iOS 26 Control Center. Pull down from the top-right corner and the whole sheet of glass modules arrives over a blurred Home Screen: connectivity, Now Playing, Focus, the brightness and volume sliders, a Home scene and the round buttons. Tap a control and it fills with colour; Airplane Mode turns Wi-Fi and Cellular off. Drag a slider. Swipe up or tap empty space to close.', 'new'],
+  ['apple', 'Glass lock slab swipe-up unlock', 'iOS 26 unlock swipe, Lock Screen dismiss, glass unlock edge', 'Swipe up from the home indicator on the Lock Screen. The lock slab follows the finger with a glass lip along its bottom edge, and below it is only the dimmed wallpaper: the Home Screen never shows while the finger is down. Let go and the unlock commits: the Home Screen appears blown up and blurred and scales down into place. Released short, the slab springs back.', 'new'],
+  ['apple', 'Glass cover sheet pull-down', 'Notification Center pull-down, Lock Screen cover sheet drag, Liquid Glass lens edge', 'Swipe down from the top of the Home Screen and the Lock Screen comes down as a clear Liquid Glass sheet that follows the finger. Its bottom edge is a thin lens: icons crossing it bend and stretch, under a 1 to 2 px rainbow rim, and a 4x close-up beside the phone shows it. At the bottom the sheet turns into the opaque Lock Screen. Dragged back up it stays opaque, and the Home Screen only shows after you let go.', 'new'],
   ['apple', 'Stage Manager window swap', 'Stage Manager, Center Stage', 'Click a window thumbnail in the left strip. It swings out in perspective and grows to the centre while the old centre window tilts back and shrinks into the strip.', 'new'],
   ['apple', 'iPad pointer morph and snap', 'Adaptive Precision, pointer magnetism and inertia', 'A gray circle pointer glides over a row of buttons. At a button\'s hit edge it morphs into that button\'s rounded rectangle, lightens and slides behind the icon. A fast flick glides on inertia and snaps to the nearest control in that direction.', 'new'],
   ['apple', 'iPad pointer lift and highlight', 'UIPointerEffect .lift and .highlight, specular and radiosity', 'Hovering an app icon makes it rise, grow and cast a coloured glow and shadow. Toolbar buttons get a light pill that follows the pointer with parallax.', 'new'],
+  ['apple', 'iPadOS flick-to-tile window', 'iPadOS 26 windowing, edge tiling, resize grab handle, remembered layout', 'In iPadOS 26 apps open full screen until you resize them with a corner grab handle. Dragging or flicking a window by its top bar toward a screen edge tiles it to that half, with an outline that shows where it will land, and the app reopens in its last windowed layout.', 'new'],
   ['apple', 'Digital Crown list fisheye', 'watchOS list edge scaling, ListStyle.elliptical', 'In a watchOS list (List View, .elliptical), rows roll off a rounded surface at the top and bottom: they scale down gently toward the edges (1.0 to about 0.86) with no fade, and rows near the middle stay full size. Scales measured at 30 fps.', 'new'],
   ['apple', 'Smart Stack', 'watchOS 10 widget stack, crown raise', 'Turn the Digital Crown or swipe up on the watch face: the face blurs and a stack of widgets rises from the bottom. More crown turns scroll the widgets; pressing the crown goes back. A tap on the face does nothing; on a real watch a tap on a widget opens its app (the demo shows only the press).', 'new'],
   ['apple', 'Watch honeycomb app grid', 'watchOS grid view, hex icon cluster', 'Press the crown: the face dims and the honeycomb of round app icons slides up into place. Only the centre icon is full size; icons shrink with distance and collapse to tiny icons at the top and bottom edge. Drag or turn the crown to scroll; it settles with an app at the centre. Tap an app to zoom into it.', 'new'],
+  ['android', 'Keyguard unlock reveal', 'Android lock screen swipe up to unlock, Pixel unlock reveal, surface-behind scale-in', 'Swipe the Pixel lock screen up and it does not just slide away. The home screen behind it starts small and a little low (95 %, pushed down 5 %) and grows to full size as the lock screen leaves, while the wallpaper stays still. Let go early and it snaps back. Fingerprint or face unlock plays a canned 300 ms version.', 'new'],
+  ['android', 'Android notification shade pull-down blur', 'Android notification shade, pull down the shade, swipe down for Quick Settings and notifications', 'Drag down anywhere on the Pixel home screen. A navy scrim fades in, the Quick Settings tiles and the notification cards appear from the top down as your finger passes them, and the home screen behind blurs and zooms back a little. Let go past half way, or flick down, and it settles open; drag or flick up to close. The core Android gesture.', 'new'],
+  ['android', 'Android Quick Settings (full)', 'Android 16 Quick Settings full panel, Pixel shade, Quick Settings tiles', 'Pull down the shade on a Pixel: four big tiles sit above the media player and the notifications. Keep pulling and it grows into the full panel: the clock grows, a brightness bar appears and eight tiles fill two columns, with more pages to swipe through. Tap a tile and it turns sky blue, its corners tighten and its neighbours squeeze for a moment. Press and hold a tile for its settings. The Android counterpart of iOS 26 Control Center (full) in Apple native.', 'new'],
+  ['android', 'Notification swipe dismiss, snap back', 'Android notification swipe it away, shade notification swipe, swipe to dismiss', 'A notification in the Pixel shade follows the finger sideways and fades as it goes. Past 60 % of its width, or fast enough, it flies off and the list closes the gap. Otherwise it springs back with a small bounce. The swiped row rounds all its corners, and the ongoing timer cannot be dismissed at all.', 'new'],
+  ['android', 'Android swipe-up: Home or Recents', 'Swipe up to leave an app, Home or Overview (Pixel), gesture navigation home swipe, swipe up and hold for recents, quick switch along the bottom, Quickstep', 'The one gesture that leaves an app on a Pixel, and the decision the launcher makes on every upward swipe. Swipe up from the bar and the app window shrinks and follows the finger. Flick up and it flies into its icon while the home screen rows rise in; swipe up the same way but stop and hold, and the other apps attach beside it, so letting go lands in Overview. Swipe nearly flat along the bottom and the previous app slides in. Its twin in Apple native is iOS swipe-up: Home or switcher.', 'new'],
+  ['android', 'Android Recents carousel', 'Android recent apps (Overview), Recents, Overview, app switcher, swipe up and hold', 'Recent apps on a Pixel (Overview). The open apps sit side by side as cards, newest on the right, each with its app chip on top. Swipe sideways to browse, flick a card up to close it and the others slide into the gap, tap a card to open it full screen. How you get here from an app is its own card, Android swipe-up: Home or Recents.', 'new'],
+  ['android', 'Predictive back cross-activity peek', 'Android back swipe with a peek at the previous screen, predictive back gesture, cross-activity back preview', 'While the edge-swipe back is held, the current screen shrinks to 90 %, follows the finger up and down, rounds its corners and slides away from the edge, so the previous screen shows behind it. The back arrow appears once the finger is 16 dp in. Let go then and you go back; move back toward the edge first and the arrow shrinks, so letting go cancels.', 'new'],
   ['buttons', 'Venom button', 'symbiote button, goo button that grabs the cursor, tendril button', 'A glossy black pill button senses the pointer from a distance. Goo strands ooze from its nearest edge, reach out, wrap the cursor (drawn as a cartoon glove) and stretch like rope as you move away. Pull far enough and they snap and melt back into the button.', 'new'],
   ['inputs', 'Ruler picker, rolling digits', 'ruler picker with rolling digits, dial ruler, horizontal ruler slider, age ruler, rolling-number picker, curved ruler wheel', 'Drag or flick a ruler of ticks under a fixed needle to pick a whole number, such as an age. Each year snaps and clicks, the big number rolls only the digit that changed with a short vertical blur, and the ruler bends like a real wheel with faded edges.', 'new'],
   ['media', 'Image accordion', 'expanding image strips, expanding panels gallery, hover-expand gallery, flex accordion gallery, image slider accordion', 'A row of tall photo strips side by side. Hovering one widens it to a large panel while the others squeeze narrow, and its caption fades in a beat later. A big headline is split one letter per strip: the open strip\'s letter grows and the others condense.', 'new'],
@@ -549,6 +563,7 @@ var META = {
   'glass-toolbar-morph': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen or a screen name below it: the glass toolbar pills reshape for the next screen, growing, shrinking and splitting like liquid', act: 'Click' },
   'tab-bar-minimize-on-scroll': { c: 3, r: 2, bg: 'ink', hint: 'scroll or drag the screen down: the tab bar shrinks to the selected tab; scroll back up and it expands again', act: 'Scroll or drag', hc: 'bl' },
   'glass-merging': { c: 2, r: 2, bg: 'ink', hint: 'tap the glass button: a column of glass badges pours out of it as one liquid shape; tap it again to absorb them', act: 'Click' },
+  'glass-dialog-morph-from-source-button': { c: 2, r: 2, bg: 'ink', hint: 'tap the ... button at the top right: the menu grows out of the button. Tap outside it, or pick an item, and it flows back in. Escape closes the menu', act: 'Click', hc: 'bl' },
   'now-playing-card-expand': { c: 3, r: 2, bg: 'ink', hint: 'tap the mini player: the card rises with no bounce; swipe it down and it lands with a small bounce; scroll the list and the player moves inline', act: 'Click or drag', hc: 'bl' },
   'zoom-navigation-transition': { c: 3, r: 2, bg: 'ink', hint: 'tap a card: it grows into the detail page; drag the page down, or in from its left edge, at any moment and it shrinks back into its card', act: 'Click or drag', hc: 'bl' },
   'interruptible-push-and-edge-swipe-back': { c: 3, r: 2, bg: 'ink', hint: 'tap a row to push the next screen; swipe right from the left edge, or on the content, to go back, even while it is still sliding', act: 'Click or swipe', hc: 'bl' },
@@ -556,14 +571,26 @@ var META = {
   'lock-screen-button-press-hint': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the flashlight or camera button: nothing shows at first, then it grows to 1.65x and turns on; a quick tap only bounces, and sliding off cancels', act: 'Hold', hc: 'bl' },
   'interruptible-spring-hand-off': { c: 2, r: 2, bg: 'ink', hint: 'tap a track to send the knobs there, tap again while they move, or drag and throw: the velocity trace stays smooth at every hand-off. Arrow keys move them', act: 'Click or drag', hc: 'tl' },
   'momentum-projected-corner-throw': { c: 2, r: 2, bg: 'ink', hint: 'flick the small video tile: it lands in the corner the flick was heading for, not the one nearest where you let go. Arrow keys move it', act: 'Drag', hc: 'tl' },
-  'pause-to-reveal-app-switcher': { c: 2, r: 2, bg: 'ink', hint: 'drag up from the bar at the bottom of the phone: pause half-way and the app cards appear, keep going for home, or slide sideways to switch apps. S, H and the left arrow do it too', act: 'Drag', hc: 'bl' },
+  'ios-swipe-up-home-or-switcher': { c: 2, r: 2, bg: 'ink', hint: 'swipe up from the bar at the bottom: flick to go Home, or stop part way and hold for the app switcher; slide sideways along the bottom for the previous app. Tap an icon or a card to go back to the app. Arrow Up, Enter and Arrow Left or Right do it too', act: 'Drag', hc: 'bl' },
   'control-center-open': { c: 2, r: 2, bg: 'ink', hint: 'drag down from the top-right corner of the phone, or press Enter; tap a control, hold the media or Focus module to open it, swipe up or down to change page, tap empty space to close', act: 'Drag', hc: 'bl' },
+  'dynamic-island-live-activity-expand': { c: 2, r: 2, bg: 'ink', hint: 'touch and hold the black pill to expand it, tap outside it to collapse it. A short tap only makes it bulge. Enter toggles it', act: 'Hold', hc: 'bl' },
+  'ios26-control-center-full': { c: 2, r: 2, bg: 'ink', hint: 'drag down from the top right of the phone, or tap it. Tap a control or drag a slider. Swipe up, or tap empty space, to close. Enter opens and closes', act: 'Drag or click', hc: 'bl' },
+  'glass-lock-slab-swipe-up-unlock': { c: 2, r: 2, bg: 'ink', hint: 'swipe up from the bar at the bottom of the phone, or let go early to cancel; the close-up on the right shows the glass lip. Tap the Home Screen to lock the phone again. Enter does both', act: 'Drag', hc: 'tr' },
+  'glass-cover-sheet-pull-down': { c: 2, r: 2, bg: 'ink', hint: 'drag down from the top of the phone and watch the close-up on the right: the glass edge bends the icons under it. Then drag the sheet back up and let go to return to the Home Screen. The arrow keys work too', act: 'Drag', hc: 'tr' },
   'stage-manager-window-swap': { c: 2, r: 2, bg: 'ink', hint: 'click a window in the left strip: it swings to the centre while the old window tilts back and lands at the bottom of the strip', act: 'Click', hc: 'bl' },
   'ipad-pointer-morph-and-snap': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer over the buttons: the circle morphs into each highlight; drag and flick, and it snaps to the button ahead. This is the iPadOS 13.4 to 18 pointer', act: 'Move or drag', hc: 'tr' },
   'ipad-pointer-lift-and-highlight': { c: 2, r: 2, bg: 'ink', hint: 'point at a toolbar button for the highlight platter, or at a Dock icon to lift it; click to press', act: 'Move', hc: 'tr' },
+  'ipados-flick-to-tile-window': { c: 2, r: 2, bg: 'ink', hint: 'flick the Notes window by its top bar toward the left or right edge and it tiles to that half. Drag a tiled window away from the edge to make it a window again, drag the corner handle to resize, or tap a Dock app to open another window', act: 'Drag', hc: 'tr' },
   'digital-crown-list-fisheye': { c: 2, r: 2, bg: 'ink', hint: 'drag the list or the crown, or hover and scroll to turn the crown; the arrow keys move one row. Rows shrink toward the edges with no fade', act: 'Drag or scroll', hc: 'tl' },
   'smart-stack': { c: 2, r: 2, bg: 'ink', hint: 'turn the crown (drag it, or hover and scroll) or swipe up from the bottom of the face: the face blurs and the widgets rise; turn more to scroll them, press the crown to go back. A tap on the face does nothing. Arrow keys and Escape work too', act: 'Drag or scroll', hc: 'tl' },
-  'watch-honeycomb-app-grid': { c: 2, r: 2, bg: 'ink', hint: 'press the crown to open the grid, then drag it or turn the crown (drag it, or hover and scroll) to scroll; tap an app to zoom into it and press the crown to go back. Arrow keys scroll, Enter opens the centre app', act: 'Click', hc: 'tl' }
+  'watch-honeycomb-app-grid': { c: 2, r: 2, bg: 'ink', hint: 'press the crown to open the grid, then drag it or turn the crown (drag it, or hover and scroll) to scroll; tap an app to zoom into it and press the crown to go back. Arrow keys scroll, Enter opens the centre app', act: 'Click', hc: 'tl' },
+  'keyguard-unlock-reveal': { c: 2, r: 2, bg: 'ink', hint: 'swipe up on the lock screen: the home screen grows into place behind it. Let go early and it snaps back. Pull the notification down to open it. Enter unlocks', act: 'Drag', hc: 'bl' },
+  'android-notification-shade-pull-down-blur': { c: 2, r: 2, bg: 'ink', hint: 'drag down on the phone, then back up. Tap a tile, or tap the empty shade below the notifications to close it. Enter opens and closes, Escape closes', act: 'Drag', hc: 'bl' },
+  'android-quick-settings-full': { c: 2, r: 2, bg: 'ink', hint: 'drag down for the full panel. Tap a tile to switch it, or hold it for its settings. Drag the brightness bar, swipe sideways for the next page, drag up to close. Arrow Down and Arrow Up open and close', act: 'Drag', hc: 'bl' },
+  'notification-swipe-dismiss-snap-back': { c: 2, r: 2, bg: 'ink', hint: 'drag a notification sideways: far or fast and it flies off, a short drag springs back. Arrow Right or Left dismisses the next one, Delete clears all', act: 'Drag', hc: 'bl' },
+  'android-swipe-up-home-or-recents': { c: 2, r: 2, bg: 'ink', hint: 'swipe up from the bar at the bottom: flick to go Home, or swipe up and hold for Overview; swipe sideways along the bottom for the previous app. Tap an icon or a card to go back to the app. Arrow Up, Enter and Arrow Left or Right do it too', act: 'Drag', hc: 'bl' },
+  'android-recents-carousel': { c: 2, r: 2, bg: 'ink', hint: 'swipe sideways to browse the apps, flick a card up to close it, tap a card to open it. Arrow Left or Right browses, Arrow Up closes the centred card, Enter opens it', act: 'Drag', hc: 'bl' },
+  'predictive-back-cross-activity-peek': { c: 2, r: 2, bg: 'ink', hint: 'swipe in from the left or right edge and hold: the chat shrinks and the list shows behind it. Let go to go back, or slide back to the edge first to stay. Backspace goes back', act: 'Drag', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -581,7 +608,8 @@ var SUBS = {
   page: ['Scroll reveals and progress', 'Pinned and paged scrolling', 'Page and theme transitions'],
   media: ['Compare and reveal', 'Distort and filter'],
   pointer: ['Cursors and trails', 'Grab and throw'],
-  apple: ['Liquid Glass', 'Sheets and navigation', 'Gestures and scrolling', 'System surfaces', 'Mac, iPad and Watch']
+  apple: ['Liquid Glass', 'Sheets and navigation', 'Gestures and scrolling', 'System surfaces', 'Mac, iPad and Watch'],
+  android: ['Lock screen and system UI', 'Navigation']
 };
 var SUB = {
   /* Buttons and actions: Button basics */
@@ -873,6 +901,7 @@ var SUB = {
   'glass-toolbar-morph': 'Liquid Glass',
   'tab-bar-minimize-on-scroll': 'Liquid Glass',
   'glass-merging': 'Liquid Glass',
+  'glass-dialog-morph-from-source-button': 'Liquid Glass',
   'now-playing-card-expand': 'Sheets and navigation',
   'zoom-navigation-transition': 'Sheets and navigation',
   'interruptible-push-and-edge-swipe-back': 'Sheets and navigation',
@@ -880,15 +909,29 @@ var SUB = {
   'lock-screen-button-press-hint': 'Gestures and scrolling',
   'interruptible-spring-hand-off': 'Gestures and scrolling',
   'momentum-projected-corner-throw': 'Gestures and scrolling',
-  'pause-to-reveal-app-switcher': 'Gestures and scrolling',
+  'ios-swipe-up-home-or-switcher': 'Gestures and scrolling',
+  'dynamic-island-live-activity-expand': 'System surfaces',
   'control-center-open': 'System surfaces',
+  'ios26-control-center-full': 'System surfaces',
+  'glass-lock-slab-swipe-up-unlock': 'System surfaces',
+  'glass-cover-sheet-pull-down': 'System surfaces',
   /* Apple native: Mac, iPad and Watch */
   'stage-manager-window-swap': 'Mac, iPad and Watch',
   'ipad-pointer-morph-and-snap': 'Mac, iPad and Watch',
   'ipad-pointer-lift-and-highlight': 'Mac, iPad and Watch',
+  'ipados-flick-to-tile-window': 'Mac, iPad and Watch',
   'digital-crown-list-fisheye': 'Mac, iPad and Watch',
   'smart-stack': 'Mac, iPad and Watch',
-  'watch-honeycomb-app-grid': 'Mac, iPad and Watch'
+  'watch-honeycomb-app-grid': 'Mac, iPad and Watch',
+  /* Android native: Lock screen and system UI */
+  'keyguard-unlock-reveal': 'Lock screen and system UI',
+  'android-notification-shade-pull-down-blur': 'Lock screen and system UI',
+  'android-quick-settings-full': 'Lock screen and system UI',
+  'notification-swipe-dismiss-snap-back': 'Lock screen and system UI',
+  /* Android native: Navigation */
+  'android-swipe-up-home-or-recents': 'Navigation',
+  'android-recents-carousel': 'Navigation',
+  'predictive-back-cross-activity-peek': 'Navigation'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -26753,313 +26796,2728 @@ CODE['momentum-projected-corner-throw'] = [
   '// tile follows the finger 1:1 with the grab offset kept; ~10 pt slop before it moves (estimated)'
 ].join('\n');
 
-/* ---------- pause-to-reveal app switcher ---------- */
-demos['pause-to-reveal-app-switcher'] = function (st0, ctx) {
-  st0.innerHTML = '<div class="aps" tabindex="0" role="application" aria-label="Pause-to-reveal app switcher. Drag up from the bar at the bottom of the phone. Pause half-way to see the app switcher, keep going to go home, or slide sideways to switch apps. Keys: S switcher, H home, left arrow previous app."><div class="st"><div class="tx"><div class="h1">Drag up from the bottom bar</div><div class="h2">Pause half-way: the app cards appear at once. Flick up for home. Slide along the bottom to switch apps.</div><div class="aps-rd">in app</div><div class="vm"><span>finger speed</span><i><b></b></i></div></div><div class="ph"><div class="aps-sc"><div class="home"><div class="wp"></div><div class="aps-hsb"><span>9:41</span><span class="bat"></span></div><div class="icons"></div><div class="aps-dock"></div></div><div class="cards"></div><div class="hi"></div><div class="grab"></div></div></div><div class="gf" aria-hidden="true"></div></div></div>';
+/* ---------- native round 2: one guard for the timers, frames and observers of a ported demo ----------
+   These demos were first built as stand-alone pages. fxGuard(ctx) gives each one tracked versions of setTimeout,
+   setInterval, requestAnimationFrame and the two observers, so closing its dialog (ctx.destroy) stops every one of them
+   and nothing new can start afterwards. */
+function fxGuard(ctx) {
+  var dead = false, T = [], I = [], F = [], O = [];
+  function drop(a, id) { var i = a.indexOf(id); if (i >= 0) a.splice(i, 1); }
+  ctx.offs.push(function () {
+    dead = true;
+    T.forEach(function (id) { clearTimeout(id); }); I.forEach(function (id) { clearInterval(id); });
+    F.forEach(function (id) { cancelAnimationFrame(id); }); O.forEach(function (o) { o.disconnect(); });
+    T = []; I = []; F = []; O = [];
+  });
+  function obs(K, cb, o) {
+    if (dead) return { observe: function () {}, unobserve: function () {}, disconnect: function () {} };
+    var x = new K(function (a, b) { if (!dead) cb(a, b); }, o); O.push(x); return x;
+  }
+  return {
+    setTimeout: function (fn, ms) { if (dead) return 0; var id = window.setTimeout(function () { drop(T, id); if (!dead) fn(); }, ms); T.push(id); return id; },
+    clearTimeout: function (id) { clearTimeout(id); drop(T, id); },
+    setInterval: function (fn, ms) { if (dead) return 0; var id = window.setInterval(function () { if (!dead) fn(); }, ms); I.push(id); return id; },
+    clearInterval: function (id) { clearInterval(id); drop(I, id); },
+    raf: function (fn) { if (dead) return 0; var id = window.requestAnimationFrame(function (t) { drop(F, id); if (!dead) fn(t); }); F.push(id); return id; },
+    caf: function (id) { cancelAnimationFrame(id); drop(F, id); },
+    IO: function (cb, o) { return obs(window.IntersectionObserver, cb, o); },
+    RO: function (cb) { return obs(window.ResizeObserver, cb); }
+  };
+}
+
+/* ---------- Glass dialog morph from source button (native round 2) ---------- */
+demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="glass-dialog-morph-from-source-button"><div class="gd-ph"><div class="gd-scr"><canvas class="gd-c" aria-hidden="true"></canvas><div class="gd-sb" aria-hidden="true"><span>9:41</span><i class="gd-di"></i><span class="gd-bt"><i></i></span></div><button type="button" class="gd-b" data-i="0" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button><button type="button" class="gd-b" data-i="1" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" class="f"/><circle cx="12" cy="12" r="1.6" class="f"/><circle cx="19" cy="12" r="1.6" class="f"/></svg></button><button type="button" class="gd-b" data-i="2" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M6 11H5v10h14V11h-1" /></svg></button><div class="gd-b gd-cap" data-i="3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v6M12 7.6v.2" /></svg><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg></div><button type="button" class="gd-b" data-i="4" aria-label="Delete" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6" /></svg></button><div class="gd-m" data-for="1" role="menu" aria-label="More"><div class="gd-it" role="menuitem" tabindex="-1"><span>Copy</span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></svg></div><div class="gd-it" role="menuitem" tabindex="-1"><span>Duplicate</span><svg viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="13" rx="2" /><path d="M8 4h10a2 2 0 0 1 2 2v10M10 13.5h0" /></svg></div><div class="gd-it" role="menuitem" tabindex="-1"><span>Hide</span><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" /><path d="M4 20L20 4" /></svg></div><div class="gd-it" role="menuitem" tabindex="-1"><span>Slideshow</span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" /></svg></div></div><div class="gd-m" data-for="4" role="menu" aria-label="Delete"><div class="gd-it gd-red" role="menuitem" tabindex="-1"><span>Delete Photo</span><svg viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5" /></svg></div></div><i class="gd-home" aria-hidden="true"></i></div></div></div>';
   var root = st0.firstChild;
-  var tms = [];   // every timeout this demo starts, so destroy can clear them all
-  function setTimeout(fn, ms) { var id = window.setTimeout(function () { var i = tms.indexOf(id); if (i >= 0) tms.splice(i, 1); fn(); }, ms); tms.push(id); return id; }
-  ctx.offs.push(function () { tms.forEach(clearTimeout); tms = []; });
-  var $ = function (s) { return root.querySelector(s); };
-  var st = $('.st'), cardsEl = $('.cards'), homeEl = $('.home'), gf = $('.gf'), rd = $('.aps-rd'), vmb = $('.vm b'), hi = $('.hi');
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  function q(s) { return root.querySelector(s); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ph = q('.gd-ph'), scr = q('.gd-scr'), cv = q('.gd-c');
+  var els = [].slice.call(root.querySelectorAll('.gd-b'));
+  var menus = { 1: q('.gd-m[data-for="1"]'), 4: q('.gd-m[data-for="4"]') };
+  var TW = 393, TH = 852;   // the screen is laid out in iPhone points (393 x 852) and drawn at real pixel size, no transform
+
+  // ---- layout in points: Photos, one photo full screen, glass controls top and bottom [layout estimated from iOS 26 Photos] ----
+  // [cx, cy, half width, half height, corner radius]
+  var BTN = [[46, 88, 22, 22, 22], [347, 88, 22, 22, 22], [46, 790, 22, 22, 22], [196.5, 790, 75, 22, 22], [347, 790, 22, 22, 22]];
+  // what each source grows into: menus keep the corner nearest the button, 26 pt radius [estimated]
+  var MENU = { 1: { l: 157, t: 66, r: 369, b: 66 + 16 + 4 * 44, rad: 26 }, 4: { l: 189, t: 694, r: 369, b: 754, rad: 26 } };
+
+  // ---- the photo behind the glass (2D canvas, painted once) ----
+  var TS = 2, photo = document.createElement('canvas'); photo.width = TW * TS; photo.height = TH * TS;
+  (function paint(g) {
+    g.scale(TS, TS);
+    var sky = g.createLinearGradient(0, 0, 0, 470);
+    sky.addColorStop(0, '#141a52'); sky.addColorStop(.38, '#4b2c93'); sky.addColorStop(.7, '#d2467e'); sky.addColorStop(.9, '#ff8a5c'); sky.addColorStop(1, '#ffc46b');
+    g.fillStyle = sky; g.fillRect(0, 0, TW, 470);
+    for (var i = 0; i < 60; i++) { g.fillStyle = 'rgba(255,255,255,' + (.25 + (i * 37 % 10) / 20) + ')'; g.fillRect((i * 97) % TW, (i * 53) % 190, 1.4, 1.4); }
+    function cloud(x, y, w, h, c) { var gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.scale(1, h / w); g.fillStyle = gr; g.beginPath(); g.arc(x, y * w / h, w, 0, 7); g.fill(); g.restore(); }
+    cloud(300, 165, 120, 26, 'rgba(255,140,190,.75)'); cloud(110, 230, 150, 22, 'rgba(255,120,150,.7)'); cloud(250, 300, 170, 20, 'rgba(255,170,120,.7)'); cloud(60, 120, 90, 16, 'rgba(160,140,255,.55)');
+    var sun = g.createRadialGradient(262, 452, 0, 262, 452, 150); sun.addColorStop(0, 'rgba(255,245,200,1)'); sun.addColorStop(.18, 'rgba(255,220,140,.95)'); sun.addColorStop(.45, 'rgba(255,150,90,.35)'); sun.addColorStop(1, 'rgba(255,120,90,0)');
+    g.fillStyle = sun; g.fillRect(0, 280, TW, 200);
+    function ridge(y0, amp, seed, c) { g.fillStyle = c; g.beginPath(); g.moveTo(0, 480); for (var x = 0; x <= TW; x += 6) g.lineTo(x, y0 - amp * Math.abs(Math.sin(x * .013 + seed) + .5 * Math.sin(x * .041 + seed * 3))); g.lineTo(TW, 480); g.fill(); }
+    ridge(452, 48, 1.3, '#8a3f8c'); ridge(466, 34, 4.1, '#55306f'); ridge(474, 16, 2.2, '#2e2152');
+    var lake = g.createLinearGradient(0, 474, 0, TH);
+    lake.addColorStop(0, '#ff9b6b'); lake.addColorStop(.18, '#c44d86'); lake.addColorStop(.5, '#4a2d8a'); lake.addColorStop(1, '#16194a');
+    g.fillStyle = lake; g.fillRect(0, 474, TW, TH - 474);
+    for (i = 0; i < 90; i++) {   // ripples and the sun's glitter path: bright lines that show the glass bending them
+      var y = 480 + Math.pow(i / 90, 1.5) * 370, w = 30 + (i * 53 % 120), x = 262 + ((i * 71 % 100) - 50) * (1 + (y - 480) / 160) - w / 2, a = .75 - (y - 480) / 700;
+      g.fillStyle = 'rgba(255,' + (190 + i % 50) + ',140,' + a.toFixed(2) + ')'; g.fillRect(x, y, w, 1.6 + (y - 480) / 160);
+      g.fillStyle = 'rgba(150,200,255,' + (a * .45).toFixed(2) + ')'; g.fillRect((i * 131) % TW, y + 3, 24 + (i * 29 % 50), 1.2);
+    }
+  })(photo.getContext('2d'));
+
+  // ---- glass renderer: WebGL2, refracting and blurring the photo inside each rounded shape ----
+  var gl = null, U = {}, fb2d = null, glDead = false;   // the context is made later, by make(), and only while the tile is on screen
+  var FS = [
+    '#version 300 es', 'precision highp float;',
+    'uniform sampler2D uP; uniform vec2 uRes; uniform float uPx; uniform vec4 uS[5]; uniform float uR[5], uM[5];',
+    'out vec4 o;',
+    'const vec2 T = vec2(393., 852.);',
+    'vec3 ph(vec2 p) { return texture(uP, clamp(p, vec2(0.), T) / T).rgb; }',
+    'float sdr(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }',
+    'void main() {',
+    '  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uPx;',
+    '  vec3 col = ph(p);',
+    '  for (int i = 0; i < 5; i++) {',
+    '    vec2 c = uS[i].xy, b = uS[i].zw; float r = min(uR[i], min(b.x, b.y)), m = uM[i];',
+    '    float d = sdr(p - c, b, r);',
+    '    if (m > 0.) { float sd = sdr(p - c - vec2(0., 6.), b, r); col *= 1. - .32 * m * (1. - smoothstep(-6., 22., sd)) * step(0., d); }',   // soft shadow under a menu
+    '    if (d > 1.5) continue;',
+    '    vec2 e = vec2(.5, 0.);',
+    '    vec2 n = normalize(vec2(sdr(p - c + e, b, r) - sdr(p - c - e, b, r), sdr(p - c + e.yx, b, r) - sdr(p - c - e.yx, b, r)) + 1e-5);',
+    '    float s = max(-d, 0.), bev = min(14., min(b.x, b.y)), f = clamp(1. - s / bev, 0., 1.);',
+    '    vec2 sp = p + n * (12. * f * f);',                       // refraction: the rim bends the photo from just outside the edge
+    '    float br = mix(1.2, 9., m), ca = 1.6 * f;',
+    '    vec3 g = vec3(0.);',
+    '    for (int k = 0; k < 16; k++) { float t = float(k) * 2.39996, rr = br * sqrt((float(k) + .5) / 16.); vec2 o2 = vec2(cos(t), sin(t)) * rr;',
+    '      g += vec3(ph(sp + o2 + n * ca).r, ph(sp + o2).g, ph(sp + o2 - n * ca).b); }',
+    '    g /= 16.;',
+    '    g = mix(g * 1.06 + .05, mix(g, vec3(.11, .1, .16), .42), m);',   // clear glass for buttons, darker frosted glass for a menu
+    '    float rim = 1. - smoothstep(0., 1.4, s);',
+    '    vec2 L = normalize(vec2(-.55, -.85));',
+    '    g += rim * (.16 + .5 * pow(max(dot(n, L), 0.), 2.) + .28 * pow(max(dot(n, -L), 0.), 2.));',
+    '    g += (1. - smoothstep(0., 7., s)) * .05;',
+    '    col = mix(col, g, clamp(.5 - d * uPx, 0., 1.));',
+    '  }',
+    '  o = vec4(col, 1.);',
+    '}'].join('\n');
+  function setupGL(c) {   // program and photo texture on a new context; false when WebGL2 is missing or the shader fails
+    try { gl = c.getContext('webgl2', { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: true }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    var sh = function (t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
+    var vs = sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 a;\nvoid main(){gl_Position=vec4(a,0.,1.);}'), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
+    if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
+    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    U = {}; ['uP', 'uRes', 'uPx', 'uS', 'uR', 'uM'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    var tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
+    gl.uniform1i(U.uP, 0);
+    return true;
+  }
+  fb2d = cv.getContext('2d');   // the flat 2D look shows until the WebGL context is made, and whenever it is given back
+
+  // ---- sizing: zoomed to the top of the phone (about 400 pt of the screen), centred, in real pixels; the tile crops the rest ----
+  var u = .33, dpr = 1;
+  function fit() {
+    var W = root.clientWidth, H = root.clientHeight; if (!W || !H) return;
+    var bez = 4, sw = Math.min(W - 24, (H - 8 - bez) * TW / 400), phW = sw + 2 * bez, phH = sw * TH / TW + 2 * bez;
+    u = sw / TW; root.style.setProperty('--u', u + 'px');
+    var s = ph.style; s.width = phW + 'px'; s.height = phH + 'px'; s.left = ((W - phW) / 2) + 'px'; s.top = '8px'; s.borderRadius = (58 * u + bez) + 'px';
+    var c = scr.style; c.left = c.top = bez + 'px'; c.width = sw + 'px'; c.height = (sw * TH / TW) + 'px'; c.borderRadius = 55 * u + 'px';
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(sw * dpr); cv.height = Math.round(sw * TH / TW * dpr);
+    els.forEach(function (el, i) { var b = BTN[i], t = el.style; t.left = (b[0] - b[2]) * u + 'px'; t.top = (b[1] - b[3]) * u + 'px'; t.width = 2 * b[2] * u + 'px'; t.height = 2 * b[3] * u + 'px'; });
+    [1, 4].forEach(function (i) { var m = MENU[i], t = menus[i].style; t.left = m.l * u + 'px'; t.top = m.t * u + 'px'; t.width = (m.r - m.l) * u + 'px'; t.height = (m.b - m.t) * u + 'px'; });
+    draw();
+  }
+
+  // ---- morph state: four Apple springs on the shape's edges, fixed 240 Hz step, velocity kept when it reverses ----
+  // stiffness = (2 pi / response)^2, damping = 4 pi * ratio / response. Response 0.42 s, ratio 0.8 [estimated; no published values for iOS 26]
+  var RESP = .42, RATIO = RM ? 1 : .8, KS = Math.pow(2 * Math.PI / RESP, 2), CS = 4 * Math.PI * RATIO / RESP;
+  function sp(x) { return { x: x, v: 0, t: x }; }
+  var act = -1, open = false, E = null;   // E: springs for l, t, r, b of the active shape
+  function btnRect(i) { var b = BTN[i]; return { l: b[0] - b[2], t: b[1] - b[3], r: b[0] + b[2], b: b[1] + b[3] }; }
+  function setT(R) { E.l.t = R.l; E.t.t = R.t; E.r.t = R.r; E.b.t = R.b; }
+  function show(i) {
+    if (open) return;
+    if (act !== i) { if (act >= 0) settle(); var R = btnRect(i); act = i; E = { l: sp(R.l), t: sp(R.t), r: sp(R.r), b: sp(R.b) }; }
+    open = true; setT(MENU[i]); els[i].setAttribute('aria-expanded', 'true');
+    menus[i].style.visibility = 'visible';
+    if (RM) snap();
+    kick();
+  }
+  function hide() {
+    if (!open) return; open = false; setT(btnRect(act)); els[act].setAttribute('aria-expanded', 'false');
+    if (RM) snap();
+    kick();
+  }
+  function snap() { ['l', 't', 'r', 'b'].forEach(function (k) { E[k].x = E[k].t; E[k].v = 0; }); }
+  function settle() { if (act < 0) return; menus[act].style.visibility = 'hidden'; menus[act].style.opacity = 0; els[act].style.opacity = 1; act = -1; E = null; }
+  function morphP() {   // 0 = button, 1 = menu, measured on width
+    if (act < 0) return 0; var a = btnRect(act), m = MENU[act];
+    return ((E.r.x - E.l.x) - (a.r - a.l)) / ((m.r - m.l) - (a.r - a.l));
+  }
+
+  var raf = 0, vis = true, last = 0, acc = 0, DT = 1 / 240;
+  // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
+  // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed; the 2D look fills in meanwhile.
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
+  function freshCanvas() { var c = document.createElement('canvas'); c.className = 'gd-c'; c.setAttribute('aria-hidden', 'true'); return c; }
+  function make() {
+    clearTimeout(farT);
+    if (gone || gl || glDead || !vis || !glbTake(root, release, make)) return;
+    var c = freshCanvas();
+    if (!setupGL(c)) { glbGive(root); glDead = true; return; }
+    ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) glDead = true; else glbLater(root, make); });
+    cv.replaceWith(c); cv = c; fb2d = null; fit();
+  }
+  function release() {
+    clearTimeout(farT); glbGive(root); if (!gl) return;
+    var g = gl; gl = null;
+    if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
+    var c = freshCanvas(); cv.replaceWith(c); cv = c; fb2d = c.getContext('2d'); fit();
+  }
+  ctx.offs.push(function () { gone = true; release(); });
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += dt;
+    var moving = false;
+    if (E) {
+      while (acc >= DT) { for (var k in E) { var o = E[k]; o.v += (-KS * (o.x - o.t) - CS * o.v) * DT; o.x += o.v * DT; } acc -= DT; }
+      for (k in E) if (Math.abs(E[k].x - E[k].t) > .02 || Math.abs(E[k].v) > .5) moving = true;
+      if (!moving) { snap(); if (!open) settle(); }
+    } else acc = 0;
+    draw();
+    if (moving) raf = requestAnimationFrame(frame);
+  }
+  var S = new Float32Array(20), R5 = new Float32Array(5), M5 = new Float32Array(5);
+  function draw() {
+    var p = cl(morphP(), 0, 1.2), pc = cl(p, 0, 1);
+    for (var i = 0; i < 5; i++) {
+      var b = BTN[i], cx = b[0], cy = b[1], hw = b[2], hh = b[3], rad = b[4], m = 0;
+      if (i === act) {
+        cx = (E.l.x + E.r.x) / 2; cy = (E.t.x + E.b.x) / 2; hw = Math.max(1, (E.r.x - E.l.x) / 2); hh = Math.max(1, (E.b.x - E.t.x) / 2);
+        rad = b[4] + (MENU[i].rad - b[4]) * pc; m = cl(pc * 1.6, 0, 1);
+      }
+      S[i * 4] = cx; S[i * 4 + 1] = cy; S[i * 4 + 2] = hw; S[i * 4 + 3] = hh; R5[i] = rad; M5[i] = m;
+    }
+    if (act >= 0) {   // the button glyph melts into the shape; menu content arrives late in the morph [estimated]
+      els[act].style.opacity = cl(1 - p / .3, 0, 1).toFixed(3);
+      var mn = menus[act], a = cl((p - .78) / .2, 0, 1), sc = .82 + .18 * cl(p, 0, 1.05);
+      mn.style.opacity = a.toFixed(3); mn.style.transform = 'scale(' + sc.toFixed(3) + ')';
+    }
+    if (gl) {
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uPx, cv.width / TW);
+      gl.uniform4fv(U.uS, S); gl.uniform1fv(U.uR, R5); gl.uniform1fv(U.uM, M5);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else if (fb2d) {
+      var g = fb2d, k = cv.width / TW; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(photo, 0, 0, cv.width, cv.height); g.setTransform(k, 0, 0, k, 0, 0);
+      for (i = 0; i < 5; i++) {
+        var x = S[i * 4] - S[i * 4 + 2], y = S[i * 4 + 1] - S[i * 4 + 3], w = 2 * S[i * 4 + 2], h = 2 * S[i * 4 + 3], r = Math.min(R5[i], w / 2, h / 2);
+        g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+        g.fillStyle = M5[i] > 0 ? 'rgba(40,36,56,' + (.25 + .55 * M5[i]) + ')' : 'rgba(255,255,255,.2)'; g.fill();
+        g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1; g.stroke();
+      }
+    }
+  }
+
+  // ---- input: tap a glass button and its menu grows out of it; tap outside or pick an item and it flows back in ----
+  var touched = false;
+  function user() { touched = true; stopAuto(); }
+  // a first touch while the idle demo holds a menu open closes it, so the demo never leaves the photo covered
+  var skip = false;
+  scr.addEventListener('pointerdown', function () { var demoOpen = !touched && open; user(); if (demoOpen) { hide(); skip = true; } });
+  scr.addEventListener('click', function (e) {
+    user(); if (skip) { skip = false; return; }
+    var it = e.target.closest && e.target.closest('.gd-it');
+    if (open) {
+      if (it && menus[act].contains(it)) { it.classList.add('gd-hi'); setTimeout(function () { it.classList.remove('gd-hi'); hide(); }, 120); }
+      else if (!menus[act].contains(e.target)) hide();
+      return;
+    }
+    var b = e.target.closest && e.target.closest('button.gd-b'); if (!b) return;
+    var i = +b.getAttribute('data-i'); if (MENU[i]) show(i);
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) { e.preventDefault(); user(); var a = act; hide(); els[a].focus({ preventScroll: true }); }
+  });
+
+  // ---- idle demo: More opens and closes, later Delete does; stops for good on the first touch ----
+  var autoT = 0;
+  function stopAuto() { clearTimeout(autoT); autoT = 0; }
+  function startAuto() {
+    stopAuto(); if (touched || RM || !vis) return;
+    var steps = [[1200, function () { show(1); }], [2000, hide], [2600, null]], k = 0;
+    (function nx() { var s = steps[k]; autoT = setTimeout(function () { if (touched || !vis) return; if (s[1]) s[1](); k = (k + 1) % steps.length; nx(); }, s[0]); })();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { make(); draw(); kick(); startAuto(); }
+      else { stopAuto(); clearTimeout(farT); farT = setTimeout(release, 700); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (E) { if (open) { open = false; setT(btnRect(act)); } snap(); settle(); } }
+    }).observe(root);
+  } else startAuto();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit();
+};
+CODE['glass-dialog-morph-from-source-button'] = [
+  '// four springs on the shape\'s edges: the button\'s frame grows into the menu\'s frame',
+  'const RESP = 0.42, RATIO = 0.8;                  // [estimated: Apple publishes no values]',
+  'const KS = Math.pow(2 * Math.PI / RESP, 2), CS = 4 * Math.PI * RATIO / RESP;',
+  'function show(i) { if (act !== i) { act = i; E = springs(btnRect(i)); } setTargets(E, MENU[i]); }',
+  'function hide() { setTargets(E, btnRect(act)); } // flows back into the same button',
+  'function morphP() {                              // 0 = button, 1 = menu, measured on the width',
+  '  const a = btnRect(act), m = MENU[act];',
+  '  return ((E.r.x - E.l.x) - (a.r - a.l)) / ((m.r - m.l) - (a.r - a.l));',
+  '}',
+  'function draw() {',
+  '  const p = morphP();',
+  '  els[act].style.opacity = Math.max(0, 1 - p / 0.3);                     // the glyph melts into the glass',
+  '  menus[act].style.opacity = Math.min(1, Math.max(0, (p - 0.78) / 0.2)); // the rows arrive late',
+  '  menus[act].style.transform = \'scale(\' + (0.82 + 0.18 * p) + \')\';',
+  '  // then the shader draws each rounded box, refracting and blurring the photo behind it',
+  '}'
+].join('\n');
+
+/* ---------- iOS swipe-up: Home or switcher (native round 2) ---------- */
+demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="ios-swipe-up-home-or-switcher" tabindex="0" role="group" aria-label="iPhone on iOS 26 with Messages open. Swipe up from the bar at the bottom: flick up to go to the Home Screen, or swipe up and pause to open the app switcher. Swipe sideways along the bottom to go to the previous app. On the Home Screen tap an app icon to open it; in the app switcher tap a card. Keyboard: Arrow Up goes Home, Enter opens the app switcher, Arrow Right and Arrow Left switch apps."><div class="st"><div class="ph"><div class="sw-sc"></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.sw-sc'));   // a finger swipe scrolls the page until the tile is tapped
+  // ===== iOS 26 iPhone: swipe up from the home indicator. Home, the app switcher, or the previous app. =====
+  // Units: u = the screen drawn 430 x 915 (1 u = 393 / 430 pt, iPhone 16 Pro class), the same units as the Glass cover sheet card.
+  // Apple publishes no source. The pause rule is an open-source community recreation (Acceleration.swift); release
+  // thresholds are estimated. Values tagged in the card spec.
+  var W = 430, H = 915, TW = 430, TH = 915, STW = 452, STH = 937, SCK = 1, SCX = 11, SCY = 11, PT = 393 / 430;
+  var FONT = '-apple-system, system-ui, "Segoe UI", sans-serif';
+  var POSE_S = 0.58, POSE_CY = 0.40 * H, PITCH = (0.58 * W + 0.04 * W) / 0.58;   // switcher pose: scale 0.58, gap 4% of width, centre 40% down [estimated: 38% from a 2018 iPhone X frame, moved down so the app label clears the Dynamic Island]
+  var POSE_BOT = POSE_CY + H / 2 * POSE_S, DP = H - POSE_BOT;                    // finger travel to the pose, about 284 u [estimated]
+  var RS = 58, ZONE = 60, SLOP = 6;                                              // display corner, start zone, slop [estimated]
+  var FLICK = 500, SIDE_FLING = 300;                                             // pt/s [estimated; FLICK as in the site's current card]
+  var APPS = { messages: { name: 'Messages', ic: [262, 842] }, mail: { name: 'Mail', ic: [74, 437] }, notes: { name: 'Notes', ic: [168, 437] } };
+  // ===== shared core (same in the iOS and Android exit-gesture frags) =====
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.sw-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  // easing curves. DECELERATE = Android DecelerateInterpolator(1); OVS = Android OvershootInterpolator(1.2) [doc: Interpolators.OVERSHOOT_1_2]
+  var LIN = function (k) { return k; }, DECEL = function (k) { return 1 - (1 - k) * (1 - k); },
+    OVS = function (k) { k -= 1; return k * k * (2.2 * k + 1.2) + 1; },
+    EMPH = function (k) { return 1 - Math.pow(1 - k, 4); },
+    eIn = function (k) { return k * k; }, eOut = function (k) { return 1 - Math.pow(1 - k, 3); },
+    eIO = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+
+  // ---- animation channels: springs (mass 1) and timed tweens, fixed 1/240 s step ----
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x, eps) { var c = { x: x, v: 0, t: x, m: 0, k: 0, c: 0, f: x, d: 1, e: LIN, at: 0, eps: eps || 1e-3 }; chans.push(c); return c; }
+  function snap(c) { c.x = c.t; c.v = 0; c.m = 0; }
+  function set(c, x) { c.x = c.t = c.f = x; c.v = 0; c.m = 0; }
+  // Android form: stiffness k, damping ratio z (SpringForce, mass 1). Velocity in units per second.
+  function spK(c, t, k, z, v, dl) { c.t = t; if (v !== undefined) c.v = v; c.k = k; c.c = 2 * z * Math.sqrt(k); c.m = 1; c.at = NOW + (dl || 0); if (RM) snap(c); kick(); }
+  // Apple form: response (s) and damping ratio: stiffness (2 pi / response)^2
+  function spR(c, t, resp, z, v, dl) { spK(c, t, Math.pow(2 * Math.PI / resp, 2), z, v, dl); }
+  function tw(c, t, dur, ease, dl) { c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; c.v = 0; if (RM || dur <= 0) snap(c); kick(); }
+  function stepC(c) {
+    if (!c.m || NOW < c.at) return;
+    if (c.m === 1) {
+      var dt = DT / 1000, a = -c.k * (c.x - c.t) - c.c * c.v; c.v += a * dt; c.x += c.v * dt;
+      if (Math.abs(c.x - c.t) < c.eps && Math.abs(c.v) < c.eps * 20) snap(c);
+    } else {
+      var p = (NOW - c.at) / c.d; if (p >= 1) snap(c); else c.x = c.f + (c.t - c.f) * c.e(p);
+    }
+  }
+  function job(cs, end) { jobs.push({ cs: cs, end: end }); kick(); }
+  function runJobs() {
+    for (var i = 0; i < jobs.length; i++) {
+      var j = jobs[i], ok = true;
+      for (var k = 0; k < j.cs.length; k++) if (j.cs[k].m) { ok = false; break; }
+      if (ok) { jobs.splice(i, 1); i--; j.end(); }
+    }
+  }
+  function finishAll() { chans.forEach(snap); var n = 0; while (jobs.length && n++ < 20) runJobs(); }
+  var raf = 0, lastT = 0, acc = 0, vis = true;
+  function busy() { return !!g || jobs.length > 0 || chans.some(function (c) { return c.m; }); }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(100, now - lastT) : DT; lastT = now; acc += d;
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); }
+    if (g) onTick(performance.now());
+    runJobs(); draw();
+    if (busy() && vis) raf = requestAnimationFrame(frame);
+  }
+
+  // ---- release velocity: least squares over the last 100 ms of samples [estimated: like Android VelocityTracker LSQ2 horizon];
+  // zero if the finger has not moved for 40 ms before it lifts (VelocityTracker ASSUME_POINTER_STOPPED_TIME) ----
+  function Trk() { this.s = []; }
+  Trk.prototype.add = function (t, x, y) { var s = this.s; if (s.length && t <= s[s.length - 1].t) t = s[s.length - 1].t + 0.01; s.push({ t: t, x: x, y: y }); while (s.length > 2 && t - s[0].t > 100) s.shift(); };
+  Trk.prototype.vel = function (tNow) {   // units per ms
+    var s = this.s, n = s.length; if (n < 2) return { x: 0, y: 0 };
+    var last = s[n - 1]; if (tNow !== undefined && tNow - last.t > 40) return { x: 0, y: 0 };
+    var mt = 0, mx = 0, my = 0, i; for (i = 0; i < n; i++) { mt += s[i].t; mx += s[i].x; my += s[i].y; } mt /= n; mx /= n; my /= n;
+    var stt = 0, stx = 0, sty = 0; for (i = 0; i < n; i++) { var dt = s[i].t - mt; stt += dt * dt; stx += dt * (s[i].x - mx); sty += dt * (s[i].y - my); }
+    return stt < 1e-6 ? { x: 0, y: 0 } : { x: stx / stt, y: sty / stt };
+  };
+
+  // ---- pointer input with the tap-to-arm touch rule ----
+  var g = null, touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { if (!touched) { touched = true; stopAuto(); } }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || pid !== null) return;
+    userIn(); if (e.pointerType !== 'touch') root.classList.add('arm');
+    pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1], performance.now(), true, e.pointerType === 'touch' && !root.classList.contains('arm'));   // unarmed touch: the page may still scroll, so no edge gesture
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1], performance.now()); });
+  function end(e) {
+    if (e.pointerId !== pid) return; pid = null;
+    var p = toScr(e), cancel = e.type === 'pointercancel';
+    if (!cancel && g && !g.moved) root.classList.add('arm');   // a clean tap arms touch dragging
+    up(p[0], p[1], performance.now(), cancel);
+    if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched) startAuto(); }, 1500); }   // the page took the touch for scrolling: not use, the idle demo comes back
+  }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
+
+  // ---- idle demo: a ghost finger runs the same gesture code ----
+  var timers = [], tw_ = 0, autoOn = false;
+  function at(ms, f) { timers.push(setTimeout(f, ms)); }
+  function fpos(x, y) { fg.style.left = (SCX + x * SCK).toFixed(1) + 'px'; fg.style.top = (SCY + y * SCK).toFixed(1) + 'px'; }
+  function gdrag(x0, y0, x1, y1, dur, ease, hold) {
+    var t0 = performance.now();
+    fpos(x0, y0); fg.classList.add('on'); down(x0, y0, t0, false);
+    (function f() {
+      var now = performance.now(), k = Math.min(1, (now - t0) / dur), e = ease(k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+      fpos(x, y); move(x, y, now);
+      if (k < 1) tw_ = requestAnimationFrame(f);
+      else { tw_ = 0; at(hold || 0, function () { up(x, y, performance.now(), false); fg.classList.remove('on'); }); }
+    })();
+  }
+  function gtap(x, y) {
+    fpos(x, y); fg.classList.add('on'); down(x, y, performance.now(), false);
+    at(130, function () { up(x, y, performance.now(), false); fg.classList.remove('on'); });
+  }
+  function startAuto() { if (touched || RM || autoOn) return; autoOn = true; finishAll(); resetApp(); draw(); at(700, loop); }
+  function stopAuto() {
+    autoOn = false; timers.forEach(clearTimeout); timers = [];
+    if (tw_) { cancelAnimationFrame(tw_); tw_ = 0; } fg.classList.remove('on');
+    if (g && !g.real) up(g.x0, g.y0, performance.now(), true);   // release a ghost press cleanly
+  }
+  function fit() {   // the whole phone, as large as the tile allows, centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 8) / STW, (h - 8) / STH);
+    st.style.transform = 'translate(' + ((w - STW * k) / 2).toFixed(2) + 'px,' + ((h - STH * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  function hapticTick(real, ms) { if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(ms); } catch (e) {} } }
+  // ===== end of shared core =====
+  // ---- painters shared with the Glass cover sheet card (look-alike icons, same as the other iOS cards) ----
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wall(g) {   // dark blue wallpaper with a teal leaf and thin bright arcs (the home and lock wallpaper are the same in the footage)
+    var b = g.createLinearGradient(0, 0, TW, TH); b.addColorStop(0, '#0b1a58'); b.addColorStop(.55, '#08113a'); b.addColorStop(1, '#050a24');
+    g.fillStyle = b; g.fillRect(0, 0, TW, TH);
+    var c = g.createRadialGradient(330, 230, 20, 300, 260, 300); c.addColorStop(0, 'rgba(95,130,255,.85)'); c.addColorStop(.6, 'rgba(45,70,200,.5)'); c.addColorStop(1, 'rgba(20,30,120,0)');
+    g.fillStyle = c; g.beginPath(); g.arc(300, 250, 250, 0, 7); g.fill();
+    var t = g.createLinearGradient(0, 380, 260, 900); t.addColorStop(0, '#2bb3b0'); t.addColorStop(.5, '#137a8a'); t.addColorStop(1, '#0a3550');
+    g.fillStyle = t; g.beginPath(); g.moveTo(0, 410); g.bezierCurveTo(150, 380, 330, 560, 300, 915); g.lineTo(0, 915); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(120,170,255,.9)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(430, 300); g.bezierCurveTo(380, 600, 200, 820, 40, 900); g.stroke();
+    g.strokeStyle = 'rgba(150,190,255,.5)'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(300, 250, 250, 2.2, 4.4); g.stroke();
+  }
+  function label(g, s, cx, y) { g.font = '600 13px ' + FONT; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.fillText(s, cx, y); g.shadowBlur = 0; g.textAlign = 'left'; }
+  function icon(g, k, cx, cy) {
+    var s = 62, x = cx - s / 2, y = cy - s / 2, r = 15;
+    g.save(); rr(g, x, y, s, s, r); g.clip();
+    function bgc(a, b) { var gr = g.createLinearGradient(0, y, 0, y + s); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(x, y, s, s); }
+    switch (k) {
+      case 'facetime': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; rr(g, x + 12, y + 21, 26, 20, 5); g.fill(); g.beginPath(); g.moveTo(x + 40, y + 31); g.lineTo(x + 51, y + 23); g.lineTo(x + 51, y + 39); g.fill(); break;
+      case 'calendar': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#e8352f'; g.font = '600 11px ' + FONT; g.textAlign = 'center'; g.fillText('Mon', cx, y + 16); g.fillStyle = '#111'; g.font = '300 34px ' + FONT; g.fillText('8', cx, y + 50); g.textAlign = 'left'; break;
+      case 'photos': bgc('#ffb340', '#ff5e7a'); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + 10, y + 48); g.lineTo(x + 26, y + 26); g.lineTo(x + 36, y + 38); g.lineTo(x + 42, y + 31); g.lineTo(x + 53, y + 48); g.fill(); g.beginPath(); g.arc(x + 44, y + 17, 5, 0, 7); g.fill(); break;   // neutral glyph tile, not the brand icon
+      case 'camera': bgc('#d9d9de', '#8e8e96'); g.fillStyle = '#1d1d22'; g.beginPath(); g.arc(cx, cy, 19, 0, 7); g.fill(); g.fillStyle = '#3a4a7a'; g.beginPath(); g.arc(cx, cy, 11, 0, 7); g.fill(); g.fillStyle = '#9fb4ff'; g.beginPath(); g.arc(cx - 4, cy - 4, 3, 0, 7); g.fill(); break;
+      case 'mail': bgc('#5ab4ff', '#1a6ef5'); g.fillStyle = '#fff'; rr(g, x + 11, y + 18, 40, 27, 4); g.fill(); g.strokeStyle = '#6aa6f5'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x + 12, y + 19); g.lineTo(cx, y + 34); g.lineTo(x + 50, y + 19); g.stroke(); break;
+      case 'notes': bgc('#ffffff', '#f6f6f6'); g.fillStyle = '#f9cf3a'; g.fillRect(x, y, s, 16); g.strokeStyle = '#d5d5d8'; g.lineWidth = 1.5; for (var i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x + 8, y + 28 + i * 9); g.lineTo(x + 54, y + 28 + i * 9); g.stroke(); } break;
+      case 'reminders': bgc('#ffffff', '#f6f6f6'); ['#2f7cf6', '#ef4b3c', '#f59e0b'].forEach(function (c, i) { g.fillStyle = c; g.beginPath(); g.arc(x + 15, y + 17 + i * 14, 4.5, 0, 7); g.fill(); g.fillStyle = '#d0d0d4'; g.fillRect(x + 25, y + 15 + i * 14, 26, 3); }); break;
+      case 'clock': bgc('#1a1a1c', '#000'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 26, 0, 7); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - 9, cy - 10); g.moveTo(cx, cy); g.lineTo(cx + 14, cy + 4); g.stroke(); g.strokeStyle = '#f2a33a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, cy + 6); g.lineTo(cx + 4, cy - 20); g.stroke(); break;
+      case 'news': bgc('#ffffff', '#f4f4f4'); g.fillStyle = '#f2394b'; g.beginPath(); g.moveTo(x + 12, y + 14); g.lineTo(x + 30, y + 14); g.lineTo(x + 50, y + 48); g.lineTo(x + 12, y + 48); g.fill(); g.fillStyle = '#c0182b'; g.beginPath(); g.moveTo(x + 32, y + 14); g.lineTo(x + 50, y + 14); g.lineTo(x + 50, y + 44); g.fill(); break;
+      case 'tv': bgc('#2a2a2e', '#050505'); g.fillStyle = '#fff'; g.font = '700 26px ' + FONT; g.textAlign = 'center'; g.fillText('tv', cx, cy + 9); g.textAlign = 'left'; break;
+      case 'games': bgc('#ff6b6b', '#e0263b'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 10, 20, .7, 0, 7); g.fill(); g.fillStyle = '#ffd2d2'; g.beginPath(); g.arc(cx + 3, cy - 4, 4, 0, 7); g.fill(); break;
+      case 'appstore': bgc('#59b8ff', '#1677f2'); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy - 17); g.lineTo(cx, cy + 5); g.moveTo(cx - 10, cy - 5); g.lineTo(cx, cy + 5); g.lineTo(cx + 10, cy - 5); g.moveTo(cx - 16, cy + 16); g.lineTo(cx + 16, cy + 16); g.stroke(); g.lineCap = 'butt'; break;   // neutral download glyph
+      case 'maps': bgc('#7fd98a', '#2fa85a'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy - 6, 13, Math.PI * .85, Math.PI * 2.15); g.lineTo(cx, cy + 20); g.closePath(); g.fill(); g.fillStyle = '#2fa85a'; g.beginPath(); g.arc(cx, cy - 6, 5, 0, 7); g.fill(); break;   // neutral pin glyph
+      case 'health': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#ff2d55'; g.beginPath(); g.moveTo(cx, cy + 16); g.bezierCurveTo(cx - 30, cy - 2, cx - 16, cy - 32, cx, cy - 5); g.bezierCurveTo(cx + 16, cy - 32, cx + 30, cy - 2, cx, cy + 16); g.fill(); break;   // notch ~12 units deep
+      case 'wallet': bgc('#1c1c1e', '#000'); ['#3a7bf6', '#f6b73a', '#3fc36a', '#f25a4a'].forEach(function (c, i) { g.fillStyle = c; rr(g, x + 10, y + 12 + i * 6, 42, 14, 3); g.fill(); }); g.fillStyle = '#d9d9dc'; rr(g, x + 8, y + 32, 46, 20, 4); g.fill(); break;
+      case 'settings': bgc('#a4a4aa', '#6e6e75'); g.strokeStyle = '#3d3d42'; g.lineWidth = 5; for (var j = 0; j < 12; j++) { var a2 = j / 12 * 6.283; g.beginPath(); g.moveTo(cx + Math.cos(a2) * 14, cy + Math.sin(a2) * 14); g.lineTo(cx + Math.cos(a2) * 23, cy + Math.sin(a2) * 23); g.stroke(); } g.fillStyle = '#3d3d42'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill(); g.fillStyle = '#9a9aa0'; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); break;
+      case 'phone': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 9, 18, -.7, 0, 7); g.fill(); break;
+      case 'safari': bgc('#5ab4ff', '#1a6ef5'); g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 18, 0, 7); g.moveTo(cx - 18, cy); g.lineTo(cx + 18, cy); g.moveTo(cx, cy - 18); g.lineTo(cx, cy + 18); g.stroke(); g.beginPath(); g.ellipse(cx, cy, 8, 18, 0, 0, 7); g.stroke(); break;   // neutral globe glyph
+      case 'messages': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy - 2, 20, 16, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(cx - 14, cy + 8); g.lineTo(cx - 18, cy + 17); g.lineTo(cx - 6, cy + 12); g.fill(); break;
+      case 'music': bgc('#ff6a7d', '#f2243e'); g.fillStyle = '#fff'; g.fillRect(cx - 6, cy - 16, 4, 26); g.fillRect(cx + 10, cy - 20, 4, 26); g.fillRect(cx - 6, cy - 18, 20, 5); g.beginPath(); g.ellipse(cx - 10, cy + 11, 7, 5, -.3, 0, 7); g.ellipse(cx + 6, cy + 7, 7, 5, -.3, 0, 7); g.fill(); break;
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; rr(g, x + .5, y + .5, s - 1, s - 1, r); g.stroke();
+  }
+  function badge(g, cx, cy, n) { g.fillStyle = '#ff3b30'; g.beginPath(); g.arc(cx, cy, 10, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText(n, cx, cy + 4); g.textAlign = 'left'; }
+
+  // ---------- app screens (light mode look-alikes, painted at 2x) ----------
+  function cv(w, h, s) { var c = document.createElement('canvas'); c.width = w * s; c.height = h * s; var x = c.getContext('2d'); x.scale(s, s); return [c, x]; }
+  function txt(g, s, x, y, f, c, al) { g.font = f + ' ' + FONT; g.fillStyle = c; g.textAlign = al || 'left'; g.fillText(s, x, y); g.textAlign = 'left'; }
+  var BLUE = '#007aff', GREY = '#8e8e93', SEP = '#e5e5ea';
+  function searchField(g, y, bg) { g.fillStyle = bg; rr(g, 16, y, 398, 38, 11); g.fill(); g.strokeStyle = GREY; g.lineWidth = 1.8; g.beginPath(); g.arc(37, y + 18, 6, 0, 7); g.moveTo(41.5, y + 22.5); g.lineTo(46, y + 27); g.stroke(); txt(g, 'Search', 54, y + 25, '400 17px', GREY);
+    g.fillStyle = GREY; rr(g, 392, y + 11, 8, 13, 4); g.fill(); g.beginPath(); g.strokeStyle = GREY; g.lineWidth = 1.4; g.arc(396, y + 21, 6.5, 0.2, Math.PI - 0.2); g.moveTo(396, y + 27.5); g.lineTo(396, y + 31); g.stroke(); }
+  function chev(g, x, y, c) { g.strokeStyle = c; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 5, y); g.lineTo(x, y + 5); g.stroke(); g.lineCap = 'butt'; }
+  function back(g, x, y, c) { g.strokeStyle = c; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x + 8, y - 10); g.lineTo(x, y); g.lineTo(x + 8, y + 10); g.stroke(); g.lineCap = 'butt'; }
+  function compose(g, x, y, c) { g.strokeStyle = c; g.lineWidth = 2; g.lineJoin = 'round'; rr(g, x, y + 3, 19, 19, 5); g.stroke(); g.beginPath(); g.moveTo(x + 9, y + 13); g.lineTo(x + 21, y + 1); g.stroke(); }
+  function paintMessages(g) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    txt(g, 'Edit', 20, 84, '400 17px', BLUE); compose(g, 390, 66, BLUE);
+    txt(g, 'Messages', 20, 140, '700 34px', '#000'); searchField(g, 156, '#eeeef0');
+    var R = [['MS', 'Mia', 'Dinner at 7?', '2:10 PM', 1], ['TC', 'Trip crew', 'Leo: Slides are up in the shared folder.', '1:48 PM', 1], ['L', 'Leo', 'Thanks!', '12:31 PM', 0],
+      ['A', 'Ava', 'See you at the gym', '11:05 AM', 0], ['M', 'Mom', 'Call me when you can', 'Tuesday', 0], ['A', 'Alex', 'Haha yes', 'Monday', 0], ['48', '48210', 'Your verification code is 4821', 'Monday', 0]];
+    R.forEach(function (r, i) {
+      var y = 210 + i * 80;
+      if (r[4]) { g.fillStyle = BLUE; g.beginPath(); g.arc(11, y + 40, 5, 0, 7); g.fill(); }
+      var gr = g.createLinearGradient(0, y + 12, 0, y + 68); gr.addColorStop(0, '#a5abb6'); gr.addColorStop(1, '#858a95'); g.fillStyle = gr; g.beginPath(); g.arc(50, y + 40, 28, 0, 7); g.fill();
+      txt(g, r[0], 50, y + 47, '500 20px', '#fff', 'center');
+      txt(g, r[1], 90, y + 30, '600 17px', '#000'); txt(g, r[3], 398, y + 30, '400 15px', GREY, 'right'); chev(g, 405, y + 25, '#c4c4c7');
+      txt(g, r[2], 90, y + 53, '400 15px', GREY);
+      g.fillStyle = SEP; g.fillRect(90, y + 79, W - 90, 1);
+    });
+  }
+  function paintMail(g) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    back(g, 12, 78, BLUE); txt(g, 'Mailboxes', 26, 84, '400 17px', BLUE); txt(g, 'Edit', 410, 84, '400 17px', BLUE, 'right');
+    txt(g, 'Inbox', 20, 140, '700 34px', '#000'); searchField(g, 156, '#eeeef0');
+    var R = [['Lena Ward', 'Photos from Saturday', 'Here are the ones from the hike, the light was', 'amazing. More soon.', '3:02 PM', 1], ['City Library', 'Your hold is ready', 'Pick up by December 12 at the front desk.', 'Bring your library card.', '1:15 PM', 1],
+      ['Ava Reed', 'Trip plan for Friday', 'Hi all, a reminder that we leave', 'on Friday at noon.', '11:40 AM', 0], ['Rail Tickets', 'Your ticket for Saturday', 'Order 48213. Departure 08:12, track 2.', 'Have a good trip.', 'Yesterday', 0],
+      ['App Store', 'Your receipt', 'Thank you for your purchase.', 'Order ID MKL4X2.', 'Friday', 0]];
+    R.forEach(function (r, i) {
+      var y = 206 + i * 116;
+      if (r[5]) { g.fillStyle = BLUE; g.beginPath(); g.arc(17, y + 25, 5.5, 0, 7); g.fill(); }
+      txt(g, r[0], 34, y + 31, '600 17px', '#000'); txt(g, r[4], 398, y + 31, '400 15px', GREY, 'right'); chev(g, 405, y + 26, '#c4c4c7');
+      txt(g, r[1], 34, y + 54, '400 15px', '#000'); txt(g, r[2], 34, y + 75, '400 15px', GREY); txt(g, r[3], 34, y + 95, '400 15px', GREY);
+      g.fillStyle = SEP; g.fillRect(34, y + 115, W - 34, 1);
+    });
+    g.fillStyle = 'rgba(249,249,249,.94)'; g.fillRect(0, 830, W, 85); g.fillStyle = SEP; g.fillRect(0, 830, W, 1);
+    txt(g, 'Updated Just Now', W / 2, 858, '400 12px', '#000', 'center'); compose(g, 388, 842, BLUE);
+  }
+  function paintNotes(g) {
+    var Y = '#e5a00d';
+    g.fillStyle = '#f2f2f7'; g.fillRect(0, 0, W, H);
+    back(g, 12, 78, Y); txt(g, 'Folders', 26, 84, '400 17px', Y);
+    g.strokeStyle = Y; g.lineWidth = 2; g.beginPath(); g.arc(400, 78, 12, 0, 7); g.stroke(); [393, 400, 407].forEach(function (x) { g.fillStyle = Y; g.beginPath(); g.arc(x, 78, 1.8, 0, 7); g.fill(); });
+    txt(g, 'Notes', 20, 140, '700 34px', '#000'); searchField(g, 156, '#e3e3e8');
+    function grp(title, y, rows) {
+      txt(g, title, 20, y, '700 20px', '#000');
+      g.fillStyle = '#fff'; rr(g, 16, y + 14, 398, rows.length * 70, 12); g.fill();
+      rows.forEach(function (r, i) {
+        var yy = y + 14 + i * 70;
+        txt(g, r[0], 34, yy + 30, '600 17px', '#000'); txt(g, r[1], 34, yy + 53, '400 15px', GREY); txt(g, r[2], 34 + g.measureText(r[1]).width + 8, yy + 53, '400 15px', GREY);
+        if (i < rows.length - 1) { g.fillStyle = SEP; g.fillRect(34, yy + 69.5, 380, 1); }
+      });
+    }
+    grp('Today', 236, [['Groceries', '10:24', 'Milk, eggs, rye bread'], ['Gift ideas', '09:12', 'Book, scarf, tickets'], ['Trip notes', '08:40', 'Measure twice']]);
+    grp('Previous 7 Days', 486, [['Trip packing list', 'Friday', 'Charger, passport'], ['Recipes to try', 'Thursday', 'Lentil soup'], ['Reading list', 'Tuesday', 'Three books']]);
+    g.fillStyle = 'rgba(242,242,247,.94)'; g.fillRect(0, 830, W, 85);
+    txt(g, '6 Notes', W / 2, 858, '400 12px', '#000', 'center'); compose(g, 388, 842, Y);
+  }
+  var PAINT = { messages: paintMessages, mail: paintMail, notes: paintNotes };
+  function iconCanvas(k, s) { var c = cv(s, s, 2); c[1].scale(s / 62, s / 62); icon(c[1], k, 31, 31); return c[0]; }
+  // Home Screen, from the cover-sheet card's layout [measured there]; the three task icons are separate so they can hide while a card flies into them
+  var COLS = [74, 168, 262, 356], ROWS = [335, 437, 539, 641];
+  var HAPPS = [['facetime', 'FaceTime'], ['calendar', 'Calendar'], ['photos', 'Photos'], ['camera', 'Camera'], ['mail', 'Mail'], ['notes', 'Notes'], ['reminders', 'Reminders'], ['clock', 'Clock'], ['news', 'News'], ['tv', 'TV'], ['games', 'Games'], ['appstore', 'App Store'], ['maps', 'Maps'], ['health', 'Health'], ['wallet', 'Wallet'], ['settings', 'Settings']];
+  function paintHome(g, all) {
+    wall(g);
+    g.fillStyle = 'rgba(120,160,235,.55)'; rr(g, 40, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 19px ' + FONT; g.textAlign = 'center'; g.fillText('Location', 122, 160); g.fillText('Access', 122, 183); g.fillText('Needed', 122, 206); g.textAlign = 'left';
+    g.fillStyle = '#fafafa'; rr(g, 228, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#e8352f'; g.font = '700 15px ' + FONT; g.fillText('MONDAY', 246, 135); g.fillStyle = '#111'; g.font = '400 30px ' + FONT; g.fillText('8', 246, 172);
+    g.fillStyle = '#333'; g.font = '400 17px ' + FONT; g.fillText('No events', 246, 202); g.fillText('today', 246, 224);
+    label(g, 'Weather', 122, 282); label(g, 'Calendar', 310, 282);
+    for (var i = 0; i < 16; i++) { var cx = COLS[i % 4], cy = ROWS[i >> 2], k = HAPPS[i][0]; if (all || !APPS[k]) icon(g, k, cx, cy); label(g, HAPPS[i][1], cx, cy + 50); }
+    badge(g, 386, 610, '2');
+    g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, 175, 735, 80, 24, 12); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText('Search', 219, 751); g.textAlign = 'left';
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(186, 746, 4, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, 14, 798, 402, 88, 34); g.fill();
+    ['phone', 'safari', 'messages', 'music'].forEach(function (k, j) { if (all || !APPS[k]) icon(g, k, COLS[j], 842); });
+  }
+
+  // ---------- build ----------
+  function E(t, c, h, p) { var e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; if (p) p.appendChild(e); return e; }
+  var hm = E('div', 'hm', '', sc), hb = E('div', 'hb', '', sc), cardsEl = E('div', 'cards', '', sc), ovl = E('div', 'ovl', '', sc);
+  var hc = cv(W, H, 2); paintHome(hc[1], false); hm.appendChild(hc[0]);
+  var hbc = cv(W, H, 1); paintHome(hbc[1], true); hb.appendChild(blurred(hbc[0]));
+  // The blurred Home Screen behind the cards, blurred once at start (box blur x3 on a quarter-size copy, saturation 1.5) so no live
+  // CSS filter has to re-run while it zooms [look: blurred, not dimmed, by eye on footage DFUy4c8LNNg]
+  function blurred(src) {
+    var w = 108, h = 230, c = cv(w, h, 1), x = c[1]; x.drawImage(src, 0, 0, w, h);
+    var im = x.getImageData(0, 0, w, h), d = im.data, t = new Float32Array(d.length), R = 6, p, i, ch;
+    function pass(a, b, horiz) {
+      var n = horiz ? w : h, m = horiz ? h : w;
+      for (var j = 0; j < m; j++) for (ch = 0; ch < 3; ch++) {
+        var s = 0, k; for (k = -R; k <= R; k++) { p = clamp(k, 0, n - 1); s += a[(horiz ? (j * w + p) : (p * w + j)) * 4 + ch]; }
+        for (k = 0; k < n; k++) {
+          i = (horiz ? (j * w + k) : (k * w + j)) * 4 + ch; b[i] = s / (2 * R + 1);
+          var o = clamp(k - R, 0, n - 1), q2 = clamp(k + R + 1, 0, n - 1);
+          s += a[(horiz ? (j * w + q2) : (q2 * w + j)) * 4 + ch] - a[(horiz ? (j * w + o) : (o * w + j)) * 4 + ch];
+        }
+      }
+    }
+    for (var it = 0; it < 3; it++) { pass(d, t, true); pass(t, d, false); }
+    for (i = 0; i < d.length; i += 4) { var l = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; for (ch = 0; ch < 3; ch++) d[i + ch] = clamp(l + (d[i + ch] - l) * 1.5, 0, 255); d[i + 3] = 255; }
+    x.putImageData(im, 0, 0); return c[0];
+  }
+  var homeIc = {}, cards = {}, labs = {};
+  Object.keys(APPS).forEach(function (k) {
+    var ic = APPS[k].ic, el = iconCanvas(k, 62); el.className = 'hic'; el.style.left = (ic[0] - 31) + 'px'; el.style.top = (ic[1] - 31) + 'px'; hm.appendChild(el); homeIc[k] = el;
+    var cd = E('div', 'cd', '', cardsEl), c = cv(W, H, 2); PAINT[k](c[1]); c[0].className = 'ct'; cd.appendChild(c[0]);
+    var ci = iconCanvas(k, 124); ci.className = 'ci'; cd.appendChild(ci);
+    cards[k] = { cd: cd, ct: c[0], ci: ci };
+    var lb = E('div', 'lab', '', ovl), li = iconCanvas(k, 34); lb.appendChild(li); E('span', '', APPS[k].name, lb); labs[k] = lb;
+  });
+  var sbar = E('div', 'sw-sb', '<b>4:10</b><span><i class="bars"></i><svg viewBox="0 0 24 24"><path d="M2.5 9.2a13.5 13.5 0 0 1 19 0l-2 2.1a10.6 10.6 0 0 0-15 0zm3.8 3.9a8 8 0 0 1 11.4 0l-2.1 2.1a5 5 0 0 0-7.2 0zM12 20.5l-2.6-2.6a3.7 3.7 0 0 1 5.2 0z"/></svg><i class="bat"><i></i></i></span>', sc);
+  E('div', 'di', '', sc); var hi = E('div', 'hi', '', sc);
+
+  // ---------- state ----------
+  var tasks = ['messages', 'mail', 'notes'], r = 0, mode = 'app', page = 0, fly = null, hideIcon = null;
+  var cS = C(1), cY = C(H / 2, .05), cScroll = C(0, .05), cA = C(0), cU = C(0), cF = C(1), cBlur = C(1), cZ = C(1.1), fX = C(0, .05), fY = C(0, .05), fQ = C(0);
+  function pose(dy) {   // card follows the finger, its bottom edge under it, shrinking as it rises [estimated mapping]
+    var S = dy <= DP ? 1 - (1 - POSE_S) * Math.max(0, dy) / DP : POSE_S - 0.2 * (1 - Math.exp(-(dy - DP) / 260));
+    return { S: S, Y: H - Math.max(0, dy) - H / 2 * S };
+  }
+  function rectOf(j) {
+    var S = cS.x, k = tasks[j];
+    if (fly && fly.app === k) { var q = fQ.x; return { x: fX.x, y: fY.x, w: lerp(fly.w0, 62, q), h: lerp(fly.h0, 62, q), r: lerp(fly.r0, 15, q), ia: clamp((q - .45) / .4, 0, 1), fl: 1 }; }
+    var off = j === r ? 0 : (j > r ? -1 : 1) * (1 - cA.x) * W * 0.8;   // neighbours slide in when the switcher appears [estimated]
+    var rad = lerp(RS, 0.11 * W * POSE_S, clamp((1 - S) / (1 - POSE_S), 0, 1)) ;   // corner about 11% of card width in the switcher [inherited, WWDC frame]
+    return { x: W / 2 + (cScroll.x - j * PITCH) * S + off, y: cY.x, w: W * S, h: H * S, r: rad, ia: 0, fl: 0, al: j === r ? 1 : cA.x };
+  }
+  function draw() {
+    var front = null;
+    for (var j = 0; j < tasks.length; j++) {
+      var k = tasks[j], c = cards[k], R = rectOf(j), on = R.x + R.w / 2 > 0 && R.x - R.w / 2 < W && (mode !== 'home' || R.fl);
+      if (mode === 'app' && !g && !jobs.length && j !== r) on = false;
+      c.cd.style.display = on ? '' : 'none';
+      var lb = labs[k];
+      if (!on) { lb.style.opacity = 0; continue; }
+      if (j === r || R.fl) front = R;
+      c.cd.style.width = R.w.toFixed(2) + 'px'; c.cd.style.height = R.h.toFixed(2) + 'px'; c.cd.style.borderRadius = R.r.toFixed(2) + 'px';
+      c.cd.style.transform = 'translate3d(' + (R.x - R.w / 2).toFixed(2) + 'px,' + (R.y - R.h / 2).toFixed(2) + 'px,0)';
+      c.cd.style.opacity = R.fl ? 1 : (cF.x * (R.al === undefined ? 1 : R.al)).toFixed(3);
+      var ks = R.w / W; c.ct.style.transform = 'translate3d(0,' + ((R.h - H * ks) / 2).toFixed(2) + 'px,0) scale(' + ks.toFixed(5) + ')';
+      c.ci.style.opacity = R.ia.toFixed(3); c.ci.style.display = R.ia > 0 ? '' : 'none';
+      var ua = R.fl ? 0 : cU.x * cF.x, ls = clamp(cS.x / POSE_S, .7, 1.3);
+      var ly = Math.max(58, R.y - R.h / 2 - 44 * ls), gap = R.y - R.h / 2 - (ly + 36 * ls);   // label kept under the island; it fades as the card rises into it [estimated]
+      lb.style.opacity = (ua * clamp((gap + 6 * ls) / (8 * ls), 0, 1)).toFixed(3);
+      lb.style.transform = 'translate3d(' + (R.x - R.w / 2 + 2).toFixed(2) + 'px,' + ly.toFixed(2) + 'px,0) scale(' + ls.toFixed(3) + ')';
+    }
+    var z = 'scale(' + cZ.x.toFixed(4) + ')';
+    hm.style.transform = z; hb.style.transform = z;
+    hb.style.opacity = cBlur.x.toFixed(3); hb.style.visibility = cBlur.x > .002 ? 'visible' : 'hidden';
+    for (var kk in homeIc) homeIc[kk].style.visibility = hideIcon === kk ? 'hidden' : 'visible';
+    var ink = !!front && !front.fl && front.w > W * .97 && front.y - front.h / 2 < 30 && cF.x > .5;
+    sbar.classList.toggle('ink', ink); sbar.style.opacity = (1 - cU.x * cF.x).toFixed(3);   // the switcher's app labels take the top strip [estimated]
+    hi.style.opacity = ink ? 1 : 0;
+  }
+  function reorderFront(j) { var k = tasks.splice(j, 1)[0]; tasks.unshift(k); r = 0; page = 0; }
+  function resetApp() {
+    jobs = []; fly = null; hideIcon = null; mode = 'app'; r = 0; page = 0; tasks = ['messages', 'mail', 'notes'];
+    set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0); set(cF, 1); set(cBlur, 1); set(cZ, 1.1);
+  }
+
+  // ---------- pause detection: deceleration spike (recreation: 7 samples, newest under 100 pt/s, offset over 50 pt, more than 90% of speed lost) ----------
+  var pd = null;
+  function pdSample(t) {
+    if (pd.paused) return;
+    var v = g.trk.vel(), sp = Math.abs(v.y) * 1000 * PT, off = (g.y0 - g.y) * PT;
+    pd.sp.push(sp); if (pd.sp.length > 7) pd.sp.shift();
+    if (pd.sp.length === 7 && off > 50 && sp < 100 && pd.sp[0] > 0 && (pd.sp[0] - sp) / pd.sp[0] > 0.9 && Math.abs(g.x - g.x0) < (g.y0 - g.y)) {
+      pd.paused = true; spR(cA, 1, 0.32, 0.9); spR(cU, 1, 0.32, 1); hapticTick(g.real, 5);   // light impact in the recreation; Apple's own haptic not documented
+    }
+  }
+  function onTick(now) {   // a still finger sends no events: feed a stationary sample every frame after 50 ms of silence [estimated]
+    if (!g || g.kind !== 'edge' || !g.started) return;
+    var s = g.trk.s, last = s[s.length - 1];
+    if (now - last.t > 50) { g.trk.add(now, g.x, g.y); pdSample(now); }
+  }
+
+  // ---------- gestures ----------
+  function down(x, y, t, real, unarmed) {
+    g = { x0: x, y0: y, x: x, y: y, real: real, moved: false, trk: new Trk(), kind: 'none' }; g.trk.add(t, x, y);
+    if (jobs.length) finishAll();   // a touch during an animation finishes it, then acts on the settled state
+    if (mode === 'app' && y >= H - ZONE && !unarmed) { g.kind = 'edge'; g.started = false; pd = { paused: false, sp: [] }; set(cBlur, 1); set(cZ, 1.1); }
+    else if (mode === 'switcher') { g.kind = y >= H - ZONE ? 'swHome' : 'sw'; g.s0 = cScroll.x; }
+    else if (mode === 'home') g.kind = 'home';
+  }
+  function move(x, y, t) {
+    if (!g) return;
+    g.x = x; g.y = y; g.trk.add(t, x, y);
+    var dx = x - g.x0, dy = y - g.y0;
+    if (!g.moved && Math.hypot(dx, dy) > SLOP) g.moved = true;
+    if (g.kind === 'edge') {
+      if (!g.started) { if (!g.moved) return; g.started = true; }
+      var up = -dy, P = pose(up);
+      if (!pd.paused) { if (Math.abs(dx) > Math.max(24, up)) { if (cA.t !== 1) spR(cA, 1, 0.3, 1); } else if (cA.t !== 0) spR(cA, 0, 0.3, 1); }   // sliding along the bottom shows the neighbour [estimated]
+      set(cS, P.S); set(cY, P.Y); set(cScroll, r * PITCH + dx / P.S);
+      pdSample(t); kick();
+    } else if (g.kind === 'sw' && g.moved) {
+      var s = g.s0 + dx / POSE_S, mx = (tasks.length - 1) * PITCH;
+      if (s < 0) s = s / 3; else if (s > mx) s = mx + (s - mx) / 3;
+      set(cScroll, s); kick();
+    }
+  }
+  function pageFor(vxp) {
+    var pos = cScroll.x / PITCH, p;
+    if (Math.abs(vxp) > SIDE_FLING) p = vxp > 0 ? Math.floor(pos + 1e-3) + 1 : Math.ceil(pos - 1e-3) - 1; else p = Math.round(pos);
+    return clamp(p, 0, tasks.length - 1);
+  }
+  var lastDecision = null;
+  function up(x, y, t, cancel) {
+    if (!g) return;
+    var G = g; g = null;
+    var v = G.trk.vel(t), vxp = v.x * 1000 * PT, vyUp = -v.y * 1000 * PT;
+    if (G.kind === 'edge') {
+      if (!G.started) { draw(); return; }
+      var pg = pageFor(vxp), newTask = pg !== r, upPt = (G.y0 - y) * PT, target;
+      if (cancel) target = 'last';
+      else if (newTask && Math.abs(vxp) > SIDE_FLING && Math.abs(vxp) >= Math.abs(vyUp)) target = 'new';
+      else if (vyUp > FLICK) target = 'home';
+      else if (vyUp < -300) target = 'last';
+      else if (pd.paused) target = 'switcher';
+      else if (newTask) target = 'new';
+      else target = upPt > 0.28 * 852 ? 'home' : 'last';
+      lastDecision = { target: target, paused: pd.paused, vx: Math.round(vxp), vy: Math.round(vyUp) };
+      endGesture(target, v, pg);
+    } else if (G.kind === 'sw') {
+      if (!G.moved && !cancel) swTap(x, y);
+      else { page = pageFor(vxp); spR(cScroll, page * PITCH, 0.4, 1, v.x * 1000 / POSE_S); }
+    } else if (G.kind === 'swHome') {
+      if (!cancel && G.y0 - y > 40) homeFromSwitcher(); else if (!G.moved && !cancel) swTap(x, y);
+    } else if (G.kind === 'home') { if (!G.moved && !cancel) homeTap(x, y); }
+    draw();
+  }
+  function endGesture(target, v, pg) {
+    var vy = (v.y || 0) * 1000;
+    mode = 'anim';
+    if (target === 'switcher') {   // springs [estimated: response 0.4, damping 0.86]
+      page = pg; spR(cS, POSE_S, 0.4, 0.86); spR(cY, POSE_CY, 0.4, 0.86, vy); spR(cScroll, pg * PITCH, 0.4, 1); spR(cA, 1, 0.32, 1); spR(cU, 1, 0.3, 1);
+      job([cS, cY, cScroll, cA], function () { mode = 'switcher'; });
+    } else if (target === 'last' || target === 'new') {
+      var to = target === 'new' ? pg : r;
+      spR(cS, 1, 0.38, 1); spR(cY, H / 2, 0.38, 1, vy); spR(cScroll, to * PITCH, 0.38, 1, (v.x || 0) * 1000 / Math.max(cS.x, .5)); spR(cU, 0, 0.2, 1);
+      job([cS, cY, cScroll], function () { r = to; mode = 'app'; set(cA, 0); set(cU, 0); });
+    } else {   // Home: the card zooms into its icon on a spring, carrying the finger's speed [estimated: response 0.42, damping 0.82]
+      var R = rectOf(r), k = tasks[r], ic = APPS[k].ic;
+      fly = { app: k, w0: R.w, h0: R.h, r0: R.r }; hideIcon = k;
+      set(fX, R.x); set(fY, R.y); set(fQ, 0);
+      spR(fX, ic[0], 0.42, 0.82, (v.x || 0) * 1000); spR(fY, ic[1], 0.42, 0.82, vy); spR(fQ, 1, 0.38, 0.95);
+      spR(cA, 0, 0.3, 1); spR(cU, 0, 0.2, 1); spR(cBlur, 0, 0.42, 1); spR(cZ, 1, 0.5, 0.9);
+      job([fX, fY, fQ], function () { fly = null; hideIcon = null; reorderFront(r); set(cScroll, 0); set(cS, 1); set(cY, H / 2); set(cA, 0); set(cU, 0); mode = 'home'; });
+    }
+  }
+  function cardAt(x, y) { for (var j = 0; j < tasks.length; j++) { var R = rectOf(j); if (Math.abs(x - R.x) <= R.w / 2 && Math.abs(y - R.y) <= R.h / 2) return j; } return -1; }
+  function swTap(x, y) { var j = cardAt(x, y); if (j >= 0) openFromSwitcher(j); else homeFromSwitcher(); }
+  function openFromSwitcher(j) {
+    mode = 'anim'; page = j;
+    spR(cS, 1, 0.42, 0.92); spR(cY, H / 2, 0.42, 0.92); spR(cScroll, j * PITCH, 0.42, 0.92); spR(cU, 0, 0.2, 1);
+    job([cS, cY, cScroll], function () { reorderFront(j); set(cScroll, 0); set(cA, 0); mode = 'app'; });
+  }
+  function homeFromSwitcher() {
+    mode = 'anim';
+    tw(cF, 0, 220, LIN); spR(cBlur, 0, 0.42, 1); spR(cZ, 1, 0.5, 0.9);
+    job([cF, cBlur], function () { reorderFront(page); set(cF, 1); set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0); mode = 'home'; });
+  }
+  function homeTap(x, y) {
+    for (var j = 0; j < tasks.length; j++) { var ic = APPS[tasks[j]].ic; if (Math.abs(x - ic[0]) < 34 && Math.abs(y - ic[1]) < 34) { launch(j); return; } }
+  }
+  function launch(j) {   // the app grows out of its icon while the Home Screen zooms and blurs [estimated springs]
+    reorderFront(j); var k = tasks[0], ic = APPS[k].ic;
+    mode = 'anim'; fly = { app: k, w0: W, h0: H, r0: RS }; hideIcon = k;
+    set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0);
+    set(fQ, 1); set(fX, ic[0]); set(fY, ic[1]);
+    spR(fQ, 0, 0.45, 0.92); spR(fX, W / 2, 0.45, 0.92); spR(fY, H / 2, 0.45, 0.92); spR(cBlur, 1, 0.4, 1); spR(cZ, 1.1, 0.5, 1);
+    job([fQ, fX, fY], function () { fly = null; hideIcon = null; mode = 'app'; });
+  }
+
+  // ---------- keyboard ----------
+  root.addEventListener('keydown', function (e) {
+    if (g || jobs.length) return;
+    var kk = e.key, hit = true;
+    if (mode === 'app') {
+      if (kk === 'ArrowUp') endGesture('home', { x: 0, y: -2.5 }, r);
+      else if (kk === 'Enter' || kk === ' ') endGesture('switcher', { x: 0, y: 0 }, r);
+      else if (kk === 'ArrowRight' && r < tasks.length - 1) { set(cA, 1); endGesture('new', { x: 0, y: 0 }, r + 1); }
+      else if (kk === 'ArrowLeft' && r > 0) { set(cA, 1); endGesture('new', { x: 0, y: 0 }, r - 1); }
+      else hit = false;
+    } else if (mode === 'home') { if (kk === 'Enter' || kk === ' ') launch(0); else hit = false; }
+    else if (mode === 'switcher') {
+      if (kk === 'ArrowRight' || kk === 'ArrowLeft') { page = clamp(page + (kk === 'ArrowRight' ? 1 : -1), 0, tasks.length - 1); spR(cScroll, page * PITCH, 0.4, 1); }
+      else if (kk === 'Enter' || kk === ' ') openFromSwitcher(page);
+      else if (kk === 'Escape') homeFromSwitcher();
+      else hit = false;
+    } else hit = false;
+    if (hit) { e.preventDefault(); userIn(); }
+  });
+
+  // ---------- idle demo: flick Home, the same swipe with a pause into the switcher, then a sideways switch and back ----------
+  function loop() {
+    if (!autoOn) return;
+    var X = W / 2 + 4;
+    gdrag(X, H - 16, X + 8, H - 440, 190, eIn, 0);                          // 1 fast flick up: Home
+    at(1500, function () { var ic = APPS[tasks[0]].ic; gtap(ic[0], ic[1]); });    //   tap the icon to open the app again
+    at(2600, function () { gdrag(X, H - 16, X + 8, H - 300, 480, eOut, 700); });  // 2 the same swipe, slower, then hold: the switcher
+    at(5400, function () { gtap(W / 2, POSE_CY + 40); });                    //   tap the card to return
+    at(6800, function () { gdrag(W * .2, H - 18, W * .86, H - 34, 330, eIO, 0); });   // 3 sideways along the bottom: previous app
+    at(8400, function () { gdrag(W * .8, H - 18, W * .14, H - 32, 330, eIO, 0); });   //   and back
+    at(10200, loop);
+  }
+
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        stopAuto(); root.classList.remove('arm');
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (g) { var G0 = g; up(G0.x, G0.y, performance.now(), true); }
+        finishAll(); if (!touched) resetApp(); draw();
+      } else { kick(); startAuto(); }
+    }).observe(root);
+  } else startAuto();
+  resetApp(); draw();
+};
+CODE['ios-swipe-up-home-or-switcher'] = [
+  '// a pause is a spike in deceleration, not a timer (WWDC18-803); thresholds from Acceleration.swift',
+  'function paused(v, offsetPt) {               // the last 7 vertical speeds in pt/s, oldest first',
+  '  if (v.length < 7 || offsetPt < 50) return false;',
+  '  const now = Math.abs(v[6]), then = Math.abs(v[0]);',
+  '  return now < 100 && then > 1 && (then - now) / then > 0.9;',
+  '}',
+  'function cardScale(dy) {                     // 1 to the switcher pose 0.58 over the first 302 units',
+  '  return dy <= 302 ? 1 - 0.42 * dy / 302 : 0.58 - 0.2 * (1 - Math.exp(-(dy - 302) / 260));',
+  '}',
+  'function release(vx, vy, landsOnOther, isPaused, dy, H) {',
+  '  if (landsOnOther && Math.abs(vx) > Math.abs(vy)) return \'switch app\';',
+  '  if (vy < -500) return \'home\';              // a flick wins, even after a pause',
+  '  if (vy > 300) return \'back to app\';',
+  '  if (isPaused) return \'app switcher\';',
+  '  return dy > 0.28 * H ? \'home\' : \'back to app\';',
+  '}'
+].join('\n');
+
+/* ---------- Dynamic Island Live Activity expand (native round 2) ---------- */
+demos['dynamic-island-live-activity-expand'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="dynamic-island-live-activity-expand" role="group" aria-label="iPhone Dynamic Island with a Voice Memos recording. Touch and hold the island to expand it, tap outside to collapse it."><div class="st"><div class="ph" aria-hidden="true"></div><div class="scr"><div class="wall" aria-hidden="true"></div><div class="apps" aria-hidden="true"></div><div class="dia-sb" aria-hidden="true"><span class="clk">9:41</span><span class="ic"><i class="dia-sig"><b></b><b></b><b></b><b></b></i><i class="wifi"></i><i class="bat"><b></b></i></span></div><div class="isl" tabindex="0" role="button" aria-expanded="false" aria-label="Voice Memos recording, Live Activity"><div class="wv"></div><div class="tm">00:12</div><div class="stp"><i></i></div></div></div><div class="dot" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), isl = root.querySelector('.isl'), wv = root.querySelector('.wv'), tm = root.querySelector('.tm'),
+    stp = root.querySelector('.stp'), sb = root.querySelector('.dia-sb'), dot = root.querySelector('.dot'), apps = root.querySelector('.apps');
+  // 1 pt = 0.84 stage px: a 393 pt wide iPhone screen is 330 px on the 360 px stage
+  var S = 0.84, SCR_W = 393, TOP = 11;
+  // [doc: HIG Live Activities, 393x852 screen] compact leading and trailing 52.33 x 36.67 pt each, expanded 371 wide, 84 to 160 pt tall
+  // [estimated] sensor gap between the compact halves 126 pt (iPhone 14/15 Pro cutout); expanded height 96 pt for this content
+  var CW = 52.33 * 2 + 126, CH = 36.67, EW = 371, EH = 96, ER = 44;
+
+  // home screen icons: generic shapes, no real app icons
+  var IC = [
+    ['Weather', 'linear-gradient(#4aa3ff,#1d6fe0)', '<circle cx="12" cy="12" r="5" fill="#ffd84a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#ffd84a" stroke-width="1.8" stroke-linecap="round"/>'],
+    ['Mail', 'linear-gradient(#5fb8ff,#1a7cf5)', '<rect x="3" y="6" width="18" height="12" rx="2" fill="#fff"/><path d="M3.5 7l8.5 6 8.5-6" stroke="#1a7cf5" stroke-width="1.6" fill="none"/>'],
+    ['Camera', 'linear-gradient(#e9e9ee,#b9b9c2)', '<rect x="3" y="7" width="18" height="12" rx="3" fill="#3a3a3f"/><circle cx="12" cy="13" r="3.6" fill="#b9b9c2"/><rect x="8" y="5" width="6" height="3" rx="1" fill="#3a3a3f"/>'],
+    ['Notes', 'linear-gradient(#fffdf2,#f3eed8)', '<rect x="4" y="3" width="16" height="4" rx="1" fill="#ffcc2e"/><path d="M6 11h12M6 14.5h12M6 18h8" stroke="#c9c3ad" stroke-width="1.4" stroke-linecap="round"/>'],
+    ['Maps', 'linear-gradient(#9fe38a,#5cc46b)', '<path d="M4 18L20 6" stroke="#fff" stroke-width="3"/><path d="M12 4a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="#ff453a"/><circle cx="12" cy="8" r="1.5" fill="#fff"/>'],
+    ['Clock', 'linear-gradient(#2c2c30,#0b0b0d)', '<circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 6.5V12l3.5 2" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/>'],
+    ['Music', 'linear-gradient(#ff6a88,#fa2d55)', '<path d="M9 17.5V6.5l10-2v11" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="7" cy="17.5" r="2.4" fill="#fff"/><circle cx="17" cy="15.5" r="2.4" fill="#fff"/>'],
+    ['Settings', 'linear-gradient(#a7a7ad,#6e6e75)', '<circle cx="12" cy="12" r="7" fill="none" stroke="#e6e6ea" stroke-width="3.2" stroke-dasharray="2.4 1.6"/><circle cx="12" cy="12" r="3" fill="#e6e6ea"/>']
+  ];
+  apps.innerHTML = IC.map(function (a) {
+    return '<div class="dia-ap"><i style="background:' + a[1] + '"><svg viewBox="0 0 24 24">' + a[2] + '</svg></i><span>' + a[0] + '</span></div>';
+  }).join('');
+
+  var NB = 12, bars = [];
+  for (var i = 0; i < NB; i++) { var b = document.createElement('b'); wv.appendChild(b); bars.push(b); }
+
+  // Apple spring: stiffness = (2 pi / response)^2, damping = 4 pi ratio / response, unit mass; fixed 1/240 s step, velocity kept on retarget
+  // [estimated] shape morph response 0.45 s, damping ratio 0.75; press bulge response 0.3 s, ratio 0.7
+  function spring(x, resp, ratio, th) { return { x: x, v: 0, t: x, k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp, th: th, done: true }; }
+  function stepS(s, dt) {
+    if (s.done) return;
+    var a = -s.k * (s.x - s.t) - s.c * s.v;
+    s.v += a * dt; s.x += s.v * dt;
+    if (Math.abs(s.x - s.t) < s.th && Math.abs(s.v) < s.th * 10) { s.x = s.t; s.v = 0; s.done = true; }
+  }
+  function aim(s, t) { s.t = t; if (RM) { s.x = t; s.v = 0; s.done = true; } else s.done = false; }
+  var sw = spring(CW, 0.45, 0.75, 0.02), sh = spring(CH, 0.45, 0.75, 0.02), pr = spring(0, 0.3, 0.7, 0.002);
+
+  var expanded = false;
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  function draw(now) {
+    var P = pr.x;
+    // [estimated] touch-down bulge: +8 pt wide, +2.5 pt tall before the hold threshold
+    var w = sw.x + P * 8, h = sh.x + P * 2.5;
+    var p = (sh.x - CH) / (EH - CH);               // 0 compact, 1 expanded; can pass 1 a little on overshoot
+    var left = (SCR_W - w) / 2;
+    var e = isl.style;
+    e.left = (left * S).toFixed(2) + 'px'; e.top = (TOP * S).toFixed(2) + 'px';
+    e.width = (w * S).toFixed(2) + 'px'; e.height = (h * S).toFixed(2) + 'px';
+    e.borderRadius = (Math.min(h / 2, ER) * S).toFixed(2) + 'px';   // fully rounded: h/2 at rest, 44 pt when expanded
+    // the waveform and the time are the same objects as in the compact view, only larger [doc: keep relative placement]
+    var ws = lerp(0.5, 1, p), wl = lerp(13, 22, p);
+    wv.style.transform = 'translate(' + (wl * S).toFixed(2) + 'px,' + ((h / 2) * S - 10 * ws).toFixed(2) + 'px) scale(' + ws.toFixed(4) + ')';
+    var pe = cl(p * 1.8);                          // the time steps aside early so the stop button never lands on it
+    var ts = lerp(15 / 30, 1, p), tr = lerp(14, 76, 1 - (1 - pe) * (1 - pe));
+    tm.style.right = (tr * S).toFixed(2) + 'px';
+    tm.style.transform = 'translateY(' + ((h / 2) * S - 15 * ts).toFixed(2) + 'px) scale(' + ts.toFixed(4) + ')';
+    // new content fades in with an 8 pt blur and scale 0.9 to 1 while the shape is still growing [estimated]
+    var o = cl((p - 0.3) / 0.4);
+    stp.style.opacity = o.toFixed(3);
+    stp.style.top = ((h / 2) * S - 18.5).toFixed(2) + 'px';
+    stp.style.transform = 'scale(' + (0.9 + 0.1 * o).toFixed(4) + ')';
+    var bl = (1 - o) * 8 * S;
+    stp.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
+    sb.style.opacity = cl(1 - p * 2.5).toFixed(3);   // the expanded island covers the status bar
+    // live waveform: smooth noise, red bars
+    var tt = (now || 0) / 1000;
+    for (var i = 0; i < NB; i++) {
+      var a = RM ? 0.35 + 0.5 * Math.abs(Math.sin(i * 1.7)) : 0.5 + 0.28 * Math.sin(tt * 7.3 + i * 1.9) + 0.2 * Math.sin(tt * 11.1 + i * 0.7);
+      bars[i].style.height = (Math.max(0.18, Math.min(1, a)) * 20).toFixed(2) + 'px';
+    }
+  }
+
+  // recording clock: real time, counts up while the tile is on screen
+  var secs = 12, tick = 0;
+  function fmt(s) { var m = Math.floor(s / 60) % 60, x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function startTick() { if (!tick) tick = setInterval(function () { secs++; tm.textContent = fmt(secs); }, 1000); }
+  function stopTick() { clearInterval(tick); tick = 0; }
+
+  function setExp(on) {
+    expanded = on;
+    aim(sw, on ? EW : CW); aim(sh, on ? EH : CH); aim(pr, 0);
+    isl.setAttribute('aria-expanded', on ? 'true' : 'false');
+    kick();
+  }
+
+  var raf = 0, lastT = 0, acc = 0, vis = true, DT = 1 / 240;
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(0.064, (now - lastT) / 1000) : DT; lastT = now; acc += d;
+    while (acc >= DT) { acc -= DT; stepS(sw, DT); stepS(sh, DT); stepS(pr, DT); }
+    draw(now);
+    if (vis && (!RM || !sw.done || !sh.done || !pr.done)) raf = requestAnimationFrame(frame);   // waveform keeps moving while on screen
+  }
+
+  // touch and hold: bulge from touch-down, expand after the hold threshold [estimated 0.4 s]; movement or cancel aborts
+  var HOLD = 400, holdT = 0, down = null, touched = false, autoT = 0, ghost = false;
+  function user() { touched = true; ghost = false; clearTimeout(autoT); dot.style.opacity = 0; dot.classList.remove('dn'); }
+  function abort() { clearTimeout(holdT); holdT = 0; down = null; if (!expanded) aim(pr, 0); kick(); }
+  isl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    user();
+    if (expanded) return;     // a tap on the expanded card would open the app; here it stays open
+    down = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    aim(pr, 1); kick();
+    clearTimeout(holdT);
+    holdT = setTimeout(function () { holdT = 0; down = null; setExp(true); }, HOLD);
+  });
+  isl.addEventListener('pointermove', function (e) {
+    if (!down || e.pointerId !== down.id) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (dx * dx + dy * dy > 100) abort();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { isl.addEventListener(n, function () { if (down) abort(); }); });
+  root.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // tap outside the island collapses it (pointerdown, so a mouse hold release cannot count as an outside click)
+  root.addEventListener('pointerdown', function (e) {
+    if (isl.contains(e.target)) return;
+    user();
+    if (expanded) setExp(false);
+  });
+  isl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); setExp(!expanded); }
+    else if (e.key === 'Escape' && expanded) { user(); setExp(false); }
+  });
+
+  // idle demo: a ghost finger holds the island, waits, then taps the wallpaper
+  function stageXY(xpt, ypt) { return [15 + xpt * S, 14 + ypt * S]; }
+  function place(xy) { dot.style.left = xy[0] + 'px'; dot.style.top = xy[1] + 'px'; }
+  function auto() {
+    if (!vis || touched || RM) return;
+    ghost = true;
+    place(stageXY(SCR_W / 2 + 40, TOP + CH / 2));
+    dot.style.opacity = 1; dot.classList.add('dn');
+    aim(pr, 1); kick();
+    autoT = setTimeout(function () {
+      if (touched || !vis) return;
+      setExp(true);
+      autoT = setTimeout(function () {
+        dot.style.opacity = 0; dot.classList.remove('dn');
+        autoT = setTimeout(function () {
+          if (touched || !vis) return;
+          place(stageXY(SCR_W / 2 + 60, 250)); dot.style.opacity = 1; dot.classList.add('dn');
+          autoT = setTimeout(function () {
+            dot.classList.remove('dn'); setExp(false);
+            autoT = setTimeout(function () { dot.style.opacity = 0; autoT = setTimeout(auto, 1900); }, 160);
+          }, 140);
+        }, 1900);
+      }, 260);
+    }, HOLD);
+  }
+
+  function fit() { st.style.transform = 'scale(' + ((root.clientWidth || 360) / 360) + ')'; }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        clearTimeout(autoT); stopTick(); if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (ghost) { ghost = false; dot.style.opacity = 0; dot.classList.remove('dn'); if (expanded) setExp(false); else aim(pr, 0); }
+      } else { startTick(); kick(); if (!touched && !RM) { clearTimeout(autoT); autoT = setTimeout(auto, 900); } }
+    }).observe(root);
+  } else { startTick(); if (!RM) autoT = setTimeout(auto, 900); }
+  draw(0); kick();
+};
+CODE['dynamic-island-live-activity-expand'] = [
+  '// one black div; its size follows a fixed-step Apple spring that keeps its velocity on retarget',
+  'const K = Math.pow(2 * Math.PI / 0.45, 2), C = 4 * Math.PI * 0.75 / 0.45;   // response 0.45 s, damping 0.75 [estimated]',
+  'const COMPACT = { w: 52.33 * 2 + 126, h: 36.67 }, EXPANDED = { w: 371, h: 96 };   // pt [doc: HIG Live Activities]',
+  'function step(s, dt) { s.v += (-K * (s.x - s.t) - C * s.v) * dt; s.x += s.v * dt; }',
+  'function frame(Wd, Ht, expanded, PT) {',
+  '  for (let i = 0; i < 4; i++) { step(Wd, 1 / 240); step(Ht, 1 / 240); }',
+  '  isl.style.width = Wd.x * PT + \'px\';',
+  '  isl.style.height = Ht.x * PT + \'px\';',
+  '  isl.style.borderRadius = (expanded ? 44 : Ht.x / 2) * PT + \'px\';   // fully rounded at rest',
+  '}',
+  '// touch and hold: bulge +8 x +2.5 pt at once, expand after 0.4 s; moving 10 px cancels, so the page scrolls',
+  'isl.addEventListener(\'pointerdown\', function () { bulge(); holdT = setTimeout(function () { setExpanded(true); }, 400); });',
+  'root.addEventListener(\'pointerdown\', function (e) { if (!isl.contains(e.target)) setExpanded(false); });'
+].join('\n');
+
+/* ---------- iOS 26 Control Center (full) (native round 2) ---------- */
+demos['ios26-control-center-full'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="ios26-control-center-full" tabindex="0" role="group" aria-label="iPhone with iOS 26 Control Center. Drag down on the phone, or tap it, to open Control Center. Tap a control to switch it. Drag a slider. Swipe up or tap empty space to close. Keyboard: Enter opens and closes."><div class="st"><div class="ph"><div class="cc26-sc"><div class="home" aria-hidden="true"></div><div class="hb" aria-hidden="true"></div><div class="tint" aria-hidden="true"></div><div class="cc"></div><div class="dim" aria-hidden="true"></div><div class="di" aria-hidden="true"></div><div class="hi" aria-hidden="true"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.cc26-sc'));   // a finger swipe scrolls the page until the tile is tapped
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.cc26-sc'), home = root.querySelector('.home'), hb = root.querySelector('.hb'),
+    tint = root.querySelector('.tint'), cc = root.querySelector('.cc'), dim = root.querySelector('.dim'), fg = root.querySelector('.fg');
+  // Screen 232 x 498 stage px. 232 = the screen width measured on a reference frame [measured], so its pixel offsets map 1:1.
+  var W = 232, H = 498, PX2PT = 393 / 232;            // iPhone 16 Pro screen is 393 pt wide
+  var D = 0.55 * H;                                    // drag distance for progress 0 to 1 [estimated]
+  var COMMIT = 0.3 * H / D, VEL = 500 / PX2PT;         // release past 30% of H, or faster than 500 pt/s [estimated]
+  var CX = [21, 71, 121, 171];                          // 4 columns of 40 with 10 gaps, 21 margins [measured f19, rounded]
+  function RY(n) { return 80 + 50 * n; }                // row pitch 50 [measured f19]
+  var BLUE = '#2c5cf6', GREEN = '#34c759', ORANGE = '#ff9f0a', CREAM = '#f2efe6', RED = '#ff3b30', INDIGO = '#5e5ce6';
+
+  var S2 = ' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var G = {
+    plane: '<path fill="currentColor" transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    airdrop: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path' + S2 + ' d="M8.2 15.8a5.4 5.4 0 1 1 7.6 0M5.3 18.7a9.5 9.5 0 1 1 13.4 0"/>',
+    wifi: '<path' + S2 + ' stroke-width="2.4" d="M2.8 9.2a13.5 13.5 0 0 1 18.4 0M6 12.6a9 9 0 0 1 12 0M9.2 16a4.4 4.4 0 0 1 5.6 0"/><circle cx="12" cy="19.4" r="1.9" fill="currentColor"/>',
+    cell: '<circle cx="12" cy="9" r="2.2" fill="currentColor"/><path' + S2 + ' stroke-width="2.2" d="M12 11v10M7.6 4.6a6.2 6.2 0 0 0 0 8.8M16.4 4.6a6.2 6.2 0 0 1 0 8.8M4.6 1.8a10 10 0 0 0 0 14.4M19.4 1.8a10 10 0 0 1 0 14.4"/>',
+    bt: '<path' + S2 + ' stroke-width="2.2" d="M6.5 7.5l11 9-5.5 4.5V3l5.5 4.5-11 9"/>',
+    link: '<path' + S2 + ' stroke-width="2.4" d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+    sat: '<path fill="currentColor" d="M3.5 9.5a11 11 0 0 0 11 11z"/><path' + S2 + ' stroke-width="2.2" d="M9.5 14.5l6-6M14.5 3.5a6 6 0 0 1 6 6"/>',
+    rot: '<path' + S2 + ' d="M19 12a7 7 0 1 1-2.1-5"/><path' + S2 + ' d="M18 3v4.5h-4.5"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path' + S2 + ' stroke-width="1.6" d="M10.3 11V9.7a1.7 1.7 0 0 1 3.4 0V11"/>',
+    bell: '<path fill="currentColor" d="M12 3a5.5 5.5 0 0 0-5.5 5.5v4L4.5 16v1h15v-1l-2-3.5v-4A5.5 5.5 0 0 0 12 3zM9.8 18.5a2.2 2.2 0 0 0 4.4 0z"/>',
+    bellx: '<path fill="currentColor" d="M12 3a5.5 5.5 0 0 0-5.5 5.5v4L4.5 16v1h15v-1l-2-3.5v-4A5.5 5.5 0 0 0 12 3zM9.8 18.5a2.2 2.2 0 0 0 4.4 0z"/><path fill="none" stroke="' + CREAM + '" stroke-width="4" stroke-linecap="round" d="M4 3.5l16 17"/><path' + S2 + ' stroke-width="2" d="M4 3.5l16 17"/>',
+    sun: '<circle cx="12" cy="12" r="4.4" fill="currentColor"/><path' + S2 + ' d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    spk: '<path fill="currentColor" d="M3 9h4l5-4.5v15L7 15H3z"/><g class="wv"><path' + S2 + ' d="M15.5 9a4 4 0 0 1 0 6"/><path' + S2 + ' d="M18.3 6.3a8 8 0 0 1 0 11.4"/></g><path class="mx"' + S2 + ' d="M15 4l7 16"/>',
+    moon: '<path fill="currentColor" d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6z"/>',
+    moons: '<path fill="currentColor" d="M18 14.6A8 8 0 0 1 8 4.4 8 8 0 1 0 18 14.6z"/><path fill="currentColor" d="M18.5 3l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z"/>',
+    torch: '<path fill="currentColor" d="M8 2.5h8v3.5l-2 3V21a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9L8 6z"/>',
+    remote: '<rect x="8" y="2.5" width="8" height="19" rx="4"' + S2 + ' stroke-width="1.8"/><circle cx="12" cy="7.6" r="1.9" fill="currentColor"/><path' + S2 + ' stroke-width="1.6" d="M12 13v.1M12 16.5v.1"/>',
+    rec: '<circle cx="12" cy="12" r="8.6"' + S2 + '/><circle cx="12" cy="12" r="4.6" fill="currentColor"/>',
+    lowp: '<rect x="2.5" y="7.5" width="17" height="9" rx="2.5"' + S2 + ' stroke-width="1.8"/><rect x="4.8" y="9.8" width="5" height="4.4" rx="1" fill="currentColor"/><path' + S2 + ' d="M21.6 10.5v3"/>',
+    dark: '<circle cx="12" cy="12" r="8.6"' + S2 + '/><path fill="currentColor" d="M12 5.6a6.4 6.4 0 0 0 0 12.8z"/>',
+    notes: '<rect x="3" y="4" width="16" height="13" rx="2.5"' + S2 + ' stroke-width="1.8"/><path' + S2 + ' stroke-width="1.8" d="M6.5 8.5h9M6.5 12h5M15.5 17.5h6M18.5 14.5v6"/>',
+    ear: '<path' + S2 + ' d="M7.5 9a4.5 4.5 0 1 1 9 0c0 3-3.2 4-3.2 7a2.6 2.6 0 0 1-5 .8M10.2 9.4a1.8 1.8 0 1 1 3.6 0"/>',
+    timer: '<circle cx="12" cy="13" r="8"' + S2 + '/><path' + S2 + ' d="M12 13L8.6 9.6M12 2.6v2.2"/>',
+    mirror: '<rect x="2.5" y="5" width="14" height="10" rx="2"' + S2 + ' stroke-width="1.8"/><rect x="7.5" y="9" width="14" height="10" rx="2"' + S2 + ' stroke-width="1.8"/>',
+    mag: '<circle cx="10.5" cy="10.5" r="6"' + S2 + '/><path' + S2 + ' stroke-width="2.6" d="M15 15l5.5 5.5"/>',
+    hap: '<rect x="8.5" y="6" width="7" height="12" rx="2"' + S2 + ' stroke-width="1.8"/><path' + S2 + ' d="M4.8 9v6M2 10.5v3M19.2 9v6M22 10.5v3"/>',
+    globe: '<circle cx="12" cy="11" r="7.5"' + S2 + ' stroke-width="1.8"/><path' + S2 + ' stroke-width="1.6" d="M4.5 11h15M12 3.5c2.6 2.4 2.6 12.6 0 15M12 3.5c-2.6 2.4-2.6 12.6 0 15M8 21.5h8"/>',
+    plus: '<path' + S2 + ' stroke-width="2.2" d="M12 4.5v15M4.5 12h15"/>',
+    power: '<path' + S2 + ' stroke-width="2.2" d="M12 3v8M7.1 6.3a7.5 7.5 0 1 0 9.8 0"/>',
+    b10: '<path' + S2 + ' stroke-width="1.6" d="M5 12a7 7 0 1 0 2.1-5"/><path' + S2 + ' stroke-width="1.6" d="M6.8 3.4v3.8h3.8"/><text x="12.4" y="15.2" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system,system-ui,sans-serif">10</text>',
+    f10: '<path' + S2 + ' stroke-width="1.6" d="M19 12a7 7 0 1 1-2.1-5"/><path' + S2 + ' stroke-width="1.6" d="M17.2 3.4v3.8h-3.8"/><text x="11.6" y="15.2" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system,system-ui,sans-serif">10</text>',
+    stop: '<rect x="5" y="5" width="14" height="14" rx="2.2" fill="' + CREAM + '"/>',
+    play: '<path fill="' + CREAM + '" d="M7.5 4.5v15l12-7.5z"/>',
+    airplay: '<path' + S2 + ' stroke-width="1.8" d="M6.5 17H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-1.5"/><path fill="currentColor" d="M12 13.5l5 6.5H7z"/>',
+    heart: '<path fill="currentColor" d="M12 20.5s-8.5-5.2-8.5-11.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6-8.5 11.2-8.5 11.2z"/>',
+    music: '<path fill="currentColor" d="M9 18.5a2.6 2.6 0 1 1-2-2.5V5l11.5-2.2v12.7a2.6 2.6 0 1 1-2-2.5V6.6L9 8z"/>',
+    house: '<path fill="currentColor" d="M12 3l9.5 8.4h-2.7V21h-5v-6h-3.6v6h-5v-9.6H2.5z"/>',
+    chev: '<path' + S2 + ' stroke-width="2.4" d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/>',
+    wsm: '<path' + S2 + ' stroke-width="3" d="M3 9.5a13 13 0 0 1 18 0M6.4 13a8 8 0 0 1 11.2 0"/><circle cx="12" cy="17.6" r="2.6" fill="currentColor"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + G[n] + '</svg>'; }
+  function mk(cls, x, y, w, h, html, par) {
+    var el = document.createElement('div'); el.className = cls;
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px';
+    if (html) el.innerHTML = html; (par || cc).appendChild(el); return el;
+  }
+
+  // ---- Home Screen (sharp copy and the pre-blurred copy the glass shows) ----
+  var IC = ['#34c759,#1f9e44', '#ffcc00,#ff9500', '#5ac8fa,#007aff', '#ff6482,#ff2d55', '#bf5af2,#7d3cff', '#30d158,#0a8f3d', '#64d2ff,#0a84ff', '#ff9f0a,#ff6a00',
+    '#f2f2f7,#c7c7cc', '#ff453a,#c81d25', '#5e5ce6,#3634a3', '#66d4cf,#1a9e98', '#ffd60a,#f5a300', '#0a84ff,#0040dd', '#ac8e68,#7d6340', '#ff375f,#b3123a',
+    '#32ade6,#1170a8', '#a2845e,#6e5536', '#8e8e93,#48484a', '#30b0c7,#127a8c'];
+  var hh = '<div class="wp"></div><div class="cc26-hsb"><span class="t">9:41</span></div>';
+  for (var i = 0; i < 20; i++) hh += '<div class="ico" style="left:' + (17 + (i % 4) * 52.6).toFixed(1) + 'px;top:' + (56 + Math.floor(i / 4) * 64) + 'px;background:linear-gradient(160deg,' + IC[i] + ')"></div>';
+  hh += '<div class="pd" style="left:108px"></div><div class="pd" style="left:119px;background:#fff"></div><div class="cc26-dock"></div>';
+  var DI = ['#34c759,#1f9e44', '#0a84ff,#0040dd', '#ff9f0a,#ff6a00', '#ff2d55,#c81d40'];
+  for (i = 0; i < 4; i++) hh += '<div class="ico" style="left:' + (20 + i * 52.6).toFixed(1) + 'px;top:432px;background:linear-gradient(160deg,' + DI[i] + ')"></div>';
+  home.innerHTML = hh; hb.innerHTML = hh;
+  // the status bar icons on the Home Screen
+  var hsb = home.querySelector('.cc26-hsb');
+  hsb.insertAdjacentHTML('beforeend', '<span style="position:absolute;right:26px;top:1px;display:flex;gap:4px;align-items:center"><i class="bars"></i><svg viewBox="0 0 24 24" style="width:11px;height:11px">' + G.wsm + '</svg><i class="bat"><i></i></i></span>');
+
+  // ---- Control Center ----
+  mk('top', 15, 17, 14, 14, svg('plus')); mk('top', 203, 17, 14, 14, svg('power'));
+  mk('ccsb', 0, 0, 0, 0, '<span><i class="bars"></i>Orbit<svg viewBox="0 0 24 24">' + G.wsm + '</svg></span><span>74%<i class="bat"><i></i></i></span>').style.cssText = '';
+  var rail = mk('rail', 217, 190, 10, 150, '<b class="cur">' + svg('heart') + '</b><b class="dt"></b><b>' + svg('music') + '</b><b>' + svg('house') + '</b><b>' + svg('cell') + '</b>');
+  rail.style.height = '';
+
+  // spring, Apple form: stiffness = (2 pi / response)^2, damping = 4 pi ratio / response, mass 1; fixed 1/240 s step, velocity kept on retarget
+  function spring(x) { return { x: x, v: 0, t: x, k: 0, c: 0, done: true }; }
+  function aim(s, t, resp, ratio, v) {
+    s.t = t; if (v !== undefined) s.v = v;
+    if (RM) { s.x = t; s.v = 0; s.done = true; return; }
+    s.k = Math.pow(2 * Math.PI / resp, 2); s.c = 4 * Math.PI * ratio / resp; s.done = false; kick();
+  }
+  function stepS(s, dt) {
+    if (s.done) return;
+    var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt;
+    if (Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-2) { s.x = s.t; s.v = 0; s.done = true; }
+  }
+
+  var ctl = [], springs = [];
+  function addCtl(o) { o.sc = spring(1); springs.push(o.sc); ctl.push(o); return o; }
+  // connectivity block [measured f19]: 32 px circles, 15 px minis
+  var conn = mk('m', CX[0], RY(0), 90, 90);
+  function circ(id, name, x, y, d, g, on, onBg, onFg, cls) {
+    var el = mk('c ' + (cls || ''), x, y, d, d, svg(g));
+    el.setAttribute('role', 'switch'); el.setAttribute('aria-label', name);
+    return addCtl({ id: id, el: el, x: x, y: y, w: d, h: d, on: on, tog: true, onBg: onBg, onFg: onFg || '#fff', offBg: '', offFg: '#fff' });
+  }
+  var cAir = circ('air', 'Airplane Mode', 30, 89, 32, 'plane', false, ORANGE, '#fff', 'in big');
+  var cDrop = circ('drop', 'AirDrop', 70, 89, 32, 'airdrop', true, BLUE, '#fff', 'in big');
+  var cWifi = circ('wifi', 'Wi-Fi', 30, 129, 32, 'wifi', true, BLUE, '#fff', 'in big');
+  var cCell = circ('cell', 'Cellular Data', 70, 129, 15, 'cell', true, GREEN, '#fff', 'in cc26-mini');
+  var cBt = circ('bt', 'Bluetooth', 88, 129, 15, 'bt', true, BLUE, '#fff', 'in cc26-mini');
+  circ('hot', 'Personal Hotspot', 70, 147, 15, 'link', false, GREEN, '#fff', 'in cc26-mini');
+  circ('sat', 'Satellite', 88, 147, 15, 'sat', false, GREEN, '#fff', 'in cc26-mini');
+  // Now Playing [measured f19: labels from the frame]
+  var np = mk('m np', CX[2], RY(0), 90, 90, '<div class="art"></div><div class="cc26-ap">' + svg('airplay') + '</div><div class="cc26-tt">Harbour Lights</div><div class="su">Northline Studio</div>' +
+    '<div class="bt" style="left:12px">' + svg('b10') + '</div><div class="bt pp" style="left:37px"></div><div class="bt" style="left:62px">' + svg('f10') + '</div>');
+  var pp = np.querySelector('.pp');
+  var cPlay = addCtl({ id: 'play', el: pp, x: CX[2] + 32, y: RY(0) + 63, w: 26, h: 26, on: true, tog: true, play: true });
+  pp.setAttribute('role', 'switch'); pp.setAttribute('aria-label', 'Play');
+  // row 2
+  circ('rot', 'Orientation Lock', CX[0], RY(2), 40, 'rot', false, CREAM, RED);
+  circ('sil', 'Silent Mode', CX[1], RY(2), 40, 'bell', true, CREAM, RED);
+  // Focus capsule
+  var fEl = mk('m cap', CX[0], RY(3), 90, 40, '<div class="mo">' + svg('moon') + '</div><div class="lb">Focus</div><div class="cc26-ch">' + svg('chev') + '</div>');
+  fEl.setAttribute('role', 'switch'); fEl.setAttribute('aria-label', 'Focus');
+  var cFocus = addCtl({ id: 'focus', el: fEl, x: CX[0], y: RY(3), w: 90, h: 40, on: false, tog: true, cap: true });
+  // Home scene tile
+  var gEl = mk('m cc26-scn', CX[0], RY(4), 90, 90, '<div class="sg">' + svg('moons') + '</div><div class="lb">Good night</div>');
+  gEl.setAttribute('role', 'switch'); gEl.setAttribute('aria-label', 'Good night');
+  addCtl({ id: 'scene', el: gEl, x: CX[0], y: RY(4), w: 90, h: 90, on: false, tog: true, scene: true });
+  circ('torch', 'Flashlight', CX[2], RY(4), 40, 'torch', false, CREAM, '#1c1c1e');
+  circ('remote', 'Apple TV Remote', CX[3], RY(4), 40, 'remote', false).tog = false;
+  circ('rec', 'Screen Recording', CX[2], RY(5), 40, 'rec', false, CREAM, RED);
+  circ('lowp', 'Low Power Mode', CX[3], RY(5), 40, 'lowp', false, CREAM, '#e0a800');
+  circ('dark', 'Dark Mode', CX[0], RY(6), 40, 'dark', true, '#d9dedf', '#111');
+  circ('notes', 'Quick Note', CX[1], RY(6), 40, 'notes', false).tog = false;
+  circ('ear', 'Hearing', CX[2], RY(6), 40, 'ear', false).tog = false;
+  circ('timer', 'Timer', CX[3], RY(6), 40, 'timer', false).tog = false;
+  circ('mirror', 'Screen Mirroring', CX[0], RY(7), 40, 'mirror', false).tog = false;
+  circ('mag', 'Magnifier', CX[1], RY(7), 40, 'mag', false).tog = false;
+  circ('hap', 'Haptics', CX[2], RY(7), 40, 'hap', false, CREAM, '#1c1c1e');
+  circ('globe', 'Translate', CX[3], RY(7), 40, 'globe', false).tog = false;
+
+  // sliders [measured f19]: 40 x 90 pills, cream fill from the bottom, yellow sun on the fill
+  function slider(id, name, x, g, val) {
+    var el = mk('sl', x, RY(2), 40, 90, '<div class="fl"></div><div class="sg">' + svg(g) + '</div>');
+    el.setAttribute('role', 'slider'); el.setAttribute('aria-label', name); el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', '100');
+    var o = { id: id, el: el, fl: el.querySelector('.fl'), sg: el.querySelector('.sg'), x: x, y: RY(2), w: 40, h: 90, val: val, wd: spring(1), str: spring(0), slider: true };
+    springs.push(o.wd, o.str); ctl.push(o); return o;
+  }
+  var sBri = slider('bri', 'Brightness', CX[2], 'sun', 0.5), sVol = slider('vol', 'Volume', CX[3], 'spk', 0);
+
+  function paint(o) {
+    if (o.slider) return;
+    if (o.play) { o.el.innerHTML = svg(o.on ? 'stop' : 'play'); o.el.setAttribute('aria-checked', o.on); return; }
+    if (o.cap) {
+      o.el.style.backgroundColor = o.on ? CREAM : '';
+      o.el.style.color = o.on ? '#1c1c1e' : '#fff';
+      var mo = o.el.querySelector('.mo'); mo.style.backgroundColor = o.on ? INDIGO : ''; mo.style.color = '#fff';
+      o.el.querySelector('.lb').textContent = o.on ? 'Do Not Disturb' : 'Focus'; o.el.classList.toggle('on', o.on);
+    } else if (o.scene) {
+      o.el.style.backgroundColor = o.on ? CREAM : ''; o.el.style.color = o.on ? '#1c1c1e' : '#fff';
+      o.el.querySelector('.sg').style.color = o.on ? INDIGO : '#fff';
+    } else {
+      o.el.style.backgroundColor = o.on && o.onBg ? o.onBg : ''; o.el.style.color = o.on && o.onBg ? o.onFg : '#fff';
+      if (o.id === 'sil') o.el.innerHTML = svg(o.on ? 'bellx' : 'bell');
+    }
+    if (o.tog) o.el.setAttribute('aria-checked', o.on ? 'true' : 'false');
+  }
+  ctl.forEach(paint);
+  var saved = null;
+  function toggle(o, real) {
+    if (!o.tog) return;
+    o.on = !o.on;
+    if (o.id === 'air') {      // Airplane Mode switches Wi-Fi and Cellular off, and restores them [estimated: task spec, not in the frames]
+      if (o.on) { saved = [cWifi.on, cCell.on]; cWifi.on = cCell.on = false; }
+      else if (saved) { cWifi.on = saved[0]; cCell.on = saved[1]; }
+      [cWifi, cCell].forEach(paint);
+    }
+    paint(o);
+    if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(6); } catch (e) {} }
+  }
+
+  // ---- state and drawing ----
+  var P = spring(RM ? 1 : 0); springs.push(P);
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var lastVis = null;
+  function draw() {
+    var p = P.x, q = clamp(p, 0, 1);
+    hb.style.opacity = q.toFixed(3); tint.style.opacity = q.toFixed(3);
+    var s = p > 1 ? 1 + (p - 1) * 0.06 : 0.92 + 0.08 * q;            // sheet scale 0.92 to 1 [estimated]
+    var ty = p > 1 ? (p - 1) * 26 : -(1 - q) * 28;
+    cc.style.transform = 'translate3d(0,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    cc.style.opacity = clamp(q * 1.35 - 0.12, 0, 1).toFixed(3);
+    var vis = p > 0.002; if (vis !== lastVis) { cc.style.visibility = vis ? 'visible' : 'hidden'; lastVis = vis; }
+    ctl.forEach(function (o) {
+      if (o.slider) {
+        var str = o.str.x, sy = (90 + Math.abs(str)) / 90;
+        o.el.style.transformOrigin = str >= 0 ? '50% 100%' : '50% 0';
+        o.el.style.transform = 'scale(' + o.wd.x.toFixed(4) + ',' + sy.toFixed(4) + ')';
+        o.fl.style.height = (o.val * 90).toFixed(2) + 'px';
+        o.el.setAttribute('aria-valuenow', Math.round(o.val * 100));
+        if (o.id === 'bri') o.sg.style.color = o.val > 0.13 ? '#f4b400' : '#fff';
+        else {
+          o.sg.style.color = o.val > 0.13 ? '#1c1c1e' : 'rgba(255,255,255,.75)';
+          o.sg.querySelector('.wv').style.opacity = o.val > 0.01 ? 1 : 0; o.sg.querySelector('.mx').style.opacity = o.val > 0.01 ? 0 : 1;
+        }
+      } else if (!o.play) o.el.style.transform = o.sc.x === 1 ? '' : 'scale(' + o.sc.x.toFixed(4) + ')';
+    });
+    dim.style.opacity = (0.32 * Math.pow(1 - sBri.val, 1.6)).toFixed(3);   // web stand-in for screen brightness
+    var focusable = P.t === 1;
+    ctl.forEach(function (o) { o.el.tabIndex = focusable ? 0 : -1; });
+  }
+  var raf = 0, lastT = 0, acc = 0, vis = true, DT = 1 / 240;
+  function busy() { return springs.some(function (s) { return !s.done; }); }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(0.064, (now - lastT) / 1000) : DT; lastT = now; acc += d;
+    while (acc >= DT) { acc -= DT; springs.forEach(function (s) { stepS(s, DT); }); }
+    if (P.done && P.t === 0) P.x = 0;
+    draw();
+    if (busy() && vis) raf = requestAnimationFrame(frame);
+  }
+  function setOpen(o, v) {
+    if (o) aim(P, 1, 0.4, 0.85, v);          // response 0.4 s, damping 0.85 [estimated]
+    else aim(P, 0, 0.32, 1, v);              // close about 300 ms, no bounce [estimated]
+    draw();
+  }
+
+  // ---- gestures (shared by the finger and the idle demo) ----
+  function hit(x, y) {
+    for (var i = ctl.length - 1; i >= 0; i--) { var o = ctl[i], m = o.w < 20 ? 3 : 2; if (x >= o.x - m && x <= o.x + o.w + m && y >= o.y - m && y <= o.y + o.h + m) return o; }
+    if (x >= CX[0] && x <= CX[0] + 90 && y >= RY(0) && y <= RY(0) + 90) return 'mod';   // inside a module, not a control: no action
+    if (x >= CX[2] && x <= CX[2] + 90 && y >= RY(0) && y <= RY(0) + 90) return 'mod';
+    return null;
+  }
+  var g = null;
+  function down(x, y, t, real, slop) {
+    var open = P.t === 1;
+    g = { x0: x, y0: y, t0: t, smp: [{ t: t, y: y }], moved: false, real: real, open: open, slop: slop || 10 };
+    if (open) {
+      var o = hit(x, y);
+      if (o && o.slider) { g.kind = 'sl'; g.o = o; g.v0 = o.val; aim(o.wd, 1.04, 0.3, 0.8); return; }   // grows about 4% while touched [estimated]
+      if (o && o !== 'mod') { g.kind = 'ctl'; g.o = o; o.el.classList.add('pr'); aim(o.sc, 0.93, 0.12, 1); return; }   // press-in 0.93 [estimated]
+      g.kind = o ? 'mod' : 'sheet'; g.p0 = P.x;
+    } else { g.kind = 'sheet'; g.p0 = P.x; }
+    P.done = true; P.v = 0;
+  }
+  function move(x, y, t) {
+    if (!g) return;
+    var dy = y - g.y0;
+    // tap slop: about 10 CSS px for controls and modules, about 4 CSS px for sliders and the sheet
+    if (!g.moved && Math.hypot(x - g.x0, dy) > (g.kind === 'ctl' || g.kind === 'mod' ? g.slop : g.slop * 0.4)) {
+      g.moved = true;
+      if (g.kind === 'ctl' || g.kind === 'mod') { g.y0 = y; dy = 0; }   // the sheet takes over from here, without a jump
+    }
+    g.smp.push({ t: t, y: y }); while (g.smp.length > 2 && t - g.smp[0].t > 90) g.smp.shift();
+    if (!g.moved) return;
+    if (g.kind === 'sl') {
+      var o = g.o, raw = g.v0 - dy / 90, v = clamp(raw, 0, 1), over = (raw - v) * 90 * 0.3;   // rubber band resistance 0.3 [estimated]
+      o.val = v; o.str.x = over === 0 ? 0 : (over > 0 ? 1 : -1) * 16 * (1 - Math.exp(-Math.abs(over) / 16)); o.str.v = 0; o.str.done = true;
+      draw(); return;
+    }
+    if (g.kind === 'ctl') { g.o.el.classList.remove('pr'); aim(g.o.sc, 1, 0.3, 0.6); g.kind = 'sheet'; g.p0 = P.x; }
+    if (g.kind === 'mod') { g.kind = 'sheet'; g.p0 = P.x; }
+    if (g.kind === 'sheet') {
+      var p = g.p0 + dy / D;
+      if (p > 1) p = 1 + (p - 1) * 0.3; if (p < 0) p = 0;
+      P.x = p; P.v = 0; P.done = true; draw();
+    }
+  }
+  function vel(g, t) {   // px per second, screen units
+    var a = g.smp[0], z = g.smp[g.smp.length - 1];
+    return (z.t - a.t > 10 && t - z.t < 70) ? (z.y - a.y) / (z.t - a.t) * 1000 : 0;
+  }
+  function up(x, y, t, cancel) {
+    if (!g) return;
+    var G2 = g; g = null;
+    var v = vel(G2, t);
+    if (G2.kind === 'sl') { aim(G2.o.wd, 1, 0.3, 0.8); aim(G2.o.str, 0, 0.35, 0.6); kick(); return; }
+    if (G2.kind === 'ctl') {
+      G2.o.el.classList.remove('pr'); aim(G2.o.sc, 1, 0.3, 0.6);   // release: response 0.3, damping 0.6 [estimated]
+      if (!cancel) toggle(G2.o, G2.real); draw(); return;
+    }
+    if (G2.kind === 'mod') { setOpen(true, 0); return; }
+    if (cancel) { setOpen(P.x > 0.5, 0); return; }
+    if (!G2.moved) { setOpen(!G2.open, 0); return; }   // a tap: opens when closed, empty space closes when open
+    var pv = v / D, o;
+    if (!G2.open) o = (P.x >= COMMIT || v > VEL) && v > -VEL;
+    else o = !(v < -VEL || (P.x < 0.75 && v <= VEL));
+    setOpen(o, pv);
+  }
+
+  // ---- pointer input ----
+  var touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { if (!touched) { touched = true; stopAuto(); } }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || pid !== null) return;
+    userIn(); if (e.pointerType !== 'touch') root.classList.add('arm');
+    pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1], performance.now(), true, 10 * W / (sc.getBoundingClientRect().width || W));
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1], performance.now()); });
+  function end(e) {
+    if (e.pointerId !== pid) return; pid = null;
+    var p = toScr(e), cancel = e.type === 'pointercancel';
+    if (!cancel && g && !g.moved) root.classList.add('arm');   // a clean tap arms touch dragging until the tile leaves the screen
+    up(p[0], p[1], performance.now(), cancel);
+    if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched) startAuto(); }, 1500); }   // a touch the page took for scrolling (unarmed) does not count as use: the idle demo comes back
+  }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  sc.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) end(e); });
+  root.addEventListener('keydown', function (e) {
+    var o = null; for (var i = 0; i < ctl.length; i++) if (ctl[i].el === document.activeElement) o = ctl[i];
+    if (o && o.slider && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); userIn(); o.val = clamp(o.val + (e.key === 'ArrowUp' ? .1 : -.1), 0, 1); draw(); return; }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault(); userIn();
+      if (o && !o.slider) { aim(o.sc, 0.93, 0.12, 1); setTimeout(function () { aim(o.sc, 1, 0.3, 0.6); }, 110); toggle(o, false); draw(); }
+      else if (document.activeElement === root) setOpen(P.t !== 1, 0);
+    } else if (e.key === 'Escape' && P.t === 1) { userIn(); setOpen(false, 0); root.focus(); }
+  });
+
+  // ---- idle demo: a ghost finger runs the same gesture code ----
+  var timers = [], tw = 0, loopN = 0, autoOn = false;
+  function at(ms, f) { timers.push(setTimeout(f, ms)); }
+  function fpos(x, y) { fg.style.left = (244 + x) + 'px'; fg.style.top = (11 + y) + 'px'; }
+  function tween(x0, y0, x1, y1, dur, ease, done) {
+    var t0 = performance.now();
+    fpos(x0, y0); fg.classList.add('on'); down(x0, y0, t0, false);
+    (function f() {
+      var now = performance.now(), k = Math.min(1, (now - t0) / dur), e = ease(k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+      fpos(x, y); move(x, y, now);
+      if (k < 1) tw = requestAnimationFrame(f);
+      else { tw = 0; up(x, y, now, false); fg.classList.remove('on'); if (done) done(); }
+    })();
+  }
+  function tap(x, y) {
+    fpos(x, y); fg.classList.add('on'); down(x, y, performance.now(), false);
+    at(140, function () { up(x, y, performance.now(), false); fg.classList.remove('on'); });
+  }
+  var eOut = function (k) { return 1 - Math.pow(1 - k, 3); }, eIn = function (k) { return k * k; }, eIO = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+  function loop() {
+    if (!autoOn) return;
+    var n = loopN++, bt = n % 2 ? 0.45 : 0.85;
+    tween(200, 6, 196, 205, 430, eOut);                                       // pull down from the top-right corner
+    at(1300, function () { tap(46, 105); });                                  // Airplane Mode on
+    at(2400, function () { tap(46, 105); });                                  // and off
+    at(3300, function () { var y0 = RY(2) + 90 - sBri.val * 90 + 6; tween(141, y0, 141, y0 - (bt - sBri.val) * 90, 600, eIO); });
+    at(4500, function () { tap(66, RY(3) + 20); });                           // Focus
+    at(6000, function () { tween(116, 490, 116, 290, 260, eIn); });           // swipe up to close
+    at(7900, loop);
+  }
+  function startAuto() { if (touched || RM || autoOn) return; autoOn = true; at(500, loop); }
+  function stopAuto() {
+    autoOn = false; timers.forEach(clearTimeout); timers = [];
+    if (tw) { cancelAnimationFrame(tw); tw = 0; } fg.classList.remove('on');
+    if (g && !g.real) up(g.x0, g.y0, performance.now(), true);   // release a ghost press cleanly, nothing stays pressed
+  }
+
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
+  function fit() {   // the whole phone, as large as the tile allows, centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 16) / 246, (h - 8) / 520);
+    st.style.transform = 'translate(' + (w / 2 - 360 * k).toFixed(2) + 'px,' + ((h - 520 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        stopAuto(); root.classList.remove('arm');
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        springs.forEach(function (s) { s.x = s.t; s.v = 0; s.done = true; });
+        if (!touched && !RM) { P.x = P.t = 0; ctl.forEach(function (o) { if ((o.id === 'focus' || o.id === 'air') && o.on) toggle(o, false); }); }
+        draw();
+      } else { kick(); startAuto(); }
+    }).observe(root);
+  } else startAuto();
+  draw();
+};
+CODE['ios26-control-center-full'] = [
+  '// one progress P drives the sheet, the pre-blurred Home Screen copy and the tint',
+  'const D = 0.55 * H;                              // drag distance for P = 1 [estimated]',
+  'const COMMIT = 0.3 * H / D, VEL = 500;           // past 30 % of H, or faster than 500 pt/s',
+  'function draw(P, sheet, blurredHome, tint) {',
+  '  sheet.style.transform = \'translateY(\' + ((P - 1) * 28) + \'px) scale(\' + (0.92 + 0.08 * P) + \')\';',
+  '  sheet.style.opacity = P;',
+  '  blurredHome.style.opacity = P;                 // blur 22px, saturate 1.6, made once: no backdrop-filter',
+  '  tint.style.opacity = 0.22 * P;',
+  '}',
+  'function release(P, v) {                         // v in pt/s, down is positive',
+  '  return P > COMMIT || v > VEL ? { to: 1, response: 0.4, damping: 0.85 } : { to: 0, response: 0.32, damping: 1 };',
+  '}',
+  'function setAirplane(ctl, on) {                  // Airplane Mode turns the radios off and back on',
+  '  [\'wifi\', \'cell\', \'bt\'].forEach(function (k) {',
+  '    if (on) { ctl[k].was = ctl[k].on; ctl[k].on = false; } else ctl[k].on = ctl[k].was;',
+  '  });',
+  '}'
+].join('\n');
+
+/* ---------- Glass lock slab swipe-up unlock (native round 2) ---------- */
+demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="glass-lock-slab-swipe-up-unlock"><canvas class="ul-c" aria-hidden="true"></canvas><div class="ul-grip" role="button" tabindex="0" aria-label="Lock Screen. Swipe up from the bottom of the phone to unlock, or press Enter. On the Home Screen, tap or press Enter to lock again."></div><span class="ul-fin" aria-hidden="true"></span><div class="ul-fb" hidden><p>WebGL2 is off here, so the glass lip cannot be drawn.</p></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.ul-grip'));   // a finger swipe scrolls the page until the tile is tapped
+  function q(s) { return root.querySelector(s); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var mm = function (m) { return !!(window.matchMedia && matchMedia(m).matches); };
+  var RM = mm('(prefers-reduced-motion: reduce)'), RT = mm('(prefers-reduced-transparency: reduce)');
+  var cv = q('.ul-c'), grip = q('.ul-grip'), fin = q('.ul-fin');
+  var gl = null, glDead = false;   // the context is made later, by make(), and only while the tile is on screen
+  function fallback() { glDead = true; cv.hidden = true; grip.hidden = true; q('.ul-fb').hidden = false; }
+
+  // Screen units are the source-video crop pixels: the phone screen is 430 x 915 px [measured]
+  var TW = 430, TH = 915, TS = 2;
+  var FONT = '-apple-system, system-ui, "Segoe UI", sans-serif';
+  // ---------- painting (2D canvas into textures) ----------
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wall(g) {   // dark blue wallpaper with a teal leaf and thin bright arcs (the home and lock wallpaper are the same in the footage)
+    var b = g.createLinearGradient(0, 0, TW, TH); b.addColorStop(0, '#0b1a58'); b.addColorStop(.55, '#08113a'); b.addColorStop(1, '#050a24');
+    g.fillStyle = b; g.fillRect(0, 0, TW, TH);
+    var c = g.createRadialGradient(330, 230, 20, 300, 260, 300); c.addColorStop(0, 'rgba(95,130,255,.85)'); c.addColorStop(.6, 'rgba(45,70,200,.5)'); c.addColorStop(1, 'rgba(20,30,120,0)');
+    g.fillStyle = c; g.beginPath(); g.arc(300, 250, 250, 0, 7); g.fill();
+    var t = g.createLinearGradient(0, 380, 260, 900); t.addColorStop(0, '#2bb3b0'); t.addColorStop(.5, '#137a8a'); t.addColorStop(1, '#0a3550');
+    g.fillStyle = t; g.beginPath(); g.moveTo(0, 410); g.bezierCurveTo(150, 380, 330, 560, 300, 915); g.lineTo(0, 915); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(120,170,255,.9)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(430, 300); g.bezierCurveTo(380, 600, 200, 820, 40, 900); g.stroke();
+    g.strokeStyle = 'rgba(150,190,255,.5)'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(300, 250, 250, 2.2, 4.4); g.stroke();
+  }
+  function label(g, s, cx, y) { g.font = '600 13px ' + FONT; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.fillText(s, cx, y); g.shadowBlur = 0; g.textAlign = 'left'; }
+  function icon(g, k, cx, cy) {
+    var s = 62, x = cx - s / 2, y = cy - s / 2, r = 15;
+    g.save(); rr(g, x, y, s, s, r); g.clip();
+    function bgc(a, b) { var gr = g.createLinearGradient(0, y, 0, y + s); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(x, y, s, s); }
+    switch (k) {
+      case 'facetime': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; rr(g, x + 12, y + 21, 26, 20, 5); g.fill(); g.beginPath(); g.moveTo(x + 40, y + 31); g.lineTo(x + 51, y + 23); g.lineTo(x + 51, y + 39); g.fill(); break;
+      case 'calendar': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#e8352f'; g.font = '600 11px ' + FONT; g.textAlign = 'center'; g.fillText('Mon', cx, y + 16); g.fillStyle = '#111'; g.font = '300 34px ' + FONT; g.fillText('8', cx, y + 50); g.textAlign = 'left'; break;
+      case 'photos': bgc('#ffb340', '#ff5e7a'); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + 10, y + 48); g.lineTo(x + 26, y + 26); g.lineTo(x + 36, y + 38); g.lineTo(x + 42, y + 31); g.lineTo(x + 53, y + 48); g.fill(); g.beginPath(); g.arc(x + 44, y + 17, 5, 0, 7); g.fill(); break;   // neutral glyph tile, not the brand icon
+      case 'camera': bgc('#d9d9de', '#8e8e96'); g.fillStyle = '#1d1d22'; g.beginPath(); g.arc(cx, cy, 19, 0, 7); g.fill(); g.fillStyle = '#3a4a7a'; g.beginPath(); g.arc(cx, cy, 11, 0, 7); g.fill(); g.fillStyle = '#9fb4ff'; g.beginPath(); g.arc(cx - 4, cy - 4, 3, 0, 7); g.fill(); break;
+      case 'mail': bgc('#5ab4ff', '#1a6ef5'); g.fillStyle = '#fff'; rr(g, x + 11, y + 18, 40, 27, 4); g.fill(); g.strokeStyle = '#6aa6f5'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x + 12, y + 19); g.lineTo(cx, y + 34); g.lineTo(x + 50, y + 19); g.stroke(); break;
+      case 'notes': bgc('#ffffff', '#f6f6f6'); g.fillStyle = '#f9cf3a'; g.fillRect(x, y, s, 16); g.strokeStyle = '#d5d5d8'; g.lineWidth = 1.5; for (var i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x + 8, y + 28 + i * 9); g.lineTo(x + 54, y + 28 + i * 9); g.stroke(); } break;
+      case 'reminders': bgc('#ffffff', '#f6f6f6'); ['#2f7cf6', '#ef4b3c', '#f59e0b'].forEach(function (c, i) { g.fillStyle = c; g.beginPath(); g.arc(x + 15, y + 17 + i * 14, 4.5, 0, 7); g.fill(); g.fillStyle = '#d0d0d4'; g.fillRect(x + 25, y + 15 + i * 14, 26, 3); }); break;
+      case 'clock': bgc('#1a1a1c', '#000'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 26, 0, 7); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - 9, cy - 10); g.moveTo(cx, cy); g.lineTo(cx + 14, cy + 4); g.stroke(); g.strokeStyle = '#f2a33a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, cy + 6); g.lineTo(cx + 4, cy - 20); g.stroke(); break;
+      case 'news': bgc('#ffffff', '#f4f4f4'); g.fillStyle = '#f2394b'; g.beginPath(); g.moveTo(x + 12, y + 14); g.lineTo(x + 30, y + 14); g.lineTo(x + 50, y + 48); g.lineTo(x + 12, y + 48); g.fill(); g.fillStyle = '#c0182b'; g.beginPath(); g.moveTo(x + 32, y + 14); g.lineTo(x + 50, y + 14); g.lineTo(x + 50, y + 44); g.fill(); break;
+      case 'tv': bgc('#2a2a2e', '#050505'); g.fillStyle = '#fff'; g.font = '700 26px ' + FONT; g.textAlign = 'center'; g.fillText('tv', cx, cy + 9); g.textAlign = 'left'; break;
+      case 'games': bgc('#ff6b6b', '#e0263b'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 10, 20, .7, 0, 7); g.fill(); g.fillStyle = '#ffd2d2'; g.beginPath(); g.arc(cx + 3, cy - 4, 4, 0, 7); g.fill(); break;
+      case 'appstore': bgc('#59b8ff', '#1677f2'); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy - 17); g.lineTo(cx, cy + 5); g.moveTo(cx - 10, cy - 5); g.lineTo(cx, cy + 5); g.lineTo(cx + 10, cy - 5); g.moveTo(cx - 16, cy + 16); g.lineTo(cx + 16, cy + 16); g.stroke(); g.lineCap = 'butt'; break;   // neutral download glyph
+      case 'maps': bgc('#7fd98a', '#2fa85a'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy - 6, 13, Math.PI * .85, Math.PI * 2.15); g.lineTo(cx, cy + 20); g.closePath(); g.fill(); g.fillStyle = '#2fa85a'; g.beginPath(); g.arc(cx, cy - 6, 5, 0, 7); g.fill(); break;   // neutral pin glyph
+      case 'health': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#ff2d55'; g.beginPath(); g.moveTo(cx, cy + 16); g.bezierCurveTo(cx - 30, cy - 2, cx - 16, cy - 32, cx, cy - 5); g.bezierCurveTo(cx + 16, cy - 32, cx + 30, cy - 2, cx, cy + 16); g.fill(); break;   // notch ~12 units deep
+      case 'wallet': bgc('#1c1c1e', '#000'); ['#3a7bf6', '#f6b73a', '#3fc36a', '#f25a4a'].forEach(function (c, i) { g.fillStyle = c; rr(g, x + 10, y + 12 + i * 6, 42, 14, 3); g.fill(); }); g.fillStyle = '#d9d9dc'; rr(g, x + 8, y + 32, 46, 20, 4); g.fill(); break;
+      case 'settings': bgc('#a4a4aa', '#6e6e75'); g.strokeStyle = '#3d3d42'; g.lineWidth = 5; for (var j = 0; j < 12; j++) { var a2 = j / 12 * 6.283; g.beginPath(); g.moveTo(cx + Math.cos(a2) * 14, cy + Math.sin(a2) * 14); g.lineTo(cx + Math.cos(a2) * 23, cy + Math.sin(a2) * 23); g.stroke(); } g.fillStyle = '#3d3d42'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill(); g.fillStyle = '#9a9aa0'; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); break;
+      case 'phone': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 9, 18, -.7, 0, 7); g.fill(); break;
+      case 'safari': bgc('#5ab4ff', '#1a6ef5'); g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 18, 0, 7); g.moveTo(cx - 18, cy); g.lineTo(cx + 18, cy); g.moveTo(cx, cy - 18); g.lineTo(cx, cy + 18); g.stroke(); g.beginPath(); g.ellipse(cx, cy, 8, 18, 0, 0, 7); g.stroke(); break;   // neutral globe glyph
+      case 'messages': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy - 2, 20, 16, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(cx - 14, cy + 8); g.lineTo(cx - 18, cy + 17); g.lineTo(cx - 6, cy + 12); g.fill(); break;
+      case 'music': bgc('#ff6a7d', '#f2243e'); g.fillStyle = '#fff'; g.fillRect(cx - 6, cy - 16, 4, 26); g.fillRect(cx + 10, cy - 20, 4, 26); g.fillRect(cx - 6, cy - 18, 20, 5); g.beginPath(); g.ellipse(cx - 10, cy + 11, 7, 5, -.3, 0, 7); g.ellipse(cx + 6, cy + 7, 7, 5, -.3, 0, 7); g.fill(); break;
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; rr(g, x + .5, y + .5, s - 1, s - 1, r); g.stroke();
+  }
+  function badge(g, cx, cy, n) { g.fillStyle = '#ff3b30'; g.beginPath(); g.arc(cx, cy, 10, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText(n, cx, cy + 4); g.textAlign = 'left'; }
+  // Glass clock: tall, heavy, rounded digits with a pale translucent fill and a light top-left rim [measured: ios26-pulldown-1 and ios26-unlock-1, coarse].
+  // About 0.64 of the screen width (capped at 0.8) and about 340 units tall.
+  var clkTmp = null;
+  function glassClock(g, s, cx, bottom, hgt, al) {
+    al = al === undefined ? 1 : al;
+    g.save(); g.font = '700 210px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    var m = g.measureText(s), asc = m.actualBoundingBoxAscent || 150, w = m.width || 400;
+    var sx = Math.min(TW * .64 / w, TW * .8 / w), sy = hgt / asc;
+    g.restore();
+    if (!clkTmp) { clkTmp = document.createElement('canvas'); clkTmp.width = TW * TS; clkTmp.height = TH * TS; }
+    var t = clkTmp.getContext('2d');
+    function txt(c, dx, dy) { c.save(); c.translate(cx + dx, bottom + dy); c.scale(sx, sy); c.font = '700 210px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(s, 0, 0); c.restore(); }
+    function rim(dx, dy, col, a) {   // crescent = digits minus digits shifted: a thin rim on one side
+      t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, clkTmp.width, clkTmp.height); t.setTransform(TS, 0, 0, TS, 0, 0);
+      t.globalCompositeOperation = 'source-over'; t.fillStyle = col; txt(t, 0, 0);
+      t.globalCompositeOperation = 'destination-out'; txt(t, dx, dy); t.globalCompositeOperation = 'source-over';
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a * al; g.drawImage(clkTmp, 0, 0); g.restore();
+    }
+    g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(225,235,255,.5)'; txt(g, 0, 0); g.restore();
+    rim(2.5, 3, '#ffffff', .85);
+    rim(-2, -2.5, 'rgba(200,215,255,1)', .3);
+  }
+  // Home Screen layout from the footage: icon columns at x 74/168/262/356, rows at y 335/437/539/641, widgets 95-260, Search 746, dock 840 [measured]
+  var COLS = [74, 168, 262, 356], ROWS = [335, 437, 539, 641];
+  var APPS = [['facetime', 'FaceTime'], ['calendar', 'Calendar'], ['photos', 'Photos'], ['camera', 'Camera'], ['mail', 'Mail'], ['notes', 'Notes'], ['reminders', 'Reminders'], ['clock', 'Clock'], ['news', 'News'], ['tv', 'TV'], ['games', 'Games'], ['appstore', 'App Store'], ['maps', 'Maps'], ['health', 'Health'], ['wallet', 'Wallet'], ['settings', 'Settings']];
+  function paintHome(g) {
+    wall(g);
+    g.fillStyle = '#fff'; g.font = '600 17px ' + FONT; g.fillText('4:10', 44, 42);
+    g.fillRect(342, 30, 4, 8); g.fillRect(348, 27, 4, 11); g.fillRect(354, 24, 4, 14); rr(g, 366, 26, 26, 13, 4); g.fill();
+    // widgets
+    g.fillStyle = 'rgba(120,160,235,.55)'; rr(g, 40, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 19px ' + FONT; g.textAlign = 'center'; g.fillText('Location', 122, 160); g.fillText('Access', 122, 183); g.fillText('Needed', 122, 206); g.textAlign = 'left';
+    g.fillStyle = '#fafafa'; rr(g, 228, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#e8352f'; g.font = '700 15px ' + FONT; g.fillText('MONDAY', 246, 135); g.fillStyle = '#111'; g.font = '400 30px ' + FONT; g.fillText('8', 246, 172);
+    g.fillStyle = '#333'; g.font = '400 17px ' + FONT; g.fillText('No events', 246, 202); g.fillText('today', 246, 224);
+    label(g, 'Weather', 122, 282); label(g, 'Calendar', 310, 282);
+    for (var i = 0; i < 16; i++) { var cx = COLS[i % 4], cy = ROWS[i >> 2]; icon(g, APPS[i][0], cx, cy); label(g, APPS[i][1], cx, cy + 50); }
+    badge(g, 296, 304, '1'); badge(g, 386, 610, '2');
+    g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, 175, 735, 80, 24, 12); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText('Search', 219, 751); g.textAlign = 'left';
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(186, 746, 4, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, 14, 798, 402, 88, 34); g.fill();
+    ['phone', 'safari', 'messages', 'music'].forEach(function (k, j) { icon(g, k, COLS[j], 842); });
+    badge(g, 290, 811, '25');
+  }
+  var VS = '#version 300 es\nin vec2 a;\nvoid main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = [
+    '#version 300 es', 'precision highp float;',
+    'uniform sampler2D uHome, uLock, uWall;',
+    'uniform vec2 uRes; uniform vec4 uScr, uLp; uniform float uScrR, uPx, uLz;',
+    'uniform float uL, uIn, uA, uHS, uHB, uHD, uWd, uClA, uClS, uClY, uD, uB, uCA, uFrost, uOff;',
+    'out vec4 o;',
+    'const vec2 T = vec2(430., 915.);',
+    'vec3 home0(vec2 p) { return texture(uHome, p / T).rgb; }',
+    'vec3 home(vec2 p) {',        // Home Screen behind: scaled up about the centre, motion-blurred, faded in from the bare wallpaper
+    '  vec2 c = T * .5; vec2 hp = c + (p - c) / uHS;',
+    '  vec3 a = home0(hp);',
+    '  if (uHB > .3) { for (int i = 1; i < 14; i++) { float t = float(i) * 2.39996, r = uHB * sqrt(float(i) / 13.); a += home0(hp + vec2(cos(t), sin(t)) * r / uHS); } a /= 14.; }',
+    '  return mix(a, texture(uWall, p / T).rgb, uHD);',
+    '}',
+    'vec3 iri(float u) {',
+    '  vec3 c = mix(vec3(1., .2, .55), vec3(1., .25, .2), smoothstep(.0, .18, u));',
+    '  c = mix(c, vec3(.3, 1., .45), smoothstep(.2, .38, u));',
+    '  c = mix(c, vec3(.25, .55, 1.), smoothstep(.45, .62, u));',
+    '  return mix(c, vec3(.6, .35, 1.), smoothstep(.72, .95, u));',
+    '}',
+    'vec3 lockAt(vec2 p) {',   // lock content rides with the slab; the clock fades, rises and squashes
+    '  vec2 lp = vec2(p.x, p.y - uOff);',
+    '  vec3 c = texture(uLock, lp / T).rgb;',
+    '  return c;',
+    '}',
+    'vec3 scene(vec2 p) {',
+    '  vec3 h = home(p);',
+    '  float R = 56., top = uL - T.y;',
+    // slab: x in [uIn, W - uIn], y in [top, uL]; bottom corners radius R
+    '  vec2 c0 = vec2(clamp(p.x, uIn + R, T.x - uIn - R), clamp(p.y, top + R, uL - R));',
+    '  vec2 v = p - c0; float d = length(v) - R; vec2 n = normalize(v + 1e-5);',
+    '  if (p.x > uIn + R && p.x < T.x - uIn - R) { d = max(p.y - uL, top - p.y); n = vec2(0., 1.); }',
+    '  else if (p.y > top + R && p.y < uL - R) { d = max(uIn - p.x, p.x - (T.x - uIn)); n = vec2(sign(p.x - T.x * .5), 0.); }',
+    '  if (d > 0.) return h * uWd;',   // only outside the slab: the wallpaper below it is dimmed, inside stays full [measured: n=32, 1.03 inside]
+    '  float s = -d, f = clamp(1. - s / uB, 0., 1.) * step(top + 40., p.y);',
+    '  float off = uD * f * f; vec2 sp = p + n * off; float ca = uCA * f;',
+    '  vec3 under = uFrost > .5 ? home(sp) : vec3(home(sp + n * ca).r, home(sp).g, home(sp - n * ca).b);',
+    '  vec3 lk = lockAt(p);',
+    // clock layer: sampled from the lock texture's clock band with its own fade and squash
+    '  float a = uA * (1. - .55 * f);',
+    '  vec3 col = mix(under, lk, a);',
+    // glass buttons and the home indicator ride with the slab [measured]
+    '  for (int i = 0; i < 2; i++) {',
+    '    vec2 bc = vec2(i == 0 ? 86. : 344., uL - 115.); float br = 25.;',
+    '    vec2 w = p - bc; float r = length(w);',
+    '    if (r < br + 1.5) {',
+    '      float k = r / br; vec2 lp2 = bc + w * mix(.62, 1., k * k * k);',
+    '      vec3 u = mix(home(lp2), lockAt(lp2), a);',
+    '      u = mix(u, vec3(1.), .12) * 1.05;',
+    '      u += smoothstep(.82, 1., k) * .22 * max(dot(normalize(w + 1e-5), normalize(vec2(-.6, -.8))), 0.);',
+    '      if (i == 0) { vec2 g = abs(w - vec2(0., 2.)); float m = max(step(g.x, 3.5) * step(g.y, 9.), step(abs(w.x), 6.) * step(abs(w.y + 9.), 3.)); u = mix(u, vec3(1.), m * .9); }',
+    '      else { vec2 g = abs(w - vec2(0., 2.)); float m = step(g.x, 10.) * step(g.y, 7.) * (1. - step(length(w - vec2(0., 2.)), 4.)); u = mix(u, vec3(1.), m * .9); }',
+    '      u = mix(u, vec3(1.), (1. - smoothstep(0., 1.4, abs(r - br + .7))) * .55);',
+    '      col = mix(col, u, clamp(br + .5 - r, 0., 1.));',
+    '    }',
+    '  }',
+    '  vec2 gq = abs(p - vec2(T.x * .5, uL - 45.)) - vec2(60., 0.); float gd = length(max(gq, 0.)) - 3.;',   // indicator ~120 px wide, ~45 px above the slab edge [measured]
+    '  col = mix(col, vec3(1.), .85 * clamp(.5 - gd * uPx, 0., 1.));',
+    // glass lip: lighter rim and colour fringe along the lower edge [measured, qualitative]
+    '  float lower = step(uL - R - 2., p.y);',
+    '  float rw = max(2., 1.2 / uPx), rm = (1. - smoothstep(rw * .5, rw, s)) * lower;',
+    '  col = mix(col, iri(p.x / T.x) * 1.15 + .12, rm * (uFrost > .5 ? .45 : .8) * step(.5, uA + uIn));',
+    '  col += (1. - smoothstep(0., 7., s)) * lower * .1 * step(.5, uIn);',
+    '  return col;',
+    '}',
+    'void main() {',
+    '  vec2 fc = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);',
+    '  vec3 bg = vec3(.059, .059, .071);',
+    '  vec2 sr = uScr.xy + uScr.zw * .5, sh = uScr.zw * .5;',
+    '  vec2 qb = abs(fc - sr) - sh - uScrR * .18; float db = length(max(qb + uScrR * 1.18, 0.)) + min(max(qb.x + uScrR * 1.18, qb.y + uScrR * 1.18), 0.) - uScrR * 1.18;',
+    '  vec3 col = bg; if (db < 0.) col = mix(vec3(.16, .16, .18), vec3(.05), smoothstep(-uScrR * .18, -1., db));',
+    '  col = mix(bg, col, clamp(.5 - db, 0., 1.));',
+    '  vec2 qs = abs(fc - sr) - sh + uScrR; float ds = length(max(qs, 0.)) + min(max(qs.x, qs.y), 0.) - uScrR;',
+    '  if (ds < 1.) {',
+    '    vec2 p = (fc - uScr.xy) / uScr.zw * T;',
+    '    vec3 c = scene(p);',
+    '    vec2 iq = abs(p - vec2(T.x * .5, 37.)) - vec2(44., 0.); float di = length(max(iq, 0.)) - 18.;',
+    '    c = mix(c, vec3(0.), clamp(.5 - di * uPx, 0., 1.));',
+    '    col = mix(col, c, clamp(.5 - ds, 0., 1.));',
+    '  }',
+    '  vec2 lc = uLp.xy + uLp.zw * .5, lh = uLp.zw * .5;',
+    '  vec2 ql = abs(fc - lc) - lh + 12.; float dl = length(max(ql, 0.)) + min(max(ql.x, ql.y), 0.) - 12.;',
+    '  if (dl < 1.) {',
+    '    vec2 p = vec2(T.x * .5, uLz) + (fc - lc) / (uPx * 3.);',
+    '    vec3 c = (p.y < 0. || p.y > T.y) ? vec3(0.) : scene(p);',
+    '    c = mix(c, vec3(.35), clamp(1. - abs(dl + .75), 0., 1.) * .6);',
+    '    col = mix(col, c, clamp(.5 - dl, 0., 1.));',
+    '  }',
+    '  o = vec4(col, 1.);',
+    '}'
+  ].join('\n');
+  function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; }
+  var U = {}, tH = null, tL = null, tW = null;
+  function mkTex(unit) { var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+  function up(unit, tex, c) { if (!gl) return; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); }
+  function cnv() { var c = document.createElement('canvas'); c.width = TW * TS; c.height = TH * TS; var g = c.getContext('2d'); g.scale(TS, TS); return [c, g]; }
+  var hc = cnv(), lc = cnv(), wc = cnv();
+  paintHome(hc[1]); wall(wc[1]);
+  // lock texture is repainted while the clock fades and squashes; the clock is part of the slab
+  var clk = { a: 1, s: 1, y: 0 }, lastClk = '';
+  function lockTex() {
+    var key = clk.a.toFixed(2) + clk.s.toFixed(2) + clk.y.toFixed(0); if (key === lastClk) return; lastClk = key;
+    var g = lc[1]; g.clearRect(0, 0, TW, TH); wall(g);
+    if (clk.a > .01) glassClock(g, '4:11', TW / 2, 20 + clk.y + 340 * clk.s, 340 * clk.s, clk.a);   // digits ~y 20-360 [measured: ios26-unlock-1, coarse]
+    up(1, tL, lc[0]);
+  }
+  lockTex();
+  function setupGL(c) {   // program and textures on a new context; false when WebGL2 is missing or the shader fails
+    try { gl = c.getContext('webgl2', { antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
+    if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
+    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    U = {}; 'uHome uLock uWall uRes uScr uLp uScrR uPx uLz uL uIn uA uHS uHB uHD uWd uClA uClS uClY uD uB uCA uFrost uOff'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    tH = mkTex(0); tL = mkTex(1); tW = mkTex(2);
+    gl.uniform1i(U.uHome, 0); gl.uniform1i(U.uLock, 1); gl.uniform1i(U.uWall, 2);
+    up(0, tH, hc[0]); up(2, tW, wc[0]);
+    lastClk = ''; return true;
+  }
+
+  var W = 0, H = 0, dpr = 1, scr = [0, 0, 0, 0], lp = [0, 0, 0, 0], px = 1;
+  var ioSeen = false;   // the observer has seen the tile on screen: a late first fit() (WebKit) may then take the context
+  function fit() {
+    var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
+    W = w; H = h; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var sh = H - 8, sw = sh * TW / TH, sx = 14, sy = 4;
+    scr = [sx, sy, sw, sh]; px = sw / TW;
+    var rx = sx + sw + 18, rw = W - rx - 12;
+    lp = [rx, sy, Math.max(0, rw), sh];   // 3x loupe on the lower edge: same height as the phone, fills the right side (no label)
+    var gs = grip.style; gs.left = sx + 'px'; gs.top = sy + 'px'; gs.width = sw + 'px'; gs.height = sh + 'px';
+    if (ioSeen) make();
+    kick();
+  }
+
+  // ---------- state ----------
+  // L = slab bottom edge (screen units). Rest: L = TH, inset 0. Finger down: slab lifts to L = 0.913 TH with a 10 px inset [measured]
+  // hd = how much of the home layer is still hidden (bare wallpaper instead of icons); hb = motion blur, from slab speed
+  var LUP = TH * .913, L = TH, VL = 0, IN = 0, mode = 'locked', hs = 2.4, hb = 0, hd = 1, homeT = -1, A = 1, fadeIn = -1, sp = null, lPrev = TH, vS = 0;
+  var rtOn = RT, rmOn = RM, lift = 0, liftT = 0, wd = 1;
+  var stTxt = '';   // state name for tests only, not shown
+  function setState(s) { stTxt = s; }
+  function progr() { return cl((LUP - L) / LUP, 0, 1.2); }
+  function spring(target, resp, ratio) { sp = { t: target, k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * (rmOn ? 1 : ratio) / resp }; }
+
+  var frozen = false, DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function kick() { if (!raf && vis && W) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += d;
+    if (frozen) acc = 0; while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if ((mode !== 'locked' && mode !== 'home') || drag || auto || lift !== liftT || fadeIn >= 0) raf = requestAnimationFrame(frame);
+  }
+  function tick(dt) {
+    // finger-down lift: inset 0 -> 10 px, edge TH -> 0.913 TH [measured]; timing [estimated] ~120 ms
+    lift += (liftT - lift) * Math.min(1, dt / .04); if (Math.abs(lift - liftT) < .002) lift = liftT;
+    IN = 10 * lift;
+    if (mode === 'drag' || mode === 'cancel' || mode === 'locked') {
+      if ((mode !== 'drag' && !sp) || (mode === 'drag' && !drag.moved)) L = TH + (LUP - TH) * lift;   // finger down lifts the slab to 0.913 TH [measured]
+    }
+    if (mode === 'fly') {   // after a commit the slab keeps accelerating: 215 then 270 px per 67 ms [measured]
+      VL -= 12400 * dt; L += VL * dt;
+      if (L < TH * .35 && homeT < 0) homeT = 0;
+      if (L < -60) { mode = 'settle'; setState('Settling'); if (homeT < 0) homeT = 0; }
+    }
+    if (homeT >= 0) {   // home scale 2.2 -> 1.4 in ~67 ms -> 1.0, ~0.35-0.4 s total, blur falls with it [measured, coarse]
+      // starts only at the release that commits the unlock [first-hand]; the home fades in from the bare wallpaper
+      // over the first ~80 ms [estimated]
+      homeT += dt; var e = Math.exp(-homeT / (rmOn ? .12 : .061)), kh = cl(homeT / (rmOn ? .15 : .08), 0, 1);
+      hs = 1 + (hs0 - 1) * e; hb = 14 * (hs - 1) / 1.2; hd = 1 - kh * kh * (3 - 2 * kh);
+      if (homeT > .45) { hs = 1; hb = 0; hd = 0; homeT = -1; if (mode === 'settle') { mode = 'home'; setState('Home Screen'); } }
+    }
+    if (sp) {
+      VL += (-sp.k * (L - sp.t) - sp.c * VL) * dt; L += VL * dt;
+      if (Math.abs(L - sp.t) < .3 && Math.abs(VL) < 5) { L = sp.t; VL = 0; sp = null; if (mode === 'cancel') { mode = 'locked'; setState('Locked'); } }
+    }
+    if (fadeIn >= 0) { fadeIn = Math.min(1, fadeIn + dt / .3); if (fadeIn >= 1) fadeIn = -1; }
+    var p = progr();
+    vS += (Math.abs(L - lPrev) / dt - vS) * Math.min(1, dt / .05); lPrev = L;   // smoothed slab speed, units/s
+    // slab body: opaque at rest, then clears so the home icons show through it at full colour (frame n=36: icons bright
+    // and saturated through the slab, only motion blur) [measured: ios26-unlock-1, coarse]
+    A = mode === "home" || mode === "settle" ? 0 : 1 - cl((p - .3) / .15, 0, 1);
+    if (mode === 'drag' || mode === 'locked' || mode === 'cancel') {
+      // While the finger is down (and while a short release springs back) nothing of the Home Screen shows: below the
+      // slab is only the wallpaper, dimmed to ~60 % [first-hand; dim measured at n=32 of the flick].
+      // The zoomed icons seen at n=36 come after the release.
+      hd = 1; hs = hs0; hb = 0;
+    } else if (mode === 'fly' && homeT < 0) { hd = 1; hb = Math.min(14, vS / 290); }
+    // wallpaper under the lifted slab is dimmed to ~60 % [measured, coarse: ios26-unlock-1 n=32 vs n=28, regions 0.60 and 0.57];
+    // it returns to full as the slab settles back, and is replaced by the home during the ~80 ms reveal
+    wd = 1 - .4 * lift * hd;
+    // clock: fades and rises out the top, squashed vertically near n=36 [measured, coarse]
+    clk.a = 1 - cl((p - .3) / .45, 0, 1); clk.s = 1 - .3 * cl((p - .3) / .35, 0, 1); clk.y = -60 * cl(p / .65, 0, 1);
+  }
+  var hs0 = 2.2;
+  function render() {
+    if (!W || !gl) return;
+    lockTex();
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform4f(U.uScr, scr[0] * dpr, scr[1] * dpr, scr[2] * dpr, scr[3] * dpr);
+    gl.uniform4f(U.uLp, lp[0] * dpr, lp[1] * dpr, lp[2] * dpr, lp[3] * dpr);
+    gl.uniform1f(U.uScrR, 56 * px * dpr); gl.uniform1f(U.uPx, px * dpr);
+    var lzh = lp[3] / (px * 3) / 2;   // half the loupe height in screen units: keep the loupe inside the screen
+    gl.uniform1f(U.uLz, cl(cl(L, 90, TH - 60) - 20, lzh, TH - lzh));
+    var showL = mode === 'home' || mode === 'settle' ? -1000 : L;
+    if (fadeIn >= 0) showL = TH;
+    gl.uniform1f(U.uL, showL); gl.uniform1f(U.uIn, IN);
+    gl.uniform1f(U.uA, fadeIn >= 0 ? fadeIn : rtOn ? Math.max(A, .85) : A);
+    gl.uniform1f(U.uHS, fadeIn >= 0 ? 1 : hs); gl.uniform1f(U.uHB, fadeIn >= 0 ? 0 : hb); gl.uniform1f(U.uHD, fadeIn >= 0 ? 0 : hd); gl.uniform1f(U.uWd, wd);
+    gl.uniform1f(U.uOff, Math.min(0, L - LUP));
+    gl.uniform1f(U.uD, rmOn ? 7.5 : 15); gl.uniform1f(U.uB, 22); gl.uniform1f(U.uCA, rmOn || rtOn ? 0 : 2.2);
+    gl.uniform1f(U.uFrost, rtOn ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // ---------- input ----------
+  var drag = null;
+  function loc(e) { var r = grip.getBoundingClientRect(); return [(e.clientX - r.left) / px, (e.clientY - r.top) / px]; }
+  function begin(x, y, isAuto) {
+    if (mode !== 'locked' && mode !== 'cancel') return false;
+    if (y < TH * .8) return false;   // only from the home indicator area
+    fadeIn = -1;   // a press ends the lock fade at once: the fade still shows the home layer
+    sp = null; mode = 'drag'; liftT = 1; drag = { y0: y, s: [[performance.now(), y]], auto: !!isAuto, moved: false }; root.classList.add('ul-drag'); setState('Dragging: no home yet'); kick(); return true;
+  }
+  function move(x, y) {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(y - drag.y0) < .5) return;
+    drag.moved = true;
+    L = Math.min(LUP, LUP + (y - drag.y0));   // the slab follows the finger [estimated 1:1; slow drag not filmed]
+    var now = performance.now(); drag.s.push([now, y]); while (drag.s.length > 2 && now - drag.s[0][0] > 90) drag.s.shift();
+  }
+  function end(vo) {
+    if (!drag) return; var s = drag.s, a = s[0], b = s[s.length - 1], v = b[0] - a[0] > 10 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;
+    if (vo !== undefined) v = vo;
+    var wasAuto = drag.auto; drag = null; root.classList.remove('ul-drag');
+    if (!wasAuto) idle();
+    if (v < -500 || (v < 300 && progr() > .35)) {   // commit threshold [estimated]
+      // start from the real release velocity, then the measured acceleration (215 then 270 px per 67 ms); a fast
+      // flick keeps its ~3200-4000 px/s [measured]
+      mode = 'fly'; VL = Math.min(v, -600); hs0 = 2.2; homeT = 0; setState('Released: home zooms in');
+    } else { mode = 'cancel'; VL = v; liftT = 0; spring(TH, .3, .85); setState('Released short: springs back'); }   // cancel not filmed [GAP]: spring estimated
+    kick();
+  }
+  function relock() { var fromHome = mode === 'home' || mode === 'settle' || mode === 'fly'; if (drag) { drag = null; root.classList.remove('ul-drag'); } mode = 'locked'; sp = null; L = TH; lPrev = TH; vS = 0; VL = 0; lift = liftT = 0; IN = 0; hs = 2.4; hb = 0; hd = 1; homeT = -1; fadeIn = rmOn || !fromHome ? -1 : 0; clk.a = 1; setState('Locked'); kick(); }
+  var gtap = null, htap = null;
+  grip.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || (drag && !drag.auto && drag.pid !== undefined && e.pointerId !== drag.pid)) return; user();
+    htap = mode === 'home' ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() } : null;   // a tap on the Home Screen locks again
+    if (e.pointerType === 'touch' && !root.classList.contains('ul-eng')) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    var p = loc(e); if (begin(p[0], p[1])) { drag.pid = e.pointerId; try { grip.setPointerCapture(e.pointerId); } catch (err) {} } else { if (e.pointerType === 'touch') { root.classList.remove('ul-eng'); gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; } idle(); }   // a rejected touch disarms so the next swipe scrolls the page; if it was a tap, it arms again   // a rejected press must not leave the demo off
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (htap && e.pointerId === htap.id && Math.hypot(e.clientX - htap.x, e.clientY - htap.y) > 8) htap = null;
+    if (!drag || drag.auto || (drag.pid !== undefined && e.pointerId !== drag.pid)) return; user(); var p = loc(e); move(p[0], p[1]);
+  });
+  grip.addEventListener('pointerup', function (e) {
+    if (htap && e.pointerId === htap.id) { var ht = performance.now() - htap.t < 500 && mode === 'home'; htap = null; if (ht) relock(); }
+    if (gtap && e.pointerId === gtap.id) { if (performance.now() - gtap.t < 500) root.classList.add('ul-eng'); gtap = null; idle(); return; }
+    if (drag && !drag.auto) { if (drag.pid === undefined || e.pointerId === drag.pid) end(); } else idle();
+  });
+  grip.addEventListener('lostpointercapture', function (e) { if (drag && !drag.auto && e.pointerId === drag.pid) end(); });
+  grip.addEventListener('pointercancel', function (e) { gtap = null; htap = null; if (drag && !drag.auto) { if (drag.pid === undefined || e.pointerId === drag.pid) end(); } else if (e.pointerType === 'touch' && !root.classList.contains('ul-eng')) { clearTimeout(idleT); idleT = setTimeout(startAuto, 1500); } else idle(); });   // a touch the page took for scrolling: the idle demo comes back after 1.5 s
+  grip.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'ArrowUp') return; e.preventDefault(); user(); idle();
+    if (mode === 'home') { relock(); return; }
+    if (mode === 'locked') { liftT = 1; lift = 1; L = LUP; mode = 'fly'; VL = -3200; hs0 = 2.2; homeT = 0; setState('Released: home zooms in'); kick(); }
+  });
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('ul-eng'); else root.classList.remove('ul-eng'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('ul-eng'); }, true);
+  // Reduce Motion and Reduce Transparency follow the system settings, also when they change while the page is open
+  function mq(m, fn) { if (!window.matchMedia) return; var l = matchMedia(m), h = function () { fn(l.matches); kick(); }; if (l.addEventListener) ctx.on(l, 'change', h); else if (l.addListener) { l.addListener(h); ctx.offs.push(function () { l.removeListener(h); }); } }
+  mq('(prefers-reduced-motion: reduce)', function (v) { rmOn = v; });
+  mq('(prefers-reduced-transparency: reduce)', function (v) { rtOn = v; });
+  // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
+  // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
+  // same state, so the demo carries on where it was.
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
+  function freshCanvas() { var c = document.createElement('canvas'); c.className = 'ul-c'; c.setAttribute('aria-hidden', 'true'); return c; }
+  function make() {
+    clearTimeout(farT);
+    if (gone || gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
+    var c = freshCanvas(); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    if (!setupGL(c)) { glbGive(root); fallback(); return; }
+    ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) fallback(); else glbLater(root, make); });
+    cv.replaceWith(c); cv = c; kick();
+  }
+  function release() {
+    clearTimeout(farT); glbGive(root); if (!gl) return;
+    var g = gl; gl = null;
+    if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
+    var c = freshCanvas(); cv.replaceWith(c); cv = c;
+  }
+  ctx.offs.push(function () { gone = true; release(); });
+
+  // ---------- idle demo: a flick unlock, lock again, then a cancelled slow lift ----------
+  var auto = null, idleT = 0;
+  function finAt(x, y) { fin.style.left = (scr[0] + x * px) + 'px'; fin.style.top = (scr[1] + y * px) + 'px'; }
+  function stopAuto() { if (!auto) return; clearTimeout(auto.t); cancelAnimationFrame(auto.r); auto = null; fin.className = 'ul-fin'; if (drag && drag.auto) end(); }
+  // the 5 s idle timer starts when the user lets go (or after a key or button), never while a finger holds the slab
+  // a real touch that interrupts the ghost finger springs the slab back down (cancel), never an unlock under the finger
+  function user() { if (auto && drag && drag.auto) end(400); stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function wait(ms, fn) { if (auto) auto.t = setTimeout(fn, ms); }
+  function glide(x0, y0, x1, y1, ms, done) {
+    var t0 = performance.now();
+    (function st() { if (!auto) return; var k = Math.min(1, (performance.now() - t0) / ms), e = k * k * (3 - 2 * k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+      finAt(x, y); move(x, y); if (k < 1) auto.r = requestAnimationFrame(st); else done(); })();
+  }
+  function press(x, y) { finAt(x, y); fin.className = 'ul-fin on'; begin(x, y, true); }
+  function up2(vo) { fin.className = 'ul-fin'; end(vo); }
+  function startAuto() {
+    if (!vis || !W) return;
+    if (drag && !drag.auto) { idle(); return; }   // a finger holds the slab: never take it away
+    stopAuto(); auto = {}; kick();
+    if (mode !== 'locked') relock();
+    var x = TW * .5, y = TH * .87;
+    // the unlock flick first, so the tile shows an unlock within about 2 s of load; then the cancelled slow lift
+    wait(300, flick);
+    function flick() {
+      press(x, y);
+      wait(220, function () {
+        var t0 = performance.now();
+        (function st() { if (!auto) return; var k = Math.min(1, (performance.now() - t0) / 70), yy = y - TH * .25 * k; finAt(x, yy); move(x, yy); if (k < 1) auto.r = requestAnimationFrame(st); else { up2(-3600); wait(2400, function () { relock(); wait(1200, lift); }); } })();
+      });
+    }
+    function lift() {
+      press(x, y);
+      wait(150, function () {
+        glide(x, y, x, y - TH * .22, 700, function () { wait(250, function () { up2(); wait(1400, function () { if (auto) startAuto(); }); }); });
+      });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting; ioSeen = vis;
+      if (vis) { make(); kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); } }
+      else { stopAuto(); clearTimeout(idleT); root.classList.remove('ul-eng'); if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(farT); farT = setTimeout(release, 700); }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 400);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit();
+};
+CODE['glass-lock-slab-swipe-up-unlock'] = [
+  '// WebGL2 fragment shader (excerpt): outside the slab only the dimmed wallpaper, inside the glass lip',
+  'if (d > 0.) return h * uWd;                      // below the slab: wallpaper at ~60 % [measured, coarse]',
+  'float s = -d, f = clamp(1. - s / uB, 0., 1.) * step(top + 40., p.y);',
+  'float off = uD * f * f; vec2 sp = p + n * off;   // the lip bends what is under it',
+  'vec3 under = vec3(home(sp + n * ca).r, home(sp).g, home(sp - n * ca).b);',
+  '',
+  '// JS: the release decides; the Home Screen only appears after it',
+  'function release(v, progress) {                  // v in units/s (up is negative), progress 0 to 1',
+  '  if (v < -500 || (v < 300 && progress > 0.35)) return \'unlock\';   // [estimated]',
+  '  return \'spring back\';                          // response 0.3 s, damping 0.85 [estimated]',
+  '}',
+  'function homeScale(t) {                          // seconds after the release [measured, coarse]',
+  '  return 1 + 1.2 * Math.exp(-t / 0.061);         // 2.2, then 1.4 at about 67 ms, 1 by about 0.45 s',
+  '}',
+  'function homeBlur(t) { return 14 * (homeScale(t) - 1) / 1.2; }   // px, falls with the scale [estimated]'
+].join('\n');
+
+/* ---------- Glass cover sheet pull-down (native round 2) ---------- */
+demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="glass-cover-sheet-pull-down"><canvas class="cs-cv" aria-hidden="true"></canvas><div class="cs-grip" role="slider" tabindex="0" aria-label="Cover sheet. Drag down from the top of the phone to open it, then drag it back up and let go to return to the Home Screen. Or press Arrow Down to open and Arrow Up to close." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><span class="cs-fin" aria-hidden="true"></span><div class="cs-fb" hidden><p>WebGL2 is off here, so the glass edge cannot be drawn.</p></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.cs-grip'));   // a finger swipe scrolls the page until the tile is tapped
+  function q(s) { return root.querySelector(s); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var mm = function (m) { return !!(window.matchMedia && matchMedia(m).matches); };
+  var RM = mm('(prefers-reduced-motion: reduce)'), RT = mm('(prefers-reduced-transparency: reduce)');
+  var cv = q('.cs-cv'), grip = q('.cs-grip'), fin = q('.cs-fin');
+  var gl = null, glDead = false;   // the context is made later, by make(), and only while the tile is on screen
+  function fallback() { glDead = true; cv.hidden = true; grip.hidden = true; q('.cs-fb').hidden = false; }
+
+  // Screen units are the source-video crop pixels: the phone screen is 430 x 915 px (393 x 852 pt, 1 px ~ .95 pt) [measured]
+  var TW = 430, TH = 915, TS = 2;   // textures are painted at 2x so the 4x loupe stays sharp
+  var FONT = '-apple-system, system-ui, "Segoe UI", sans-serif';
+
+  // ---------- painting (2D canvas into textures) ----------
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wall(g) {   // dark blue wallpaper with a teal leaf and thin bright arcs (the home and lock wallpaper are the same in the footage)
+    var b = g.createLinearGradient(0, 0, TW, TH); b.addColorStop(0, '#0b1a58'); b.addColorStop(.55, '#08113a'); b.addColorStop(1, '#050a24');
+    g.fillStyle = b; g.fillRect(0, 0, TW, TH);
+    var c = g.createRadialGradient(330, 230, 20, 300, 260, 300); c.addColorStop(0, 'rgba(95,130,255,.85)'); c.addColorStop(.6, 'rgba(45,70,200,.5)'); c.addColorStop(1, 'rgba(20,30,120,0)');
+    g.fillStyle = c; g.beginPath(); g.arc(300, 250, 250, 0, 7); g.fill();
+    var t = g.createLinearGradient(0, 380, 260, 900); t.addColorStop(0, '#2bb3b0'); t.addColorStop(.5, '#137a8a'); t.addColorStop(1, '#0a3550');
+    g.fillStyle = t; g.beginPath(); g.moveTo(0, 410); g.bezierCurveTo(150, 380, 330, 560, 300, 915); g.lineTo(0, 915); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(120,170,255,.9)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(430, 300); g.bezierCurveTo(380, 600, 200, 820, 40, 900); g.stroke();
+    g.strokeStyle = 'rgba(150,190,255,.5)'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(300, 250, 250, 2.2, 4.4); g.stroke();
+  }
+  function label(g, s, cx, y) { g.font = '600 13px ' + FONT; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.fillText(s, cx, y); g.shadowBlur = 0; g.textAlign = 'left'; }
+  function icon(g, k, cx, cy) {
+    var s = 62, x = cx - s / 2, y = cy - s / 2, r = 15;
+    g.save(); rr(g, x, y, s, s, r); g.clip();
+    function bgc(a, b) { var gr = g.createLinearGradient(0, y, 0, y + s); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(x, y, s, s); }
+    switch (k) {
+      case 'facetime': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; rr(g, x + 12, y + 21, 26, 20, 5); g.fill(); g.beginPath(); g.moveTo(x + 40, y + 31); g.lineTo(x + 51, y + 23); g.lineTo(x + 51, y + 39); g.fill(); break;
+      case 'calendar': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#e8352f'; g.font = '600 11px ' + FONT; g.textAlign = 'center'; g.fillText('Mon', cx, y + 16); g.fillStyle = '#111'; g.font = '300 34px ' + FONT; g.fillText('8', cx, y + 50); g.textAlign = 'left'; break;
+      case 'photos': bgc('#ffb340', '#ff5e7a'); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + 10, y + 48); g.lineTo(x + 26, y + 26); g.lineTo(x + 36, y + 38); g.lineTo(x + 42, y + 31); g.lineTo(x + 53, y + 48); g.fill(); g.beginPath(); g.arc(x + 44, y + 17, 5, 0, 7); g.fill(); break;   // neutral glyph tile, not the brand icon
+      case 'camera': bgc('#d9d9de', '#8e8e96'); g.fillStyle = '#1d1d22'; g.beginPath(); g.arc(cx, cy, 19, 0, 7); g.fill(); g.fillStyle = '#3a4a7a'; g.beginPath(); g.arc(cx, cy, 11, 0, 7); g.fill(); g.fillStyle = '#9fb4ff'; g.beginPath(); g.arc(cx - 4, cy - 4, 3, 0, 7); g.fill(); break;
+      case 'mail': bgc('#5ab4ff', '#1a6ef5'); g.fillStyle = '#fff'; rr(g, x + 11, y + 18, 40, 27, 4); g.fill(); g.strokeStyle = '#6aa6f5'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x + 12, y + 19); g.lineTo(cx, y + 34); g.lineTo(x + 50, y + 19); g.stroke(); break;
+      case 'notes': bgc('#ffffff', '#f6f6f6'); g.fillStyle = '#f9cf3a'; g.fillRect(x, y, s, 16); g.strokeStyle = '#d5d5d8'; g.lineWidth = 1.5; for (var i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x + 8, y + 28 + i * 9); g.lineTo(x + 54, y + 28 + i * 9); g.stroke(); } break;
+      case 'reminders': bgc('#ffffff', '#f6f6f6'); ['#2f7cf6', '#ef4b3c', '#f59e0b'].forEach(function (c, i) { g.fillStyle = c; g.beginPath(); g.arc(x + 15, y + 17 + i * 14, 4.5, 0, 7); g.fill(); g.fillStyle = '#d0d0d4'; g.fillRect(x + 25, y + 15 + i * 14, 26, 3); }); break;
+      case 'clock': bgc('#1a1a1c', '#000'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 26, 0, 7); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - 9, cy - 10); g.moveTo(cx, cy); g.lineTo(cx + 14, cy + 4); g.stroke(); g.strokeStyle = '#f2a33a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, cy + 6); g.lineTo(cx + 4, cy - 20); g.stroke(); break;
+      case 'news': bgc('#ffffff', '#f4f4f4'); g.fillStyle = '#f2394b'; g.beginPath(); g.moveTo(x + 12, y + 14); g.lineTo(x + 30, y + 14); g.lineTo(x + 50, y + 48); g.lineTo(x + 12, y + 48); g.fill(); g.fillStyle = '#c0182b'; g.beginPath(); g.moveTo(x + 32, y + 14); g.lineTo(x + 50, y + 14); g.lineTo(x + 50, y + 44); g.fill(); break;
+      case 'tv': bgc('#2a2a2e', '#050505'); g.fillStyle = '#fff'; g.font = '700 26px ' + FONT; g.textAlign = 'center'; g.fillText('tv', cx, cy + 9); g.textAlign = 'left'; break;
+      case 'games': bgc('#ff6b6b', '#e0263b'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 10, 20, .7, 0, 7); g.fill(); g.fillStyle = '#ffd2d2'; g.beginPath(); g.arc(cx + 3, cy - 4, 4, 0, 7); g.fill(); break;
+      case 'appstore': bgc('#59b8ff', '#1677f2'); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy - 17); g.lineTo(cx, cy + 5); g.moveTo(cx - 10, cy - 5); g.lineTo(cx, cy + 5); g.lineTo(cx + 10, cy - 5); g.moveTo(cx - 16, cy + 16); g.lineTo(cx + 16, cy + 16); g.stroke(); g.lineCap = 'butt'; break;   // neutral download glyph
+      case 'maps': bgc('#7fd98a', '#2fa85a'); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy - 6, 13, Math.PI * .85, Math.PI * 2.15); g.lineTo(cx, cy + 20); g.closePath(); g.fill(); g.fillStyle = '#2fa85a'; g.beginPath(); g.arc(cx, cy - 6, 5, 0, 7); g.fill(); break;   // neutral pin glyph
+      case 'health': bgc('#ffffff', '#f2f2f2'); g.fillStyle = '#ff2d55'; g.beginPath(); g.moveTo(cx, cy + 16); g.bezierCurveTo(cx - 30, cy - 2, cx - 16, cy - 32, cx, cy - 5); g.bezierCurveTo(cx + 16, cy - 32, cx + 30, cy - 2, cx, cy + 16); g.fill(); break;   // notch ~12 units deep
+      case 'wallet': bgc('#1c1c1e', '#000'); ['#3a7bf6', '#f6b73a', '#3fc36a', '#f25a4a'].forEach(function (c, i) { g.fillStyle = c; rr(g, x + 10, y + 12 + i * 6, 42, 14, 3); g.fill(); }); g.fillStyle = '#d9d9dc'; rr(g, x + 8, y + 32, 46, 20, 4); g.fill(); break;
+      case 'settings': bgc('#a4a4aa', '#6e6e75'); g.strokeStyle = '#3d3d42'; g.lineWidth = 5; for (var j = 0; j < 12; j++) { var a2 = j / 12 * 6.283; g.beginPath(); g.moveTo(cx + Math.cos(a2) * 14, cy + Math.sin(a2) * 14); g.lineTo(cx + Math.cos(a2) * 23, cy + Math.sin(a2) * 23); g.stroke(); } g.fillStyle = '#3d3d42'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill(); g.fillStyle = '#9a9aa0'; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); break;
+      case 'phone': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 9, 18, -.7, 0, 7); g.fill(); break;
+      case 'safari': bgc('#5ab4ff', '#1a6ef5'); g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 18, 0, 7); g.moveTo(cx - 18, cy); g.lineTo(cx + 18, cy); g.moveTo(cx, cy - 18); g.lineTo(cx, cy + 18); g.stroke(); g.beginPath(); g.ellipse(cx, cy, 8, 18, 0, 0, 7); g.stroke(); break;   // neutral globe glyph
+      case 'messages': bgc('#6ff08a', '#1fbf45'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy - 2, 20, 16, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(cx - 14, cy + 8); g.lineTo(cx - 18, cy + 17); g.lineTo(cx - 6, cy + 12); g.fill(); break;
+      case 'music': bgc('#ff6a7d', '#f2243e'); g.fillStyle = '#fff'; g.fillRect(cx - 6, cy - 16, 4, 26); g.fillRect(cx + 10, cy - 20, 4, 26); g.fillRect(cx - 6, cy - 18, 20, 5); g.beginPath(); g.ellipse(cx - 10, cy + 11, 7, 5, -.3, 0, 7); g.ellipse(cx + 6, cy + 7, 7, 5, -.3, 0, 7); g.fill(); break;
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; rr(g, x + .5, y + .5, s - 1, s - 1, r); g.stroke();
+  }
+  function badge(g, cx, cy, n) { g.fillStyle = '#ff3b30'; g.beginPath(); g.arc(cx, cy, 10, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText(n, cx, cy + 4); g.textAlign = 'left'; }
+  // Glass clock: tall, heavy, rounded digits with a pale translucent fill and a light top-left rim [measured: ios26-pulldown-1 and ios26-unlock-1, coarse].
+  // About 0.64 of the screen width (capped at 0.8) and about 340 units tall.
+  var clkTmp = null;
+  function glassClock(g, s, cx, bottom, hgt, al) {
+    al = al === undefined ? 1 : al;
+    g.save(); g.font = '700 210px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    var m = g.measureText(s), asc = m.actualBoundingBoxAscent || 150, w = m.width || 400;
+    var sx = Math.min(TW * .64 / w, TW * .8 / w), sy = hgt / asc;
+    g.restore();
+    if (!clkTmp) { clkTmp = document.createElement('canvas'); clkTmp.width = TW * TS; clkTmp.height = TH * TS; }
+    var t = clkTmp.getContext('2d');
+    function txt(c, dx, dy) { c.save(); c.translate(cx + dx, bottom + dy); c.scale(sx, sy); c.font = '700 210px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(s, 0, 0); c.restore(); }
+    function rim(dx, dy, col, a) {   // crescent = digits minus digits shifted: a thin rim on one side
+      t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, clkTmp.width, clkTmp.height); t.setTransform(TS, 0, 0, TS, 0, 0);
+      t.globalCompositeOperation = 'source-over'; t.fillStyle = col; txt(t, 0, 0);
+      t.globalCompositeOperation = 'destination-out'; txt(t, dx, dy); t.globalCompositeOperation = 'source-over';
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a * al; g.drawImage(clkTmp, 0, 0); g.restore();
+    }
+    g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(225,235,255,.5)'; txt(g, 0, 0); g.restore();
+    rim(2.5, 3, '#ffffff', .85);
+    rim(-2, -2.5, 'rgba(200,215,255,1)', .3);
+  }
+  // Home Screen layout from the footage: icon columns at x 74/168/262/356, rows at y 335/437/539/641, widgets 95-260, Search 746, dock 840 [measured]
+  var COLS = [74, 168, 262, 356], ROWS = [335, 437, 539, 641];
+  var APPS = [['facetime', 'FaceTime'], ['calendar', 'Calendar'], ['photos', 'Photos'], ['camera', 'Camera'], ['mail', 'Mail'], ['notes', 'Notes'], ['reminders', 'Reminders'], ['clock', 'Clock'], ['news', 'News'], ['tv', 'TV'], ['games', 'Games'], ['appstore', 'App Store'], ['maps', 'Maps'], ['health', 'Health'], ['wallet', 'Wallet'], ['settings', 'Settings']];
+  function paintHome(g) {
+    wall(g);
+    g.fillStyle = '#fff'; g.font = '600 17px ' + FONT; g.fillText('4:10', 44, 42);
+    g.fillRect(342, 30, 4, 8); g.fillRect(348, 27, 4, 11); g.fillRect(354, 24, 4, 14); rr(g, 366, 26, 26, 13, 4); g.fill();
+    // widgets
+    g.fillStyle = 'rgba(120,160,235,.55)'; rr(g, 40, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 19px ' + FONT; g.textAlign = 'center'; g.fillText('Location', 122, 160); g.fillText('Access', 122, 183); g.fillText('Needed', 122, 206); g.textAlign = 'left';
+    g.fillStyle = '#fafafa'; rr(g, 228, 95, 165, 165, 26); g.fill();
+    g.fillStyle = '#e8352f'; g.font = '700 15px ' + FONT; g.fillText('MONDAY', 246, 135); g.fillStyle = '#111'; g.font = '400 30px ' + FONT; g.fillText('8', 246, 172);
+    g.fillStyle = '#333'; g.font = '400 17px ' + FONT; g.fillText('No events', 246, 202); g.fillText('today', 246, 224);
+    label(g, 'Weather', 122, 282); label(g, 'Calendar', 310, 282);
+    for (var i = 0; i < 16; i++) { var cx = COLS[i % 4], cy = ROWS[i >> 2]; icon(g, APPS[i][0], cx, cy); label(g, APPS[i][1], cx, cy + 50); }
+    badge(g, 296, 304, '1'); badge(g, 386, 610, '2');
+    g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, 175, 735, 80, 24, 12); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px ' + FONT; g.textAlign = 'center'; g.fillText('Search', 219, 751); g.textAlign = 'left';
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(186, 746, 4, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.16)'; rr(g, 14, 798, 402, 88, 34); g.fill();
+    ['phone', 'safari', 'messages', 'music'].forEach(function (k, j) { icon(g, k, COLS[j], 842); });
+    badge(g, 290, 811, '25');
+  }
+  // Lock slab content (slab coordinates: its bottom edge is y = 915), painted WITHOUT wallpaper: the wallpaper is the same
+  // image as the Home Screen wallpaper and stays fixed to the screen [measured: ios26-pulldown-1, no doubled wallpaper].
+  // n = 0: list below the clock with a 'Notification Center' heading (seen in the flick), n = 1: settled stack with
+  // 'Priority Notifications' [measured, coarse]
+  var NOTES = [['Messages', 'Are we still on for 6?', '2m ago'], ['Mail', 'Your receipt from the cafe', '15m ago'], ['Calendar', 'Dentist tomorrow at 09:00', '39m ago']];
+  function paintLock(g, n) {
+    var e = n * n * (3 - 2 * n);
+    var hy = 470 + (560 - 470) * e;
+    g.globalAlpha = 1 - e; g.fillStyle = '#fff'; g.font = '600 24px ' + FONT; g.fillText('Notification Center', 22, hy);
+    g.globalAlpha = e; g.font = '600 15px ' + FONT; g.fillText('Priority Notifications', 30, hy - 2); g.globalAlpha = 1;
+    for (var i = 0; i < 3; i++) {
+      var y0 = 492 + i * 86, y1 = 575 + i * 12, y = y0 + (y1 - y0) * e, w = 390 - i * 20 * e, x = (TW - w) / 2, h = 76;
+      g.globalAlpha = i ? 1 - .35 * e * i : 1;
+      g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, x, y, w, h, 24); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; rr(g, x + .5, y + .5, w - 1, h - 1, 24); g.stroke();
+      if (i === 0 || e < .6) {
+        g.fillStyle = ['#34c759', '#1a6ef5', '#ff3b30'][i]; rr(g, x + 14, y + 18, 38, 38, 9); g.fill();
+        g.fillStyle = '#fff'; g.font = '600 15px ' + FONT; g.fillText(NOTES[i][0], x + 64, y + 32);
+        g.font = '400 14px ' + FONT; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(NOTES[i][1], x + 64, y + 54);
+        g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '400 12px ' + FONT; g.textAlign = 'right'; g.fillText(NOTES[i][2], x + w - 16, y + 30); g.textAlign = 'left';
+      }
+    }
+    g.globalAlpha = 1;
+  }
+  var CLK_B = 300;   // clock texture: digit bottom at y = 300
+  function paintClock(g) { glassClock(g, '4:10', TW / 2, CLK_B, 340); }
+
+  // ---------- WebGL ----------
+  var VS = '#version 300 es\nin vec2 a;\nvoid main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = [
+    '#version 300 es', 'precision highp float;',
+    'uniform sampler2D uHome, uWall, uLock, uClock;',
+    'uniform vec2 uRes; uniform vec4 uScr, uLp; uniform float uLz, uScrR;',
+    'uniform float uE, uA, uNA, uTint, uFx, uDroop, uD, uB, uCA, uRim, uBo, uFrost, uClkY, uPx, uGrab, uHide, uHZ, uGlass;',
+    'out vec4 o;',
+    'const vec2 T = vec2(430., 915.);',
+    'vec3 wallp(vec2 p) { return texture(uWall, p / T).rgb; }',
+    // the home layer: covered by the bare wallpaper (uHide = 1) while the opened, opaque sheet is held, dragged up or
+    // springs back, so no icon shows anywhere until the finger lets go [first-hand]; zoomed by uHZ while revealed
+    'vec3 home(vec2 p) { vec2 c = T * .5; vec3 h = texture(uHome, (c + (p - c) / uHZ) / T).rgb; return uHide > 0. ? mix(h, wallp(p), uHide) : h; }',
+    'vec3 homeF(vec2 p) {',   // Reduce Transparency: frostier home behind the slab (blur)
+    '  vec3 a = home(p); for (int i = 1; i < 12; i++) { float t = float(i) * 2.39996, r = 14. * sqrt(float(i) / 11.); a += home(p + vec2(cos(t), sin(t)) * r); } return a / 12.;',
+    '}',
+    'vec3 iri(float u) {',    // rim colour along x: red/magenta left, green centre-left, blue/violet right [measured, qualitative]
+    '  vec3 c = mix(vec3(1., .2, .55), vec3(1., .25, .2), smoothstep(.0, .18, u));',
+    '  c = mix(c, vec3(.3, 1., .45), smoothstep(.2, .38, u));',
+    '  c = mix(c, vec3(.25, .55, 1.), smoothstep(.45, .62, u));',
+    '  return mix(c, vec3(.6, .35, 1.), smoothstep(.72, .95, u));',
+    '}',
+    'float edgeY(float x) { return uE + uDroop * clamp((x - uFx) / T.x, 0., 1.); }',
+    // what the slab shows behind its content: the home layer (icons readable while dragging), hidden toward the bare
+    // wallpaper by uA (0 while dragging, 1 once settled), plus a light tint
+    'vec3 under(vec3 h, vec2 sp) { vec3 c = mix(h, wallp(sp), uA); return mix(c, vec3(.05, .08, .25), uTint); }',
+    'vec3 content(vec2 p, vec3 c) {',   // slab-fixed content (premultiplied): notifications, then the clock
+    '  float ec = min(uE, T.y);',
+    '  vec4 lk = texture(uLock, vec2(p.x, p.y - (ec - T.y)) / T) * uNA;',
+    '  c = c * (1. - lk.a) + lk.rgb;',
+    '  vec4 ck = texture(uClock, vec2(p.x, p.y - uClkY) / T);',
+    '  return c * (1. - ck.a) + ck.rgb;',
+    '}',
+    'vec3 scene(vec2 p) {',
+    '  vec3 h = home(p);',
+    '  if (uE < .5) return h;',
+    '  float ey = edgeY(p.x), R = 56.;',       // bottom corners at display-corner scale, ~50-60 px [measured]
+    '  float d; vec2 n = vec2(0., 1.);',
+    '  if (p.y > ey - R && (p.x < R || p.x > T.x - R)) { vec2 c = vec2(clamp(p.x, R, T.x - R), ey - R); vec2 v = p - c; d = length(v) - R; n = normalize(v + 1e-5); }',
+    '  else d = p.y - ey;',
+    '  if (d > 0.) return h;',
+    '  float s = -d;',
+    '  float f = clamp(1. - s / uB, 0., 1.);',
+    // lens band: sample toward the slab interior with a linear falloff. Content near the rim is stretched about
+    // 1 / (1 - uD / uB) times and the strip just above the edge is skipped, so the Health heart splits: lobes
+    // above the line, tip below, middle missing [measured: ios26-pulldown-2, coarse]
+    '  float off = uD * f;',
+    '  vec2 sp = p - n * off; float ca = uCA * f;',
+    '  vec3 hl = uFrost > .5 ? homeF(sp) : vec3(home(sp - n * ca).r, home(sp).g, home(sp + n * ca).b);',
+    '  vec3 col = content(p, under(hl, sp));',
+    // glass buttons: flashlight and camera circles sit above the edge and refract what is under them [measured]
+    '  float ec = min(uE, T.y);',
+    '  for (int i = 0; i < 2; i++) {',
+    '    vec2 bc = vec2(i == 0 ? 88. : 342., ec - uBo); float br = 25.;',
+    '    vec2 v = p - bc; float r = length(v);',
+    '    if (r < br + 1.5) {',
+    '      float k = r / br; vec2 lp = bc + v * mix(.62, 1., k * k * k);',   // convex lens: the middle magnifies
+    '      vec3 u = content(lp, under(uFrost > .5 ? homeF(lp) : home(lp), lp));',
+    '      u = mix(u, vec3(1.), .1) * 1.05;',
+    '      u += smoothstep(.82, 1., k) * .22 * max(dot(normalize(v + 1e-5), normalize(vec2(-.6, -.8))), 0.);',
+    '      if (i == 0) { vec2 g = abs(v - vec2(0., 2.)); float m = max(step(g.x, 3.5) * step(g.y, 9.), step(abs(v.x), 6.) * step(abs(v.y + 9.), 3.)); u = mix(u, vec3(1.), m * .9); }',
+    '      else { vec2 g = abs(v - vec2(0., 2.)); float m = step(g.x, 10.) * step(g.y, 7.) * (1. - step(length(v - vec2(0., 2.)), 4.)); u = mix(u, vec3(1.), m * .9); }',
+    '      u = mix(u, vec3(1.), (1. - smoothstep(0., 1.4, abs(r - br + .7))) * .55);',
+    '      col = mix(col, u, clamp(br + .5 - r, 0., 1.));',
+    '    }',
+    '  }',
+    // grabber pill near the edge
+    '  vec2 gq = abs(p - vec2(T.x * .5, ec - 26.)) - vec2(60., 0.); float gd = length(max(gq, 0.)) - 3.;',
+    '  col = mix(col, vec3(1.), uGrab * .75 * clamp(.5 - gd / max(uPx, .5), 0., 1.));',
+    // hairline iridescent rim, ~1-2 px, no specular blob [measured]; gone once the sheet is fully down
+    '  float rw = max(uRim, 1.2 / uPx);',
+    '  float rm = (1. - smoothstep(rw * .5, rw, s)) * (1. - smoothstep(.97 * T.y, T.y, uE)) * uGlass;',
+    '  float u = p.x / T.x, fu = uFx / T.x;',
+    '  float fade = mix(1., .3, smoothstep(.35, 1., abs(u - fu)));',   // fades toward the far end [measured]
+    '  col = mix(col, iri(u) * 1.15 + .1, rm * .85 * fade * (uFrost > .5 ? .5 : 1.));',
+    '  return col;',
+    '}',
+    'void main() {',
+    '  vec2 fc = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);',
+    '  vec3 bg = vec3(.059, .059, .071);',
+    '  vec2 sr = uScr.xy + uScr.zw * .5, sh = uScr.zw * .5;',
+    // phone body (bezel) around the screen
+    '  vec2 qb = abs(fc - sr) - sh - uScrR * .18; float db = length(max(qb + uScrR * 1.18, 0.)) + min(max(qb.x + uScrR * 1.18, qb.y + uScrR * 1.18), 0.) - uScrR * 1.18;',
+    '  vec3 col = bg; if (db < 0.) col = mix(vec3(.16, .16, .18), vec3(.05), smoothstep(-uScrR * .18, -1., db));',
+    '  col = mix(bg, col, clamp(.5 - db, 0., 1.));',
+    '  vec2 qs = abs(fc - sr) - sh + uScrR; float ds = length(max(qs, 0.)) + min(max(qs.x, qs.y), 0.) - uScrR;',
+    '  if (ds < 1.) {',
+    '    vec2 p = (fc - uScr.xy) / uScr.zw * T;',
+    '    vec3 c = scene(p);',
+    '    vec2 iq = abs(p - vec2(T.x * .5, 37.)) - vec2(62. - 18., 0.); float di = length(max(iq, 0.)) - 18.;',   // the island
+    '    c = mix(c, vec3(0.), clamp(.5 - di * uPx, 0., 1.));',
+    '    col = mix(col, c, clamp(.5 - ds, 0., 1.));',
+    '  }',
+    // loupe: the same scene at 4x around the edge, like a zoomed reference frame
+    '  vec2 lc = uLp.xy + uLp.zw * .5, lh = uLp.zw * .5;',
+    '  vec2 ql = abs(fc - lc) - lh + 12.; float dl = length(max(ql, 0.)) + min(max(ql.x, ql.y), 0.) - 12.;',
+    '  if (dl < 1.) {',
+    '    vec2 p = vec2(T.x * .5, clamp(uLz, 60., T.y - 60.)) + (fc - lc) / (uPx * 4.);',
+    '    vec3 c = scene(p);',
+    '    c = mix(c, vec3(.35), clamp(1. - abs(dl + .75), 0., 1.) * .6);',
+    '    col = mix(col, c, clamp(.5 - dl, 0., 1.));',
+    '  }',
+    '  o = vec4(col, 1.);',
+    '}'
+  ].join('\n');
+  function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; }
+  var U = {}, tH = null, tW = null, tL = null, tC = null;
+  function mkTex(unit) { var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+  // transparent layers go up premultiplied so their soft edges do not pick up dark fringes
+  function up(unit, tex, c, pm) { if (!gl) return; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!pm); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); }
+  function cnv() { var c = document.createElement('canvas'); c.width = TW * TS; c.height = TH * TS; var g = c.getContext('2d'); g.scale(TS, TS); return [c, g]; }
+  var hc = cnv(), wc = cnv(), lc = cnv(), cc = cnv();
+  paintHome(hc[1]); wall(wc[1]); paintClock(cc[1]);
+  var lockN = -1;
+  function lockTex(n) { n = Math.round(n * 60) / 60; if (n === lockN) return; lockN = n; lc[1].clearRect(0, 0, TW, TH); paintLock(lc[1], n); up(2, tL, lc[0], true); }
+  lockTex(0);
+  function setupGL(c) {   // program and textures on a new context; false when WebGL2 is missing or the shader fails
+    try { gl = c.getContext('webgl2', { antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
+    if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
+    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    U = {}; 'uHome uWall uLock uClock uRes uScr uLp uLz uScrR uE uA uNA uTint uFx uDroop uD uB uCA uRim uBo uFrost uClkY uPx uGrab uHide uHZ uGlass'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    tH = mkTex(0); tW = mkTex(1); tL = mkTex(2); tC = mkTex(3);
+    gl.uniform1i(U.uHome, 0); gl.uniform1i(U.uWall, 1); gl.uniform1i(U.uLock, 2); gl.uniform1i(U.uClock, 3);
+    up(0, tH, hc[0]); up(1, tW, wc[0]); up(3, tC, cc[0], true);
+    lockN = -1; return true;
+  }
+
+  // ---------- layout ----------
+  // The phone uses the full tile height; the 4x loupe on the right shows the real lens band closer (no label)
+  var W = 0, H = 0, dpr = 1, scr = [0, 0, 0, 0], lp = [0, 0, 0, 0], px = 1;
+  var ioSeen = false;   // the observer has seen the tile on screen: a late first fit() (WebKit) may then take the context
+  function fit() {
+    var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
+    W = w; H = h; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var sh = H - 8, sw = sh * TW / TH, sx = 14, sy = 4;
+    scr = [sx, sy, sw, sh]; px = sw / TW;   // css px per screen unit
+    var rx = sx + sw + 18, rw = W - rx - 12;
+    lp = [rx, sy, Math.max(0, rw), sh];   // loupe: same height as the phone, fills the right side
+    var gs = grip.style; gs.left = sx + 'px'; gs.top = sy + 'px'; gs.width = sw + 'px'; gs.height = sh + 'px';
+    if (ioSeen) make();
+    kick();
+  }
+
+  // ---------- state ----------
+  // E = sheet bottom edge in screen units (0 = parked above, TH = fully down; a commit spring may run slightly past TH).
+  // A = how far the home icons behind the slab are hidden: 0 while dragging (icons stay bright, [measured: 4 frames]),
+  // 1 once settled. NA = notification layer: hidden in the slow pull (none in frames up to 75 %), shown near the bottom
+  // and in the flick [estimated]. nS = notification layout (0 list, 1 settled stack).
+  // G = glass amount (1 = Liquid Glass sheet with lens and rim, 0 = opaque Lock Screen). HID = how far the home layer is
+  // covered by the bare wallpaper everywhere on screen (also below the edge). HZ = home zoom while it is revealed.
+  // States (mode):
+  //   rest      Home Screen, sheet parked above                         G 1, HID 0
+  //   drag      finger down; drag.op false = pulling down as glass      G 1, HID 0, home visible and refracted at the edge
+  //             drag.op true  = dragging the opened sheet up, opaque    G 0, HID 1, no home pixel anywhere [first-hand]
+  //   commit    released down: glass spring to the bottom, then settle  G 1 -> 0, A 0 -> 1 (fades into the opaque wallpaper)
+  //   open      opened, opaque Lock Screen                              G 0, HID 1
+  //   back      released short of the threshold: springs down, opaque   G 0, HID 1
+  //   dismiss   released past it: sheet springs away, home revealed     G 0, HID 1 -> 0, HZ 1.1 -> 1
+  //   close     a glass pull released short: springs back up as glass   G 1, HID 0
+  var ADRAG = 0, TINT = .06, HZ0 = 1.1;
+  var E = 0, V = 0, A = ADRAG, NA = 0, mode = 'rest', fx = TW * .2, nS = 0, boS = 0, grab = 0, sp = null;
+  var G = 1, HID = 0, HZ = 1, rev = -1;   // rev = reveal timer after a dismiss release (-1 = not running)
+  var stl = -1, n0 = 0, a0 = 0, na0 = 0, g0 = 1;   // settle progress (-1 = not running)
+  var rtOn = RT, rmOn = RM;
+  function btnOff(e) { return TH * .036 + .088 * e; }   // buttons ride ~65-90 px above the edge, more as it goes down [measured: 4 frames, fit]
+  // Apple spring: stiffness = (2 pi / response)^2, damping = 4 pi * ratio / response (unit mass); fixed 240 Hz step; velocity is kept
+  function spring(target, resp, ratio) { sp = { t: target, k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * (rmOn ? 1 : ratio) / resp }; }
+  var stTxt = '';   // state name for tests only, not shown
+  function setState(s) { stTxt = s; }
+  function toRest() { E = 0; V = 0; sp = null; stl = -1; rev = -1; mode = 'rest'; nS = 0; A = ADRAG; NA = 0; G = 1; HID = 0; HZ = 1; setState('Home Screen'); }
+  function opaque() { return G < .5; }   // the sheet has settled into the opaque Lock Screen
+  // Release: one spring each way with the finger's release velocity carried in [estimated, GAP: slow release not filmed].
+  // Commit response .35, ratio .9: a flick released at ~3500 units/s from 30 % reaches the bottom in ~0.3 s, close to the
+  // measured ~270 ms fast-flick profile (HKodmA2nrJg); the edge may pass TH by a unit or two, so there is no hard stop.
+  function commit(v) { mode = 'commit'; V = v || 0; G = 1; HID = 0; spring(TH, .35, .9); setState('Release: glass to the bottom'); }
+  function close(v) { mode = 'close'; V = v || 0; stl = -1; spring(0, .35, 1); setState('Release: glass back up'); }   // [estimated] response .35, ratio 1
+  // opened sheet: released past the threshold it springs away and only then is the home screen revealed, zooming from
+  // 1.1 to 1 [first-hand: nothing shows before the finger lets go; zoom amount estimated, matched to the unlock tile]
+  function dismiss(v) { mode = 'dismiss'; V = v || 0; stl = -1; A = 1; NA = 1; nS = 1; G = 0; rev = 0; HZ = rmOn ? 1 : HZ0; spring(0, .35, 1); setState('Release: home revealed'); }
+  function back(v) { mode = 'back'; V = v || 0; stl = -1; A = 1; G = 0; HID = 1; HZ = 1; spring(TH, .35, .9); setState('Release: springs back, opaque'); }
+
+  var frozen = false, DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true;
+  function kick() { if (!raf && vis && W) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t; acc += d;
+    if (frozen) acc = 0; while (acc >= DT) { tick(DT); acc -= DT; }
+    render();
+    if (mode !== 'rest' && mode !== 'open' || drag || auto) raf = requestAnimationFrame(frame);
+  }
+  function tick(dt) {
+    if (sp) {
+      V += (-sp.k * (E - sp.t) - sp.c * V) * dt; E += V * dt;
+      if (mode === 'commit' && stl < 0 && E >= TH - .5) { stl = 0; n0 = nS; a0 = A; na0 = NA; g0 = G; setState('Settling: glass to opaque'); }   // notifications settle once the edge is down
+      if (sp.t === 0 && E <= 0) { if (mode === 'dismiss') { E = 0; V = 0; sp = null; } else toRest(); }
+      else if (Math.abs(E - sp.t) < .3 && Math.abs(V) < 5) {
+        E = sp.t; V = 0; sp = null;
+        if (mode === 'close') toRest();
+        else if (mode === 'back') { mode = 'open'; setState('Opened: opaque'); }
+        else if (stl < 0) { stl = 0; n0 = nS; a0 = A; na0 = NA; g0 = G; }
+      }
+    }
+    if (mode === 'commit' && stl < 0) NA += (1 - NA) * Math.min(1, dt / .06);   // the list shows as the sheet runs down [measured: flick frames]
+    if (stl >= 0 && mode === 'commit') {   // ~10-14 frames at 30 fps [measured]; the glass fades into the opaque wallpaper here
+      stl += dt; var k = cl(stl / .4, 0, 1), ez = 1 - Math.pow(1 - k, 3);
+      nS = n0 + (1 - n0) * ez; A = a0 + (1 - a0) * ez; NA = na0 + (1 - na0) * ez; G = g0 * (1 - ez); HID = ez;
+      if (k >= 1 && !sp) { stl = -1; G = 0; HID = 1; A = 1; mode = 'open'; setState('Opened: opaque'); }
+    }
+    if (rev >= 0 && mode === 'dismiss') {   // after release only: the home layer shows below the rising sheet and zooms in
+      rev += dt; var kr = cl(rev / (rmOn ? .2 : .14), 0, 1);
+      HID = 1 - kr * kr * (3 - 2 * kr); HZ = rmOn ? 1 : 1 + (HZ0 - 1) * Math.exp(-rev / .09); if (!sp && rev >= (rmOn ? .2 : .35)) toRest();
+    }
+    if (drag && drag.op) {   // the opened sheet held by the finger stays the opaque Lock Screen: no glass, no home anywhere [first-hand]
+      if (drag.fd !== undefined && drag.fd < 1) { drag.fd = E >= TH - 8 ? Math.min(1, drag.fd + dt / .3) : 1; var zf = drag.fd * drag.fd * (3 - 2 * drag.fd); A = ADRAG + (1 - ADRAG) * zf; nS = zf; NA = 1; G = 1 - zf; HID = zf; HZ = 1; rev = -1; }
+      else { A = 1; NA = 1; nS = 1; G = 0; HID = 1; HZ = 1; rev = -1; }
+    } else if (drag) {
+      G = 1; HID = 0; HZ = 1;
+      if (E >= TH - .5) { drag.op = true; drag.fd = 0; setState('At the bottom: turns opaque'); }
+      A += (ADRAG - A) * Math.min(1, dt * 8);   // a glass pull: the home layer shows through the sheet while the finger holds it
+      // notifications: none in the slow pull up to a 75 % edge [measured: ios26-pulldown-1]; in a fast flick the list rides
+      // with the edge from its first frames [measured: ios26-pulldown-4/-5]; speed threshold [estimated]
+      if (drag.from === 'top') { var nt = Math.max(smooth(cl((E / TH - .75) / .25, 0, 1)), cl(((drag.v || 0) - 1500) / 1500, 0, 1)); NA += (nt - NA) * Math.min(1, dt / .05); }
+    }
+    var ec = Math.min(E, TH);
+    var bTarget = mode === 'open' || stl >= 0 || opaque() ? TH * .15 * nS + btnOff(ec) * (1 - nS) : btnOff(ec);
+    boS = bTarget; grab = mode === 'commit' || mode === 'open' || mode === 'back' || mode === 'dismiss' || (drag && drag.from === 'rel') ? 1 : 0;   // grabber seen in the flick, not in the slow pull [measured]
+  }
+  function smooth(k) { return k * k * (3 - 2 * k); }
+  // clock digit bottom (screen units) against the edge: 35 at E 455, 115 at E 540, 200 at E 645 [measured: ios26-pulldown-1
+  // frames 2-4, +/-10], 360 when fully down (Lock Screen clock, ios26-unlock-1) [measured, coarse]; linear in between
+  var CLK_T = [[455, 35], [540, 115], [645, 200], [TH, 360]];
+  function clockBottom() {
+    var e = Math.min(E, TH), t = CLK_T;
+    if (e <= t[0][0]) return t[0][1] + (e - t[0][0]) * .94;
+    for (var i = 1; i < t.length; i++) if (e <= t[i][0]) return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (e - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+    return t[t.length - 1][1];
+  }
+  function render() {
+    if (!W || !gl) return;
+    lockTex(nS);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform4f(U.uScr, scr[0] * dpr, scr[1] * dpr, scr[2] * dpr, scr[3] * dpr);
+    gl.uniform4f(U.uLp, lp[0] * dpr, lp[1] * dpr, lp[2] * dpr, lp[3] * dpr);
+    gl.uniform1f(U.uScrR, 56 * px * dpr); gl.uniform1f(U.uPx, px * dpr);
+    var settled = mode === 'open' || stl >= 0;
+    var lzh = lp[3] / (px * 4) / 2;   // half the loupe height in screen units: keep the loupe inside the screen
+    gl.uniform1f(U.uLz, cl(settled ? TH * .64 : E > 1 ? Math.min(E, TH) : TH * .42, lzh, TH - lzh));
+    gl.uniform1f(U.uE, E);
+    gl.uniform1f(U.uA, rtOn ? Math.max(A, .6) : A); gl.uniform1f(U.uNA, NA); gl.uniform1f(U.uTint, rtOn ? .25 : TINT); gl.uniform1f(U.uFx, fx);
+    gl.uniform1f(U.uDroop, rmOn ? 0 : TH * .03 * cl(1 - fx / (TW * .4), 0, 1) * (drag && !drag.op ? 1 : 0));   // slight droop away from a far-left finger [measured, weak]
+    // lens: band 32 units, offset 15 at the rim (about 1.9x stretch, the 15 units just above the edge skipped: the measured
+    // ~15 px jump) [measured: ios26-pulldown-2, coarse; tuned on the Health heart at E = 645 with a flat edge].
+    // Only on the glass sheet (G): the opened, opaque sheet has no lens or rim.
+    gl.uniform1f(U.uD, (rmOn ? 7.5 : 15) * G); gl.uniform1f(U.uB, 32);   // Reduce Motion halves it [doc: lower intensity; amount estimated]
+    gl.uniform1f(U.uCA, rmOn || rtOn ? 0 : 2.2 * G); gl.uniform1f(U.uRim, 2);
+    gl.uniform1f(U.uGlass, G); gl.uniform1f(U.uHide, HID); gl.uniform1f(U.uHZ, HZ);
+    gl.uniform1f(U.uBo, boS); gl.uniform1f(U.uFrost, rtOn ? 1 : 0);
+    gl.uniform1f(U.uClkY, clockBottom() - CLK_B);
+    gl.uniform1f(U.uGrab, grab);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    grip.setAttribute('aria-valuenow', Math.round(Math.min(E, TH) / TH * 100));
+  }
+
+  // ---------- input ----------
+  var drag = null;
+  function loc(e) { var r = grip.getBoundingClientRect(); return [(e.clientX - r.left) / px, (e.clientY - r.top) / px]; }
+  // From rest the sheet only starts at the top edge (top 8 %) and never jumps to the finger: the edge starts at 0 and
+  // the start offset eases out over the first 100 units, then the edge sits at the fingertip 1:1 [measured].
+  // A moving or open sheet is caught where it is and dragged relative to the finger.
+  function begin(x, y, isAuto) {
+    if (mode === 'rest') { if (y > TH * .08) return false; drag = { from: 'top', y0: y, off0: y }; E = 0; }
+    else { if (mode === 'dismiss') return false; drag = { from: 'rel', y0: y, e0: Math.min(E, TH), op: opaque() || stl >= 0 || (mode === 'commit' && E > TH * .95) }; }   // an opened (opaque) sheet stays opaque when caught
+    drag.auto = !!isAuto;
+    if (drag.op) { A = 1; NA = 1; nS = 1; G = 0; HID = 1; HZ = 1; rev = -1; }
+    sp = null; stl = -1; mode = 'drag'; V = 0; fx = x; drag.s = [[performance.now(), y]]; root.classList.add('cs-drag'); setState(drag.op ? 'Dragging up: opaque' : 'Pulling down: glass'); move(x, y); kick(); return true;
+  }
+  function move(x, y) {
+    if (!drag) return;
+    fx = x;
+    E = drag.from === 'top' ? cl(y - drag.off0 * Math.max(0, 1 - (y - drag.y0) / 100), 0, TH) : cl(drag.e0 + (y - drag.y0), 0, TH);
+    var now = performance.now(); drag.s.push([now, y]); while (drag.s.length > 2 && now - drag.s[0][0] > 90) drag.s.shift();
+    var s0 = drag.s[0]; drag.v = now - s0[0] > 8 ? (y - s0[1]) / (now - s0[0]) * 1000 : drag.v || 0;
+  }
+  function end(vo) {   // vo: release velocity given by the idle demo (its 90 ms flick can fall inside one slow frame)
+    if (!drag) return; var s = drag.s, a = s[0], b = s[s.length - 1], v = b[0] - a[0] > 10 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;
+    if (vo !== undefined) v = vo;
+    var wasAuto = drag.auto, op = drag.op; drag = null; root.classList.remove('cs-drag');
+    var down = v > 300 || (v > -300 && E > TH * .5);   // threshold [estimated]
+    if (op) { if (down) back(v); else dismiss(v); }
+    else if (down) commit(v); else close(v);
+    if (!wasAuto) idle();
+    kick();
+  }
+  var gtap = null;
+  grip.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || (drag && !drag.auto && drag.pid !== undefined && e.pointerId !== drag.pid)) return; user();
+    if (e.pointerType === 'touch' && !root.classList.contains('cs-eng')) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    var p = loc(e); if (begin(p[0], p[1])) { drag.pid = e.pointerId; try { grip.setPointerCapture(e.pointerId); } catch (err) {} } else { if (e.pointerType === 'touch') { root.classList.remove('cs-eng'); gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; } idle(); }   // a rejected touch disarms so the next swipe scrolls the page; if it was a tap, it arms again   // a rejected press must not leave the demo off
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (!drag || drag.auto || (drag.pid !== undefined && e.pointerId !== drag.pid)) return; user(); var p = loc(e); move(p[0], p[1]);
+  });
+  grip.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (performance.now() - gtap.t < 500) root.classList.add('cs-eng'); gtap = null; idle(); return; }
+    if (drag && !drag.auto) { if (drag.pid === undefined || e.pointerId === drag.pid) end(); } else idle();
+  });
+  grip.addEventListener('lostpointercapture', function (e) { if (drag && !drag.auto && e.pointerId === drag.pid) end(); });
+  grip.addEventListener('pointercancel', function (e) { gtap = null; if (drag && !drag.auto) { if (drag.pid === undefined || e.pointerId === drag.pid) end(); } else if (e.pointerType === 'touch' && !root.classList.contains('cs-eng')) { clearTimeout(idleT); idleT = setTimeout(startAuto, 1500); } else idle(); });   // a touch the page took for scrolling: the idle demo comes back after 1.5 s
+  grip.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); user(); if (e.key === 'ArrowDown' && (mode === 'rest' || mode === 'close')) { E = Math.max(E, 1); commit(0); } else if (e.key === 'ArrowUp' && E > 0) { if (opaque()) dismiss(0); else close(0); } idle(); kick(); }
+  });
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('cs-eng'); else root.classList.remove('cs-eng'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('cs-eng'); }, true);
+  // Reduce Motion and Reduce Transparency follow the system settings, also when they change while the page is open
+  function mq(m, fn) { if (!window.matchMedia) return; var l = matchMedia(m), h = function () { fn(l.matches); kick(); }; if (l.addEventListener) ctx.on(l, 'change', h); else if (l.addListener) { l.addListener(h); ctx.offs.push(function () { l.removeListener(h); }); } }
+  mq('(prefers-reduced-motion: reduce)', function (v) { rmOn = v; });
+  mq('(prefers-reduced-transparency: reduce)', function (v) { rtOn = v; });
+  // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
+  // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
+  // same state, so the demo carries on where it was.
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
+  function freshCanvas() { var c = document.createElement('canvas'); c.className = 'cs-cv'; c.setAttribute('aria-hidden', 'true'); return c; }
+  function make() {
+    clearTimeout(farT);
+    if (gone || gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
+    var c = freshCanvas(); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    if (!setupGL(c)) { glbGive(root); fallback(); return; }
+    ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) fallback(); else glbLater(root, make); });
+    cv.replaceWith(c); cv = c; kick();
+  }
+  function release() {
+    clearTimeout(farT); glbGive(root); if (!gl) return;
+    var g = gl; gl = null;
+    if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
+    var c = freshCanvas(); cv.replaceWith(c); cv = c;
+  }
+  ctx.offs.push(function () { gone = true; release(); });
+
+  // ---------- idle demo: slow pull at the measured ~26 % of the height per second, release, then a fast flick ----------
+  // The 5 s idle timer starts when the user lets go (or after a key or button), never while a finger holds the sheet.
+  var auto = null, idleT = 0;
+  function finAt(x, y) { fin.style.left = (scr[0] + x * px) + 'px'; fin.style.top = (scr[1] + y * px) + 'px'; }
+  function stopAuto() { if (!auto) return; clearTimeout(auto.t); cancelAnimationFrame(auto.r); auto = null; fin.className = 'cs-fin'; if (drag && drag.auto) end(); }
+  function user() { if (auto && drag && drag.auto && drag.op) { drag = null; root.classList.remove('cs-drag'); back(0); } stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function wait(ms, fn) { if (auto) auto.t = setTimeout(fn, ms); }
+  function glide(x0, y0, x1, y1, ms, ease, done) {
+    var t0 = performance.now();
+    (function st() { if (!auto) return; var k = Math.min(1, (performance.now() - t0) / ms), e = ease ? ease(k) : k, x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+      finAt(x, y); move(x, y); if (k < 1) auto.r = requestAnimationFrame(st); else done(); })();
+  }
+  function press(x, y) { finAt(x, y); fin.className = 'cs-fin on'; begin(x, y, true); }
+  function lift(vo) { fin.className = 'cs-fin'; end(vo); }
+  function startAuto() {
+    if (!vis || !W) return;
+    if (drag && !drag.auto) { idle(); return; }   // a finger holds the sheet: never take it away
+    stopAuto(); auto = {}; kick();
+    // Sequence: slow glass pull down, release, it settles opaque; a short opaque drag up springs back; a long opaque drag
+    // up shows no home until the release, then the home is revealed; then a fast glass flick and a quick dismiss.
+    (function cycle() {
+      if (mode !== 'rest') { if (opaque()) dismiss(0); else close(0); wait(900, cycle); return; }
+      var x = TW * .14;
+      wait(300, function () {
+        press(x, 8);
+        if (rmOn) { glide(x, 8, x, TH * .75, 900, null, function () { wait(200, function () { lift(0); wait(1600, function () { upIt(TH * .2, 900, -500, function () { wait(1800, function () { if (auto) startAuto(); }); }); }); }); }); return; }
+        // slow drag 8 -> 72 % of the height at 26 % per second [measured], held, then let go: it runs down and settles
+        glide(x, 8, x, TH * .72, (TH * .72 - 8) / (TH * .26) * 1000, null, function () {
+          wait(350, function () {
+            lift(0); wait(1700, function () {
+              upIt(TH * .62, 700, 0, function () {   // short drag up, released below the threshold: springs back down, opaque
+                wait(1300, function () {
+                  upIt(TH * .1, 1300, -500, function () { wait(1800, flickIt); });   // drag almost to the top, hold, let go
+                });
+              });
+            });
+          });
+        });
+      });
+    })();
+    function upIt(y1, ms, vo, done) { var x = TW * .5, y0 = TH * .92; press(x, y0); glide(x, y0, x, y1, ms, smooth, function () { wait(450, function () { lift(vo); done(); }); }); }
+    function flickIt() { var x = TW * .6; press(x, 10); glide(x, 10, x, TH * .3, 90, null, function () { lift(3200); wait(2200, closeIt); }); }   // ~3200 units/s [measured flick]
+    function closeIt() { var x = TW * .5; press(x, TH * .9); glide(x, TH * .9, x, TH * .45, 140, null, function () { lift(-2900); wait(1800, function () { if (auto) startAuto(); }); }); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting; ioSeen = vis;
+      if (vis) { make(); kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); } }
+      else { stopAuto(); clearTimeout(idleT); root.classList.remove('cs-eng'); if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(farT); farT = setTimeout(release, 700); }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 400);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit();
+};
+CODE['glass-cover-sheet-pull-down'] = [
+  '// WebGL2 fragment shader (excerpt): the sheet\'s bottom edge is a lens over the Home Screen texture',
+  '// s = distance above the edge, n = the edge normal, uB = 32 band, uD = 15 offset at the rim [measured, coarse]',
+  'float f = clamp(1. - s / uB, 0., 1.);',
+  'float off = uD * f;                              // linear falloff: icons stretch toward the rim',
+  'vec2 sp = p - n * off; float ca = uCA * f;       // sample from further inside the sheet',
+  'vec3 hl = vec3(home(sp - n * ca).r, home(sp).g, home(sp + n * ca).b);   // red, green, blue fringe',
+  '',
+  '// JS: one Apple spring per release, the finger\'s speed carried in',
+  'function spring(response, ratio) {',
+  '  return { k: Math.pow(2 * Math.PI / response, 2), c: 4 * Math.PI * ratio / response };',
+  '}',
+  'function release(v, E, TH, opened) {             // v in units/s (down is positive), E = edge position',
+  '  const down = v > 300 || (v > -300 && E > TH * 0.5);',
+  '  if (opened) return down ? [\'back\', spring(0.35, 0.9)] : [\'dismiss\', spring(0.35, 1)];   // stays opaque',
+  '  return down ? [\'commit\', spring(0.35, 0.9)] : [\'close\', spring(0.35, 1)];',
+  '}'
+].join('\n');
+
+/* ---------- iPadOS flick-to-tile window (native round 2) ---------- */
+demos['ipados-flick-to-tile-window'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="ipados-flick-to-tile-window" role="application" aria-label="iPad with a Notes window. Flick the window by its top bar to the left or right edge to tile it. Drag the corner handle to resize. Tap a Dock app to open another window."><div class="st"><div class="pad"><div class="scr"><div class="wp"></div><div class="ipf-sb"><span>9:41</span><span class="ipf-sr"><i class="wf"></i><i class="bat"></i></span></div><div class="icons"></div><div class="ipf-dock"></div><div class="wins"></div><div class="pv"></div><div class="hb sg-t"><i></i></div><div class="fg"></div></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), scr = root.querySelector('.scr'), wins = root.querySelector('.wins'), pv = root.querySelector('.pv'), fg = root.querySelector('.fg'), dock = root.querySelector('.ipf-dock');
   var SC = 1;
-  function fit() {   // the 360 x 260 design, scaled to fit the box and centred
+  function fit() {
     var w = root.clientWidth || 360, h = root.clientHeight || 260; SC = Math.min(w / 360, h / 260);
     st.style.transform = 'translate(' + ((w - 360 * SC) / 2).toFixed(2) + 'px,' + ((h - 260 * SC) / 2).toFixed(2) + 'px) scale(' + SC.toFixed(4) + ')';
   }
-  fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(root); ctx.offs.push(function () { ro.disconnect(); }); }
-  function P(e) { var r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
-  var SX = 218, SY = 10, SW = 112, SH = 240, PT = SW / 390;   // 1 pt = 0.287 px on this phone
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
 
-  // apps: drawn in CSS, made-up content
+  // Screen 332 x 232 px stands for an 11-inch iPad in landscape, 1194 x 834 pt: 1 pt = 0.278 px.
+  var W = 332, H = 232, PT = W / 1194;
+  // NOT published by Apple [estimated]: edge snap zone 40 pt, tile spring response 0.30 s / damping ratio 0.9,
+  // flick projection 150 ms of release velocity, double home swipe window 1.5 s, minimum window 360 x 280 pt.
+  var ZONE = 40 * PT, RESP = 0.30, ZETA = 0.9, PROJ = 0.15, DBL = 1500, MINW = 360 * PT, MINH = 280 * PT;
+  var K = Math.pow(2 * Math.PI / RESP, 2), C = 4 * Math.PI * ZETA / RESP, DT = 1 / 240;
+  var BAR = 32, GRIP = 40;   // touch targets in stage px (44 pt or more once the tile is on screen)
+  var START = { x: 86, y: 30, w: 160, h: 138 };   // Notes starts as a window, centred
+
+  var hs = root.querySelector('.icons'), cols = ['#ff9f0a', '#30d158', '#0a84ff', '#ff375f', '#5e5ce6', '#64d2ff', '#ffd60a', '#bf5af2', '#ff453a', '#8e8e93', '#34c759', '#ac8e68'];
+  cols.forEach(function (c) { var i = document.createElement('i'); i.style.background = 'linear-gradient(160deg,' + c + ',' + c + 'aa)'; hs.appendChild(i); });
+
   var APPS = [
-    { n: 'Notes', c: '#ffd60a', bg: '#fffdf5', fg: '#000', body: '<div class="ttl">Notes</div>' + ['Groceries|eggs, oats, coffee', 'Trip ideas|Lofoten in June', 'Gift list|3 items', 'Reading|chapter 7'].map(function (s, i) { s = s.split('|'); return '<div class="ln" style="top:' + (56 + i * 26) + 'px">' + s[0] + '<small>' + s[1] + '</small></div>'; }).join(''), ic: 'linear-gradient(#fff 0 30%,#ffd60a 30%)', slot: 0 },
-    { n: 'Maps', c: '#34c759', bg: '#dfe9d8', fg: '#000', body: '<div class="ab" style="background:linear-gradient(115deg,transparent 46%,#fff 46% 50%,transparent 50%),linear-gradient(25deg,transparent 60%,#fff 60% 63%,transparent 63%),linear-gradient(80deg,transparent 30%,#ffd36b 30% 33%,transparent 33%),radial-gradient(circle at 70% 75%,#9fd3f5 0 18%,transparent 19%),#e3ecd9"></div><div class="ab" style="top:auto;height:70px;background:#fffffff0;border-radius:14px 14px 0 0;padding:10px;box-sizing:border-box;font-size:9px;font-weight:600">Search Maps</div>', ic: 'linear-gradient(135deg,#7ed957,#34c759 50%,#0a84ff 50%)', slot: 5 },
-    { n: 'Music', c: '#ff2d55', bg: '#fff', fg: '#000', body: '<div class="ttl">Listen Now</div><div class="ab" style="left:9px;right:9px;top:56px;height:94px;border-radius:8px;background:conic-gradient(from 40deg,#ff375f,#ff9f0a,#5e5ce6,#ff375f)"></div><div class="ln" style="top:158px">Low Orbit<small>Sola</small></div>', ic: 'linear-gradient(#ff5e7a,#ff2d55)', slot: 10 }
+    { id: 'notes', nm: 'Notes', ic: 'linear-gradient(#fff 0 30%,#ffd60a 30% 34%,#fff 34%)' },
+    { id: 'photos', nm: 'Photos', ic: 'radial-gradient(circle at 50% 42%,#fff 0 18%,transparent 19%),linear-gradient(160deg,#ffb340,#ff5e7a)' },
+    { id: 'maps', nm: 'Maps', ic: 'linear-gradient(35deg,#9fd7a6 0 45%,#fff 45% 50%,#e6e1d6 50%)' }
   ];
-  var ICONS = ['#fff', '#0a84ff', '#ff9f0a', '#5e5ce6', '#64d2ff', '#34c759', '#ffd60a', '#bf5af2', '#ff453a', '#30d158', '#ff2d55', '#8e8e93', '#ac8e68', '#32ade6', '#ff6482', '#ffcc00'];
-  function iconPos(slot) { var c = slot % 4, r = slot >> 2; return { x: 9 + c * 25.5 + 8.75, y: 30 + r * 26.5 + 8.75 }; }
-  $('.icons').innerHTML = ICONS.map(function (col, i) {
-    var a = null; APPS.forEach(function (ap) { if (ap.slot === i) a = ap; });
-    var p = iconPos(i);
-    return '<i style="left:' + (p.x - 8.75) + 'px;top:' + (p.y - 8.75) + 'px;background:' + (a ? a.ic : 'linear-gradient(160deg,' + col + ',' + col + 'aa)') + '"></i>';
-  }).join('');
-  $('.aps-dock').innerHTML = ['#34c759', '#0a84ff', '#fff', '#ff9f0a'].map(function (c, i) { return '<i style="left:' + (7 + i * 24.5) + 'px;top:5px;background:' + c + '"></i>'; }).join('');
-  APPS.forEach(function (a) {
-    var el = document.createElement('div'); el.className = 'aps-card';
-    el.innerHTML = '<div class="ab" style="background:' + a.bg + ';color:' + a.fg + '"><div class="nsb"><span>9:41</span><span class="bat" style="border-color:#000a;background:linear-gradient(90deg,#000 80%,transparent 80%)"></span></div>' + a.body + '</div><i class="ic" style="background:' + a.ic + '"></i>';
-    cardsEl.appendChild(el); a.el = el;
-    var lb = document.createElement('div'); lb.className = 'lbl'; lb.textContent = a.n; a.lbl = lb; el.appendChild(lb);
+  var zTop = 1;
+  APPS.forEach(function (a, n) {
+    var b = document.createElement('b'); b.style.background = a.ic; b.title = a.nm; dock.appendChild(b); a.icon = b;
+    var el = document.createElement('div'); el.className = 'w'; el.style.display = 'none';
+    var ct = '', k;
+    if (a.id === 'notes') { ct = '<i class="ln hd"></i>'; for (k = 0; k < 12; k++) ct += '<i class="ln" style="top:' + (21 + k * 9) + 'px;width:' + (40 + (k * 37 % 50)) + '%"></i>'; }
+    else if (a.id === 'photos') { ct = '<div class="gr">'; for (k = 0; k < 80; k++) ct += '<i style="background:hsl(' + (k * 47 % 360) + ',55%,' + (45 + k * 13 % 25) + '%)"></i>'; ct += '</div>'; }
+    else ct = '<div class="ipf-mp"></div>';
+    el.innerHTML = '<div class="ct">' + ct + '</div><div class="ipf-tb sg-t"><i class="gr8"></i><span class="nm">' + a.nm + '</span><div class="tc"><i data-a="close"></i><i data-a="min"></i><i data-a="zoom"></i></div></div><i class="gh sg-t"></i>';
+    wins.appendChild(el); a.el = el;
+    a.home = n === 0 ? START : { x: 40 + n * 50, y: 24 + n * 14, w: 150, h: 124 };
+    a.s = { x: sp(0), y: sp(0), w: sp(W), h: sp(H) }; a.op = 0; a.opT = 0; a.state = 'closed'; a.mode = 'win'; a.win = null;
   });
-  var order = [0, 1, 2];   // order[0] is the app on screen, then the most recent ones
+  function sp(v) { return { p: v, v: 0, t: v }; }
+  function iconRect(a) {
+    var r = a.icon.getBoundingClientRect(), s = scr.getBoundingClientRect();
+    return { x: (r.left - s.left) / SC, y: (r.top - s.top) / SC, w: r.width / SC, h: r.height / SC };
+  }
+  function frameFor(a, mode) {
+    if (mode === 'full') return { x: 0, y: 0, w: W, h: H };
+    if (mode === 'tileL') return { x: 0, y: 0, w: W / 2, h: H };
+    if (mode === 'tileR') return { x: W / 2, y: 0, w: W / 2, h: H };
+    return a.win || a.home;
+  }
+  function target(a, f, jump) { ['x', 'y', 'w', 'h'].forEach(function (k) { a.s[k].t = f[k]; if (jump || RM) { a.s[k].p = f[k]; a.s[k].v = 0; } }); kick(); }
+  function setMode(a, mode) { a.mode = mode; a.el.classList.toggle('full', mode === 'full'); }
+  function front(a) { a.el.style.zIndex = ++zTop; }
 
-  // Springs, not curves [doc WWDC18-803 20:42]. Real SpringBoard values are not public: 0.4 / 1.0 calm, 0.4 / 0.8 with
-  // momentum [estimated; the community recreation uses damping 0.8, response 0.3 for the release]
-  function sp(resp, ratio) { return { k: Math.pow(2 * Math.PI / resp, 2), c: 4 * Math.PI * ratio / resp }; }
-  var CALM = sp(0.4, 1.0), FLICK = sp(0.4, 0.8);
-  function S(x) { return { x: x, v: 0, T: x, p: CALM }; }
-  var X = S(0), Y = S(0), K = S(1), R = S(0), H = S(0);   // card x, y, scale; switcher reveal; home
-  var STRIP = 0, STRIPS = S(0);                          // switcher scroll (cards) for app switching
-  var mode = 'app', g = null, now = 0, trail = [];
-  var SWK = 0.58;                                        // card scale in the switcher [measured: WWDC18-803 held-finger frame at 10:57, 365 / 633 px]
-  var GAP = 0.04 * SW;                                   // gap to the previous card, ~4 % of screen width [measured, same frame]
-  var SWY = 0.38 * SH - 120;                             // card centre ~38 % down, bottom ~67 % [measured, same frame]
-  var HOME_PT = 0.6 * SH / PT, SWITCH_PT = 0.25 * SH / PT, FLICK_PT = 500;   // release thresholds [estimated: Apple publishes none]
-  function say(s) { rd.textContent = s; }
-  function vel() {
-    var n = trail.length; if (n < 2) return { x: 0, y: 0 };
-    var a = trail[n - 1]; if (now - a.t > 0.05) return { x: 0, y: 0 };
-    var b = a; for (var i = n - 2; i >= 0; i--) { b = trail[i]; if (a.t - b.t >= 0.05) break; }
-    var dt = a.t - b.t; return dt > 0.008 ? { x: (a.x - b.x) / dt, y: (a.y - b.y) / dt } : { x: 0, y: 0 };
+  function open(a) {
+    if (a.state === 'open') { front(a); return; }
+    var ir = iconRect(a); a.el.style.display = '';
+    target(a, ir, true); a.op = 0; a.opT = 1; a.state = 'open'; front(a);
+    target(a, frameFor(a, a.mode));   // reopens in its last layout (window by default)
+    a.icon.classList.add('run');
   }
-  function L(p) { return { x: p.x - SX, y: p.y - SY }; }
-  function setAll(p) { [X, Y, K, R, H, STRIPS].forEach(function (s) { s.p = p; }); }
+  function hide(a, how) {   // minimize or close: shrink into the Dock icon, keep the remembered layout
+    if (a.state !== 'open') return;
+    a.state = how; a.opT = 0; target(a, iconRect(a));
+    if (how === 'closed') a.icon.classList.remove('run');
+  }
 
-  function cardIndexAt(q) {   // in the switcher: which card is under the finger
-    for (var k = 0; k < 3; k++) {
-      var c = cardGeom(k);
-      if (Math.abs(q.x - (56 + c.x)) < 56 * c.s && Math.abs(q.y - (120 + c.y)) < 120 * c.s) return k;
+  // springs, fixed timestep
+  var raf = 0, vis = true, last = 0, acc = 0;
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; var dt = last ? Math.min(.05, (now - last) / 1000) : DT; last = now; acc += dt; var busy = false;
+    while (acc >= DT) {
+      acc -= DT;
+      APPS.forEach(function (a) {
+        if (a === drag.a && drag.kind) return;
+        for (var k in a.s) { var s = a.s[k], f = K * (s.t - s.p) - C * s.v; s.v += f * DT; s.p += s.v * DT; }
+        var d = a.opT - a.op; a.op += Math.sign(d) * Math.min(Math.abs(d), DT / (a.opT ? .12 : .22));
+      });
     }
-    return -1;
+    APPS.forEach(function (a) {
+      for (var k in a.s) { var s = a.s[k]; if (Math.abs(s.t - s.p) > .05 || Math.abs(s.v) > .05) busy = true; else if (!(a === drag.a && drag.kind)) { s.p = s.t; s.v = 0; } }
+      if (Math.abs(a.op - a.opT) > .001) busy = true;
+      if (a.state !== 'open' && a.op <= .001) a.el.style.display = 'none';
+      draw(a);
+    });
+    if (busy && vis) raf = requestAnimationFrame(frame);
   }
-  function down(p) {
-    var q = L(p);
-    if (q.x < 0 || q.x > SW || q.y < 0 || q.y > SH) return false;
-    trail = [{ x: q.x, y: q.y, t: now }];
-    if (mode === 'app' && q.y > SH - 24) {             // the home indicator area
-      g = { kind: 'swipe', x0: q.x, y0: q.y, moved: false, paused: false, vh: [] };
-      return true;
-    }
-    if (mode === 'switcher') { g = { kind: 'tapcard', k: cardIndexAt(q), x0: q.x, y0: q.y }; return true; }
-    if (mode === 'home') {
-      for (var i = 0; i < APPS.length; i++) { var ip = iconPos(APPS[i].slot); if (Math.abs(q.x - ip.x) < 11 && Math.abs(q.y - ip.y) < 11) { g = { kind: 'icon', a: i }; return true; } }
-      return false;
-    }
-    return false;
+  function draw(a) {
+    var e = a.el.style, s = a.s, full = a.mode === 'full' && a.state === 'open';
+    e.left = s.x.p.toFixed(2) + 'px'; e.top = s.y.p.toFixed(2) + 'px'; e.width = Math.max(10, s.w.p).toFixed(2) + 'px'; e.height = Math.max(10, s.h.p).toFixed(2) + 'px';
+    e.opacity = Math.max(0, Math.min(1, a.op)).toFixed(3);
+    var near = Math.abs(s.w.p - W) < 1 && Math.abs(s.h.p - H) < 1;
+    e.borderRadius = (full && near) ? '0' : (a.mode === 'tileL' || a.mode === 'tileR') ? '7px' : '9px';
   }
-  function move(p) {
-    if (!g) return;
-    var q = L(p); trail.push({ x: q.x, y: q.y, t: now }); if (trail.length > 40) trail.shift();
-    if (g.kind === 'tapcard' && Math.hypot(q.x - g.x0, q.y - g.y0) > 10) g.k = -2;
-    if (g.kind !== 'swipe') return;
-    var dx = q.x - g.x0, dy = q.y - g.y0;
-    if (!g.moved && Math.hypot(dx, dy) > 10 * PT) g.moved = true;   // 10 pt hysteresis [doc WWDC18-803: general to iOS swipes]
-    if (!g.moved) return;
-    g.dx = dx; g.dy = dy;
-    var up = Math.max(0, -dy);
-    // the card follows the finger in both axes; it shrinks as it rises [estimated mapping]
-    K.T = K.x = Math.max(0.42, 1 - up / (SH * 0.9));
-    Y.T = Y.x = dy + 120 * (1 - K.x); X.T = X.x = dx;          // the card's bottom edge stays under the finger
-    K.v = X.v = Y.v = 0;
-    mode = 'drag';
+
+  // pointer: screen-space handlers, shared by the user and the idle demo
+  var drag = { kind: null, a: null };
+  function hitApp(x, y) {
+    var best = null, bz = -1;
+    APPS.forEach(function (a) {
+      if (a.state !== 'open') return;
+      var s = a.s, z = +a.el.style.zIndex || 0;
+      if (x >= s.x.p && x <= s.x.p + s.w.p && y >= s.y.p && y <= s.y.p + s.h.p && z > bz) { best = a; bz = z; }
+    });
+    return best;
   }
-  // Pause detection. Apple reads a spike in the finger's deceleration, not a timer or a low-speed wait [doc WWDC18-803 10:41-11:17].
-  // Thresholds from a community recreation (nathangitter/fluid-interfaces Acceleration.swift): 7 velocity samples, the newest
-  // under 100 pt/s, offset over 50 pt, more than 90 % of the speed lost over the window [source: open-source, not Apple's numbers].
-  // Velocity is a least-squares slope over the last 60 ms of pointer samples (event time), so event jitter does not fake a stop;
-  // a finger that stops dead sends no events, so a stale trail (> 50 ms) reads as zero speed.
-  function vy() {
-    var n = trail.length; if (n < 2) return 0;
-    var a = trail[n - 1]; if (now - a.t > 0.05) return 0;
-    var S = []; for (var i = n - 1; i >= 0 && a.t - trail[i].t <= 0.06; i--) S.push(trail[i]);
-    if (S.length < 2) return 0;
-    var mt = 0, my = 0; S.forEach(function (q) { mt += q.t; my += q.y; }); mt /= S.length; my /= S.length;
-    var stt = 0, sy = 0; S.forEach(function (q) { var d = q.t - mt; stt += d * d; sy += d * (q.y - my); });
-    return stt > 1e-7 ? sy / stt : 0;
+  var homeSwipes = [];
+  function down(x, y, tgt) {
+    if (tgt && tgt.closest && tgt.closest('.hb')) { drag = { kind: 'home', y0: y, a: null }; return; }
+    var a = hitApp(x, y);
+    if (!a) { drag = { kind: null, a: null }; return; }
+    front(a);
+    var s = a.s, rx = s.x.p + s.w.p - x, ry = s.y.p + s.h.p - y;
+    if (rx < GRIP && ry < GRIP) {   // bottom-right grab handle (any corner resizes on device; this one is visible)
+      if (a.mode !== 'win') { a.win = { x: s.x.p, y: s.y.p, w: s.w.p, h: s.h.p }; setMode(a, 'win'); }
+      drag = { kind: 'size', a: a, ox: rx, oy: ry };
+    } else if (y - s.y.p < BAR) {
+      drag = { kind: 'move', a: a, gx: (x - s.x.p) / s.w.p, gy: y - s.y.p, smp: [] };
+    } else drag = { kind: null, a: null };
   }
-  function pauseCheck() {
-    if (!g || g.kind !== 'swipe' || !g.moved || g.paused) return;
-    var v = vy() / PT;                            // pt/s
-    g.vh.push(v); if (g.vh.length > 7) g.vh.shift(); else return;
-    var off = -(g.dy || 0) / PT;
-    if (Math.abs(v) > 100 || Math.abs(g.vh[5]) > 100 || off < 50) return;   // low speed held for two samples
-    var v0 = Math.max(Math.abs(g.vh[0]), Math.abs(g.vh[1]));
-    if (v0 > 1 && (v0 - Math.abs(v)) / v0 > 0.9) {
-      g.paused = true; R.T = 1; R.p = CALM; say('pause detected: cards appear while your finger is still down');
-    }
-  }
-  function goApp(p) { mode = 'app'; X.T = 0; Y.T = 0; K.T = 1; R.T = 0; H.T = 0; setAll(p || CALM); say('in ' + APPS[order[0]].n); }
-  function goHome(p) {
-    mode = 'home'; var ip = iconPos(APPS[order[0]].slot);
-    X.T = ip.x - 56; Y.T = ip.y - 120; K.T = 17.5 / 112; R.T = 0; H.T = 1; setAll(p || CALM); say('home: the card flies into its icon');
-  }
-  function goSwitcher(p) { mode = 'switcher'; X.T = 0; Y.T = SWY; K.T = SWK; R.T = 1; H.T = 0; setAll(p || CALM); say('app switcher: tap a card, or tap empty space for home'); }
-  var exitId = null;
-  function switchTo(dir, v) {     // slide right: the most recent app comes in from the left, this one leaves to the right
-    if (dir < 0) { goApp(FLICK); X.v = v || 0; say('no newer app: springs back'); return; }
-    var old = order[0], id = order.splice(1, 1)[0]; order.unshift(id); exitId = old;
-    X.x = X.x - (SW * K.x + GAP);   // continuous: the new card starts where the strip had it
-    mode = 'app'; X.T = 0; Y.T = 0; K.T = 1; R.T = 0; H.T = 0; setAll(FLICK);
-    X.v = v || 0;
-    say('switched to ' + APPS[order[0]].n);
-  }
-  function up(p, cancel) {
-    if (!g) return;
-    var gg = g; g = null;
-    if (gg.kind === 'swipe') {
-      if (!gg.moved || cancel) { goApp(); return; }
-      var v = vel(), vxPt = v.x / PT, vyPt = v.y / PT, dx = gg.dx || 0, upd = -(gg.dy || 0);
-      var mom = Math.hypot(vxPt, vyPt) > FLICK_PT, updPt = upd / PT;
-      K.v = v.y / (SH * 0.9); X.v = v.x; Y.v = v.y - 120 * K.v;
-      if (Math.abs(dx) > upd && (Math.abs(vxPt) > 300 || Math.abs(dx) > 30)) switchTo(dx > 0 ? 1 : -1, v.x);
-      else if (-vyPt > FLICK_PT) goHome(FLICK);                  // flick up: home
-      else if (gg.paused) goSwitcher(mom ? FLICK : CALM);         // paused: stay in the switcher
-      else if (updPt > HOME_PT) goHome(mom ? FLICK : CALM);       // dragged high and let go slowly: home [estimated]
-      else if (updPt > SWITCH_PT) goSwitcher(CALM);               // slow release near the middle: switcher ("swipe to the middle and hold") [doc HT202070, threshold estimated]
-      else goApp(mom ? FLICK : CALM);
-      return;
-    }
-    if (cancel) return;
-    if (gg.kind === 'tapcard') {
-      if (gg.k === -2) return;
-      if (gg.k < 0) { goHome(); return; }
-      if (gg.k > 0) {                         // bring that card to the front, from where it sits in the strip
-        var c = cardGeom(gg.k);
-        var id = order.splice(gg.k, 1)[0]; order.unshift(id);
-        X.x = c.x; Y.x = c.y; K.x = c.s; R.x = 0;
+  function move(x, y, t) {
+    var a = drag.a, s = a && a.s;
+    if (drag.kind === 'size') {
+      var w = Math.max(MINW, Math.min(W - s.x.p, x + drag.ox - s.x.p)), h = Math.max(MINH, Math.min(H - s.y.p, y + drag.oy - s.y.p));
+      s.w.p = s.w.t = w; s.h.p = s.h.t = h; s.w.v = s.h.v = 0; a.win = { x: s.x.p, y: s.y.p, w: w, h: h }; draw(a);
+    } else if (drag.kind === 'move') {
+      if (a.mode !== 'win') {   // pulling a tile or a full-screen app away restores its window size under the finger
+        var f = a.win || a.home; s.w.p = s.w.t = f.w; s.h.p = s.h.t = f.h; s.w.v = s.h.v = 0; setMode(a, 'win');
+        drag.gy = Math.min(drag.gy, BAR - 8);
       }
-      goApp(); return;
-    }
-    if (gg.kind === 'icon') {                 // open from the icon
-      var id2 = gg.a, ip = iconPos(APPS[id2].slot);
-      order.splice(order.indexOf(id2), 1); order.unshift(id2);
-      X.x = ip.x - 56; Y.x = ip.y - 120; K.x = 17.5 / 112; X.v = Y.v = K.v = 0;
-      goApp();
+      s.x.p = s.x.t = x - drag.gx * s.w.p; s.y.p = s.y.t = Math.max(0, Math.min(H - 20, y - drag.gy)); s.x.v = s.y.v = 0;
+      drag.smp.push({ t: t, x: x }); while (drag.smp.length > 2 && t - drag.smp[0].t > 90) drag.smp.shift();
+      showPv(x <= ZONE ? 'L' : x >= W - ZONE ? 'R' : null);
+      draw(a);
     }
   }
+  function showPv(side) {
+    if (!side) { pv.style.opacity = 0; return; }
+    var f = frameFor(null, 'tile' + side);
+    pv.style.left = (f.x + 3) + 'px'; pv.style.top = '3px'; pv.style.width = (f.w - 6) + 'px'; pv.style.height = (f.h - 6) + 'px'; pv.style.opacity = 1;
+  }
+  function up(x, y, t) {
+    var a = drag.a, k = drag.kind;
+    if (k === 'home') {
+      if (drag.y0 - y > 14) homeSwipe(t);
+    } else if (k === 'move') {
+      var A = drag.smp[0], Z = drag.smp[drag.smp.length - 1], v = (A && Z && Z.t - A.t > 10 && t - Z.t < 70) ? (Z.x - A.x) / ((Z.t - A.t) / 1000) : 0;
+      var px = x + v * PROJ, side = px <= ZONE ? 'L' : px >= W - ZONE ? 'R' : null;   // a flick projects the release speed
+      pv.style.opacity = 0;
+      a.s.x.v = v * (side ? 1 : .4);   // release velocity carried into the spring
+      if (side) { a.win = a.win || { x: a.s.x.p, y: a.s.y.p, w: a.s.w.p, h: a.s.h.p }; setMode(a, 'tile' + side); target(a, frameFor(a, a.mode)); }
+      else { a.s.x.t = Math.max(-a.s.w.p + 40, Math.min(W - 40, a.s.x.t)); a.win = { x: a.s.x.t, y: a.s.y.t, w: a.s.w.p, h: a.s.h.p }; }
+    }
+    drag = { kind: null, a: null }; kick();
+  }
+  function homeSwipe(t) {
+    homeSwipes = homeSwipes.filter(function (q) { return t - q < DBL; }); homeSwipes.push(t);
+    var open = APPS.filter(function (a) { return a.state === 'open'; });
+    if (homeSwipes.length >= 2) { open.forEach(function (a) { hide(a, 'min'); }); homeSwipes = []; }
+    else open.forEach(function (a) { a.s.y.v -= 60; });
+    kick();
+  }
+  function act(a, what) {
+    if (!a) return;
+    if (what === 'close') hide(a, 'closed');
+    else if (what === 'min') hide(a, 'min');
+    else { if (a.mode === 'win') a.win = { x: a.s.x.p, y: a.s.y.p, w: a.s.w.p, h: a.s.h.p }; setMode(a, 'full'); target(a, frameFor(a, 'full')); }
+    kick();
+  }
 
-  var pid = null;
-  ctx.on(st, 'pointerdown', function (e) {
-    if (e.button > 0) return; now = performance.now() / 1000; userTouch();
-    if (!down(P(e))) return;
-    pid = e.pointerId; try { st.setPointerCapture(pid); } catch (_) {}
+  // user input. The top bar, the corner grip and the home bar have touch-action none, so a flick there
+  // drives the window at once; anywhere else a touch swipe scrolls the page as usual.
+  var user = false, pid = null;
+  function S(e) { var r = scr.getBoundingClientRect(); return [(e.clientX - r.left) / SC, (e.clientY - r.top) / SC]; }
+  function takeOver() {
+    if (user) return;
+    user = true; stopAuto(); fg.style.opacity = 0; pv.style.opacity = 0;
+    if (drag.kind) { var a = drag.a; drag = { kind: null, a: null }; if (a) target(a, frameFor(a, a.mode)); }
+  }
+  scr.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var ic = e.target.closest('.ipf-dock b');
+    if (ic) { takeOver(); open(APPS.filter(function (a) { return a.icon === ic; })[0]); kick(); return; }
+    var tc = e.target.closest('.tc i');
+    if (tc) { takeOver(); act(APPS.filter(function (q) { return q.el.contains(tc); })[0], tc.getAttribute('data-a')); return; }
+    var grab = e.target.closest('.ipf-tb,.gh,.hb');
+    if (e.pointerType === 'touch' && !grab) return;   // let the page scroll
+    takeOver();
+    var p = S(e); down(p[0], p[1], e.target);
+    if (drag.kind) { pid = e.pointerId; try { scr.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); kick(); }
   });
-  ctx.on(st, 'pointermove', function (e) { if (e.pointerId !== pid) return; now = performance.now() / 1000; move(P(e)); });
-  ctx.on(st, 'pointerup', function (e) { if (e.pointerId !== pid) return; pid = null; now = performance.now() / 1000; up(P(e)); });
-  ctx.on(st, 'pointercancel', function (e) { if (e.pointerId !== pid) return; pid = null; up(null, true); });
-  ctx.on(root, 'keydown', function (e) {
-    var k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (k === 's') { userTouch(); goSwitcher(); }
-    else if (k === 'h') { userTouch(); goHome(); }
-    else if (k === 'arrowleft') { e.preventDefault(); userTouch(); switchTo(1, 0); }
-    else if (k === 'enter' && mode !== 'app') { userTouch(); goApp(); }
+  scr.addEventListener('pointermove', function (e) { if (pid !== e.pointerId) return; var p = S(e); move(p[0], p[1], performance.now()); });
+  scr.addEventListener('pointerup', function (e) { if (pid !== e.pointerId) return; pid = null; var p = S(e); up(p[0], p[1], performance.now()); });
+  scr.addEventListener('pointercancel', function (e) {
+    if (pid !== e.pointerId) return; pid = null;
+    if (drag.kind) { pv.style.opacity = 0; var a = drag.a; drag = { kind: null, a: null }; if (a) target(a, frameFor(a, a.mode)); kick(); }
   });
 
-  // card layout: card 0 is the gesture card; the others sit to its left in a strip
-  function cardGeom(k) {
-    var s = K.x, x = X.x, y = Y.x;
-    if (k === 0) return { x: x, y: y, s: s };
-    // neighbours slide into the strip as the switcher reveals [estimated: footage is a held pose only, reveal timing unmeasured]
-    var off = k * (SW * s + GAP) + (1 - R.x) * SW * 0.5 * (1 - cl(Math.abs(X.x) / 30));
-    return { x: x - off, y: y, s: s };
+  // idle demo: Notes window flicks to one edge and tiles, then springs back to the start; alternates sides.
+  var timers = [], side = 0;
+  function later(ms, f) { timers.push(setTimeout(function () { if (!user && vis) f(); }, ms)); }
+  function stopAuto() { timers.forEach(clearTimeout); timers = []; }
+  function finger(x, y, on) { fg.style.left = x + 'px'; fg.style.top = y + 'px'; fg.style.opacity = on ? 1 : 0; }
+  function path(pts, ms, ease) {   // pts: [[x,y],...] linear segments; drives down/move/up
+    var t0 = performance.now(); down(pts[0][0], pts[0][1], null); finger(pts[0][0], pts[0][1], true); kick();
+    (function step() {
+      if (user || !vis) return;
+      var k = Math.min(1, (performance.now() - t0) / ms), e = ease(k), n = pts.length - 1, seg = Math.min(n - 1, Math.floor(e * n)), u = e * n - seg;
+      var x = pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * u, y = pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * u;
+      finger(x, y, true); move(x, y, performance.now());
+      if (k < 1) requestAnimationFrame(step); else { up(x, y, performance.now()); setTimeout(function () { finger(x, y, false); }, 150); }
+    })();
   }
-
-  // ---- auto demo ----
-  function s2(x, y) { return [SX + x, SY + y]; }
-  var KF = [
-    [0, 150, 240, 0], [0.6].concat(s2(56, 232), [0]), [0.7].concat(s2(56, 232), [1]),
-    [1.05].concat(s2(56, 180), [1]), [1.25].concat(s2(56, 152), [1]), [1.33].concat(s2(56, 148), [1]),     // up, then stop dead
-    [2.1].concat(s2(56, 148), [1]), [2.11].concat(s2(56, 148), [0]),                                          // pause: switcher, let go
-    [3.0].concat(s2(8, 91), [0]), [3.1].concat(s2(8, 91), [1]), [3.2].concat(s2(8, 91), [0]),         // tap the previous card
-    [4.4].concat(s2(20, 232), [0]), [4.5].concat(s2(20, 232), [1]), [4.75].concat(s2(60, 230), [1]), [4.85].concat(s2(84, 230), [1]), [4.86].concat(s2(86, 230), [0]),  // slide along the bottom
-    [6.0].concat(s2(56, 232), [0]), [6.1].concat(s2(56, 232), [1]), [6.3].concat(s2(56, 190), [1]), [6.38].concat(s2(56, 150), [1]), [6.39].concat(s2(56, 146), [0]),  // flick up: home
-    [7.6].concat(s2(iconPos(0).x, iconPos(0).y), [0]), [7.7].concat(s2(iconPos(0).x, iconPos(0).y), [1]), [7.8].concat(s2(iconPos(0).x, iconPos(0).y), [0]),       // open Notes
-    [8.8, 150, 240, 0]
-  ];
-  var A = { on: false, t: 0, dn: false }, idleAt = 0;
-  function userTouch() { if (A.on) { if (A.dn) up(null, true); A.on = false; A.dn = false; gf.style.opacity = 0; } idleAt = now + 7; }
-  function kfAt(t) {
-    for (var i = 0; i < KF.length - 1; i++) {
-      var a = KF[i], b = KF[i + 1];
-      if (t <= b[0]) {
-        var u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0])));
-        if (!a[3]) u = u * u * (3 - 2 * u);
-        return { x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, d: !!a[3] && (u < 1 || !!b[3]) };
-      }
-    }
-    var z = KF[KF.length - 1]; return { x: z[1], y: z[2], d: false };
+  var accel = function (k) { return k * k * k; };
+  function startState(jump) {
+    APPS.forEach(function (a, n) {
+      a.win = null;
+      if (n === 0) {
+        a.state = 'open'; a.op = a.opT = 1; a.el.style.display = ''; a.icon.classList.add('run');
+        setMode(a, 'win'); target(a, a.home, jump);
+      } else { a.state = 'closed'; a.op = a.opT = 0; a.el.style.display = 'none'; a.icon.classList.remove('run'); setMode(a, 'win'); }
+    });
+    kick();
   }
-  function runAuto(dt) {
-    if (A.t === 0 && (mode !== 'app' || order[0] !== 0)) { order = [0, 1, 2]; goApp(); }
-    A.t += dt;
-    var k = kfAt(A.t), p = { x: k.x, y: k.y };
-    gf.style.opacity = 1; gf.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; gf.classList.toggle('dn', k.d);
-    if (k.d && !A.dn) { if (!down(p)) k.d = false; } else if (k.d) move(p); else if (A.dn) up(p);
-    A.dn = k.d;
-    if (A.t > KF[KF.length - 1][0]) { A.on = false; gf.style.opacity = 0; idleAt = now + 1.4; }
+  function cycle() {
+    var a = APPS[0], h = a.home, gy = 10, gx = h.x + h.w / 2, dir = side++ % 2 ? 1 : -1;
+    later(1300, function () {
+      if (RM) { setMode(a, dir < 0 ? 'tileL' : 'tileR'); target(a, frameFor(a, a.mode), true); return; }
+      path([[gx, h.y + gy], [gx + dir * 24, h.y + gy + 2], [dir < 0 ? 6 : W - 6, h.y + gy + 6]], 260, accel);   // quick flick toward the edge
+    });
+    later(3600, function () { startState(); });   // back to the start: one window in the middle
+    later(5000, cycle);
   }
-
-  function step(s, h) {
-    if (RM) { s.x = s.T; s.v = 0; return; }
-    var a = -s.p.k * (s.x - s.T) - s.p.c * s.v; s.v += a * h; s.x += s.v * h;
-    if (Math.abs(s.x - s.T) < 0.001 && Math.abs(s.v) < 0.01) { s.x = s.T; s.v = 0; }
-  }
-  function physics(h) {
-    var dragging = g && g.kind === 'swipe' && g.moved;
-    if (!dragging) { step(X, h); step(Y, h); step(K, h); }
-    step(R, h); step(H, h);
-  }
-  function cl(x) { return Math.max(0, Math.min(1, x)); }
-  function render() {
-    for (var k = 0; k < 3; k++) {
-      var a = APPS[order[k]], c = cardGeom(k), el = a.el;
-      if (order[k] === exitId) {
-        if (Math.abs(X.x) < 0.5 || mode !== 'app') exitId = null;
-        else { c = { x: X.x + (SW * K.x + GAP), y: Y.x, s: K.x }; el.style.zIndex = 9; el.style.transform = 'translate(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')'; el.style.opacity = 1; el.style.visibility = 'visible'; continue; }
-      }
-      el.style.zIndex = 10 - k;
-      el.style.transform = 'translate(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')';
-      var show = k === 0 ? 1 : (Math.max(R.x, cl(Math.abs(X.x) / 30)) > 0.01 ? 1 : 0);
-      if (k > 0 && mode === 'home') show = 0;
-      // shrinking into the icon: content cross-fades to the icon colour
-      var toIcon = k === 0 ? cl((0.42 - c.s) / 0.22) * cl(H.x * 1.5) : 0;
-      el.querySelector('.ic').style.opacity = toIcon.toFixed(3);
-      el.style.opacity = (k === 0 ? (H.T && c.s < 0.2 ? cl((c.s - 17.5 / 112) / 0.04 + 0.0) : 1) : show).toFixed(3);
-      // corner radius ~11 % of the card width in the switcher [measured]: 0.11 * 112 = 12.3 px before scaling
-      el.style.borderRadius = (19 + (12.3 - 19) * cl(R.x) + 10 * toIcon).toFixed(2) + 'px';
-      el.style.boxShadow = c.s < 0.99 ? '0 4px 18px #0006' : 'none';
-      a.lbl.style.opacity = (k === 0 ? R.x : show * R.x).toFixed(3);
-      el.style.visibility = (k > 0 && show < 0.01) ? 'hidden' : 'visible';
-    }
-    if (mode === 'home' && K.x < 17.5 / 112 + 0.004) APPS[order[0]].el.style.opacity = 0;
-    homeEl.style.transform = 'scale(' + (1.06 - 0.06 * cl(Math.max(H.x, 1 - K.x))).toFixed(4) + ')';
-    // behind the switcher the home screen is blurred but not dimmed [by eye: WWDC18-803 frame at 10:57]; blur amount [estimated]
-    homeEl.style.filter = R.x > 0.01 ? 'blur(' + (2.5 * R.x).toFixed(2) + 'px)' : 'none';
-    hi.style.background = mode === 'home' || mode === 'switcher' ? '#fff' : '#000';
-    var v = g && g.kind === 'swipe' ? Math.min(1, Math.abs(vy()) / PT / 1500) : 0;
-    vmb.style.width = (v * 100).toFixed(1) + '%';
-  }
-  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, pc = 0;
-  function frame(ts) {
-    raf = 0; var t = ts / 1000, d = last ? Math.min(0.05, t - last) : 0; last = t; now = t;
-    if (!A.on && !g && !RM && now > idleAt) { A.on = true; A.t = 0; A.dn = false; }
-    if (A.on) runAuto(d);
-    pc += d; while (pc >= 1 / 60) { pc -= 1 / 60; pauseCheck(); }
-    acc += d; while (acc >= DT) { physics(DT); acc -= DT; }
-    render();
-    if (vis) raf = requestAnimationFrame(frame);
-  }
-  function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-  n28Vis(st0, ctx, function (on) { vis = on; if (vis) start(); else stop(); });
-  ctx.offs.push(function () { vis = false; stop(); });
-  idleAt = performance.now() / 1000 + 0.6;
-  goApp(); X.x = 0; Y.x = 0; K.x = 1; render(); start();
+  startState(true);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    vis = es[es.length - 1].isIntersecting; stopAuto();
+    if (!vis) { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (!user) startState(true); }
+    else { kick(); if (!user) cycle(); }
+  }).observe(root); else cycle();
 };
-CODE['pause-to-reveal-app-switcher'] = [
-  '// one two-axis gesture from the home indicator (WWDC18-803); the card follows and shrinks',
-  '// a pause is a spike in deceleration, not a timer (WWDC18-803 10:41). Thresholds: Acceleration.swift',
-  'function paused(samples, offsetPt) {     // the last 7 velocity samples in pt/s, one per frame',
-  '  if (samples.length < 7 || offsetPt < 50) return false;',
-  '  const v = Math.abs(samples[6]);',
-  '  if (v > 100 || Math.abs(samples[5]) > 100) return false;   // slow for two samples',
-  '  const v0 = Math.max(Math.abs(samples[0]), Math.abs(samples[1]));',
-  '  return v0 > 1 && (v0 - v) / v0 > 0.9;                       // lost over 90 % of its speed',
+CODE['ipados-flick-to-tile-window'] = [
+  '// release a window dragged by its top bar: project the finger 150 ms ahead [estimated]',
+  'const PT = 332 / 1194, ZONE = 40 * PT, PROJ = 0.15;   // 11-inch iPad, landscape',
+  'function release(win, x, vx) {               // x = finger position, vx = release speed (px/s)',
+  '  const px = x + vx * PROJ;',
+  '  const side = px <= ZONE ? \'L\' : px >= W - ZONE ? \'R\' : null;',
+  '  win.s.x.v = vx * (side ? 1 : 0.4);         // the release velocity goes into the spring',
+  '  if (side) { win.win = win.win || frameOf(win); win.mode = \'tile\' + side; target(win, halfFrame(side)); }',
+  '  else win.win = frameOf(win);               // stays a window; the layout is remembered',
   '}',
-  '// on a pause the cards appear while the finger is still down: scale 0.58, centre 38 % down',
-  '// release: sideways -> switch app; flick up (> 500 pt/s) -> home; paused -> switcher;',
-  '// slow release past a quarter of the screen -> switcher. Springs 0.4 s, damping 1.0 (0.8 with momentum)'
+  '// while dragging, an outline previews the half: showPv(x <= ZONE ? \'L\' : x >= W - ZONE ? \'R\' : null)',
+  '// springs: response 0.3 s, damping 0.9'
 ].join('\n');
 
 /* ===== Apple native: the rest of System surfaces, then the Mac, iPad and Watch (recipes from the Apple audit) ===== */
@@ -28462,7 +30920,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
     acc += dt; while (acc >= H) { tick(H); acc -= H; }
     place();
-    if (vis && (busy() || autoOn)) raf = requestAnimationFrame(frame); else last = 0;
+    if (vis && (busy() || autoOn) && !raf) raf = requestAnimationFrame(frame); else if (!raf) last = 0;
   }
   function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
   // ---------- actions ----------
@@ -31701,6 +34159,3003 @@ CODE['spiral-gallery'] = [
   'v -= clamp(scrollDelta, -40, 40) * 0.03;',
   'p += v * dt;'
 ].join('\n');
+/* ===== Android native: the Pixel cards (native round 2) =====
+   All seven draw the same Pixel with one shared kit: PIXEL_KIT below makes the markup (status bar, home screen, app icons,
+   Quick Settings tiles, notification rows) and its CSS sits once in effects.css, under [data-pk], with the Google Sans Flex
+   font. Each demo root carries data-pk. The app icons are look-alikes, not Google artwork. */
+/* ---------- Pixel kit (look-alike of Android 16 / Material 3 Expressive; sizes in dp, turned into px by --dp on .pk) ---------- */
+var PIXEL_KIT = (function () {
+  'use strict';
+  // Unique id prefix, so the svg ids of this kit never meet another demo's.
+  const UP = 'pk' + Math.random().toString(36).slice(2, 7);
+  let uid = 0;
+  const DEG = String.fromCharCode(176), DOT = String.fromCharCode(183);
+  const ICONS = {"messages":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#AECBFA\" d=\"M18 12.5h14.5a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6H18z\"/><path fill=\"#1A73E8\" d=\"M15.5 15.5h14.5a6 6 0 0 1 6 6v6.5a6 6 0 0 1-6 6H18.5l-5.6 4.4c-.5.4-1.2 0-1.2-.6V21.5a6 6 0 0 1 3.8-6z\"/></svg>","gmail":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><g transform=\"translate(10.5 14)\"><path fill=\"#4285F4\" d=\"M0 4.2v14.3c0 1.4 1.1 2.5 2.5 2.5h4V9.8z\"/><path fill=\"#34A853\" d=\"M20.5 21h4c1.4 0 2.5-1.1 2.5-2.5V4.2l-6.5 5.6z\"/><path fill=\"#FBBC04\" d=\"M20.5 2v7.8L27 4.2V3.1c0-2.6-3-4.1-5.1-2.5z\"/><path fill=\"#EA4335\" d=\"M6.5 9.8V2l7 5.3 7-5.3v7.8l-7 5.3z\"/><path fill=\"#C5221F\" d=\"M0 3.1v1.1l6.5 5.6V2L5.1.6C3 -1 0 .5 0 3.1z\"/></g></svg>","photos":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#EA4335\" d=\"M24 24V7.2A8.4 8.4 0 0 1 24 24Z\"/><path fill=\"#4285F4\" d=\"M24 24H40.8A8.4 8.4 0 0 1 24 24Z\"/><path fill=\"#34A853\" d=\"M24 24V40.8A8.4 8.4 0 0 1 24 24Z\"/><path fill=\"#FBBC04\" d=\"M24 24H7.2A8.4 8.4 0 0 1 24 24Z\"/></svg>","play":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#00A0FF\" stroke=\"#00A0FF\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M15 10.5L15 37.5L26.5 24Z\"/><path fill=\"#00D26A\" stroke=\"#00D26A\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M15 10.5L30.18 19.41L26.5 24Z\"/><path fill=\"#FF3A44\" stroke=\"#FF3A44\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M15 37.5L26.5 24L30.18 28.59Z\"/><path fill=\"#FFC700\" stroke=\"#FFC700\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M30.18 19.41L38 24L30.18 28.59L26.5 24Z\"/></svg>","maps":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><clipPath id=\"m__ID__\"><path d=\"M24 9c-6.4 0-11.3 5-11.3 11.2 0 7.6 8.2 12.6 11.3 19.3 3.1-6.7 11.3-11.7 11.3-19.3C35.3 14 30.4 9 24 9z\"/></clipPath><g clip-path=\"url(#m__ID__)\"><rect x=\"10\" y=\"8\" width=\"30\" height=\"34\" fill=\"#34A853\"/><path fill=\"#FBBC04\" d=\"M10 8h30v12L10 33z\"/><path fill=\"#4285F4\" d=\"M10 8h30v4L10 26z\"/><path fill=\"#EA4335\" d=\"M24 8h16v9L29 22z\"/><path fill=\"#1A73E8\" d=\"M10 8h14L10 22z\"/></g><circle cx=\"24\" cy=\"20.2\" r=\"4.3\" fill=\"#fff\"/></svg>","youtube":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><rect x=\"10\" y=\"14.2\" width=\"28\" height=\"19.6\" rx=\"5.6\" fill=\"#FF0033\"/><path fill=\"#fff\" d=\"M21.2 19.3v9.4l8.1-4.7z\"/></svg>","calendar":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><rect x=\"12\" y=\"12\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fff\"/><path fill=\"#4285F4\" d=\"M12 15a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3H12z\"/><path fill=\"#FBBC04\" d=\"M12 18h3v15h-3z\"/><path fill=\"#EA4335\" d=\"M33 18h3v12l-3 3z\"/><path fill=\"#34A853\" d=\"M15 33h15l-3 3H15a3 3 0 0 1-3-3z\"/><path fill=\"#1967D2\" d=\"M30 33l6-3v3a3 3 0 0 1-3 3h-6z\" opacity=\".55\"/><text x=\"24\" y=\"31.4\" text-anchor=\"middle\" font-family=\"Google Sans Flex,Google Sans,Roboto,sans-serif\" font-weight=\"600\" font-size=\"11\" fill=\"#1A73E8\">31</text></svg>","clock":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#1A73E8\"/><circle cx=\"24\" cy=\"24\" r=\"13.5\" fill=\"#fff\"/><path d=\"M24 24V15.8M24 24l5.6 3.4\" stroke=\"#1A73E8\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"24\" cy=\"24\" r=\"1.6\" fill=\"#1A73E8\"/></svg>","settings":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#5F6368\" stroke=\"#5F6368\" stroke-width=\"1.6\" stroke-linejoin=\"round\" d=\"M24 11L26.54 11.25L27.98 14.39L29.78 15.35L33.19 14.81L34.81 16.78L33.61 20.02L34.2 21.97L37 24L36.75 26.54L33.61 27.98L32.65 29.78L33.19 33.19L31.22 34.81L27.98 33.61L26.03 34.2L24 37L21.46 36.75L20.02 33.61L18.22 32.65L14.81 33.19L13.19 31.22L14.39 27.98L13.8 26.03L11 24L11.25 21.46L14.39 20.02L15.35 18.22L14.81 14.81L16.78 13.19L20.02 14.39L21.97 13.8Z\"/><circle cx=\"24\" cy=\"24\" r=\"4.6\" fill=\"#F8F9FA\"/></svg>","phone":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#1A73E8\" transform=\"translate(9.8 9.8) scale(1.18)\" d=\"M19.2 15.3c-1.2 0-2.4-.2-3.5-.6-.4-.1-.8 0-1 .3l-1.6 2c-2.8-1.4-5.3-3.9-6.7-6.8l2-1.7c.3-.3.4-.7.2-1-.4-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H3.9C3.4 3 2.7 3.2 2.7 4c0 9.3 7.7 17 17 17 .7 0 1-.6 1-1.2v-3.5c0-.6-.5-1-1-1z\"/></svg>","chrome":"<svg viewBox=\"0 0 48 48\"><path fill=\"#FBBC04\" d=\"M33.44 29.45L22.75 47.97A24 24 0 0 0 45.38 13.1L24 13.1A10.9 10.9 0 0 0 33.44 29.45Z\"/><path fill=\"#34A853\" d=\"M14.56 29.45L3.87 10.93A24 24 0 0 0 22.75 47.97L33.44 29.45A10.9 10.9 0 0 0 14.56 29.45Z\"/><path fill=\"#EA4335\" d=\"M24 13.1L45.38 13.1A24 24 0 0 0 3.87 10.93L14.56 29.45A10.9 10.9 0 0 0 24 13.1Z\"/><circle cx=\"24\" cy=\"24\" r=\"10.9\" fill=\"#fff\"/><circle cx=\"24\" cy=\"24\" r=\"8.6\" fill=\"#1A73E8\"/></svg>","camera":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#F8F9FA\"/><path fill=\"#202B45\" d=\"M19.3 14.5h9.4l1.9 2.6h3.6a3 3 0 0 1 3 3v11.6a3 3 0 0 1-3 3H13.8a3 3 0 0 1-3-3V20.1a3 3 0 0 1 3-3h3.6z\"/><circle cx=\"24\" cy=\"25.6\" r=\"6.4\" fill=\"#F8F9FA\"/><circle cx=\"24\" cy=\"25.6\" r=\"5\" fill=\"#4A8AF4\"/><circle cx=\"22.4\" cy=\"24\" r=\"1.3\" fill=\"#fff\" opacity=\".8\"/></svg>","google-g":"<svg viewBox=\"0 0 48 48\"><path d=\"M16.95 18.09A9.2 9.2 0 0 1 31.25 18.34\" stroke=\"#EA4335\" stroke-width=\"4.2\" fill=\"none\"/><path d=\"M16.75 29.66A9.2 9.2 0 0 1 16.95 18.09\" stroke=\"#FBBC04\" stroke-width=\"4.2\" fill=\"none\"/><path d=\"M31.25 29.66A9.2 9.2 0 0 1 16.95 29.91\" stroke=\"#34A853\" stroke-width=\"4.2\" fill=\"none\"/><path d=\"M33.2 24A9.2 9.2 0 0 1 31.25 29.66\" stroke=\"#4285F4\" stroke-width=\"4.2\" fill=\"none\"/><path d=\"M24.5 24H33.3\" stroke=\"#4285F4\" stroke-width=\"3.99\"/></svg>","music":"<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#FF5A36\"/><path fill=\"#fff\" d=\"M30 12v15.5a4.5 4.5 0 1 1-2.6-4.1V16.5L20 18v11.5a4.5 4.5 0 1 1-2.6-4.1V14.6z\"/></svg>"};
+  // System glyphs, 24 x 24, fill currentColor. Shapes after Material Symbols Rounded [estimated look-alikes].
+  const G = {
+    wifi: '<path d="M12 20.8 1.2 7.6a17 17 0 0 1 21.6 0z"/>',
+    'wifi-o': '<path d="M12 20.8 1.2 7.6a17 17 0 0 1 21.6 0zm0-3.4 7.7-9.3a14 14 0 0 0-15.4 0z" fill-rule="evenodd"/>',
+    mute: '<path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-7.2V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7c-.6.1-1.1.3-1.6.6L18 16.4zM3.4 2.6 2 4l3.3 3.3A7.2 7.2 0 0 0 6 11v5l-2 2v1h13.2l2.8 2.8 1.4-1.4z"/>',
+    signal: '<path d="M2 22 22 2v20z"/>',
+    bt: '<path d="M17.7 7.7 12 2h-1v7.6L6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l4.6-4.6V22h1l5.7-5.7-4.3-4.3zM13 5.8l1.9 1.9L13 9.6zm1.9 10.5L13 18.2v-3.8z"/>',
+    flashlight: '<path d="M7 2h10v4l-2 3.5V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V9.5L7 6zm5 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
+    wallet: '<path d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm-1 4v2h16V9zm0 4v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3z" fill-rule="evenodd"/>',
+    modes: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM7 11h10v2H7z" fill-rule="evenodd"/>',
+    alarm: '<path d="m7.6 2.4 1.3 1.5L3.4 8.5 2.1 7zm8.8 0L21.9 7l-1.3 1.5-5.5-4.6zM12 4.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zm-1 4V14l4.3 2.6 1-1.6-3.3-2V8.5z"/>',
+    airplane: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    home: '<path d="M12 3 3.5 9.4c-.3.2-.5.6-.5 1V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.6c0-.4-.2-.8-.5-1z"/>',
+    sun: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1z"/>',
+    pencil: '<path d="M3 17.2V21h3.8L17.8 10 14 6.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8z"/>',
+    history: '<path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 4.9l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/>',
+    'bell-gear': '<path d="M10 21h4a2 2 0 0 1-4 0zM12 2a1.5 1.5 0 0 1 1.5 1.5v.7A6.3 6.3 0 0 1 18 10v1.2a5 5 0 0 0-6.7 6.8H4v-1l2-2v-5c0-3.1 1.6-5.5 4.5-6.2v-.7A1.5 1.5 0 0 1 12 2zm4.5 11a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
+    'chev-down': '<path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>',
+    'chev-up': '<path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/>',
+    close: '<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/>',
+    back: '<path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/>',
+    more: '<path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>',
+    search: '<path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>',
+    send: '<path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/>',
+    play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.8l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/>',
+    pause: '<path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/>',
+    next: '<path d="M6 18 14.5 12 6 6zM16 6h2v12h-2z"/>',
+    cast: '<path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>',
+    devices: '<path d="M6 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v14h8V5z" fill-rule="evenodd"/>',
+    plus: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v4H7v2h4v4h2v-4h4v-2h-4V7z" fill-rule="evenodd"/>',
+    lock: '<path d="M7 9V7a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z" fill-rule="evenodd"/>',
+    camera: '<path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>',
+    screenshot: '<path d="M4 4h5v2H6v3H4zm11 0h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/>',
+    select: '<path d="M9 3h2v2H9zm4 0h2v2h-2zM5 3h2v2H5zm12 0a2 2 0 0 1 2 2h-2zM3 5a2 2 0 0 1 2-2v2zm0 4h2v2H3zm0 4h2v2H3zm8 0 9 3-4 1.5 3 3-1.5 1.5-3-3L14 22z"/>',
+    'sun-cloud': '<circle cx="9" cy="9" r="4.2" fill="#FFC53D"/><path fill="#fff" d="M18.3 12.2a4.6 4.6 0 0 0-8.7 1.3A3.6 3.6 0 0 0 10 20.7h8a4.3 4.3 0 0 0 .3-8.5z"/>'
+  };
+  // Coloured search-bar glyphs [measured t=8 s: four-colour mic and Lens].
+  const MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#4285F4"/><path d="M6 11a6 6 0 0 0 12 0" stroke="#EA4335" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 17v4.5" stroke="#FBBC04" stroke-width="2.2"/><path d="M12 19.5v2" stroke="#34A853" stroke-width="2.2"/></svg>';
+  const LENS = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 9V7a3.5 3.5 0 0 1 3.5-3.5h2" stroke="#EA4335"/><path d="M15 3.5h2A3.5 3.5 0 0 1 20.5 7v2" stroke="#FBBC04"/><path d="M3.5 15v2A3.5 3.5 0 0 0 7 20.5h2" stroke="#4285F4"/><circle cx="12" cy="12" r="3.6" stroke="#4285F4"/><circle cx="18.2" cy="18.2" r="1.9" fill="#34A853" stroke="none"/></svg>';
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const d = n => 'calc(' + n + '*var(--dp))';
+
+  /** SVG markup of an app icon, ids made unique. */
+  function svg(name) {
+    const s = ICONS[name];
+    if (!s) return '';
+    uid += 1;
+    return s.replace(/__ID__/g, UP + uid);
+  }
+  /** App icon element. size in dp (default 58, the launcher size). */
+  function icon(name, size) {
+    return '<i class="pk-ic"' + (size ? ' style="--s:' + size + '"' : '') + ' aria-hidden="true">' + svg(name) + '</i>';
+  }
+  /** System glyph as <svg>, fill currentColor. */
+  function glyph(name, cls) {
+    return '<svg viewBox="0 0 24 24" fill="currentColor"' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true">' + (G[name] || '') + '</svg>';
+  }
+  /** Status bar. o: {time, date, battery, left (text, e.g. "No SIM"), ink (dark icons on light content), icons:['mute','wifi']} */
+  function statusBar(o) {
+    o = o || {};
+    const ic = (o.icons || ['mute', 'wifi']).map(n => glyph(n)).join('');
+    const l = esc(o.time == null ? '3:27' : o.time) + (o.date ? '<span>' + esc(o.date) + '</span>' : '') + (o.left ? '<span style="font-weight:400">' + esc(o.left) + '</span>' : '');
+    return '<div class="pk-sb' + (o.ink ? ' pk-ink' : '') + '" aria-hidden="true"><div class="pk-sb-l">' + l + '</div>' +
+      '<div class="pk-sb-r">' + ic + '<i class="pk-bat"><b>' + (o.battery == null ? 27 : o.battery) + '</b></i></div></div>';
+  }
+  const hole = () => '<i class="pk-hole" aria-hidden="true"></i>';
+  const handle = ink => '<i class="pk-handle' + (ink ? ' pk-ink' : '') + '" aria-hidden="true"></i>';
+  const wallpaper = blur => '<div class="pk-wp' + (blur ? ' pk-blur' : '') + '" aria-hidden="true"></div>';
+  function glance(o) {
+    o = o || {};
+    return '<div class="pk-glance"><b>' + esc(o.date || 'Wed, May 21') + '</b><i>' + glyph('sun-cloud') + esc(o.temp || '20' + DEG + 'C') + '</i></div>';
+  }
+  // Weather widget "cookie" shape: a soft 9-lobe blob [measured: navy, about 176dp, t=8 s].
+  function blob(o) {
+    o = o || {};
+    let p = '';
+    for (let i = 0; i <= 72; i++) {
+      const a = i / 72 * Math.PI * 2, r = 84 + 3 * Math.cos(6 * a + .5);
+      p += (i ? 'L' : 'M') + (88 + r * Math.cos(a)).toFixed(1) + ' ' + (88 + r * Math.sin(a)).toFixed(1);
+    }
+    return '<div class="pk-blob" aria-hidden="true"><svg viewBox="0 0 176 176"><path fill="#0E1D5A" d="' + p + 'Z"/>' +
+      '<g transform="translate(14 92) scale(2.6)">' + G['sun-cloud'] + '</g></svg><b class="pk-t-disp">' + esc(o.temp || '20' + DEG) + '</b></div>';
+  }
+  function searchBar() {
+    const c = s => s.replace('<svg ', '<svg class="pk-g2" ');
+    return '<div class="pk-search" aria-hidden="true">' + icon('google-g', 28) + '<em></em>' + c(MIC) + c(LENS) + '</div>';
+  }
+  /** One launcher app at centre (x, y) in dp. */
+  function app(name, label, x, y) {
+    return '<div class="pk-app" style="left:' + d(x) + ';top:' + d(y) + '">' + icon(name) + (label ? '<span>' + esc(label) + '</span>' : '') + '</div>';
+  }
+  const COLS = [62, 158, 254, 350];
+  const LABEL = { phone: 'Phone', messages: 'Messages', chrome: 'Chrome', camera: 'Camera', gmail: 'Gmail', photos: 'Photos', play: 'Play Store',
+    maps: 'Maps', youtube: 'YouTube', calendar: 'Calendar', clock: 'Clock', settings: 'Settings', files: 'Files', notes: 'Notes', music: 'Music',
+    chat: 'Chat', fitness: 'Fitness', bank: 'Bank' };
+  /** Launcher home screen content (no wallpaper, no status bar).
+      o: {rows: [[names x4], ...] top to bottom (default 2 rows), dock: [4 names], glance: true, blob: true, search: true} */
+  function home(o) {
+    o = o || {};
+    const rows = o.rows || [['gmail', 'photos', 'play', 'maps'], ['youtube', 'calendar', 'clock', 'settings']];
+    const dock = o.dock || ['phone', 'messages', 'chrome', 'camera'];
+    let h = '<div class="pk-home">';
+    if (o.glance !== false) h += glance(o);
+    if (o.blob !== false) h += blob(o);
+    rows.forEach((r, i) => {
+      const y = 624 - (rows.length - 1 - i) * 105;
+      r.forEach((n, j) => { if (n) h += app(n, LABEL[n] || n, COLS[j], y); });
+    });
+    dock.forEach((n, j) => { h += app(n, '', COLS[j], 756); });
+    if (o.search !== false) h += searchBar();
+    return h + '</div>';
+  }
+  /** Full home screen in a .pk-scr: wallpaper, home, status bar, punch hole, handle. */
+  function homeScreen(o) {
+    o = o || {};
+    return '<div class="pk-scr">' + wallpaper() + home(o) + statusBar(o.sb) + hole() + handle() + '</div>';
+  }
+  /** Phone frame around a screen string (from homeScreen or your own .pk-scr). */
+  const phone = scr => '<div class="pk-phone">' + scr + '</div>';
+  /** Quick Settings tile. o: {icon, label, sub, on, chip} */
+  function tile(o) {
+    const ic = glyph(o.icon);
+    return '<div class="pk-tile' + (o.on ? ' on' : '') + '">' + (o.chip ? '<span class="pk-chip">' + ic + '</span>' : ic) +
+      '<span class="pk-tl"><b>' + esc(o.label) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</span></div>';
+  }
+  /** Notification row. o: {app (icon name), name, time, title, body, solo, expand} */
+  function notif(o) {
+    return '<div class="pk-n' + (o.solo ? ' pk-solo' : '') + '">' + icon(o.app, 38) + '<div class="pk-nt"><div class="pk-nh">' + esc(o.name || LABEL[o.app] || '') +
+      (o.time ? ' ' + DOT + ' ' + esc(o.time) : '') + '</div><b>' + esc(o.title || '') + '</b>' + (o.body ? '<p>' + esc(o.body) + '</p>' : '') + '</div>' +
+      (o.expand === false ? '' : '<span class="pk-exp">' + glyph('chev-down') + '</span>') + '</div>';
+  }
+  /** Shade footer: history, Clear all, notification settings [measured row3]. */
+  const shadeFooter = () => '<div class="pk-nf"><i>' + glyph('history') + '</i><b>Clear all</b><i>' + glyph('bell-gear') + '</i></div>';
+  return { icon, svg, glyph, statusBar, hole, handle, wallpaper, glance, blob, searchBar, app, home, homeScreen, phone, tile, notif, shadeFooter,
+    COLS, LABEL, names: () => Object.keys(ICONS), glyphs: () => Object.keys(G), d };
+})();
+
+/* ---------- Keyguard unlock reveal (native round 2) ---------- */
+demos['keyguard-unlock-reveal'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="keyguard-unlock-reveal" role="application" aria-label="Android lock screen on a Pixel. Swipe up on the phone to unlock: the home screen behind grows from 95 percent into place. Pull the notification down to expand it. Press Enter to unlock with the keyboard." tabindex="0"><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr kgr-sc"></div></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var DEG = String.fromCharCode(176);
+  // ---------- the Pixel screen, built from the inlined Pixel kit (dp = css px inside .pk) ----------
+  var scr = root.querySelector('.kgr-sc');
+  scr.innerHTML = PK.wallpaper() +
+    '<div class="sf">' + PK.home({ glance: true, blob: true }) + '</div>' +
+    '<div class="sbh">' + PK.statusBar({ time: '3:27' }) + '</div>' +
+    '<div class="sbl">' + PK.statusBar({ time: '', left: 'No SIM', icons: ['wifi'] }) + '</div>' +
+    '<div class="lk">' +
+      '<div class="kgr-ck">3:27</div>' +
+      '<div class="dw"><span>Wed, May 21</span><span>' + PK.glyph('sun-cloud') + '20' + DEG + 'C</span></div>' +
+      '<div class="pk-n pk-solo nt">' + PK.icon('messages', 38) +
+        '<div class="pk-nt"><div class="pk-nh">Messages ' + String.fromCharCode(183) + ' now</div><b>Maya</b><p class="n1">Dinner at 7?</p>' +
+        '<div class="nx"><p>I booked a table by the river.</p><p>Can you bring the charger too?</p><div class="ac"><u>Reply</u><u>Mark as read</u></div></div></div>' +
+        '<span class="pk-exp">' + PK.glyph('chev-down') + '</span></div>' +
+      '<div class="lic">' + PK.glyph('lock') + '</div>' +
+      '<div class="sh" style="left:16px">' + PK.glyph('wallet') + '</div><div class="sh" style="right:16px">' + PK.glyph('camera') + '</div>' +
+    '</div>' + PK.hole() + PK.handle() + '<div class="fg" aria-hidden="true"></div>';
+
+  var st = root.querySelector('.st'), SC = 1;
+  var PW = 426, PH = 929, ZOOM = 1;   // phone frame in dp; the whole phone fits the tile
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 600;
+    SC = Math.min((h - 14) / PH, (w - 24) / PW) * ZOOM;
+    st.style.transform = 'translate(' + ((w - PW * SC) / 2).toFixed(2) + 'px,7px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  var $ = function (s) { return root.querySelector(s); };
+  var sc = scr, sf = $('.sf'), sbh = $('.sbh'), lk = $('.lk'), fg = $('.fg'), nt = $('.nt'), chev = $('.nt .pk-exp'), nx = $('.nx'), sbl = $('.sbl');
+
+  var SH = 915;   // screen height in dp
+  // All constants [source: AOSP SystemUI KeyguardUnlockAnimationController.kt, main, read 2026-12-07]
+  var START_SCALE = 0.95, START_TY = 0.05;
+  var SHOW = 0.15, EXIT = 0.3;
+  var SWIPE_FADE = 175;                 // SURFACE_BEHIND_SWIPE_FADE_DURATION_MS, LINEAR
+  var UNLOCK = 300, SURF_DELAY = 67;    // fasterUnlockTransition values
+  var RELOCK_AFTER = 2000;              // the demo locks itself again about 2 s after the home screen settles (not part of the spec)
+  function cubic(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 28; i++) { t = (lo + hi) / 2; var u = 1 - t, xx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t; if (xx < x) lo = t; else hi = t; }
+      var v = 1 - t; return 3 * v * v * t * y1 + 3 * v * t * t * y2 + t * t * t;
+    };
+  }
+  var TOUCH_RESPONSE = cubic(0.3, 0, 0.1, 1);   // Interpolators.TOUCH_RESPONSE [source: frameworks/libs/systemui animationlib Interpolators.java]
+  var ALPHA_OUT = cubic(0, 0, 0.8, 1);          // Interpolators.ALPHA_OUT [same source]
+  var FOSI = cubic(0.4, 0, 0.2, 1);
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  // notification on the lock screen: pull down to expand.
+  // Pull factor 0.5 for an expandable row, 0.15 past its full height [source: AOSP NotificationStackScrollLayout RUBBERBAND_FACTOR_EXPANDABLE / _STATIC]
+  // Settle: Material 3 Expressive default spatial spring, stiffness 700, damping ratio 0.9 [token], fixed 240 Hz step, release velocity kept
+  // Heights are measured from the rendered row: collapsed = header, title and first line; expanded = the whole conversation and actions.
+  var N_MIN = 90, N_MAX = 200, N_K = 700, N_Z = 0.9, N_C = 2 * N_Z * Math.sqrt(N_K);
+  (function measure() {
+    var pad = 14, t = nt.querySelector('.pk-nt'), n1 = nt.querySelector('.n1');   // 14 dp bottom padding of a kit notification row
+    var a = n1.offsetTop + n1.offsetHeight + pad, b = t.offsetTop + t.scrollHeight + pad;
+    if (a > 40 && b > a) { N_MIN = a; N_MAX = b; }
+  })();
+  var N = { h: N_MIN, v: 0, t: N_MIN, acc: 0, live: false };
+
+  // m: locked | swipe | snap | fling | exit | canned | open | relock
+  var S = { m: 'locked', d: 0, amount: 0, alpha: 0, shown: false, aT: null, lockA: 1, lockY: 0 };
+
+  function setAmount(a, snapping) {
+    // setSurfaceBehindAppearAmount
+    S.amount = a;
+    S.scale = START_SCALE + (1 - START_SCALE) * clamp(a, 0, 1);
+    S.ty = SH * START_TY * (1 - a);
+    S.drawA = snapping ? clamp(a, 0, 1) : S.alpha;                  // snapping back: alpha follows the amount
+  }
+  function fadeSurface(to, now) { S.aT = { from: S.alpha, to: to, t0: now }; if (RM) { S.alpha = to; S.aT = null; } }
+  function onDismiss(now) {
+    // onKeyguardDismissAmountChanged during a finger swipe
+    var d = S.d;
+    if (!S.shown && d >= SHOW) { S.shown = true; fadeSurface(1, now); }
+    else if (S.shown && d < SHOW) { S.shown = false; fadeSurface(0, now); }
+    if (S.m === 'fling') setAmount(d, false);                       // flinging: surface comes in over the full distance
+    else setAmount((d - SHOW) / (EXIT - SHOW), S.m === 'snap');
+    if (S.m === 'swipe' && d >= EXIT) { setAmount(1, false); S.alpha = 1; S.aT = null; S.m = 'exit'; S.t0 = now; }
+    if (S.m === 'fling' && d >= 1) { S.m = 'exit'; S.t0 = now; }
+  }
+  // lock-screen content follows the collapsing panel: up 1:1 with the finger, faded out by the show threshold, so it never doubles up with the launcher [estimated]
+  function lockFromD(d) { S.lockY = -d * SH; S.lockA = 1 - clamp(d / SHOW, 0, 1); }
+
+  function render() {
+    sf.style.transform = 'scale(' + S.scale.toFixed(4) + ') translateY(' + S.ty.toFixed(2) + 'px)';
+    var a = clamp(S.drawA, 0, 1).toFixed(3);
+    sf.style.opacity = a; sbh.style.opacity = a;
+    lk.style.transform = 'translateY(' + S.lockY.toFixed(2) + 'px)';
+    lk.style.opacity = clamp(S.lockA, 0, 1).toFixed(3);
+    sbl.style.opacity = clamp(Math.min(S.lockA, 1 - S.drawA), 0, 1).toFixed(3);   // the status bar stays put; the keyguard one hands over to the launcher one
+    nt.style.height = N.h.toFixed(2) + 'px';
+    nx.style.opacity = clamp((N.h - N_MIN) / (N_MAX - N_MIN) * 1.6 - 0.1, 0, 1).toFixed(3);   // the extra lines fade in as the row grows [estimated]
+    chev.style.transform = 'rotate(' + (180 * clamp((N.h - N_MIN) / (N_MAX - N_MIN), 0, 1)).toFixed(1) + 'deg)';
+  }
+  function reset() {
+    S.m = 'locked'; S.d = 0; S.shown = false; S.alpha = 0; S.aT = null; S.lockA = 1; S.lockY = 0;
+    setAmount(0, false); S.drawA = 0;
+    N.h = N.t = N_MIN; N.v = 0; N.live = false;
+  }
+
+  function canned(now) {   // keyboard unlock: the 300 ms canned version
+    if (S.m !== 'locked') return;
+    S.m = 'canned'; S.t0 = now; S.shown = true; S.alpha = 0; setAmount(0, false); S.drawA = 0;
+    if (RM) { S.m = 'open'; S.lockA = 0; S.alpha = 1; setAmount(1, false); S.drawA = 1; S.t0 = now; }
+    kick();
+  }
+  function settleN(v) { N.t = (N.h - N_MIN) > (N_MAX - N_MIN) / 2 || v > 500 ? N_MAX : N_MIN; if (v < -500) N.t = N_MIN; N.v = v; N.live = true; if (RM) { N.h = N.t; N.v = 0; N.live = false; } kick(); }
+
+  var raf = 0, vis = true, last = 0, H = 1 / 240;
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    var busy = autoStep(now);
+    if (N.live) {
+      N.acc += dt;
+      while (N.acc >= H) { N.acc -= H; var a = -N_K * (N.h - N.t) - N_C * N.v; N.v += a * H; N.h += N.v * H; }
+      if (Math.abs(N.h - N.t) < 0.2 && Math.abs(N.v) < 3) { N.h = N.t; N.v = 0; N.live = false; }
+      busy = true;
+    }
+    if (S.aT) {   // 175 ms LINEAR alpha tween
+      var u = clamp((now - S.aT.t0) / SWIPE_FADE, 0, 1); S.alpha = S.aT.from + (S.aT.to - S.aT.from) * u;
+      if (u >= 1) S.aT = null; busy = true;
+    }
+    if (S.m === 'swipe') { onDismiss(now); lockFromD(S.d); busy = true; }
+    else if (S.m === 'snap' || S.m === 'fling') {
+      var t = clamp((now - S.t0) / S.dur, 0, 1);
+      S.d = S.d0 + (S.dTo - S.d0) * FOSI(t);
+      onDismiss(now); if (S.m !== 'exit') lockFromD(S.d);
+      if (S.m === 'snap' && t >= 1) { S.m = 'locked'; S.d = 0; S.shown = false; S.alpha = 0; S.aT = null; S.lockA = 1; S.lockY = 0; setAmount(0, false); S.drawA = 0; }
+      busy = true;
+    } else if (S.m === 'exit') {   // keyguard gone: remaining lock content leaves, surface already at full size [estimated 200 ms]
+      var w = clamp((now - S.t0) / 200, 0, 1);
+      if (S.lockStartY === undefined) { S.lockStartY = S.lockY; S.lockStartA = S.lockA; }
+      S.lockY = S.lockStartY - 150 * ALPHA_OUT(w); S.lockA = S.lockStartA * (1 - w);
+      setAmount(1, false); S.drawA = S.alpha;
+      if (w >= 1) { S.m = 'open'; S.t0 = now; S.lockStartY = undefined; }
+      busy = true;
+    } else if (S.m === 'canned') {
+      var e = now - S.t0;
+      S.lockA = 1 - clamp(e / 150, 0, 1);   // keyguard content fades as the keyguard hides [estimated 150 ms]
+      var v = TOUCH_RESPONSE(clamp((e - SURF_DELAY) / UNLOCK, 0, 1));
+      S.alpha = v; setAmount(v, false); S.drawA = v;   // surfaceBehindEntryAnimator: alpha = amount = value
+      if (e >= SURF_DELAY + UNLOCK) { S.m = 'open'; S.t0 = now; }
+      busy = true;
+    } else if (S.m === 'open') {
+      if (S.aT) S.t0 = now;   // wait for the surface fade to settle first
+      if (now - S.t0 > RELOCK_AFTER) { S.m = 'relock'; S.t0 = now; }
+      busy = true;
+    } else if (S.m === 'relock') {
+      var r = clamp((now - S.t0) / 250, 0, 1);
+      S.lockY = 0; S.lockA = r; S.drawA = 1 - r; N.h = N.t = N_MIN; N.v = 0; N.live = false;
+      if (r >= 1) reset();
+      busy = true;
+    }
+    render();
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  // pointer: a touch drag scrolls the page until one clean tap arms the phone (touch-action none); mouse arms at once.
+  // Down on the notification expands it; up anywhere else (or on a collapsed notification) unlocks.
+  var touched = false, drag = null;
+  function user() {
+    if (auto) { auto = null; fg.style.opacity = 0; reset(); render(); }   // the idle demo steps aside at once, so this same press can start a gesture
+    touched = true; kick();
+  }
+  function ly(e) { var b = sc.getBoundingClientRect(); return { x: (e.clientX - b.left) / SC, y: (e.clientY - b.top) / SC }; }   // dp
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    user(); if (e.pointerType !== 'touch') root.classList.add('arm');
+    var p = ly(e), now = performance.now();
+    drag = { pid: e.pointerId, touch: e.pointerType === 'touch', y0: p.y, x0: p.x, on: null, t: now, smp: [{ t: now, y: p.y }], onN: nt.contains(e.target) && S.m === 'locked' };
+    if (drag.onN && N.live) { N.live = false; }   // a touch catches the notification where it is
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    var p = ly(e), now = performance.now();
+    drag.smp.push({ t: now, y: p.y }); while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift();
+    if (!drag.on) {
+      var dy = p.y - drag.y0;
+      if (Math.abs(dy) < 12) return;   // touch slop, about 8 dp on a phone [estimated for this scale]
+      if (drag.onN && (dy > 0 || N.h > N_MIN + 1)) { drag.on = 'n'; drag.y0 = p.y; drag.h0 = N.h; }
+      else { if (S.m !== 'locked') { drag = null; return; } drag.on = 'u'; S.m = 'swipe'; drag.y0 = p.y; }
+    }
+    if (drag.on === 'u' && S.m === 'swipe') { S.d = clamp((drag.y0 - p.y) / SH, 0, 1); kick(); }   // dismissAmount = finger travel / screen height [estimated]
+    else if (drag.on === 'n') {
+      var raw = drag.h0 + (p.y - drag.y0) * 0.5;   // the row grows at half the finger speed
+      if (raw > N_MAX) raw = N_MAX + (raw - N_MAX) * 0.15 / 0.5;   // past full height: 0.15 of the finger
+      N.h = Math.max(N_MIN, raw); kick();
+    }
+  });
+  function vel(dd) {
+    var a = dd.smp[0], z = dd.smp[dd.smp.length - 1];
+    return (z.t - a.t > 10 && performance.now() - z.t < 80) ? (z.y - a.y) / (z.t - a.t) * 1000 : 0;   // dp/s, + = down
+  }
+  function up(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    var dd = drag; drag = null;
+    if (!dd.on && e.type === 'pointercancel' && dd.touch && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched && !auto) autoStart(); }, 1500); return; }
+    if (!dd.on) {   // a tap on the notification opens or closes it
+      if (e.type === 'pointerup' && dd.touch && performance.now() - dd.t < 500) root.classList.add('arm');   // a clean tap arms touch drags
+      if (e.type === 'pointerup' && dd.onN) { N.t = N.h > N_MIN + 1 ? N_MIN : N_MAX; N.v = 0; N.live = true; if (RM) { N.h = N.t; N.live = false; } kick(); }
+      return;
+    }
+    if (e.type === 'pointercancel' && dd.touch && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched && !auto) { reset(); autoStart(); } }, 1500); }   // a touch the page took for scrolling (unarmed) does not count as use: the idle demo comes back
+    var v = e.type === 'pointercancel' ? 0 : vel(dd);
+    if (dd.on === 'n') { settleN(v * 0.5); return; }
+    if (S.m !== 'swipe') return;
+    release(-v);
+  }
+  sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up);
+  function release(v) {   // v: upward dp/s
+    S.d0 = S.d; S.t0 = performance.now();
+    if (v > 1500) { S.m = 'fling'; S.dTo = 1; S.dur = 250; }   // fling threshold and 250 ms [estimated]
+    else { S.m = 'snap'; S.dTo = 0; S.dur = 250; }
+    if (RM) { if (S.m === 'fling') { S.d = 1; onDismiss(performance.now()); S.m = 'open'; S.lockA = 0; S.t0 = performance.now(); } else reset(); }
+    kick();
+  }
+  root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === root) { e.preventDefault(); user(); canned(performance.now()); } });
+
+  // idle demo: pull the notification open and closed, a slow swipe that stops short and snaps back, then a full swipe
+  function io(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  var NY0 = 262, NY1 = NY0 + (N_MAX - N_MIN) * 2 + 20, FX = 206, UY = 760;   // finger positions in dp
+  var SEQ = [
+    { d: 700 },
+    { nd: 1, y: NY0 }, { d: 650, ny: NY1 }, { nr: 1 }, { d: 1500 }, { nd: 1, y: NY1 - 30 }, { d: 450, ny: NY0 }, { nr: 1 },
+    { d: 900 },
+    { go: 1 }, { d: 900, to: 0.24 }, { d: 500, to: 0.24 }, { rel: 1 },
+    { d: 1200 },
+    { go: 1 }, { d: 1100, to: 0.36 }, { rel: 1 },
+    { d: 3600 }
+  ];
+  var auto = null;
+  function autoStart() { if (touched || RM || !vis) return; auto = { k: 0, t0: performance.now() }; kick(); }
+  function autoStep(now) {
+    if (!auto) return false;
+    var ph = SEQ[auto.k];
+    if (ph.go) { if (S.m !== 'locked' || N.live) { auto.t0 = now; return true; } S.m = 'swipe'; S.d = 0; auto.from = 0; next(now); return true; }
+    if (ph.rel) { fg.style.opacity = 0; if (S.m === 'swipe') release(0); next(now); return true; }
+    if (ph.nd) { if (S.m !== 'locked') { auto.t0 = now; return true; } N.live = false; auto.ny0 = ph.y; auto.h0 = N.h; auto.lastY = ph.y; auto.vy = 0; next(now); return true; }
+    if (ph.nr) { fg.style.opacity = 0; settleN(auto.vy * 0.5); next(now); return true; }
+    var u = clamp((now - auto.t0) / ph.d, 0, 1);
+    if (ph.to !== undefined && S.m === 'swipe') {
+      S.d = auto.from + (ph.to - auto.from) * io(u);
+      fg.style.transform = 'translate(' + FX + 'px,' + (UY - S.d * SH) + 'px)'; fg.style.opacity = 1;
+      if (u >= 1) auto.from = S.d;
+    } else if (ph.ny !== undefined) {
+      var y = auto.ny0 + (ph.ny - auto.ny0) * io(u), raw = auto.h0 + (y - auto.ny0) * 0.5;
+      if (raw > N_MAX) raw = N_MAX + (raw - N_MAX) * 0.3;
+      N.h = Math.max(N_MIN, raw);
+      auto.vy = (y - auto.lastY) * 60; auto.lastY = y;
+      fg.style.transform = 'translate(' + (FX + 30) + 'px,' + y + 'px)'; fg.style.opacity = 1;
+    } else if (ph.to !== undefined) fg.style.opacity = 0;
+    if (now - auto.t0 >= ph.d) next(now);
+    return true;
+  }
+  function next(now) { auto.k = (auto.k + 1) % SEQ.length; auto.t0 = now; }
+
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) { root.classList.remove('arm'); if (raf) { cancelAnimationFrame(raf); raf = 0; } auto = null; drag = null; fg.style.opacity = 0; reset(); render(); }
+      else { autoStart(); kick(); }
+    }).observe(root);
+  } else autoStart();
+  reset(); render();
+  ctx.dragArea(root.querySelector('.kgr-sc'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+};
+CODE['keyguard-unlock-reveal'] = [
+  '// KeyguardUnlockAnimationController.kt (AOSP): one dismiss amount drives the surface behind',
+  'const SHOW = 0.15, EXIT = 0.3;              // DISMISS_AMOUNT_SHOW_SURFACE_THRESHOLD, _EXIT_KEYGUARD_THRESHOLD',
+  'function surfaceBehind(a, h) {               // a: 0 (just shown) to 1 (in place); h: surface height in px',
+  '  a = Math.min(1, Math.max(0, a));',
+  '  return {',
+  '    scale: 0.95 + 0.05 * a,                  // SURFACE_BEHIND_START_SCALE_FACTOR',
+  '    originY: 0.66 * h,                       // SURFACE_BEHIND_SCALE_PIVOT_Y, x at half the width',
+  '    translateY: 0.05 * h * (1 - a)           // SURFACE_BEHIND_START_TRANSLATION_Y',
+  '  };',
+  '}',
+  'function phase(dismiss) {                    // dismiss = 1 - shade expansion, 0 locked, 1 gone',
+  '  if (dismiss < SHOW) return \'hidden\';',
+  '  if (dismiss < EXIT) return \'follow\';       // the surface fades in over 175 ms, linear',
+  '  return \'exit\';                             // canned: 300 ms after a 25 ms delay',
+  '}'
+].join('\n');
+
+/* ---------- Android notification shade pull-down blur (native round 2) ---------- */
+demos['android-notification-shade-pull-down-blur'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-notification-shade-pull-down-blur" role="application" tabindex="0" aria-label="Android notification shade over the Pixel home screen. Drag down anywhere on the phone to pull the shade down; the home screen behind blurs and zooms back. Drag up, tap below the notifications or press Escape to close. Enter opens and closes."><div class="st"><div class="ph"><div class="nsh-sc"><div class="pk ly"><div class="app"></div><div class="asb"></div><div class="dim"></div><div class="hd"></div><div class="sh"><div class="shc"><div class="qs"></div><div class="pk-nl nl"></div><div class="ft"></div></div></div><div class="hl"></div></div><div class="dot" aria-hidden="true"></div></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.nsh-sc'), app = root.querySelector('.app'), dim = root.querySelector('.dim');
+  var sh = root.querySelector('.sh'), shc = root.querySelector('.shc'), asb = root.querySelector('.asb'), qs = root.querySelector('.qs'), dot = root.querySelector('.dot');
+
+  // Static Pixel chrome from the kit. Behind the shade is the launcher: NotificationShadeDepthController sends its zoom-out
+  // to the wallpaper and the launcher (onWallpaperZoomOutChanged), so the home screen is what blurs AND zooms back [source: depth.kt].
+  app.innerHTML = PK.wallpaper() + PK.home({ rows: [], dock: [], search: false });
+  asb.innerHTML = PK.statusBar({ time: '3:27' });
+  root.querySelector('.hl').innerHTML = PK.hole();
+  var hd = root.querySelector('.hd');
+  hd.innerHTML = PK.statusBar({ time: '3:27', date: 'Wed, May 21' });
+  root.querySelector('.nl').innerHTML =
+    PK.notif({ app: 'messages', time: 'now', title: 'Mia', body: 'Dinner at 7?' }) +
+    PK.notif({ app: 'gmail', time: '4m', title: 'Your order has shipped', body: 'Your parcel is on its way' });
+  root.querySelector('.ft').innerHTML = PK.shadeFooter();
+
+  // The screen is 190 px wide and stands for a 412 dp phone. Inside .ly 1 px = 1 dp; DP converts to screen px.
+  var DP = 190 / 412;
+  var PH = 440 * DP;                   // shade content height: header, 2 x 2 tiles, notifications, footer [measured on a footage frame, kit layout]
+  var MAXBLUR = 60;                    // max_shade_window_blur_radius 60dp [source: su_dimens.xml]
+  var INTERACTION = 0.8, ANIMATION = 0.2;   // INTERACTION_BLUR_FRACTION / ANIMATION_BLUR_FRACTION [source: NotificationShadeDepthController.kt]
+  var ZOOM = 0.03;                     // launcher scale 1 to 0.97 at full zoom-out [estimated]
+  var VMIN = 250 * DP / PH;            // fling threshold 250 dp/s, in expansion units per second [estimated: FlingAnimationUtils minimum velocity, recalled]
+
+  // Quick Settings tiles: inactive is a stadium (radius 50 clamps to height/2), active 24 of 72 dp; dual-target icon chip
+  // circle when off, 16 dp when on [source: AOSP CommonTile.kt / Tile.kt; confirmed on footage]
+  var TH = 72, TW = 187, TG = 6, R_OFF = TH / 2, R_ON = 24, C_R_OFF = 28, C_R_ON = 16;   // chip = ToggleTargetSize 56dp [source: CommonTile.kt]
+  // colours [measured on a footage frame +-8]: inactive #09193C, active #52ACE0, ink on active #03253D
+  var C_OFF = [0x09, 0x19, 0x3c], C_ON = [0x52, 0xac, 0xe0], CH_OFF = [0x1c, 0x2c, 0x52];
+  // icon, label, secondary, on, dual-target chip, can toggle  [measured on a footage frame: Internet / Bluetooth / Flashlight / Wallet]
+  // Wi-Fi with arcs, as on the Internet tile in the footage [measured on a footage frame]
+  var WIFI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z"/></svg>';
+  var DEF = [['wifi', 'Internet', 'HomeNet', true, false, true], ['bt', 'Bluetooth', '', true, true, true],
+    ['flashlight', 'Flashlight', '', false, false, true], ['wallet', 'Wallet', 'Tap to open', false, false, false]];
+  function spring(x, k, z, th) { return { x: x, v: 0, t: x, k: k, z: z, th: th, done: true }; }
+  function stepS(s, dt) {
+    if (s.done) return;
+    var a = -s.k * (s.x - s.t) - 2 * s.z * Math.sqrt(s.k) * s.v;
+    s.v += a * dt; s.x += s.v * dt;
+    if (Math.abs(s.x - s.t) < s.th && Math.abs(s.v) < s.th * 10) { s.x = s.t; s.v = 0; s.done = true; }
+  }
+  function aim(s, t, v) { s.t = t; if (typeof v === 'number') s.v = v; if (RM) { s.x = t; s.v = 0; s.done = true; } else s.done = false; }
+  var tiles = DEF.map(function (d, i) {
+    var el = document.createElement('div');
+    el.className = 'nsh-tl' + (d[4] ? ' du' : ''); el.setAttribute('role', d[5] ? 'switch' : 'button');
+    var g = d[0] === 'wifi' ? WIFI : PK.glyph(d[0]);
+    el.innerHTML = (d[4] ? '<i class="cp">' + g + '</i>' : g) + '<span><b>' + d[1] + '</b>' + (d[2] ? '<small>' + d[2] + '</small>' : '') + '</span>';
+    el.style.left = (i % 2) * (TW + TG) + 'px'; el.style.top = Math.floor(i / 2) * (TH + TG) + 'px';
+    qs.appendChild(el);
+    // Compose default spring for animateDpAsState / animateColorAsState: damping 1, stiffness 1500 [source: Compose defaults]
+    return { el: el, on: d[3], dual: d[4], can: d[5], chip: el.querySelector('.cp'), p: spring(d[3] ? 1 : 0, 1500, 1, 0.002) };
+  });
+
+  // Expansion f (0 closed, 1 open). Settle spring: Material 3 standard default spatial, stiffness 700, damping ratio 0.9 [source: M3 motion tokens]
+  var fs = spring(0, 700, 0.9, 0.0004);
+  // Animation-driven blur part: springs to 1 when the shade opens, 0 when it closes [estimated: stiffness 200, damping 1]
+  var an = spring(0, 200, 1, 0.001);
+  var wasOpen = false, REV = null;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mix(a, b, t) { return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * t); }).join(',') + ')'; }
+  // notification scrim alpha: ease-in-out over the first half of the expansion [estimated: ShadeInterpolation]
+  function scrimA(f) { var s = clamp(f / 0.5, 0, 1); return (1 - Math.cos(Math.PI * s)) / 2; }
+  // panel content fades in later than it moves [estimated]
+  function contentA(f) { var s = clamp((f - 0.1) / 0.45, 0, 1); return s * s * (3 - 2 * s); }
+
+  function draw() {
+    var f = fs.x, fc = clamp(f, 0, 1);
+    var open = f > 0.001;
+    if (open !== wasOpen) { wasOpen = open; aim(an, open ? 1 : 0); }
+    // combined blur = expansion part x 0.8 + animation part x 0.2; zoom-out = saturated blur / max [source: NotificationShadeDepthController.kt]
+    var blur = MAXBLUR * (INTERACTION * scrimA(fc) + ANIMATION * an.x);
+    var zoom = clamp(blur / MAXBLUR, 0, 1);
+    app.style.filter = blur > 0.1 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+    app.style.transform = zoom > 0.0005 ? 'scale(' + (1 - ZOOM * zoom).toFixed(4) + ')' : 'none';
+    dim.style.opacity = scrimA(fc).toFixed(3);
+    // the home status bar fades out at once; the shade header (clock and date) fades in only once the shade is about half open,
+    // so in between there is no status bar at all [order measured on a footage frame, ITKg6RRADZ0 86.9 to 88.3 s; thresholds 0.15 and 0.35 to 0.65 estimated by eye]
+    asb.style.opacity = (1 - clamp(f / 0.15, 0, 1)).toFixed(3);
+    hd.style.opacity = clamp((f - 0.35) / 0.3, 0, 1).toFixed(3);
+    // content stays at its final place and is revealed top-down to the finger: tile row 1 first, then row 2, then the
+    // notifications; each block fades in and grows from about 90% as the finger passes it [order measured on footage frames 12 to 14; fade length and 90% estimated by eye].
+    // Past full open it stretches a little [estimated]
+    var ph = PH / DP, ty = f <= 1 ? 0 : (f - 1) * ph * 0.25, reveal = f * (ph + 20);
+    sh.style.transform = ty ? 'translateY(' + ty.toFixed(2) + 'px)' : 'none';
+    var cut = clamp(460 - reveal, 0, 460);
+    shc.style.clipPath = shc.style.webkitClipPath = 'inset(0 0 ' + cut.toFixed(1) + 'px 0)';
+    shc.style.opacity = clamp(f / 0.08, 0, 1).toFixed(3);
+    if (!REV) REV = [].map.call(shc.querySelectorAll('.nsh-tl,.nl>*,.ft'), function (el) {
+      var top = el.offsetTop + (el.offsetParent && el.offsetParent !== shc ? el.offsetParent.offsetTop : 0);
+      return { el: el, top: top, h: el.offsetHeight || 72 };
+    });
+    REV.forEach(function (o) {
+      var u = clamp((reveal - o.top) / (o.h + 40), 0, 1), e = u * u * (3 - 2 * u);
+      o.el.style.opacity = e.toFixed(3);
+      o.el.style.transform = e < 0.999 ? 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')' : '';
+    });
+    sh.style.visibility = f < 0.02 ? 'hidden' : 'visible';
+    tiles.forEach(function (t) {
+      var p = t.p.x, e = t.el.style;
+      if (t.dual) {
+        e.borderRadius = R_OFF + 'px'; e.background = mix(C_OFF, C_OFF, 0); e.color = '#E3E2E7';
+        t.chip.style.borderRadius = (C_R_OFF + (C_R_ON - C_R_OFF) * p).toFixed(2) + 'px';
+        t.chip.style.background = mix(CH_OFF, C_ON, p); t.chip.style.color = t.on ? '#03253D' : '#E3E2E7';
+      } else {
+        e.borderRadius = (R_OFF + (R_ON - R_OFF) * p).toFixed(2) + 'px';
+        e.background = mix(C_OFF, C_ON, p);
+        e.color = t.on ? '#03253D' : '#E3E2E7';   // content colour switches; only the container animates [source: Tile.kt]
+      }
+      if (t.can) t.el.setAttribute('aria-checked', t.on ? 'true' : 'false');
+    });
+  }
+
+  var raf = 0, lastT = 0, acc = 0, vis = true, DT = 1 / 240, ghost = null, lastV = 0;
+  function busy() { return ghost || !fs.done || !an.done || tiles.some(function (t) { return !t.p.done; }); }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } draw(); }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(0.064, (now - lastT) / 1000) : DT; lastT = now; acc += d;
+    if (ghost) {   // scripted finger for the idle demo, same path a real drag takes
+      var g = ghost, u = clamp((now - g.t0) / g.dur, 0, 1), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      fs.x = g.f0 + (g.f1 - g.f0) * e; fs.done = true;
+      place(g.x, g.y0 + (fs.x - g.f0) * PH);
+      if (u >= 1) { ghost = null; dot.style.opacity = 0; release(g.v); g.cb && g.cb(); }
+    }
+    while (acc >= DT) { acc -= DT; stepS(fs, DT); stepS(an, DT); tiles.forEach(function (t) { stepS(t.p, DT); }); }
+    draw();
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+  function place(x, y) { dot.style.left = x + 'px'; dot.style.top = y + 'px'; }
+
+  // release: open on a downward fling, close on an upward one, otherwise settle to the nearer side of half [source: spec, fling threshold]
+  function release(v) {
+    lastV = v;
+    var f = fs.x, tgt = v > VMIN ? 1 : v < -VMIN ? 0 : (f > 0.5 ? 1 : 0);
+    aim(fs, tgt, v);   // release velocity kept, in expansion units per second
+    kick();
+  }
+  function toggleTile(t) { if (!t.can) return; t.on = !t.on; aim(t.p, t.on ? 1 : 0); kick(); }
+
+  // one device scale for the cropped Android cards: the phone is 200 px wide in a 290 px tall tile (shade, Quick Settings, swipe to dismiss)
+  function scale() { var w = root.clientWidth || 360, h = root.clientHeight || 290; return Math.min(w - 24, 200 * h / 290) / 204; }
+  function local(e) { var r = sc.getBoundingClientRect(), k = r.width / 190; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; }
+
+  var touched = false, autoT = 0, drag = null;
+  function user(touch) { touched = true; clearTimeout(autoT); ghost = null; dot.style.opacity = 0; if (!touch) root.classList.add('arm'); }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    user(e.pointerType === 'touch');
+    var p = local(e);
+    drag = { pid: e.pointerId, y0: p.y, x0: p.x, f0: fs.x, moved: false, smp: [{ t: performance.now(), f: fs.x }], tgt: e.target };
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    var p = local(e), dy = p.y - drag.y0;
+    if (!drag.moved && Math.abs(dy) > 4) { drag.moved = true; fs.done = true; fs.v = 0; drag.f0 = fs.x; drag.y0 = p.y; dy = 0; }
+    if (!drag.moved) return;
+    var f = drag.f0 + dy / PH;
+    if (f > 1) f = 1 + (f - 1) * 0.22;   // small resistance past full [estimated]
+    if (f < 0) f = 0;
+    fs.x = f; fs.done = true;
+    var now = performance.now();
+    drag.smp.push({ t: now, f: f }); while (drag.smp.length > 2 && now - drag.smp[0].t > 90) drag.smp.shift();
+    kick();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    var d = drag; drag = null;
+    if (e.type === 'pointercancel') {   // page took the touch: just settle
+      release(0);
+      if (e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; clearTimeout(autoT); autoT = setTimeout(function () { if (vis && !touched) demo(); }, 1500); }   // a touch the page took for scrolling (unarmed) does not count as use: the idle demo comes back
+      return;
+    }
+    if (!d.moved) {
+      if (performance.now() - d.smp[0].t < 500) root.classList.add('arm');   // a clean tap arms touch dragging
+      var tile = null; tiles.forEach(function (t) { if (t.el === d.tgt || t.el.contains(d.tgt)) tile = t; });
+      if (tile && fs.x > 0.9) toggleTile(tile);
+      else if (fs.x > 0.5 && d.y0 > PH * fs.x) release(-2);   // tap on the empty shade below the notifications closes it
+      else if (!fs.done) release(fs.v);
+      return;
+    }
+    var a = d.smp[0], z = d.smp[d.smp.length - 1], dt = (z.t - a.t) / 1000, v = 0;
+    if (dt > 0.012 && performance.now() - z.t < 60) v = (z.f - a.f) / dt;
+    release(v);
+  }
+  sc.addEventListener('pointerup', end);
+  sc.addEventListener('pointercancel', end);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(false); aim(fs, fs.t > 0.5 ? 0 : 1, 0); kick(); }
+    else if (e.key === 'Escape' && (fs.t > 0 || fs.x > 0.01)) { e.preventDefault(); user(false); aim(fs, 0, 0); kick(); }   // Escape only when it does something here; otherwise it closes the site's dialog
+  });
+
+  // idle demo: a short pull that falls back, a full pull that opens, a tile tap, a flick up that closes
+  var X = 120;
+  function later(fn, ms) { autoT = setTimeout(function () { if (vis && !touched) fn(); }, ms); }
+  function pull(f0, f1, dur, y0, v, cb) {
+    place(X, y0); dot.style.opacity = 1;
+    later(function () { ghost = { t0: performance.now() + 0, dur: dur, f0: f0, f1: f1, x: X, y0: y0, v: v, cb: cb }; kick(); }, 180);
+  }
+  function demo() {
+    if (!vis || touched || RM) return;
+    pull(0, 0.34, 520, 8, 0, function () {
+      later(function () {
+        pull(0, 0.8, 600, 8, 1.6, function () {
+          later(function () {
+            var t = tiles[2];
+            place((16 + 60) * DP, (56 + TH + TG + TH / 2) * DP); dot.style.opacity = 1;
+            later(function () { dot.style.opacity = 0; toggleTile(t);
+              later(function () {
+                pull(1, 0.7, 260, PH - 10, -2.4, function () { later(function () { if (t.on) toggleTile(t); later(demo, 900); }, 500); });
+              }, 1300);
+            }, 220);
+          }, 900);
+        });
+      }, 1100);
+    });
+  }
+
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
+  function fit() { var k = scale(); st.style.transform = 'translate(' + (((root.clientWidth || 360) - 360 * k) / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')'; }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        clearTimeout(autoT); root.classList.remove('arm'); dot.style.opacity = 0;
+        if (ghost) { ghost = null; release(0); }
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      } else { kick(); if (!touched && !RM) { clearTimeout(autoT); autoT = setTimeout(demo, 700); } }
+    }).observe(root);
+  } else if (!RM) autoT = setTimeout(demo, 700);
+  draw();
+  ctx.dragArea(root.querySelector('.nsh-sc'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+};
+CODE['android-notification-shade-pull-down-blur'] = [
+  '// NotificationShadeDepthController.kt (AOSP): blur and zoom of what is behind the shade',
+  'const MAX_BLUR = 60;                          // dp, max_shade_window_blur_radius',
+  'const easeHalf = (f) => (f >= 0.5 ? 1 : (1 - Math.cos(Math.PI * f / 0.5)) / 2);',
+  'function depth(expansion, settle) {           // finger part 0..1, settle spring part 0..1',
+  '  const blur = (0.8 * easeHalf(expansion) + 0.2 * settle) * MAX_BLUR;   // INTERACTION_ / ANIMATION_BLUR_FRACTION',
+  '  const zoom = blur / MAX_BLUR;               // sent to the wallpaper and the launcher',
+  '  return { filter: \'blur(\' + blur.toFixed(1) + \'px)\', scale: 1 - 0.03 * zoom };   // 1 to 0.97 [estimated]',
+  '}',
+  'function settleTarget(pos, vDpPerS) {         // then the M3 spatial spring, stiffness 700, damping ratio 0.9',
+  '  if (Math.abs(vDpPerS) > 250) return vDpPerS > 0 ? 1 : 0;   // a fling decides [estimated]',
+  '  return pos > 0.5 ? 1 : 0;',
+  '}'
+].join('\n');
+
+/* ---------- Android Quick Settings (full) (native round 2) ---------- */
+demos['android-quick-settings-full'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-quick-settings-full" role="group" aria-label="Android Quick Settings on a Pixel. Drag down to open the full panel, tap a tile to switch it, press and hold for its settings, swipe sideways for the next page, drag the brightness slider, drag up to close."><div class="st"><div class="ph" aria-hidden="true"></div><div class="scr"><div class="in pk"><div class="wp" aria-hidden="true"></div><div class="shd" aria-hidden="true"></div><div class="shn" aria-hidden="true"></div><div class="hdr" aria-hidden="true"><span class="clk">3:27</span><span class="dt">Wed, May 21</span><span class="car">No SIM</span><span class="aqs-ics"><span class="aqs-gl"></span><i class="pk-bat"><b>27</b></i><span class="unt">Until 7:30 PM</span></span></div><div class="sl" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" tabindex="-1"><div class="emp"></div><div class="fill"></div><i class="thm"></i></div><div class="trk"></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="edt" aria-hidden="true"></div><div class="mc" aria-hidden="true"><div class="art"></div><div class="mapp"></div><span class="mdev"></span><b class="mt">Northern Lines</b><span class="ma">Aurora Vale</span><i class="mpp"></i><div class="mrow"><i class="mg mplus"></i><svg class="wv" viewBox="0 0 160 12" preserveAspectRatio="none"><g class="wvg"><path d=""/></g><path class="wrest" d="M100 6H160"/></svg><i class="mg mnext"></i><i class="mg mcast"></i><i class="mg mout"></i></div></div><div class="nt" aria-hidden="true"><div class="aqs-card"></div><div class="ca"><i class="aqs-cb"></i><span class="cl">Clear all</span><i class="aqs-cb"></i></div></div><div class="hole" aria-hidden="true"></div><div class="aqs-scrim" aria-hidden="true"></div><div class="dlg" role="dialog" aria-modal="true" hidden><div class="dc"><i class="di"></i><b class="dn"></b><div class="dr"><span class="du"></span><i class="sw" role="switch" tabindex="0"><i></i></i></div><div class="db"><span class="ds" role="button" tabindex="0">Settings</span><span class="dd" role="button" tabindex="0">Done</span></div></div></div><div class="dim" aria-hidden="true"></div></div></div><div class="gh" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var $ = function (s) { return root.querySelector(s); };
+  var G = PK.glyph;
+  // static Pixel chrome from the kit [measured ITKg6RRADZ0 row2/row3]
+  $('.wp').innerHTML = PK.wallpaper(true);
+  $('.aqs-ics .aqs-gl').innerHTML = G('mute') + G('wifi');   // no SIM, so no signal bars [measured on a footage frame, same device state on every card]
+  $('.fill').innerHTML = G('sun');
+  $('.edt').innerHTML = G('pencil');
+  $('.aqs-card').innerHTML = PK.notif({ app: 'messages', time: '2m', title: 'Mia', body: 'Dinner at 7?', solo: true });
+  var cbs = root.querySelectorAll('.aqs-cb'); cbs[0].innerHTML = G('history'); cbs[1].innerHTML = G('bell-gear');
+  $('.mapp').innerHTML = PK.icon('music', 30);
+  $('.mdev').innerHTML = G('devices') + 'This phone';
+  $('.mpp').innerHTML = G('pause'); $('.mplus').innerHTML = G('plus'); $('.mnext').innerHTML = G('next'); $('.mcast').innerHTML = G('cast'); $('.mout').innerHTML = G('devices');
+  // wavy progress: played part is a sine wave, the rest a flat line [M3 Expressive wavy progress; measured row2 media card]
+  (function () { var d = 'M-20 6'; for (var x = -20; x <= 100; x += 2) d += 'L' + x + ' ' + (6 + 3.2 * Math.sin(x / 20 * 2 * Math.PI)).toFixed(2); $('.wvg path').setAttribute('d', d); $('.wv').insertAdjacentHTML('afterbegin', '<clipPath id="qsw' + Math.random().toString(36).slice(2, 7) + '"><rect x="0" y="0" width="98" height="12"/></clipPath>'); var cp = $('.wv clipPath'); $('.wvg').setAttribute('clip-path', 'url(#' + cp.id + ')'); })();
+  // the wave travels while music plays; paused offscreen and under reduced motion
+  var wave = (!RM && $('.wvg path').animate) ? $('.wvg path').animate([{ transform: 'translateX(-20px)' }, { transform: 'translateX(0px)' }], { duration: 1600, iterations: Infinity }) : null;
+  if (wave) wave.pause();
+
+  var st = $('.st'), scr = $('.scr'), inn = $('.in'), trk = $('.trk'), sl = $('.sl'), fill = $('.fill'), emp = $('.emp'), thm = $('.thm'), dots = root.querySelectorAll('.dots i'),
+    nt = $('.nt'), card = $('.aqs-card .pk-n'), cls = root.querySelectorAll('.aqs-cb, .cl'), shd = $('.shd'), shn = $('.shn'), hdr = $('.hdr'), clk = $('.clk'), dt = $('.dt'), car = $('.car'), ics = $('.aqs-ics'), unt = $('.unt'), bat = $('.pk-bat'),
+    mc = $('.mc'), edt = $('.edt'),
+    scrim = $('.aqs-scrim'), dlg = $('.dlg'), dc = $('.dc'), di = $('.di'), dn = $('.dn'), du = $('.du'), dr = $('.dr'), sw = $('.sw'),
+    swk = sw.querySelector('i'), dd = $('.dd'), ds = $('.ds'), dim = $('.dim'), gh = $('.gh');
+
+  // the phone screen is drawn in dp (1 dp = 1 css px inside .in, 412 dp wide), then scaled by S into the tile
+  var S = 0.44, SCR_X = 89.4, SCR_Y = 9;
+  // [source: AOSP CommonTile.kt] TileHeight 72, TileArrangementPadding 6; [source: config.xml] 4 columns, large span 2
+  // [source: Tile.kt] inactive radius 50 (clamps to a stadium), active 24, icon chip circle / 16 (confirmed on footage); [source: BounceableTileViewModel] BounceSize 8
+  // [source: PaginatedGridLayout.kt] InterPageSpacing 16; side margin 16 = notification_side_paddings [source: su_dimens.xml]
+  var H = 72, GAP = 6, PAD = 16, COLS = 4, CW = (412 - 2 * PAD - 3 * GAP) / COLS, R_OFF = 50, R_ON = 24, IR_OFF = 28, IR_ON = 16, BOUNCE = 8, PAGE_W = 412 - 2 * PAD + 16;
+  // vertical layout in dp [measured on footage frames, about 5 percent]: compact 2 x 2 under the status bar; full = header, brightness, 4 rows, page dots, media
+  var Y_C = [56, 56 + H + GAP], Y_F0 = 224, Y_F = [Y_F0, Y_F0 + (H + GAP), Y_F0 + 2 * (H + GAP), Y_F0 + 3 * (H + GAP)];
+  var MC_C = 56 + 2 * (H + GAP) + 10, MC_F = 576;   // media card top: compact / full
+  var DIST = 170;   // dp of finger travel from compact to full [estimated]
+  var NP = 2;   // last page index: three pages [measured on a footage frame: three page dots]. Page 3 tile choice [estimated]; labels and 'Available'
+  // [source: SystemUI res/values/strings.xml main: quick_settings_camera_label, quick_settings_mic_label, quick_settings_inversion_label, qr_code_scanner_title, quick_settings_camera_mic_available]
+  var CLOCK_SCALE = 2.57;   // qqs_expand_clock_scale [source: su_dimens.xml]
+
+  var IC = {
+    // Wi-Fi with arcs, as on the Internet tile in the footage [measured on a footage frame]
+    wifi: 'M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z',
+    rot: 'M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81zm-6.25-.77a1.49 1.49 0 0 0-2.12 0L1.75 8.11a1.49 1.49 0 0 0 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81z',
+    hs: 'M12 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 2a6 6 0 0 0-12 0c0 2.22 1.21 4.15 3 5.19l1-1.74a4 4 0 1 1 4 0l1 1.74c1.79-1.04 3-2.97 3-5.19zM12 3C6.48 3 2 7.48 2 13c0 3.7 2.01 6.92 4.99 8.65l1-1.73A8 8 0 1 1 16 19.92l1 1.73c2.99-1.73 5-4.95 5-8.65 0-5.52-4.48-10-10-10z',
+    dk: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2v14a7 7 0 0 1 0-14z',
+    rec: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
+    loc: 'M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z',
+    ns: 'M12 3l9 9-9 9-9-9zm0 4.24L7.24 12 12 16.76 16.76 12z',
+    dsv: 'M13 2.05v3.03A7 7 0 0 1 18.92 11h3.03A10 10 0 0 0 13 2.05zM12 19a7 7 0 0 1-1-13.92V2.05A10 10 0 1 0 21.95 13h-3.03A7 7 0 0 1 12 19zm1-11h-2v3H8v2h3v3h2v-3h3v-2h-3z',
+    nl: 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8C12.92 3.04 12.46 3 12 3z',
+    qr: 'M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z',
+    inv: 'M12 2.5 6.3 8.2a8 8 0 1 0 11.4 0zm0 2.8 4.3 4.3A6 6 0 0 1 12 19.8z',
+    mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z',
+    cam: 'M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z',
+    bs: 'M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM15 13h-2v2h-2v-2H9v-2h2V9h2v2h2z'
+  };
+  function svg(k) { return IC[k] ? '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="' + IC[k] + '"/></svg>' : G(k); }
+  // page, row, col, span, icon, label, secondary, on, dual-target, toggles (false = opens something, like Wallet)
+  // [measured on a footage frame] page 1 = Internet / Bluetooth, Flashlight / Wallet, Modes / Alarm, Airplane mode / Home
+  var DEF = [
+    [0, 0, 0, 2, 'wifi', 'Internet', 'HomeNet', true, false, true], [0, 0, 2, 2, 'bt', 'Bluetooth', '', true, true, true],
+    [0, 1, 0, 2, 'flashlight', 'Flashlight', '', false, false, true], [0, 1, 2, 2, 'wallet', 'Wallet', 'Tap to open', false, false, false],
+    [0, 2, 0, 2, 'modes', 'Modes', '', false, true, true], [0, 2, 2, 2, 'alarm', 'Alarm', 'No alarm set', false, false, false],
+    [0, 3, 0, 2, 'airplane', 'Airplane mode', '', false, false, true], [0, 3, 2, 2, 'home', 'Home', '', true, false, true],
+    [1, 0, 0, 2, 'rot', 'Auto-rotate', '', true, false, true], [1, 0, 2, 2, 'hs', 'Hotspot', '', false, false, true],
+    [1, 1, 0, 2, 'dk', 'Dark theme', '', true, false, true], [1, 1, 2, 1, 'rec', 'Screen record', '', false, false, true], [1, 1, 3, 1, 'loc', 'Location', '', true, false, true],
+    [1, 2, 0, 1, 'ns', 'Nearby Share', '', false, false, true], [1, 2, 1, 1, 'cast', 'Cast', '', false, false, true], [1, 2, 2, 1, 'dsv', 'Data Saver', '', false, false, true], [1, 2, 3, 1, 'nl', 'Night Light', '', false, false, true],
+    [1, 3, 0, 2, 'bs', 'Battery Saver', '', false, false, true],
+    [2, 0, 0, 2, 'qr', 'QR code scanner', '', false, false, false], [2, 0, 2, 2, 'inv', 'Color inversion', '', false, false, true],
+    [2, 1, 0, 2, 'mic', 'Mic access', 'Available', true, false, true], [2, 1, 2, 2, 'cam', 'Camera access', 'Available', true, false, true]
+  ];
+
+  // fixed-step spring: x'' = -k (x - t) - 2 z sqrt(k) x'
+  function spring(x, k, z, th) { return { x: x, v: 0, t: x, k: k, z: z, th: th, done: true }; }
+  function stepS(s, dt) {
+    if (s.done) return;
+    var a = -s.k * (s.x - s.t) - 2 * s.z * Math.sqrt(s.k) * s.v;
+    s.v += a * dt; s.x += s.v * dt;
+    if (Math.abs(s.x - s.t) < s.th && Math.abs(s.v) < s.th * Math.sqrt(s.k)) { s.x = s.t; s.v = 0; s.done = true; }
+  }
+  function aim(s, t, v) { s.t = t; if (v !== undefined) s.v = v; if (RM) { s.x = t; s.v = 0; s.done = true; } else s.done = false; }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  // colour: Oklab mixing, as animateColorAsState animates in Oklab
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function del(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.round(clamp(c, 0, 1) * 255); }
+  function lab(h) {
+    var n = parseInt(h.slice(1), 16), r = lin(n >> 16), g = lin((n >> 8) & 255), b = lin(n & 255);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function rgb(L) {
+    var l = Math.pow(L[0] + 0.3963377774 * L[1] + 0.2158037573 * L[2], 3), m = Math.pow(L[0] - 0.1055613458 * L[1] - 0.0638541728 * L[2], 3), s = Math.pow(L[0] - 0.0894841775 * L[1] - 1.2914855480 * L[2], 3);
+    return 'rgb(' + del(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s) + ',' + del(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s) + ',' + del(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s) + ')';
+  }
+  function mixL(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  // light palette [measured by eye from a Pixel recording in light theme: lilac shade, blue active, pale pill tiles]
+  // dark palette [measured on a footage frame, +-8 per channel: shade #1C345F to #0B1B3C, inactive tile #09193C, active #52ACE0, slider #51ABDF]
+  var PL = { shd: '#e2d8e9', sv: '#f4ecf6', on: '#1e1b22', ic: '#3b3742', p: '#3e5ca8', onp: '#ffffff', sch: '#d9cfe0', card: '#f6f0f8', dlg: '#f3edf7', dot: '#b8aec2', trk: '#f4ecf6', thm: '#3e5ca8' };
+  var PD = { shd: '#0b1b3c', sv: '#09193c', on: '#e3e2e7', ic: '#e3e2e7', p: '#52ace0', onp: '#03253d', sch: '#1c2c52', card: '#061335', dlg: '#1a2747', dot: '#3b4c74', trk: '#09193d', thm: '#d7e2ff' };
+  var LL = {}, LD = {}; for (var k in PL) { LL[k] = lab(PL[k]); LD[k] = lab(PD[k]); }
+  var th = spring(1, 200, 1, 0.002);   // theme blend, starts dark (Dark theme tile on) [estimated spring]
+  function T(k) { return mixL(LL[k], LD[k], th.x); }
+
+  // build tiles
+  var tiles = DEF.map(function (d, i) {
+    var el = document.createElement('div'), small = d[3] === 1;
+    el.className = 'aqs-tl ' + (small ? 'sm' : 'lg') + (d[8] ? ' du' : '');
+    el.tabIndex = 0; el.setAttribute('role', d[9] ? 'switch' : 'button'); el.setAttribute('aria-label', d[5]);
+    el.innerHTML = '<i class="pr"></i><div class="aqs-ib">' + (d[8] ? '<i class="ibg"></i>' : '') + svg(d[4]) + '</div>' +
+      (small ? '' : '<div class="lb"><b>' + d[5] + '</b>' + (d[6] ? '<small>' + d[6] + '</small>' : '') + '</div>');
+    trk.appendChild(el);
+    // animateDpAsState / animateColorAsState default spring: dampingRatio 1, stiffness 1500 [source: Compose defaults]
+    return { i: i, el: el, ibg: el.querySelector('.ibg'), lb: el.querySelector('.lb'), page: d[0], row: d[1], col: d[2], span: d[3], icon: d[4], name: d[5], on: d[7], dual: d[8], can: d[9],
+      x0: PAD + d[2] * (CW + GAP), w0: d[3] * CW + (d[3] - 1) * GAP,
+      rad: spring(d[7] && !d[8] ? R_ON : R_OFF, 1500, 1, 0.1), ir: spring(d[7] ? IR_ON : IR_OFF, 1500, 1, 0.1), c: spring(d[7] ? 1 : 0, 1500, 1, 0.002), b: spring(0, 1500, 1, 0.1), leg: 0 };
+  });
+  var dkTile = tiles.filter(function (t) { return t.icon === 'dk'; })[0];
+  function rowOf(t) { return tiles.filter(function (u) { return u.page === t.page && u.row === t.row; }).sort(function (a, b) { return a.col - b.col; }); }
+  tiles.forEach(function (t) { var r = rowOf(t), k = r.indexOf(t); t.prev = r[k - 1] || null; t.next = r[k + 1] || null; });
+
+  // state springs. Expansion, pager and the dialog use the M3 Expressive default spatial spring (damping 0.9, stiffness 700) [estimated choice of token]
+  var prog = spring(0, 700, 0.9, 0.0005), pager = spring(0, 700, 0.9, 0.0005), dsp = spring(0, 700, 0.9, 0.0005);
+  var bright = 0.82, detail = null, armed = false;
+
+  function tileY(t, p) {
+    if (t.page === 0 && t.row < 2) return lerp(Y_C[t.row], Y_F[t.row], p);
+    return Y_F[t.row];
+  }
+  function gridBottom(p) { return lerp(Y_C[1], Y_F[1], p) + H; }   // bottom of tile row 2
+  function growA(p) { return clamp((p - 0.45) / 0.55, 0, 1); }
+  // media card top: right under the grid, plus rows 3 and 4 and the page dots as they open; MC_C closed, MC_F open
+  function mcTop(p) { var a = growA(p); return gridBottom(p) + 16 + a * (MC_F - Y_F[1] - H - 16); }
+  function tileRect(t) {
+    var p = prog.x, sp = t.prev ? t.b.x - t.prev.b.x : 0, sn = t.next ? t.b.x - t.next.b.x : 0;
+    var fresh = !(t.page === 0 && t.row < 2), a = fresh ? clamp((p - 0.45) / 0.55, 0, 1) : 1;
+    // SquishTile: tiles that join during the drag grow in height and fade in with the expansion [source file; curve estimated linear]
+    var h = fresh ? H * (0.55 + 0.45 * a) : H, y = tileY(t, p);
+    // rows 3 and 4 ride under the moving rows 1 and 2 at their full spacing, so the grid stays one block with no hole;
+    // the media card slides down over them as they grow in [estimated; end layout measured on a footage frame]
+    if (t.row >= 2) y = gridBottom(p) + GAP + (t.row - 2) * (H + GAP);
+    return { x: t.x0 - sp + t.page * PAGE_W - pager.x * PAGE_W, y: y, w: t.w0 + sp + sn, h: h, a: a };
+  }
+
+  // header: the status-bar clock grows into the big Quick Settings clock (x 2.57), the date drops under it,
+  // carrier and "Until" text join on the right [source: qqs_expand_clock_scale; layout measured on a footage frame]
+  var clkW = 30, untW = 90;
+  function measure() { clkW = clk.offsetWidth || 30; untW = unt.offsetWidth || 90; }
+  function drawHeader(p, onC) {
+    hdr.style.color = onC;
+    var s = lerp(1, CLOCK_SCALE, p);
+    clk.style.transform = 'translate(' + lerp(0, -6, p).toFixed(2) + 'px,' + lerp(0, 46, p).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+    clk.style.fontWeight = 500;
+    // the date drops below the clock before the clock grows into its place, then slides left under it [estimated order; end points measured on a footage frame]
+    var dy = clamp(p / 0.4, 0, 1), dx = clamp((p - 0.25) / 0.6, 0, 1); dy = dy * dy * (3 - 2 * dy); dx = dx * dx * (3 - 2 * dx);
+    dt.style.transform = 'translate(' + lerp(30 + clkW + 9, 24, dx).toFixed(2) + 'px,' + lerp(14, 104, dy).toFixed(2) + 'px)';
+    ics.style.transform = 'translate(' + lerp(0, 6 - untW - 8, p).toFixed(2) + 'px,' + lerp(0, 90, p).toFixed(2) + 'px)';
+    unt.style.opacity = clamp((p - 0.75) / 0.25, 0, 1).toFixed(3);
+    car.style.opacity = clamp((p - 0.6) / 0.4, 0, 1).toFixed(3);
+    bat.firstChild.style.color = rgb(T('shd'));
+  }
+
+  function draw() {
+    var p = prog.x, pc = clamp(p, 0, 1);
+    shd.style.background = rgb(T('shd')); shd.style.opacity = 0.94 * (1 - th.x);
+    shn.style.opacity = th.x;
+    var onC = rgb(T('on'));
+    drawHeader(pc, onC);
+    var LSV = T('sv'), LP = T('p'), icC = rgb(T('ic')), onpC = rgb(T('onp')), schL = T('sch');
+    tiles.forEach(function (t) {
+      var R = tileRect(t), e = t.el.style;
+      var hide = (detail === t && dsp.x > 0.001);
+      e.left = R.x.toFixed(2) + 'px'; e.top = R.y.toFixed(2) + 'px'; e.width = R.w.toFixed(2) + 'px'; e.height = R.h.toFixed(2) + 'px';
+      e.opacity = hide ? 0 : R.a; e.visibility = R.a < 0.02 ? 'hidden' : 'visible';
+      if (t.dual) {
+        e.borderRadius = (R.h / 2).toFixed(2) + 'px';
+        e.background = rgb(LSV);
+        t.ibg.style.borderRadius = t.ir.x.toFixed(2) + 'px';
+        t.ibg.style.background = rgb(mixL(schL, LP, t.c.x));
+        t.el.querySelector('svg').style.color = t.on ? onpC : icC;
+        t.el.style.color = onC;
+      } else {
+        e.borderRadius = Math.min(t.rad.x, R.h / 2).toFixed(2) + 'px';
+        e.background = rgb(mixL(LSV, LP, t.c.x));
+        e.color = t.on ? onpC : onC;   // content colour switches; only the container colour animates [source: Tile.kt]
+      }
+      if (t.lb) t.lb.style.opacity = R.a;
+      if (t.can) t.el.setAttribute('aria-checked', t.on ? 'true' : 'false');
+    });
+    // brightness slider [measured on a footage frame: filled pill, thin handle bar, gap, empty track]; joins the panel as it opens
+    var sa = clamp((p - 0.3) / 0.7, 0, 1);
+    sl.style.opacity = sa; sl.style.visibility = sa < 0.02 ? 'hidden' : 'visible';
+    sl.style.transform = 'translateY(' + lerp(-24, 0, pc).toFixed(2) + 'px)';
+    var fx = 48 + (380 - 60) * bright;
+    fill.style.width = (fx - 6).toFixed(2) + 'px'; thm.style.left = fx.toFixed(2) + 'px'; emp.style.width = (380 - fx - 6).toFixed(2) + 'px';
+    emp.style.background = rgb(T('trk')); fill.style.background = rgb(LP); fill.style.color = onpC; thm.style.background = rgb(T('thm'));
+    sl.setAttribute('aria-valuenow', Math.round(bright * 100));
+    dim.style.opacity = ((1 - bright) * 0.45).toFixed(3);
+    var da = clamp((growA(p) - 0.9) / 0.1, 0, 1), pg = clamp(pager.x, 0, NP);   // dots and pencil show once row 4 has cleared their place [estimated]
+    for (var k = 0; k < dots.length; k++) {
+      var act = 1 - Math.abs(pg - k); act = clamp(act, 0, 1);
+      dots[k].style.width = (6 + 10 * act).toFixed(2) + 'px';
+      dots[k].style.background = rgb(mixL(T('dot'), LP, act));
+    }
+    dots[0].parentNode.style.opacity = da; edt.style.opacity = da; edt.style.color = onC;
+    // media card moves from under the compact tiles to under the page dots [measured row2/row3]
+    var mcy = mcTop(pc);
+    mc.style.transform = 'translateY(' + (mcy + Math.max(0, p - 1) * 40).toFixed(2) + 'px)';
+    dots[0].parentNode.style.transform = edt.style.transform = 'translateY(' + (mcy - MC_F).toFixed(2) + 'px)';   // the page dots and the edit pencil ride just above the media card
+    // notifications are pushed down and fade as the panel grows [estimated]
+    nt.style.transform = 'translateY(' + (lerp(0, 260, pc) + Math.max(0, p - 1) * 60).toFixed(2) + 'px)';
+    nt.style.opacity = clamp(1 - pc * 1.6, 0, 1);
+    nt.style.visibility = pc > 0.62 ? 'hidden' : 'visible';
+    card.style.background = rgb(T('card')); card.style.color = onC;
+    for (k = 0; k < cls.length; k++) { cls[k].style.background = rgb(T('card')); cls[k].style.color = onC; }
+    drawDetail(LP, onpC, onC);
+  }
+
+  // long press: the tile grows into its settings dialog (Expandable transition) [shape estimated]
+  var DR = { x: 24, y: 150, w: 364, h: 226 };
+  function drawDetail(LP, onpC, onC) {
+    if (!detail) { dlg.hidden = true; scrim.style.opacity = 0; scrim.classList.remove('on'); return; }
+    var t = detail, R = tileRect(t), d = dsp.x, dcl = clamp(d, 0, 1);
+    dlg.hidden = false;
+    var x = lerp(R.x, DR.x, d), y = lerp(R.y, DR.y, d), w = lerp(R.w, DR.w, d), h = lerp(R.h, DR.h, d);
+    var r0 = t.dual ? R.h / 2 : Math.min(t.rad.x, R.h / 2);
+    var s = dlg.style;
+    s.left = x.toFixed(2) + 'px'; s.top = y.toFixed(2) + 'px'; s.width = w.toFixed(2) + 'px'; s.height = h.toFixed(2) + 'px';
+    s.borderRadius = lerp(r0, 28, dcl).toFixed(2) + 'px';
+    var from = t.dual ? T('sv') : mixL(T('sv'), T('p'), t.c.x);
+    s.background = rgb(mixL(from, T('dlg'), clamp(d * 1.4, 0, 1)));
+    s.color = onC;
+    dc.style.opacity = clamp((d - 0.45) / 0.55, 0, 1);
+    dc.style.transform = 'scale(' + (w / DR.w).toFixed(4) + ',' + (h / DR.h).toFixed(4) + ')';
+    dc.style.transformOrigin = '0 0';
+    scrim.style.opacity = (0.32 * dcl).toFixed(3);
+    scrim.classList.toggle('on', dsp.t === 1);
+    di.style.background = rgb(LP); di.style.color = onpC;
+    dr.style.background = rgb(T('sv'));
+    sw.classList.toggle('on', t.on); sw.setAttribute('aria-checked', t.on ? 'true' : 'false');
+    sw.style.background = t.on ? rgb(LP) : rgb(T('sch'));
+    swk.style.background = t.on ? onpC : rgb(T('ic'));
+    dd.style.background = rgb(LP); dd.style.color = onpC; ds.style.color = rgb(LP);
+    if (dsp.t === 0 && dsp.done) { detail = null; dlg.hidden = true; scrim.style.opacity = 0; scrim.classList.remove('on'); }
+  }
+  var USE = { wifi: 'Wi-Fi', modes: 'Do Not Disturb', wallet: 'Show cards on lock screen', alarm: 'Alarms', home: 'Show device controls' };
+  function openDetail(t) {
+    detail = t; di.innerHTML = svg(t.icon); dn.textContent = t.name; du.textContent = USE[t.icon] || ('Use ' + t.name.charAt(0).toLowerCase() + t.name.slice(1));
+    dsp.x = 0; dsp.v = 0; aim(dsp, 1); haptic(18); kick();
+  }
+  function closeDetail() { if (!detail) return; aim(dsp, 0); kick(); }
+
+  function toggle(t, real) {
+    if (!t.can) { if (!RM) { t.leg = 1; aim(t.b, BOUNCE); } kick(); return; }   // Wallet / Alarm open their app: press bounce only
+    t.on = !t.on;
+    aim(t.rad, t.on ? R_ON : R_OFF); aim(t.ir, t.on ? IR_ON : IR_OFF); aim(t.c, t.on ? 1 : 0);
+    if (!RM) { t.leg = 1; aim(t.b, BOUNCE); }   // [source: BounceableTileViewModel] animateTo(8 dp) then animateTo(0 dp)
+    if (t === dkTile) aim(th, t.on ? 1 : 0);
+    if (real) haptic(8);
+    kick();
+  }
+  function haptic(ms) { if (navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(ms); } catch (e) {} } }
+
+  var raf = 0, lastT = 0, acc = 0, vis = true, DT = 1 / 240;
+  function busy() {
+    if (!prog.done || !pager.done || !dsp.done || !th.done) return true;
+    return tiles.some(function (t) { return !t.rad.done || !t.ir.done || !t.c.done || !t.b.done || t.leg; });
+  }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } draw(); }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(0.064, (now - lastT) / 1000) : DT; lastT = now; acc += d;
+    while (acc >= DT) {
+      acc -= DT;
+      stepS(prog, DT); stepS(pager, DT); stepS(dsp, DT); stepS(th, DT);
+      tiles.forEach(function (t) {
+        stepS(t.rad, DT); stepS(t.ir, DT); stepS(t.c, DT); stepS(t.b, DT);
+        if (t.leg === 1 && t.b.done) { t.leg = 2; aim(t.b, 0); } else if (t.leg === 2 && t.b.done) t.leg = 0;
+      });
+    }
+    draw();
+    if ((busy() || ghostDrag) && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  // ---------- gestures ----------
+  function toDp(cx, cy) { var r = scr.getBoundingClientRect(), k = r.width / (412 * S); return { x: (cx - r.left) / (k * S), y: (cy - r.top) / (k * S), k: k * S }; }
+  function rubber(v) { return v < 0 ? v * 0.18 : v > 1 ? 1 + (v - 1) * 0.18 : v; }
+  function setOpen(raw) { prog.x = rubber(raw); prog.v = 0; prog.done = true; prog.t = prog.x; if (prog.x < 0.999 && pager.t !== 0) aim(pager, 0); }
+  function releaseOpen(v) {   // v in progress per second; the spring starts with the release velocity
+    var to = (prog.x + v * 0.18) > 0.5 ? 1 : 0;
+    aim(prog, to, v); if (to === 0) aim(pager, 0); kick();
+  }
+  function setPage(raw) { pager.x = raw < 0 ? raw * 0.25 : raw > NP ? NP + (raw - NP) * 0.25 : raw; pager.v = 0; pager.done = true; pager.t = pager.x; }
+  function releasePage(v) { var to = clamp(Math.round(pager.x + v * 0.2), 0, NP); aim(pager, to, v); kick(); }
+  function setBright(xdp) { bright = clamp((xdp - 16 - 48) / (380 - 60), 0, 1); }
+
+  var g = null, touched = false, lpT = 0;
+  function user(touch) { touched = true; stopAuto(); if (!touch) arm(true); }
+  function arm(on) { armed = on; root.classList.toggle('qa-arm', on); }
+  function vel(G, axis) {
+    var a = G.smp[0], z = G.smp[G.smp.length - 1], dt = (z.t - a.t) / 1000;
+    if (dt < 0.012 || performance.now() - z.t > 80) return 0;
+    return (z[axis] - a[axis]) / dt;
+  }
+  scr.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || g) return;
+    user(e.pointerType === 'touch');
+    var P = toDp(e.clientX, e.clientY), tg = e.target;
+    g = { id: e.pointerId, touch: e.pointerType === 'touch', cx: e.clientX, cy: e.clientY, P: P, mode: null, t0: performance.now(),
+      tile: tg.closest ? tg.closest('.aqs-tl') : null, onSl: !!(tg.closest && tg.closest('.sl')) && prog.x > 0.9, onDlg: !!(tg.closest && tg.closest('.dlg')), tg: tg,
+      open0: prog.x, page0: pager.x, smp: [{ t: performance.now(), x: P.x, y: P.y }] };
+    if (detail) { g.tile = null; return; }
+    if (prog.t !== prog.x) { prog.x = prog.x; prog.done = true; prog.v = 0; prog.t = prog.x; g.caught = true; }   // a touch catches the moving panel
+    if (g.tile) {
+      var t = tiles.filter(function (u) { return u.el === g.tile; })[0]; g.t = t;
+      t.el.classList.add('pd');
+      lpT = setTimeout(function () { if (g && !g.mode && g.t === t) { g.mode = 'long'; t.el.classList.remove('pd'); openDetail(t); } }, 450);
+    }
+  });
+  scr.addEventListener('pointermove', function (e) {
+    if (!g || e.pointerId !== g.id) return;
+    var P = toDp(e.clientX, e.clientY), dx = P.x - g.P.x, dy = P.y - g.P.y, now = performance.now();
+    g.smp.push({ t: now, x: P.x, y: P.y }); while (g.smp.length > 2 && now - g.smp[0].t > 90) g.smp.shift();
+    if (!g.mode) {
+      if (Math.hypot(e.clientX - g.cx, e.clientY - g.cy) < 7) return;
+      clearTimeout(lpT); if (g.t) g.t.el.classList.remove('pd');
+      if (detail) { g.mode = 'none'; return; }
+      var horiz = Math.abs(dx) > Math.abs(dy);
+      if (g.onSl && horiz) g.mode = 'slide';
+      else if (horiz && prog.x > 0.95) g.mode = 'page';
+      else if (!horiz) { if (g.touch && !armed) { g.mode = 'none'; return; } g.mode = 'open'; }
+      else g.mode = 'none';
+      try { scr.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (g.mode === 'open') { setOpen(g.open0 + dy / DIST); kick(); }
+    else if (g.mode === 'page') { setPage(g.page0 - dx / PAGE_W); kick(); }
+    else if (g.mode === 'slide') { setBright(P.x); kick(); }
+  });
+  function end(e) {
+    if (!g || e.pointerId !== g.id) return;
+    var G = g; g = null; clearTimeout(lpT);
+    if (G.t) G.t.el.classList.remove('pd');
+    var cancel = e.type === 'pointercancel';
+    if (cancel && G.touch && !armed && !detail) { touched = false; clearTimeout(autoT); autoT = setTimeout(function () { if (vis && !touched) auto(); }, 1500); }   // a touch the page took for scrolling (unarmed) does not count as use: the idle demo comes back
+    if (G.mode === 'open') { releaseOpen(cancel ? 0 : vel(G, 'y') / DIST); return; }
+    if (G.mode === 'page') { releasePage(cancel ? 0 : -vel(G, 'x') / PAGE_W); return; }
+    if (G.mode || cancel) { if (!prog.done || prog.x % 1) releaseOpen(0); return; }
+    if (G.touch && performance.now() - G.t0 < 600) arm(true);   // a clean tap arms touch drags
+    if (G.caught) { releaseOpen(0); return; }
+    // taps
+    if (detail) {
+      if (G.tg.closest('.dd') || !G.onDlg) closeDetail();
+      else if (G.tg.closest('.sw') || G.tg.closest('.dr')) { toggle(detail, true); }
+      else if (G.tg.closest('.ds')) closeDetail();
+      return;
+    }
+    if (G.onSl) { setBright(toDp(e.clientX, e.clientY).x); kick(); return; }
+    if (G.t && tileRect(G.t).a > 0.5) toggle(G.t, true);
+  }
+  scr.addEventListener('pointerup', end);
+  scr.addEventListener('pointercancel', end);
+  scr.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // when armed, keep iOS from scrolling the page under a drag
+  scr.addEventListener('touchmove', function (e) { if (armed && g && g.mode && g.mode !== 'none') e.preventDefault(); }, { passive: false });
+
+  root.addEventListener('keydown', function (e) {
+    var k = e.key, t = e.target.closest ? e.target.closest('.aqs-tl') : null;
+    if (detail && (k === 'Escape' || ((k === 'Enter' || k === ' ') && e.target === dd))) { e.preventDefault(); closeDetail(); return; }
+    if (detail && (k === 'Enter' || k === ' ') && e.target === sw) { e.preventDefault(); toggle(detail, false); return; }
+    if (t && (k === 'Enter' || k === ' ')) { e.preventDefault(); user(false); var tt = tiles.filter(function (u) { return u.el === t; })[0]; if (e.shiftKey) openDetail(tt); else toggle(tt, false); return; }
+    if (k === 'ArrowDown') { e.preventDefault(); user(false); aim(prog, 1); kick(); }
+    else if (k === 'ArrowUp') { e.preventDefault(); user(false); aim(prog, 0); aim(pager, 0); kick(); }
+    else if ((k === 'ArrowRight' || k === 'ArrowLeft') && prog.x > 0.95) { e.preventDefault(); user(false); aim(pager, clamp(Math.round(pager.t) + (k === 'ArrowRight' ? 1 : -1), 0, NP)); kick(); }
+  });
+
+  // ---------- idle demo: a ghost finger runs the whole gesture set ----------
+  var autoT = 0, ghostDrag = null;
+  function gpos(x, y) { gh.style.left = (SCR_X + x * S) + 'px'; gh.style.top = (SCR_Y + y * S) + 'px'; }
+  function gshow(on) { gh.style.opacity = on ? 1 : 0; }
+  function centre(t) { var R = tileRect(t); return { x: R.x + R.w / 2 - (t.span === 2 ? 30 : 0), y: R.y + R.h / 2 }; }
+  function later(ms, f) { autoT = setTimeout(function () { if (vis && !touched) f(); }, ms); }
+  function gTap(t, next) {
+    var c = centre(t); gpos(c.x, c.y); gshow(true); t.el.classList.add('pd');
+    later(170, function () { t.el.classList.remove('pd'); gshow(false); toggle(t, false); next(); });
+  }
+  function gLong(t, next) {
+    var c = centre(t); gpos(c.x, c.y); gshow(true); t.el.classList.add('pd');
+    later(520, function () { t.el.classList.remove('pd'); gshow(false); openDetail(t); next(); });
+  }
+  // a drag that follows an ease, then lets go with its final speed so the spring keeps it
+  function gDrag(x0, y0, x1, y1, ms, kind, next) {
+    var t0 = performance.now(), base = kind === 'open' ? prog.x : kind === 'page' ? pager.x : bright;
+    gpos(x0, y0); gshow(true);
+    ghostDrag = function (now) {
+      var u = clamp((now - t0) / ms, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      var x = lerp(x0, x1, e), y = lerp(y0, y1, e); gpos(x, y);
+      if (kind === 'open') setOpen(base + (y - y0) / DIST); else if (kind === 'page') setPage(base - (x - x0) / PAGE_W); else { setBright(x); kick(); }
+      if (u >= 1) {
+        ghostDrag = null; gshow(false);
+        if (kind === 'open') releaseOpen((y1 - y0) / DIST / (ms / 1000) * 0.9); else if (kind === 'page') releasePage(-(x1 - x0) / PAGE_W / (ms / 1000) * 0.9);
+        next(); return;
+      }
+    };
+    (function loop() { if (!ghostDrag || !vis || touched) { ghostDrag = null; gshow(false); return; } ghostDrag(performance.now()); requestAnimationFrame(loop); })();
+    kick();
+  }
+  var T_ = function (ic) { return tiles.filter(function (t) { return t.icon === ic; })[0]; };
+  function auto() {
+    if (!vis || touched || RM) return;
+    var steps = [
+      function (n) { if (prog.t !== 0) { aim(prog, 0); aim(pager, 0); kick(); later(700, n); } else n(); },
+      function (n) { later(600, function () { gTap(T_('flashlight'), n); }); },
+      function (n) { later(900, function () { gDrag(206, 150, 206, 330, 520, 'open', n); }); },
+      function (n) { later(900, function () { gDrag(16 + 48 + 320 * bright, 180, 150, 180, 600, 'slide', n); }); },
+      function (n) { later(500, function () { gDrag(150, 180, 16 + 48 + 320 * 0.82, 180, 600, 'slide', n); }); },
+      function (n) { later(800, function () { gTap(T_('airplane'), n); }); },
+      function (n) { later(900, function () { gDrag(340, 340, 100, 336, 420, 'page', n); }); },
+      function (n) { later(900, function () { gTap(T_('loc'), n); }); },
+      function (n) { later(700, function () { gTap(T_('dk'), n); }); },
+      function (n) { later(1400, function () { gTap(T_('dk'), n); }); },
+      function (n) { later(900, function () { gDrag(100, 340, 340, 336, 420, 'page', n); }); },
+      function (n) { later(800, function () { gLong(T_('bt'), n); }); },
+      function (n) { later(1500, function () { var c = { x: DR.x + DR.w - 56, y: DR.y + DR.h - 40 }; gpos(c.x, c.y); gshow(true); later(170, function () { gshow(false); closeDetail(); n(); }); }); },
+      function (n) { later(900, function () { gTap(T_('airplane'), n); }); },
+      function (n) { later(800, function () { gDrag(206, 520, 206, 330, 480, 'open', n); }); },
+      function (n) { later(900, function () { gTap(T_('flashlight'), n); }); },
+      function (n) { if (T_('loc').on !== true) toggle(T_('loc'), false); later(1200, n); }
+    ];
+    var i = 0;
+    (function run() { if (!vis || touched) return; var f = steps[i++]; if (!f) { auto(); return; } f(run); })();
+  }
+  function stopAuto() { clearTimeout(autoT); ghostDrag = null; gshow(false); tiles.forEach(function (t) { t.el.classList.remove('pd'); }); }
+
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) arm(true); else arm(false); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) arm(false); }, true);
+  // one device scale for the cropped Android cards: the phone is 200 px wide in a 290 px tall tile (shade, Quick Settings, swipe to dismiss)
+  function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 290, k = Math.min(w - 24, 200 * h / 290) / 187.4;
+    st.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')'; }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  measure(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); draw(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (wave) { if (vis) wave.play(); else wave.pause(); }
+      if (!vis) { stopAuto(); arm(false); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+      else { kick(); if (!touched && !RM) { clearTimeout(autoT); autoT = setTimeout(auto, 700); } }
+    }).observe(root);
+  } else { if (wave) wave.play(); if (!RM) autoT = setTimeout(auto, 700); }
+  draw();
+  ctx.dragArea(root.querySelector('.scr'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+};
+CODE['android-quick-settings-full'] = [
+  '// Quick Settings tiles (AOSP CommonTile.kt, Tile.kt, BounceableTileViewModel.kt)',
+  'const TILE_H = 72, GAP = 6, SIDE = 16;        // dp',
+  'const radius = (on) => (on ? 24 : 50);        // active 24 dp, inactive a 50 dp stadium',
+  'const BOUNCE = 8;                             // dp: the tapped tile grows, its row neighbours shrink',
+  'function rowWidths(widths, tapped, t) {       // t goes 0 to 1 to 0 on two default springs',
+  '  const n = widths.length - 1;',
+  '  return widths.map((w, i) => (i === tapped ? w + BOUNCE * t : w - (n ? BOUNCE * t / n : 0)));',
+  '}',
+  'function springStep(x, v, target, dt, k = 1500, zeta = 1) {   // Compose default spring: colour, radius',
+  '  const a = -k * (x - target) - 2 * zeta * Math.sqrt(k) * v;',
+  '  v += a * dt;',
+  '  return [x + v * dt, v];',
+  '}'
+].join('\n');
+
+/* ---------- Notification swipe dismiss, snap back (native round 2) ---------- */
+demos['notification-swipe-dismiss-snap-back'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="notification-swipe-dismiss-snap-back" role="application" tabindex="0" aria-label="Android notification shade on a Pixel. Drag a notification sideways to dismiss it. Short drags spring back. The ongoing timer cannot be dismissed. With the keyboard, Arrow Right or Arrow Left dismisses the next notification, Arrow Up nudges the timer, and Delete clears all."><div class="ph"><div class="scr pk"><div class="bg" aria-hidden="true"></div><div class="top" aria-hidden="true"></div><div class="rows"><div class="row lk" data-i="0"></div><div class="row" data-i="1"></div><div class="row" data-i="2"></div><div class="row" data-i="3"></div><div class="row" data-i="4"></div><div class="ca"><i class="hi"></i><button type="button" class="clr">Clear all</button><i class="hi"></i></div></div><div class="gf" aria-hidden="true"></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Pixel shade chrome from the kit: blurred wallpaper under the navy shade tint, status bar, 2 x 2 tiles,
+  // real app icons on the rows [measured on a footage frame, ITKg6RRADZ0]
+  root.querySelector('.bg').innerHTML = PK.wallpaper(true) + '<div class="pk-qsbg"></div>';
+  root.querySelector('.top').innerHTML = PK.statusBar({ time: '3:27', date: 'Wed, May 21' }) + PK.hole() +
+    '<div class="qq">' + PK.tile({ icon: 'wifi', label: 'Internet', sub: 'HomeNet', on: true }) + PK.tile({ icon: 'bt', label: 'Bluetooth', on: true, chip: true }) +
+    PK.tile({ icon: 'flashlight', label: 'Flashlight' }) + PK.tile({ icon: 'wallet', label: 'Wallet', sub: 'Tap to open' }) + '</div>';
+  // Internet tile: Wi-Fi with arcs, as in the footage [measured on a footage frame]
+  root.querySelector('.qq .pk-tile svg').innerHTML = '<path d="M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z"/>';
+  var NT = [
+    { app: 'clock', time: '', title: 'Timer', body: '04:32 left', expand: false },
+    { app: 'messages', time: 'now', title: 'Maya', body: 'Dinner at 7? I booked a table.' },
+    { app: 'calendar', time: '12m', title: 'Yoga class, studio B2', body: 'Tomorrow 10:15 to 12:00' },
+    { app: 'photos', time: '1h', title: 'Backup complete', body: '214 photos saved' },
+    { app: 'gmail', time: '2h', title: 'Nora Hale', body: 'Notes from today\'s meeting' }];
+  [].forEach.call(root.querySelectorAll('.row'), function (el, i) { el.innerHTML = PK.notif(NT[i]); });
+  root.querySelector('.row.lk p').className = 'tm';
+  var hi = root.querySelectorAll('.hi'); hi[0].innerHTML = PK.glyph('history'); hi[1].innerHTML = PK.glyph('bell-gear');
+  var ph = root.querySelector('.ph'), scr = root.querySelector('.scr'), box = root.querySelector('.rows');
+  var fg = root.querySelector('.gf'), ca = root.querySelector('.ca'), clr = root.querySelector('.clr'), tm = root.querySelector('.tm');
+  // the phone is laid out in dp (412 x 892 screen). The tile shows the phone from the top (status bar, tiles) down to the Clear all row.
+  var S = 0.3;
+  function fit() {
+    // one device scale for the cropped Android cards: the phone is 200 px wide (shade, Quick Settings, swipe to dismiss).
+    // This card needs 726 dp of the phone (status bar down to Clear all), so its tile is 340 px tall instead of 290.
+    var w = root.clientWidth || 360, h = root.clientHeight || 340;
+    S = Math.min((h - 4) / 726, (w - 24) / 432);
+    ph.style.transform = 'translate(' + ((w - 432 * S) / 2).toFixed(2) + 'px,4px) scale(' + S.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+
+  // [source: AOSP SystemUI SwipeHelper.java, StackStateAnimator.java, main, read 2026-12-07]
+  var W = 380;                       // row width = getTotalTranslationLength
+  var FADE_END = 0.6;                // SWIPE_PROGRESS_FADE_END
+  var FAR = 0.6;                     // SWIPED_FAR_ENOUGH_SIZE_FRACTION
+  var ESC_V = 500, MAX_V = 4000;     // SWIPE_ESCAPE_VELOCITY, MAX_DISMISS_VELOCITY dp/s
+  var DEF_ESC = 200, MAX_ESC = 400;  // DEFAULT / MAX_ESCAPE_ANIMATION_DURATION ms
+  var K = 200, Z = 0.75;             // snap-back SpringForce STIFFNESS_LOW, DAMPING_RATIO_LOW_BOUNCY
+  var MAXF = 0.3;                    // MAX_SCROLL_SIZE_FRACTION: a row that cannot be dismissed stops at 0.3 x its width
+  var REFLOW = 360;                  // ANIMATION_DURATION_STANDARD ms
+  var SLOP = 8;                      // paging touch slop [estimated]
+  var RH = 80, GAP = 2, SEC = 16;    // row height (three text lines), gap in a group, gap between sections [estimated, measured on a footage frame]
+  var BACK = 1500;                   // the rows come back 1.5 s after the last one leaves (demo reset, not OS behaviour)
+
+  function bez(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 28; i++) { t = (lo + hi) / 2; var u = 1 - t, xx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t; if (xx < x) lo = t; else hi = t; }
+      var v = 1 - t; return 3 * v * v * t * y1 + 3 * v * t * t * y2 + t * t * t;
+    };
+  }
+  var FAST_OUT_LINEAR_IN = bez(0.4, 0, 1, 1), FAST_OUT_SLOW_IN = bez(0.4, 0, 0.2, 1);
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  var rows = [].map.call(root.querySelectorAll('.row'), function (el, i) {
+    return { el: el, i: i, lk: el.classList.contains('lk'), tx: 0, v: 0, s: 'idle', h: 1, hs: 0, fly: null };
+  });
+  var dis = rows.filter(function (r) { return !r.lk; });
+  function constrain(d) { var ad = Math.abs(d), m = MAXF * W; if (ad >= W) return d > 0 ? m : -m; return m * Math.sin(d / W * Math.PI / 2); }   // getViewTranslation for a row that cannot be dismissed
+  function alphaOf(r) { return r.lk ? 1 : 1 - clamp(Math.abs(r.tx) / W / FADE_END, 0, 1); }   // getSwipeAlpha
+  function rowY(i) { var y = 0; for (var j = 0; j < i; j++) { y += (RH + GAP) * rows[j].h; if (rows[j].lk) y += SEC - GAP; } return y; }
+  function render() {
+    var vis = dis.filter(function (r) { return r.h > 0.001; });
+    // a row being swiped rounds all four corners, and its neighbours round the corners that face it
+    // [source: NotificationStackScrollLayout.onSwipeBegin -> NotificationRoundnessManager.setViewsAffectedBySwipe(before, swiped, after); radii 28dp / 4dp su_dimens.xml]
+    var sw = null;
+    vis.forEach(function (r) { if (!sw && (r.s === 'drag' || r.s === 'spring' || r.s === 'fly') && Math.abs(r.tx) > 0.5) sw = r; });
+    var k = sw ? vis.indexOf(sw) : -1;
+    rows.forEach(function (r) {
+      var f = r.lk || r === vis[0], l = r.lk || r === vis[vis.length - 1];
+      r.el.classList.toggle('f', f); r.el.classList.toggle('l', l);
+      var cf = clearing && (r.s === 'fly' || r.s === 'collapse');   // Clear all: each leaving row is fully rounded like a swiped one [estimated]
+      r.el.classList.toggle('rt', cf || (!!sw && (r === sw || r === vis[k + 1])));
+      r.el.classList.toggle('rb', cf || (!!sw && (r === sw || r === vis[k - 1])));
+      r.el.style.transform = 'translate(' + r.tx.toFixed(2) + 'px,' + rowY(r.i).toFixed(2) + 'px)';
+      var a = r.s === 'gone' ? 0 : alphaOf(r) * (r.s === 'in' ? r.h : 1);
+      r.el.style.opacity = a.toFixed(3); r.el.style.visibility = a < 0.002 ? 'hidden' : '';
+    });
+    var y = rowY(rows.length) + SEC - GAP, left = dis.reduce(function (n, r) { return n + r.h; }, 0);
+    ca.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+    clr.style.opacity = Math.min(1, left).toFixed(3); clr.style.visibility = left < 0.01 ? 'hidden' : '';
+  }
+
+  var DT = 1 / 240;   // fixed-step spring, Material tokens used directly: c = 2 z sqrt(k), mass 1
+  function springSteps(r, dt) {
+    r.acc = (r.acc || 0) + dt; var c = 2 * Z * Math.sqrt(K);
+    while (r.acc >= DT) { r.acc -= DT; var a = -K * r.tx - c * r.v; r.v += a * DT; r.tx += r.v * DT; }
+    if (Math.abs(r.tx) < 0.3 && Math.abs(r.v) < 4) { r.tx = 0; r.v = 0; r.s = 'idle'; }
+  }
+  function snap(r, v) { r.s = 'spring'; r.v = v; r.acc = 0; if (RM) { r.tx = 0; r.v = 0; r.s = 'idle'; } }
+  function dismiss(r, v, accel) {
+    var tx = r.tx, left = (Math.abs(v) > ESC_V && v < 0) || tx < 0;   // dismissChild direction rule
+    var to = left ? -W - 20 : W + 20, dur = v !== 0 ? Math.min(MAX_ESC, Math.abs(to - tx) * 1000 / Math.abs(v)) : DEF_ESC, ease;
+    if (accel) ease = FAST_OUT_LINEAR_IN;
+    else { var s = Math.abs(v) * dur / 1000 / Math.max(1, Math.abs(to - tx)); ease = s >= 0.995 ? function (x) { return x; } : bez(0.4, 0.4 * s, 1, 1); }   // velocity-matched start [estimated shape]
+    r.s = 'fly'; r.fly = { from: tx, to: to, t0: performance.now(), dur: dur, ease: ease };
+    if (RM) { r.tx = to; r.s = 'gone'; r.h = 0; }
+  }
+  function release(r, v) {
+    v = clamp(v, -MAX_V, MAX_V);
+    if (r.lk) { snap(r, v); kick(); return; }
+    var fast = Math.abs(v) > ESC_V && (v > 0) === (r.tx > 0), far = Math.abs(r.tx) > FAR * W;
+    if (fast || far) dismiss(r, v, !fast); else snap(r, v);
+    kick();
+  }
+  var clearing = false;
+  function clearAll() {   // Clear all: rows leave to the right one after another [estimated stagger]
+    var k = 0; clearing = true;
+    dis.forEach(function (r) { if (r.s === 'idle' || r.s === 'spring') { (function (r, d) { setTimeout(function () { if (r.s === 'idle' || r.s === 'spring') { r.tx = 0; dismiss(r, 0, true); r.fly.to = W + 20; kick(); } }, d); })(r, 60 * k++); } });
+  }
+  function restore() {
+    clearing = false;
+    dis.forEach(function (r) { r.s = 'in'; r.tx = 0; r.v = 0; r.hs = performance.now(); if (RM) { r.s = 'idle'; r.h = 1; } });
+    kick();
+  }
+
+  var raf = 0, vis = true, last = 0, backAt = 0;
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    var busy = autoStep(now);
+    rows.forEach(function (r) {
+      if (r.s === 'spring') { springSteps(r, dt); busy = true; }
+      else if (r.s === 'fly') {
+        var f = r.fly, t = (now - f.t0) / f.dur;
+        if (t >= 1) { r.tx = f.to; r.s = 'collapse'; r.hs = now; } else r.tx = f.from + (f.to - f.from) * f.ease(t);
+        busy = true;
+      } else if (r.s === 'collapse') {
+        var u = (now - r.hs) / REFLOW;
+        if (u >= 1) { r.h = 0; r.s = 'gone'; } else r.h = 1 - FAST_OUT_SLOW_IN(u);
+        busy = true;
+      } else if (r.s === 'in') {
+        var w = (now - r.hs) / REFLOW;
+        if (w >= 1) { r.h = 1; r.s = 'idle'; } else r.h = FAST_OUT_SLOW_IN(w);
+        busy = true;
+      } else if (r.s === 'drag') busy = true;
+    });
+    if (dis.every(function (r) { return r.s === 'gone'; })) {
+      if (!backAt) backAt = now + BACK;
+      if (now >= backAt) { backAt = 0; restore(); }
+      busy = true;
+    } else backAt = 0;
+    render();
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  // the ongoing timer counts down (real UI text)
+  var secs = 272;
+  setInterval(function () { if (!vis) return; secs = secs > 0 ? secs - 1 : 272; tm.textContent = ('0' + Math.floor(secs / 60)).slice(-2) + ':' + ('0' + secs % 60).slice(-2) + ' left'; }, 1000);
+
+  // pointer: rows keep touch-action pan-y, so a vertical page swipe still scrolls; a sideways drag swipes the row
+  var touched = false, drag = null;
+  function user() {
+    if (auto) rows.forEach(function (r) { if (r.s === 'drag') snap(r, 0); });
+    touched = true; auto = null; fg.style.opacity = 0; kick();
+  }
+  function sx(e) { var b = box.getBoundingClientRect(); return (e.clientX - b.left) / S; }
+  rows.forEach(function (r) {
+    r.el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || r.s === 'fly' || r.s === 'collapse' || r.s === 'gone') return;
+      user();
+      var x = sx(e);
+      drag = { r: r, pid: e.pointerId, x0: x, on: r.s === 'spring', raw: r.tx, smp: [{ t: performance.now(), x: x }] };
+      if (drag.on) { r.s = 'drag'; r.v = 0; r.el.classList.add('dg'); }   // catching a springing row grabs it where it is
+      try { r.el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    r.el.addEventListener('pointermove', function (e) {
+      if (!drag || drag.r !== r || e.pointerId !== drag.pid) return;
+      var x = sx(e), now = performance.now();
+      drag.smp.push({ t: now, x: x }); while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift();
+      if (!drag.on) { if (Math.abs(x - drag.x0) < SLOP) return; drag.on = true; drag.x0 = x; r.s = 'drag'; r.el.classList.add('dg'); }
+      var d = x - drag.x0;
+      r.tx = r.lk ? constrain(d) : drag.raw + d;   // follows the finger 1:1, or with resistance when it cannot be dismissed
+      kick();
+    });
+    function end(e) {
+      if (!drag || drag.r !== r || e.pointerId !== drag.pid) return;
+      var d = drag; drag = null; r.el.classList.remove('dg');
+      if (!d.on) return;
+      if (e.type === 'pointercancel') { snap(r, 0); kick(); return; }
+      var a = d.smp[0], z = d.smp[d.smp.length - 1], v = 0;
+      if (z.t - a.t > 10 && performance.now() - z.t < 80) v = (z.x - a.x) / (z.t - a.t) * 1000;
+      release(r, r.lk ? 0 : v);
+    }
+    r.el.addEventListener('pointerup', end);
+    r.el.addEventListener('pointercancel', end);
+  });
+  clr.addEventListener('click', function () { user(); clearAll(); });
+  // keyboard path: the same actions a finger has
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'ArrowUp' && k !== 'Delete') return;
+    if (e.target === clr && k !== 'Delete') return;
+    if ((k === 'ArrowRight' || k === 'ArrowLeft') && !dis.some(function (o) { return o.s === 'idle' || o.s === 'spring'; })) return;   // nothing left to dismiss: the arrows step the site's dialog
+    e.preventDefault(); user();
+    if (k === 'Delete') { clearAll(); return; }
+    if (k === 'ArrowUp') { var lr = rows[0]; if (lr.s === 'idle') { lr.tx = constrain(0.6 * W); snap(lr, 0); kick(); } return; }   // the ongoing row resists and springs back
+    var r = dis.filter(function (o) { return o.s === 'idle' || o.s === 'spring'; })[0];
+    if (r) { r.tx = 0; dismiss(r, k === 'ArrowRight' ? 1600 : -1600, false); kick(); }
+  });
+
+  // idle demo: a slow drag that springs back, a flick, the ongoing row resisting, a far drag, a flick, then the rows return
+  function io(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  var SEQ = [
+    { d: 800 },
+    { d: 900, row: 2, to: 0.46, x0: 150 }, { d: 260, row: 2, to: 0.46, x0: 150 }, { rel: 2, v: 0 },
+    { d: 1200 },
+    { d: 150, row: 1, to: -0.2, x0: 250 }, { rel: 1, v: -1500 },
+    { d: 1300 },
+    { d: 900, row: 0, to: 0.6, x0: 120, lk: 1 }, { d: 300, row: 0, to: 0.6, x0: 120, lk: 1 }, { rel: 0, v: 0 },
+    { d: 1200 },
+    { d: 800, row: 3, to: 0.66, x0: 110 }, { d: 200, row: 3, to: 0.66, x0: 110 }, { rel: 3, v: 0 },
+    { d: 1100 },
+    { d: 150, row: 2, to: 0.2, x0: 110 }, { rel: 2, v: 1600 },
+    { d: 900 },
+    { d: 150, row: 4, to: -0.2, x0: 250 }, { rel: 4, v: -1600 },
+    { d: 3400 }
+  ];
+  var auto = null, autoFrom = 0;
+  function autoStart() { if (touched || RM || !vis) return; auto = { k: 0, t0: performance.now() }; kick(); }
+  function autoStep(now) {
+    if (!auto) return false;
+    var ph = SEQ[auto.k];
+    if (ph.rel !== undefined) { fg.style.opacity = 0; release(rows[ph.rel], ph.v); next(now); return true; }
+    var u = clamp((now - auto.t0) / ph.d, 0, 1);
+    if (ph.row !== undefined) {
+      var rr = rows[ph.row];
+      if (rr.s === 'gone' || rr.s === 'fly' || rr.s === 'collapse') { next(now); return true; }
+      if (rr.s !== 'drag') { rr.s = 'drag'; autoFrom = rr.tx; rr.raw = 0; }
+      var raw = autoFrom + (ph.to * W - autoFrom) * (ph.d > 300 ? io(u) : u);
+      rr.tx = ph.lk ? constrain(raw) : raw;
+      if (now - auto.t0 >= ph.d) autoFrom = raw;
+      var b = box.getBoundingClientRect(), sb = scr.getBoundingClientRect();
+      fg.style.transform = 'translate(' + ((b.left - sb.left) / S + ph.x0 + raw) + 'px,' + ((b.top - sb.top) / S + rowY(ph.row) + RH / 2) + 'px)'; fg.style.opacity = 1;
+    }
+    if (now - auto.t0 >= ph.d) next(now);
+    return true;
+  }
+  function next(now) { auto.k = (auto.k + 1) % SEQ.length; auto.t0 = now; }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (auto) { auto = null; fg.style.opacity = 0; }
+        rows.forEach(function (r) { if (r.s === 'drag' || r.s === 'spring') { r.tx = 0; r.v = 0; r.s = 'idle'; } if (r.s === 'fly' || r.s === 'collapse') { r.s = 'gone'; r.h = 0; } if (r.s === 'in') { r.s = 'idle'; r.h = 1; } });
+        if (dis.every(function (r) { return r.s === 'gone'; })) dis.forEach(function (r) { r.s = 'idle'; r.h = 1; r.tx = 0; });
+        render();
+      } else { if (!auto) autoStart(); kick(); }
+    }).observe(root);
+  } else autoStart();
+  render();
+};
+CODE['notification-swipe-dismiss-snap-back'] = [
+  '// SwipeHelper.java (AOSP): follow and fade, then fly off or spring back',
+  'const FADE_END = 0.6, ESCAPE_V = 500, FAR = 0.6, MAX_V = 4000;   // fractions and dp/s',
+  'const alpha = (tx, w) => 1 - Math.min(1, Math.abs(tx) / w / FADE_END);',
+  'function onRelease(tx, v, w) {',
+  '  v = Math.max(-MAX_V, Math.min(MAX_V, v));',
+  '  if (Math.abs(v) > ESCAPE_V || Math.abs(tx) > FAR * w) {',
+  '    const left = w - Math.abs(tx);',
+  '    const ms = v ? Math.min(400, left * 1000 / Math.abs(v)) : 200;',
+  '    return { flyTo: Math.sign(tx || v) * w, ms };   // FAST_OUT_LINEAR_IN when dismissed by distance',
+  '  }',
+  '  return { springTo: 0, stiffness: 200, damping: 0.75, v };   // STIFFNESS_LOW, DAMPING_RATIO_LOW_BOUNCY',
+  '}'
+].join('\n');
+
+/* ---------- Android swipe-up: Home or Recents (native round 2) ---------- */
+demos['android-swipe-up-home-or-recents'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-swipe-up-home-or-recents" tabindex="0" role="group" aria-label="Pixel phone with gesture navigation and Messages open. Swipe up from the bar at the bottom: flick up to go Home, or swipe up and hold to open Overview. Swipe sideways along the bottom to switch to the previous app. On Home tap an app icon to open it; in Overview tap a card. Keyboard: Arrow Up goes Home, Enter opens Overview, Arrow Right and Arrow Left switch apps."><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr asu-sc"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  // ===== Android 16 Pixel, gesture navigation: swipe up from the handle. Home, Overview or the previous app. =====
+  // Units: dp. Screen 412 x 915 dp [estimated, Pixel 9 class, from the Pixel kit]. Times in ms.
+  // Decision logic follows AOSP Launcher3 android16-release (Quickstep): OtherActivityInputConsumer, MotionPauseDetector,
+  // AbsSwipeUpHandler.calculateEndTarget. Values tagged in the card spec.
+  var W = 412, H = 915, STW = 440, STH = 943, SCK = 1, SCX = 14, SCY = 14;
+  var CARD_TOP = 117, CARD_BOT = 727;                // overview card 0.667 of the screen, top 117 dp, bottom 727 dp [measured: ZNGsS2bGHA4 at 29.7 s; under the 0.7 cap of overview_max_scale, doc]
+  var POSE_S = 0.667, POSE_CY = (CARD_TOP + CARD_BOT) / 2, L = H - CARD_BOT;   // drag length to the overview pose = 188 dp [estimated: bottom edge follows the finger]
+  var PITCH = (POSE_S * W + 16) / POSE_S;            // card + overview_page_spacing 16 dp [doc], in full-size units
+  var RS = 48, RC = 21, ZONE = 56, SLOP = 8;         // screen corner 48 dp [estimated], card corner 21 dp [measured], start zone 56 dp [estimated, generous for a mouse], touch slop 8 dp [estimated]
+  var MIN_PAUSE = 36, V_VSLOW = 0.0285, V_SFAST = 0.285, V_FAST = 1.4, FLING = 0.5, DECEL_F = 0.6, FORCE_PAUSE = 300, QS_DEG = 15;  // [doc] dp/ms
+  var ATTACH = 300, MAXD = 350, DMUL = Math.min(1 / 0.7, 1 / 0.3);                                                                   // [doc] ms
+  var DENS = 2.625;                                  // px per dp on a Pixel 9 [estimated], for StaggeredWorkspaceAnim's px velocity
+  var APPS = {
+    messages: { name: 'Messages', ic: [158, 756], el: 9 },
+    gmail: { name: 'Gmail', ic: [62, 519], el: 0 },
+    photos: { name: 'Photos', ic: [158, 519], el: 1 }
+  };
+  // ===== shared core (same in the iOS and Android exit-gesture frags) =====
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.asu-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  // easing curves. DECELERATE = Android DecelerateInterpolator(1); OVS = Android OvershootInterpolator(1.2) [doc: Interpolators.OVERSHOOT_1_2]
+  var LIN = function (k) { return k; }, DECEL = function (k) { return 1 - (1 - k) * (1 - k); },
+    OVS = function (k) { k -= 1; return k * k * (2.2 * k + 1.2) + 1; },
+    EMPH = function (k) { return 1 - Math.pow(1 - k, 4); },
+    eIn = function (k) { return k * k; }, eOut = function (k) { return 1 - Math.pow(1 - k, 3); },
+    eIO = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+
+  // ---- animation channels: springs (mass 1) and timed tweens, fixed 1/240 s step ----
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x, eps) { var c = { x: x, v: 0, t: x, m: 0, k: 0, c: 0, f: x, d: 1, e: LIN, at: 0, eps: eps || 1e-3 }; chans.push(c); return c; }
+  function snap(c) { c.x = c.t; c.v = 0; c.m = 0; }
+  function set(c, x) { c.x = c.t = c.f = x; c.v = 0; c.m = 0; }
+  // Android form: stiffness k, damping ratio z (SpringForce, mass 1). Velocity in units per second.
+  function spK(c, t, k, z, v, dl) { c.t = t; if (v !== undefined) c.v = v; c.k = k; c.c = 2 * z * Math.sqrt(k); c.m = 1; c.at = NOW + (dl || 0); if (RM) snap(c); kick(); }
+  // Apple form: response (s) and damping ratio: stiffness (2 pi / response)^2
+  function spR(c, t, resp, z, v, dl) { spK(c, t, Math.pow(2 * Math.PI / resp, 2), z, v, dl); }
+  function tw(c, t, dur, ease, dl) { c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; c.v = 0; if (RM || dur <= 0) snap(c); kick(); }
+  function stepC(c) {
+    if (!c.m || NOW < c.at) return;
+    if (c.m === 1) {
+      var dt = DT / 1000, a = -c.k * (c.x - c.t) - c.c * c.v; c.v += a * dt; c.x += c.v * dt;
+      if (Math.abs(c.x - c.t) < c.eps && Math.abs(c.v) < c.eps * 20) snap(c);
+    } else {
+      var p = (NOW - c.at) / c.d; if (p >= 1) snap(c); else c.x = c.f + (c.t - c.f) * c.e(p);
+    }
+  }
+  function job(cs, end) { jobs.push({ cs: cs, end: end }); kick(); }
+  function runJobs() {
+    for (var i = 0; i < jobs.length; i++) {
+      var j = jobs[i], ok = true;
+      for (var k = 0; k < j.cs.length; k++) if (j.cs[k].m) { ok = false; break; }
+      if (ok) { jobs.splice(i, 1); i--; j.end(); }
+    }
+  }
+  function finishAll() { chans.forEach(snap); var n = 0; while (jobs.length && n++ < 20) runJobs(); }
+  var raf = 0, lastT = 0, acc = 0, vis = true;
+  function busy() { return !!g || jobs.length > 0 || chans.some(function (c) { return c.m; }); }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    var d = lastT ? Math.min(100, now - lastT) : DT; lastT = now; acc += d;
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); }
+    if (g) onTick(performance.now());
+    runJobs(); draw();
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  // ---- release velocity: least squares over the last 100 ms of samples [estimated: like Android VelocityTracker LSQ2 horizon];
+  // zero if the finger has not moved for 40 ms before it lifts (VelocityTracker ASSUME_POINTER_STOPPED_TIME) ----
+  function Trk() { this.s = []; }
+  Trk.prototype.add = function (t, x, y) { var s = this.s; if (s.length && t <= s[s.length - 1].t) t = s[s.length - 1].t + 0.01; s.push({ t: t, x: x, y: y }); while (s.length > 2 && t - s[0].t > 100) s.shift(); };
+  Trk.prototype.vel = function (tNow) {   // units per ms
+    var s = this.s, n = s.length; if (n < 2) return { x: 0, y: 0 };
+    var last = s[n - 1]; if (tNow !== undefined && tNow - last.t > 40) return { x: 0, y: 0 };
+    var mt = 0, mx = 0, my = 0, i; for (i = 0; i < n; i++) { mt += s[i].t; mx += s[i].x; my += s[i].y; } mt /= n; mx /= n; my /= n;
+    var stt = 0, stx = 0, sty = 0; for (i = 0; i < n; i++) { var dt = s[i].t - mt; stt += dt * dt; stx += dt * (s[i].x - mx); sty += dt * (s[i].y - my); }
+    return stt < 1e-6 ? { x: 0, y: 0 } : { x: stx / stt, y: sty / stt };
+  };
+
+  // ---- pointer input with the tap-to-arm touch rule ----
+  var g = null, touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { if (!touched) { touched = true; stopAuto(); } }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || pid !== null) return;
+    userIn(); if (e.pointerType !== 'touch') root.classList.add('arm');
+    pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1], performance.now(), true, e.pointerType === 'touch' && !root.classList.contains('arm'));   // unarmed touch: the page may still scroll, so no edge gesture
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1], performance.now()); });
+  function end(e) {
+    if (e.pointerId !== pid) return; pid = null;
+    var p = toScr(e), cancel = e.type === 'pointercancel';
+    if (!cancel && g && !g.moved) root.classList.add('arm');   // a clean tap arms touch dragging
+    up(p[0], p[1], performance.now(), cancel);
+    if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched) startAuto(); }, 1500); }   // the page took the touch for scrolling: not use, the idle demo comes back
+  }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
+
+  // ---- idle demo: a ghost finger runs the same gesture code ----
+  var timers = [], tw_ = 0, autoOn = false;
+  function at(ms, f) { timers.push(setTimeout(f, ms)); }
+  function fpos(x, y) { fg.style.left = (SCX + x * SCK).toFixed(1) + 'px'; fg.style.top = (SCY + y * SCK).toFixed(1) + 'px'; }
+  function gdrag(x0, y0, x1, y1, dur, ease, hold) {
+    var t0 = performance.now();
+    fpos(x0, y0); fg.classList.add('on'); down(x0, y0, t0, false);
+    (function f() {
+      var now = performance.now(), k = Math.min(1, (now - t0) / dur), e = ease(k), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+      fpos(x, y); move(x, y, now);
+      if (k < 1) tw_ = requestAnimationFrame(f);
+      else { tw_ = 0; at(hold || 0, function () { up(x, y, performance.now(), false); fg.classList.remove('on'); }); }
+    })();
+  }
+  function gtap(x, y) {
+    fpos(x, y); fg.classList.add('on'); down(x, y, performance.now(), false);
+    at(130, function () { up(x, y, performance.now(), false); fg.classList.remove('on'); });
+  }
+  function startAuto() { if (touched || RM || autoOn) return; autoOn = true; finishAll(); resetApp(); draw(); at(700, loop); }
+  function stopAuto() {
+    autoOn = false; timers.forEach(clearTimeout); timers = [];
+    if (tw_) { cancelAnimationFrame(tw_); tw_ = 0; } fg.classList.remove('on');
+    if (g && !g.real) up(g.x0, g.y0, performance.now(), true);   // release a ghost press cleanly
+  }
+  function fit() {   // the whole phone, as large as the tile allows, centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 8) / STW, (h - 8) / STH);
+    st.style.transform = 'translate(' + ((w - STW * k) / 2).toFixed(2) + 'px,' + ((h - STH * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  function hapticTick(real, ms) { if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(ms); } catch (e) {} } }
+  // ===== end of shared core =====
+
+  // ---------- build ----------
+  function E(t, c, h, p) { var e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; if (p) p.appendChild(e); return e; }
+  var G2 = PK.glyph;
+  var svgI = function (d, cls) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + d + '</svg>'; };
+  var I_MENU = '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>',
+    I_STAR = '<path d="M12 17.3 18.2 21l-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7l-7.2.6 5.4 4.7-1.6 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    I_PEN = '<path d="M3 17.2V21h3.8L17.8 10 14 6.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8z"/>',
+    I_CHAT = '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7l-4 4V6a2 2 0 0 1 1-2zm3 5v2h10V9zm0 4v2h7v-2z" fill-rule="evenodd"/>',
+    I_MAIL = '<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 3v1l8 5 8-5V8l-8 5z" fill-rule="evenodd"/>',
+    I_VID = '<path d="M4 6h11a2 2 0 0 1 2 2v2.5l4-3v9l-4-3V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',
+    I_PHOTO = '<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 15h12l-4-5.5-3 4-2-2.5z"/>',
+    I_COLL = '<path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/>',
+    I_SPARK = '<path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z"/>';
+  var AV = ['#1A73E8', '#E8710A', '#188038', '#A142F4', '#D93025', '#12B5CB', '#5F6368'];
+  function av(l, c, s) { return '<i class="av" style="background:' + c + ';width:' + s + 'px;height:' + s + 'px;line-height:' + s + 'px;font-size:' + (s * .45).toFixed(0) + 'px">' + l + '</i>'; }
+  function appMessages() {
+    var rows = [['M', 'Mia', 'Dinner at 7?', '2:10 PM', 0], ['T', 'Trip crew', 'Leo: Slides are up', '1:48 PM', 1], ['L', 'Leo', 'Thanks!', '12:31 PM', 2], ['A', 'Ava', 'See you at the gym', '11:05 AM', 3],
+      ['M', 'Mom', 'Call me when you can', 'Tue', 4], ['A', 'Alex', 'Haha yes', 'Mon', 5], ['4', '48210', 'Your verification code is 4821', 'Mon', 6]];
+    var h = '<div class="mtop">' + svgI('<path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>', 'mi') +
+      '<b>Messages</b>' + av('A', '#7B5EA7', 32) + '</div><div class="ml">';
+    rows.forEach(function (r, i) { h += '<div class="mr' + (i < 2 ? ' un' : '') + '">' + av(r[0], AV[r[4]], 44) + '<div class="mt"><b>' + r[1] + '</b><span>' + r[2] + '</span></div><em>' + r[3] + '</em></div>'; });
+    return h + '</div><div class="asu-fab">' + svgI(I_CHAT) + '<b>Start chat</b></div>';
+  }
+  function appGmail() {
+    var rows = [['G', 'Google', 'Security alert', 'A new sign-in on Pixel 9. If this was you, you do not need to do anything.', '3:02 PM', 0, 1], ['L', 'Lena Ward', 'Photos from Saturday', 'Here are the ones from the hike, the light was amazing.', '1:15 PM', 1, 1],
+      ['A', 'Ava Reed', 'Trip plan for Friday', 'Hi all, a reminder that we leave at noon...', '11:40 AM', 2, 0], ['C', 'City Library', 'Your hold is ready', 'Pick up by Dec 12 at the front desk.', 'Nov 30', 3, 0],
+      ['R', 'Rail Tickets', 'Your ticket for Saturday', 'Order 48213. Departure 08:12, track 2.', 'Nov 29', 4, 0]];
+    var h = '<div class="gs">' + svgI(I_MENU) + '<span>Search in mail</span>' + av('A', '#7B5EA7', 32) + '</div><div class="gp">Primary</div><div class="asu-gl">';
+    rows.forEach(function (r) {
+      h += '<div class="gr' + (r[6] ? ' un' : '') + '">' + av(r[0], AV[r[5]], 40) + '<div class="gt"><div><b>' + r[1] + '</b><em>' + r[4] + '</em></div><p>' + r[2] + '</p><span>' + r[3] + '</span></div>' + svgI(I_STAR, 'asu-sr') + '</div>';
+    });
+    return h + '</div><div class="asu-fab g">' + svgI(I_PEN) + '<b>Compose</b></div><div class="asu-bn"><i class="on">' + svgI(I_MAIL) + '</i><i>' + svgI(I_VID) + '</i></div>';
+  }
+  function appPhotos() {
+    var P = ['linear-gradient(170deg,#7fb3e8,#c9dff2 55%,#4d7a3a 56%,#2f5a23)', 'linear-gradient(160deg,#f6b26b,#e06666 60%,#3d2a4a)', 'radial-gradient(circle at 40% 40%,#f3d9a4,#c78b4a 60%,#6b4226)',
+      'linear-gradient(180deg,#1c3d6e,#3f74b5 50%,#d9e7f5 51%,#8fa9c2)', 'linear-gradient(135deg,#2e7d32,#a5d6a7 70%,#e8f5e9)', 'linear-gradient(200deg,#ffe082,#ff8a65 50%,#5d4037)',
+      'radial-gradient(circle at 60% 30%,#fff,#b0bec5 40%,#37474f)', 'linear-gradient(170deg,#90caf9,#e3f2fd 40%,#bcaaa4 41%,#6d4c41)', 'linear-gradient(120deg,#4a148c,#ad1457 50%,#ff8a65)',
+      'linear-gradient(180deg,#80deea,#26a69a 60%,#004d40)', 'radial-gradient(circle at 30% 70%,#ffcc80,#ef6c00 50%,#3e2723)', 'linear-gradient(165deg,#cfd8dc,#90a4ae 50%,#263238)'];
+    var h = '<div class="asu-pt">' + PK.icon('photos', 26) + '<b>Photos</b>' + av('A', '#7B5EA7', 32) + '</div><div class="pl"><div class="ph"><b>Today</b></div><div class="pg">';
+    for (var i = 0; i < 6; i++) h += '<i style="background:' + P[i] + '"></i>';
+    h += '</div><div class="ph"><b>Sat, Dec 6</b></div><div class="pg">';
+    for (i = 6; i < 12; i++) h += '<i style="background:' + P[i] + '"></i>';
+    return h + '</div></div><div class="asu-bn p"><span class="on"><i>' + svgI(I_PHOTO) + '</i>Photos</span><span><i>' + svgI(I_COLL) + '</i>Collections</span><span><i>' + svgI(I_SPARK) + '</i>Create</span></div>';
+  }
+  var BUILD = { messages: appMessages, gmail: appGmail, photos: appPhotos };
+
+  sc.innerHTML = PK.wallpaper() + '<div class="ws">' + PK.home() + '</div><div class="bl">' + PK.wallpaper(true) + '<i class="asu-scrim"></i></div><div class="cards"></div><div class="ovl"></div>' +
+    PK.statusBar({ time: '3:25' }) + PK.hole() + PK.handle();
+  var ws = sc.querySelector('.ws'), bl = sc.querySelector('.bl'), cardsEl = sc.querySelector('.cards'), ovl = sc.querySelector('.ovl'),
+    sb = sc.querySelector('.pk-sb'), hdl = sc.querySelector('.pk-handle');
+  var cards = {}, ovIcons = {};
+  Object.keys(APPS).forEach(function (k) {
+    var cd = E('div', 'cd', '', cardsEl), ct = E('div', 'ct ap-' + k, BUILD[k](), cd), ci = E('div', 'ci', PK.icon(k), cd);
+    cards[k] = { cd: cd, ct: ct, ci: ci };
+    ovIcons[k] = E('div', 'chip', PK.icon(k, 24) + '<b>' + APPS[k].name + '</b>' + G2('chev-down'), ovl);   // app chip at the card's top left [measured]
+  });
+  var acts = E('div', 'acts', '<span class="pk-pill">' + G2('screenshot') + 'Screenshot</span><span class="pk-pill">' + G2('select') + 'Select</span>', ovl);
+  // workspace items for StaggeredWorkspaceAnim, with their row counted from the bottom [doc: StaggeredWorkspaceAnim]
+  var wsItems = [], apEls = ws.querySelectorAll('.pk-app');
+  [].forEach.call(ws.querySelectorAll('.pk-glance,.pk-blob,.pk-app,.pk-search'), function (el) {
+    var mt = /calc\(([\d.]+)/.exec(el.style.top || ''), y = mt ? +mt[1] : (el.classList.contains('pk-search') ? 808 : el.classList.contains('pk-blob') ? 178 : 82);
+    var inv = el.classList.contains('pk-search') ? 0 : y > 700 ? 1 : y > 600 ? 2 : y > 500 ? 3 : y > 150 ? 4 : 5;
+    wsItems.push({ el: el, app: el.classList.contains('pk-app'), inv: inv, ty: C(0, .05), a: C(1) });
+  });
+
+  // ---------- state ----------
+  var tasks = ['messages', 'gmail', 'photos'], r = 0, mode = 'app', page = 0, fly = null, hideIcon = null;
+  var cS = C(1), cY = C(H / 2, .05), cScroll = C(0, .05), cA = C(0), cU = C(0), cAct = C(0), cF = C(1), cBlur = C(1), wsA = C(0), fX = C(0, .05), fY = C(0, .05), fQ = C(0);
+  function pose(shift) {   // window pose for a vertical shift (0 = app, 1 = overview pose) [shape estimated, length from the overview rect]
+    var S, bot;
+    if (shift <= 1) { S = 1 - (1 - POSE_S) * shift; bot = H - shift * L; }
+    else { var e = shift - 1; S = POSE_S - 0.16 * (1 - Math.exp(-e * L / 300)); bot = CARD_BOT - e * L * 0.55; }   // resisted past the overview pose [estimated]
+    return { S: S, Y: bot - H / 2 * S };
+  }
+  function shiftOf(S) { return (1 - S) / (1 - POSE_S); }
+  function rectOf(j) {
+    var S = cS.x, k = tasks[j];
+    if (fly && fly.app === k) {
+      var q = fQ.x; return { x: fX.x, y: fY.x, w: lerp(fly.w0, 58, q), h: lerp(fly.h0, 58, q), r: lerp(fly.r0, 29, q), ia: clamp((q - .5) / .4, 0, 1), fl: 1 };
+    }
+    var off = j === r ? 0 : (j > r ? -1 : 1) * (1 - cA.x) * W * 0.9;   // adjacent pages pushed out until recents attaches [estimated distance]
+    return { x: W / 2 + (cScroll.x - j * PITCH) * S + off, y: cY.x, w: W * S, h: H * S, r: lerp(RS, RC, clamp(shiftOf(S), 0, 1)), ia: 0, fl: 0 };
+  }
+  function draw() {
+    var front = null;
+    for (var j = 0; j < tasks.length; j++) {
+      var k = tasks[j], c = cards[k], R = rectOf(j), on = R.x + R.w / 2 > 0 && R.x - R.w / 2 < W && (mode !== 'home' || R.fl);
+      if (mode === 'app' && !g && !jobs.length && j !== r) on = false;
+      c.cd.style.display = on ? '' : 'none';
+      var oi = ovIcons[k];
+      if (!on) { oi.style.opacity = 0; continue; }
+      if (j === r || R.fl) front = R;
+      c.cd.style.width = R.w.toFixed(2) + 'px'; c.cd.style.height = R.h.toFixed(2) + 'px'; c.cd.style.borderRadius = R.r.toFixed(2) + 'px';
+      c.cd.style.transform = 'translate3d(' + (R.x - R.w / 2).toFixed(2) + 'px,' + (R.y - R.h / 2).toFixed(2) + 'px,0)';
+      c.cd.style.opacity = R.fl ? 1 : cF.x.toFixed(3);
+      var ks = R.w / W; c.ct.style.transform = 'translate3d(0,' + ((R.h - H * ks) / 2).toFixed(2) + 'px,0) scale(' + ks.toFixed(5) + ')';
+      c.ci.style.opacity = R.ia.toFixed(3); c.ci.style.display = R.ia > 0 ? '' : 'none';
+      var is = clamp(cS.x / POSE_S, .6, 1.4), ua = R.fl ? 0 : cU.x * cF.x;
+      oi.style.opacity = ua.toFixed(3);
+      oi.style.transform = 'translate3d(' + (R.x - R.w / 2 + 8 * is).toFixed(2) + 'px,' + (R.y - R.h / 2 + 10 * is).toFixed(2) + 'px,0) scale(' + is.toFixed(4) + ')';
+    }
+    acts.style.opacity = (cAct.x * cF.x).toFixed(3); acts.style.visibility = cAct.x > .01 ? 'visible' : 'hidden';
+    bl.style.opacity = cBlur.x.toFixed(3); bl.style.visibility = cBlur.x > .002 ? 'visible' : 'hidden';
+    ws.style.opacity = wsA.x.toFixed(3); ws.style.visibility = wsA.x > .002 ? 'visible' : 'hidden';
+    wsItems.forEach(function (it) {
+      var hid = hideIcon && it.app && apEls[APPS[hideIcon].el] === it.el;
+      it.el.style.opacity = hid ? 0 : it.a.x.toFixed(3);
+      var ty = it.ty.x.toFixed(2);
+      it.el.style.transform = it.app ? 'translate(-48px,' + (-29 + +ty) + 'px)' : (+ty ? 'translateY(' + ty + 'px)' : '');
+    });
+    var ink = !!front && !front.fl && front.w > W * .97 && front.y - front.h / 2 < 30 && cF.x > .5;
+    sb.classList.toggle('pk-ink', ink); hdl.classList.toggle('pk-ink', ink);
+  }
+  function reorderFront(j) { var k = tasks.splice(j, 1)[0]; tasks.unshift(k); r = 0; page = 0; }
+  function resetApp() {
+    jobs = []; fly = null; hideIcon = null; mode = 'app'; r = 0; page = 0; tasks = ['messages', 'gmail', 'photos'];
+    set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0); set(cAct, 0); set(cF, 1); set(cBlur, 1); set(wsA, 0);
+    wsItems.forEach(function (it) { set(it.ty, 0); set(it.a, 1); });
+  }
+  function stagger(vDpMs) {   // StaggeredWorkspaceAnim [doc]: rows from the bottom, 10 ms apart, start at f x -60 dp, spring 150 / 0.7, alpha 0 to 1 linear 250 ms
+    var f = 0.2 + 0.9 * Math.min(22, Math.abs(vDpMs) * DENS) / 22, y0 = f * -60;
+    set(wsA, 1);
+    wsItems.forEach(function (it) {
+      var dl = (it.inv + 1) * 10; set(it.ty, y0); set(it.a, 0);
+      spK(it.ty, 0, 150, 0.7, 0, dl); tw(it.a, 1, 250, LIN, dl);
+    });
+  }
+
+  // ---------- the motion pause detector (MotionPauseDetector, [doc]) ----------
+  var pd = null;
+  function newPd() { return { paused: false, ever: false, prev: null, dis: true, tm: 0 }; }
+  function pdUpdate(p) {
+    if (pd.dis) p = false;
+    if (pd.paused === p) return;
+    pd.paused = p;
+    if (p && !pd.ever) { pd.ever = true; onFirstPause(); }
+  }
+  function pdAdd(t, vy) {
+    clearTimeout(pd.tm);
+    var P = pd; pd.tm = setTimeout(function () { if (pd === P && g) { pdUpdate(true); kick(); } }, FORCE_PAUSE);   // no event for 300 ms counts as a pause
+    if (pd.prev !== null) {
+      var s = Math.abs(vy), ps = Math.abs(pd.prev), p;
+      if (pd.paused) p = s < V_FAST || ps < V_FAST;
+      else if ((vy < 0) !== (pd.prev < 0)) p = false;
+      else {
+        p = s < V_VSLOW && ps < V_VSLOW;
+        if (!p && !pd.ever) p = s < ps * DECEL_F && s < V_SFAST;   // rapid deceleration, first pause only
+      }
+      pdUpdate(p);
+    }
+    pd.prev = vy;
+  }
+  function setAttached(on) { if (on && cA.t !== 1) tw(cA, 1, ATTACH, DECEL); else if (!on && cA.t !== 0) tw(cA, 0, ATTACH, DECEL); if (on) tw(cU, 1, ATTACH, LIN); }
+  function onFirstPause() { setAttached(true); hapticTick(g && g.real, 8); }   // EFFECT_CLICK haptic [doc]; no visual mark
+
+  // ---------- gestures ----------
+  function down(x, y, t, real, unarmed) {
+    g = { x0: x, y0: y, t0: t, x: x, y: y, real: real, moved: false, trk: new Trk(), kind: 'none' };
+    g.trk.add(t, x, y);
+    if (jobs.length) finishAll();   // a touch during an animation finishes it, then acts on the settled state
+    if (mode === 'app' && y >= H - ZONE && !unarmed) {
+      g.kind = 'edge'; g.started = false; g.quick = false; g.slowHome = false; pd = newPd();
+      set(cBlur, 1); set(wsA, 0);
+    } else if (mode === 'switcher') { g.kind = y >= H - ZONE ? 'swHome' : 'sw'; g.s0 = cScroll.x; }
+    else if (mode === 'home') g.kind = 'home';
+  }
+  function move(x, y, t) {
+    if (!g) return;
+    g.x = x; g.y = y; g.trk.add(t, x, y);
+    var dx = x - g.x0, dy = y - g.y0;
+    if (!g.moved && Math.hypot(dx, dy) > SLOP) g.moved = true;
+    if (g.kind === 'edge') {
+      var up = -dy, deg = Math.atan(up / Math.abs(dx)) * 180 / Math.PI;
+      if (!g.started) { if (!g.moved) return; g.started = true; }
+      g.quick = deg <= QS_DEG;                                   // re-checked on every move [doc]
+      var minMet = up >= MIN_PAUSE; g.slowHome = minMet;
+      pd.dis = !minMet || g.quick;
+      pdAdd(t, g.trk.vel().y);
+      setAttached(pd.ever || g.quick);
+      var sh = Math.max(0, (up - SLOP) / L), P = pose(sh);
+      set(cS, P.S); set(cY, P.Y); set(cScroll, r * PITCH + dx / P.S);
+      g.shift = sh; kick();
+    } else if (g.kind === 'sw' && g.moved) {
+      var s = g.s0 + dx / POSE_S, mx = (tasks.length - 1) * PITCH;
+      if (s < 0) s = s / 3; else if (s > mx) s = mx + (s - mx) / 3;   // rubber band at the ends [estimated]
+      set(cScroll, s); kick();
+    }
+  }
+  function pageFor(vx) {
+    var pos = cScroll.x / PITCH, p;
+    if (Math.abs(vx) > FLING) p = vx > 0 ? Math.floor(pos + 1e-3) + 1 : Math.ceil(pos - 1e-3) - 1; else p = Math.round(pos);
+    return clamp(p, 0, tasks.length - 1);
+  }
+  function onTick(now) {   // a touch panel keeps reporting a resting finger; a mouse does not: feed a still sample after 16 ms of silence [estimated stand-in]
+    if (!g || g.kind !== 'edge' || !g.started) return;
+    var s = g.trk.s, last = s[s.length - 1];
+    if (now - last.t > 16) { g.trk.add(now, g.x, g.y); pdAdd(now, g.trk.vel().y); }
+  }
+  function up(x, y, t, cancel) {
+    if (!g) return;
+    var G = g; g = null; if (pd) clearTimeout(pd.tm);
+    var v = G.trk.vel(t);
+    if (G.kind === 'edge') {
+      if (!G.started) { draw(); return; }
+      var pg = pageFor(v.x), newTask = pg !== r, target;
+      var fling = !pd.paused && Math.abs(v.y) > FLING;
+      if (cancel) target = 'last';
+      else if (fling) {
+        var willNew = newTask && Math.abs(v.x) > Math.abs(v.y);
+        target = v.y > 0 ? (willNew || newTask ? 'new' : 'last') : (willNew ? 'new' : 'home');
+      } else if (newTask && Math.abs(v.x) > FLING) target = 'new';
+      else if (pd.paused) target = 'recents';
+      else if (newTask) target = 'new';
+      else target = v.y < 0 && G.slowHome ? 'home' : 'last';
+      lastDecision = { target: target, paused: pd.paused, fling: fling, vx: +(v.x * 1000).toFixed(0), vy: +(v.y * 1000).toFixed(0), quick: G.quick };
+      endGesture(target, v, fling, G.shift || 0, pg);
+    } else if (G.kind === 'sw') {
+      if (!G.moved && !cancel) swTap(x, y);
+      else { page = pageFor(v.x); tw(cScroll, page * PITCH, 270, DECEL); }
+    } else if (G.kind === 'swHome') {
+      if (!cancel && G.y0 - y > MIN_PAUSE) homeFromSwitcher(); else if (!G.moved && !cancel) swTap(x, y);
+    } else if (G.kind === 'home') {
+      if (!G.moved && !cancel) homeTap(x, y);
+    }
+    draw();
+  }
+  var lastDecision = null;
+  function endGesture(target, v, fling, shift, pg) {
+    var endShift = target === 'home' || target === 'recents' ? 1 : 0, dur;
+    if (!fling) dur = Math.min(MAXD, Math.abs(endShift - shift) * MAXD * DMUL);                                   // [doc]
+    else dur = Math.min(MAXD, 2 * Math.abs((endShift - shift) * L / (v.y || 1e-3)));                               // [doc]
+    mode = 'anim';
+    if (target === 'recents') {
+      tw(cS, POSE_S, dur, OVS); tw(cY, POSE_CY, dur, OVS); page = pg; tw(cScroll, pg * PITCH, Math.max(dur, 270), DECEL);
+      setAttached(true); tw(cU, 1, dur, LIN); tw(cAct, 1, 200, LIN, dur);
+      job([cS, cY, cScroll, cA, cAct], function () { mode = 'switcher'; });
+    } else if (target === 'last' || target === 'new') {
+      var to = target === 'new' ? pg : r;
+      if (target === 'new') setAttached(true);   // the neighbour is visible while it slides in
+      tw(cS, 1, dur, DECEL); tw(cY, H / 2, dur, DECEL); tw(cScroll, to * PITCH, Math.min(MAXD, Math.max(dur, 300)), DECEL); tw(cU, 0, 150, LIN);
+      job([cS, cY, cScroll], function () { r = to; mode = 'app'; set(cA, 0); set(cU, 0); });
+    } else {   // HOME: the window flies into its icon on RectFSpringAnim springs [doc: 200 / 0.8 for x and y, 200 / 0.75 for the rect]
+      var R = rectOf(r), k = tasks[r], ic = APPS[k].ic;
+      fly = { app: k, w0: R.w, h0: R.h, r0: R.r }; hideIcon = k;
+      set(fX, R.x); set(fY, R.y); set(fQ, 0);
+      var vmax = 7619;   // swipe_up_max_velocity 7.619 dp/ms [doc]
+      spK(fX, ic[0], 200, 0.8, clamp(v.x * 1000, -vmax, vmax)); spK(fY, ic[1], 200, 0.8, clamp(v.y * 1000, -vmax, vmax)); spK(fQ, 1, 200, 0.75, 0);
+      setAttached(false); tw(cU, 0, 150, LIN); tw(cBlur, 0, 250, LIN); stagger(v.y);
+      job([fX, fY, fQ], function () { fly = null; hideIcon = null; reorderFront(r); set(cScroll, 0); set(cS, 1); set(cY, H / 2); set(cA, 0); set(cU, 0); mode = 'home'; });
+    }
+  }
+  function cardAt(x, y) {
+    for (var j = 0; j < tasks.length; j++) { var R = rectOf(j); if (Math.abs(x - R.x) <= R.w / 2 && Math.abs(y - R.y) <= R.h / 2) return j; }
+    return -1;
+  }
+  function swTap(x, y) {
+    var j = cardAt(x, y);
+    if (j >= 0) openFromSwitcher(j);
+    else if (!(Math.abs(x - W / 2) < 170 && y > 748 && y < 802)) homeFromSwitcher();   // empty space goes Home; the action buttons do nothing here
+  }
+  function openFromSwitcher(j) {   // launch a task from Overview [estimated timing]
+    mode = 'anim'; page = j;
+    tw(cS, 1, 300, EMPH); tw(cY, H / 2, 300, EMPH); tw(cScroll, j * PITCH, 300, EMPH); tw(cU, 0, 120, LIN); tw(cAct, 0, 100, LIN);
+    job([cS, cY, cScroll], function () { reorderFront(j); set(cScroll, 0); set(cA, 0); mode = 'app'; });
+  }
+  function homeFromSwitcher() {   // Overview to Home: recents fade out, workspace staggers in [estimated timing]
+    mode = 'anim';
+    tw(cF, 0, 200, LIN); tw(cAct, 0, 100, LIN); tw(cBlur, 0, 250, LIN); stagger(0);
+    job([cF, cBlur], function () { reorderFront(page); set(cF, 1); set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0); mode = 'home'; });
+  }
+  function homeTap(x, y) {
+    for (var j = 0; j < tasks.length; j++) {
+      var k = tasks[j], ic = APPS[k].ic;
+      if (Math.abs(x - ic[0]) < 34 && Math.abs(y - ic[1]) < 34) { launch(j); return; }
+    }
+  }
+  function launch(j) {   // open an app from its icon: window grows out of the icon [estimated: about 400 ms, emphasized]
+    reorderFront(j); var k = tasks[0], ic = APPS[k].ic;
+    mode = 'anim'; fly = { app: k, w0: W, h0: H, r0: RS }; hideIcon = k;
+    set(cS, 1); set(cY, H / 2); set(cScroll, 0); set(cA, 0); set(cU, 0);
+    set(fQ, 1); set(fX, ic[0]); set(fY, ic[1]);
+    tw(fQ, 0, 400, EMPH); tw(fX, W / 2, 400, EMPH); tw(fY, H / 2, 400, EMPH); tw(cBlur, 1, 300, LIN); tw(wsA, 0, 250, LIN);
+    job([fQ, fX, fY], function () { fly = null; hideIcon = null; mode = 'app'; });
+  }
+
+  // ---------- keyboard ----------
+  root.addEventListener('keydown', function (e) {
+    if (g || jobs.length) return;
+    var kk = e.key, hit = true;
+    if (mode === 'app') {
+      if (kk === 'ArrowUp') { pd = newPd(); endGesture('home', { x: 0, y: -2.5 }, true, 0, r); }
+      else if (kk === 'Enter' || kk === ' ') { pd = newPd(); setAttached(true); endGesture('recents', { x: 0, y: 0 }, false, 0, r); }
+      else if (kk === 'ArrowRight' && r < tasks.length - 1) { setAttached(true); endGesture('new', { x: 1, y: 0 }, false, 0, r + 1); }
+      else if (kk === 'ArrowLeft' && r > 0) { setAttached(true); endGesture('new', { x: -1, y: 0 }, false, 0, r - 1); }
+      else hit = false;
+    } else if (mode === 'home') { if (kk === 'Enter' || kk === ' ') launch(0); else hit = false; }
+    else if (mode === 'switcher') {
+      if (kk === 'ArrowRight' || kk === 'ArrowLeft') { page = clamp(page + (kk === 'ArrowRight' ? 1 : -1), 0, tasks.length - 1); tw(cScroll, page * PITCH, 270, DECEL); }
+      else if (kk === 'Enter' || kk === ' ') openFromSwitcher(page);
+      else if (kk === 'Escape') homeFromSwitcher();
+      else hit = false;
+    } else hit = false;
+    if (hit) { e.preventDefault(); userIn(); }
+  });
+
+  // ---------- idle demo: flick Home, the same swipe with a pause into Overview, then a sideways quick switch and back ----------
+  function loop() {
+    if (!autoOn) return;
+    var X = W / 2 + 4;
+    gdrag(X, H - 16, X + 8, H - 420, 190, eIn, 0);                         // 1 fast flick up: Home
+    at(1500, function () { var ic = APPS[tasks[0]].ic; gtap(ic[0], ic[1]); });   //   tap the icon to open the app again
+    at(2600, function () { gdrag(X, H - 16, X + 8, H - 250, 460, eOut, 750); });  // 2 the same swipe, slower, then hold: Overview
+    at(5400, function () { gtap(W / 2, POSE_CY + 40); });                   //   tap the card to return
+    at(6800, function () { gdrag(W * .2, H - 18, W * .86, H - 42, 330, eIO, 0); });   // 3 sideways along the bottom: previous app
+    at(8400, function () { gdrag(W * .8, H - 18, W * .14, H - 40, 330, eIO, 0); });   //   and back
+    at(10200, loop);
+  }
+
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        stopAuto(); root.classList.remove('arm');
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (g) { var G0 = g; up(G0.x, G0.y, performance.now(), true); }
+        finishAll(); if (!touched) resetApp(); draw();
+      } else { kick(); startAuto(); }
+    }).observe(root);
+  } else startAuto();
+  resetApp(); draw();
+  ctx.dragArea(root.querySelector('.asu-sc'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+};
+CODE['android-swipe-up-home-or-recents'] = [
+  '// Launcher3 Quickstep (AOSP android16-release): where an upward swipe ends',
+  'function stillPaused(vNow, vPrev, wasPaused, firstPause) {   // vertical speeds in dp/ms, MotionPauseDetector',
+  '  if (wasPaused) return !(Math.abs(vNow) >= 1.4 && Math.abs(vPrev) >= 1.4);',
+  '  if (Math.abs(vNow) < 0.0285 && Math.abs(vPrev) < 0.0285) return true;',
+  '  return firstPause && Math.abs(vNow) < 0.6 * Math.abs(vPrev) && Math.abs(vNow) < 0.285;   // rapid deceleration',
+  '}',
+  'function endTarget(paused, vx, vy, toOtherApp, canSlowSwipeGoHome) {   // calculateEndTarget; vy < 0 is up',
+  '  const fling = !paused && Math.abs(vy) > 0.5;',
+  '  if (fling && vy < 0) return toOtherApp && Math.abs(vx) > Math.abs(vy) ? \'NEW_TASK\' : \'HOME\';',
+  '  if (fling) return toOtherApp ? \'NEW_TASK\' : \'LAST_TASK\';',
+  '  if (toOtherApp && Math.abs(vx) > 0.5) return \'NEW_TASK\';',
+  '  if (paused) return \'RECENTS\';',
+  '  if (toOtherApp) return \'NEW_TASK\';',
+  '  return vy < 0 && canSlowSwipeGoHome ? \'HOME\' : \'LAST_TASK\';',
+  '}'
+].join('\n');
+
+/* ---------- Android Recents carousel (native round 2) ---------- */
+demos['android-recents-carousel'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-recents-carousel" role="application" tabindex="0" aria-label="Android recent apps (Overview) on a Pixel. Swipe sideways to browse the open apps, swipe a card up to close it, tap a card to open it. From an open app, swipe up from the bottom and hold still to come back here. Keys: Left and Right browse, Up arrow closes the centred card, Enter opens, H goes home."><div class="st"><div class="ph"><div class="arc-sc"><div class="dp pk" style="--dp:1px"><div class="wps"></div><div class="wpb"></div><div class="hm"></div><div class="ca"><span>Clear all</span></div><div class="cards"></div><div class="acts"></div><div class="sys"></div></div><div class="fd"></div><div class="fade"></div></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.arc-sc'), cardsEl = root.querySelector('.cards'), hm = root.querySelector('.hm'),
+    wpb = root.querySelector('.wpb'), ca = root.querySelector('.ca'), acts = root.querySelector('.acts'), fd = root.querySelector('.fd'), fade = root.querySelector('.fade');
+  var DEG = String.fromCharCode(176), DOT = String.fromCharCode(183);
+
+  // Everything below is in dp on a 412 x 915 dp phone screen (Pixel 9 class) [estimated: device], drawn at S css px per dp.
+  var SW = 412, SH = 915, S = 280 / 915;
+  var CS = 0.7;                          // [source: dimens.xml] overview_max_scale 0.7 caps the card scale
+  var CW = SW * CS, CH = SH * CS;        // card 288 x 640 dp: screen aspect scaled to fit [source: DeviceProfile / dimens]
+  var GAP = 16, PAGE = CW + GAP;         // [source: dimens.xml] overview_page_spacing 16 dp
+  var CY = (48 + 48 + 16 + (SH - 24 - 24 - 48)) / 2;   // 465.5 dp [source: dimens; insets estimated]
+  var CAX = CW / 2 + GAP + 64;           // clear-all page puts the 128 dp pill in the centre [estimated]
+  var DRAG = (SH - (CY + CH / 2));       // 129 dp: the window bottom follows the finger until it is card size [estimated]
+  var DISMISS_MS = 300;                  // [source: RecentsView.java] DISMISS_TASK_DURATION
+  var SLOP = 18;                         // dp, about 6 css px on this phone
+  // Swipe-up end target [source: AOSP Launcher3 AbsSwipeUpHandler.java calculateEndTarget, MotionPauseDetector.java, quickstep dimens.xml; main, read 2026-12-08]
+  var FLING_SPEED = 0.5;                 // quickstep_fling_threshold_speed 0.5 dp/ms
+  var P_VSLOW = 0.0285, P_SOMEWHAT = 0.285, P_FAST = 1.4, P_DECEL = 0.6;   // motion_pause_detector_speed_* dp/ms, RAPID_DECELERATION_FACTOR
+  var P_FORCE_MS = 300, P_MIN_DISP = 36; // FORCE_PAUSE_TIMEOUT, motion_pause_detector_min_displacement_from_app
+  var ATTACH_MS = 300;                   // RECENTS_ATTACH_DURATION: neighbour cards slide in once the motion pauses
+
+  // ---------- the screens inside each card: Pixel apps in the dark theme, drawn in dp ----------
+  function bx(x, y, w, h, st2, inner) { return '<div style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;' + (st2 || '') + '">' + (inner || '') + '</div>'; }
+  function tx(x, y, s, size, col, wt, ex) { return '<i class="tx" style="left:' + x + 'px;top:' + y + 'px;font-size:' + size + 'px;line-height:' + Math.round(size * 1.35) + 'px;color:' + col + ';font-weight:' + (wt || 400) + ';' + (ex || '') + '">' + s + '</i>'; }
+  function gl(name, x, y, s, col) { return '<b style="left:' + x + 'px;top:' + y + 'px;width:' + s + 'px;height:' + s + 'px;color:' + col + '">' + PK.glyph(name).replace('<svg ', '<svg width="' + s + '" height="' + s + '" ') + '</b>'; }
+  function av(x, y, s, bg, ch) { return bx(x, y, s, s, 'border-radius:50%;background:' + bg + ';display:grid;place-items:center;color:#fff;font-size:' + Math.round(s * 0.42) + 'px;font-weight:500', ch); }
+  function pi(d, x, y, s, col) { return '<b style="left:' + x + 'px;top:' + y + 'px;width:' + s + 'px;height:' + s + 'px"><svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="' + col + '"><path d="' + d + '"/></svg></b>'; }
+  var ON = '#E3E2E7', ONV = '#C4C6D0', SURF = '#121316', SC1 = '#1E1F23', SC2 = '#292A2E', PC = '#364767', OPC = '#D7E2FF';
+  var P = {
+    menu: 'M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z', pen: 'M3 17.2V21h3.8L17.8 10 14 6.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8z',
+    star: 'M12 17.3 6.2 21l1.6-6.6L2.7 10l6.7-.6L12 3.2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6z', chat: 'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7l-5 4V6a2 2 0 0 1 2-2zm3 5v2h10V9zm0 4v2h7v-2z',
+    mail: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 3v.2l8 5 8-5V8l-8 5z', vid: 'M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z',
+    home: 'M12 3 3.5 9.4c-.3.2-.5.6-.5 1V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.6c0-.4-.2-.8-.5-1z', tabs: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h12V6z',
+    lib: 'M4 6h2v14h14v2H6a2 2 0 0 1-2-2zm4-4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 4v8l6-4z', plus: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',
+    img: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5.1 9.4-2.9 3.7-2-2.5L6 17h12z', cal: 'M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v10H5z'
+  };
+  function art(id) {
+    var s = '', i;
+    if (id === 'messages') {
+      s += bx(0, 0, 412, 915, 'background:' + SURF);
+      s += tx(24, 66, 'Messages', 22, ON) + gl('search', 316, 70, 24, ONV) + av(356, 66, 32, '#7B5A3A', 'A');
+      var C = [['Maya', 'Dinner at 7?', '3:12 PM', 1, '#1A73E8'], ['Trip crew', 'You: See you at 9!', '3:04 PM', 0, '#E8710A'], ['Leo', 'Sent a photo', '2:47 PM', 1, '#188038'],
+        ['Mum', 'Call me when you can', '1:30 PM', 0, '#A142F4'], ['Ava', 'Thanks for today', 'Tue', 0, '#D93025'], ['Sam', 'See you tomorrow', 'Tue', 0, '#12B5CB'], ['Nora', 'Liked "Gate 4"', 'Mon', 0, '#E52592'], ['Ben', 'Ok', 'Sun', 0, '#5F6368']];
+      C.forEach(function (c, k) {
+        var y = 124 + k * 76, w = c[3] ? 600 : 400, col = c[3] ? ON : ONV;
+        s += av(16, y + 14, 48, c[4], c[0][0]) + tx(80, y + 14, c[0], 16, ON, w) + tx(80, y + 38, c[1], 14, col, w, 'width:240px') + tx(330, y + 16, c[2], 12, col, w, 'width:62px;text-align:right');
+      });
+      s += bx(236, 818, 160, 56, 'border-radius:16px;background:' + PC) + pi(P.chat, 252, 834, 24, OPC) + tx(288, 834, 'Start chat', 16, OPC, 500);
+    } else if (id === 'gmail') {
+      s += bx(0, 0, 412, 915, 'background:' + SURF);
+      s += bx(16, 56, 380, 56, 'border-radius:28px;background:' + SC2) + pi(P.menu, 32, 72, 24, ONV) + tx(72, 72, 'Search in mail', 16, ONV) + av(348, 68, 32, '#7B5A3A', 'A');
+      s += tx(20, 132, 'Primary', 14, ONV, 500);
+      var M = [['Mia', 'The recipe you asked for', 'Here it is, the one with lemon and thyme', '4m', '#1A73E8', 1], ['Maya', 'Dinner on Saturday?', 'I found a nice place by the river, are you', '1h', '#E8710A', 1],
+        ['Bookshop', 'Your order has shipped', 'Your parcel is on its way and should arrive', '9:02 AM', '#188038', 0], ['Running club', 'Saturday route', 'We meet at the bridge at 10 and run the', 'Yesterday', '#5F6368', 0],
+        ['Leo', 'Re: Bike repair', 'I can look at it on Thursday. Bring the', 'Yesterday', '#A142F4', 0], ['Ava', 'Photos from the trip', '12 photos shared with you', 'May 19', '#D93025', 0], ['Ben', 'Football Tuesday', 'Same time as last week? We need one', 'May 18', '#12B5CB', 0]];
+      M.forEach(function (m, k) {
+        var y = 160 + k * 88, w = m[5] ? 600 : 400, col = m[5] ? ON : ONV;
+        s += av(16, y + 8, 40, m[4], m[0][0]) + tx(72, y + 4, m[0], 16, ON, w, 'width:220px') + tx(72, y + 26, m[1], 14, col, w, 'width:280px') + tx(72, y + 46, m[2], 14, ONV, 400, 'width:280px') +
+          tx(310, y + 6, m[3], 12, col, w, 'width:86px;text-align:right') + pi(P.star, 372, y + 44, 22, '#8E909A');
+      });
+      s += bx(268, 742, 128, 56, 'border-radius:16px;background:' + PC) + pi(P.pen, 284, 758, 24, OPC) + tx(320, 758, 'Compose', 16, OPC, 500);
+      s += bx(0, 811, 412, 104, 'background:' + SC1) + bx(64, 823, 64, 32, 'border-radius:16px;background:' + PC) + pi(P.mail, 84, 827, 24, OPC) + tx(76, 858, 'Mail', 12, ON, 500) + bx(104, 820, 26, 16, 'border-radius:8px;background:#F2B8B5;color:#601410;font-size:11px;font-weight:600;display:grid;place-items:center', '12') +
+        pi(P.vid, 284, 827, 24, ONV) + tx(282, 858, 'Meet', 12, ONV, 500);
+    } else if (id === 'chrome') {
+      s += bx(0, 0, 412, 915, 'background:#1F1F1F');
+      s += pi(P.home, 16, 66, 24, ONV) + bx(52, 56, 268, 44, 'border-radius:22px;background:#2A2A2A') + gl('search', 64, 66, 22, ONV) + tx(96, 66, 'Search or type URL', 16, ONV) +
+        bx(334, 66, 24, 24, 'border:2px solid ' + ONV + ';border-radius:5px;box-sizing:border-box;color:' + ON + ';font-size:12px;font-weight:600;display:grid;place-items:center', '4') + gl('more', 372, 66, 24, ONV);
+      var G = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC04'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
+      s += '<i class="tx" style="left:0;width:412px;top:196px;text-align:center;font-size:60px;line-height:72px;font-weight:500;letter-spacing:-1px">' + G.map(function (g) { return '<span style="color:' + g[1] + '">' + g[0] + '</span>'; }).join('') + '</i>';
+      s += bx(20, 300, 372, 56, 'border-radius:28px;background:#303134') + gl('search', 38, 316, 24, ONV) + tx(74, 316, 'Search Google or type URL', 16, ONV);
+      var T = [['Y', '#FF0000', 'YouTube'], ['W', '#5F6368', 'Wikipedia'], ['N', '#1A73E8', 'News'], ['F', '#188038', 'Forum']];
+      T.forEach(function (t, k) { var x = 40 + k * 88; s += bx(x + 4, 392, 56, 56, 'border-radius:16px;background:#2A2A2A') + av(x + 14, 402, 36, t[1], t[0]) + tx(x - 8, 456, t[2], 12, ONV, 400, 'width:80px;text-align:center'); });
+      s += tx(20, 512, 'Discover', 16, ON, 500);
+      s += bx(20, 548, 372, 200, 'border-radius:24px;background:linear-gradient(160deg,#3B6EA8,#1C3D63 55%,#16263A);overflow:hidden') + bx(20, 748, 372, 92, 'background:#2A2A2A;border-radius:0 0 24px 24px') +
+        tx(36, 760, 'Meteor shower peaks tonight', 16, ON, 500, 'width:340px') + tx(36, 786, 'Sky Weekly ' + DOT + ' 2 hours ago', 12, ONV, 400);
+    } else if (id === 'photos') {
+      s += bx(0, 0, 412, 915, 'background:' + SURF);
+      s += tx(20, 64, 'Photos', 22, ON) + gl('search', 316, 68, 24, ONV) + av(356, 64, 32, '#7B5A3A', 'A');
+      var PH = ['linear-gradient(160deg,#8FC3F0,#5C9BE0 55%,#2E5545 56%,#5D7F49)', 'linear-gradient(135deg,#f9a03f,#d94f70)', 'linear-gradient(170deg,#2f3d6b,#9a6bd1)',
+        'linear-gradient(160deg,#7fd39a,#1f7a52)', 'linear-gradient(200deg,#f3d36b,#e07a2f)', 'linear-gradient(160deg,#5fd4d0,#1a6c86)', 'linear-gradient(135deg,#ff8f8f,#a83a5a)',
+        'linear-gradient(170deg,#9ec5ff,#f0c3e8)', 'linear-gradient(135deg,#ffd29a,#8d5a3a)', 'linear-gradient(160deg,#C9D6E3,#6E8597)', 'linear-gradient(135deg,#c4f08a,#3b8c3a)',
+        'linear-gradient(200deg,#ffb36b,#ff6b9a)', 'linear-gradient(135deg,#6be0ff,#3a5bd9)', 'linear-gradient(160deg,#e8e0c8,#9a8a6a)', 'linear-gradient(135deg,#ff7a59,#7a2a6a)'];
+      s += tx(20, 116, 'Today', 16, ON, 500);
+      for (i = 0; i < 6; i++) s += bx((i % 3) * 138, 150 + Math.floor(i / 3) * 138, 136, 136, 'background:' + PH[i]);
+      s += tx(20, 434, 'Wed, May 21', 16, ON, 500);
+      for (i = 0; i < 9; i++) s += bx((i % 3) * 138, 468 + Math.floor(i / 3) * 138, 136, 136, 'background:' + PH[6 + i]);
+      s += bx(0, 811, 412, 104, 'background:' + SC1) + bx(56, 823, 64, 32, 'border-radius:16px;background:' + PC) + pi(P.img, 76, 827, 24, OPC) + tx(64, 858, 'Photos', 12, ON, 500, 'width:48px;text-align:center') +
+        pi(P.lib, 284, 827, 24, ONV) + tx(262, 858, 'Collections', 12, ONV, 500, 'width:68px;text-align:center');
+    } else if (id === 'calendar') {
+      s += bx(0, 0, 412, 915, 'background:' + SURF);
+      s += pi(P.menu, 20, 66, 24, ONV) + tx(60, 62, 'May', 22, ON) + gl('search', 268, 66, 24, ONV) + pi(P.cal, 312, 66, 24, ONV) + av(356, 62, 32, '#7B5A3A', 'A');
+      var D = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      D.forEach(function (d, k) { var x = 28 + k * 52; s += tx(x, 112, d, 12, ONV, 500, 'width:36px;text-align:center') + bx(x, 132, 36, 36, 'border-radius:18px;' + (k === 2 ? 'background:#B6C7ED' : '')) + tx(x, 138, String(19 + k), 16, k === 2 ? '#071B39' : ON, 500, 'width:36px;text-align:center'); });
+      var hrs = ['8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM'];
+      hrs.forEach(function (h, k) { s += tx(8, 196 + k * 60, h, 11, ONV, 400, 'width:50px;text-align:right') + bx(66, 204 + k * 60, 346, 1, 'background:rgba(255,255,255,.08)'); });
+      var E = [[264, 56, '#B6C7ED', '#071B39', 'Yoga class', '9 to 10 AM'], [384, 116, '#F6AEA9', '#410E0B', 'Team sync', '11 AM to 1 PM'], [564, 56, '#A8DAB5', '#0F3A1C', 'Lunch with Maya', '2 to 3 PM'], [684, 86, '#D2BEEE', '#38294F', 'Focus time', '4 to 5:30 PM']];
+      E.forEach(function (e) { s += bx(72, e[0], 326, e[1] - 4, 'border-radius:12px;background:' + e[2]) + tx(84, e[0] + 8, e[4], 14, e[3], 500) + (e[1] > 60 ? tx(84, e[0] + 28, e[5], 12, e[3], 400) : ''); });
+      s += bx(244, 228, 168, 2, 'background:#F2B8B5') + bx(240, 224, 10, 10, 'border-radius:5px;background:#F2B8B5');
+      s += bx(320, 818, 76, 76, 'border-radius:20px;background:' + PC) + pi(P.plus, 342, 840, 32, OPC);
+    }
+    return s;
+  }
+  var ORDER = ['calendar', 'photos', 'chrome', 'gmail', 'messages'];     // oldest to newest; the newest sits on the right [source: RecentsView sets RTL layout for portrait recents]
+  var NAMES = { calendar: 'Calendar', photos: 'Photos', chrome: 'Chrome', gmail: 'Gmail', messages: 'Messages' };
+
+  // ---------- home screen (launcher), wallpaper, system bars: from the inlined Pixel kit ----------
+  // Launcher positions [measured kit, footage ITKg6RRADZ0 t=8 s]: rows y 519 / 624, hotseat y 756, columns 62 / 158 / 254 / 350, search bar top 808.
+  var HROWS = [['gmail', 'photos', 'play', 'maps'], ['youtube', 'calendar', 'clock', 'settings']], DOCK = ['phone', 'messages', 'chrome', 'camera'];
+  var ICON_AT = {}, LAB = PK.LABEL;
+  HROWS.forEach(function (rw, i) { rw.forEach(function (n, j) { ICON_AT[n] = [PK.COLS[j], 519 + i * 105]; }); });
+  DOCK.forEach(function (n, j) { ICON_AT[n] = [PK.COLS[j], 756]; });
+  // rows for the staggered home reveal, top to bottom: glance + weather, app row 1, app row 2, hotseat, search bar
+  var hrows = [PK.glance() + PK.blob(),
+    HROWS[0].map(function (n, j) { return PK.app(n, LAB[n], PK.COLS[j], 519); }).join(''),
+    HROWS[1].map(function (n, j) { return PK.app(n, LAB[n], PK.COLS[j], 624); }).join(''),
+    DOCK.map(function (n, j) { return PK.app(n, '', PK.COLS[j], 756); }).join(''),
+    PK.searchBar()];
+  hm.innerHTML = '<div class="pk-home">' + hrows.map(function (h) { return '<div class="rw">' + h + '</div>'; }).join('') + '</div>';
+  var rowEls = [].slice.call(hm.querySelectorAll('.rw')), APPEL = {};
+  var appOrder = HROWS[0].concat(HROWS[1], DOCK);
+  [].forEach.call(hm.querySelectorAll('.pk-app'), function (a, i) { APPEL[appOrder[i]] = a; });
+  function hideIcon(id) { for (var k in APPEL) APPEL[k].style.visibility = k === id ? 'hidden' : ''; }   // the target icon hides while the window flies into it (mIgnoredView)
+  root.querySelector('.sys').innerHTML = PK.statusBar({ time: '3:27' }) + PK.hole() + PK.handle();
+  acts.innerHTML = '<div class="pk-pill">' + PK.glyph('screenshot') + 'Screenshot</div><div class="pk-pill">' + PK.glyph('select') + 'Select</div>';
+
+  // ---------- springs (Compose form, fixed 1/240 s step, velocity kept on retarget) ----------
+  function spring(x, k, z, th) { return { x: x, v: 0, t: x, k: k, z: z, th: th, done: true }; }
+  function stepS(s, dt) {
+    if (s.done) return;
+    var a = -s.k * (s.x - s.t) - 2 * s.z * Math.sqrt(s.k) * s.v;
+    s.v += a * dt; s.x += s.v * dt;
+    if (Math.abs(s.x - s.t) < s.th && Math.abs(s.v) < s.th * 10) { s.x = s.t; s.v = 0; s.done = true; }
+  }
+  function aim(s, t, v) { s.t = t; if (v !== undefined) s.v = v; if (RM) { s.x = t; s.v = 0; s.done = true; } else s.done = false; }
+  function hold(s, x) { s.x = x; s.t = x; s.v = 0; s.done = true; }
+  function bez(x1, y1, x2, y2) {
+    return function (t) {
+      if (t <= 0) return 0; if (t >= 1) return 1;
+      var lo = 0, hi = 1, u = t;
+      for (var i = 0; i < 22; i++) { u = (lo + hi) / 2; var x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u; if (x < t) lo = u; else hi = u; }
+      return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+    };
+  }
+  var FOSI = bez(0.4, 0, 0.2, 1);        // [source: Interpolators] FAST_OUT_SLOW_IN = LEGACY (0.4, 0, 0.2, 1)
+  var LOSI = bez(0, 0, 0.2, 1);          // LINEAR_OUT_SLOW_IN, the rest of a dismiss after a drag [estimated]
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  // p: 0 = app full screen, 1 = overview. Spring [estimated]: stiffness 420, damping ratio 0.9
+  var p = spring(0, 420, 0.9, 0.0004);
+  // carousel scroll in dp. Critically damped, stiffness 600: settles in about 270 ms like OVERSCROLL_PAGE_SNAP_ANIMATION_DURATION [source value, spring form estimated]
+  var sx = spring(0, 600, 1, 0.05);
+  // att: neighbour cards attached (1) or held off screen (0) while the swipe has not paused yet [source: AbsSwipeUpHandler maybeUpdateRecentsAttachedState]
+  var att = { x: 0, from: 0, to: 0, t: 0, run: false };
+  // dep: overview background (blur + dim) 0..1
+  var dep = spring(0, 300, 1, 0.002);
+  var mode = 'app', openK = -1, D = null, CA = null, busyReset = false, g = null, FL = null, HR = null, HOMEFADE = null;
+  var tasks = [];
+
+  function mk(id) {
+    var el = document.createElement('div'); el.className = 'tk';
+    el.innerHTML = '<div class="arc-ap"><div class="ct">' + art(id) + '</div><div class="fi">' + PK.icon(id, 120) + '</div></div>';
+    var ic = document.createElement('div'); ic.className = 'chip';
+    ic.innerHTML = PK.icon(id, 32) + '<span>' + NAMES[id] + '</span>' + PK.glyph('chev-down');
+    return { id: id, el: el, ic: ic, ap: el.firstChild, ct: el.firstChild.firstChild, fi: el.firstChild.lastChild, ox: 0, dy: spring(0, 600, 1, 0.3), a: 1, cx: 0, cy: 0, w: 0, h: 0, hide: false };
+  }
+  function mount() { cardsEl.innerHTML = ''; tasks.forEach(function (t) { cardsEl.appendChild(t.el); cardsEl.appendChild(t.ic); }); }
+  function seed(keepNewest) {
+    var newest = keepNewest && tasks.length ? tasks[tasks.length - 1] : null, out = [];
+    ORDER.forEach(function (id) { if (!newest || id !== newest.id) out.push(mk(id)); });
+    if (newest) { newest.ox = 0; hold(newest.dy, 0); newest.a = 1; out.push(newest); } else out.push(out.pop());
+    tasks = out; mount();
+  }
+
+  function R(pp) { return 1 / CS + (1 - 1 / CS) * pp; }   // recents scale: full screen to card [source: getMaxScaleForFullScreen idea; linear map estimated]
+  function maxS() { return Math.max(0, tasks.length - 1) * PAGE + CAX; }
+  function centreIdx() { var n = tasks.length, c = Math.round(Math.min(sx.x, (n - 1) * PAGE) / PAGE); return Math.max(0, Math.min(n - 1, n - 1 - c)); }
+  function setClip(t, k, visH, rad) {   // crop the card to a window of visH dp (unscaled) height, centred, with a corner radius in screen dp
+    if (visH >= SH - 0.5 && rad === null) { t.ap.style.clipPath = ''; t.ap.style.webkitClipPath = ''; return; }
+    var cut = Math.max(0, (SH - visH) / 2), r = (rad / k).toFixed(1);
+    var cp = 'inset(' + cut.toFixed(1) + 'px 0 ' + cut.toFixed(1) + 'px 0 round ' + r + 'px)';
+    t.ap.style.clipPath = cp; t.ap.style.webkitClipPath = cp;
+  }
+
+  function layout() {
+    var n = tasks.length, pp = p.x, Rr = R(pp), yC = SH / 2 + (CY - SH / 2) * pp, k = CS * Rr;
+    var ia = cl((pp - 0.55) / 0.45) * att.x;
+    var aw = att.x;
+    for (var i = 0; i < n; i++) {
+      var t = tasks[i];
+      if (FL && FL.t === t) { flyLayout(t); continue; }
+      var pos = (i - (n - 1)) * PAGE + sx.x + t.ox;
+      var cx = SW / 2 + pos * Rr, cy = yC + t.dy.x;
+      var isRun = (i === n - 1) && (mode === 'app' || g && g.kind === 'in');
+      if (!isRun && i !== n - 1) cx += (1 - aw) * (pos < 0 ? -SW * 0.6 : SW * 0.6);   // detached: neighbours wait off screen [estimated distance]
+      t.cx = cx; t.cy = cy; t.w = SW * k; t.h = SH * k;
+      t.el.style.transform = 'translate3d(' + (cx - SW / 2).toFixed(2) + 'px,' + (cy - SH / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+      var vis = mode === 'home' || mode === 'launch' ? 0 : (i === n - 1 ? 1 : aw);
+      t.el.style.opacity = t.hide ? 0 : t.a * vis;
+      t.el.style.zIndex = (D && D.k === i) ? 3 : 1;
+      setClip(t, k, SH, null);
+      t.ct.style.opacity = 1; t.fi.style.opacity = 0;
+      // chip at the card's top left, 10 dp in [estimated]
+      var chx = cx - t.w / 2 + 10, chy = cy - t.h / 2 + 10;
+      t.ic.style.transform = 'translate3d(' + chx.toFixed(2) + 'px,' + chy.toFixed(2) + 'px,0)';
+      t.ic.style.opacity = t.hide ? 0 : (ia * t.a * (i === n - 1 ? 1 : aw) * (mode === 'home' ? 0 : 1)).toFixed(3);
+      t.ic.style.zIndex = 2;
+    }
+    if (n) {
+      var p0 = (0 - (n - 1)) * PAGE + sx.x + tasks[0].ox;
+      var cax = SW / 2 + (p0 - CW / 2 - GAP - 64) * Rr;
+      ca.style.transform = 'translate3d(' + cax.toFixed(2) + 'px,' + yC.toFixed(2) + 'px,0) scale(' + Rr.toFixed(4) + ')';
+    }
+    var homeish = mode === 'home' || mode === 'flyhome' || mode === 'launch';
+    ca.style.opacity = homeish ? 0 : CA ? (1 - cl(CA.t / 150)) * ia : ia;
+    acts.style.opacity = homeish ? 0 : ia;
+    wpb.style.opacity = cl(dep.x).toFixed(3);
+    if (!HR && mode !== 'launch') hm.style.opacity = homeish ? 1 : 0;
+  }
+
+  // ---------- swipe to home: the window flies into its icon [source: RectFSpringAnim + quickstep config.xml: xy stiffness 200, damping 0.8; scale stiffness 200, damping 0.75] ----------
+  function iconRect(id) { var a = ICON_AT[id] || [206, 756]; return { cx: a[0], cy: a[1], w: 58, h: 58, r: 29 }; }
+  function startFly(t, vx, vy) {
+    var k = t.w / SW, fr = { cx: t.cx, cy: t.cy, w: t.w, h: t.h, r: 48 * k };
+    FL = { t: t, from: fr, to: iconRect(t.id), cx: spring(t.cx, 200, 0.8, 0.05), cy: spring(t.cy, 200, 0.8, 0.05), pr: spring(0, 200, 0.75, 0.0005) };
+    aim(FL.cx, FL.to.cx, vx * 1000); aim(FL.cy, FL.to.cy, vy * 1000); aim(FL.pr, 1, Math.min(6, Math.abs(vy) * 1000 / Math.max(1, fr.h - 58)));
+    if (RM) { hold(FL.cx, FL.to.cx); hold(FL.cy, FL.to.cy); hold(FL.pr, 1); }
+  }
+  function flyLayout(t) {
+    var f = FL, u = f.pr.x;
+    var w = f.from.w + (f.to.w - f.from.w) * u, h = f.from.h + (f.to.h - f.from.h) * u, rad = f.from.r + (f.to.r - f.from.r) * u;
+    var cx = f.cx.x, cy = f.cy.x, k = w / SW;
+    t.cx = cx; t.cy = cy; t.w = w; t.h = h;
+    t.el.style.transform = 'translate3d(' + (cx - SW / 2).toFixed(2) + 'px,' + (cy - SH / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+    setClip(t, k, h / k, rad);
+    // window content hands over to the app icon [estimated: FloatingIconView cross-fade]
+    t.ct.style.opacity = (1 - cl((u - 0.15) / 0.45)).toFixed(3);
+    t.fi.style.opacity = cl((u - 0.3) / 0.4).toFixed(3);
+    t.ap.style.backgroundColor = 'rgba(18,19,22,' + (1 - cl((u - 0.3) / 0.4)).toFixed(3) + ')';   // the window surface goes, the icon plate stays
+    t.fi.style.transform = 'scale(' + (Math.min(w, h) / k / 120).toFixed(4) + ')';
+    if (f.launch) {
+      // open from a home icon: the glyph keeps its launcher size (58 dp on screen) and hands over to the window by a quarter of the way;
+      // only the plate grows, from a circle into the rounded window [estimated]
+      t.fi.style.transform = 'scale(' + (58 / Math.max(0.05, k) / 120).toFixed(4) + ')';
+      t.fi.style.opacity = (1 - cl(u / 0.25)).toFixed(3);
+      t.ct.style.opacity = cl((u - 0.08) / 0.2).toFixed(3);
+      t.ap.style.backgroundColor = 'rgba(18,19,22,' + cl(u / 0.12).toFixed(3) + ')';
+    }
+    t.el.style.opacity = 1;   // the flying window ends as the icon itself; the real icon shows again when it lands
+    t.el.style.zIndex = 3;
+    t.ap.style.boxShadow = 'none';
+    t.ic.style.opacity = 0;
+  }
+  function endFly() {
+    var f = FL; FL = null; if (!f) return;
+    hideIcon(null);
+    f.t.ap.style.boxShadow = ''; f.t.ap.style.backgroundColor = ''; setClip(f.t, 1, SH, null);
+    if (f.launch) { mode = 'app'; hold(p, 0); hold(sx, 0); hold(dep, 0); att.x = 0; }
+    else { mode = 'home'; }
+  }
+  // home reveal [source: StaggeredWorkspaceAnim.java: rows from the bottom, start delay (row + 1) x 10 ms, alpha 0 to 1 LINEAR 250 ms,
+  // translationY from transFactor x swipe_up_max_workspace_trans_y (-60 dp) to 0 on a spring, stiffness 150, damping 0.7; transFactor = 0.2 + 0.9 x |v| / 22]
+  function startHomeReveal(vy) {
+    var tf = Math.min(1.1, 0.2 + 0.9 * Math.abs(vy) / 22 * 10), y0 = tf * -60;   // velocity unit mapping to the source's px/ms constant [estimated]
+    HR = { t: 0, rows: rowEls.map(function (el, i) { var inv = rowEls.length - 1 - i; return { el: el, d: (inv + 1) * 10, s: spring(y0, 150, 0.7, 0.05), on: false }; }) };
+    hm.style.opacity = 1;
+    HR.rows.forEach(function (r) { r.el.style.opacity = 0; r.el.style.transform = 'translateY(' + y0.toFixed(1) + 'px)'; });
+    if (RM) { HR.rows.forEach(function (r) { r.el.style.opacity = 1; r.el.style.transform = ''; }); HR = null; }
+  }
+  function stepHome(ms) {
+    HR.t += ms; var all = true;
+    HR.rows.forEach(function (r) {
+      var lt = HR.t - r.d; if (lt < 0) { all = false; return; }
+      if (!r.on) { r.on = true; aim(r.s, 0, 0); }
+      r.el.style.opacity = cl(lt / 250).toFixed(3);
+      r.el.style.transform = 'translateY(' + r.s.x.toFixed(2) + 'px)';
+      if (lt < 250 || !r.s.done) all = false;
+    });
+    if (all) { HR.rows.forEach(function (r) { r.el.style.transform = ''; r.el.style.opacity = 1; }); HR = null; }
+  }
+  function goHome(vx, vy) {   // vx, vy dp/ms
+    var t = tasks[tasks.length - 1]; if (!t) return;
+    openK = -1; mode = 'flyhome'; hold(sx, sx.x);
+    layout(); startFly(t, vx, vy); aim(dep, 0); att.run = false; hideIcon(t.id);
+    startHomeReveal(vy);
+  }
+  function launchFromHome(id) {   // tapping an icon on the home screen opens that app: the window grows out of the icon [estimated, reverse of the fly]
+    var k = -1; for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) k = i;
+    var t; if (k < 0) { t = mk(id); tasks.push(t); mount(); } else { t = tasks.splice(k, 1)[0]; tasks.push(t); mount(); }
+    tasks.forEach(function (o) { o.hide = false; });
+    var ir = iconRect(id);
+    FL = { t: t, launch: true, from: ir, to: { cx: SW / 2, cy: SH / 2, w: SW, h: SH, r: 48 }, cx: spring(ir.cx, 200, 0.8, 0.05), cy: spring(ir.cy, 200, 0.8, 0.05), pr: spring(0, 200, 0.75, 0.0005) };
+    FL.from = { cx: ir.cx, cy: ir.cy, w: 58, h: 58, r: 29 };
+    aim(FL.cx, SW / 2); aim(FL.cy, SH / 2); aim(FL.pr, 1);
+    if (RM) { hold(FL.cx, SW / 2); hold(FL.cy, SH / 2); hold(FL.pr, 1); }
+    mode = 'launch'; hold(p, 0); hold(sx, 0);
+    kick();
+  }
+  function flyStep() {
+    if (!FL) return;
+    var f = FL;
+    if (f.launch) {   // icon to window: icon fades out, window content fades in
+      var u = f.pr.x;
+      flyLayout(f.t);
+      // launch styling lives in flyLayout, which layout() calls every frame
+      hm.style.opacity = (1 - cl((u - 0.5) / 0.5)).toFixed(3);
+    }
+    if (f.cx.done && f.cy.done && f.pr.done) endFly();
+  }
+
+  // ---------- gestures (all in dp) ----------
+  function hitCard(x, y) {
+    for (var i = tasks.length - 1; i >= 0; i--) { var t = tasks[i]; if (Math.abs(x - t.cx) < t.w / 2 && Math.abs(y - t.cy) < t.h / 2) return i; }
+    return -1;
+  }
+  function hitCA(x, y) { var r = ca.getBoundingClientRect(), s = sc.getBoundingClientRect(); var f = SW / s.width; return x > (r.left - s.left) * f && x < (r.right - s.left) * f && y > (r.top - s.top) * f && y < (r.bottom - s.top) * f; }
+  function hitIcon(x, y) {
+    for (var id in ICON_AT) { var a = ICON_AT[id]; if (Math.abs(x - a[0]) < 36 && Math.abs(y - a[1]) < 40) return id; }
+    return null;
+  }
+
+  function gStart(x, y, tm) {
+    if (g) gEnd(tm, true);
+    if (FL) { hold(FL.cx, FL.cx.t); hold(FL.cy, FL.cy.t); hold(FL.pr, 1); flyStep(); if (FL) endFly(); }   // a new touch lands the flying window at once
+    if (busyReset || CA) return;
+    if (D) finishDismiss();
+    if (openK >= 0) { if (p.x < 0.08) finishOpen(); else openK = -1; }
+    var kind = 'none', hit = -1;
+    if (mode === 'app') { if (y > SH * 0.66) kind = 'in'; }
+    else if (mode === 'home') { var hi = hitIcon(x, y); kind = hi ? 'icon' : 'none'; g = { kind: kind, icon: hi, x0: x, y0: y, axis: null, smp: [{ t: tm, x: x, y: y }] }; return; }
+    else { hit = hitCard(x, y); kind = hit >= 0 ? 'card' : hitCA(x, y) ? 'ca' : y > SH - 48 ? 'ovUp' : 'bg'; }   // bottom 48 dp = gesture bar: swipe up there in Overview goes Home [estimated zone; Launcher OverviewInputConsumer]
+    g = { kind: kind, hit: hit, x0: x, y0: y, axis: null, smp: [{ t: tm, x: x, y: y }], s0: sx.x, p0: p.x, d0: hit >= 0 ? tasks[hit].dy.x : 0,
+      paused: false, everPaused: false, prevSp: null, lastMove: tm, disp: 0 };
+    if (kind === 'in' || kind === 'card' || kind === 'bg' || kind === 'ovUp') { hold(sx, sx.x); g.s0 = sx.x; }
+    if (kind === 'in') { hold(p, p.x); g.p0 = p.x; att.x = 0; att.run = false; }
+    kick();
+  }
+  function winVel(tm) {   // y velocity over the last 40 ms, dp/ms (the VelocityTracker idea) [estimated window]
+    var a = null, z = g.smp[g.smp.length - 1];
+    for (var i = g.smp.length - 1; i >= 0; i--) { if (tm - g.smp[i].t > 40) break; a = g.smp[i]; }
+    if (!a || z.t - a.t < 6) return null;
+    return (z.y - a.y) / (z.t - a.t);
+  }
+  function setPaused(on) {
+    if (g.disp < P_MIN_DISP) on = false;               // too close to the app: pause not allowed yet
+    if (on === g.paused) return;
+    g.paused = on;
+    if (on && !g.everPaused) { g.everPaused = true; att.from = att.x; att.to = 1; att.t = 0; att.run = true; if (RM) { att.x = 1; att.run = false; } aim(dep, 1); }
+  }
+  function pauseCheck(tm) {   // MotionPauseDetector.checkMotionPaused
+    var v = winVel(tm); if (v === null) return;
+    var sp = Math.abs(v), prev = g.prevSp, on;
+    if (prev === null) { g.prevSp = sp; g.prevV = v; return; }
+    if (g.paused) on = sp < P_FAST || prev < P_FAST;
+    else if ((v < 0) !== (g.prevV < 0)) on = false;
+    else {
+      on = sp < P_VSLOW && prev < P_VSLOW;
+      if (!on && !g.everPaused) on = sp < prev * P_DECEL && sp < P_SOMEWHAT;
+    }
+    g.prevSp = sp; g.prevV = v;
+    setPaused(on);
+  }
+  function gMove(x, y, tm) {
+    if (!g) return;
+    g.smp.push({ t: tm, x: x, y: y }); while (g.smp.length > 2 && tm - g.smp[0].t > 100) g.smp.shift();
+    var dx = x - g.x0, dy = y - g.y0;
+    if (!g.axis) {
+      if (Math.sqrt(dx * dx + dy * dy) < SLOP) return;
+      if (g.kind === 'icon') { g.kind = 'none'; }
+      if (g.kind === 'in') g.axis = 'in';
+      else if (g.kind === 'ovUp') g.axis = dy < 0 && Math.abs(dy) > Math.abs(dx) ? 'u' : 'h';
+      else if (g.kind === 'card' && dy < 0 && Math.abs(dy) > Math.abs(dx)) g.axis = 'v';
+      else if (g.kind === 'none') g.axis = 'x';
+      else g.axis = 'h';
+    }
+    if (g.axis === 'in') {
+      g.lastMove = tm; g.disp = Math.max(g.disp, -dy);
+      pauseCheck(tm);
+      var raw = g.p0 + (-dy) / DRAG;
+      hold(p, raw > 1 ? 1 + Math.min(0.6, (raw - 1) * 0.5) : Math.max(0, raw));
+      hold(sx, g.s0 + dx / R(p.x));
+      if (p.x > 0.02) aim(dep, g.everPaused ? 1 : Math.min(1, p.x));
+      // sideways along the bar: likely to start a new task, so recents attaches too (mIsLikelyToStartNewTask) [source: AbsSwipeUpHandler; 40 dp trigger estimated]
+      if (!g.everPaused && !g.likely && Math.abs(sx.x - g.s0) > 40) { g.likely = true; att.from = att.x; att.to = 1; att.t = 0; att.run = true; if (RM) { att.x = 1; att.run = false; } }
+    } else if (g.axis === 'h') {
+      if (mode !== 'ov') return;
+      var s = g.s0 + dx / R(p.x), m = maxS();
+      if (s < 0) s = s * 0.33; else if (s > m) s = m + (s - m) * 0.33;   // rubber band past the ends [estimated]
+      hold(sx, s);
+    } else if (g.axis === 'v') {
+      hold(tasks[g.hit].dy, dy < 0 ? g.d0 + dy : g.d0 + dy * 0.15);
+    }
+    kick();
+  }
+  function vel() {
+    var a = g.smp[0], z = g.smp[g.smp.length - 1], dt = z.t - a.t;
+    if (dt < 10 || now() - z.t > 80) return [0, 0];
+    return [(z.x - a.x) / dt, (z.y - a.y) / dt];     // dp per ms
+  }
+  function snap(vx) {
+    var vs = vx / R(p.x), proj = sx.x + vs * 120, n = tasks.length, best = 0, bd = 1e9;
+    var pts = []; for (var i = 0; i < n; i++) pts.push(i * PAGE); pts.push((n - 1) * PAGE + CAX);
+    pts.forEach(function (q) { var d = Math.abs(q - proj); if (d < bd) { bd = d; best = q; } });
+    aim(sx, best, vs * 1000);
+  }
+  var lastTarget = '';
+  function gEnd(tm, cancel) {
+    if (!g) return;
+    var v = cancel ? [0, 0] : vel();
+    var G2 = g; g = null;
+    if (G2.kind === 'icon' && !G2.axis && !cancel) { launchFromHome(G2.icon); kick(); return; }
+    if (mode === 'home') { kick(); return; }
+    if (G2.axis === 'u') {   // swipe up from the gesture bar in Overview: Home if it went far or fast enough [estimated: 40 dp or 0.5 dp/ms]
+      var lz = G2.smp[G2.smp.length - 1];
+      if (!cancel && mode === 'ov' && (G2.y0 - lz.y > 40 || v[1] < -FLING_SPEED)) goHomeFromOverview(); else if (mode === 'ov') snap(0);
+      kick(); return;
+    }
+    if (G2.axis === 'in') {
+      // calculateEndTarget: fling = not paused and |vy| > 0.5 dp/ms. Fling up = HOME, fling down = LAST_TASK.
+      // Not a fling: paused = RECENTS; scrolled to another card = NEW_TASK; still moving up = HOME; else LAST_TASK.
+      var isFling = !G2.paused && Math.abs(v[1]) > FLING_SPEED, moved = Math.abs(sx.x) > PAGE * 0.5, target;
+      if (cancel) target = 'last';
+      else if (isFling) target = v[1] < 0 ? (moved && Math.abs(v[0]) > Math.abs(v[1]) ? 'new' : 'home') : (moved ? 'new' : 'last');
+      else if (moved && Math.abs(v[0]) > FLING_SPEED) target = 'new';
+      else if (G2.paused) target = 'recents';
+      else if (moved) target = 'new';
+      else target = v[1] < 0 ? 'home' : 'last';
+      lastTarget = target;
+      if (target === 'home') { goHome(v[0], v[1]); }
+      else if (target === 'recents') {
+        aim(p, 1, Math.max(-3, Math.min(3, -v[1] / DRAG * 1000))); mode = 'ov'; snap(v[0]); aim(dep, 1);
+        if (!G2.everPaused) { att.from = att.x; att.to = 1; att.t = 0; att.run = true; }
+      } else if (target === 'new') { var c = centreIdx(); mode = 'ov'; if (att.to !== 1 || !att.run && att.x < 1) { att.from = att.x; att.to = 1; att.t = 0; att.run = true; } open(c); }
+      else { aim(p, 0, Math.max(-3, Math.min(3, -v[1] / DRAG * 1000))); aim(sx, 0, 0); mode = 'app'; aim(dep, 0); att.to = 0; att.from = att.x; att.t = 0; att.run = true; }
+    } else if (G2.axis === 'h' || G2.axis === 'x') {
+      if (mode === 'ov') snap(v[0]); else aim(sx, 0);
+    } else if (G2.axis === 'v') {
+      var t = tasks[G2.hit], CHR = CH * R(p.x);
+      if (!cancel && v[1] < 0.3 && (-t.dy.x > CHR * 0.5 || -v[1] > 0.6)) startDismiss(G2.hit, -t.dy.x / (2 * CHR), -v[1]);   // 0.6 dp/ms = recents_fast_fling_velocity 600 dp/s [source value, use estimated]
+      else aim(t.dy, 0, v[1] * 1000);
+    } else if (!cancel) {   // a tap
+      if (G2.kind === 'card') open(G2.hit);
+      else if (G2.kind === 'ca') clearAll();
+      else if ((G2.kind === 'bg' || G2.kind === 'ovUp') && mode === 'ov') goHomeFromOverview();
+    } else if (mode === 'ov') snap(0);
+    kick();
+  }
+  function goHomeFromOverview() {   // tap on the empty background in recents goes home [estimated: Launcher behaviour]
+    mode = 'home'; aim(dep, 0); startHomeReveal(0); hold(p, 1);
+  }
+
+  // ---------- actions ----------
+  function open(k) {
+    if (k < 0 || k >= tasks.length) return;
+    mode = 'app'; openK = k;
+    aim(p, 0); aim(sx, (tasks.length - 1 - k) * PAGE); aim(dep, 0);
+    kick();
+  }
+  function finishOpen() {
+    var k = openK; openK = -1;
+    if (k < 0 || k >= tasks.length) return;
+    var t = tasks.splice(k, 1)[0]; tasks.push(t);   // the opened app becomes the newest
+    hold(sx, 0); hold(p, 0); att.x = 0; att.run = false;
+    if (tasks.length < 4) seed(true); else mount();
+  }
+  // dismiss: one 300 ms player with FAST_OUT_SLOW_IN; card goes up 2x its height, alpha snaps to 0 at half way,
+  // neighbours slide LINEAR from 0.55 (+0.05 per step) to the end [source: RecentsView.java createTaskDismissAnimation]
+  function startDismiss(k, u0, vUp) {
+    if (D) finishDismiss();
+    var n = tasks.length, c = centreIdx(), CHR = CH * R(p.x);
+    u0 = cl(u0 || 0);
+    var dur = DISMISS_MS * (1 - u0);
+    if (vUp > 0) dur = Math.max(110, Math.min(dur, 2 * CHR * (1 - u0) / vUp * 1.6));
+    D = { k: k, u0: u0, u: u0, t: 0, dur: RM ? 1 : dur, ease: u0 > 0 ? LOSI : FOSI, CHR: CHR,
+      side: (k > c || (k === c && k === 0)) ? -1 : 1 };   // -1: newer cards slide left, +1: older cards slide right
+    kick();
+  }
+  function stepDismiss(ms) {
+    D.t += ms;
+    var f = cl(D.t / D.dur); D.u = D.u0 + (1 - D.u0) * D.ease(f);
+    var t = tasks[D.k]; hold(t.dy, -2 * D.CHR * D.u); t.a = D.u >= 0.5 ? 0 : 1;
+    for (var i = 0; i < tasks.length; i++) {
+      if (i === D.k) continue;
+      var moves = D.side > 0 ? i < D.k : i > D.k; if (!moves) { tasks[i].ox = 0; continue; }
+      var stg = Math.abs(i - D.k) - 1, s0 = Math.min(0.9, 0.55 + 0.05 * stg);
+      tasks[i].ox = D.side * PAGE * cl((D.u - s0) / (1 - s0));
+    }
+    if (f >= 1) finishDismiss();
+  }
+  function finishDismiss() {
+    var d = D; D = null; if (!d) return;
+    var t = tasks.splice(d.k, 1)[0]; if (t.el.parentNode) { t.el.remove(); t.ic.remove(); }
+    tasks.forEach(function (o) { o.ox = 0; });
+    if (d.side < 0) { sx.x -= PAGE; sx.t -= PAGE; }
+    if (!tasks.length) { reset(); return; }
+    var m = (tasks.length - 1) * PAGE; if (sx.t > m + 1 && sx.t < m + CAX - 1) aim(sx, m); if (sx.t > m + CAX) aim(sx, m + CAX); if (sx.t < 0) aim(sx, 0);
+    if (sx.x < -0.5 || sx.x > m + CAX + 0.5) aim(sx, Math.max(0, Math.min(m, sx.x)));
+  }
+  function clearAll() { if (CA || !tasks.length) return; CA = { t: 0, H: CH * R(p.x) }; kick(); }
+  function stepCA(ms) {
+    CA.t += ms; var f = cl(CA.t / (RM ? 1 : DISMISS_MS)), u = FOSI(f);
+    tasks.forEach(function (t) { hold(t.dy, -2 * CA.H * u); t.a = u >= 0.5 ? 0 : 1; });
+    if (f >= 1) { CA = null; reset(); }
+  }
+  function reset() {
+    if (busyReset) return; busyReset = true; fade.style.opacity = 1;
+    setTimeout(function () {
+      tasks = []; seed(false); FL = null; HR = null; rowEls.forEach(function (el) { el.style.opacity = 1; el.style.transform = ''; });
+      hold(p, 1); hold(sx, 0); hold(dep, 1); att.x = 1; att.run = false;
+      mode = 'ov'; openK = -1; D = null; CA = null;
+      layout(); fade.style.opacity = 0; busyReset = false;
+    }, RM ? 0 : 260);
+  }
+
+  // ---------- loop ----------
+  var raf = 0, lastT = 0, acc = 0, vis = true, DT = 1 / 240;
+  function now() { return performance.now(); }
+  function busy() {
+    if (!p.done || !sx.done || !dep.done || att.run || D || CA || openK >= 0 || ghost || g || FL || HR) return true;
+    for (var i = 0; i < tasks.length; i++) if (!tasks[i].dy.done) return true;
+    return false;
+  }
+  function kick() { if (!raf && vis) { lastT = 0; raf = requestAnimationFrame(frame); } layout(); }
+  function frame(tn) {
+    raf = 0;
+    var d = lastT ? Math.min(0.064, (tn - lastT) / 1000) : DT; lastT = tn;
+    if (ghost) stepGhost(d * 1000);
+    // a finger held still sends no move events: force the pause after 300 ms (FORCE_PAUSE_TIMEOUT)
+    if (g && g.axis === 'in' && !g.paused && now() - g.lastMove > P_FORCE_MS) setPaused(true);
+    acc += d;
+    while (acc >= DT) {
+      acc -= DT;
+      stepS(p, DT); stepS(sx, DT); stepS(dep, DT);
+      for (var i = 0; i < tasks.length; i++) stepS(tasks[i].dy, DT);
+      if (FL) { stepS(FL.cx, DT); stepS(FL.cy, DT); stepS(FL.pr, DT); }
+      if (HR) { HR.rows.forEach(function (r) { if (r.on) stepS(r.s, DT); }); }
+      if (att.run) { att.t += DT * 1000; var u = cl(att.t / ATTACH_MS); att.x = att.from + (att.to - att.from) * FOSI(u); if (u >= 1) att.run = false; }
+      if (D) stepDismiss(DT * 1000);
+      if (CA) stepCA(DT * 1000);
+    }
+    if (HR) stepHome(d * 1000);
+    if (FL) flyStep();
+    if (openK >= 0 && p.done && p.x === 0 && sx.done) finishOpen();
+    layout();
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  // ---------- idle demo: a ghost finger ----------
+  var ghost = null, touched = false, autoT = 0, cycle = 0;
+  function easeIO(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeO(t) { return 1 - (1 - t) * (1 - t); }
+  function easeI(t) { return t * t; }
+  function script() {   // every loop starts in Overview
+    // A: browse to older apps and back, then tap the centred card to open it
+    var A = [['w', 900], ['d', 130, 470], ['m', 255, 474, 280, easeIO], ['u'], ['w', 900], ['d', 130, 470], ['m', 255, 474, 280, easeIO], ['u'], ['w', 1000],
+      ['d', 270, 470], ['m', 140, 466, 300, easeIO], ['u'], ['w', 1000], ['d', 206, 470], ['w', 70], ['u'], ['w', 2000]];
+    // B: flick the centred card up to close it, browse, close another, then open the one in the middle
+    var B = [['w', 900], ['d', 206, 520], ['m', 210, 230, 240, easeI], ['u'], ['w', 1100], ['d', 130, 470], ['m', 255, 474, 280, easeIO], ['u'], ['w', 1000],
+      ['d', 206, 520], ['m', 204, 220, 240, easeI], ['u'], ['w', 1100], ['d', 206, 470], ['w', 70], ['u'], ['w', 2000]];
+    return [A, B][cycle++ % 2].slice();
+  }
+  var ovT = 0;
+  function toOv() {   // the idle demo always starts from Overview with the full set of apps; the jump hides behind a short fade (demo reset, not OS behaviour)
+    if (mode === 'ov' && !FL && openK < 0 && !D && !CA && tasks.length >= 4 && sx.done && Math.abs(sx.x) < 0.5) return;
+    fade.style.opacity = 1; clearTimeout(ovT);
+    ovT = setTimeout(function () {
+      if (FL) { var f = FL; FL = null; f.t.ap.style.boxShadow = ''; f.t.ap.style.backgroundColor = ''; setClip(f.t, 1, SH, null); hideIcon(null); }
+      D = null; CA = null; openK = -1; HR = null; rowEls.forEach(function (el) { el.style.opacity = 1; el.style.transform = ''; });
+      tasks = []; seed(false);
+      hold(p, 1); hold(sx, 0); hold(dep, 1); att.x = 1; att.run = false; mode = 'ov';
+      layout(); fade.style.opacity = 0;
+    }, 200);
+  }
+  function toApp() {   // the idle demo always starts from the app full screen
+    if (mode === 'app' && !FL && openK < 0) return;
+    if (FL) { var f = FL; FL = null; f.t.ap.style.boxShadow = ''; f.t.ap.style.backgroundColor = ''; setClip(f.t, 1, SH, null); hideIcon(null); }
+    if (D) finishDismiss();
+    if (openK >= 0 && openK < tasks.length) { var t = tasks.splice(openK, 1)[0]; tasks.push(t); mount(); }
+    openK = -1; HR = null; rowEls.forEach(function (el) { el.style.opacity = 1; el.style.transform = ''; });
+    hold(p, 0); hold(sx, 0); hold(dep, 0); att.x = 0; att.run = false; mode = 'app';
+    tasks.forEach(function (o) { o.ox = 0; o.a = 1; hold(o.dy, 0); });
+    if (tasks.length < 4) seed(true);
+    layout();
+  }
+  function startGhost() { if (touched || RM || !vis || ghost) return; toOv(); ghost ={ q: script(), s: null, t: 0, x: 206, y: 902 }; kick(); }
+  function stepGhost(ms) {
+    var G2 = ghost;
+    while (G2 && ms > 0) {
+      if (!G2.s) { G2.s = G2.q.shift(); G2.t = 0; G2.fx = G2.x; G2.fy = G2.y; if (!G2.s) { ghost = null; if (mode === 'app' && tasks.length < 5) seed(true); startGhost(); return; } }
+      var s = G2.s, tm = now();
+      if (s[0] === 'd') { G2.x = s[1]; G2.y = s[2]; dot(true); gStart(G2.x, G2.y, tm); G2.s = null; continue; }
+      if (s[0] === 'u') { gEnd(tm, false); dot(false); G2.s = null; continue; }
+      if (s[0] === 'w') { G2.t += ms; if (G2.t >= s[1]) { ms = G2.t - s[1]; G2.s = null; } else ms = 0; continue; }
+      if (s[0] === 'm') {
+        G2.t += ms; var f = cl(G2.t / s[3]), e = s[4](f);
+        G2.x = G2.fx + (s[1] - G2.fx) * e; G2.y = G2.fy + (s[2] - G2.fy) * e; dot(true); gMove(G2.x, G2.y, tm);
+        if (f >= 1) { ms = G2.t - s[3]; G2.s = null; } else ms = 0;
+      }
+    }
+  }
+  function dot(on) { if (!ghost) on = false; fd.style.opacity = on ? 1 : 0; if (ghost) { fd.style.left = (ghost.x * S) + 'px'; fd.style.top = (ghost.y * S) + 'px'; } }
+  function stopGhost() {
+    touched = true; clearTimeout(autoT);
+    if (ovT) { clearTimeout(ovT); ovT = 0; fade.style.opacity = 0; }   // a touch cancels a pending demo reset
+    if (ghost) { if (g) gEnd(now(), true); ghost = null; fd.style.opacity = 0; }
+  }
+
+  // ---------- input ----------
+  function toDp(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * SW / r.width, (e.clientY - r.top) * SH / r.height]; }
+  var pid = null, ptype = '', pdown = 0, pmoved = false;
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || pid !== null) return;
+    stopGhost();
+    pid = e.pointerId; ptype = e.pointerType; pdown = now(); pmoved = false;
+    if (ptype !== 'touch') root.classList.add('ar');
+    try { sc.setPointerCapture(pid); } catch (err) {}
+    var q = toDp(e); gStart(q[0], q[1], now());
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
+    var q = toDp(e); gMove(q[0], q[1], now()); if (g && g.axis) pmoved = true;
+  });
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null;
+    // a clean touch tap arms the tile: touch-action none so swipes up drive the phone instead of the page
+    if (e.type === 'pointerup' && ptype === 'touch' && !pmoved && now() - pdown < 500) root.classList.add('ar');
+    gEnd(now(), e.type === 'pointercancel');
+    if (e.type === 'pointercancel' && ptype === 'touch' && !root.classList.contains('ar')) { touched = false; clearTimeout(autoT); autoT = setTimeout(startGhost, 1500); }   // a touch the page took for scrolling (unarmed) does not count as use: the idle demo comes back
+  }
+  sc.addEventListener('pointerup', up);
+  sc.addEventListener('pointercancel', up);
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k !== 'ArrowUp' && k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Enter' && k !== ' ' && k !== 'h' && k !== 'H' && k !== 'Home') return;
+    if ((k === 'ArrowLeft' || k === 'ArrowRight') && mode !== 'ov') return;   // only Overview browses; elsewhere the arrows step the site's dialog
+    e.preventDefault(); stopGhost();
+    if (D) finishDismiss();
+    if (FL) return;
+    if (k === 'h' || k === 'H' || k === 'Home') { if (mode === 'app') goHome(0, -1.2); else if (mode === 'ov') goHomeFromOverview(); }
+    else if (mode === 'home') { if (k === 'Enter' || k === ' ' || k === 'ArrowUp') launchFromHome(tasks.length ? tasks[tasks.length - 1].id : 'messages'); }
+    else if (k === 'ArrowUp') { if (mode === 'app') { mode = 'ov'; aim(p, 1); aim(dep, 1); att.from = att.x; att.to = 1; att.t = 0; att.run = true; } else startDismiss(centreIdx(), 0, 0); }
+    else if (mode === 'ov' && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+      var c = Math.round(sx.t / PAGE) + (k === 'ArrowLeft' ? 1 : -1); aim(sx, Math.max(0, Math.min(tasks.length - 1, c)) * PAGE);
+    } else if (mode === 'ov') open(centreIdx());
+    kick();
+  });
+
+
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('ar'); else root.classList.remove('ar'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('ar'); }, true);
+  // ---------- fit, visibility ----------
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 600;
+    st.style.transform = 'scale(' + Math.min((w - 24) / 130.36, h / 300).toFixed(4) + ')';   // the whole phone, as large as the tile allows
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  seed(false);
+  mode = 'ov'; hold(p, 1); hold(dep, 1); att.x = 1;   // this card starts in Overview
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        clearTimeout(autoT); root.classList.remove('ar');
+        if (g) gEnd(now(), true);
+        if (ghost) { ghost = null; fd.style.opacity = 0; }
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      } else { kick(); if (!touched && !RM) { clearTimeout(autoT); autoT = setTimeout(startGhost, 700); } }
+    }).observe(root);
+  } else if (!RM) autoT = setTimeout(startGhost, 700);
+  layout();
+
+  // test hook
+  ctx.dragArea(root.querySelector('.arc-sc'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+};
+CODE['android-recents-carousel'] = [
+  '// RecentsView.java (AOSP): swipe a card up to close it',
+  'const DISMISS_MS = 300;                       // DISMISS_TASK_DURATION, played with FAST_OUT_SLOW_IN',
+  'const PAGE = 288 + 16;                        // dp: a 0.7 card plus overview_page_spacing',
+  'function dismissFrame(t, cardH) {             // t: 0 to 1 through the close',
+  '  return {',
+  '    y: -2 * cardH * t,                        // the card travels up twice its height',
+  '    alpha: t < 0.5 ? 1 : 0,                   // and snaps out half way',
+  '    gap: Math.min(1, Math.max(0, (t - 0.55) / 0.45))   // neighbours slide in, LINEAR, from 0.55',
+  '  };',
+  '}',
+  'const commitsClose = (dragUpDp, cardH, vUpDpPerS) => dragUpDp > cardH / 2 || vUpDpPerS > 600;'
+].join('\n');
+
+/* ---------- Predictive back cross-activity peek (native round 2) ---------- */
+demos['predictive-back-cross-activity-peek'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="predictive-back-cross-activity-peek" role="application" aria-label="Predictive back on a Pixel. Drag in from the left or right edge of the phone screen. The chat shrinks and shows the conversation list behind it. Let go to go back, or move back toward the edge first to cancel. Tap a conversation to open it again. Press Backspace or Escape to go back with the keyboard." tabindex="0"><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr pbk-sc"></div></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // ---------- the Pixel screen: a Messages-style app in the light theme (built with the inlined Pixel kit) ----------
+  function sv(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  var GI = {
+    chat: 'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7l-5 4V6a2 2 0 0 1 2-2zm3 5v2h10V9zm0 4v2h7v-2z',
+    call: 'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z',
+    video: 'M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z',
+    plus: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',
+    emoji: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 17.5a5.5 5.5 0 0 0 5.1-3.5H6.9a5.5 5.5 0 0 0 5.1 3.5z',
+    img: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14zm-5.1-6.6-2.9 3.7-2-2.5L6 17h12z',
+    mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3A5.3 5.3 0 0 1 12 16.1 5.3 5.3 0 0 1 6.7 11H5a7 7 0 0 0 6 6.7V21h2v-3.3a7 7 0 0 0 6-6.7z'
+  };
+  var AVC = ['#1A73E8', '#E8710A', '#188038', '#A142F4', '#D93025', '#12B5CB', '#E52592', '#5F6368'];
+  var CONV = [['Maya', 'Dinner at 7?', '3:12 PM', 1], ['Trip crew', 'You: See you at 9!', '3:04 PM', 0], ['Leo', 'Sent a photo', '2:47 PM', 1],
+    ['Mum', 'Call me when you can', '1:30 PM', 0], ['Ava', 'Thanks for today', 'Tue', 0], ['Sam', 'See you tomorrow', 'Tue', 0], ['Nora', 'Liked "Gate 4"', 'Mon', 0], ['Ben', 'Ok', 'Sun', 0]];
+  var inbox = '<div class="pbk-tb"><h1>Messages</h1>' + PK.glyph('search') + '<span class="me">A</span></div><div class="pbk-ls">' +
+    CONV.map(function (c, i) {
+      return '<div class="li' + (c[3] ? ' un' : '') + '" data-i="' + i + '"><span class="av" style="background:' + AVC[i] + '">' + c[0][0] + '</span><p><b>' + c[0] + '</b><span>' + c[1] + '</span></p><em>' + c[2] + '</em></div>';
+    }).join('') + '</div><div class="pbk-fab">' + sv(GI.chat) + 'Start chat</div>';
+  var chat = '<div class="pbk-cb">' + PK.glyph('back') + '<span class="av" style="background:' + AVC[1] + '">T</span><h2>Trip crew</h2><i>' + sv(GI.video) + sv(GI.call) + PK.glyph('more') + '</i></div>' +
+    '<div class="cv"><div class="day">Yesterday ' + String.fromCharCode(183) + ' 8:41 PM</div>' +
+    '<div class="who">Leo</div><div class="row in last"><span class="av" style="background:' + AVC[2] + '">L</span><div class="bu">Who has the van keys tomorrow?</div></div>' +
+    '<div class="row out"><div class="bu">I do. I can pick you up at 9</div></div>' +
+    '<div class="day">Today ' + String.fromCharCode(183) + ' 2:58 PM</div>' +
+    '<div class="who">Nora</div><div class="row in"><span class="av" style="background:' + AVC[6] + '">N</span><div class="bu">Photo from the trail today</div></div>' +
+    '<div class="row in last"><span class="av" style="background:' + AVC[6] + '">N</span><div class="ph"></div></div>' +
+    '<div class="who">Leo</div><div class="row in last"><span class="av" style="background:' + AVC[2] + '">L</span><div class="bu">Nice! Are we still on for Friday?</div></div>' +
+    '<div class="row out"><div class="bu">Yes, Friday at noon. Gate 4</div></div><div class="row out"><div class="bu">See you at 9!</div></div><div class="tm">3:04 PM</div></div>' +
+    '<div class="cp"><span class="pl">' + sv(GI.plus) + '</span><span class="tf">' + sv(GI.emoji) + '<span>RCS message</span>' + sv(GI.img) + '</span><span class="pbk-mic">' + sv(GI.mic) + '</span></div>';
+  var scr = root.querySelector('.pbk-sc');
+  scr.innerHTML = '<div class="bg"></div><div class="win en">' + inbox + '</div><div class="pbk-scrim"></div><div class="win cl">' + chat + '</div>' +
+    '<div class="sbx">' + PK.statusBar({ time: '3:27', ink: true }) + PK.handle(true) + '</div>' + PK.hole() +
+    '<div class="bp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></div>' +
+    '<div class="ez l"></div><div class="ez r"></div><div class="fg" aria-hidden="true"></div>';
+
+  var st = root.querySelector('.st'), SC = 1, PW = 426, PH = 929;
+  function fit() {   // the whole phone, centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 600;
+    SC = Math.min((h - 14) / PH, (w - 24) / PW);
+    st.style.transform = 'translate(' + ((w - PW * SC) / 2).toFixed(2) + 'px,7px) scale(' + SC.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  var $ = function (s) { return root.querySelector(s); };
+  var sc = scr, en = $('.en'), cl = $('.cl'), scrim = $('.pbk-scrim'), bp = $('.bp'), fg = $('.fg');
+
+  // Screen in dp: 412 x 915 [estimated device]. Everything below is dp.
+  var SW = 412, SH = 915;
+  // [source: AOSP WindowManager Shell CrossActivityBackAnimation.kt, DefaultCrossActivityBackAnimation.kt, BackProgressAnimator, BackGestureInterpolator; main, read 2026-12-07]
+  var MAX_SCALE = 0.9;
+  var MARGIN = 8;                       // cross_task_back_vertical_margin
+  var ENTER_OFF = 96;                   // cross_activity_back_entering_start_offset
+  var SCRIM_DARK = 0.8, SCRIM_LIGHT = 0.2;
+  var POST = 450;                       // POST_COMMIT_DURATION
+  var PRG_K = 1500, PRG_Z = 1;          // progress spring STIFFNESS_MEDIUM, DAMPING_RATIO_NO_BOUNCY
+  var FK = 200, FZ = 0.75, SPRING_SCALE = 100, MAX_FLING = 1000, DEF_FLING = 120;   // post-commit fling scale spring
+  // Commit rule [source: AOSP SystemUI navigationbar/gestural BackPanelController.kt + su_dimens.xml, main, read 2026-12-08]:
+  // the arrow turns ACTIVE once the finger is 16 dp in (navigation_edge_action_drag_threshold); moving 32 dp back toward the edge
+  // (navigation_edge_action_deactivation_drag_threshold), at least 300 ms after entry (MIN_DURATION_ACTIVE_BEFORE_INACTIVE_ANIMATION),
+  // makes it INACTIVE; 32 dp out again re-activates it. Let go while ACTIVE = back; INACTIVE = cancel unless flung away from the edge.
+  var TRIG = 16, DEACT = 32, MIN_ACTIVE_MS = 300;
+  var PROG_LEN = 412;                   // navigation_edge_action_progress_threshold 412 dp: raw progress = x travel / 412 dp
+  var FLING_V = 400, FLING_D = 8;       // fling away from the edge: velocity dp/s and distance dp [estimated: ViewConfiguration values]
+
+  function cubic(p1x, p1y, p2x, p2y) {  // x -> y on a cubic from (0,0) to (1,1)
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 30; i++) { t = (lo + hi) / 2; var u = 1 - t, xx = 3 * u * u * t * p1x + 3 * u * t * t * p2x + t * t * t; if (xx < x) lo = t; else hi = t; }
+      var v = 1 - t; return 3 * v * v * t * p1y + 3 * v * t * t * p2y + t * t * t;
+    };
+  }
+  function seg(a, b, c, d, x) {         // general cubic segment, solve for x then return y
+    var lo = 0, hi = 1, t = 0;
+    for (var i = 0; i < 30; i++) { t = (lo + hi) / 2; var u = 1 - t, xx = u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0]; if (xx < x) lo = t; else hi = t; }
+    var w = 1 - t; return w * w * w * a[1] + 3 * w * w * t * b[1] + 3 * w * t * t * c[1] + t * t * t * d[1];
+  }
+  var BACK_GESTURE = cubic(0.1, 0.1, 0, 1);
+  function EMPHASIZED(x) {              // Interpolators.EMPHASIZED path
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    if (x < 0.1667) return seg([0, 0], [0.05, 0], [0.1333, 0.06], [0.1667, 0.4], x);
+    return seg([0.1667, 0.4], [0.2083, 0.82], [0.25, 1], [1, 1], x);
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerpR(a, b, t) { return { l: a.l + (b.l - a.l) * t, t: a.t + (b.t - a.t) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t }; }
+  function scaleC(r, s) { return { l: r.l + r.w * (1 - s) / 2, t: r.t + r.h * (1 - s) / 2, w: r.w * s, h: r.h * s }; }
+  function off(r, dx, dy) { return { l: r.l + dx, t: r.t + dy, w: r.w, h: r.h }; }
+  var FULL = { l: 0, t: 0, w: SW, h: SH };
+
+  var dark = false;   // light theme: SCRIM_LIGHT, so the previous screen stays easy to see
+  // state: 'idle' (chat on top), 'pre' (finger down), 'cancel', 'post', 'home' (list on top), 'open'
+  var S = { m: 'idle', raw: 0, p: 0, pv: 0, acc: 0, edge: 'L', y0: 0, y: 0, cur: null, curE: null, eased: 0, hist: [], arrow: 'entry', x: 0, px: 0, tot: 0, t0e: 0 };
+  var startC, targetC, startE, targetE;
+  function prepare(edge) {
+    startC = FULL; targetC = scaleC(FULL, MAX_SCALE);
+    if (edge !== 'R') targetC = off(targetC, startC.l + startC.w - (targetC.l + targetC.w) - MARGIN, 0);   // right edge: no x offset [source: DefaultCrossActivityBackAnimation.kt]
+    startE = off(FULL, -ENTER_OFF, 0); targetE = scaleC(startE, MAX_SCALE);
+  }
+  function yOffset(rect, touchY) {
+    var dy = touchY - S.y0, dir = dy < 0 ? -1 : 1;
+    var ratio = Math.min(SH / 2, Math.abs(dy)) / (SH / 2);
+    var interp = 1 - (1 - ratio) * (1 - ratio);           // DecelerateInterpolator(1.0)
+    return Math.max(0, (SH - rect.h) / 2 - MARGIN) * interp * dir;
+  }
+  function place(el, r, a) {
+    el.style.transform = 'translate(' + r.l.toFixed(2) + 'px,' + r.t.toFixed(2) + 'px) scale(' + (r.w / SW).toFixed(4) + ')';
+    el.style.opacity = a.toFixed(3);
+  }
+  function maxScrim() { return dark ? SCRIM_DARK : SCRIM_LIGHT; }
+
+  function gestureFrame() {
+    var e = BACK_GESTURE(S.p); S.eased = e;
+    var c = lerpR(startC, targetC, e), yo = yOffset(c, S.y);
+    S.cur = off(c, 0, yo);
+    S.curE = off(lerpR(startE, targetE, e), 0, yo);     // allowEnteringYShift = true
+    en.style.visibility = 'visible';
+    place(cl, S.cur, 1); place(en, S.curE, 1);           // entering base transformation is null: alpha 1
+    scrim.style.opacity = maxScrim();                    // scrim is shown at max alpha from gesture start
+  }
+  function rest() {
+    en.style.visibility = S.m === 'home' ? 'visible' : 'hidden';
+    place(en, FULL, 1);
+    cl.style.visibility = S.m === 'home' ? 'hidden' : 'visible';
+    place(cl, FULL, 1); scrim.style.opacity = 0;
+  }
+
+  // ---------- arrow panel state, after BackPanelController ----------
+  function arrowMove(x, now) {   // x = finger travel in from the edge, dp
+    var xt = Math.max(0, x), dx = xt - S.px; S.px = xt;
+    if (dx !== 0) { if ((dx > 0) === (S.tot > 0) || S.tot === 0) S.tot += dx; else S.tot = dx; }
+    if (S.arrow === 'entry') { if (xt > TRIG) { S.arrow = 'active'; S.tot = 0; } }
+    else if (S.arrow === 'active') { if (S.tot <= -DEACT && now - S.t0e > MIN_ACTIVE_MS) { S.arrow = 'inactive'; S.tot = 0; } }
+    else if (S.arrow === 'inactive') { if (xt > TRIG && S.tot >= DEACT) { S.arrow = 'active'; S.tot = 0; } }
+  }
+  var BPS = { entry: { w: 0, h: 48, m: 4, r: 6, a: 0 }, inactive: { w: 51, h: 46, m: 4, r: 18, a: 1 }, active: { w: 48, h: 48, m: 14, r: 24, a: 1 } };
+  var bpv = { w: 0, h: 48, m: 4, r: 6, a: 0 };
+  function drawArrow(dt, show) {
+    var tg = BPS[S.arrow], k = RM ? 1 : 1 - Math.exp(-dt * 22);   // the panel eases toward its state [estimated time constant]
+    var w = tg.w, m = tg.m;
+    if (S.arrow === 'entry') w = 48 * clamp(S.px / TRIG, 0, 1);
+    if (S.arrow === 'active') { var st2 = clamp((S.px - TRIG) / (PROG_LEN * 0.5), 0, 1); w = 48 + 12 * st2; m = 14 + 4 * st2; }   // stretches toward 60 dp / 18 dp margin
+    ['w', 'h', 'm', 'r', 'a'].forEach(function (key) { var t = key === 'w' ? w : key === 'm' ? m : tg[key]; bpv[key] += (t - bpv[key]) * k; });
+    var a = show ? bpv.a : 0, x = S.edge === 'L' ? bpv.m : SW - bpv.m - bpv.w, y = clamp(S.y, 64, SH - 64);   // navigation_edge_arrow_min_y 64 dp
+    bp.style.width = bpv.w.toFixed(1) + 'px'; bp.style.height = bpv.h.toFixed(1) + 'px'; bp.style.marginTop = (-bpv.h / 2).toFixed(1) + 'px';
+    bp.style.borderRadius = bpv.r.toFixed(1) + 'px';
+    bp.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    bp.style.opacity = a.toFixed(3);
+  }
+
+  function begin(edge, y) {
+    if (S.m !== 'idle') return false;
+    prepare(edge); S.m = 'pre'; S.edge = edge; S.y0 = S.y = y; S.raw = 0; S.p = 0; S.pv = 0; S.acc = 0; S.hist = [];
+    S.arrow = 'entry'; S.px = 0; S.tot = 0; S.t0e = performance.now(); bpv.w = 0; bpv.a = 0; bpv.m = 4;
+    bp.classList.toggle('r', edge === 'R'); cl.style.visibility = 'visible';
+    kick(); return true;
+  }
+  function move(xIn, y) { arrowMove(xIn, performance.now()); S.raw = clamp(xIn / PROG_LEN, 0, 1); S.y = y; }
+  function end(cancelled, flungAway) {
+    if (S.m !== 'pre') return;
+    var go = !cancelled && (S.arrow === 'active' || flungAway);
+    if (go) commit(); else { S.m = 'cancel'; S.raw = 0; if (RM) finish(false); }
+    kick();
+  }
+  function commit() {
+    // progress velocity from the last 100 ms of eased progress, per second [estimated units]
+    var h = S.hist, v = 0;
+    if (h.length > 1) { var a = h[0], b = h[h.length - 1]; if (b.t - a.t > 8) v = (b.p - a.p) / (b.t - a.t) * 1000; }
+    var sv2 = v * SPRING_SCALE * (1 - MAX_SCALE) * 2;    // left or right edge factor 2
+    if (S.eased < 0.1) sv2 = Math.max(sv2, DEF_FLING);
+    S.fs = { x: SPRING_SCALE, v: -clamp(sv2, 0, MAX_FLING), acc: 0 };
+    S.sC = S.cur; S.sE = S.curE;
+    S.tC = off(FULL, S.cur.l + ENTER_OFF, 0);            // closing exits sideways by currentLeft + 96 dp
+    S.m = 'post'; S.t0 = performance.now();
+    if (RM) finish(true);
+  }
+  function finish(back) {
+    S.m = back ? 'home' : 'idle'; S.p = 0; rest();
+    bp.style.opacity = 0;
+    if (back) homeT = setTimeout(reopen, 2000);
+  }
+  var homeT = 0;
+  function reopen() {   // plain open transition back to the chat (not part of the spec)
+    clearTimeout(homeT); if (S.m !== 'home') return;
+    S.m = 'open'; S.t0 = performance.now(); cl.style.visibility = 'visible';
+    if (RM) { S.m = 'idle'; rest(); }
+    kick();
+  }
+
+  var raf = 0, vis = true, last = 0, H = 1 / 240;
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    var busy = autoStep(now);
+    if (S.m === 'pre' || S.m === 'cancel') {
+      // progress spring (fixed step), then BACK_GESTURE easing
+      S.acc += dt; var c = 2 * PRG_Z * Math.sqrt(PRG_K);
+      while (S.acc >= H) { S.acc -= H; var a = -PRG_K * (S.p - S.raw) - c * S.pv; S.pv += a * H; S.p += S.pv * H; }
+      if (RM) S.p = S.raw;
+      gestureFrame();
+      S.hist.push({ t: now, p: S.eased }); while (S.hist.length > 2 && now - S.hist[0].t > 100) S.hist.shift();
+      drawArrow(dt, S.m === 'pre');
+      if (S.m === 'cancel' && S.p < 0.002 && Math.abs(S.pv) < 0.05) finish(false);
+      busy = true;
+    } else if (S.m === 'post') {
+      var t = clamp((now - S.t0) / POST, 0, 1), e = EMPHASIZED(t);
+      S.fs.acc += dt; var cf = 2 * FZ * Math.sqrt(FK);
+      while (S.fs.acc >= H) { S.fs.acc -= H; var af = -FK * (S.fs.x - SPRING_SCALE) - cf * S.fs.v; S.fs.v += af * H; S.fs.x += S.fs.v * H; }
+      var k = Math.min(S.fs.x / SPRING_SCALE, 1);         // FLING_BOUNCE: shrink then come back, never above 1
+      place(cl, scaleC(lerpR(S.sC, S.tC, e), k), Math.max(1 - t * 5, 0));
+      place(en, scaleC(lerpR(S.sE, FULL, e), k), 1);
+      scrim.style.opacity = (maxScrim() * (1 - t)).toFixed(3);
+      bp.style.opacity = Math.max(0, 1 - t * 5);          // committed: the arrow fades (navigation_edge_committed_alpha 0)
+      if (t >= 1) finish(true);
+      busy = true;
+    } else if (S.m === 'open') {
+      var u = clamp((now - S.t0) / 300, 0, 1), eo = cubic(0.2, 0, 0, 1)(u);
+      place(cl, off(FULL, (1 - eo) * SW, 0), 1); place(en, off(FULL, -eo * ENTER_OFF, 0), 1);
+      if (u >= 1) { S.m = 'idle'; rest(); }
+      busy = true;
+    }
+    render();
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
+  }
+  function render() {
+  }
+
+  // pointer: edge strips keep touch-action pan-y, so a vertical page swipe still scrolls
+  var touched = false, drag = null;
+  function user() {
+    clearTimeout(autoT);
+    if (auto) {   // the idle demo steps aside at once, so this same press can start a back gesture
+      auto = null; fg.style.opacity = 0; clearTimeout(homeT);
+      S.m = 'idle'; S.raw = 0; S.p = 0; S.pv = 0; bp.style.opacity = 0; rest();
+    }
+    touched = true;
+  }
+  function lp(e) { var b = sc.getBoundingClientRect(); return { x: (e.clientX - b.left) / SC, y: (e.clientY - b.top) / SC }; }
+  [].forEach.call(root.querySelectorAll('.ez'), function (z) {
+    var edge = z.classList.contains('l') ? 'L' : 'R';
+    z.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      user();
+      if (S.m === 'home') { reopen(); return; }
+      if (S.m === 'open') { S.m = 'idle'; rest(); }
+      var p = lp(e);
+      if (!begin(edge, p.y)) return;
+      drag = { pid: e.pointerId, x0: p.x, smp: [{ t: performance.now(), x: 0 }] };
+      try { z.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    z.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.pid) return;
+      var p = lp(e), dx = edge === 'L' ? p.x - drag.x0 : drag.x0 - p.x, now = performance.now();
+      drag.smp.push({ t: now, x: dx }); while (drag.smp.length > 2 && now - drag.smp[0].t > 100) drag.smp.shift();
+      move(dx, p.y); kick();
+    });
+    function up(e) {
+      if (!drag || e.pointerId !== drag.pid) return;
+      var d = drag; drag = null;
+      var a = d.smp[0], b = d.smp[d.smp.length - 1], v = (b.t - a.t > 10 && performance.now() - b.t < 80) ? (b.x - a.x) / (b.t - a.t) * 1000 : 0;
+      end(e.type === 'pointercancel', v > FLING_V && b.x - a.x > FLING_D);
+    }
+    z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+  });
+  [].forEach.call(root.querySelectorAll('.li'), function (li) { li.addEventListener('click', function () { user(); reopen(); }); });
+  function keyBack() {   // keyboard or button back: commit straight away from progress 0
+    if (S.m === 'home') { reopen(); return; }
+    if (S.m !== 'idle') return;
+    begin('L', SH / 2); S.raw = 1; S.p = 0; gestureFrame(); commit(); kick();
+  }
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && S.m === 'home') return;   // Escape only when it does something here; otherwise it closes the site's dialog
+    if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); user(); keyBack(); }
+  });
+
+  // idle demo: peek and go back from the left edge, reopen, peek then move back to the edge to cancel, go back from the right edge
+  function io(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  var SEQ = [
+    { d: 500 },
+    { start: 'L', y: 520 }, { d: 750, to: 190, ty: 420 }, { d: 350, to: 190, ty: 420 }, { end: 1 },
+    { d: 2200 },
+    { start: 'L', y: 380 }, { d: 600, to: 120, ty: 430 }, { d: 350, to: 120, ty: 430 }, { d: 450, to: 30, ty: 440 }, { d: 200, to: 30, ty: 440 }, { end: 1 },
+    { d: 1100 },
+    { start: 'R', y: 300 }, { d: 280, to: 150, ty: 250 }, { end: 1 },
+    { d: 2300 }
+  ];
+  var auto = null, autoT = 0;
+  function autoStart() { if (touched || RM || !vis) return; auto = { k: 0, t0: performance.now() }; kick(); }
+  function autoStep(now) {
+    if (!auto) return false;
+    var ph = SEQ[auto.k];
+    if (ph.start) { if (S.m === 'home') reopen(); if (S.m !== 'idle') { auto.t0 = now; return true; } begin(ph.start, ph.y); auto.fr = 0; auto.fy = ph.y; next(now); return true; }
+    if (ph.end) { fg.style.opacity = 0; end(false, false); next(now); return true; }
+    var u = clamp((now - auto.t0) / ph.d, 0, 1);
+    if (ph.to !== undefined) {
+      var k = io(u), r = auto.fr + (ph.to - auto.fr) * k, y = auto.fy + (ph.ty - auto.fy) * k;
+      move(r, y);
+      fg.style.transform = 'translate(' + (S.edge === 'L' ? 8 + r : SW - 8 - r) + 'px,' + y + 'px)'; fg.style.opacity = 1;
+      if (u >= 1) { auto.fr = r; auto.fy = y; }
+    }
+    if (now - auto.t0 >= ph.d) next(now);
+    return true;
+  }
+  function next(now) { auto.k = (auto.k + 1) % SEQ.length; auto.t0 = now; }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (!vis) {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        auto = null; fg.style.opacity = 0; bp.style.opacity = 0; clearTimeout(homeT);
+        S.m = 'idle'; S.raw = 0; S.p = 0; rest(); render();
+      } else { autoStart(); kick(); }
+    }).observe(root);
+  } else autoStart();
+  rest(); render();
+};
+CODE['predictive-back-cross-activity-peek'] = [
+  '// CrossActivityBackAnimation.kt (AOSP): the screen you leave, while the finger is down',
+  'const MAX_SCALE = 0.9, MARGIN = 8, ENTER_OFF = 96;   // dp',
+  'function closingTarget(W, H, edge) {',
+  '  const w = W * MAX_SCALE, h = H * MAX_SCALE, t = (H - h) / 2;',
+  '  let l = (W - w) / 2;',
+  '  if (edge !== \'right\') l += W - (l + w) - MARGIN;   // its right side ends 8 dp from the edge',
+  '  return { l, t, w, h };',
+  '}',
+  'function yShift(dy, H, h) {                   // follows the finger, decelerated, 8 dp from top and bottom',
+  '  const r = Math.min(H / 2, Math.abs(dy)) / (H / 2), d = 1 - (1 - r) * (1 - r);',
+  '  return Math.sign(dy) * Math.max(0, (H - h) / 2 - MARGIN) * d;',
+  '}',
+  'const goesBack = (arrow, flungAway) => arrow === \'active\' || flungAway;   // active past 16 dp'
+].join('\n');
+
 /* ===== Heroes: pictures made of points and characters (particle portrait, dither explosion, ASCII animation) ===== */
 demos['particle-portrait'] = function (stg, xc) {
   stg.innerHTML = '<div class="ppt" tabindex="0" role="img" aria-label="Particle portrait. A photo of a young man with dark curly hair and a dark t-shirt, rebuilt from about twenty thousand small points with real depth, so the face sways gently in 3D in front of a big pixel headline. Moving the pointer over the face pushes the points away and they spring back. Click, Enter or Space plays the scroll: the camera pushes in until the face turns into a dot grid, then it dissolves into a speckle cloud.">' +

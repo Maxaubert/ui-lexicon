@@ -6,7 +6,7 @@ var ICON = {
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
-  /* the thirteen groups (CATS in effects.js), in rail order */
+  /* the fourteen groups (CATS in effects.js), in rail order */
   buttons: 'M9 9l5 12 1.8-5.2L21 14zM7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6M6 12l-1.9 2',
   inputs: 'M3 7h18v10H3zM7 10v4M15 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2',
   lists: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
@@ -20,6 +20,7 @@ var ICON = {
   media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
   pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
   apple: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4',
+  android: 'M4 18a8 8 0 0 1 16 0zM7.6 11.3L5.8 8.5M16.4 11.3l1.8-2.8M9 14.5h.01M15 14.5h.01',   // the robot head
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
@@ -89,6 +90,9 @@ var SUBICON = {
   'Gestures and scrolling': 'M16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 12h9M6 9l-3 3 3 3',
   'System surfaces': 'M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 14.5h14M7 18h10',
   'Mac, iPad and Watch': 'M3 4h18v12H3zM7 13h10M12 16v4M8 20h8',
+  /* Android native */
+  'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
+  'Navigation': 'M9 8l-4 4 4 4M13.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
@@ -114,15 +118,17 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   One list of the thirteen groups, in page order. Wider than a phone it is an icon rail, and each category's
+   One list of the fourteen groups, in page order. Wider than a phone it is an icon rail, and each category's
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, and group 13 the second key
-   right of P; all three are read by physical position (event.code Minus, Equal and BracketRight), so they work on any
-   layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still fires keydown with that code).
+/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
+   of P and group 14 the key next to it (event.code Backslash: above Enter on a US board, where it types \, and left of
+   Enter on a Nordic one, where it types '). All four are read by physical position (event.code Minus, Equal, BracketRight
+   and Backslash), so they work on any layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still
+   fires keydown with that code).
    They show no keycap, since its label differs per layout. */
-var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11, BracketRight: 12 };
+var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11, BracketRight: 12, Backslash: 13 };
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
   effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
@@ -621,7 +627,8 @@ function openInsp(id, keepFocus) {
     '<div class="in-text"><h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
-    (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
+    (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/https:\/\/[^\s)<\]]+[^\s)<\].,;]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https:\/\/(www\.)?/, '') + '</a>'; }) + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
     (code ? '<button class="copy" type="button" aria-label="Copy code" data-tip="Copy code" data-tip-key="C">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
   TT.sync();   // the copy button was replaced: its tooltip goes with it
@@ -918,7 +925,10 @@ try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); lo
    most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
    moved to. Effect links (#all/tilt-card) keep working; an effect that was renamed keeps its old id in OLD_ID. */
 var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
-var OLD_ID = { 'section-index-scrubber': 'index-scrubber-bubble' };   // old effect id: current id (Section index scrubber, 2026-12, went back to Index scrubber bubble)
+var OLD_ID = {   // old effect id: current id
+  'section-index-scrubber': 'index-scrubber-bubble',   // Section index scrubber, 2026-12, went back to Index scrubber bubble
+  'pause-to-reveal-app-switcher': 'ios-swipe-up-home-or-switcher'   // 2026-12: replaced by iOS swipe-up: Home or switcher
+};
 var OLD_SUB = {
   'sub-essentials-navigation': ['nav', 'Steps and paths'],
   'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
@@ -955,6 +965,7 @@ var OLD_SUB = {
 };
 function route(start) {
   var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+  if (!h0[1] && OLD_ID[h0[0]]) { h0 = ['all', OLD_ID[h0[0]]]; history.replaceState(null, '', '#' + h0.join('/')); }   // a bare old effect id
   if (h0[1] && OLD_ID[h0[1]]) { h0[1] = OLD_ID[h0[1]]; history.replaceState(null, '', '#' + h0.join('/')); }
   if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
   S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
@@ -969,6 +980,6 @@ route(true);
 /* a link or hash typed into an open tab (writeHash uses replaceState, so the page's own changes never land here) */
 window.addEventListener('hashchange', function () {   // only real page links: a demo's href="#" must not close its own dialog
   var h = location.hash.slice(1).split('/')[0], c = h.replace(/^cat-/, '');
-  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h]) route(false);
+  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h] || OLD_ID[h]) route(false);
 });
 })();
