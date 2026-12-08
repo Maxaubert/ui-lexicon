@@ -621,7 +621,8 @@ function openInsp(id, keepFocus) {
     '<div class="in-text"><h2 id="in-title">' + esc(e.name) + '</h2>' +
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
-    (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>') + '</p></div>' : '') + '</div>' +
+    (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/https:\/\/[^\s)<]+[^\s)<.,;]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https:\/\/(www\.)?/, '') + '</a>'; }) + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
     (code ? '<button class="copy" type="button" aria-label="Copy code" data-tip="Copy code" data-tip-key="C">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
   TT.sync();   // the copy button was replaced: its tooltip goes with it
@@ -918,7 +919,10 @@ try { if (localStorage.getItem('fx-density') === 'compact') setDensity(true); lo
    most of their effects moved to, and an old subsection anchor (#sub-micro-buttons) to the subsection most of its effects
    moved to. Effect links (#all/tilt-card) keep working; an effect that was renamed keeps its old id in OLD_ID. */
 var OLD_CAT = { cursor: 'pointer', scroll: 'page', text: 'text', surface: 'heroes', layout: 'lists', motion: 'heroes', depth: 'heroes', micro: 'buttons', essentials: 'inputs' };
-var OLD_ID = { 'section-index-scrubber': 'index-scrubber-bubble' };   // old effect id: current id (Section index scrubber, 2026-12, went back to Index scrubber bubble)
+var OLD_ID = {   // old effect id: current id
+  'section-index-scrubber': 'index-scrubber-bubble',   // Section index scrubber, 2026-12, went back to Index scrubber bubble
+  'pause-to-reveal-app-switcher': 'ios-swipe-up-home-or-switcher'   // 2026-12: replaced by iOS swipe-up: Home or switcher
+};
 var OLD_SUB = {
   'sub-essentials-navigation': ['nav', 'Steps and paths'],
   'sub-essentials-menus-and-overlays': ['menus', 'Action menus and tooltips'],
@@ -955,6 +959,7 @@ var OLD_SUB = {
 };
 function route(start) {
   var h0 = location.hash.slice(1).split('/'), oldSub = OLD_SUB[h0[0]], cat0 = h0[0].replace(/^cat-/, '');
+  if (!h0[1] && OLD_ID[h0[0]]) { h0 = ['all', OLD_ID[h0[0]]]; history.replaceState(null, '', '#' + h0.join('/')); }   // a bare old effect id
   if (h0[1] && OLD_ID[h0[1]]) { h0[1] = OLD_ID[h0[1]]; history.replaceState(null, '', '#' + h0.join('/')); }
   if (!catById[cat0] && OLD_CAT[cat0]) cat0 = OLD_CAT[cat0];
   S.view = (h0[0] === 'live' || h0[0] === 'cut') ? h0[0] : 'all';
@@ -969,6 +974,6 @@ route(true);
 /* a link or hash typed into an open tab (writeHash uses replaceState, so the page's own changes never land here) */
 window.addEventListener('hashchange', function () {   // only real page links: a demo's href="#" must not close its own dialog
   var h = location.hash.slice(1).split('/')[0], c = h.replace(/^cat-/, '');
-  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h]) route(false);
+  if (h === 'all' || h === 'live' || h === 'cut' || catById[c] || OLD_CAT[c] || OLD_SUB[h] || OLD_ID[h]) route(false);
 });
 })();
