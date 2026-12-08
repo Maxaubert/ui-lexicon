@@ -31956,7 +31956,12 @@ demos['particle-portrait'] = function (stg, xc) {
   function armed() { return root.classList.contains('ppt-armed'); }
   function disarm() { clearTimeout(disarmT); var was = armed(); root.classList.remove('ppt-armed'); S.in = false; if (was) sgSet(stg, false); }
   function keepArmed() { clearTimeout(disarmT); disarmT = setTimeout(disarm, 4000); }
-  xc.onEngage(function (on) { if (!on && armed()) disarm(); });   /* a tap elsewhere releases it too */
+  /* the page engages the tile on any tap (also a slow or slightly moving one): arm with it, so the 4 s release always runs.
+     A tap elsewhere releases it too */
+  xc.onEngage(function (on, via) {
+    if (on && via === 'tap' && !armed()) { root.classList.add('ppt-armed'); armAt = performance.now(); keepArmed(); }
+    else if (!on && armed()) disarm();
+  });
   xc.on(root, 'pointermove', function (e) { if (e.pointerType === 'touch') { if (!armed()) return; keepArmed(); } setPointer(e); });
   xc.on(root, 'pointerdown', function (e) {
     if (e.pointerType === 'touch') { tdown = { x: e.clientX, y: e.clientY, t: performance.now() }; if (!armed()) return; keepArmed(); }
