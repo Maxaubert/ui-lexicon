@@ -19,7 +19,7 @@ var ICON = {
   page: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3M4 9l-2 2 2 2M20 9l2 2-2 2',
   media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
   pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
-  apple: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4',
+  apple: 'M12 7.6C10.6 6.6 8 6.4 6.4 7.9C4.6 9.6 4.6 13 6.3 16.2C7.4 18.4 8.6 20.4 10 20.4C10.9 20.4 11.2 19.9 12 19.9C12.8 19.9 13.1 20.4 14 20.4C15.4 20.4 16.7 18.5 17.6 16.6C18.1 15.7 18.4 15 18.6 14.4C17 13.7 16 12.3 16 10.7C16 9.4 16.6 8.4 17.6 7.8C16.2 6.2 13.6 6.4 12 7.6zM12.1 6.4C12 4.6 13.4 3 15.2 2.8C15.3 4.6 13.9 6.2 12.1 6.4z',   // the Apple logo
   android: 'M4 18a8 8 0 0 1 16 0zM7.6 11.3L5.8 8.5M16.4 11.3l1.8-2.8M9 14.5h.01M15 14.5h.01',   // the robot head
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
@@ -122,7 +122,7 @@ var S = { view: 'all', q: '', cur: null };
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
+/* keys follow the rail order (Apple native is 1, Android native 2): 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
    of P and group 14 the key next to it (event.code Backslash: above Enter on a US board, where it types \, and left of
    Enter on a Nordic one, where it types '). All four are read by physical position (event.code Minus, Equal, BracketRight
    and Backslash), so they work on any layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still
@@ -150,6 +150,8 @@ CATS.forEach(function (c) {
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
   })(c.id);
+  /* the two native groups sit first; a hairline divider sets them apart from the web groups */
+  if (c.id === 'android') navH += '<div class="nav-div" role="separator" aria-hidden="true"></div>';
 });
 /* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;

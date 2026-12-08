@@ -13,6 +13,8 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- data ---------- */
 var CATS = [
+  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
+  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' },
   { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
   { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
   { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff', keys: 'sort' },
@@ -25,8 +27,6 @@ var CATS = [
   { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
   { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' },
-  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
-  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' }
 ];
 var E = [
   ['nav', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
