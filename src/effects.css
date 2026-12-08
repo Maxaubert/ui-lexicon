@@ -6201,6 +6201,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .vnb .vnb-goo .vnb-c { fill: #000; }
 .vnb .vnb-cv { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .vnb .vnb-hint { position: absolute; left: 10px; right: 10px; bottom: 4px; font: 10.5px/14px system-ui, "Segoe UI", sans-serif; color: rgba(237, 237, 236, 0.62); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+@media (pointer: coarse) { .vnb .vnb-hint { right: 124px; text-align: left; white-space: normal; } } /* the chip sits bottom right on touch */
 /* ruler-picker-rolling-digits */
 .rlp { position: absolute; inset: 0; background: linear-gradient(180deg, #1c1c20 0%, #121215 46%, #0a0a0c 100%); color: #ededec; font: 12px/1.2 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .rlp * { box-sizing: border-box; }
@@ -6302,7 +6303,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .sph.sph-auto .sph-hand { opacity: 1; }
 .sph.sph-auto.sph-drag .sph-hand { scale: .92; }
 .sph .sph-in { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.sph .sph-hint { position: absolute; z-index: 5; left: max(5px, 1.8cqw); bottom: max(5px, 1.8cqw); padding: .3em .8em; border-radius: 99px; background: rgba(15, 15, 18, .72); color: #d9d7e2; font-size: clamp(8px, 2.6cqw, 10.5px); line-height: 1.3; letter-spacing: .02em; pointer-events: none; transition: opacity .4s; }
+.sph .sph-hint { position: absolute; z-index: 5; left: max(5px, 1.8cqw); bottom: max(5px, 1.8cqw); padding: .3em .8em; border-radius: 99px; background: rgba(15, 15, 18, .72); color: #d9d7e2; font-size: clamp(8px, 2.6cqw, 15px); line-height: 1.3; letter-spacing: .02em; pointer-events: none; transition: opacity .4s; }
 .sph.sph-used .sph-hint { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .sph .sph-knob, .sph .sph-hand, .sph .sph-hint { transition: none; } }
 /* spiral-gallery */
@@ -6314,11 +6315,11 @@ circle.vc-l { fill: #fff; stroke: none; }
 .spv:focus-visible::after { box-shadow: inset 0 0 0 2px rgba(18, 18, 20, 0.45); }
 .spv .spv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .spv .spv-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; width: 44%; }
-.spv .spv-h { margin: 0; font-size: clamp(9px, 2.9cqw, 14px); line-height: 1.22; color: #121214; letter-spacing: -0.01em; text-wrap: balance; }
+.spv .spv-h { margin: 0; font-size: clamp(9px, 2.9cqw, 18px); line-height: 1.22; color: #121214; letter-spacing: -0.01em; text-wrap: balance; }
 .spv .spv-h b { font-weight: 600; }
 .spv .spv-h span { color: #9a9aa3; }
-.spv .spv-btn { margin-top: 0.5em; font-family: inherit; font-weight: 600; font-size: clamp(7px, 2.5cqw, 11px); line-height: 1; color: #fff; background: #121214; border: 0; border-radius: 4px; padding: 0.45em 0.9em; pointer-events: none; }
-.spv .spv-hint { position: absolute; left: 6px; top: 6px; max-width: 34%; font-size: clamp(7px, 2.3cqw, 10px); line-height: 1.25; color: rgba(18, 18, 20, 0.55); background: #fff; border-radius: 6px; padding: 2px 5px; pointer-events: none; letter-spacing: 0.02em; }
+.spv .spv-btn { margin-top: 0.5em; font-family: inherit; font-weight: 600; font-size: clamp(7px, 2.5cqw, 15px); line-height: 1; color: #fff; background: #121214; border: 0; border-radius: 4px; padding: 0.45em 0.9em; pointer-events: none; }
+.spv .spv-hint { position: absolute; left: 6px; top: 6px; max-width: 34%; font-size: clamp(7px, 2.3cqw, 14px); line-height: 1.25; color: rgba(18, 18, 20, 0.55); background: #fff; border-radius: 6px; padding: 2px 5px; pointer-events: none; letter-spacing: 0.02em; }
 /* particle-portrait */
 .ppt { position: absolute; inset: 0; container-type: inline-size; background: #050506; overflow: hidden; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .ppt.ppt-armed { touch-action: none; }
@@ -6340,9 +6341,10 @@ circle.vc-l { fill: #fff; stroke: none; }
 .ppt .ppt-fb { position: absolute; inset: auto 8% 40% 8%; margin: 0; text-align: center; color: #9c9ca8; font-size: 3cqw; }
 /* dither-explosion */
 .dxe { position: absolute; inset: 0; container-type: inline-size; background: #070708; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eeeae2; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: crosshair; }
+.dxe:focus-visible { outline: 2px solid #eeeae2; outline-offset: -2px; }
 .dxe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.dxe .dxe-head { position: absolute; left: 6%; top: 47%; font-size: clamp(15px, 5.6cqw, 21px); line-height: 1.08; font-weight: 500; letter-spacing: -.01em; pointer-events: none; text-shadow: 0 0 8px rgba(0,0,0,.6); }
-.dxe .dxe-time { position: absolute; transform: translate(-50%, -50%); font-family: "Times New Roman", Times, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(17px, 6.8cqw, 25px); letter-spacing: .01em; color: #f3efe6; pointer-events: none; transition: opacity .25s ease; white-space: nowrap; text-align: center; line-height: 1; }
+.dxe .dxe-head { position: absolute; left: 6%; top: 47%; font-size: clamp(15px, 5.6cqw, 34px); line-height: 1.08; font-weight: 500; letter-spacing: -.01em; pointer-events: none; text-shadow: 0 0 8px rgba(0,0,0,.6); }
+.dxe .dxe-time { position: absolute; transform: translate(-50%, -50%); font-family: "Times New Roman", Times, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(17px, 6.8cqw, 42px); letter-spacing: .01em; color: #f3efe6; pointer-events: none; transition: opacity .25s ease; white-space: nowrap; text-align: center; line-height: 1; }
 .dxe .dxe-time small { display: block; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 9px; letter-spacing: .06em; color: #a9a49a; margin-top: 3px; }
 .dxe .dxe-hint { position: absolute; left: 6%; bottom: 6%; font-size: 10px; color: #8f8b84; pointer-events: none; letter-spacing: .01em; transition: opacity .25s ease; }
 .dxe .dxe-hint b { font-weight: 500; color: #c9c4ba; }
@@ -6356,7 +6358,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asa.asa-rm .asa-sp { display: none; }
 .asa .asa-fr:focus-visible { box-shadow: inset 0 0 0 1px rgba(239, 220, 205, 0.08), 0 0 0 2px #2a1a14; }
 .asa .asa-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.asa .asa-hd { position: absolute; left: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; font: 700 6.4cqw/0.94 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; font-stretch: condensed; letter-spacing: 0.005em; text-transform: uppercase; pointer-events: none; }
+.asa .asa-hd { position: absolute; left: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; font: 700 5.9cqw/0.94 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; font-stretch: condensed; letter-spacing: 0.005em; text-transform: uppercase; pointer-events: none; }
 .asa .asa-sp { position: absolute; right: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; text-align: right; pointer-events: none; }
 .asa .asa-sp b { display: block; font: 700 5.4cqw/1 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", Arial, sans-serif; font-variant-numeric: tabular-nums; }
 .asa .asa-sp i { display: block; font-style: normal; font-size: 2.3cqw; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-top: 0.4cqw; }

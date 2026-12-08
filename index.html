@@ -437,8 +437,8 @@ body.inspecting .insp { opacity: 1; transform: none; transition: opacity .2s, tr
 
 /* ---------- responsive ---------- */
 @media (max-width: 600px) {
-  .side { width: min(280px, 86vw); transform: translateX(-100%); transition: transform .25s var(--ease); box-shadow: 24px 0 48px rgba(0, 0, 0, .45); }
-  body.navopen .side { transform: none; }
+  .side { width: min(280px, 86vw); transform: translateX(-100%); transition: transform .25s var(--ease); }
+  body.navopen .side { transform: none; box-shadow: 24px 0 48px rgba(0, 0, 0, .45); }
   .main { margin-left: 0; }
   .menu { display: grid; }
   .bar { padding: 0 12px; gap: 8px; }
@@ -6658,6 +6658,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .vnb .vnb-goo .vnb-c { fill: #000; }
 .vnb .vnb-cv { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .vnb .vnb-hint { position: absolute; left: 10px; right: 10px; bottom: 4px; font: 10.5px/14px system-ui, "Segoe UI", sans-serif; color: rgba(237, 237, 236, 0.62); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+@media (pointer: coarse) { .vnb .vnb-hint { right: 124px; text-align: left; white-space: normal; } } /* the chip sits bottom right on touch */
 /* ruler-picker-rolling-digits */
 .rlp { position: absolute; inset: 0; background: linear-gradient(180deg, #1c1c20 0%, #121215 46%, #0a0a0c 100%); color: #ededec; font: 12px/1.2 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .rlp * { box-sizing: border-box; }
@@ -6759,7 +6760,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .sph.sph-auto .sph-hand { opacity: 1; }
 .sph.sph-auto.sph-drag .sph-hand { scale: .92; }
 .sph .sph-in { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.sph .sph-hint { position: absolute; z-index: 5; left: max(5px, 1.8cqw); bottom: max(5px, 1.8cqw); padding: .3em .8em; border-radius: 99px; background: rgba(15, 15, 18, .72); color: #d9d7e2; font-size: clamp(8px, 2.6cqw, 10.5px); line-height: 1.3; letter-spacing: .02em; pointer-events: none; transition: opacity .4s; }
+.sph .sph-hint { position: absolute; z-index: 5; left: max(5px, 1.8cqw); bottom: max(5px, 1.8cqw); padding: .3em .8em; border-radius: 99px; background: rgba(15, 15, 18, .72); color: #d9d7e2; font-size: clamp(8px, 2.6cqw, 15px); line-height: 1.3; letter-spacing: .02em; pointer-events: none; transition: opacity .4s; }
 .sph.sph-used .sph-hint { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .sph .sph-knob, .sph .sph-hand, .sph .sph-hint { transition: none; } }
 /* spiral-gallery */
@@ -6771,11 +6772,11 @@ circle.vc-l { fill: #fff; stroke: none; }
 .spv:focus-visible::after { box-shadow: inset 0 0 0 2px rgba(18, 18, 20, 0.45); }
 .spv .spv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .spv .spv-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; width: 44%; }
-.spv .spv-h { margin: 0; font-size: clamp(9px, 2.9cqw, 14px); line-height: 1.22; color: #121214; letter-spacing: -0.01em; text-wrap: balance; }
+.spv .spv-h { margin: 0; font-size: clamp(9px, 2.9cqw, 18px); line-height: 1.22; color: #121214; letter-spacing: -0.01em; text-wrap: balance; }
 .spv .spv-h b { font-weight: 600; }
 .spv .spv-h span { color: #9a9aa3; }
-.spv .spv-btn { margin-top: 0.5em; font-family: inherit; font-weight: 600; font-size: clamp(7px, 2.5cqw, 11px); line-height: 1; color: #fff; background: #121214; border: 0; border-radius: 4px; padding: 0.45em 0.9em; pointer-events: none; }
-.spv .spv-hint { position: absolute; left: 6px; top: 6px; max-width: 34%; font-size: clamp(7px, 2.3cqw, 10px); line-height: 1.25; color: rgba(18, 18, 20, 0.55); background: #fff; border-radius: 6px; padding: 2px 5px; pointer-events: none; letter-spacing: 0.02em; }
+.spv .spv-btn { margin-top: 0.5em; font-family: inherit; font-weight: 600; font-size: clamp(7px, 2.5cqw, 15px); line-height: 1; color: #fff; background: #121214; border: 0; border-radius: 4px; padding: 0.45em 0.9em; pointer-events: none; }
+.spv .spv-hint { position: absolute; left: 6px; top: 6px; max-width: 34%; font-size: clamp(7px, 2.3cqw, 14px); line-height: 1.25; color: rgba(18, 18, 20, 0.55); background: #fff; border-radius: 6px; padding: 2px 5px; pointer-events: none; letter-spacing: 0.02em; }
 /* particle-portrait */
 .ppt { position: absolute; inset: 0; container-type: inline-size; background: #050506; overflow: hidden; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .ppt.ppt-armed { touch-action: none; }
@@ -6797,9 +6798,10 @@ circle.vc-l { fill: #fff; stroke: none; }
 .ppt .ppt-fb { position: absolute; inset: auto 8% 40% 8%; margin: 0; text-align: center; color: #9c9ca8; font-size: 3cqw; }
 /* dither-explosion */
 .dxe { position: absolute; inset: 0; container-type: inline-size; background: #070708; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eeeae2; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: crosshair; }
+.dxe:focus-visible { outline: 2px solid #eeeae2; outline-offset: -2px; }
 .dxe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.dxe .dxe-head { position: absolute; left: 6%; top: 47%; font-size: clamp(15px, 5.6cqw, 21px); line-height: 1.08; font-weight: 500; letter-spacing: -.01em; pointer-events: none; text-shadow: 0 0 8px rgba(0,0,0,.6); }
-.dxe .dxe-time { position: absolute; transform: translate(-50%, -50%); font-family: "Times New Roman", Times, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(17px, 6.8cqw, 25px); letter-spacing: .01em; color: #f3efe6; pointer-events: none; transition: opacity .25s ease; white-space: nowrap; text-align: center; line-height: 1; }
+.dxe .dxe-head { position: absolute; left: 6%; top: 47%; font-size: clamp(15px, 5.6cqw, 34px); line-height: 1.08; font-weight: 500; letter-spacing: -.01em; pointer-events: none; text-shadow: 0 0 8px rgba(0,0,0,.6); }
+.dxe .dxe-time { position: absolute; transform: translate(-50%, -50%); font-family: "Times New Roman", Times, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(17px, 6.8cqw, 42px); letter-spacing: .01em; color: #f3efe6; pointer-events: none; transition: opacity .25s ease; white-space: nowrap; text-align: center; line-height: 1; }
 .dxe .dxe-time small { display: block; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 9px; letter-spacing: .06em; color: #a9a49a; margin-top: 3px; }
 .dxe .dxe-hint { position: absolute; left: 6%; bottom: 6%; font-size: 10px; color: #8f8b84; pointer-events: none; letter-spacing: .01em; transition: opacity .25s ease; }
 .dxe .dxe-hint b { font-weight: 500; color: #c9c4ba; }
@@ -6813,7 +6815,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asa.asa-rm .asa-sp { display: none; }
 .asa .asa-fr:focus-visible { box-shadow: inset 0 0 0 1px rgba(239, 220, 205, 0.08), 0 0 0 2px #2a1a14; }
 .asa .asa-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.asa .asa-hd { position: absolute; left: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; font: 700 6.4cqw/0.94 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; font-stretch: condensed; letter-spacing: 0.005em; text-transform: uppercase; pointer-events: none; }
+.asa .asa-hd { position: absolute; left: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; font: 700 5.9cqw/0.94 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; font-stretch: condensed; letter-spacing: 0.005em; text-transform: uppercase; pointer-events: none; }
 .asa .asa-sp { position: absolute; right: 0; top: 0; padding: 2.6cqw 3.2cqw; color: #efdccd; text-align: right; pointer-events: none; }
 .asa .asa-sp b { display: block; font: 700 5.4cqw/1 "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", Arial, sans-serif; font-variant-numeric: tabular-nums; }
 .asa .asa-sp i { display: block; font-style: normal; font-size: 2.3cqw; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-top: 0.4cqw; }
@@ -7167,7 +7169,7 @@ var E = [
   ['page', 'Liquid distortion scroll', 'liquid distortion transition, liquid image morph, displacement-map transition, melt transition, flowmap transition', 'A full-bleed photo melts like wet ink as you scroll toward the next section. The pointer drags smeared blotches through it, the melt spreads as the scroll goes on, and then the frame hands over to the next section.', 'new'],
   ['heroes', 'Sketch-to-photo hero', 'before and after hero, full-bleed comparison hero, split-reveal hero', 'A whole landing-page hero exists twice, as a pencil sketch on paper and as the finished photo, stacked exactly. A round handle drags a divider across it, and the nav and headline change style with the layer, so the text is cut mid-word at the line.', 'new'],
   ['heroes', 'Spiral gallery', 'spiral hero, helix gallery, vortex of thumbnails', 'Instead of a grid, round project thumbnails sit on one spiral arm that winds around a still headline and button. The spiral turns slowly, the thumbnails grow along the arm, and where the arm leaves the frame they trail coloured streaks.', 'new'],
-  ['heroes', 'Particle portrait', 'depth point-cloud portrait, particle photo, dotted face hero', 'A portrait photo is drawn as about 20 000 small points with real depth, so the head sways gently in 3D. The cursor pushes the points aside like a fold and they spring back; a scroll pushes the camera in until the face turns into a dot grid, then it dissolves into speckle.', 'new'],
+  ['heroes', 'Particle portrait', 'depth point-cloud portrait, particle photo, dotted face hero', 'A portrait photo is drawn as about 20 000 small points with real depth, so the head sways gently in 3D. The cursor pushes the points aside like a fold and they spring back; a click (a scroll on a real page) pushes the camera in until the face turns into a dot grid, then it dissolves into speckle.', 'new'],
   ['heroes', 'Dither explosion', 'halftone burst, dot-field explosion, eclipse particle burst', 'A picture, here an eclipse, is drawn only in tiny dither dots. Dots near the cursor flare and twinkle; a click or a page scroll bursts the whole field outward into long white streaks of light around a black centre, and then the dots fly home.', 'new'],
   ['heroes', 'ASCII animation', 'ASCII video, text-character animation, glyph-rendered frame sequence, ASCII hero', 'A moving figure, here a galloping horse and rider, is drawn every frame as a grid of monospace characters. Each cell takes the glyph whose shape best fits that patch: dense letters inside, thin marks like / | _ on the edges. Hover to slow it down, click to see the source.', 'new']
 ];
@@ -36294,17 +36296,19 @@ demos['ruler-picker-rolling-digits'] = function (st, x) {
   }
 
   /* ---------- loop ---------- */
-  var raf = 0, last = 0, acc = 0, vis = true;
+  var raf = 0, last = 0, acc = 0, vis = true, inF = false;
   function busy() { return mode !== 'rest' || rolls[0] || rolls[1] || rolls[2] || Math.abs(shiftV) > .01 || ghost.on; }
   function frame(t) {
     raf = 0; if (!vis) return;
+    inF = true;                                // a kick() from the ghost must not start a second loop
     var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
     if (auto) autoTick(d);
     while (acc >= DT) { step(DT); acc -= DT; }
     render();
+    inF = false;
     if (busy() || drag) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
   }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function kick() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
 
   /* ---------- input ---------- */
   function rubber(x) {                         // past the ends the wheel gives, but less and less
@@ -36486,7 +36490,7 @@ demos['image-accordion'] = function (st, x) {
      Kilimanjaro: "Monte Kilimanjaro, Tanzania" by Antonio Soletti (CC0). Denali: "Wonder Lake and Denali", US National Park Service (public domain).
      Ama Dablam: "Amadablam Expedition" by Rohit Tandon (CC0). Aconcagua: "Aconcagua." by Nicolas Prieto (CC0).
      Everest: "Sunshine and shadows on the snowy mountains" by Rohit Tandon (CC0). Cropped to 360x480 JPEG. */
-  st.innerHTML = '<div class="iac" tabindex="0" role="group" aria-label="Image accordion: seven mountain photo strips. Hover, tap or use the arrow keys to open one."><div class="iac-card"><div class="iac-bar"><b>Summits</b><span class="iac-nav">Routes</span><span class="iac-nav">Guides</span><span class="iac-pill">Apply for 2027</span></div><canvas class="iac-cv"></canvas></div><p class="iac-hint">hover a strip (tap, or arrow keys)</p><p class="iac-sr" aria-live="polite"></p></div>';
+  st.innerHTML = '<div class="iac" tabindex="0" role="group" aria-label="Image accordion: seven mountain photo strips. Hover, tap or use the arrow keys to open one."><div class="iac-card"><div class="iac-bar"><b>Ascents</b><span class="iac-nav">Trips</span><span class="iac-nav">Maps</span><span class="iac-pill">Book a climb</span></div><canvas class="iac-cv"></canvas></div><p class="iac-hint">hover a strip (tap, or arrow keys)</p><p class="iac-sr" aria-live="polite"></p></div>';
   var root = st.firstChild, dead = false;
   var cv = root.querySelector('.iac-cv'), ctx = cv.getContext('2d'), sr = root.querySelector('.iac-sr');
   if (window.matchMedia && matchMedia('(pointer: coarse)').matches) root.querySelector('.iac-hint').textContent = 'tap a strip to open it';
@@ -36504,11 +36508,11 @@ demos['image-accordion'] = function (st, x) {
   ];
   // rx: where the narrow rest slice looks in the photo, so the seven rest slices differ
   var M = [
-    { n: 'Matterhorn', e: '4,478 m', r: 'Switzerland \u00b7 Italy', t: 'Hornli Ridge, 2 days', L: 'S', rx: .6 },
-    { n: 'Elbrus', e: '5,642 m', r: 'Caucasus, Russia', t: 'South Route, 8 days', L: 'U', rx: .38 },
-    { n: 'Kilimanjaro', e: '5,895 m', r: 'Tanzania', t: 'Machame, 7 days', L: 'M', rx: .7 },
-    { n: 'Denali', e: '6,190 m', r: 'Alaska', t: 'West Buttress, 21 days', L: 'M', rx: .5 },
-    { n: 'Ama Dablam', e: '6,812 m', r: 'Khumbu, Nepal', t: 'SW Ridge, 28 days', L: 'I', rx: .62 },
+    { n: 'Matterhorn', e: '4,478 m', r: 'Switzerland \u00b7 Italy', t: 'Hornli Ridge, 2 days', L: 'A', rx: .6 },
+    { n: 'Elbrus', e: '5,642 m', r: 'Caucasus, Russia', t: 'South Route, 8 days', L: 'S', rx: .38 },
+    { n: 'Kilimanjaro', e: '5,895 m', r: 'Tanzania', t: 'Machame, 7 days', L: 'C', rx: .7 },
+    { n: 'Denali', e: '6,190 m', r: 'Alaska', t: 'West Buttress, 21 days', L: 'E', rx: .5 },
+    { n: 'Ama Dablam', e: '6,812 m', r: 'Khumbu, Nepal', t: 'SW Ridge, 28 days', L: 'N', rx: .62 },
     { n: 'Aconcagua', e: '6,961 m', r: 'Mendoza, Argentina', t: 'Normal Route, 18 days', L: 'T', rx: .4 },
     { n: 'Everest', e: '8,849 m', r: 'Nepal \u00b7 Tibet', t: 'South Col, 60 days', L: 'S', rx: .45 }
   ];
@@ -36690,7 +36694,7 @@ demos['image-accordion'] = function (st, x) {
     acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; }
     draw();
     if (!ready) return;
-    if (auto.on || auto.a > 0 || !settled()) raf = requestAnimationFrame(frame);
+    if (auto.on || auto.a > 0 || !settled()) { if (!raf) raf = requestAnimationFrame(frame); }
     else {
       last = 0; clearTimeout(idleT);
       if (!reduce && !engaged()) idleT = setTimeout(kick, Math.max(100, lastUser + 4100 - now));
@@ -38989,7 +38993,7 @@ CODE['particle-portrait'] = [
   'gl_PointSize = size * uF / (uD - p.z);'
 ].join('\n');
 demos['dither-explosion'] = function (stg, xc) {
-  stg.innerHTML = '<div class="dxe">' +
+  stg.innerHTML = '<div class="dxe" tabindex="0" role="button" aria-label="Eclipse drawn in dots. Press Enter to burst it.">' +
     '<canvas class="dxe-cv" aria-hidden="true"></canvas>' +
     '<svg class="dxe-ghost" viewBox="0 0 10 15" aria-hidden="true"><path d="M.6.6v11.6l2.9-2.7 1.9 4.4 1.7-.7-1.9-4.3h3.9z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>' +
     '<div class="dxe-time"><span>6:23</span><small>of totality</small></div>' +
@@ -39342,6 +39346,10 @@ demos['dither-explosion'] = function (stg, xc) {
     if (e.pointerType === 'touch') { tx = p[0]; ty = p[1]; tt = performance.now(); tMove = 0; }
     else fire(true);
     start();
+  });
+  xc.on(root, 'keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); userNow(); fire(true); start();
   });
   // a wheel notch over the tile bursts it, also where the page cannot scroll; passive, the page still scrolls
   xc.on(root, 'wheel', function (e) {

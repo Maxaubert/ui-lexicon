@@ -286,7 +286,7 @@ var E = [
   ['page', 'Liquid distortion scroll', 'liquid distortion transition, liquid image morph, displacement-map transition, melt transition, flowmap transition', 'A full-bleed photo melts like wet ink as you scroll toward the next section. The pointer drags smeared blotches through it, the melt spreads as the scroll goes on, and then the frame hands over to the next section.', 'new'],
   ['heroes', 'Sketch-to-photo hero', 'before and after hero, full-bleed comparison hero, split-reveal hero', 'A whole landing-page hero exists twice, as a pencil sketch on paper and as the finished photo, stacked exactly. A round handle drags a divider across it, and the nav and headline change style with the layer, so the text is cut mid-word at the line.', 'new'],
   ['heroes', 'Spiral gallery', 'spiral hero, helix gallery, vortex of thumbnails', 'Instead of a grid, round project thumbnails sit on one spiral arm that winds around a still headline and button. The spiral turns slowly, the thumbnails grow along the arm, and where the arm leaves the frame they trail coloured streaks.', 'new'],
-  ['heroes', 'Particle portrait', 'depth point-cloud portrait, particle photo, dotted face hero', 'A portrait photo is drawn as about 20 000 small points with real depth, so the head sways gently in 3D. The cursor pushes the points aside like a fold and they spring back; a scroll pushes the camera in until the face turns into a dot grid, then it dissolves into speckle.', 'new'],
+  ['heroes', 'Particle portrait', 'depth point-cloud portrait, particle photo, dotted face hero', 'A portrait photo is drawn as about 20 000 small points with real depth, so the head sways gently in 3D. The cursor pushes the points aside like a fold and they spring back; a click (a scroll on a real page) pushes the camera in until the face turns into a dot grid, then it dissolves into speckle.', 'new'],
   ['heroes', 'Dither explosion', 'halftone burst, dot-field explosion, eclipse particle burst', 'A picture, here an eclipse, is drawn only in tiny dither dots. Dots near the cursor flare and twinkle; a click or a page scroll bursts the whole field outward into long white streaks of light around a black centre, and then the dots fly home.', 'new'],
   ['heroes', 'ASCII animation', 'ASCII video, text-character animation, glyph-rendered frame sequence, ASCII hero', 'A moving figure, here a galloping horse and rider, is drawn every frame as a grid of monospace characters. Each cell takes the glyph whose shape best fits that patch: dense letters inside, thin marks like / | _ on the edges. Hover to slow it down, click to see the source.', 'new']
 ];
@@ -29413,17 +29413,19 @@ demos['ruler-picker-rolling-digits'] = function (st, x) {
   }
 
   /* ---------- loop ---------- */
-  var raf = 0, last = 0, acc = 0, vis = true;
+  var raf = 0, last = 0, acc = 0, vis = true, inF = false;
   function busy() { return mode !== 'rest' || rolls[0] || rolls[1] || rolls[2] || Math.abs(shiftV) > .01 || ghost.on; }
   function frame(t) {
     raf = 0; if (!vis) return;
+    inF = true;                                // a kick() from the ghost must not start a second loop
     var d = last ? Math.min(.05, (t - last) / 1000) : DT; last = t; acc += d;
     if (auto) autoTick(d);
     while (acc >= DT) { step(DT); acc -= DT; }
     render();
+    inF = false;
     if (busy() || drag) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
   }
-  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function kick() { if (!raf && !inF && vis) { last = 0; raf = requestAnimationFrame(frame); } }
 
   /* ---------- input ---------- */
   function rubber(x) {                         // past the ends the wheel gives, but less and less
@@ -29605,7 +29607,7 @@ demos['image-accordion'] = function (st, x) {
      Kilimanjaro: "Monte Kilimanjaro, Tanzania" by Antonio Soletti (CC0). Denali: "Wonder Lake and Denali", US National Park Service (public domain).
      Ama Dablam: "Amadablam Expedition" by Rohit Tandon (CC0). Aconcagua: "Aconcagua." by Nicolas Prieto (CC0).
      Everest: "Sunshine and shadows on the snowy mountains" by Rohit Tandon (CC0). Cropped to 360x480 JPEG. */
-  st.innerHTML = '<div class="iac" tabindex="0" role="group" aria-label="Image accordion: seven mountain photo strips. Hover, tap or use the arrow keys to open one."><div class="iac-card"><div class="iac-bar"><b>Summits</b><span class="iac-nav">Routes</span><span class="iac-nav">Guides</span><span class="iac-pill">Apply for 2027</span></div><canvas class="iac-cv"></canvas></div><p class="iac-hint">hover a strip (tap, or arrow keys)</p><p class="iac-sr" aria-live="polite"></p></div>';
+  st.innerHTML = '<div class="iac" tabindex="0" role="group" aria-label="Image accordion: seven mountain photo strips. Hover, tap or use the arrow keys to open one."><div class="iac-card"><div class="iac-bar"><b>Ascents</b><span class="iac-nav">Trips</span><span class="iac-nav">Maps</span><span class="iac-pill">Book a climb</span></div><canvas class="iac-cv"></canvas></div><p class="iac-hint">hover a strip (tap, or arrow keys)</p><p class="iac-sr" aria-live="polite"></p></div>';
   var root = st.firstChild, dead = false;
   var cv = root.querySelector('.iac-cv'), ctx = cv.getContext('2d'), sr = root.querySelector('.iac-sr');
   if (window.matchMedia && matchMedia('(pointer: coarse)').matches) root.querySelector('.iac-hint').textContent = 'tap a strip to open it';
@@ -29623,11 +29625,11 @@ demos['image-accordion'] = function (st, x) {
   ];
   // rx: where the narrow rest slice looks in the photo, so the seven rest slices differ
   var M = [
-    { n: 'Matterhorn', e: '4,478 m', r: 'Switzerland \u00b7 Italy', t: 'Hornli Ridge, 2 days', L: 'S', rx: .6 },
-    { n: 'Elbrus', e: '5,642 m', r: 'Caucasus, Russia', t: 'South Route, 8 days', L: 'U', rx: .38 },
-    { n: 'Kilimanjaro', e: '5,895 m', r: 'Tanzania', t: 'Machame, 7 days', L: 'M', rx: .7 },
-    { n: 'Denali', e: '6,190 m', r: 'Alaska', t: 'West Buttress, 21 days', L: 'M', rx: .5 },
-    { n: 'Ama Dablam', e: '6,812 m', r: 'Khumbu, Nepal', t: 'SW Ridge, 28 days', L: 'I', rx: .62 },
+    { n: 'Matterhorn', e: '4,478 m', r: 'Switzerland \u00b7 Italy', t: 'Hornli Ridge, 2 days', L: 'A', rx: .6 },
+    { n: 'Elbrus', e: '5,642 m', r: 'Caucasus, Russia', t: 'South Route, 8 days', L: 'S', rx: .38 },
+    { n: 'Kilimanjaro', e: '5,895 m', r: 'Tanzania', t: 'Machame, 7 days', L: 'C', rx: .7 },
+    { n: 'Denali', e: '6,190 m', r: 'Alaska', t: 'West Buttress, 21 days', L: 'E', rx: .5 },
+    { n: 'Ama Dablam', e: '6,812 m', r: 'Khumbu, Nepal', t: 'SW Ridge, 28 days', L: 'N', rx: .62 },
     { n: 'Aconcagua', e: '6,961 m', r: 'Mendoza, Argentina', t: 'Normal Route, 18 days', L: 'T', rx: .4 },
     { n: 'Everest', e: '8,849 m', r: 'Nepal \u00b7 Tibet', t: 'South Col, 60 days', L: 'S', rx: .45 }
   ];
@@ -29809,7 +29811,7 @@ demos['image-accordion'] = function (st, x) {
     acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; }
     draw();
     if (!ready) return;
-    if (auto.on || auto.a > 0 || !settled()) raf = requestAnimationFrame(frame);
+    if (auto.on || auto.a > 0 || !settled()) { if (!raf) raf = requestAnimationFrame(frame); }
     else {
       last = 0; clearTimeout(idleT);
       if (!reduce && !engaged()) idleT = setTimeout(kick, Math.max(100, lastUser + 4100 - now));
@@ -32108,7 +32110,7 @@ CODE['particle-portrait'] = [
   'gl_PointSize = size * uF / (uD - p.z);'
 ].join('\n');
 demos['dither-explosion'] = function (stg, xc) {
-  stg.innerHTML = '<div class="dxe">' +
+  stg.innerHTML = '<div class="dxe" tabindex="0" role="button" aria-label="Eclipse drawn in dots. Press Enter to burst it.">' +
     '<canvas class="dxe-cv" aria-hidden="true"></canvas>' +
     '<svg class="dxe-ghost" viewBox="0 0 10 15" aria-hidden="true"><path d="M.6.6v11.6l2.9-2.7 1.9 4.4 1.7-.7-1.9-4.3h3.9z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>' +
     '<div class="dxe-time"><span>6:23</span><small>of totality</small></div>' +
@@ -32461,6 +32463,10 @@ demos['dither-explosion'] = function (stg, xc) {
     if (e.pointerType === 'touch') { tx = p[0]; ty = p[1]; tt = performance.now(); tMove = 0; }
     else fire(true);
     start();
+  });
+  xc.on(root, 'keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); userNow(); fire(true); start();
   });
   // a wheel notch over the tile bursts it, also where the page cannot scroll; passive, the page still scrolls
   xc.on(root, 'wheel', function (e) {
