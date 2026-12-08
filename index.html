@@ -34625,7 +34625,7 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
     requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
   ctx.dragArea(root.querySelector('.sw-sc'));   // a finger swipe scrolls the page until the tile is tapped
   // ===== iOS 26 iPhone: swipe up from the home indicator. Home, the app switcher, or the previous app. =====
-  // Units: u = the screen drawn 430 x 915 (1 u = 393 / 430 pt, iPhone 16 Pro class), the same units as the approved cover-sheet card.
+  // Units: u = the screen drawn 430 x 915 (1 u = 393 / 430 pt, iPhone 16 Pro class), the same units as the Glass cover sheet card.
   // Apple publishes no source. The pause rule is an open-source community recreation (Acceleration.swift); release
   // thresholds are estimated. Values tagged in the card spec.
   var W = 430, H = 915, TW = 430, TH = 915, STW = 452, STH = 937, SCK = 1, SCX = 11, SCY = 11, PT = 393 / 430;
@@ -34719,16 +34719,10 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
     if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched) startAuto(); }, 1500); }   // the page took the touch for scrolling: not use, the idle demo comes back
   }
   sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('arm'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
 
   // ---- idle demo: a ghost finger runs the same gesture code ----
   var timers = [], tw_ = 0, autoOn = false;
@@ -34760,7 +34754,7 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
   }
   function hapticTick(real, ms) { if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(ms); } catch (e) {} } }
   // ===== end of shared core =====
-  // ---- painters copied from frag-glass-cover-sheet-pull-down.html (look-alike icons, same as the approved iOS cards) ----
+  // ---- painters shared with the Glass cover sheet card (look-alike icons, same as the other iOS cards) ----
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function wall(g) {   // dark blue wallpaper with a teal leaf and thin bright arcs (the home and lock wallpaper are the same in the footage)
     var b = g.createLinearGradient(0, 0, TW, TH); b.addColorStop(0, '#0b1a58'); b.addColorStop(.55, '#08113a'); b.addColorStop(1, '#050a24');
@@ -34819,8 +34813,8 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     txt(g, 'Edit', 20, 84, '400 17px', BLUE); compose(g, 390, 66, BLUE);
     txt(g, 'Messages', 20, 140, '700 34px', '#000'); searchField(g, 156, '#eeeef0');
-    var R = [['MS', 'Mia', 'Dinner at 7?', '2:10 PM', 1], ['LG', 'Lab group', 'Jonas: Slides are up in the shared folder.', '1:48 PM', 1], ['J', 'Jonas', 'Thanks!', '12:31 PM', 0],
-      ['S', 'Sara', 'See you at the gym', '11:05 AM', 0], ['M', 'Mom', 'Call me when you can', 'Tuesday', 0], ['A', 'Alex', 'Haha yes', 'Monday', 0], ['48', '48210', 'Your verification code is 4821', 'Monday', 0]];
+    var R = [['MS', 'Mia', 'Dinner at 7?', '2:10 PM', 1], ['TC', 'Trip crew', 'Leo: Slides are up in the shared folder.', '1:48 PM', 1], ['L', 'Leo', 'Thanks!', '12:31 PM', 0],
+      ['A', 'Ava', 'See you at the gym', '11:05 AM', 0], ['M', 'Mom', 'Call me when you can', 'Tuesday', 0], ['A', 'Alex', 'Haha yes', 'Monday', 0], ['48', '48210', 'Your verification code is 4821', 'Monday', 0]];
     R.forEach(function (r, i) {
       var y = 210 + i * 80;
       if (r[4]) { g.fillStyle = BLUE; g.beginPath(); g.arc(11, y + 40, 5, 0, 7); g.fill(); }
@@ -34835,8 +34829,8 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     back(g, 12, 78, BLUE); txt(g, 'Mailboxes', 26, 84, '400 17px', BLUE); txt(g, 'Edit', 410, 84, '400 17px', BLUE, 'right');
     txt(g, 'Inbox', 20, 140, '700 34px', '#000'); searchField(g, 156, '#eeeef0');
-    var R = [['Lena Berg', 'Photos from Saturday', 'Here are the ones from the hike, the light was', 'amazing. More soon.', '3:02 PM', 1], ['City Library', 'Your hold is ready', 'Pick up by December 12 at the front desk.', 'Bring your library card.', '1:15 PM', 1],
-      ['Sara Lind', 'Lab report due Friday', 'Hi all, a reminder that the report is due', 'on Friday at noon.', '11:40 AM', 0], ['Rail Tickets', 'Your ticket for Saturday', 'Order 48213. Departure 08:12, track 2.', 'Have a good trip.', 'Yesterday', 0],
+    var R = [['Lena Ward', 'Photos from Saturday', 'Here are the ones from the hike, the light was', 'amazing. More soon.', '3:02 PM', 1], ['City Library', 'Your hold is ready', 'Pick up by December 12 at the front desk.', 'Bring your library card.', '1:15 PM', 1],
+      ['Ava Reed', 'Trip plan for Friday', 'Hi all, a reminder that we leave', 'on Friday at noon.', '11:40 AM', 0], ['Rail Tickets', 'Your ticket for Saturday', 'Order 48213. Departure 08:12, track 2.', 'Have a good trip.', 'Yesterday', 0],
       ['App Store', 'Your receipt', 'Thank you for your purchase.', 'Order ID MKL4X2.', 'Friday', 0]];
     R.forEach(function (r, i) {
       var y = 206 + i * 116;
@@ -34863,7 +34857,7 @@ demos['ios-swipe-up-home-or-switcher'] = function (st0, ctx) {
         if (i < rows.length - 1) { g.fillStyle = SEP; g.fillRect(34, yy + 69.5, 380, 1); }
       });
     }
-    grp('Today', 236, [['Groceries', '10:24', 'Milk, eggs, rye bread'], ['Gift ideas', '09:12', 'Book, scarf, tickets'], ['Lab notes', '08:40', 'Measure twice']]);
+    grp('Today', 236, [['Groceries', '10:24', 'Milk, eggs, rye bread'], ['Gift ideas', '09:12', 'Book, scarf, tickets'], ['Trip notes', '08:40', 'Measure twice']]);
     grp('Previous 7 Days', 486, [['Trip packing list', 'Friday', 'Charger, passport'], ['Recipes to try', 'Thursday', 'Lentil soup'], ['Reading list', 'Tuesday', 'Three books']]);
     g.fillStyle = 'rgba(242,242,247,.94)'; g.fillRect(0, 830, W, 85);
     txt(g, '6 Notes', W / 2, 858, '400 12px', '#000', 'center'); compose(g, 388, 842, Y);
@@ -35353,7 +35347,7 @@ demos['ios26-control-center-full'] = function (st0, ctx) {
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var st = root.querySelector('.st'), sc = root.querySelector('.cc26-sc'), home = root.querySelector('.home'), hb = root.querySelector('.hb'),
     tint = root.querySelector('.tint'), cc = root.querySelector('.cc'), dim = root.querySelector('.dim'), fg = root.querySelector('.fg');
-  // Screen 232 x 498 stage px. 232 = the screen width measured in evidence frame f19 [measured], so f19 pixel offsets map 1:1.
+  // Screen 232 x 498 stage px. 232 = the screen width measured on a reference frame [measured], so its pixel offsets map 1:1.
   var W = 232, H = 498, PX2PT = 393 / 232;            // iPhone 16 Pro screen is 393 pt wide
   var D = 0.55 * H;                                    // drag distance for progress 0 to 1 [estimated]
   var COMMIT = 0.3 * H / D, VEL = 500 / PX2PT;         // release past 30% of H, or faster than 500 pt/s [estimated]
@@ -35708,16 +35702,10 @@ demos['ios26-control-center-full'] = function (st0, ctx) {
   }
 
 
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('arm'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
   function fit() {   // the whole phone, as large as the tile allows, centred
     var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 16) / 246, (h - 8) / 520);
     st.style.transform = 'translate(' + (w / 2 - 360 * k).toFixed(2) + 'px,' + ((h - 520 * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
@@ -35992,6 +35980,7 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
   }
 
   var W = 0, H = 0, dpr = 1, scr = [0, 0, 0, 0], lp = [0, 0, 0, 0], px = 1;
+  var ioSeen = false;   // the observer has seen the tile on screen: a late first fit() (WebKit) may then take the context
   function fit() {
     var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
     W = w; H = h; dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -36001,6 +35990,7 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
     var rx = sx + sw + 18, rw = W - rx - 12;
     lp = [rx, sy, Math.max(0, rw), sh];   // 3x loupe on the lower edge: same height as the phone, fills the right side (no label)
     var gs = grip.style; gs.left = sx + 'px'; gs.top = sy + 'px'; gs.width = sw + 'px'; gs.height = sh + 'px';
+    if (ioSeen) make();
     kick();
   }
 
@@ -36140,17 +36130,10 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
     if (mode === 'locked') { liftT = 1; lift = 1; L = LUP; mode = 'fly'; VL = -3200; hs0 = 2.2; homeT = 0; setState('Released: home zooms in'); kick(); }
   });
 
-  // arm watchdog (same rule as the other cards): touch drags stay armed only while in use. 4 s without a touch on the tile,
-  // or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('ul-eng'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('ul-eng'); else root.classList.remove('ul-eng'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('ul-eng'); }, true);
   // Reduce Motion and Reduce Transparency follow the system settings, also when they change while the page is open
   function mq(m, fn) { if (!window.matchMedia) return; var l = matchMedia(m), h = function () { fn(l.matches); kick(); }; if (l.addEventListener) ctx.on(l, 'change', h); else if (l.addListener) { l.addListener(h); ctx.offs.push(function () { l.removeListener(h); }); } }
   mq('(prefers-reduced-motion: reduce)', function (v) { rmOn = v; });
@@ -36216,7 +36199,7 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      vis = es[es.length - 1].isIntersecting;
+      vis = es[es.length - 1].isIntersecting; ioSeen = vis;
       if (vis) { make(); kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); } }
       else { stopAuto(); clearTimeout(idleT); root.classList.remove('ul-eng'); if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(farT); farT = setTimeout(release, 700); }
     }).observe(root);
@@ -36470,7 +36453,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
     '    c = mix(c, vec3(0.), clamp(.5 - di * uPx, 0., 1.));',
     '    col = mix(col, c, clamp(.5 - ds, 0., 1.));',
     '  }',
-    // loupe: the same scene at 4x around the edge, like the zoomed evidence frame
+    // loupe: the same scene at 4x around the edge, like a zoomed reference frame
     '  vec2 lc = uLp.xy + uLp.zw * .5, lh = uLp.zw * .5;',
     '  vec2 ql = abs(fc - lc) - lh + 12.; float dl = length(max(ql, 0.)) + min(max(ql.x, ql.y), 0.) - 12.;',
     '  if (dl < 1.) {',
@@ -36515,6 +36498,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
   // ---------- layout ----------
   // The phone uses the full tile height; the 4x loupe on the right shows the real lens band closer (no label)
   var W = 0, H = 0, dpr = 1, scr = [0, 0, 0, 0], lp = [0, 0, 0, 0], px = 1;
+  var ioSeen = false;   // the observer has seen the tile on screen: a late first fit() (WebKit) may then take the context
   function fit() {
     var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
     W = w; H = h; dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -36524,6 +36508,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
     var rx = sx + sw + 18, rw = W - rx - 12;
     lp = [rx, sy, Math.max(0, rw), sh];   // loupe: same height as the phone, fills the right side
     var gs = grip.style; gs.left = sx + 'px'; gs.top = sy + 'px'; gs.width = sw + 'px'; gs.height = sh + 'px';
+    if (ioSeen) make();
     kick();
   }
 
@@ -36698,17 +36683,10 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); user(); if (e.key === 'ArrowDown' && (mode === 'rest' || mode === 'close')) { E = Math.max(E, 1); commit(0); } else if (e.key === 'ArrowUp' && E > 0) { if (opaque()) dismiss(0); else close(0); } idle(); kick(); }
   });
 
-  // arm watchdog (same rule as the other cards): touch drags stay armed only while in use. 4 s without a touch on the tile,
-  // or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('cs-eng'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('cs-eng'); else root.classList.remove('cs-eng'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('cs-eng'); }, true);
   // Reduce Motion and Reduce Transparency follow the system settings, also when they change while the page is open
   function mq(m, fn) { if (!window.matchMedia) return; var l = matchMedia(m), h = function () { fn(l.matches); kick(); }; if (l.addEventListener) ctx.on(l, 'change', h); else if (l.addListener) { l.addListener(h); ctx.offs.push(function () { l.removeListener(h); }); } }
   mq('(prefers-reduced-motion: reduce)', function (v) { rmOn = v; });
@@ -36781,7 +36759,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      vis = es[es.length - 1].isIntersecting;
+      vis = es[es.length - 1].isIntersecting; ioSeen = vis;
       if (vis) { make(); kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); } }
       else { stopAuto(); clearTimeout(idleT); root.classList.remove('cs-eng'); if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(farT); farT = setTimeout(release, 700); }
     }).observe(root);
@@ -38469,7 +38447,7 @@ demos['watch-honeycomb-app-grid'] = function (st0, fx) {
     raf = 0; var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
     acc += dt; while (acc >= H) { tick(H); acc -= H; }
     place();
-    if (vis && (busy() || autoOn)) raf = requestAnimationFrame(frame); else last = 0;
+    if (vis && (busy() || autoOn) && !raf) raf = requestAnimationFrame(frame); else if (!raf) last = 0;
   }
   function kick() { if (!raf && vis) raf = requestAnimationFrame(frame); }
   // ---------- actions ----------
@@ -42023,7 +42001,7 @@ demos['keyguard-unlock-reveal'] = function (st0, ctx) {
       busy = true;
     }
     render();
-    if (busy && vis) raf = requestAnimationFrame(frame);
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
   // pointer: a touch drag scrolls the page until one clean tap arms the phone (touch-action none); mouse arms at once.
@@ -42127,16 +42105,10 @@ demos['keyguard-unlock-reveal'] = function (st0, ctx) {
   function next(now) { auto.k = (auto.k + 1) % SEQ.length; auto.t0 = now; }
 
 
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('arm'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       vis = es[es.length - 1].isIntersecting;
@@ -42190,19 +42162,19 @@ demos['android-notification-shade-pull-down-blur'] = function (st0, ctx) {
 
   // The screen is 190 px wide and stands for a 412 dp phone. Inside .ly 1 px = 1 dp; DP converts to screen px.
   var DP = 190 / 412;
-  var PH = 440 * DP;                   // shade content height: header, 2 x 2 tiles, notifications, footer [measured a footage frame, kit layout]
+  var PH = 440 * DP;                   // shade content height: header, 2 x 2 tiles, notifications, footer [measured on a footage frame, kit layout]
   var MAXBLUR = 60;                    // max_shade_window_blur_radius 60dp [source: su_dimens.xml]
   var INTERACTION = 0.8, ANIMATION = 0.2;   // INTERACTION_BLUR_FRACTION / ANIMATION_BLUR_FRACTION [source: NotificationShadeDepthController.kt]
   var ZOOM = 0.03;                     // launcher scale 1 to 0.97 at full zoom-out [estimated]
   var VMIN = 250 * DP / PH;            // fling threshold 250 dp/s, in expansion units per second [estimated: FlingAnimationUtils minimum velocity, recalled]
 
   // Quick Settings tiles: inactive is a stadium (radius 50 clamps to height/2), active 24 of 72 dp; dual-target icon chip
-  // circle when off, 16 dp when on [source: AOSP CommonTile.kt / Tile.kt; confirmed on footage a footage frame]
+  // circle when off, 16 dp when on [source: AOSP CommonTile.kt / Tile.kt; confirmed on footage]
   var TH = 72, TW = 187, TG = 6, R_OFF = TH / 2, R_ON = 24, C_R_OFF = 28, C_R_ON = 16;   // chip = ToggleTargetSize 56dp [source: CommonTile.kt]
-  // colours [measured a footage frame +-8]: inactive #09193C, active #52ACE0, ink on active #03253D
+  // colours [measured on a footage frame +-8]: inactive #09193C, active #52ACE0, ink on active #03253D
   var C_OFF = [0x09, 0x19, 0x3c], C_ON = [0x52, 0xac, 0xe0], CH_OFF = [0x1c, 0x2c, 0x52];
-  // icon, label, secondary, on, dual-target chip, can toggle  [measured a footage frame: Internet / Bluetooth / Flashlight / Wallet]
-  // Wi-Fi with arcs, as on the Internet tile in the footage [measured a footage frame]
+  // icon, label, secondary, on, dual-target chip, can toggle  [measured on a footage frame: Internet / Bluetooth / Flashlight / Wallet]
+  // Wi-Fi with arcs, as on the Internet tile in the footage [measured on a footage frame]
   var WIFI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z"/></svg>';
   var DEF = [['wifi', 'Internet', 'HomeNet', true, false, true], ['bt', 'Bluetooth', '', true, true, true],
     ['flashlight', 'Flashlight', '', false, false, true], ['wallet', 'Wallet', 'Tap to open', false, false, false]];
@@ -42249,11 +42221,11 @@ demos['android-notification-shade-pull-down-blur'] = function (st0, ctx) {
     app.style.transform = zoom > 0.0005 ? 'scale(' + (1 - ZOOM * zoom).toFixed(4) + ')' : 'none';
     dim.style.opacity = scrimA(fc).toFixed(3);
     // the home status bar fades out at once; the shade header (clock and date) fades in only once the shade is about half open,
-    // so in between there is no status bar at all [order measured a footage frame, ITKg6RRADZ0 86.9 to 88.3 s; thresholds 0.15 and 0.35 to 0.65 estimated by eye]
+    // so in between there is no status bar at all [order measured on a footage frame, ITKg6RRADZ0 86.9 to 88.3 s; thresholds 0.15 and 0.35 to 0.65 estimated by eye]
     asb.style.opacity = (1 - clamp(f / 0.15, 0, 1)).toFixed(3);
     hd.style.opacity = clamp((f - 0.35) / 0.3, 0, 1).toFixed(3);
     // content stays at its final place and is revealed top-down to the finger: tile row 1 first, then row 2, then the
-    // notifications; each block fades in and grows from about 90% as the finger passes it [order measured a footage frame frames 12 to 14; fade length and 90% estimated by eye].
+    // notifications; each block fades in and grows from about 90% as the finger passes it [order measured on footage frames 12 to 14; fade length and 90% estimated by eye].
     // Past full open it stretches a little [estimated]
     var ph = PH / DP, ty = f <= 1 ? 0 : (f - 1) * ph * 0.25, reveal = f * (ph + 20);
     sh.style.transform = ty ? 'translateY(' + ty.toFixed(2) + 'px)' : 'none';
@@ -42299,7 +42271,7 @@ demos['android-notification-shade-pull-down-blur'] = function (st0, ctx) {
     }
     while (acc >= DT) { acc -= DT; stepS(fs, DT); stepS(an, DT); tiles.forEach(function (t) { stepS(t.p, DT); }); }
     draw();
-    if (busy() && vis) raf = requestAnimationFrame(frame);
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
   }
   function place(x, y) { dot.style.left = x + 'px'; dot.style.top = y + 'px'; }
 
@@ -42392,16 +42364,10 @@ demos['android-notification-shade-pull-down-blur'] = function (st0, ctx) {
   }
 
 
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('arm'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
   function fit() { var k = scale(); st.style.transform = 'translate(' + (((root.clientWidth || 360) - 360 * k) / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')'; }
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
   if ('IntersectionObserver' in window) {
@@ -42434,7 +42400,7 @@ CODE['android-notification-shade-pull-down-blur'] = [
 
 /* ---------- Android Quick Settings (full) (native round 2) ---------- */
 demos['android-quick-settings-full'] = function (st0, ctx) {
-  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-quick-settings-full" role="group" aria-label="Android Quick Settings on a Pixel. Drag down to open the full panel, tap a tile to switch it, press and hold for its settings, swipe sideways for the next page, drag the brightness slider, drag up to close."><div class="st"><div class="ph" aria-hidden="true"></div><div class="scr"><div class="in pk"><div class="wp" aria-hidden="true"></div><div class="shd" aria-hidden="true"></div><div class="shn" aria-hidden="true"></div><div class="hdr" aria-hidden="true"><span class="clk">3:27</span><span class="dt">Wed, May 21</span><span class="car">No SIM</span><span class="aqs-ics"><span class="aqs-gl"></span><i class="pk-bat"><b>27</b></i><span class="unt">Until 7:30 PM</span></span></div><div class="sl" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" tabindex="-1"><div class="emp"></div><div class="fill"></div><i class="thm"></i></div><div class="trk"></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="edt" aria-hidden="true"></div><div class="mc" aria-hidden="true"><div class="art"></div><div class="mapp"></div><span class="mdev"></span><b class="mt">Northern Lines</b><span class="ma">Aurora Vale</span><i class="mpp"></i><div class="mrow"><i class="mg mplus"></i><svg class="wv" viewBox="0 0 160 12" preserveAspectRatio="none"><g class="wvg"><path d=""/></g><path class="wrest" d="M100 6H160"/></svg><i class="mg mnext"></i><i class="mg mcast"></i><i class="mg mout"></i></div></div><div class="nt" aria-hidden="true"><div class="card"></div><div class="ca"><i class="aqs-cb"></i><span class="cl">Clear all</span><i class="aqs-cb"></i></div></div><div class="hole" aria-hidden="true"></div><div class="aqs-scrim" aria-hidden="true"></div><div class="dlg" role="dialog" aria-modal="true" hidden><div class="dc"><i class="di"></i><b class="dn"></b><div class="dr"><span class="du"></span><i class="sw" role="switch" tabindex="0"><i></i></i></div><div class="db"><span class="ds" role="button" tabindex="0">Settings</span><span class="dd" role="button" tabindex="0">Done</span></div></div></div><div class="dim" aria-hidden="true"></div></div></div><div class="gh" aria-hidden="true"></div></div></div>';
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-quick-settings-full" role="group" aria-label="Android Quick Settings on a Pixel. Drag down to open the full panel, tap a tile to switch it, press and hold for its settings, swipe sideways for the next page, drag the brightness slider, drag up to close."><div class="st"><div class="ph" aria-hidden="true"></div><div class="scr"><div class="in pk"><div class="wp" aria-hidden="true"></div><div class="shd" aria-hidden="true"></div><div class="shn" aria-hidden="true"></div><div class="hdr" aria-hidden="true"><span class="clk">3:27</span><span class="dt">Wed, May 21</span><span class="car">No SIM</span><span class="aqs-ics"><span class="aqs-gl"></span><i class="pk-bat"><b>27</b></i><span class="unt">Until 7:30 PM</span></span></div><div class="sl" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" tabindex="-1"><div class="emp"></div><div class="fill"></div><i class="thm"></i></div><div class="trk"></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="edt" aria-hidden="true"></div><div class="mc" aria-hidden="true"><div class="art"></div><div class="mapp"></div><span class="mdev"></span><b class="mt">Northern Lines</b><span class="ma">Aurora Vale</span><i class="mpp"></i><div class="mrow"><i class="mg mplus"></i><svg class="wv" viewBox="0 0 160 12" preserveAspectRatio="none"><g class="wvg"><path d=""/></g><path class="wrest" d="M100 6H160"/></svg><i class="mg mnext"></i><i class="mg mcast"></i><i class="mg mout"></i></div></div><div class="nt" aria-hidden="true"><div class="aqs-card"></div><div class="ca"><i class="aqs-cb"></i><span class="cl">Clear all</span><i class="aqs-cb"></i></div></div><div class="hole" aria-hidden="true"></div><div class="aqs-scrim" aria-hidden="true"></div><div class="dlg" role="dialog" aria-modal="true" hidden><div class="dc"><i class="di"></i><b class="dn"></b><div class="dr"><span class="du"></span><i class="sw" role="switch" tabindex="0"><i></i></i></div><div class="db"><span class="ds" role="button" tabindex="0">Settings</span><span class="dd" role="button" tabindex="0">Done</span></div></div></div><div class="dim" aria-hidden="true"></div></div></div><div class="gh" aria-hidden="true"></div></div></div>';
   var root = st0.firstChild;
   var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
     requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
@@ -42444,10 +42410,10 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
   var G = PK.glyph;
   // static Pixel chrome from the kit [measured ITKg6RRADZ0 row2/row3]
   $('.wp').innerHTML = PK.wallpaper(true);
-  $('.aqs-ics .aqs-gl').innerHTML = G('mute') + G('wifi');   // no SIM, so no signal bars [measured a footage frame, same device state on every card]
+  $('.aqs-ics .aqs-gl').innerHTML = G('mute') + G('wifi');   // no SIM, so no signal bars [measured on a footage frame, same device state on every card]
   $('.fill').innerHTML = G('sun');
   $('.edt').innerHTML = G('pencil');
-  $('.card').innerHTML = PK.notif({ app: 'messages', time: '2m', title: 'Mia', body: 'Dinner at 7?', solo: true });
+  $('.aqs-card').innerHTML = PK.notif({ app: 'messages', time: '2m', title: 'Mia', body: 'Dinner at 7?', solo: true });
   var cbs = root.querySelectorAll('.aqs-cb'); cbs[0].innerHTML = G('history'); cbs[1].innerHTML = G('bell-gear');
   $('.mapp').innerHTML = PK.icon('music', 30);
   $('.mdev').innerHTML = G('devices') + 'This phone';
@@ -42459,7 +42425,7 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
   if (wave) wave.pause();
 
   var st = $('.st'), scr = $('.scr'), inn = $('.in'), trk = $('.trk'), sl = $('.sl'), fill = $('.fill'), emp = $('.emp'), thm = $('.thm'), dots = root.querySelectorAll('.dots i'),
-    nt = $('.nt'), card = $('.card .pk-n'), cls = root.querySelectorAll('.aqs-cb, .cl'), shd = $('.shd'), shn = $('.shn'), hdr = $('.hdr'), clk = $('.clk'), dt = $('.dt'), car = $('.car'), ics = $('.aqs-ics'), unt = $('.unt'), bat = $('.pk-bat'),
+    nt = $('.nt'), card = $('.aqs-card .pk-n'), cls = root.querySelectorAll('.aqs-cb, .cl'), shd = $('.shd'), shn = $('.shn'), hdr = $('.hdr'), clk = $('.clk'), dt = $('.dt'), car = $('.car'), ics = $('.aqs-ics'), unt = $('.unt'), bat = $('.pk-bat'),
     mc = $('.mc'), edt = $('.edt'),
     scrim = $('.aqs-scrim'), dlg = $('.dlg'), dc = $('.dc'), di = $('.di'), dn = $('.dn'), du = $('.du'), dr = $('.dr'), sw = $('.sw'),
     swk = sw.querySelector('i'), dd = $('.dd'), ds = $('.ds'), dim = $('.dim'), gh = $('.gh');
@@ -42467,19 +42433,19 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
   // the phone screen is drawn in dp (1 dp = 1 css px inside .in, 412 dp wide), then scaled by S into the tile
   var S = 0.44, SCR_X = 89.4, SCR_Y = 9;
   // [source: AOSP CommonTile.kt] TileHeight 72, TileArrangementPadding 6; [source: config.xml] 4 columns, large span 2
-  // [source: Tile.kt] inactive radius 50 (clamps to a stadium), active 24, icon chip circle / 16 (confirmed on footage a footage frame); [source: BounceableTileViewModel] BounceSize 8
+  // [source: Tile.kt] inactive radius 50 (clamps to a stadium), active 24, icon chip circle / 16 (confirmed on footage); [source: BounceableTileViewModel] BounceSize 8
   // [source: PaginatedGridLayout.kt] InterPageSpacing 16; side margin 16 = notification_side_paddings [source: su_dimens.xml]
   var H = 72, GAP = 6, PAD = 16, COLS = 4, CW = (412 - 2 * PAD - 3 * GAP) / COLS, R_OFF = 50, R_ON = 24, IR_OFF = 28, IR_ON = 16, BOUNCE = 8, PAGE_W = 412 - 2 * PAD + 16;
-  // vertical layout in dp [measured a footage frame / a footage frame, about 5 percent]: compact 2 x 2 under the status bar; full = header, brightness, 4 rows, page dots, media
+  // vertical layout in dp [measured on footage frames, about 5 percent]: compact 2 x 2 under the status bar; full = header, brightness, 4 rows, page dots, media
   var Y_C = [56, 56 + H + GAP], Y_F0 = 224, Y_F = [Y_F0, Y_F0 + (H + GAP), Y_F0 + 2 * (H + GAP), Y_F0 + 3 * (H + GAP)];
   var MC_C = 56 + 2 * (H + GAP) + 10, MC_F = 576;   // media card top: compact / full
   var DIST = 170;   // dp of finger travel from compact to full [estimated]
-  var NP = 2;   // last page index: three pages [measured a footage frame: three page dots]. Page 3 tile choice [estimated]; labels and 'Available'
+  var NP = 2;   // last page index: three pages [measured on a footage frame: three page dots]. Page 3 tile choice [estimated]; labels and 'Available'
   // [source: SystemUI res/values/strings.xml main: quick_settings_camera_label, quick_settings_mic_label, quick_settings_inversion_label, qr_code_scanner_title, quick_settings_camera_mic_available]
   var CLOCK_SCALE = 2.57;   // qqs_expand_clock_scale [source: su_dimens.xml]
 
   var IC = {
-    // Wi-Fi with arcs, as on the Internet tile in the footage [measured a footage frame]
+    // Wi-Fi with arcs, as on the Internet tile in the footage [measured on a footage frame]
     wifi: 'M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z',
     rot: 'M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81zm-6.25-.77a1.49 1.49 0 0 0-2.12 0L1.75 8.11a1.49 1.49 0 0 0 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81z',
     hs: 'M12 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 2a6 6 0 0 0-12 0c0 2.22 1.21 4.15 3 5.19l1-1.74a4 4 0 1 1 4 0l1 1.74c1.79-1.04 3-2.97 3-5.19zM12 3C6.48 3 2 7.48 2 13c0 3.7 2.01 6.92 4.99 8.65l1-1.73A8 8 0 1 1 16 19.92l1 1.73c2.99-1.73 5-4.95 5-8.65 0-5.52-4.48-10-10-10z',
@@ -42497,7 +42463,7 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
   };
   function svg(k) { return IC[k] ? '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="' + IC[k] + '"/></svg>' : G(k); }
   // page, row, col, span, icon, label, secondary, on, dual-target, toggles (false = opens something, like Wallet)
-  // [measured a footage frame] page 1 = Internet / Bluetooth, Flashlight / Wallet, Modes / Alarm, Airplane mode / Home
+  // [measured on a footage frame] page 1 = Internet / Bluetooth, Flashlight / Wallet, Modes / Alarm, Airplane mode / Home
   var DEF = [
     [0, 0, 0, 2, 'wifi', 'Internet', 'HomeNet', true, false, true], [0, 0, 2, 2, 'bt', 'Bluetooth', '', true, true, true],
     [0, 1, 0, 2, 'flashlight', 'Flashlight', '', false, false, true], [0, 1, 2, 2, 'wallet', 'Wallet', 'Tap to open', false, false, false],
@@ -42536,8 +42502,8 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
     return 'rgb(' + del(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s) + ',' + del(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s) + ',' + del(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s) + ')';
   }
   function mixL(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
-  // light palette [measured by eye from a Pixel recording in light theme: lilac shade, blue active, pale pill tiles; a footage frame]
-  // dark palette [measured a footage frame, +-8 per channel: shade #1C345F to #0B1B3C, inactive tile #09193C, active #52ACE0, slider #51ABDF]
+  // light palette [measured by eye from a Pixel recording in light theme: lilac shade, blue active, pale pill tiles]
+  // dark palette [measured on a footage frame, +-8 per channel: shade #1C345F to #0B1B3C, inactive tile #09193C, active #52ACE0, slider #51ABDF]
   var PL = { shd: '#e2d8e9', sv: '#f4ecf6', on: '#1e1b22', ic: '#3b3742', p: '#3e5ca8', onp: '#ffffff', sch: '#d9cfe0', card: '#f6f0f8', dlg: '#f3edf7', dot: '#b8aec2', trk: '#f4ecf6', thm: '#3e5ca8' };
   var PD = { shd: '#0b1b3c', sv: '#09193c', on: '#e3e2e7', ic: '#e3e2e7', p: '#52ace0', onp: '#03253d', sch: '#1c2c52', card: '#061335', dlg: '#1a2747', dot: '#3b4c74', trk: '#09193d', thm: '#d7e2ff' };
   var LL = {}, LD = {}; for (var k in PL) { LL[k] = lab(PL[k]); LD[k] = lab(PD[k]); }
@@ -42579,13 +42545,13 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
     // SquishTile: tiles that join during the drag grow in height and fade in with the expansion [source file; curve estimated linear]
     var h = fresh ? H * (0.55 + 0.45 * a) : H, y = tileY(t, p);
     // rows 3 and 4 ride under the moving rows 1 and 2 at their full spacing, so the grid stays one block with no hole;
-    // the media card slides down over them as they grow in [estimated; end layout measured a footage frame]
+    // the media card slides down over them as they grow in [estimated; end layout measured on a footage frame]
     if (t.row >= 2) y = gridBottom(p) + GAP + (t.row - 2) * (H + GAP);
     return { x: t.x0 - sp + t.page * PAGE_W - pager.x * PAGE_W, y: y, w: t.w0 + sp + sn, h: h, a: a };
   }
 
   // header: the status-bar clock grows into the big Quick Settings clock (x 2.57), the date drops under it,
-  // carrier and "Until" text join on the right [source: qqs_expand_clock_scale; layout measured a footage frame]
+  // carrier and "Until" text join on the right [source: qqs_expand_clock_scale; layout measured on a footage frame]
   var clkW = 30, untW = 90;
   function measure() { clkW = clk.offsetWidth || 30; untW = unt.offsetWidth || 90; }
   function drawHeader(p, onC) {
@@ -42593,7 +42559,7 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
     var s = lerp(1, CLOCK_SCALE, p);
     clk.style.transform = 'translate(' + lerp(0, -6, p).toFixed(2) + 'px,' + lerp(0, 46, p).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
     clk.style.fontWeight = 500;
-    // the date drops below the clock before the clock grows into its place, then slides left under it [estimated order; end points measured a footage frame]
+    // the date drops below the clock before the clock grows into its place, then slides left under it [estimated order; end points measured on a footage frame]
     var dy = clamp(p / 0.4, 0, 1), dx = clamp((p - 0.25) / 0.6, 0, 1); dy = dy * dy * (3 - 2 * dy); dx = dx * dx * (3 - 2 * dx);
     dt.style.transform = 'translate(' + lerp(30 + clkW + 9, 24, dx).toFixed(2) + 'px,' + lerp(14, 104, dy).toFixed(2) + 'px)';
     ics.style.transform = 'translate(' + lerp(0, 6 - untW - 8, p).toFixed(2) + 'px,' + lerp(0, 90, p).toFixed(2) + 'px)';
@@ -42629,7 +42595,7 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
       if (t.lb) t.lb.style.opacity = R.a;
       if (t.can) t.el.setAttribute('aria-checked', t.on ? 'true' : 'false');
     });
-    // brightness slider [measured a footage frame: filled pill, thin handle bar, gap, empty track]; joins the panel as it opens
+    // brightness slider [measured on a footage frame: filled pill, thin handle bar, gap, empty track]; joins the panel as it opens
     var sa = clamp((p - 0.3) / 0.7, 0, 1);
     sl.style.opacity = sa; sl.style.visibility = sa < 0.02 ? 'hidden' : 'visible';
     sl.style.transform = 'translateY(' + lerp(-24, 0, pc).toFixed(2) + 'px)';
@@ -42721,7 +42687,7 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
       });
     }
     draw();
-    if ((busy() || ghostDrag) && vis) raf = requestAnimationFrame(frame);
+    if ((busy() || ghostDrag) && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
   // ---------- gestures ----------
@@ -42874,16 +42840,10 @@ demos['android-quick-settings-full'] = function (st0, ctx) {
   function stopAuto() { clearTimeout(autoT); ghostDrag = null; gshow(false); tiles.forEach(function (t) { t.el.classList.remove('pd'); }); }
 
 
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { arm(false); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) arm(true); else arm(false); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) arm(false); }, true);
   // one device scale for the cropped Android cards: the phone is 200 px wide in a 290 px tall tile (shade, Quick Settings, swipe to dismiss)
   function fit() { var w = root.clientWidth || 360, h = root.clientHeight || 290, k = Math.min(w - 24, 200 * h / 290) / 187.4;
     st.style.transform = 'translate(' + ((w - 360 * k) / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')'; }
@@ -42925,12 +42885,12 @@ demos['notification-swipe-dismiss-snap-back'] = function (st0, ctx) {
   var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Pixel shade chrome from the kit: blurred wallpaper under the navy shade tint, status bar, 2 x 2 tiles,
-  // real app icons on the rows [measured a footage frame, ITKg6RRADZ0]
+  // real app icons on the rows [measured on a footage frame, ITKg6RRADZ0]
   root.querySelector('.bg').innerHTML = PK.wallpaper(true) + '<div class="pk-qsbg"></div>';
   root.querySelector('.top').innerHTML = PK.statusBar({ time: '3:27', date: 'Wed, May 21' }) + PK.hole() +
     '<div class="qq">' + PK.tile({ icon: 'wifi', label: 'Internet', sub: 'HomeNet', on: true }) + PK.tile({ icon: 'bt', label: 'Bluetooth', on: true, chip: true }) +
     PK.tile({ icon: 'flashlight', label: 'Flashlight' }) + PK.tile({ icon: 'wallet', label: 'Wallet', sub: 'Tap to open' }) + '</div>';
-  // Internet tile: Wi-Fi with arcs, as in the footage [measured a footage frame]
+  // Internet tile: Wi-Fi with arcs, as in the footage [measured on a footage frame]
   root.querySelector('.qq .pk-tile svg').innerHTML = '<path d="M12 21l3.6-4.8A6 6 0 0 0 12 15a6 6 0 0 0-3.6 1.2zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9a14.9 14.9 0 0 1 18 0l1.8-2.4A19.9 19.9 0 0 0 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4A9 9 0 0 1 12 12a9 9 0 0 1 5.4 1.8l1.8-2.4A11.9 11.9 0 0 0 12 9z"/>';
   var NT = [
     { app: 'clock', time: '', title: 'Timer', body: '04:32 left', expand: false },
@@ -42964,7 +42924,7 @@ demos['notification-swipe-dismiss-snap-back'] = function (st0, ctx) {
   var MAXF = 0.3;                    // MAX_SCROLL_SIZE_FRACTION: a row that cannot be dismissed stops at 0.3 x its width
   var REFLOW = 360;                  // ANIMATION_DURATION_STANDARD ms
   var SLOP = 8;                      // paging touch slop [estimated]
-  var RH = 80, GAP = 2, SEC = 16;    // row height (three text lines), gap in a group, gap between sections [estimated, measured a footage frame]
+  var RH = 80, GAP = 2, SEC = 16;    // row height (three text lines), gap in a group, gap between sections [estimated, measured on a footage frame]
   var BACK = 1500;                   // the rows come back 1.5 s after the last one leaves (demo reset, not OS behaviour)
 
   function bez(x1, y1, x2, y2) {
@@ -43067,7 +43027,7 @@ demos['notification-swipe-dismiss-snap-back'] = function (st0, ctx) {
       busy = true;
     } else backAt = 0;
     render();
-    if (busy && vis) raf = requestAnimationFrame(frame);
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
   // the ongoing timer counts down (real UI text)
@@ -43266,7 +43226,7 @@ demos['android-swipe-up-home-or-recents'] = function (st0, ctx) {
     while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); }
     if (g) onTick(performance.now());
     runJobs(); draw();
-    if (busy() && vis) raf = requestAnimationFrame(frame);
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
   // ---- release velocity: least squares over the last 100 ms of samples [estimated: like Android VelocityTracker LSQ2 horizon];
@@ -43301,16 +43261,10 @@ demos['android-swipe-up-home-or-recents'] = function (st0, ctx) {
     if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; setTimeout(function () { if (vis && !touched) startAuto(); }, 1500); }   // the page took the touch for scrolling: not use, the idle demo comes back
   }
   sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('arm'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else root.classList.remove('arm'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('arm'); }, true);
 
   // ---- idle demo: a ghost finger runs the same gesture code ----
   var timers = [], tw_ = 0, autoOn = false;
@@ -43771,7 +43725,7 @@ demos['android-recents-carousel'] = function (st0, ctx) {
       var G = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC04'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
       s += '<i class="tx" style="left:0;width:412px;top:196px;text-align:center;font-size:60px;line-height:72px;font-weight:500;letter-spacing:-1px">' + G.map(function (g) { return '<span style="color:' + g[1] + '">' + g[0] + '</span>'; }).join('') + '</i>';
       s += bx(20, 300, 372, 56, 'border-radius:28px;background:#303134') + gl('search', 38, 316, 24, ONV) + tx(74, 316, 'Search Google or type URL', 16, ONV);
-      var T = [['Y', '#FF0000', 'YouTube'], ['W', '#5F6368', 'Wikipedia'], ['N', '#1A73E8', 'NRK'], ['F', '#188038', 'FINN']];
+      var T = [['Y', '#FF0000', 'YouTube'], ['W', '#5F6368', 'Wikipedia'], ['N', '#1A73E8', 'News'], ['F', '#188038', 'Forum']];
       T.forEach(function (t, k) { var x = 40 + k * 88; s += bx(x + 4, 392, 56, 56, 'border-radius:16px;background:#2A2A2A') + av(x + 14, 402, 36, t[1], t[0]) + tx(x - 8, 456, t[2], 12, ONV, 400, 'width:80px;text-align:center'); });
       s += tx(20, 512, 'Discover', 16, ON, 500);
       s += bx(20, 548, 372, 200, 'border-radius:24px;background:linear-gradient(160deg,#3B6EA8,#1C3D63 55%,#16263A);overflow:hidden') + bx(20, 748, 372, 92, 'background:#2A2A2A;border-radius:0 0 24px 24px') +
@@ -44244,7 +44198,7 @@ demos['android-recents-carousel'] = function (st0, ctx) {
     if (FL) flyStep();
     if (openK >= 0 && p.done && p.x === 0 && sx.done) finishOpen();
     layout();
-    if (busy() && vis) raf = requestAnimationFrame(frame);
+    if (busy() && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
   // ---------- idle demo: a ghost finger ----------
@@ -44349,16 +44303,10 @@ demos['android-recents-carousel'] = function (st0, ctx) {
   });
 
 
-  // arm watchdog: touch drags stay armed only while in use. 4 s without a touch on the tile, or a touch anywhere outside it, gives page scrolling back.
-  (function () {
-    var wt = 0, wn = 0;
-    function off() { root.classList.remove('ar'); }
-    function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else off(); }, 4000); }
-    root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
-    function rel() { if (wn > 0) wn--; sched(); }
-    ctx.on(window, 'pointerup', rel, true); ctx.on(window, 'pointercancel', rel, true);
-    ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; off(); } }, true);
-  })();
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('ar'); else root.classList.remove('ar'); });
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) root.classList.remove('ar'); }, true);
   // ---------- fit, visibility ----------
   function fit() {
     var w = root.clientWidth || 360, h = root.clientHeight || 600;
@@ -44624,7 +44572,7 @@ demos['predictive-back-cross-activity-peek'] = function (st0, ctx) {
       busy = true;
     }
     render();
-    if (busy && vis) raf = requestAnimationFrame(frame);
+    if (busy && vis && !raf) raf = requestAnimationFrame(frame);
   }
   function render() {
   }
@@ -46846,7 +46794,7 @@ function openInsp(id, keepFocus) {
     '<div class="akas">' + e.aka.split(', ').map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
     '<div class="in-desc"><p class="what">' + esc(e.what) + '</p>' +
     (how ? '<div class="in-how"><h3>How it works</h3><p>' + esc(how).replace(/`([^`\n]+)`/g, '<code>$1</code>')
-      .replace(/https:\/\/[^\s)<]+[^\s)<.,;]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https:\/\/(www\.)?/, '') + '</a>'; }) + '</p></div>' : '') + '</div>' +
+      .replace(/https:\/\/[^\s)<\]]+[^\s)<\].,;]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https:\/\/(www\.)?/, '') + '</a>'; }) + '</p></div>' : '') + '</div>' +
     '<div class="code"><div class="code-h">' + svgI('M8 7l-5 5 5 5M16 7l5 5-5 5') + 'Code' +
     (code ? '<button class="copy" type="button" aria-label="Copy code" data-tip="Copy code" data-tip-key="C">' + COPY_ICONS + '</button></div><pre><code></code></pre>' : '</div><p class="nocode">The snippet arrives with the demo.</p>') + '</div></div>';
   TT.sync();   // the copy button was replaced: its tooltip goes with it
