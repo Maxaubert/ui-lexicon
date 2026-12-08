@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-266 effects in 13 groups and 48 subsections. The groups follow what you are building (a button, a form, a list,
+273 effects in 14 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -28,6 +28,7 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | the key right of `0` | Images and media | 14 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 | the second key right of `P` | Apple native | 28 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Mac, iPad and Watch |
+| the key next to that one | Android native | 7 | Lock screen and system UI · Navigation |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
@@ -36,12 +37,19 @@ dialog morph from its source button. Sheets and
 navigation has the Now Playing card expand, the zoom navigation transition, the interruptible push and edge-swipe back,
 and the app open and close zoom. Gestures and scrolling has the lock screen button press hint, the interruptible spring
 hand-off, the momentum-projected corner throw and the iOS swipe-up to Home or the app switcher (it replaced the
-pause-to-reveal app switcher; the old link still opens it). System surfaces has the Dynamic Island Live Activity expand,
+pause-to-reveal app switcher, and the old link still opens it; its Android twin is in Android native). System surfaces has the Dynamic Island Live Activity expand,
 Control Center open, the full iOS 26 Control Center, the glass lock slab swipe-up unlock and the glass cover sheet
 pull-down. Mac, iPad and Watch has the Stage Manager window swap, the iPad pointer morph and snap, the iPad pointer lift
 and highlight, the iPadOS flick-to-tile window, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid (watchOS 10 and 11 grid
 view). The older Apple-style effects (segmented control, wheel picker, liquid glass, sheet recede, jiggle mode, the
 Dynamic Island morph, symbol bounce, the Dock and genie effects and the rest) stay in the groups for what they build.
+
+Android native collects the motion of Android 16 on a Pixel, rebuilt for the web with the values from AOSP (SystemUI,
+Launcher3 and the WindowManager Shell). Lock screen and system UI has the keyguard unlock reveal, the notification shade
+pull-down blur, the full Quick Settings panel and the notification swipe dismiss with its snap back. Navigation has the
+Android swipe-up to Home or Recents (the twin of the iOS swipe-up card in Apple native), the Recents carousel and the
+predictive back cross-activity peek. All seven draw the same Pixel from one shared kit (status bar, home screen,
+look-alike app icons, Quick Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
@@ -53,8 +61,8 @@ Open `index.html` in a browser. There is no install step, no framework and no bu
 HTML, CSS and JavaScript.
 
 All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
-The sidebar is an icon rail with the 13 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
-group name, its count, its key (groups 1 to 10; 11 to 13 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+The sidebar is an icon rail with the 14 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
+group name, its count, its key (groups 1 to 10; 11 to 14 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
 and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
@@ -71,6 +79,7 @@ button to go back.
 | `1` to `9`, `0` | Jump to groups 1 to 10 |
 | The two keys right of `0` | Jump to groups 11 and 12 (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
 | The second key right of `P` | Jump to group 13, Apple native (also by key position; `]` on a US board, `¨` on a Norwegian one) |
+| The key next to that one | Jump to group 14, Android native (also by key position; `\` above `Enter` on a US board, `'` left of `Enter` on a Norwegian one) |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 
@@ -102,6 +111,9 @@ Each effect also needs:
   the subsections, and the order of the `SUB` map sets the order of the effects inside each one (basic first).
 - A new subsection also needs an icon in `SUBICON` (`src/shell.js`), or it gets a plain dot. A new group needs a row
   in `CATS` (`src/effects.js`, with an optional search-only `keys` string) and an icon in `ICON` (`src/shell.js`).
+- The Android native cards share one Pixel kit: `PIXEL_KIT` in `src/effects.js` makes the markup, and its CSS and the
+  Google Sans Flex font sit once in `src/effects.css` under `[data-pk]`. A new Android card puts `data-pk` on its root
+  and starts with `var PK = PIXEL_KIT;`.
 - An inner scroll area goes through `x.scrollArea(el)`, and a wheel handler that calls `preventDefault` goes through
   `x.wheel(el, fn)`. The tile then takes the wheel only after the pointer rests on it, or after a click, tap or Tab,
   so scrolling the page past a tile never gets stuck.

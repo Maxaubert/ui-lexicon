@@ -6,7 +6,7 @@ var ICON = {
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
-  /* the thirteen groups (CATS in effects.js), in rail order */
+  /* the fourteen groups (CATS in effects.js), in rail order */
   buttons: 'M9 9l5 12 1.8-5.2L21 14zM7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6M6 12l-1.9 2',
   inputs: 'M3 7h18v10H3zM7 10v4M15 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2',
   lists: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
@@ -20,6 +20,7 @@ var ICON = {
   media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
   pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
   apple: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4',
+  android: 'M4 18a8 8 0 0 1 16 0zM7.6 11.3L5.8 8.5M16.4 11.3l1.8-2.8M9 14.5h.01M15 14.5h.01',   // the robot head
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
@@ -89,6 +90,9 @@ var SUBICON = {
   'Gestures and scrolling': 'M16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 12h9M6 9l-3 3 3 3',
   'System surfaces': 'M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 14.5h14M7 18h10',
   'Mac, iPad and Watch': 'M3 4h18v12H3zM7 13h10M12 16v4M8 20h8',
+  /* Android native */
+  'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
+  'Navigation': 'M9 8l-4 4 4 4M13.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
@@ -114,15 +118,17 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   One list of the thirteen groups, in page order. Wider than a phone it is an icon rail, and each category's
+   One list of the fourteen groups, in page order. Wider than a phone it is an icon rail, and each category's
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, and group 13 the second key
-   right of P; all three are read by physical position (event.code Minus, Equal and BracketRight), so they work on any
-   layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still fires keydown with that code).
+/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
+   of P and group 14 the key next to it (event.code Backslash: above Enter on a US board, where it types \, and left of
+   Enter on a Nordic one, where it types '). All four are read by physical position (event.code Minus, Equal, BracketRight
+   and Backslash), so they work on any layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still
+   fires keydown with that code).
    They show no keycap, since its label differs per layout. */
-var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11, BracketRight: 12 };
+var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11, BracketRight: 12, Backslash: 13 };
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
   effects.forEach(function (e) { if (e.cat === cid && out.indexOf(e.sub) < 0) out.push(e.sub); });
