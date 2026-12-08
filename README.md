@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-257 effects in 13 groups and 48 subsections. The groups follow what you are building (a button, a form, a list,
+260 effects in 13 groups and 48 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -23,7 +23,7 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `6` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `7` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
 | `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
-| `9` | Heroes and backgrounds | 27 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| `9` | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | `0` | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key right of `0` | Images and media | 14 | Compare and reveal · Distort and filter |
 | the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
