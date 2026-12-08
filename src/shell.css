@@ -47,6 +47,7 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .ni .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 .ni .ct { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
 /* the fourteen groups; each one folds out a rail of its subsections */
+.nav-div { height: 1px; margin: 8px 10px; background: var(--line, rgba(255,255,255,.1)); }
 .nc .ni .chev { width: 16px; height: 16px; display: grid; place-items: center; margin-right: -4px; color: var(--dim); opacity: .55; transition: transform .3s var(--ease), opacity .15s; }
 .nc .ni .chev svg { width: 12px; height: 12px; stroke-width: 2; }
 .nc .ni:hover .chev, .nc.open .ni .chev { opacity: 1; }

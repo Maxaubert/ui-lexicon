@@ -58,6 +58,7 @@ kbd { font: 500 11px/1 var(--mono); color: var(--dim); padding: 3px 5px; border-
 .ni .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 .ni .ct { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
 /* the fourteen groups; each one folds out a rail of its subsections */
+.nav-div { height: 1px; margin: 8px 10px; background: var(--line, rgba(255,255,255,.1)); }
 .nc .ni .chev { width: 16px; height: 16px; display: grid; place-items: center; margin-right: -4px; color: var(--dim); opacity: .55; transition: transform .3s var(--ease), opacity .15s; }
 .nc .ni .chev svg { width: 12px; height: 12px; stroke-width: 2; }
 .nc .ni:hover .chev, .nc.open .ni .chev { opacity: 1; }
@@ -7540,6 +7541,8 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- data ---------- */
 var CATS = [
+  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
+  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' },
   { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
   { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
   { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff', keys: 'sort' },
@@ -7552,8 +7555,6 @@ var CATS = [
   { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
   { id: 'pointer', title: 'Cursor and pointer', blurb: 'The pointer itself: custom cursors, the trails they leave, and things you grab and throw.', color: '#c3ccda' },
-  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
-  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' }
 ];
 var E = [
   ['nav', 'Tab underline on hover', 'hover underline, link underline animation, active tab bar', 'A thin line grows under a tab or link when the pointer is over it, and stays under the selected tab.', 'keep'],
@@ -46185,7 +46186,7 @@ var ICON = {
   page: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3M4 9l-2 2 2 2M20 9l2 2-2 2',
   media: 'M3 5h18v14H3zM8.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM21 15l-5-5L5 19',
   pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
-  apple: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4',
+  apple: 'M12 7.6C10.6 6.6 8 6.4 6.4 7.9C4.6 9.6 4.6 13 6.3 16.2C7.4 18.4 8.6 20.4 10 20.4C10.9 20.4 11.2 19.9 12 19.9C12.8 19.9 13.1 20.4 14 20.4C15.4 20.4 16.7 18.5 17.6 16.6C18.1 15.7 18.4 15 18.6 14.4C17 13.7 16 12.3 16 10.7C16 9.4 16.6 8.4 17.6 7.8C16.2 6.2 13.6 6.4 12 7.6zM12.1 6.4C12 4.6 13.4 3 15.2 2.8C15.3 4.6 13.9 6.2 12.1 6.4z',   // the Apple logo
   android: 'M4 18a8 8 0 0 1 16 0zM7.6 11.3L5.8 8.5M16.4 11.3l1.8-2.8M9 14.5h.01M15 14.5h.01',   // the robot head
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
@@ -46288,7 +46289,7 @@ var S = { view: 'all', q: '', cur: null };
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-/* keys: 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
+/* keys follow the rail order (Apple native is 1, Android native 2): 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
    of P and group 14 the key next to it (event.code Backslash: above Enter on a US board, where it types \, and left of
    Enter on a Nordic one, where it types '). All four are read by physical position (event.code Minus, Equal, BracketRight
    and Backslash), so they work on any layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still
@@ -46316,6 +46317,8 @@ CATS.forEach(function (c) {
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
   })(c.id);
+  /* the two native groups sit first; a hairline divider sets them apart from the web groups */
+  if (c.id === 'android') navH += '<div class="nav-div" role="separator" aria-hidden="true"></div>';
 });
 /* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;

@@ -15,20 +15,20 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
-| `1` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
-| `2` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `3` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
-| `4` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
-| `5` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
-| `6` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
-| `7` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
-| `8` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
-| `9` | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
-| `0` | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
-| the key right of `0` | Images and media | 14 | Compare and reveal · Distort and filter |
-| the next key | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
-| the second key right of `P` | Apple native | 28 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Mac, iPad and Watch |
-| the key next to that one | Android native | 7 | Lock screen and system UI · Navigation |
+| `1` | Apple native | 28 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Mac, iPad and Watch |
+| `2` | Android native | 7 | Lock screen and system UI · Navigation |
+| `3` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `4` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `5` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `6` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `7` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
+| `8` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `9` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
+| `0` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
+| the key right of `0` | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| the next key | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the second key right of `P` | Images and media | 14 | Compare and reveal · Distort and filter |
+| the key next to that one | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
@@ -77,9 +77,9 @@ button to go back.
 | `J` / `K` or arrows | Next / previous effect in the details dialog |
 | `C` | Copy the code of the open effect |
 | `1` to `9`, `0` | Jump to groups 1 to 10 |
-| The two keys right of `0` | Jump to groups 11 and 12 (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
-| The second key right of `P` | Jump to group 13, Apple native (also by key position; `]` on a US board, `¨` on a Norwegian one) |
-| The key next to that one | Jump to group 14, Android native (also by key position; `\` above `Enter` on a US board, `'` left of `Enter` on a Norwegian one) |
+| The two keys right of `0` | Jump to groups 11 and 12, Heroes and backgrounds and Page and scroll (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
+| The second key right of `P` | Jump to group 13, Images and media (also by key position; `]` on a US board, `¨` on a Norwegian one) |
+| The key next to that one | Jump to group 14, Cursor and pointer (also by key position; `\` above `Enter` on a US board, `'` left of `Enter` on a Norwegian one) |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 
