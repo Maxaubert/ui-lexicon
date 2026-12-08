@@ -555,7 +555,7 @@ var META = {
   'glass-toolbar-morph': { c: 2, r: 2, bg: 'ink', hint: 'tap the screen or a screen name below it: the glass toolbar pills reshape for the next screen, growing, shrinking and splitting like liquid', act: 'Click' },
   'tab-bar-minimize-on-scroll': { c: 3, r: 2, bg: 'ink', hint: 'scroll or drag the screen down: the tab bar shrinks to the selected tab; scroll back up and it expands again', act: 'Scroll or drag', hc: 'bl' },
   'glass-merging': { c: 2, r: 2, bg: 'ink', hint: 'tap the glass button: a column of glass badges pours out of it as one liquid shape; tap it again to absorb them', act: 'Click' },
-  'glass-dialog-morph-from-source-button': { c: 2, r: 2, bg: 'ink', hint: 'tap the ... button at the top right or the trash button: the menu grows out of the button. Tap outside it, or pick an item, and it flows back in', act: 'Click', hc: 'bl' },
+  'glass-dialog-morph-from-source-button': { c: 2, r: 2, bg: 'ink', hint: 'tap the ... button at the top right: the menu grows out of the button. Tap outside it, or pick an item, and it flows back in. Escape closes the menu', act: 'Click', hc: 'bl' },
   'now-playing-card-expand': { c: 3, r: 2, bg: 'ink', hint: 'tap the mini player: the card rises with no bounce; swipe it down and it lands with a small bounce; scroll the list and the player moves inline', act: 'Click or drag', hc: 'bl' },
   'zoom-navigation-transition': { c: 3, r: 2, bg: 'ink', hint: 'tap a card: it grows into the detail page; drag the page down, or in from its left edge, at any moment and it shrinks back into its card', act: 'Click or drag', hc: 'bl' },
   'interruptible-push-and-edge-swipe-back': { c: 3, r: 2, bg: 'ink', hint: 'tap a row to push the next screen; swipe right from the left edge, or on the content, to go back, even while it is still sliding', act: 'Click or swipe', hc: 'bl' },
@@ -26945,11 +26945,11 @@ demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
   var raf = 0, vis = true, last = 0, acc = 0, DT = 1 / 240;
   // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
   // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed; the 2D look fills in meanwhile.
-  var lostN = 0, farT = 0;
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
   function freshCanvas() { var c = document.createElement('canvas'); c.className = 'gd-c'; c.setAttribute('aria-hidden', 'true'); return c; }
   function make() {
     clearTimeout(farT);
-    if (gl || glDead || !vis || !glbTake(root, release, make)) return;
+    if (gone || gl || glDead || !vis || !glbTake(root, release, make)) return;
     var c = freshCanvas();
     if (!setupGL(c)) { glbGive(root); glDead = true; return; }
     ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) glDead = true; else glbLater(root, make); });
@@ -26961,7 +26961,7 @@ demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
     if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
     var c = freshCanvas(); cv.replaceWith(c); cv = c; fb2d = c.getContext('2d'); fit();
   }
-  ctx.offs.push(release);
+  ctx.offs.push(function () { gone = true; release(); });
   function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
   function frame(t) {
     raf = 0; if (!vis) return;
@@ -27025,7 +27025,7 @@ demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
     var i = +b.getAttribute('data-i'); if (MENU[i]) show(i);
   });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && open) { user(); var a = act; hide(); els[a].focus({ preventScroll: true }); }
+    if (e.key === 'Escape' && open) { e.preventDefault(); user(); var a = act; hide(); els[a].focus({ preventScroll: true }); }
   });
 
   // ---- idle demo: More opens and closes, later Delete does; stops for good on the first touch ----
@@ -27048,15 +27048,20 @@ demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
 };
 CODE['glass-dialog-morph-from-source-button'] = [
   '// four springs on the shape\'s edges: the button\'s frame grows into the menu\'s frame',
-  'const K = (2 * Math.PI / 0.42) ** 2, C = 4 * Math.PI * 0.8 / 0.42;   // [estimated: no published values]',
-  'function show(i) { E = E || edges(BUTTON[i]); target(E, MENU[i]); }   // l, t, r, b',
-  'function hide() { target(E, BUTTON[act]); }                            // flows back into the same button',
+  'const RESP = 0.42, RATIO = 0.8;                  // [estimated: Apple publishes no values]',
+  'const KS = Math.pow(2 * Math.PI / RESP, 2), CS = 4 * Math.PI * RATIO / RESP;',
+  'function show(i) { if (act !== i) { act = i; E = springs(btnRect(i)); } setTargets(E, MENU[i]); }',
+  'function hide() { setTargets(E, btnRect(act)); } // flows back into the same button',
+  'function morphP() {                              // 0 = button, 1 = menu, measured on the width',
+  '  const a = btnRect(act), m = MENU[act];',
+  '  return ((E.r.x - E.l.x) - (a.r - a.l)) / ((m.r - m.l) - (a.r - a.l));',
+  '}',
   'function draw() {',
-  '  const p = (width(E) - width(BUTTON[act])) / (width(MENU[act]) - width(BUTTON[act]));   // 0 button, 1 menu',
-  '  glyph.style.opacity = 1 - p / 0.3;                                   // the icon melts into the glass',
-  '  menu.style.opacity = clamp((p - 0.78) / 0.2);                        // rows arrive late',
-  '  menu.style.transform = `scale(${0.82 + 0.18 * p})`;',
-  '  gl.uniform4fv(uShapes, rects); gl.uniform1fv(uRadius, radii);        // shader: refract + blur the photo',
+  '  const p = morphP();',
+  '  els[act].style.opacity = Math.max(0, 1 - p / 0.3);                     // the glyph melts into the glass',
+  '  menus[act].style.opacity = Math.min(1, Math.max(0, (p - 0.78) / 0.2)); // the rows arrive late',
+  '  menus[act].style.transform = \'scale(\' + (0.82 + 0.18 * p) + \')\';',
+  '  // then the shader draws each rounded box, refracting and blurring the photo behind it',
   '}'
 ].join('\n');
 
@@ -27586,7 +27591,7 @@ CODE['ios-swipe-up-home-or-switcher'] = [
   'function cardScale(dy) {                     // 1 to the switcher pose 0.58 over the first 302 units',
   '  return dy <= 302 ? 1 - 0.42 * dy / 302 : 0.58 - 0.2 * (1 - Math.exp(-(dy - 302) / 260));',
   '}',
-  'function release(vx, vy, landsOnOther, isPaused, dy) {',
+  'function release(vx, vy, landsOnOther, isPaused, dy, H) {',
   '  if (landsOnOther && Math.abs(vx) > Math.abs(vy)) return \'switch app\';',
   '  if (vy < -500) return \'home\';              // a flick wins, even after a pause',
   '  if (vy > 300) return \'back to app\';',
@@ -27771,18 +27776,19 @@ demos['dynamic-island-live-activity-expand'] = function (st0, ctx) {
   draw(0); kick();
 };
 CODE['dynamic-island-live-activity-expand'] = [
-  '// one black div; its size and radius follow a fixed-step Apple spring (velocity kept on retarget)',
-  'const K = (2 * Math.PI / 0.45) ** 2, C = 4 * Math.PI * 0.75 / 0.45;   // response 0.45 s, damping 0.75 [estimated]',
+  '// one black div; its size follows a fixed-step Apple spring that keeps its velocity on retarget',
+  'const K = Math.pow(2 * Math.PI / 0.45, 2), C = 4 * Math.PI * 0.75 / 0.45;   // response 0.45 s, damping 0.75 [estimated]',
   'const COMPACT = { w: 52.33 * 2 + 126, h: 36.67 }, EXPANDED = { w: 371, h: 96 };   // pt [doc: HIG Live Activities]',
-  'function step(s, dt = 1 / 240) { s.v += (-K * (s.x - s.t) - C * s.v) * dt; s.x += s.v * dt; }',
-  'function frame() {',
-  '  [W, H].forEach(s => step(s));',
-  '  isl.style.width = W.x * PT + \'px\'; isl.style.height = H.x * PT + \'px\';',
-  '  isl.style.borderRadius = (expanded ? 44 : H.x / 2) * PT + \'px\';    // fully rounded at rest',
+  'function step(s, dt) { s.v += (-K * (s.x - s.t) - C * s.v) * dt; s.x += s.v * dt; }',
+  'function frame(Wd, Ht, expanded, PT) {',
+  '  for (let i = 0; i < 4; i++) { step(Wd, 1 / 240); step(Ht, 1 / 240); }',
+  '  isl.style.width = Wd.x * PT + \'px\';',
+  '  isl.style.height = Ht.x * PT + \'px\';',
+  '  isl.style.borderRadius = (expanded ? 44 : Ht.x / 2) * PT + \'px\';   // fully rounded at rest',
   '}',
-  '// touch and hold: bulge +8 x +2.5 pt at once, expand after 0.4 s; moving 10 px cancels (the page scrolls)',
-  'isl.onpointerdown = () => { bulge(); holdT = setTimeout(() => setExpanded(true), 400); };',
-  'root.onpointerdown = e => { if (!isl.contains(e.target)) setExpanded(false); };'
+  '// touch and hold: bulge +8 x +2.5 pt at once, expand after 0.4 s; moving 10 px cancels, so the page scrolls',
+  'isl.addEventListener(\'pointerdown\', function () { bulge(); holdT = setTimeout(function () { setExpanded(true); }, 400); });',
+  'root.addEventListener(\'pointerdown\', function (e) { if (!isl.contains(e.target)) setExpanded(false); });'
 ].join('\n');
 
 /* ---------- iOS 26 Control Center (full) (native round 2) ---------- */
@@ -28180,18 +28186,23 @@ demos['ios26-control-center-full'] = function (st0, ctx) {
   draw();
 };
 CODE['ios26-control-center-full'] = [
-  '// one progress P drives the sheet, the blurred Home Screen copy and the tint',
-  'function open(dy) { P = rubber(dy / (0.55 * H)); }        // 0.3 rubber band past 1 [estimated]',
-  'function draw() {',
-  '  sheet.style.transform = `translateY(${(P - 1) * 28}px) scale(${0.92 + 0.08 * P})`;',
+  '// one progress P drives the sheet, the pre-blurred Home Screen copy and the tint',
+  'const D = 0.55 * H;                              // drag distance for P = 1 [estimated]',
+  'const COMMIT = 0.3 * H / D, VEL = 500;           // past 30 % of H, or faster than 500 pt/s',
+  'function draw(P, sheet, blurredHome, tint) {',
+  '  sheet.style.transform = \'translateY(\' + ((P - 1) * 28) + \'px) scale(\' + (0.92 + 0.08 * P) + \')\';',
   '  sheet.style.opacity = P;',
-  '  blurredHome.style.opacity = P;                          // pre-blurred copy: blur 22px, saturate 1.6',
-  '  tint.style.opacity = 0.22 * P;                          // no backdrop-filter, same in every browser',
+  '  blurredHome.style.opacity = P;                 // blur 22px, saturate 1.6, made once: no backdrop-filter',
+  '  tint.style.opacity = 0.22 * P;',
   '}',
-  'release(v) { springTo(P > .3 || v > 500 ? 1 : 0, P > .3 || v > 500 ? { response: .4, damping: .85 } : { response: .32, damping: 1 }, v); }',
-  '// controls: press 0.93, then spring back (0.3 s, 0.6); Airplane on turns Wi-Fi, Cellular, Bluetooth off',
-  'press(c) { aim(c.scale, .93, .12, 1); }',
-  'toggle(air, on) { air.on = on; [wifi, cell, bt].forEach(o => on ? (o.was = o.on, o.on = false) : (o.on = o.was)); }'
+  'function release(P, v) {                         // v in pt/s, down is positive',
+  '  return P > COMMIT || v > VEL ? { to: 1, response: 0.4, damping: 0.85 } : { to: 0, response: 0.32, damping: 1 };',
+  '}',
+  'function setAirplane(ctl, on) {                  // Airplane Mode turns the radios off and back on',
+  '  [\'wifi\', \'cell\', \'bt\'].forEach(function (k) {',
+  '    if (on) { ctl[k].was = ctl[k].on; ctl[k].on = false; } else ctl[k].on = ctl[k].was;',
+  '  });',
+  '}'
 ].join('\n');
 
 /* ---------- Glass lock slab swipe-up unlock (native round 2) ---------- */
@@ -28595,11 +28606,11 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
   // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
   // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
   // same state, so the demo carries on where it was.
-  var lostN = 0, farT = 0;
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
   function freshCanvas() { var c = document.createElement('canvas'); c.className = 'ul-c'; c.setAttribute('aria-hidden', 'true'); return c; }
   function make() {
     clearTimeout(farT);
-    if (gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
+    if (gone || gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
     var c = freshCanvas(); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     if (!setupGL(c)) { glbGive(root); fallback(); return; }
     ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) fallback(); else glbLater(root, make); });
@@ -28611,7 +28622,7 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
     if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
     var c = freshCanvas(); cv.replaceWith(c); cv = c;
   }
-  ctx.offs.push(release);
+  ctx.offs.push(function () { gone = true; release(); });
 
   // ---------- idle demo: a flick unlock, lock again, then a cancelled slow lift ----------
   var auto = null, idleT = 0;
@@ -28662,18 +28673,21 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
   fit();
 };
 CODE['glass-lock-slab-swipe-up-unlock'] = [
-  '// lock slab: tracks the finger; below it only the dimmed wallpaper, never the Home Screen',
-  'move(y) { L = clamp(y0 - y, 0, H); dim = .6; homeShown = false; }',
-  'release(v) {                                       // v in units/s, negative = up',
-  '  if (L > H * .35 || v < -500) {                   // commit [estimated]',
-  '    flyOff(v);                                     // slab leaves at the release speed',
-  '    homeIn({ fade: 80, scale: [2.2, 1.4, 1], at: [0, 67, 400], blur: [12, 0] });   // ms [measured, coarse]',
-  '  } else springTo(0, { response: .3, damping: .85, v });   // springs back, still locked',
+  '// WebGL2 fragment shader (excerpt): outside the slab only the dimmed wallpaper, inside the glass lip',
+  'if (d > 0.) return h * uWd;                      // below the slab: wallpaper at ~60 % [measured, coarse]',
+  'float s = -d, f = clamp(1. - s / uB, 0., 1.) * step(top + 40., p.y);',
+  'float off = uD * f * f; vec2 sp = p + n * off;   // the lip bends what is under it',
+  'vec3 under = vec3(home(sp + n * ca).r, home(sp).g, home(sp - n * ca).b);',
+  '',
+  '// JS: the release decides; the Home Screen only appears after it',
+  'function release(v, progress) {                  // v in units/s (up is negative), progress 0 to 1',
+  '  if (v < -500 || (v < 300 && progress > 0.35)) return \'unlock\';   // [estimated]',
+  '  return \'spring back\';                          // response 0.3 s, damping 0.85 [estimated]',
   '}',
-  '// shader: the slab\'s bottom lip refracts the wallpaper and has a fringed rim',
-  'float lip = smoothstep(0., 24., uL - p.y);        // a thin band along the bottom edge',
-  'vec2 q = p + n * uD * (1. - lip);                  // push samples toward the slab interior',
-  'col = mix(wallDim(p), lock(q), inside) + rim(p) * fringe(p.x);'
+  'function homeScale(t) {                          // seconds after the release [measured, coarse]',
+  '  return 1 + 1.2 * Math.exp(-t / 0.061);         // 2.2, then 1.4 at about 67 ms, 1 by about 0.45 s',
+  '}',
+  'function homeBlur(t) { return 14 * (homeScale(t) - 1) / 1.2; }   // px, falls with the scale [estimated]'
 ].join('\n');
 
 /* ---------- Glass cover sheet pull-down (native round 2) ---------- */
@@ -29150,11 +29164,11 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
   // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
   // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
   // same state, so the demo carries on where it was.
-  var lostN = 0, farT = 0;
+  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
   function freshCanvas() { var c = document.createElement('canvas'); c.className = 'cs-cv'; c.setAttribute('aria-hidden', 'true'); return c; }
   function make() {
     clearTimeout(farT);
-    if (gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
+    if (gone || gl || glDead || !vis || !W || !glbTake(root, release, make)) return;
     var c = freshCanvas(); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     if (!setupGL(c)) { glbGive(root); fallback(); return; }
     ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; release(); if (++lostN > 2) fallback(); else glbLater(root, make); });
@@ -29166,7 +29180,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
     if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
     var c = freshCanvas(); cv.replaceWith(c); cv = c;
   }
-  ctx.offs.push(release);
+  ctx.offs.push(function () { gone = true; release(); });
 
   // ---------- idle demo: slow pull at the measured ~26 % of the height per second, release, then a fast flick ----------
   // The 5 s idle timer starts when the user lets go (or after a key or button), never while a finger holds the sheet.
@@ -29224,21 +29238,22 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
   fit();
 };
 CODE['glass-cover-sheet-pull-down'] = [
-  '// WebGL2 fragment shader: the sheet edge E is a lens over the Home Screen texture',
-  'float lens(float d) {                      // d = units above the edge, 0 at the rim',
-  '  return d < uB ? uD * (1. - d / uB) : 0.; // uD = 15 offset at the rim, uB = 32 band [measured, coarse]',
+  '// WebGL2 fragment shader (excerpt): the sheet\'s bottom edge is a lens over the Home Screen texture',
+  '// s = distance above the edge, n = the edge normal, uB = 32 band, uD = 15 offset at the rim [measured, coarse]',
+  'float f = clamp(1. - s / uB, 0., 1.);',
+  'float off = uD * f;                              // linear falloff: icons stretch toward the rim',
+  'vec2 sp = p - n * off; float ca = uCA * f;       // sample from further inside the sheet',
+  'vec3 hl = vec3(home(sp - n * ca).r, home(sp).g, home(sp + n * ca).b);   // red, green, blue fringe',
+  '',
+  '// JS: one Apple spring per release, the finger\'s speed carried in',
+  'function spring(response, ratio) {',
+  '  return { k: Math.pow(2 * Math.PI / response, 2), c: 4 * Math.PI * ratio / response };',
   '}',
-  'vec3 scene(vec2 p) {',
-  '  float d = uE - p.y;                      // inside the sheet when d > 0',
-  '  if (d < 0.) return home(p);              // below the edge: the Home Screen, untouched',
-  '  vec2 q = p - vec2(0., lens(d));          // sample from further up: icons stretch toward the rim',
-  '  vec3 c = mix(home(q), lockLayer(p), uA); // home stays bright while dragging (uA = 0)',
-  '  float rim = 1. - smoothstep(0., 2., d);  // 2 unit iridescent rim',
-  '  return mix(c, iri(p.x / uT.x), rim * .85);',
-  '}',
-  '// JS: one Apple spring per release, finger speed carried in',
-  'const spring = (resp, ratio) => ({ k: (2 * Math.PI / resp) ** 2, c: 4 * Math.PI * ratio / resp });',
-  'release(v) { v > 300 || (v > -300 && E > H * .5) ? to(H, spring(.35, .9), v) : to(0, spring(.35, 1), v); }'
+  'function release(v, E, TH, opened) {             // v in units/s (down is positive), E = edge position',
+  '  const down = v > 300 || (v > -300 && E > TH * 0.5);',
+  '  if (opened) return down ? [\'back\', spring(0.35, 0.9)] : [\'dismiss\', spring(0.35, 1)];   // stays opaque',
+  '  return down ? [\'commit\', spring(0.35, 0.9)] : [\'close\', spring(0.35, 1)];',
+  '}'
 ].join('\n');
 
 /* ---------- iPadOS flick-to-tile window (native round 2) ---------- */
@@ -29489,19 +29504,17 @@ demos['ipados-flick-to-tile-window'] = function (st0, ctx) {
   }).observe(root); else cycle();
 };
 CODE['ipados-flick-to-tile-window'] = [
-  '// release: project the flick 150 ms ahead; near an edge it tiles to that half [estimated]',
-  'const ZONE = 40 * PT, PROJ = 0.15;',
-  'function release(win, vx) {',
-  '  const x = win.x + vx * PROJ, right = x + win.w;',
-  '  if (x < ZONE) tile(win, \'left\');',
-  '  else if (right > W - ZONE) tile(win, \'right\');',
-  '  else springTo(win, win.frame, { response: 0.3, damping: 0.9, v: vx });   // stays a window',
+  '// release a window dragged by its top bar: project the finger 150 ms ahead [estimated]',
+  'const PT = 332 / 1194, ZONE = 40 * PT, PROJ = 0.15;   // 11-inch iPad, landscape',
+  'function release(win, x, vx) {               // x = finger position, vx = release speed (px/s)',
+  '  const px = x + vx * PROJ;',
+  '  const side = px <= ZONE ? \'L\' : px >= W - ZONE ? \'R\' : null;',
+  '  win.s.x.v = vx * (side ? 1 : 0.4);         // the release velocity goes into the spring',
+  '  if (side) { win.win = win.win || frameOf(win); win.mode = \'tile\' + side; target(win, halfFrame(side)); }',
+  '  else win.win = frameOf(win);               // stays a window; the layout is remembered',
   '}',
-  'function tile(win, side) {',
-  '  win.mode = side; win.remembered = win.frame;   // the layout is kept for the next launch',
-  '  springTo(win, side === \'left\' ? leftHalf : rightHalf, { response: 0.3, damping: 0.9 });',
-  '}',
-  '// while dragging, an outline previews the half the window would fill'
+  '// while dragging, an outline previews the half: showPv(x <= ZONE ? \'L\' : x >= W - ZONE ? \'R\' : null)',
+  '// springs: response 0.3 s, damping 0.9'
 ].join('\n');
 
 /* ===== Apple native: the rest of System surfaces, then the Mac, iPad and Watch (recipes from the Apple audit) ===== */
