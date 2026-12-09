@@ -6,7 +6,7 @@ var ICON = {
   live: 'M3 12h4l2.5-6 5 12 2.5-6h4',
   cursor: 'M5 3l14 7-6.2 1.8L11 18z',
   scroll: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
-  /* the fourteen groups (CATS in effects.js), in rail order */
+  /* the fifteen groups (CATS in effects.js), in rail order */
   buttons: 'M9 9l5 12 1.8-5.2L21 14zM7.2 2.2L8 5.1M5.1 8l-2.9-.8M14 4.1L12 6M6 12l-1.9 2',
   inputs: 'M3 7h18v10H3zM7 10v4M15 4h-2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2',
   lists: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
@@ -21,6 +21,7 @@ var ICON = {
   pointer: 'M5 3l14 7-6.2 1.8L11 18zM13 13l6 6',
   apple: 'M12 7.6C10.6 6.6 8 6.4 6.4 7.9C4.6 9.6 4.6 13 6.3 16.2C7.4 18.4 8.6 20.4 10 20.4C10.9 20.4 11.2 19.9 12 19.9C12.8 19.9 13.1 20.4 14 20.4C15.4 20.4 16.7 18.5 17.6 16.6C18.1 15.7 18.4 15 18.6 14.4C17 13.7 16 12.3 16 10.7C16 9.4 16.6 8.4 17.6 7.8C16.2 6.2 13.6 6.4 12 7.6zM12.1 6.4C12 4.6 13.4 3 15.2 2.8C15.3 4.6 13.9 6.2 12.1 6.4z',   // the Apple logo
   android: 'M4 18a8 8 0 0 1 16 0zM7.6 11.3L5.8 8.5M16.4 11.3l1.8-2.8M9 14.5h.01M15 14.5h.01',   // the robot head
+  windows: 'M4 5.6L20 3.5v17L4 18.4zM4 12h16M12 4.55v14.9',   // a four-pane window, drawn in the rail's line style (not the Microsoft logo)
   go: 'M9 6l6 6-6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'M5 12l5 5L20 7',
@@ -95,6 +96,9 @@ var SUBICON = {
   'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
   'Navigation': 'M9 8l-4 4 4 4M13.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0',
   'Personalisation and search': 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM16 16l5 5M7.5 9h.01M10.5 7h.01M13.5 9h.01M8 12.5h.01',
+  'Watch': 'M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM9 7.4L9.6 3h4.8l.6 4.4M9 16.6l.6 4.4h4.8l.6-4.4M12 9.5V12l1.7 1.1',
+  /* Windows native */
+  'Taskbar and Start': 'M3 4h18v16H3zM3 16.5h18M10.2 18.2h1.4v-1.4h-1.4zM12.4 18.2h1.4v-1.4h-1.4zM6 6.5h7v7H6z',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
@@ -120,16 +124,16 @@ var titleEl = $('#title'), countEl = $('#count');
 var S = { view: 'all', q: '', cur: null };
 
 /* ---------- sidebar ----------
-   One list of the fourteen groups, in page order. Wider than a phone it is an icon rail, and each category's
+   One list of the fifteen groups, in page order. Wider than a phone it is an icon rail, and each category's
    subsections open in a flyout (FLY below); in the phone drawer each category folds them out instead. A click jumps
    (smooth scroll), it never filters; the scrollspy below keeps the current category and subsection lit (on the rail,
    in the flyout and in the drawer) and the open fold in step. */
-/* keys follow the rail order (Apple native is 1, Android native 2): 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
+/* keys follow the rail order (Apple native is 1, Android native 2, Windows native 3): 1 to 9 and 0 jump to groups 1 to 10. Groups 11 and 12 use the two keys right of 0, group 13 the second key right
    of P and group 14 the key next to it (event.code Backslash: above Enter on a US board, where it types \, and left of
    Enter on a Nordic one, where it types '). All four are read by physical position (event.code Minus, Equal, BracketRight
    and Backslash), so they work on any layout (BracketRight is ] on a US board and a dead key on a Nordic one, which still
    fires keydown with that code).
-   They show no keycap, since its label differs per layout. */
+   They show no keycap, since its label differs per layout. Group 15, the last one, has no key. */
 var KEYCHAR = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], KEYCODE = { Minus: 10, Equal: 11, BracketRight: 12, Backslash: 13 };
 function subsOf(cid) { /* SUBS order, then any subgroup the map forgot, so nothing is lost */
   var out = (SUBS[cid] || []).slice();
@@ -152,8 +156,8 @@ CATS.forEach(function (c) {
         return '<button class="nsi" data-cat="' + cid + '" data-sub="' + esc(sb) + '"><span class="si" aria-hidden="true">' + svgI(SUBICON[sb] || SUBICON['']) + '</span><span class="lb">' + esc(sb || 'Other') + '</span><span class="ct">' + m + '</span></button>';
       }).join('') + '</div></div></div></div>';
   })(c.id);
-  /* the two native groups sit first; a hairline divider sets them apart from the web groups */
-  if (c.id === 'android') navH += '<div class="nav-div" role="separator" aria-hidden="true"></div>';
+  /* the three native groups sit first; a hairline divider sets them apart from the web groups */
+  if (c.id === 'windows') navH += '<div class="nav-div" role="separator" aria-hidden="true"></div>';
 });
 /* the Live demos and Cut list views are no longer in the sidebar (#live and #cut still work) */
 nav.innerHTML = navH;

@@ -9,26 +9,27 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-287 effects in 14 groups and 52 subsections. The groups follow what you are building (a button, a form, a list,
+294 effects in 15 groups and 54 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
-| `1` | Apple native | 38 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Home and Lock Screen · Mac, iPad and Watch |
-| `2` | Android native | 11 | Lock screen and system UI · Navigation · Personalisation and search |
-| `3` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
-| `4` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `5` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
-| `6` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
-| `7` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
-| `8` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
-| `9` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
-| `0` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
-| the key right of `0` | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
-| the next key | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
-| the second key right of `P` | Images and media | 14 | Compare and reveal · Distort and filter |
-| the key next to that one | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
+| `1` | Apple native | 40 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Home and Lock Screen · Mac, iPad and Watch |
+| `2` | Android native | 14 | Lock screen and system UI · Navigation · Personalisation and search · Watch |
+| `3` | Windows native | 2 | Taskbar and Start |
+| `4` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `5` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
+| `6` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `7` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `8` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
+| `9` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
+| `0` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
+| the key right of `0` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
+| the next key | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| the second key right of `P` | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the key next to that one | Images and media | 14 | Compare and reveal · Distort and filter |
+| none | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
@@ -42,8 +43,9 @@ the AirPods setup card, NameDrop, Control Center open, the full iOS 26 Control C
 and the glass cover sheet pull-down. Home and Lock Screen has the Spatial Scene parallax, the icon appearance switcher
 (Default, Dark, Clear and Tinted) and the StandBy clock. Mac, iPad and Watch has the Stage Manager window swap, the Mac
 Spaces swipe, the Mac Spotlight launcher, the iPad pointer morph and snap, the iPad pointer lift and highlight, the iPadOS
-flick-to-tile window, the Mac drag-edge tiling, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid (watchOS 10 and 11 grid
-view). The older Apple-style effects (segmented control, wheel picker, liquid glass, sheet recede, jiggle mode, the
+flick-to-tile window, the Mac drag-edge tiling, the Digital Crown list fisheye, the Smart Stack, the Watch honeycomb app grid (watchOS 10 and 11 grid
+view), and two watchOS 26 faces: the Flow face (glass numerals over a liquid orb that sloshes as you tilt the watch) and the
+Photos face (glass time behind the subject of the photo). The older Apple-style effects (segmented control, wheel picker, liquid glass, sheet recede, jiggle mode, the
 Dynamic Island morph, symbol bounce, the Dock and genie effects and the rest) stay in the groups for what they build.
 
 Android native collects the motion of Android 16 on a Pixel, rebuilt for the web with the values from AOSP (SystemUI,
@@ -52,8 +54,15 @@ reveal, the notification shade pull-down blur, the full Quick Settings panel, th
 snap back and the Live Updates chip. Navigation has the Android swipe-up to Home or Recents (the twin of the iOS
 swipe-up card in Apple native), the Recents carousel, the predictive back cross-activity peek and the container
 transform. Personalisation and search has the Material You palette (wallpaper colours worked out in HCT) and Circle to
-Search. All eleven draw the same Pixel from one shared kit (status bar, home screen, look-alike app icons, Quick
-Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1.
+Search. These eleven phone cards draw the same Pixel from one shared kit (status bar, home screen, look-alike app icons, Quick
+Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1. Watch has the Galaxy Watch bezel scroll
+and bezel picker (a rotating bezel with 24 detents, from Samsung's bezel guide) and the Wear OS edge-collapse list (the
+TransformingLazyColumn maths from the androidx source). They draw their own watches and use the system font.
+
+Windows native collects the motion of Windows 11, rebuilt for the web with the Fluent timing and easing tokens from
+Microsoft Learn and frames measured from screen recordings. Taskbar and Start has the taskbar clock flyout (a
+light-dismiss flyout that slides in from the screen edge) and the Start menu (one rigid surface that rises from behind the
+taskbar). Both draw their own desktop, icons and Start mark in SVG, with the system font and no Microsoft logo or icon font.
 
 Some neighbours are worth knowing: site menus and the command palette are in Menus and overlays, not Navigation;
 button loading states (Stateful button) are in Buttons and actions, not Feedback and status; and the genie effect
@@ -65,8 +74,8 @@ Open `index.html` in a browser. There is no install step, no framework and no bu
 HTML, CSS and JavaScript.
 
 All effects are on one page. Each group has a heading, and each subsection of a group sits in its own box.
-The sidebar is an icon rail with the 14 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
-group name, its count, its key (groups 1 to 10; 11 to 14 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
+The sidebar is an icon rail with the 15 groups. Click a group icon to scroll to it. Hover or focus an icon to open its flyout: the
+group name, its count, its key (groups 1 to 10; 11 to 15 show none, see the keys below) and its subsections as links (`Tab` or the arrow keys reach them, `Esc` closes it). The rail
 and the flyout follow the page as you scroll and mark the group and subsection you are reading. On a phone the
 menu button opens the sidebar as a drawer with full labels instead. Buttons show a tooltip with their name and key.
 
@@ -81,9 +90,9 @@ button to go back.
 | `J` / `K` or arrows | Next / previous effect in the details dialog |
 | `C` | Copy the code of the open effect |
 | `1` to `9`, `0` | Jump to groups 1 to 10 |
-| The two keys right of `0` | Jump to groups 11 and 12, Heroes and backgrounds and Page and scroll (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
-| The second key right of `P` | Jump to group 13, Images and media (also by key position; `]` on a US board, `¨` on a Norwegian one) |
-| The key next to that one | Jump to group 14, Cursor and pointer (also by key position; `\` above `Enter` on a US board, `'` left of `Enter` on a Norwegian one) |
+| The two keys right of `0` | Jump to groups 11 and 12, Text and numbers and Heroes and backgrounds (read by key position, so they work on any keyboard layout; `-` and `=` on a US board, `+` and `\` on a Norwegian one) |
+| The second key right of `P` | Jump to group 13, Page and scroll (also by key position; `]` on a US board, `¨` on a Norwegian one) |
+| The key next to that one | Jump to group 14, Images and media (also by key position; `\` above `Enter` on a US board, `'` left of `Enter` on a Norwegian one). Group 15, Cursor and pointer, has no key |
 | `D` | Toggle compact grid |
 | `Esc` | Close the dialog |
 
