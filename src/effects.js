@@ -13,8 +13,9 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- data ---------- */
 var CATS = [
-  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, the Home and Lock Screen, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
-  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP and Material: the lock screen, the notification shade, Quick Settings and the Live Updates chip, then the gestures and transitions that leave an app, switch apps, go back and open a card, then Material You colours and Circle to Search.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native material you dynamic color circle to search live updates container transform' },
+  { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, the Home and Lock Screen, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native watch face' },
+  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP and Material: the lock screen, the notification shade, Quick Settings and the Live Updates chip, then the gestures and transitions that leave an app, switch apps, go back and open a card, then Material You colours and Circle to Search, then the watch: the Galaxy Watch rotating bezel and the Wear OS edge-collapse list.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native material you dynamic color circle to search live updates container transform wear os galaxy watch samsung bezel rotary' },
+  { id: 'windows', title: 'Windows native', blurb: 'The motion of Windows 11, rebuilt for the web with the Fluent timing and easing tokens from Microsoft Learn and frames measured from screen recordings: the taskbar clock flyout and the Start menu.', color: '#60cdff', keys: 'windows win11 windows 11 microsoft fluent winui taskbar start menu flyout calendar native' },
   { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
   { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
   { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff', keys: 'sort' },
@@ -295,6 +296,8 @@ var E = [
   ['apple', 'Digital Crown list fisheye', 'watchOS list edge scaling, ListStyle.elliptical', 'In a watchOS list (List View, .elliptical), rows roll off a rounded surface at the top and bottom: they scale down gently toward the edges (1.0 to about 0.86) with no fade, and rows near the middle stay full size. Scales measured at 30 fps.', 'new'],
   ['apple', 'Smart Stack', 'watchOS 10 widget stack, crown raise', 'Turn the Digital Crown or swipe up on the watch face: the face blurs and a stack of widgets rises from the bottom. More crown turns scroll the widgets; pressing the crown goes back. A tap on the face does nothing; on a real watch a tap on a widget opens its app (the demo shows only the press).', 'new'],
   ['apple', 'Watch honeycomb app grid', 'watchOS grid view, hex icon cluster', 'Press the crown: the face dims and the honeycomb of round app icons slides up into place. Only the centre icon is full size; icons shrink with distance and collapse to tiny icons at the top and bottom edge. Drag or turn the crown to scroll; it settles with an app at the centre. Tap an app to zoom into it.', 'new'],
+  ['apple', 'Watch Flow face', 'watchOS 26 Flow watch face, liquid orb face, glass numerals, tilt-reactive watch face', 'The Flow watch face: big glass numerals float in front of a liquid orb of colour. When you tilt your wrist the orb sloshes behind the glass, and the colour bends inside the digits.', 'new'],
+  ['apple', 'Watch Photos face', 'watchOS 26 Photos face, glass time, photo watch face, depth effect watch face, time behind the subject', 'A watch face that fills the screen with a photo and sets the time in large glass numerals behind the subject of the photo. Each tap or wrist raise brings up the next photo.', 'new'],
   ['android', 'Keyguard unlock reveal', 'Android lock screen swipe up to unlock, Pixel unlock reveal, surface-behind scale-in', 'Swipe the Pixel lock screen up and it does not just slide away. The home screen behind it starts small and a little low (95 %, pushed down 5 %) and grows to full size as the lock screen leaves, while the wallpaper stays still. Let go early and it snaps back. Fingerprint or face unlock plays a canned 300 ms version.', 'new'],
   ['android', 'Android notification shade pull-down blur', 'Android notification shade, pull down the shade, swipe down for Quick Settings and notifications', 'Drag down anywhere on the Pixel home screen. A navy scrim fades in, the Quick Settings tiles and the notification cards appear from the top down as your finger passes them, and the home screen behind blurs and zooms back a little. Let go past half way, or flick down, and it settles open; drag or flick up to close. The core Android gesture.', 'new'],
   ['android', 'Android Quick Settings (full)', 'Android 16 Quick Settings full panel, Pixel shade, Quick Settings tiles', 'Pull down the shade on a Pixel: four big tiles sit above the media player and the notifications. Keep pulling and it grows into the full panel: the clock grows, a brightness bar appears and eight tiles fill two columns, with more pages to swipe through. Tap a tile and it turns sky blue, its corners tighten and its neighbours squeeze for a moment. Press and hold a tile for its settings. The Android counterpart of iOS 26 Control Center (full) in Apple native.', 'new'],
@@ -306,6 +309,11 @@ var E = [
   ['android', 'Android container transform', 'Material container transform, card to full screen, list item grows into its detail screen, shared element expand', 'On Android, tapping a card in a list makes that card grow into the full screen it opens, so you can see where the new screen came from. Going back shrinks the screen into the same card.', 'new'],
   ['android', 'Android Material You palette', 'Material You wallpaper colours, Wallpaper & style Colors picker, dynamic colour, Monet theming, palette from the wallpaper', 'On a Pixel, the Colors picker under Wallpaper & style offers palettes made from your wallpaper. Tap one and the whole picker screen takes that palette at once, in dark or light theme.', 'new'],
   ['android', 'Android Circle to Search', 'Circle to Search, hold the navigation handle to search, search anything on screen, edge glow search, Google Lens on screen', 'On a Pixel, pressing and holding the bar at the bottom of the screen freezes what is on screen and lights its edges in Google colours. You circle, scribble on or tap anything, and a results sheet slides up with that part of the screen as the search.', 'new'],
+  ['android', 'Galaxy Watch bezel scroll', 'bezel list scroll, rotating bezel scroll, rotary bezel, Galaxy Watch Classic bezel, detent scroll, rotary input list', 'A round watch with a rotating bezel scrolls a list of 22 apps. Turn the ring and the list glides with it, one row per click, or drag and flick the screen itself. The focused row sits in the centre at full size, and the rows shrink and fade towards the rim.', 'new'],
+  ['android', 'Galaxy Watch bezel picker', 'bezel time picker, Set time, rotating bezel value picker, rotary input picker, Galaxy Watch Classic bezel', 'A round watch with a rotating bezel sets a time. Tap Hrs or Mins to choose a field, then turn the bezel: each click moves the value one hour or one minute, and the new number rolls in. A fast spin jumps the minutes by 5.', 'new'],
+  ['android', 'Wear OS edge-collapse list', 'TransformingLazyColumn, edge collapse, scaling list, Wear OS notification list, round screen list, ScalingLazyColumn', 'A round Wear OS notification list where the cards shrink to 70 % and fade as they reach the top or bottom edge of the screen, so the list seems to curve away. The effect depends only on the scroll position, so it follows your finger exactly.', 'new'],
+  ['windows', 'Windows taskbar flyout', 'Windows 11 clock flyout, calendar flyout, notification center, taskbar corner flyout, light-dismiss flyout', 'The Windows 11 taskbar corner: the clock opens the calendar flyout, which slides in from the right screen edge. A second click, a click anywhere else or Esc closes it.', 'new'],
+  ['windows', 'Windows Start menu', 'Windows 11 Start menu, Start flyout, Start rise animation, Start button, app launcher', 'The Windows 11 Start menu rises from behind the taskbar as one rigid surface, fast at first and settling softly, then sinks back behind the taskbar edge when dismissed.', 'new'],
   ['buttons', 'Venom button', 'symbiote button, goo button that grabs the cursor, tendril button', 'A glossy black pill button senses the pointer from a distance. Goo strands ooze from its nearest edge, reach out, wrap the cursor (drawn as a cartoon glove) and stretch like rope as you move away. Pull far enough and they snap and melt back into the button.', 'new'],
   ['inputs', 'Ruler picker, rolling digits', 'ruler picker with rolling digits, dial ruler, horizontal ruler slider, age ruler, rolling-number picker, curved ruler wheel', 'Drag or flick a ruler of ticks under a fixed needle to pick a whole number, such as an age. Each year snaps and clicks, the big number rolls only the digit that changed with a short vertical blur, and the ruler bends like a real wheel with faded edges.', 'new'],
   ['media', 'Image accordion', 'expanding image strips, expanding panels gallery, hover-expand gallery, flex accordion gallery, image slider accordion', 'A row of tall photo strips side by side. Hovering one widens it to a large panel while the others squeeze narrow, and its caption fades in a beat later. A big headline is split one letter per strip: the open strip\'s letter grows and the others condense.', 'new'],
@@ -608,6 +616,8 @@ var META = {
   'digital-crown-list-fisheye': { c: 2, r: 2, bg: 'ink', hint: 'drag the list or the crown, or hover and scroll to turn the crown; the arrow keys move one row. Rows shrink toward the edges with no fade', act: 'Drag or scroll', hc: 'tl' },
   'smart-stack': { c: 2, r: 2, bg: 'ink', hint: 'turn the crown (drag it, or hover and scroll) or swipe up from the bottom of the face: the face blurs and the widgets rise; turn more to scroll them, press the crown to go back. A tap on the face does nothing. Arrow keys and Escape work too', act: 'Drag or scroll', hc: 'tl' },
   'watch-honeycomb-app-grid': { c: 2, r: 2, bg: 'ink', hint: 'press the crown to open the grid, then drag it or turn the crown (drag it, or hover and scroll) to scroll; tap an app to zoom into it and press the crown to go back. Arrow keys scroll, Enter opens the centre app', act: 'Click', hc: 'tl' },
+  'watch-flow-face': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer over the watch to tilt it, and the orb sloshes behind the glass numerals like a liquid. On touch, tap once, then drag. The arrow keys tilt it too', act: 'Move', hc: 'tl' },
+  'watch-photos-face': { c: 2, r: 2, bg: 'ink', hint: 'tap or click the watch screen (or press Enter) for the next photo. Leave it for 6 s and the watch dims to always-on; move the pointer back over it, or tap, to raise the wrist and wake it with a new photo', act: 'Click', hc: 'tl' },
   'keyguard-unlock-reveal': { c: 2, r: 2, bg: 'ink', hint: 'swipe up on the lock screen: the home screen grows into place behind it. Let go early and it snaps back. Pull the notification down to open it. Enter unlocks', act: 'Drag', hc: 'bl' },
   'android-notification-shade-pull-down-blur': { c: 2, r: 2, bg: 'ink', hint: 'drag down on the phone, then back up. Tap a tile, or tap the empty shade below the notifications to close it. Enter opens and closes, Escape closes', act: 'Drag', hc: 'bl' },
   'android-quick-settings-full': { c: 2, r: 2, bg: 'ink', hint: 'drag down for the full panel. Tap a tile to switch it, or hold it for its settings. Drag the brightness bar, swipe sideways for the next page, drag up to close. Arrow Down and Arrow Up open and close', act: 'Drag', hc: 'bl' },
@@ -618,7 +628,12 @@ var META = {
   'predictive-back-cross-activity-peek': { c: 2, r: 2, bg: 'ink', hint: 'swipe in from the left or right edge and hold: the chat shrinks and the list shows behind it. Let go to go back, or slide back to the edge first to stay. Backspace goes back', act: 'Drag', hc: 'bl' },
   'android-container-transform': { c: 2, r: 2, bg: 'ink', hint: 'tap a message card and it grows into the full screen; tap the back arrow and the screen shrinks back into its card. Enter opens a message, Escape or Enter goes back', act: 'Click', hc: 'bl' },
   'android-material-you-palette': { c: 2, r: 2, bg: 'ink', hint: 'tap a colour circle and the whole picker takes that palette at once; tap the Dark theme switch to flip between dark and light. Drag the row of circles sideways for more, or tap Other colors for a second set. Arrow Left and Right pick a palette, Enter flips Dark theme', act: 'Click or drag', hc: 'bl' },
-  'android-circle-to-search': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the bar at the bottom of the phone for half a second, then circle or tap something on the screen (on a touch screen, tap the tile first to circle). Drag the results sheet up to expand it or down to close it, circle something else, or tap the X. Enter starts it and selects the tower, Arrow Up expands, Escape closes', act: 'Hold', hc: 'bl' }
+  'android-circle-to-search': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the bar at the bottom of the phone for half a second, then circle or tap something on the screen (on a touch screen, tap the tile first to circle). Drag the results sheet up to expand it or down to close it, circle something else, or tap the X. Enter starts it and selects the tower, Arrow Up expands, Escape closes', act: 'Hold', hc: 'bl' },
+  'galaxy-watch-bezel-scroll': { c: 2, r: 2, bg: 'ink', hint: 'drag around the bezel ring (clockwise scrolls down) and the list glides with your finger, one row per click. Or drag and flick the screen. To use the mouse wheel, rest the pointer on the watch a moment or click it. Up and Down turn one click, Home and End jump to the ends', act: 'Drag or scroll', hc: 'tl' },
+  'galaxy-watch-bezel-picker': { c: 2, r: 2, bg: 'ink', hint: 'tap Hrs or Mins, then drag around the bezel ring; clockwise raises the value. To use the mouse wheel, rest the pointer on the watch a moment or click it. A fast spin jumps the minutes by 5, and a tap on AM switches to PM. Left and Right pick a field, Up and Down turn one click', act: 'Drag or scroll', hc: 'tl' },
+  'wear-os-edge-collapse-list': { c: 2, r: 2, bg: 'ink', hint: 'drag the list up or down, or flick it. To use the mouse wheel as the crown, rest the pointer on the watch a moment or click it. Arrow and Page keys scroll too. Watch the cards near the edges: they get smaller and dimmer, and their neighbours close up', act: 'Drag or scroll', hc: 'tl' },
+  'windows-taskbar-flyout': { c: 2, r: 2, bg: 'ink', hint: 'click the clock to open the calendar. Click it again, click outside or press Esc to close it. Inside, the minus and plus buttons change the focus minutes. Enter opens and closes it when the tile has focus', act: 'Click', hc: 'tl' },
+  'windows-start-menu': { c: 2, r: 2, bg: 'ink', hint: 'click the Start button on the taskbar to open or close it. Esc, a click on the desktop or a click on an app closes it. Enter or Space opens and closes it when the tile has focus', act: 'Click', hc: 'tl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -637,7 +652,8 @@ var SUBS = {
   media: ['Compare and reveal', 'Distort and filter'],
   pointer: ['Cursors and trails', 'Grab and throw'],
   apple: ['Liquid Glass', 'Sheets and navigation', 'Gestures and scrolling', 'System surfaces', 'Home and Lock Screen', 'Mac, iPad and Watch'],
-  android: ['Lock screen and system UI', 'Navigation', 'Personalisation and search']
+  android: ['Lock screen and system UI', 'Navigation', 'Personalisation and search', 'Watch'],
+  windows: ['Taskbar and Start']
 };
 var SUB = {
   /* Buttons and actions: Button basics */
@@ -962,6 +978,8 @@ var SUB = {
   'digital-crown-list-fisheye': 'Mac, iPad and Watch',
   'smart-stack': 'Mac, iPad and Watch',
   'watch-honeycomb-app-grid': 'Mac, iPad and Watch',
+  'watch-flow-face': 'Mac, iPad and Watch',
+  'watch-photos-face': 'Mac, iPad and Watch',
   /* Android native: Lock screen and system UI */
   'keyguard-unlock-reveal': 'Lock screen and system UI',
   'android-notification-shade-pull-down-blur': 'Lock screen and system UI',
@@ -975,7 +993,14 @@ var SUB = {
   'android-container-transform': 'Navigation',
   /* Android native: Personalisation and search */
   'android-material-you-palette': 'Personalisation and search',
-  'android-circle-to-search': 'Personalisation and search'
+  'android-circle-to-search': 'Personalisation and search',
+  /* Android native: Watch */
+  'galaxy-watch-bezel-scroll': 'Watch',
+  'galaxy-watch-bezel-picker': 'Watch',
+  'wear-os-edge-collapse-list': 'Watch',
+  /* Windows native: Taskbar and Start */
+  'windows-taskbar-flyout': 'Taskbar and Start',
+  'windows-start-menu': 'Taskbar and Start'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -44651,4 +44676,2231 @@ CODE['ascii-animation'] = [
   '',
   '// the pose: joint angles run through cyclic Catmull-Rom keys, so the gait is continuous',
   'phase = (phase + dt * speed / 0.42) % 1;'
+].join('\n');
+
+/* ===== gadgets round: the Windows native group (taskbar flyout, Start menu), three watch cards for Android native
+   (Galaxy Watch bezel scroll and bezel picker, Wear OS edge-collapse list) and two watchOS 26 faces for Apple native,
+   ported from the approved chooser fragments =====
+   Each one uses fxGuard for its timers, frames and observers, ctx.on for window, document and media-query listeners,
+   and the site's engaged state (dragArea, wheel, onEngage) instead of the fragments' own arm watchdog, so a swipe or
+   a wheel over a tile scrolls the page until the tile is engaged. SVG ids get a per-instance suffix (fxUid). */
+/* ---------- Windows taskbar flyout (gadgets round) ---------- */
+demos['windows-taskbar-flyout'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="windows-taskbar-flyout" role="group" tabindex="0" aria-label="Windows 11 taskbar corner. Click the clock to open the calendar flyout. Click it again, click outside or press Escape to close."><div class="tf-stage"><svg class="tf-wall" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="tf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1016"/><stop offset=".34" stop-color="#1b2631"/><stop offset=".52" stop-color="#3d4c4a"/><stop offset=".6" stop-color="#5b6a55"/></linearGradient><linearGradient id="tf-field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9a3a"/><stop offset=".45" stop-color="#5f8428"/><stop offset="1" stop-color="#3b5a1a"/></linearGradient><linearGradient id="tf-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#577a22"/><stop offset="1" stop-color="#2a4212"/></linearGradient><radialGradient id="tf-glow" cx=".62" cy=".55" r=".5"><stop offset="0" stop-color="#b7c76a" stop-opacity=".45"/><stop offset="1" stop-color="#b7c76a" stop-opacity="0"/></radialGradient><radialGradient id="tf-cloud" cx=".3" cy=".2" r=".6"><stop offset="0" stop-color="#3a4654" stop-opacity=".55"/><stop offset="1" stop-color="#3a4654" stop-opacity="0"/></radialGradient></defs><rect width="900" height="600" fill="url(#tf-sky)"/><rect width="900" height="330" fill="url(#tf-cloud)"/><path d="M0 300 C 120 262 210 286 330 270 C 450 254 560 282 690 266 C 780 255 850 270 900 262 L900 360 L0 360 Z" fill="#26372b"/><path d="M0 318 C 40 290 70 300 96 286 C 130 268 160 296 196 292 C 232 288 250 262 292 270 C 330 278 352 300 400 298 C 446 296 470 280 520 286 C 580 293 610 300 660 296 C 720 291 760 280 820 290 C 860 296 880 292 900 294 L900 370 L0 370 Z" fill="#18261a"/><path d="M0 352 C 160 330 330 338 480 344 C 640 350 780 336 900 340 L900 600 L0 600 Z" fill="url(#tf-field)"/><rect y="300" width="900" height="300" fill="url(#tf-glow)"/><path d="M0 460 C 150 430 300 438 470 462 C 640 486 780 470 900 452 L900 600 L0 600 Z" fill="url(#tf-near)" opacity=".85"/><path d="M560 600 C 600 540 700 512 900 506 L900 600 Z" fill="#203510" opacity=".7"/></svg><div class="tf-fly tf-calw" aria-hidden="true"><div class="tf-card tf-ncard"><div class="tf-t tf-n-h">Notifications</div><span class="tf-n-btn tf-hv" data-a="dnd"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.2c-2.3 0-3.9 1.8-3.9 4v2.6L3 10.6v.8h10v-.8l-1.1-1.8V6.9" fill="none" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.6 13.1a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round"/><path d="M10.2 1.6h3l-3 3h3" fill="none" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/></svg></span><svg class="tf-n-ico" viewBox="0 0 16 16" width="16" height="16"><path d="M8 2.2c-2.3 0-3.9 1.8-3.9 4v2.6L3 10.6v.8h10v-.8l-1.1-1.8V6.9" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.6 13.1a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M10.2 1.6h3l-3 3h3" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg><div class="tf-t tf-n-dnd">Do not disturb is on</div><div class="tf-t tf-n-body">You\u2019ll only see banners for priority notifications<br>and alarms.</div><div class="tf-t tf-n-link tf-hv" data-a="link">Notification settings</div><div class="tf-t tf-n-empty">No new notifications</div></div><div class="tf-card tf-ccard"><div class="tf-c-hd"></div><div class="tf-t tf-c-time">16:24:31</div><div class="tf-t tf-c-date">Thursday, 26 February</div><span class="tf-sq tf-c-col tf-hv" data-a="noop"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.6l3 3 3-3" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="tf-t tf-c-city tf-c-w1">Lisbon</div><div class="tf-t tf-c-wt tf-c-w1">15:24 Today</div><div class="tf-t tf-c-city tf-c-w2">Tokyo</div><div class="tf-t tf-c-wt tf-c-w2">00:24 Tomorrow</div><div class="tf-t tf-c-mon">March 2026</div><span class="tf-c-arr tf-c-up tf-hv" data-a="noop"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M1.6 7L5 3l3.4 4z" fill="#cfcfcf"/></svg></span><span class="tf-c-arr tf-c-dn tf-hv" data-a="noop"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M1.6 3L5 7l3.4-4z" fill="#cfcfcf"/></svg></span><div class="tf-c-grid"></div><div class="tf-c-ft"><span class="tf-sq tf-c-minus tf-hv" data-a="minus"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6h7" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="tf-t tf-c-mins"><b>30</b> mins</span><span class="tf-sq tf-c-plus tf-hv" data-a="plus"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6h7M6 2.5v7" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="tf-t tf-c-focus tf-hv" data-a="noop"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 1.8v8.4L10 6z" fill="#fff"/></svg>Focus</span></div></div></div><div class="tf-bar" aria-hidden="true"><div class="tf-mid"><span class="tf-app tf-hv" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="8.2" height="8.2" rx="2.2" fill="#e4e6e8"/><rect x="12.8" y="3" width="8.2" height="8.2" rx="2.2" fill="#cfd3d7"/><rect x="3" y="12.8" width="8.2" height="8.2" rx="2.2" fill="#cfd3d7"/><rect x="12.8" y="12.8" width="8.2" height="8.2" rx="2.2" fill="#b9bec4"/></svg></span><span class="tf-search tf-hv" data-a="noop"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M10.2 10.2L14 14" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span class="tf-t">Search</span></span><span class="tf-app tf-hv tf-run" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M2.5 6.5c0-1 .8-1.8 1.8-1.8h5l2 2h8.4c1 0 1.8.8 1.8 1.8v9.2c0 1-.8 1.8-1.8 1.8H4.3c-1 0-1.8-.8-1.8-1.8z" fill="#e8b84a"/><path d="M2.5 9.5h19v8.2c0 1-.8 1.8-1.8 1.8H4.3c-1 0-1.8-.8-1.8-1.8z" fill="#f6d06a"/></svg></span><span class="tf-app tf-hv tf-run" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><defs><linearGradient id="tf-orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0c4"/><stop offset="1" stop-color="#2c8fa8"/></linearGradient></defs><circle cx="12" cy="12" r="9.5" fill="url(#tf-orb)"/><path d="M2.6 12h18.8M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="#e9fff8" stroke-width="1" opacity=".75"/></svg></span><span class="tf-app tf-hv" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="2.5" y="4" width="19" height="16" rx="2.4" fill="#2b2f36" stroke="#5b6270" stroke-width="1"/><path d="M6.5 9.5l3 2.5-3 2.5M11.5 15h5" fill="none" stroke="#d8dde6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tf-app tf-hv" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="2.5" y="5" width="19" height="14" rx="2.4" fill="#5a8fe0"/><path d="M3.5 6.8L12 13l8.5-6.2" fill="none" stroke="#e8f0ff" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="tf-app tf-hv" data-a="noop"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#e0607a"/><path d="M10 16.5V7.5l6-1.5v9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8.6" cy="16.6" r="1.9" fill="#fff"/><circle cx="14.6" cy="15.1" r="1.9" fill="#fff"/></svg></span></div><span class="tf-chev tf-hv" data-a="noop"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tf-sys tf-hv" data-a="noop"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M1.6 6.2a9.2 9.2 0 0 1 12.8 0M3.6 8.4a6.3 6.3 0 0 1 8.8 0M5.7 10.6a3.3 3.3 0 0 1 4.6 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="12.9" r="1" fill="#fff"/></svg><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 6h2.4L8 3v10L4.4 10H2z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 6a2.8 2.8 0 0 1 0 4M12.2 4.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><svg viewBox="0 0 20 16" width="20" height="16"><rect x="1.4" y="4.2" width="15" height="7.6" rx="1.8" fill="none" stroke="#fff" stroke-width="1"/><rect x="2.9" y="5.7" width="10" height="4.6" rx=".8" fill="#fff"/><path d="M18 6.6v2.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="tf-clk tf-hv" data-a="cal"><span class="tf-clk-t"><span class="tf-t tf-clk-h">16:24</span><span class="tf-t tf-clk-d">26 Feb 2026</span></span><svg class="tf-bell" viewBox="0 0 16 16" width="16" height="16"><path d="M8 2.2c-2.3 0-3.9 1.8-3.9 4v2.6L3 10.6v.8h10v-.8l-1.1-1.8V6.9" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.6 13.1a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M10.2 1.6h3l-3 3h3" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg></span></div><svg class="tf-cur" viewBox="0 0 13 20" width="13" height="20" aria-hidden="true"><path d="M1 1v15.6l3.7-3.5 2.4 5.6 2.5-1.1-2.4-5.5h5.1z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  function $(s) { return root.querySelector(s); }
+  var stage = $('.tf-stage'), cur = $('.tf-cur');
+
+  // Exact cubic-bezier evaluation (Newton steps, then bisection on x), as in the sibling Fluent card.
+  function bez(x1, y1, x2, y2) {
+    var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    function sx(t) { return ((ax * t + bx) * t + cx) * t; }
+    function sy(t) { return ((ay * t + by) * t + cy) * t; }
+    function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x, i, d;
+      for (i = 0; i < 8; i++) { var e = sx(t) - x; if (Math.abs(e) < 1e-7) return sy(t); d = dx(t); if (Math.abs(d) < 1e-6) break; t -= e / d; }
+      var lo = 0, hi = 1; t = x;
+      for (i = 0; i < 40; i++) { var v = sx(t); if (Math.abs(v - x) < 1e-7) break; if (x > v) lo = t; else hi = t; t = (lo + hi) / 2; }
+      return sy(t);
+    };
+  }
+  // [doc: Microsoft Learn, Timing and easing] entering = cubic-bezier(0,0,0,1), exiting = cubic-bezier(1,0,1,1);
+  // 250 / 167 / 83 ms tokens. Which token the shell uses is [estimated].
+  var ENTER = bez(0, 0, 0, 1), EXIT = bez(1, 0, 1, 1), LIN = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var D_OPEN = 250, D_CLOSE = 167, D_RM = 83;
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ---- calendar content from an invented date: Thursday 26 February 2026, 16:24:31 ----
+  var T0 = 16 * 3600 + 24 * 60 + 31, el0 = performance.now(), frozenSec = null;
+  function secs() { return frozenSec !== null ? frozenSec : T0 + Math.floor((performance.now() - el0) / 1000); }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  var grid = $('.tf-c-grid'), wd = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], html = '';
+  for (var i = 0; i < 7; i++) html += '<span class="tf-c-wd" style="left:' + (i * 47.2).toFixed(1) + 'px;top:0">' + wd[i] + '</span>';
+  // first row = the week of today (Sun 22 Feb), header shows the month most rows belong to, as in the footage [measured]
+  var d0 = new Date(2026, 1, 22);
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) {
+    var dt = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + r * 7 + c), cls = 'tf-c-d';
+    if (dt.getMonth() !== 2) cls += ' tf-out';
+    if (dt.getMonth() === 1 && dt.getDate() === 26) cls = 'tf-c-d tf-today';
+    html += '<span class="' + cls + '" data-a="day" style="left:' + (c * 47.2).toFixed(1) + 'px;top:' + (44 + r * 42.4).toFixed(1) + 'px">' + dt.getDate() + '</span>';
+  }
+  grid.innerHTML = html;
+  var tBig = $('.tf-c-time'), tBar = $('.tf-clk-h'), w1 = root.querySelectorAll('.tf-c-wt');
+  function drawClock() {
+    var s = secs() % 86400, h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    tBig.textContent = p2(h) + ':' + p2(m) + ':' + p2(s % 60);
+    tBar.textContent = p2(h) + ':' + p2(m);
+    w1[0].textContent = p2((h + 23) % 24) + ':' + p2(m) + (h >= 1 ? ' Today' : ' Yesterday');
+    var th = (h + 8) % 24; w1[1].textContent = p2(th) + ':' + p2(m) + (h + 8 >= 24 ? ' Tomorrow' : ' Today');
+  }
+  var clkT = 0;
+  function tickClock() {   // 1 s tick, no animation [estimated]; a timer, never the rAF loop
+    clearTimeout(clkT); drawClock(); if (!vis || frozen) return;
+    var ms = 1000 - ((performance.now() - el0) % 1000); clkT = setTimeout(tickClock, ms + 4);
+  }
+
+  // ---- flyouts ----
+  // A: clock flyout enters horizontally from beyond the right screen edge, already opaque [measured: o2.png cell 4,
+  // a sliver of the grid sits at its final y at the right edge]. Quick settings is left out: no footage of it.
+  var F = {
+    cal: { w: $('.tf-calw'), cards: root.querySelectorAll('.tf-calw .tf-card'), btn: $('.tf-clk'), axis: 'x', dist: 360, fade: false }
+  };
+  for (var k in F) { F[k].p = 1; F[k].o = 0; F[k].open = false; F[k].an = null; }
+  function paintF(f) {
+    var off = (f.p * f.dist).toFixed(2);
+    f.w.style.transform = f.axis === 'x' ? 'translate3d(' + off + 'px,0,0)' : 'translate3d(0,' + off + 'px,0)';
+    var o = f.o.toFixed(3); for (var i = 0; i < f.cards.length; i++) f.cards[i].style.opacity = o;
+    f.w.style.visibility = f.o <= 0 ? 'hidden' : 'visible';
+  }
+  function setOpen(name, open, now) {
+    var f = F[name]; if (f.open === open) return;
+    if (open) { for (var k in F) if (k !== name && F[k].open) setOpen(k, false, now); }   // swap, no stacking [doc: light dismiss]
+    f.open = open; f.btn.classList.toggle('tf-open', open); f.w.classList.toggle('tf-live', open);
+    var rm = RM, toP = open ? 0 : 1, toO = open ? 1 : 0;
+    if (rm) f.an = { t0: now || performance.now(), d: D_RM, e: LIN, p0: 0, p1: 0, o0: f.p >= 1 ? 0 : f.o, o1: toO };   // fade only
+    else f.an = { t0: now || performance.now(), d: open ? D_OPEN : D_CLOSE, e: open ? ENTER : EXIT, p0: f.p, p1: toP, o0: f.o, o1: f.fade ? toO : 1, keepO: !f.fade };
+    if (rm) f.p = 0;
+    if (!f.fade && !rm) { f.o = 1; f.an.o0 = 1; }
+    kick();
+  }
+  function stepF(f, now) {
+    var a = f.an; if (!a) return false;
+    var k = Math.max(0, Math.min(1, (now - a.t0) / a.d)), e = a.e(k);
+    f.p = a.p0 + (a.p1 - a.p0) * e; f.o = a.o0 + (a.o1 - a.o0) * (a.keepO ? 1 : e);
+    if (k >= 1) { f.p = a.p1; f.o = f.open ? 1 : (a.keepO ? 0 : a.o1); f.an = null; }
+    paintF(f); return !!f.an;
+  }
+  function closeAll(now) { for (var k in F) if (F[k].open) setOpen(k, false, now); }
+  function anyOpen() { return F.cal.open; }
+
+  // ---- fake pointer used by the idle demo only ----
+  var cp = { x: 300, y: 300, an: null };
+  function paintCur() { cur.style.transform = 'translate3d(' + cp.x.toFixed(2) + 'px,' + cp.y.toFixed(2) + 'px,0)'; }
+  var EASE_C = bez(.42, 0, .58, 1);   // pointer glide, ease-in-out [estimated]
+  function moveCur(x, y, d) { if (RM) { cp.an = null; cp.x = x; cp.y = y; paintCur(); return; } cp.an = { t0: performance.now(), d: d, x0: cp.x, y0: cp.y, x1: x, y1: y }; kick(); }
+  function stepCur(now) {
+    var a = cp.an; if (!a) return false;
+    var k = Math.min(1, (now - a.t0) / a.d), e = EASE_C(k);
+    cp.x = a.x0 + (a.x1 - a.x0) * e; cp.y = a.y0 + (a.y1 - a.y0) * e; paintCur();
+    if (k >= 1) cp.an = null; return !!cp.an;
+  }
+
+  // ---- the one rAF loop: runs only while something moves, sleeps otherwise ----
+  var raf = 0, vis = true, frozen = false;
+  function kick() { if (!raf && vis && !frozen) raf = requestAnimationFrame(loop); }
+  function loop(now) {
+    raf = 0; if (!vis || frozen) return;
+    var a = stepF(F.cal, now), c = stepCur(now);
+    if ((a || c) && !raf) raf = requestAnimationFrame(loop);
+  }
+  function settle() {   // jump all running motion to its end (used when hidden or frozen)
+    for (var k in F) { var f = F[k]; if (f.an) { f.an.t0 = -1e9; stepF(f, 0); } }
+    if (cp.an) { cp.an.t0 = -1e9; stepCur(0); }
+  }
+
+  // ---- actions (shared by the user and the idle demo) ----
+  function act(a, el, now) {
+    if (a === 'cal') { setOpen('cal', !F.cal.open, now); return; }
+    if (a === 'plus' || a === 'minus') {
+      var b = $('.tf-c-mins b'), v = +b.textContent, up = a === 'plus';
+      v = up ? (v < 30 ? v + 5 : v + 15) : (v <= 30 ? v - 5 : v - 15); v = Math.max(5, Math.min(240, v)); b.textContent = v; return;
+    }
+  }
+  // ---- user input. Click only, so a touch never captures page scroll and needs no arming. ----
+  var pressIn = false;
+  root.addEventListener('pointerdown', function (e) {
+    user(); pressIn = !!(e.target.closest && e.target.closest('.tf-fly'));
+  });
+  root.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') user(); });
+  root.addEventListener('click', function (e) {
+    user();
+    var t = e.target.closest ? e.target.closest('[data-a]') : null, a = t ? t.getAttribute('data-a') : '';
+    if (a === 'cal') { act(a, t); return; }
+    if (pressIn || (e.target.closest && e.target.closest('.tf-fly'))) { pressIn = false; if (a) act(a, t); return; }   // inside a flyout: never closes
+    if (pressIn) { pressIn = false; return; }
+    closeAll();   // anywhere else in the tile: light dismiss
+  });
+  root.addEventListener('keydown', function (e) {
+    user();
+    if (e.key === 'Escape' || e.key === 'Esc') { if (anyOpen()) { e.preventDefault(); closeAll(); } }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('cal'); }
+  });
+  ctx.on(document, 'pointerdown', function (e) { if (userMode && !root.contains(e.target)) { closeAll(); inside = false; disarm(); } }, true);   // outside the tile: light dismiss
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { inside = false; idleSoon(); } });
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { inside = true; user(); } });
+
+  // ---- idle auto-demo. Stops on any user input, comes back after 4 s idle or an outside touch. ----
+  var inside = false, userMode = false, idleT = 0, demoT = 0, step = 0;
+  var hovEl = null;
+  function hov(el) { if (hovEl) hovEl.classList.remove('tf-h'); hovEl = el; if (el) el.classList.add('tf-h'); }
+  function pt(el) {   // centre of an element in stage coordinates
+    var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / stage.offsetWidth;
+    return [(r.left + r.width / 2 - s.left) / k, (r.top + r.height / 2 - s.top) / k];
+  }
+  var SCRIPT = [   // [wait before, what]; timings [estimated: a calm demo pace]
+    [80, function () { cur.classList.add('tf-show'); var p = pt($('.tf-bell')); moveCur(p[0] - 13, p[1] - 9, 480); }],   // tip in the gap between the clock text and the bell, so the digits stay readable
+    [520, function () { hov(F.cal.btn); }],
+    [90, function () { act('cal'); }],
+    [2600, function () { hov(null); moveCur(330, 300, 520); }],
+    [560, function () { closeAll(); }],
+    [1200, function () { }]
+  ];
+  function runDemo() {
+    clearTimeout(demoT); if (userMode || !vis || frozen) return;
+    var s = SCRIPT[step]; demoT = setTimeout(function () {
+      if (userMode || !vis || frozen) return;
+      s[1](); step = (step + 1) % SCRIPT.length; runDemo();
+    }, s[0]);
+  }
+  function stopDemo() { clearTimeout(demoT); hov(null); cur.classList.remove('tf-show'); cp.an = null; }
+  function resetDemo() { step = 0; closeAll(); cp.x = 330; cp.y = 300; paintCur(); }
+  function user() {
+    if (!userMode) { userMode = true; stopDemo(); step = 0; }
+    clearTimeout(idleT); if (!inside) idleT = setTimeout(disarm, 4000);
+  }
+  function idleSoon() { clearTimeout(idleT); idleT = setTimeout(disarm, 4000); }
+  function disarm() { clearTimeout(idleT); if (!userMode) return; if (inside) return; userMode = false; resetDemo(); clearTimeout(demoT); demoT = setTimeout(runDemo, 400); }
+
+  // ---- scale the stage to the tile (uniform; right-bottom anchored corner crop) ----
+  var S = 1;
+  function fit() {
+    var W = root.clientWidth, H = root.clientHeight; if (!W || !H) return;
+    S = Math.min(H / 600, W / 560);
+    stage.style.width = (W / S) + 'px'; stage.style.height = (H / S) + 'px';
+    stage.style.transform = 'scale(' + S + ')';
+  }
+
+  // ---- visibility: no frames, no timers offscreen ----
+  var onScreen = true;
+  function snapClosed() {
+    for (var k in F) { var f = F[k]; f.an = null; f.open = false; f.p = 1; f.o = 0; f.btn.classList.remove('tf-open'); f.w.classList.remove('tf-live'); paintF(f); }
+    cp.an = null; hov(null); cur.classList.remove('tf-show'); step = 0;
+  }
+  function setVis() {
+    var v = onScreen && !document.hidden; if (v === vis) return; vis = v;
+    if (!v) { if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(demoT); clearTimeout(clkT); if (!userMode) snapClosed(); else settle(); }
+    else { tickClock(); if (!userMode) { clearTimeout(demoT); demoT = setTimeout(runDemo, 250); } kick(); }
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; setVis(); }).observe(root);
+  ctx.on(document, 'visibilitychange', setVis);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else ctx.on(window, 'resize', fit);
+  if (window.matchMedia) { var mq = matchMedia('(prefers-reduced-motion: reduce)'), h = function () { RM = mq.matches; }; if (mq.addEventListener) ctx.on(mq, 'change', h); else if (mq.addListener) { mq.addListener(h); ctx.offs.push(function () { mq.removeListener(h); }); } }
+
+  fit(); paintF(F.cal); paintCur(); drawClock(); tickClock(); runDemo();
+  fxUid(root);   // the wallpaper's SVG gradient ids get a per-instance suffix
+
+};
+CODE['windows-taskbar-flyout'] = [
+  '// Fluent tokens: entering cubic-bezier(0, 0, 0, 1), exiting cubic-bezier(1, 0, 1, 1)',
+  'const OPEN = { ms: 250, ease: [0, 0, 0, 1] }, CLOSE = { ms: 167, ease: [1, 0, 1, 1] };',
+  '// the flyout slides in from fully off the right screen edge (360 px), already opaque',
+  'function setOpen(open) {',
+  '  const from = offsetNow();                         // a click mid-flight carries on from here, no jump',
+  '  slide(from, open ? 0 : 360, open ? OPEN : CLOSE);',
+  '}',
+  '// light dismiss: a second click on the clock, a click outside the flyout or Esc closes it',
+  'document.addEventListener(\'pointerdown\', (e) => { if (!flyout.contains(e.target) && !clock.contains(e.target)) setOpen(false); }, true);',
+  '// reduced motion: an 83 ms linear fade, no slide'
+].join('\n');
+/* ---------- Windows Start menu (gadgets round) ---------- */
+demos['windows-start-menu'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="windows-start-menu" role="img" tabindex="0" aria-label="A Windows 11 desktop. The Start menu rises from behind the taskbar, shows pinned apps and app categories, and drops back behind the taskbar when dismissed."></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  // ---- geometry, in screen px of a 1080p desktop cropped to 16:10 [measured: frames of a Windows 11 25H2 recording] ----
+  var W = 1728, H = 1080, TBY = 1032, ML = 309, MT = 153;
+  var D = 980;            // open start offset: the menu starts fully hidden below the taskbar top [measured: fit to 10 frames]
+  var T_OPEN = 165;       // cubic-bezier(0,0,0,1) over 165 ms fits the measured frames to about 1.6 px rms [measured]
+  var T_CLOSE = 167;      // Fluent exit: cubic-bezier(1,0,1,1), 167 ms, fade in the second half [doc + estimated]
+  var LOOP = 3300;
+  var NS = 'http://www.w3.org/2000/svg';
+  var gid = 0, IID = fxUid.n = (fxUid.n || 0) + 1;   // icon gradient ids are unique per instance (results add more later)
+  function lg(a, b) { var id = 'wsmg' + IID + '-' + (++gid); return { id: 'url(#' + id + ')', d: '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs>' }; }
+  // ---- original app icons, 32 px grid ----
+  var IC = {
+    mail: function () { var g = lg('#5cb8ff', '#0b63d6'); return g.d + '<rect x="3" y="7" width="26" height="19" rx="3.5" fill="' + g.id + '"/><path d="M4.8 9.6 16 18l11.2-8.4" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2" stroke-linejoin="round"/>'; },
+    browser: function () { var g = lg('#3ee0c5', '#1268d8'); return g.d + '<circle cx="16" cy="16" r="12.5" fill="' + g.id + '"/><path d="M7.5 19.5c2-6.5 9.5-9.5 16.5-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="17" cy="19.5" r="3.8" fill="#fff" opacity=".85"/>'; },
+    settings: function () { var g = lg('#d3d8df', '#7d848f'), t = ''; for (var i = 0; i < 8; i++) t += '<rect x="13.8" y="2.2" width="4.4" height="6.5" rx="1.2" transform="rotate(' + (i * 45) + ' 16 16)"/>'; return g.d + '<g fill="' + g.id + '">' + t + '<circle cx="16" cy="16" r="10"/></g><circle cx="16" cy="16" r="4.3" fill="#2a2d33"/>'; },
+    photos: function () { var g = lg('#8ee0ff', '#1a7fe0'); return g.d + '<rect x="3" y="5" width="26" height="22" rx="5" fill="' + g.id + '"/><path d="M3 21.5l7.5-7.5 6 6 4-4 8.3 8.3A4.5 4.5 0 0 1 24.5 27h-17A4.5 4.5 0 0 1 3 22.5z" fill="#fff" opacity=".9"/><circle cx="22" cy="11" r="2.8" fill="#fff6b0"/>'; },
+    cards: function () { return '<rect x="4" y="7" width="15" height="21" rx="2.5" fill="#dfe5ec" transform="rotate(-11 11.5 17.5)"/><rect x="12" y="4" width="15" height="22" rx="2.5" fill="#fff" stroke="#c9d1db" stroke-width=".8"/><path d="M19.5 9c-2.6 3-5 4.6-5 7a2.5 2.5 0 0 0 4.3 1.6L18 21h3l-.8-3.4A2.5 2.5 0 0 0 24.5 16c0-2.4-2.4-4-5-7z" fill="#1d2230"/>'; },
+    paint: function () { var g = lg('#f7f2e8', '#d8cbb2'); return g.d + '<path d="M16 3.5C8.5 3.5 3.5 9 3.5 15.5S8.8 28.5 15 28.5c2.3 0 3-1.3 2.4-2.8-.6-1.6.3-3.2 2.1-3.2h3c3.6 0 6-2.5 6-6.3C28.5 9 23 3.5 16 3.5z" fill="' + g.id + '"/><circle cx="9.5" cy="14" r="2.4" fill="#e8453c"/><circle cx="13.5" cy="8.8" r="2.4" fill="#f6b400"/><circle cx="19.8" cy="8.8" r="2.4" fill="#34a853"/><circle cx="24" cy="14" r="2.4" fill="#2f7cf6"/>'; },
+    chat: function () { var g = lg('#a597ff', '#5b45e0'); return g.d + '<path d="M5 8.5A4.5 4.5 0 0 1 9.5 4h13A4.5 4.5 0 0 1 27 8.5v9a4.5 4.5 0 0 1-4.5 4.5H14l-6 5v-5.2A4.5 4.5 0 0 1 5 17.5z" fill="' + g.id + '"/><circle cx="11" cy="13" r="1.8" fill="#fff"/><circle cx="16" cy="13" r="1.8" fill="#fff"/><circle cx="21" cy="13" r="1.8" fill="#fff"/>'; },
+    calc: function () { var s = '<rect x="5" y="3" width="22" height="26" rx="4" fill="#3a3f48"/><rect x="8" y="6" width="16" height="6" rx="1.5" fill="#9fb4c8"/>'; for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) s += '<rect x="' + (8 + c * 5.8) + '" y="' + (14.5 + r * 4.6) + '" width="4.4" height="3.3" rx=".8" fill="' + (r === 2 && c === 2 ? '#4cc2ff' : '#626a78') + '"/>'; return s; },
+    files: function () { var g = lg('#ffd96a', '#f0a41b'); return g.d + '<path d="M3 9a3 3 0 0 1 3-3h6.5l3 3H26a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="' + g.id + '"/><path d="M3 13h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#ffe08a" opacity=".9"/>'; },
+    notes: function () { var g = lg('#5aa2ff', '#2a6fe0'); return g.d + '<rect x="6" y="3" width="20" height="26" rx="3" fill="#f4f7fb"/><path d="M9 3h14a3 3 0 0 1 3 3v3H6V6a3 3 0 0 1 3-3z" fill="' + g.id + '"/><path d="M10 14h12M10 18h12M10 22h8" stroke="#9aa6b8" stroke-width="1.6" stroke-linecap="round"/>'; },
+    snip: function () { return '<circle cx="10" cy="22" r="4" fill="none" stroke="#f0477f" stroke-width="2.6"/><circle cx="22" cy="22" r="4" fill="none" stroke="#f0477f" stroke-width="2.6"/><path d="M12.4 18.8 21 5M19.6 18.8 11 5" stroke="#ff7aa8" stroke-width="2.6" stroke-linecap="round"/>'; },
+    studio: function () { var g = lg('#ff9a5a', '#e8457a'); return g.d + '<rect x="3" y="3" width="26" height="26" rx="6" fill="' + g.id + '"/><path d="M16 8.5l7.5 7.5-7.5 7.5L8.5 16z" fill="#fff" opacity=".92"/>'; },
+    docs: function () { var g = lg('#4aa3ff', '#1f5fcf'); return g.d + '<rect x="5" y="3" width="22" height="26" rx="3.5" fill="' + g.id + '"/><path d="M10 11h12M10 15.5h12M10 20h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'; },
+    sheets: function () { var g = lg('#3fcf7f', '#16864a'); return g.d + '<rect x="5" y="3" width="22" height="26" rx="3.5" fill="' + g.id + '"/><path d="M9.5 10h13v12h-13zM9.5 14h13M9.5 18h13M14.5 10v12" fill="none" stroke="#fff" stroke-width="1.6"/>'; },
+    phone: function () { var g = lg('#5c9dff', '#2b5fd9'); return g.d + '<rect x="9" y="3" width="14" height="26" rx="3.5" fill="' + g.id + '"/><rect x="11" y="6" width="10" height="18" rx="1.5" fill="#cfe6ff"/><rect x="14" y="25.8" width="4" height="1.4" rx=".7" fill="#cfe6ff"/>'; },
+    camera: function () { var g = lg('#78c8ff', '#2a62d6'); return g.d + '<path d="M11 8.5l2-3h6l2 3" fill="#3a4252"/><rect x="3" y="8" width="26" height="19" rx="4.5" fill="#2e3440"/><circle cx="16" cy="17.5" r="6" fill="' + g.id + '"/><circle cx="16" cy="17.5" r="2.6" fill="#0d1b2e"/>'; },
+    video: function () { var g = lg('#ffb347', '#ef6c1a'); return g.d + '<rect x="3" y="5" width="26" height="22" rx="6" fill="' + g.id + '"/><path d="M13 11v10l8.5-5z" fill="#fff"/>'; },
+    music: function () { var g = lg('#ff6fa5', '#c2266d'); return g.d + '<rect x="3" y="3" width="26" height="26" rx="6" fill="' + g.id + '"/><path d="M13 21.5V9l10-2.5V19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="11" cy="21.5" r="2.6" fill="#fff"/><circle cx="21" cy="19" r="2.6" fill="#fff"/>'; },
+    games: function () { var g = lg('#5fd36b', '#1f9a3a'); return g.d + '<path d="M9 9h14a6 6 0 0 1 6 6v3a5 5 0 0 1-9 3l-1-1.5h-6L12 21a5 5 0 0 1-9-3v-3a6 6 0 0 1 6-6z" fill="' + g.id + '"/><path d="M9 13v5M6.5 15.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="14" r="1.5" fill="#fff"/><circle cx="25" cy="17" r="1.5" fill="#fff"/>'; },
+    store: function () { var g = lg('#5c8dff', '#3254d8'); return g.d + '<path d="M11 11V9a5 5 0 0 1 10 0v2" stroke="#8fb0ff" stroke-width="2.2" fill="none"/><path d="M5.5 11h21l-1.5 14.8a3 3 0 0 1-3 2.7H10a3 3 0 0 1-3-2.7z" fill="' + g.id + '"/><circle cx="16" cy="19.5" r="3.2" fill="#fff" opacity=".9"/>'; },
+    weather: function () { var g = lg('#ffffff', '#cfd9e8'); return g.d + '<circle cx="12" cy="12" r="6" fill="#ffc531"/><path d="M10 27h13a5.5 5.5 0 0 0 .5-11 7 7 0 0 0-13.3 1.6A4.8 4.8 0 0 0 10 27z" fill="' + g.id + '"/>'; },
+    news: function () { var g = lg('#ff7a59', '#d6402a'); return g.d + '<rect x="3" y="5" width="26" height="22" rx="4" fill="' + g.id + '"/><rect x="7" y="9" width="8" height="7" rx="1" fill="#fff" opacity=".9"/><path d="M18 10h7M18 14h7M7 20h18M7 23.5h12" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>'; },
+    maps: function () { var g = lg('#7be495', '#2fae64'); return g.d + '<rect x="3" y="3" width="26" height="26" rx="6" fill="' + g.id + '"/><path d="M16 7a6 6 0 0 0-6 6c0 4.5 6 11 6 11s6-6.5 6-11a6 6 0 0 0-6-6z" fill="#ff5a4f"/><circle cx="16" cy="13" r="2.3" fill="#fff"/>'; },
+    books: function () { var g = lg('#b28cff', '#6a3fd8'); return g.d + '<path d="M4 7c4-1.5 8-1 12 1.5V27c-4-2.5-8-3-12-1.5z" fill="' + g.id + '"/><path d="M28 7c-4-1.5-8-1-12 1.5V27c4-2.5 8-3 12-1.5z" fill="' + g.id + '" opacity=".75"/>'; },
+    clock: function () { var g = lg('#6aa8ff', '#2c5fd0'); return g.d + '<circle cx="16" cy="16" r="12.5" fill="' + g.id + '"/><circle cx="16" cy="16" r="10" fill="#f6f8fb"/><path d="M16 9.5V16l4.5 3" stroke="#2b3a55" stroke-width="2" fill="none" stroke-linecap="round"/>'; },
+    recorder: function () { var g = lg('#ff6b6b', '#d93030'); return g.d + '<rect x="3" y="3" width="26" height="26" rx="6" fill="#2f3542"/><rect x="12" y="7" width="8" height="13" rx="4" fill="' + g.id + '"/><path d="M9.5 15.5a6.5 6.5 0 0 0 13 0M16 22v3.5" stroke="#cfd6e0" stroke-width="1.8" fill="none" stroke-linecap="round"/>'; },
+    terminal: function () { return '<rect x="3" y="5" width="26" height="22" rx="4" fill="#1d2129"/><path d="M7 5h18a4 4 0 0 1 4 4H3a4 4 0 0 1 4-4z" fill="#3a4150"/><path d="M8 14l4 3-4 3M14 21h8" stroke="#e6edf3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; },
+    magnifier: function () { return '<circle cx="14" cy="14" r="8" fill="#e8f3ff" stroke="#3b82f0" stroke-width="3"/><path d="M20 20l7 7" stroke="#2860d4" stroke-width="3.6" stroke-linecap="round"/>'; },
+    keyboard: function () { var g = lg('#8fa3bf', '#55657e'), s = g.d + '<rect x="3" y="9" width="26" height="15" rx="3" fill="' + g.id + '"/>'; for (var r = 0; r < 2; r++) for (var c = 0; c < 6; c++) s += '<rect x="' + (6 + c * 3.6) + '" y="' + (12 + r * 3.6) + '" width="2.6" height="2.4" rx=".5" fill="#fff" opacity=".85"/>'; return s + '<rect x="10" y="19.4" width="12" height="2.2" rx=".6" fill="#fff" opacity=".85"/>'; },
+    voice: function () { var g = lg('#46c6ff', '#1b7fe0'); return g.d + '<circle cx="16" cy="16" r="12.5" fill="' + g.id + '"/><rect x="13" y="8" width="6" height="11" rx="3" fill="#fff"/><path d="M10.5 15.5a5.5 5.5 0 0 0 11 0M16 21v3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'; },
+    box: function () { var g = lg('#f4c37a', '#c98632'); return g.d + '<path d="M16 3l12 6v14l-12 6-12-6V9z" fill="' + g.id + '"/><path d="M4 9l12 6 12-6M16 15v14" stroke="#7a4b12" stroke-opacity=".45" stroke-width="1.4" fill="none"/>'; },
+    pagebuilder: function () { var g = lg('#ffa94d', '#e8590c'); return g.d + '<rect x="5" y="3" width="22" height="26" rx="3.5" fill="' + g.id + '"/><rect x="9" y="8" width="14" height="7" rx="1.5" fill="#fff" opacity=".9"/><path d="M9 19h14M9 23h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'; },
+    key: function () { var g = lg('#4dd4ac', '#12936e'); return g.d + '<rect x="3" y="3" width="26" height="26" rx="6" fill="' + g.id + '"/><circle cx="12" cy="16" r="4.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16.5 16H25M22 16v3.5M25 16v2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'; },
+    parcel: function () { var g = lg('#9bbcff', '#4a6fd8'); return g.d + '<path d="M16 3l12 6v14l-12 6-12-6V9z" fill="' + g.id + '"/><path d="M4 9l12 6 12-6M16 15v14M10 6l12 6" stroke="#1d3a8a" stroke-opacity=".45" stroke-width="1.4" fill="none"/>'; }
+  };
+  function ic(n, s, x, y) { return '<svg viewBox="0 0 32 32" width="' + s + '" height="' + s + '"' + (x !== undefined ? ' style="position:absolute;left:' + x + 'px;top:' + y + 'px"' : '') + ' aria-hidden="true">' + IC[n]() + '</svg>'; }
+  // ---- monochrome system glyphs (drawn, no icon font), 16 px grid ----
+  var GL = {
+    search: '<circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    scan: '<path d="M2.5 5.5v-2a1 1 0 0 1 1-1h2M10.5 2.5h2a1 1 0 0 1 1 1v2M13.5 10.5v2a1 1 0 0 1-1 1h-2M5.5 13.5h-2a1 1 0 0 1-1-1v-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+    chev: '<path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
+    chevd: '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
+    chevr: '<path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>',
+    wifi: '<path d="M1.5 6.2a9.5 9.5 0 0 1 13 0M3.7 8.6a6.3 6.3 0 0 1 8.6 0M5.9 11a3.1 3.1 0 0 1 4.2 0" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><circle cx="8" cy="13" r="1" fill="currentColor"/>',
+    vol: '<path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6.2 6.2 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+    bat: '<rect x="1.5" y="4.5" width="11.5" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="3" y="6" width="6.5" height="4" rx=".6" fill="currentColor"/><rect x="13.6" y="6.6" width="1.3" height="2.8" rx=".5" fill="currentColor"/>',
+    bell: '<path d="M4 11.5V7.5a4 4 0 0 1 8 0v4l1 1.5H3z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M6.5 14.2a1.6 1.6 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>',
+    power: '<path d="M8 1.8v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M4.6 4.2a5.2 5.2 0 1 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+    msg: '<path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v6a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5v-2.5H4A1.5 1.5 0 0 1 2.5 10z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>',
+    call: '<path d="M4.4 2.4l2 .4.9 2.6-1.4 1.2a8 8 0 0 0 3.5 3.5l1.2-1.4 2.6.9.4 2a1.3 1.3 0 0 1-1.3 1.5A11 11 0 0 1 2.9 3.7a1.3 1.3 0 0 1 1.5-1.3z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>',
+    pic: '<rect x="2.5" y="3" width="11" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M3 11l3.2-3.2 2.4 2.4 1.6-1.6L13 11.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="10.5" cy="6" r="1" fill="currentColor"/>',
+    send: '<path d="M2 8l12-5.5L10.5 14 8 9.2z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>',
+    more: '<circle cx="3.5" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="12.5" cy="8" r="1" fill="currentColor"/>',
+    sig: '<path d="M2.5 13V11M6 13V8.5M9.5 13V6M13 13V3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    open: '<path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>',
+    shield: '<path d="M8 1.8l5 2v4c0 3.2-2.2 5.4-5 6.4-2.8-1-5-3.2-5-6.4v-4z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>',
+    folder: '<path d="M2 4.5a1 1 0 0 1 1-1h3.3l1.5 1.5H13a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>',
+    pin: '<path d="M9.8 1.8l4.4 4.4-1.6.6-2.6 2.6.3 2.8-1.3 1.3-2.4-2.4L3 14.6M5.2 7.6 3.8 6.3l1.3-1.3 2.8.3 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>',
+    trash: '<path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.3 4.5l.7 9h6l.7-9" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>',
+    user: '<circle cx="8" cy="6" r="2.6" fill="currentColor"/><path d="M3.2 13.2a4.8 4.8 0 0 1 9.6 0z" fill="currentColor"/>',
+    globe: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M2 8h12M8 2c2 2.2 2 9.8 0 12M8 2c-2 2.2-2 9.8 0 12" fill="none" stroke="currentColor" stroke-width="1.15"/>'
+  };
+  function gl(n, s, x, y, col) { return '<svg viewBox="0 0 16 16" width="' + s + '" height="' + s + '" style="position:absolute;left:' + x + 'px;top:' + y + 'px;color:' + (col || '#fff') + '" aria-hidden="true">' + GL[n] + '</svg>'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---- invented, neutral content ----
+  var NAME = { mail: 'Mail', browser: 'Browser', settings: 'Settings', photos: 'Photos', cards: 'Card Games Collection', paint: 'Paint', chat: 'Chat', calc: 'Calculator', files: 'File Manager', notes: 'Notes', snip: 'Screen Snip', studio: 'Studio Pro', docs: 'Docs', sheets: 'Sheets', phone: 'Phone Companion', camera: 'Camera', video: 'Media Player', music: 'Music', games: 'Game Hub', store: 'App Store', weather: 'Weather', news: 'News', maps: 'Maps', books: 'Reader', clock: 'Clock', recorder: 'Sound Recorder', terminal: 'Terminal', magnifier: 'Magnifier', keyboard: 'On-Screen Keyboard', voice: 'Voice Access', box: 'Packages', pagebuilder: 'Page Builder', key: 'Password Vault', parcel: 'Parcel Tracker' };
+  var PINNED = ['mail', 'browser', 'settings', 'photos', 'cards', 'paint', 'chat', 'calc', 'files', 'notes', 'snip', 'studio', 'docs', 'sheets', 'phone', 'camera'];
+  var CATS = [['Productivity', ['files', 'browser', 'docs', 'sheets']], ['Creativity', ['studio', 'paint', 'photos', 'camera']], ['Other', ['cards', 'chat', 'clock', 'recorder']], ['Utilities & Tools', ['settings', 'calc', 'terminal', 'snip']], ['Entertainment', ['video', 'music', 'games', 'store']], ['Information & Reading', ['weather', 'news', 'maps', 'books']], ['Accessibility', ['magnifier', 'keyboard', 'voice']]];
+  var TBAPPS = ['files', 'browser', 'mail', 'store', 'chat', 'music', 'terminal', 'photos'], RUNNING = { files: 1, browser: 1, chat: 1, terminal: 1 };
+
+  // ---- build ----
+  var h = '<div class="wsm-stage" aria-hidden="true">';
+  // the sun sits right of the menu so no bright shape lies under the blurred panels (engines blur it differently)
+  // original wallpaper: layered dusk dunes in teal and sand (own drawing, no Microsoft art)
+  h += '<svg class="wsm-wall" viewBox="0 0 1728 1080" preserveAspectRatio="none"><defs>' +
+    '<linearGradient id="wsmw0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a3a"/><stop offset=".55" stop-color="#1f5560"/><stop offset="1" stop-color="#e3a86b"/></linearGradient>' +
+    '<radialGradient id="wsmw1" cx=".86" cy=".6" r=".3"><stop offset="0" stop-color="#ffd59a" stop-opacity=".85"/><stop offset=".45" stop-color="#f1a565" stop-opacity=".28"/><stop offset="1" stop-color="#f1a565" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="wsmw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6b70"/><stop offset="1" stop-color="#173f49"/></linearGradient>' +
+    '<linearGradient id="wsmw3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4b55"/><stop offset="1" stop-color="#0c2731"/></linearGradient>' +
+    '<linearGradient id="wsmw4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f323c"/><stop offset="1" stop-color="#071820"/></linearGradient></defs>' +
+    '<rect width="1728" height="1080" fill="url(#wsmw0)"/><rect width="1728" height="1080" fill="url(#wsmw1)"/>' +
+    '<circle cx="1472" cy="610" r="34" fill="#ffe2b4" opacity=".9"/>' +
+    '<path d="M0 700C220 650 420 690 640 730 880 775 1120 640 1360 610 1500 592 1620 610 1728 640V1080H0Z" fill="url(#wsmw2)"/>' +
+    '<path d="M0 820C260 770 520 800 760 850 1000 900 1240 790 1480 770 1580 762 1660 772 1728 785V1080H0Z" fill="url(#wsmw3)"/>' +
+    '<path d="M0 930C300 900 600 950 900 980 1150 1005 1450 930 1728 920V1080H0Z" fill="url(#wsmw4)"/>' +
+    '<path d="M0 700C220 650 420 690 640 730 880 775 1120 640 1360 610 1500 592 1620 610 1728 640" fill="none" stroke="#f6c58c" stroke-opacity=".35" stroke-width="3"/>' +
+    '<path d="M0 820C260 770 520 800 760 850 1000 900 1240 790 1480 770 1580 762 1660 772 1728 785" fill="none" stroke="#f6c58c" stroke-opacity=".18" stroke-width="3"/>' +
+    '</svg>';
+  // start menu (clipped at the taskbar top line)
+  h += '<div class="wsm-clip"><div class="wsm-menu">';
+  h += '<div class="wsm-pn wsm-main">';
+  h += '<div class="wsm-sb" data-k="sb">' + gl('search', 16, 14, 8, 'rgba(255,255,255,.8)') + gl('scan', 16, 715, 8, 'rgba(255,255,255,.7)') +
+    '<div class="wsm-inw"><input class="wsm-in" type="text" tabindex="-1" autocomplete="off" spellcheck="false" placeholder="Search for apps, settings, and documents" aria-label="Search"></div>' +
+    '<div class="wsm-qo"><span class="qt"></span><i class="wsm-car"></i><span class="ph">Search for apps, settings, and documents</span></div></div>';
+  h += '<div class="wsm-home"><div class="wsm-a wsm-h2" style="left:46px;top:92px">Pinned</div>';
+  PINNED.forEach(function (k, i) { var c = i % 8, r = (i / 8) | 0; h += '<div class="wsm-hv wsm-cell" data-k="app" data-n="' + k + '" style="left:' + (34 + c * 96) + 'px;top:' + (132 + r * 81) + 'px">' + ic(k, 32) + '<span>' + esc(NAME[k]) + '</span></div>'; });
+  h += '<div class="wsm-a wsm-h2" style="left:46px;top:336px">All</div><div class="wsm-hv" data-k="view" style="left:648px;top:332px;width:142px;height:28px"><span class="wsm-a wsm-sec" style="left:10px;top:5px;font-size:12px">View: Category</span>' + gl('chevd', 12, 116, 8, 'rgba(255,255,255,.79)') + '</div>';
+  CATS.forEach(function (ct, i) {
+    var c = i % 4, r = (i / 4) | 0, cx = 141 + c * 183, top = 382 + r * 206, s = '';
+    ct[1].forEach(function (k, j) { s += ic(k, 38, 70 - 34.5 - 19 + (j % 2) * 69, 70 - 34.5 - 19 + ((j / 2) | 0) * 69); });
+    h += '<div class="wsm-hv wsm-cat" data-k="cat" style="left:' + (cx - 70) + 'px;top:' + top + 'px">' + s + '</div><div class="wsm-cap" style="left:' + (cx - 90) + 'px;top:' + (top + 150) + 'px">' + esc(ct[0]) + '</div>';
+  });
+  h += '<div class="wsm-scr"></div></div>';
+  h += '<div class="wsm-res"></div>';
+  h += '<div class="wsm-ft"><div class="wsm-hv" data-k="user" style="left:28px;top:10px;width:150px;height:40px"><div style="position:absolute;left:10px;top:6px;width:28px;height:28px;border-radius:14px;background:#4b4f63;overflow:hidden">' + gl('user', 22, 3, 5, '#c9cde0') + '</div><span class="wsm-a" style="left:48px;top:11px;font-size:13px">Guest</span></div>' +
+    '<div class="wsm-hv" data-k="power" style="left:757px;top:10px;width:40px;height:40px">' + gl('power', 16, 12, 12) + '</div></div>';
+  h += '</div>';
+  // companion panel: a linked phone [measured: 25H2 layout]
+  h += '<div class="wsm-pn wsm-comp">' +
+    '<svg viewBox="0 0 40 56" width="40" height="56" style="position:absolute;left:119px;top:26px" aria-hidden="true"><defs><linearGradient id="wsmph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#2a55c9"/></linearGradient></defs><g transform="rotate(-12 20 28)"><rect x="8" y="4" width="24" height="46" rx="5" fill="#1b2140" stroke="#8fb4ff" stroke-width="1.2"/><rect x="10.5" y="7" width="19" height="40" rx="3" fill="url(#wsmph)"/></g></svg>' +
+    '<div class="wsm-a wsm-h2" style="left:0;width:279px;text-align:center;top:96px;font-size:13px">My Phone</div>' +
+    gl('bat', 12, 110, 124, 'rgba(255,255,255,.6)') + gl('sig', 12, 133, 124, 'rgba(255,255,255,.6)') + gl('wifi', 12, 156, 124, 'rgba(255,255,255,.6)');
+  [['msg', 'Messages', 190], ['call', 'Calls', 238], ['pic', 'Photos', 286]].forEach(function (r) { h += '<div class="wsm-hv" data-k="row" style="left:12px;top:' + r[2] + 'px;width:255px;height:32px">' + gl(r[0], 16, 12, 8, 'rgba(255,255,255,.85)') + '<span class="wsm-a" style="left:40px;top:7px;font-size:13px">' + r[1] + '</span></div>'; });
+  h += '<div class="wsm-a wsm-h2" style="left:24px;top:548px;font-size:13px">Recent</div>';
+  [['Tuesday at 7:23 PM', '#7a9be8', '#2d3f8f'], ['Tuesday at 7:23 PM', '#e0a970', '#8a4a2a'], ['Tuesday at 10:43 AM', '#86d1a6', '#2b7a58']].forEach(function (r, i) {
+    var y = 580 + i * 75;
+    h += '<div class="wsm-hv" data-k="row" style="left:12px;top:' + y + 'px;width:255px;height:60px"><svg viewBox="0 0 36 36" width="36" height="36" style="position:absolute;left:10px;top:12px" aria-hidden="true"><defs><linearGradient id="wsmr' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + r[1] + '"/><stop offset="1" stop-color="' + r[2] + '"/></linearGradient></defs><rect width="36" height="36" rx="4" fill="url(#wsmr' + i + ')"/><path d="M0 28l10-9 7 6 6-5 13 11v1a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#fff" opacity=".35"/></svg>' +
+      '<span class="wsm-a" style="left:58px;top:12px;font-size:12px">Photo</span><span class="wsm-a wsm-sec" style="left:58px;top:30px;font-size:11px">' + r[0] + '</span></div>';
+  });
+  h += '<div class="wsm-ft">' + '<div class="wsm-hv" data-k="row" style="left:189px;top:10px;width:40px;height:40px">' + gl('send', 16, 12, 12) + '</div><div class="wsm-hv" data-k="row" style="left:229px;top:10px;width:40px;height:40px">' + gl('more', 16, 12, 12) + '</div></div>';
+  h += '</div></div></div>';
+  // taskbar
+  h += '<div class="wsm-tb">';
+  h += '<div class="wsm-hv" data-k="wx" style="left:6px;top:4px;width:120px;height:40px">' + ic('weather', 24, 8, 8) + '<span class="wsm-a" style="left:40px;top:4px;font-size:12px;font-weight:600">18\u00b0C</span><span class="wsm-a wsm-sec" style="left:40px;top:20px;font-size:12px">Sunny</span></div>';
+  var bx = 646;
+  h += '<div class="wsm-hv wsm-tbb" data-k="start" style="left:' + bx + 'px"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.2" height="8.2" rx="2.2" fill="#e4e6e8"/><rect x="12.8" y="3" width="8.2" height="8.2" rx="2.2" fill="#cfd3d7"/><rect x="3" y="12.8" width="8.2" height="8.2" rx="2.2" fill="#cfd3d7"/><rect x="12.8" y="12.8" width="8.2" height="8.2" rx="2.2" fill="#b9bec4"/></svg></div>';
+  h += '<div class="wsm-hv wsm-tbb" data-k="tb" style="left:' + (bx + 44) + 'px"><svg class="g" viewBox="0 0 16 16" style="color:#e8e8ef;padding:2px" aria-hidden="true">' + GL.search + '</svg></div>';
+  TBAPPS.forEach(function (k, i) { h += '<div class="wsm-hv wsm-tbb" data-k="tb" style="left:' + (bx + 88 + i * 44) + 'px"><svg class="g" viewBox="0 0 32 32" aria-hidden="true">' + IC[k]() + '</svg>' + (RUNNING[k] ? '<i class="wsm-pill"></i>' : '') + '</div>'; });
+  h += '<div class="wsm-hv" data-k="tb" style="left:1452px;top:4px;width:24px;height:40px">' + gl('chev', 14, 5, 13, '#e8e8ef') + '</div>';
+  h += '<div class="wsm-hv" data-k="tb" style="left:1480px;top:4px;width:88px;height:40px">' + gl('wifi', 16, 8, 12, '#e8e8ef') + gl('vol', 16, 35, 12, '#e8e8ef') + gl('bat', 16, 62, 12, '#e8e8ef') + '</div>';
+  h += '<div class="wsm-hv" data-k="tb" style="left:1572px;top:4px;width:110px;height:40px"><span class="wsm-a" style="right:10px;top:3px;font-size:12px;text-align:right">2:17 PM</span><span class="wsm-a" style="right:10px;top:20px;font-size:12px;text-align:right">12/09/2026</span></div>';
+  h += '<div class="wsm-hv" data-k="tb" style="left:1684px;top:4px;width:32px;height:40px">' + gl('bell', 16, 8, 12, '#e8e8ef') + '</div>';
+  h += '</div>';
+  // simulated pointer (classic arrow, own drawing)
+  h += '<svg class="wsm-cur" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18.5l4.6-4.3 3 6.9 3-1.3-3-6.8H15z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  h += '</div>';
+  root.innerHTML = h;
+  fxUid(root);   // the wallpaper's and the phone panel's SVG gradient ids get a per-instance suffix
+  root.classList.add('wsm-auto');
+
+  var stage = root.querySelector('.wsm-stage'), menu = root.querySelector('.wsm-menu'), pMain = root.querySelector('.wsm-main'), pComp = root.querySelector('.wsm-comp');
+  var home = root.querySelector('.wsm-home'), res = root.querySelector('.wsm-res'), sb = root.querySelector('.wsm-sb'), inp = root.querySelector('.wsm-in');
+  var qt = root.querySelector('.wsm-qo .qt'), ph = root.querySelector('.wsm-qo .ph'), car = root.querySelector('.wsm-car'), cur = root.querySelector('.wsm-cur');
+  var startB = root.querySelector('[data-k="start"]');
+
+  // ---- search results (instant filter on every key, cross-fade only between home and results) ----
+  var ALL = Object.keys(NAME);
+  function find(q) {
+    q = q.toLowerCase().trim(); if (!q) return [];
+    return ALL.filter(function (k) { return NAME[k].toLowerCase().split(/\s+/).some(function (w) { return w.indexOf(q) === 0; }); })
+      .sort(function (a, b) { var pa = NAME[a].toLowerCase().indexOf(q) === 0 ? 0 : 1, pb = NAME[b].toLowerCase().indexOf(q) === 0 ? 0 : 1; return pa - pb || NAME[a].length - NAME[b].length || (NAME[a] < NAME[b] ? -1 : 1); });
+  }
+  var shownQ = null;
+  function renderRes(q) {
+    if (q === shownQ) return; shownQ = q;
+    var m = find(q), s = '', chips = ['All', 'Apps', 'Documents', 'Web', 'Settings', 'Folders', 'Photos'], x = 40;
+    chips.forEach(function (c, i) { s += '<div class="wsm-chip' + (i ? '' : ' sel') + '" style="left:' + x + 'px">' + c + '</div>'; x += c.length * 6.6 + 34; });
+    if (m.length) {
+      var b = m[0];
+      s += '<div class="wsm-a wsm-h2" style="left:46px;top:110px;font-size:13px">Best match</div>';
+      s += '<div class="wsm-hv is-sel" data-k="app" data-n="' + b + '" data-best="1" style="left:30px;top:134px;width:400px;height:72px;background:rgba(255,255,255,.06)">' + ic(b, 40, 16, 16) + '<span class="wsm-a" style="left:72px;top:16px;font-size:14px">' + esc(NAME[b]) + '</span><span class="wsm-a wsm-sec" style="left:72px;top:38px;font-size:12px">App</span></div>';
+      if (m.length > 1) {
+        s += '<div class="wsm-a wsm-h2" style="left:46px;top:226px;font-size:13px">Apps</div>';
+        m.slice(1, 5).forEach(function (k, i) { s += '<div class="wsm-hv wsm-row" data-k="app" data-n="' + k + '" style="left:30px;top:' + (250 + i * 44) + 'px">' + ic(k, 24) + '<span>' + esc(NAME[k]) + '</span>' + gl('chevr', 12, 374, 14, 'rgba(255,255,255,.6)') + '</div>'; });
+      }
+      s += '<div style="position:absolute;left:446px;top:110px;width:349px;height:560px;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)">' +
+        ic(b, 64, 142, 40) +
+        '<div class="wsm-a" style="left:0;width:349px;text-align:center;top:118px;font-size:20px;font-weight:600">' + esc(NAME[b]) + '</div><div class="wsm-a wsm-sec" style="left:0;width:349px;text-align:center;top:148px;font-size:13px">App</div>' +
+        '<div style="position:absolute;left:20px;right:20px;top:186px;height:1px;background:rgba(255,255,255,.08)"></div>';
+      [['open', 'Open'], ['shield', 'Run as administrator'], ['folder', 'Open file location'], ['pin', 'Pin to Start'], ['pin', 'Pin to taskbar'], ['trash', 'Uninstall']].forEach(function (a, i) {
+        s += '<div class="wsm-hv" data-k="act" style="left:12px;top:' + (200 + i * 40) + 'px;width:325px;height:36px">' + gl(a[0], 16, 16, 10, 'rgba(255,255,255,.9)') + '<span class="wsm-a" style="left:46px;top:9px;font-size:13px">' + a[1] + '</span></div>';
+      });
+      s += '</div>';
+    } else {
+      s += '<div class="wsm-a wsm-h2" style="left:46px;top:110px;font-size:13px">Search the web</div><div class="wsm-hv wsm-row" data-k="act" style="left:30px;top:134px">' + gl('globe', 20, 16, 10, 'rgba(255,255,255,.9)') + '<span>' + esc(q) + ' - See web results</span></div>';
+    }
+    res.innerHTML = s;
+  }
+
+  // ---- curves ----
+  function bez(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1; var lo = 0, hi = 1, m = .5;
+      for (var i = 0; i < 30; i++) { m = (lo + hi) / 2; var cx = 3 * x1 * m * (1 - m) * (1 - m) + 3 * x2 * m * m * (1 - m) + m * m * m; if (cx < x) lo = m; else hi = m; }
+      m = (lo + hi) / 2; return 3 * y1 * m * (1 - m) * (1 - m) + 3 * y2 * m * m * (1 - m) + m * m * m;
+    };
+  }
+  var DEC = bez(0, 0, 0, 1), ACC = bez(1, 0, 1, 1), EIO = bez(.42, 0, .58, 1);
+  var rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // menu position for a phase: open (rising) or closed (sinking), el ms since the phase began, from = offset at that moment
+  function menuAt(open, el, from) {
+    if (rm) { var f = Math.min(1, Math.max(0, el / 83)); return open ? { y: 0, op: f, shown: true, anim: f < 1 } : { y: 0, op: 1 - f, shown: f < 1, anim: f < 1 }; }
+    if (open) { var k = Math.min(1, Math.max(0, el / T_OPEN)); return { y: from * (1 - DEC(k)), op: 1, shown: true, anim: k < 1 }; }
+    var c = Math.min(1, Math.max(0, el / T_CLOSE)); return { y: from + (D - from) * ACC(c), op: c < .5 ? 1 : 1 - (c - .5) * 2, shown: c < 1, anim: c < 1 };
+  }
+
+  // ---- idle auto demo, a pure function of time so every frame is reproducible ----
+  var REST = [1462, 600], START = [666, 1056];
+  function cell(r, c) { return [ML + 34 + c * 96 + 44, MT + 132 + r * 81 + 40]; }
+  var OPEN_AT = 783, CLOSE_AT = 2850, CLOSED_AT = CLOSE_AT + T_CLOSE;   // closed about 1.07 s in all (3017 ms to the next open at 783 ms of the following loop) [estimated: script]
+  var MOVES = [[250, 600, START], [1150, 1500, cell(0, 2)], [1700, 2050, cell(0, 5)], [2300, 2650, REST]];
+  var TYPE = [];   // no typing: in 25H2 typing opens Search, a separate surface, and no frames of it were measured
+  var KEYS = [250, 600, 700, 783, 1150, 1500, 1700, 2050, 2300, 2650, 2850, CLOSED_AT, LOOP];
+  function autoState(t) {
+    var p = REST, moving = false;
+    for (var i = 0; i < MOVES.length; i++) {
+      var m = MOVES[i];
+      if (t >= m[1]) p = m[2];
+      else if (t >= m[0]) { if (rm) { p = m[2]; } else { var k = EIO((t - m[0]) / (m[1] - m[0])); p = [p[0] + (m[2][0] - p[0]) * k, p[1] + (m[2][1] - p[1]) * k]; moving = true; } break; }
+      else break;
+    }
+    var open = t >= OPEN_AT && t < CLOSE_AT, M = t < OPEN_AT ? { y: D, op: 0, shown: false, anim: false } : open ? menuAt(true, t - OPEN_AT, D) : menuAt(false, t - CLOSE_AT, 0);
+    var q = '', lastC = OPEN_AT;
+    if (TYPE.length && t < CLOSED_AT) for (var j = 0; j < TYPE.length; j++) if (t >= TYPE[j][0]) { q = TYPE[j][1]; lastC = TYPE[j][0]; }
+    var xf = q && TYPE.length ? Math.min(1, (t - TYPE[0][0]) / 167) : 0;
+    var caretOn = open && Math.floor((t - lastC) / 530) % 2 === 0;
+    var press = t >= 700 && t < 783 ? 'start' : null;
+    var nf = moving || M.anim || (xf > 0 && xf < 1);
+    var next = LOOP;
+    for (var n = 0; n < KEYS.length; n++) if (KEYS[n] > t) { next = KEYS[n]; break; }
+    if (open) next = Math.min(next, lastC + (Math.floor((t - lastC) / 530) + 1) * 530);
+    return { cx: p[0], cy: p[1], cur: true, open: open, M: M, q: q, xf: xf, caret: caretOn, focus: open, press: press, settled: open && !M.anim, frame: nf, wait: next - t };
+  }
+
+  // ---- render ----
+  var curY = D, hovEl = null, presEl = null, lastQ = '';
+  function rectOf(el) { var x = 0, y = 0, e = el; while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; }
+  var hitCache = null;
+  function hits() {
+    if (hitCache) return hitCache;
+    hitCache = [];
+    root.querySelectorAll('.wsm-tb .wsm-hv').forEach(function (el) { hitCache.push({ el: el, r: rectOf(el), m: false }); });
+    root.querySelectorAll('.wsm-home .wsm-hv, .wsm-ft .wsm-hv, .wsm-comp .wsm-hv').forEach(function (el) { hitCache.push({ el: el, r: rectOf(el), m: 'home' }); });
+    return hitCache;
+  }
+  function hitAt(x, y, S) {
+    var L = hits();
+    for (var i = 0; i < L.length; i++) { var o = L[i], r = o.r; if (o.m && !(S.settled && S.xf === 0)) continue; if (x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]) return o.el; }
+    if (S.settled && S.xf === 1) { var rs = res.querySelectorAll('.wsm-hv'); for (var j = 0; j < rs.length; j++) { var rr = rectOf(rs[j]); if (x >= rr[0] && x < rr[0] + rr[2] && y >= rr[1] && y < rr[1] + rr[3]) return rs[j]; } }
+    return null;
+  }
+  function setCls(old, el, c) { if (old === el) return el; if (old) old.classList.remove(c); if (el) el.classList.add(c); return el; }
+  function apply(S) {
+    var M = S.M; curY = M.y;
+    menu.style.visibility = M.shown ? 'visible' : 'hidden';
+    menu.style.transform = 'translate3d(0,' + M.y.toFixed(2) + 'px,0)';
+    pMain.style.opacity = pComp.style.opacity = M.op.toFixed(3);
+    menu.classList.toggle('on', M.shown && S.open);
+    startB.classList.toggle('is-open', S.open);
+    if (S.q) renderRes(S.q);
+    if (S.q !== lastQ) { lastQ = S.q; if (auto) { qt.textContent = S.q; ph.style.display = S.q ? 'none' : ''; } }
+    home.style.opacity = (1 - S.xf).toFixed(3); home.style.visibility = S.xf >= 1 ? 'hidden' : 'visible';
+    res.style.opacity = S.xf.toFixed(3); res.style.visibility = S.xf <= 0 ? 'hidden' : 'visible';
+    sb.classList.toggle('foc', !!S.focus);
+    car.classList.toggle('off', !S.caret);
+    if (S.cur) {
+      cur.style.transform = 'translate3d(' + S.cx.toFixed(1) + 'px,' + S.cy.toFixed(1) + 'px,0) scale(1.15)';
+      hovEl = setCls(hovEl, hitAt(S.cx, S.cy, S), 'is-h');
+      presEl = setCls(presEl, S.press === 'start' ? startB : null, 'is-p');
+    } else { hovEl = setCls(hovEl, null, 'is-h'); presEl = setCls(presEl, null, 'is-p'); }
+  }
+
+  // ---- user state ----
+  var auto = true, aT0 = 0, vis = false, frozen = false, raf = 0, tmr = 0, idleT = 0;
+  var U = { open: false, t0: -1e9, from: D, q: '', sw: -1e9, res: false };
+  function userState(now) {
+    var M = menuAt(U.open, now - U.t0, U.from);
+    if (!U.open && !M.shown && U.q) { U.q = ''; inp.value = ''; U.res = false; U.sw = -1e9; }
+    var xf = U.res ? Math.min(1, (now - U.sw) / 167) : Math.max(0, 1 - (now - U.sw) / 167);
+    if (rm) xf = U.res ? 1 : 0;
+    return { cur: false, open: U.open, M: M, q: U.q, xf: xf, caret: false, focus: U.open && document.activeElement === inp, press: null, settled: U.open && !M.anim, frame: M.anim || (xf > 0 && xf < 1) };
+  }
+  function openMenu(focus) { var now = performance.now(); U.open = true; U.from = curY; U.t0 = now; menu.style.visibility = 'visible'; if (focus) { try { inp.focus({ preventScroll: true }); } catch (e) { } } kick(); }
+  function closeMenu() { var now = performance.now(); U.open = false; U.from = curY; U.t0 = now; if (document.activeElement === inp) inp.blur(); kick(); }
+
+  // ---- one loop: rAF only while something moves, a timer while holding ----
+  function loop(now) {
+    raf = 0; if (frozen || !vis) return;
+    var S;
+    if (auto) { var t = now - aT0; if (t >= LOOP) { aT0 += LOOP * Math.floor(t / LOOP); t = now - aT0; } S = autoState(t); }
+    else S = userState(now);
+    apply(S);
+    clearTimeout(tmr); tmr = 0;
+    if (S.frame) { if (!raf) raf = requestAnimationFrame(loop); }   // a kick inside this frame already asked for the next one
+    else if (auto && !raf) tmr = setTimeout(kick, Math.max(4, S.wait));
+  }
+  function kick() { clearTimeout(tmr); tmr = 0; if (!raf && vis && !frozen) raf = requestAnimationFrame(loop); }
+  function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; clearTimeout(tmr); tmr = 0; }
+
+  function takeOver() {
+    clearTimeout(idleT);
+    if (!auto) return;
+    var now = performance.now(), S = autoState(Math.max(0, now - aT0));
+    auto = false; root.classList.remove('wsm-auto'); root.classList.add('wsm-live');
+    U.open = S.open; U.from = curY; U.t0 = now - (S.M.anim ? 0 : 1e4);
+    if (S.open && S.M.anim) { U.from = curY; U.t0 = now; }
+    U.q = S.open ? S.q : ''; inp.value = U.q; U.res = !!U.q; U.sw = -1e9; lastQ = null;
+    hovEl = setCls(hovEl, null, 'is-h'); presEl = setCls(presEl, null, 'is-p');
+    kick();
+  }
+  function resumeAuto() {
+    clearTimeout(idleT);
+    if (auto) return;
+    if (document.activeElement === inp && U.q) { idle(); return; }   // someone is typing: leave it
+    if (U.open) { closeMenu(); idleT = setTimeout(resumeAuto, 400); return; }
+    auto = true; root.classList.add('wsm-auto'); root.classList.remove('wsm-live'); disarm();
+    U.q = ''; inp.value = ''; U.res = false; lastQ = null; qt.textContent = ''; ph.style.display = '';
+    aT0 = performance.now(); kick();
+  }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(resumeAuto, 6000); }
+
+  // ---- input: mouse acts at once; touch arms with a first tap (never blocks page scroll: no preventDefault on moves) ----
+  var armed = false, lastPT = 'mouse', armT = 0;
+  function arm() { armed = true; root.classList.add('wsm-eng'); armTick(); }
+  function disarm() { armed = false; root.classList.remove('wsm-eng'); clearTimeout(armT); }
+  function armTick() { clearTimeout(armT); armT = setTimeout(function () { disarm(); }, 4000); }
+  root.addEventListener('pointerdown', function (e) { lastPT = e.pointerType || 'mouse'; if (lastPT === 'touch' && armed) armTick(); if (lastPT !== 'touch') { takeOver(); idle(); } }, true);
+  ctx.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) disarm(); }, true);
+  root.addEventListener('click', function (e) {
+    if (lastPT === 'touch' && !armed) { arm(); takeOver(); idle(); return; }
+    takeOver(); idle();
+    var t = e.target.closest ? e.target.closest('[data-k]') : null, k = t ? t.getAttribute('data-k') : '';
+    if (k === 'start') { if (U.open) closeMenu(); else openMenu(lastPT !== 'touch'); return; }
+    if (k === 'sb') { if (U.open) { try { inp.focus({ preventScroll: true }); } catch (er) { } } return; }
+    if (k === 'app' || k === 'act' || k === 'power') { if (U.open) closeMenu(); return; }
+    if (t && menu.contains(t)) return;
+    if (U.open && !(e.target.closest && e.target.closest('.wsm-pn'))) closeMenu();
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (!auto && U.open) { closeMenu(); e.preventDefault(); } idle(); return; }
+    if (e.target === inp) { idle(); if (e.key === 'Enter') { closeMenu(); e.preventDefault(); } return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeOver(); idle(); if (U.open) closeMenu(); else openMenu(true); }
+  });
+  inp.readOnly = true;   // typing hands off to Search in 25H2 (separate surface, not drawn here)
+  inp.addEventListener('input', function () {
+    takeOver(); idle();
+    U.q = ''; var r = false;
+    if (r) renderRes(U.q);
+    if (r !== U.res) { var now = performance.now(), xf = U.res ? Math.min(1, (now - U.sw) / 167) : Math.max(0, 1 - (now - U.sw) / 167); U.res = r; U.sw = now - (r ? xf : 1 - xf) * 167; }
+    if (!r) U.q = '';
+    kick();
+  });
+  inp.addEventListener('focus', function () { kick(); }); inp.addEventListener('blur', function () { kick(); });
+  if (window.matchMedia) { var mq = matchMedia('(prefers-reduced-motion: reduce)'), mh = function () { rm = mq.matches; kick(); }; if (mq.addEventListener) ctx.on(mq, 'change', mh); else if (mq.addListener) { mq.addListener(mh); ctx.offs.push(function () { mq.removeListener(mh); }); } }
+
+  // ---- fit and visibility ----
+  // crop: menu (309..1419 x 153..1011) plus the centre of the taskbar; bottom-anchored so the taskbar always shows
+  var CX = 864, CW = 1290, CH = 945;
+  function fit() {
+    var w = root.clientWidth || 360, hh = root.clientHeight || 260, s = Math.min(w / CW, hh / CH);
+    stage.style.transform = 'translate(' + (w / 2 - CX * s).toFixed(2) + 'px,' + (hh - H * s).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else ctx.on(window, 'resize', fit);
+  fit();
+  function show(v) {
+    vis = v;
+    if (v) { if (auto) aT0 = performance.now(); kick(); }
+    else { stopLoop(); disarm(); clearTimeout(idleT); if (!auto) { if (document.activeElement === inp) inp.blur(); U.open = false; U.t0 = -1e9; U.from = D; U.q = ''; inp.value = ''; U.res = false; auto = true; lastQ = null; qt.textContent = ''; ph.style.display = ''; root.classList.add('wsm-auto'); root.classList.remove('wsm-live'); } }
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { show(es[es.length - 1].isIntersecting); }).observe(root);
+  else show(true);
+  apply(autoState(0));
+};
+CODE['windows-start-menu'] = [
+  '// measured open: 165 ms on cubic-bezier(0, 0, 0, 1) from 980 px below rest, clipped at the taskbar top',
+  'const OPEN = { ms: 165, from: 980, ease: bez(0, 0, 0, 1) };',
+  '// close (estimated): the Fluent exit, 167 ms on cubic-bezier(1, 0, 1, 1), fading over the second half',
+  'const CLOSE = { ms: 167, to: 980, ease: bez(1, 0, 1, 1) };',
+  'function menuAt(t, open) {   // one rigid surface: no stagger, no scale, no wallpaper dim',
+  '  const k = Math.min(1, t / (open ? OPEN.ms : CLOSE.ms));',
+  '  const y = open ? OPEN.from * (1 - OPEN.ease(k)) : CLOSE.to * CLOSE.ease(k);',
+  '  return { y, opacity: open ? 1 : Math.min(1, 2 - 2 * k) };',
+  '}',
+  '// reduced motion: no slide, an 83 ms fade'
+].join('\n');
+/* ---------- Galaxy Watch bezel scroll (gadgets round) ---------- */
+demos['galaxy-watch-bezel-scroll'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="galaxy-watch-bezel-scroll"><div class="gs-w"><svg class="gs-s" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gwbs-strap" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0d0e10"/><stop offset=".22" stop-color="#1c1d21"/><stop offset=".78" stop-color="#1a1b1f"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient><radialGradient id="gwbs-case" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5a5d63"/><stop offset=".5" stop-color="#2a2c30"/><stop offset="1" stop-color="#0e0e10"/></radialGradient><linearGradient id="gwbs-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccd2"/><stop offset=".35" stop-color="#55585e"/><stop offset=".7" stop-color="#1c1d21"/><stop offset="1" stop-color="#7b7e85"/></linearGradient><radialGradient id="gwbs-face" cx=".5" cy=".5" r=".5"><stop offset=".82" stop-color="#1d1e22"/><stop offset=".92" stop-color="#2c2e33"/><stop offset="1" stop-color="#202226"/></radialGradient><linearGradient id="gwbs-btn" x1="0" x2="1"><stop offset="0" stop-color="#18191c"/><stop offset=".6" stop-color="#55585e"/><stop offset="1" stop-color="#222326"/></linearGradient><linearGradient id="gwbs-spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="M86 -4 H214 V44 Q212 58 200 62 H100 Q88 58 86 44 Z" fill="url(#gwbs-strap)"/><path d="M86 304 H214 V256 Q212 242 200 238 H100 Q88 242 86 256 Z" fill="url(#gwbs-strap)"/><rect x="270" y="137" width="9" height="26" rx="3" fill="url(#gwbs-btn)" transform="rotate(-26 150 150)"/><rect x="270" y="137" width="9" height="26" rx="3" fill="url(#gwbs-btn)" transform="rotate(26 150 150)"/><circle cx="150" cy="150" r="125" fill="url(#gwbs-case)"/><circle cx="150" cy="150" r="124.4" fill="none" stroke="url(#gwbs-rim)" stroke-width="1.2" opacity=".8"/><circle cx="150" cy="150" r="121.4" fill="#060607"/><g class="gs-bz"></g><circle class="gs-spec" cx="150" cy="150" r="119.4" fill="none" stroke="url(#gwbs-spec)" stroke-width="2.6"/><circle cx="150" cy="150" r="107.6" fill="#030304"/><circle cx="150" cy="150" r="106" fill="#000"/></svg><div class="gs-scr"><div class="gs-list"></div><svg class="gs-ind" viewBox="0 0 212 212" aria-hidden="true"><path class="gs-tr" d=""/><path class="gs-th" d=""/></svg></div><div class="gs-glass"></div><span class="gs-fin" aria-hidden="true"></span><div class="gs-hit" tabindex="0" role="slider" aria-label="Watch app list. Turn the bezel to scroll: drag around the ring or use the mouse wheel; clockwise scrolls down. Or drag and flick the screen itself. Keys: Up and Down turn the bezel one click, Home and End jump to the ends." aria-valuemin="1" aria-valuemax="22" aria-valuenow="2"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.gs-hit'));   // a finger swipe scrolls the page until the tile is tapped
+  function q(s) { return root.querySelector(s); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function now() { return (window.performance && performance.now ? performance.now() : Date.now()) / 1000; }
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var NS = 'http://www.w3.org/2000/svg';
+  var wrap = q('.gs-w'), hit = q('.gs-hit'), fin = q('.gs-fin'), bz = q('.gs-bz'), list = q('.gs-list'), ind = q('.gs-ind');
+  var trEl = q('.gs-tr'), thEl = q('.gs-th');
+
+  // ---------- bezel art (original drawing) ----------
+  // Shell, shared with the bezel picker tile (same watch): screen / case outer radius measured about 0.83 on f182 (Galaxy Watch
+  // Classic close-up, brightness profiles, coarse), drawn 106 / 125 = 0.85 [measured: f182, by the picker build]. Side keys at
+  // -26 and +26 degrees, triangle at 12 [estimated: by eye from f182]. 24 engraved index marks, one per detent, so one click
+  // moves the ring one mark [doc: 24 detents, 15 degrees]. Numerals and 120 knurl teeth [estimated: not legible in f182].
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || bz).appendChild(e); return e; }
+  el('circle', { cx: 150, cy: 150, r: 120.8, fill: '#26282c' });
+  var knurl = '', i;
+  for (i = 0; i < 120; i++) {
+    var a = i * 3 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    knurl += 'M' + (150 + c * 118).toFixed(2) + ' ' + (150 + s * 118).toFixed(2) + 'L' + (150 + c * 120.6).toFixed(2) + ' ' + (150 + s * 120.6).toFixed(2);
+  }
+  el('path', { d: knurl, stroke: '#4a4d53', 'stroke-width': 1.1, 'stroke-linecap': 'round' });
+  el('circle', { cx: 150, cy: 150, r: 117.6, fill: 'url(#gwbs-face)' });
+  el('circle', { cx: 150, cy: 150, r: 117.6, fill: 'none', stroke: '#3a3c41', 'stroke-width': .7 });
+  var tk = '';
+  for (i = 0; i < 24; i++) {
+    if (i % 4 === 0) continue;   // triangle at 0, numerals at 60 degree steps
+    var b = (i * 15 - 90) * Math.PI / 180;
+    tk += 'M' + (150 + Math.cos(b) * 111.6).toFixed(2) + ' ' + (150 + Math.sin(b) * 111.6).toFixed(2) + 'L' + (150 + Math.cos(b) * 116.2).toFixed(2) + ' ' + (150 + Math.sin(b) * 116.2).toFixed(2);
+  }
+  el('path', { d: tk, stroke: '#6a6d74', 'stroke-width': 1, 'stroke-linecap': 'round' });
+  for (i = 1; i < 6; i++) {
+    var t = el('text', { x: 150, y: 150 - 110.6, 'font-size': 5, 'text-anchor': 'middle', fill: '#7a7d84', 'font-family': '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif', transform: 'rotate(' + (i * 60) + ' 150 150)' });
+    t.textContent = String(i * 10);
+  }
+  el('path', { d: 'M150 115 L147.2 110 H152.8 Z', fill: '#c4c7cd' });
+  el('circle', { cx: 150, cy: 150, r: 107.8, fill: 'none', stroke: '#0a0a0c', 'stroke-width': 2 });
+
+  // ---------- list content (invented, own glyphs, generic labels) ----------
+  var G = 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"', W = 'fill="#fff"';
+  var ITEMS = [
+    ['Clock', '#f5a524', '<circle cx="12" cy="12" r="7" ' + G + '/><path d="M12 8v4h3.5" ' + G + '/>'],
+    ['Weather', '#3d9bff', '<circle cx="9.5" cy="10" r="3" ' + G + '/><path d="M9.5 4.5v1M4 10h1M5.6 6.1l.7.7M13.4 6.1l-.7.7" ' + G + '/><path d="M9 19h8a3 3 0 0 0 0-6 4 4 0 0 0-7.6 1.2A2.4 2.4 0 0 0 9 19z" fill="#3d9bff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'],
+    ['Music', '#ff4f6d', '<path d="M10 17V6.5l8-2V15" ' + G + '/><circle cx="8" cy="17" r="2.2" ' + W + '/><circle cx="16" cy="15" r="2.2" ' + W + '/>'],
+    ['Workout', '#2fc46b', '<circle cx="14.5" cy="5.6" r="1.8" ' + W + '/><path d="M9 19l2.6-4.2 2.6 1.6V20M8 11.5l3-2.6 3.2 1 1.8 2.6h2.4M11.6 14.8l1.6-5.9" ' + G + '/>'],
+    ['Heart rate', '#ff3b5c', '<path d="M12 19s-6.6-4.1-6.6-8.7A3.5 3.5 0 0 1 12 8.4a3.5 3.5 0 0 1 6.6 1.9C18.6 14.9 12 19 12 19z" ' + W + '/><path d="M7.5 13h2.2l1.2-2 1.8 3.6 1.2-1.6h2.6" fill="none" stroke="#ff3b5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['Sleep', '#6f6cf4', '<path d="M17.5 14.5A6.5 6.5 0 0 1 9.5 6.5a6.5 6.5 0 1 0 8 8z" ' + W + '/>'],
+    ['Timer', '#ff8a2a', '<path d="M12 8.5v4l2.6 1.6" ' + G + '/><circle cx="12" cy="13" r="6.5" ' + G + '/><path d="M10 3.8h4" ' + G + '/>'],
+    ['Calendar', '#ff5a4f', '<rect x="5" y="6.5" width="14" height="12.5" rx="2" ' + G + '/><path d="M5 10.5h14M9 4.5v3M15 4.5v3" ' + G + '/><rect x="12.6" y="13" width="3.2" height="3.2" rx=".6" ' + W + '/>'],
+    ['Maps', '#34b36b', '<path d="M12 19.5s5.5-5.6 5.5-9.5a5.5 5.5 0 0 0-11 0c0 3.9 5.5 9.5 5.5 9.5z" ' + G + '/><circle cx="12" cy="10" r="2" ' + W + '/>'],
+    ['Messages', '#19b5c9', '<path d="M6 6.5h12a1.5 1.5 0 0 1 1.5 1.5v6.5a1.5 1.5 0 0 1-1.5 1.5h-6.2l-3.6 3v-3H6a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 6 6.5z" ' + G + '/>'],
+    ['Phone', '#27c25a', '<path d="M8.4 5l2.2.4 1.1 3.1-1.7 1.3a8.6 8.6 0 0 0 4.2 4.2l1.3-1.7 3.1 1.1.4 2.2c-.2 1.3-1.3 2.2-2.6 2.2A12.2 12.2 0 0 1 6.2 7.6C6.2 6.3 7.1 5.2 8.4 5z" ' + W + '/>'],
+    ['Wallet', '#1f6fd1', '<rect x="4.5" y="7.5" width="15" height="11" rx="2" ' + G + '/><path d="M6.5 7.5l8.5-3 1 3" ' + G + '/><circle cx="16" cy="13" r="1.3" ' + W + '/>'],
+    ['Camera remote', '#8a8f98', '<rect x="4.5" y="8" width="15" height="10.5" rx="2" ' + G + '/><circle cx="12" cy="13.2" r="2.8" ' + G + '/><path d="M9 8l1.2-2.2h3.6L15 8" ' + G + '/>'],
+    ['Settings', '#5d6470', '<circle cx="12" cy="12" r="2.4" ' + G + '/><circle cx="12" cy="12" r="5.6" ' + G + '/><path d="M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.3 6.3l1.3 1.3M16.4 16.4l1.3 1.3M6.3 17.7l1.3-1.3M16.4 7.6l1.3-1.3" ' + G + '/>'],
+    ['Alarm', '#ff6a3d', '<circle cx="12" cy="13" r="6" ' + G + '/><path d="M12 10v3.2l2 1.4M5.5 6.5l2.3-2M18.5 6.5l-2.3-2" ' + G + '/>'],
+    ['Stopwatch', '#e0a100', '<circle cx="12" cy="13.5" r="6" ' + G + '/><path d="M12 13.5l2.6-2.6M10.2 4.5h3.6M12 4.5v3M17 7.2l1.2-1.2" ' + G + '/>'],
+    ['Calculator', '#4c5bd4', '<rect x="6.5" y="4.5" width="11" height="15" rx="2" ' + G + '/><path d="M9 8.2h6" ' + G + '/><circle cx="9.4" cy="12" r="1" ' + W + '/><circle cx="12" cy="12" r="1" ' + W + '/><circle cx="14.6" cy="12" r="1" ' + W + '/><circle cx="9.4" cy="15.6" r="1" ' + W + '/><circle cx="12" cy="15.6" r="1" ' + W + '/><circle cx="14.6" cy="15.6" r="1" ' + W + '/>'],
+    ['Reminders', '#e85d9a', '<path d="M5.5 7.8l1.3 1.3 2.4-2.5M5.5 13l1.3 1.3 2.4-2.5M12 8h6.5M12 13.2h6.5M6.6 18.2h.2M12 18.2h6.5" ' + G + '/>'],
+    ['Contacts', '#a06cf0', '<circle cx="12" cy="9.3" r="3.2" ' + G + '/><path d="M6.2 18.8a5.8 5.8 0 0 1 11.6 0" ' + G + '/>'],
+    ['Gallery', '#d24fc8', '<rect x="4.5" y="6" width="15" height="12" rx="2" ' + G + '/><path d="M5 16.5l4.2-4.2 3 3 2.2-2.2 4.6 4.4" ' + G + '/><circle cx="15.6" cy="9.6" r="1.4" ' + W + '/>'],
+    ['Voice notes', '#ff453a', '<rect x="9.5" y="4.5" width="5" height="9.5" rx="2.5" ' + G + '/><path d="M7 11.5a5 5 0 0 0 10 0M12 16.5v3" ' + G + '/>'],
+    ['Compass', '#1fb5ad', '<circle cx="12" cy="12" r="7" ' + G + '/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z" ' + W + '/>']
+  ];
+  var N = ITEMS.length, cards = [];
+  ITEMS.forEach(function (it) {
+    var d = document.createElement('div'); d.className = 'gs-c';
+    d.innerHTML = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="' + it[1] + '"/><g transform="translate(3 3)">' + it[2] + '</g></svg><b>' + it[0] + '</b>';
+    list.appendChild(d); cards.push(d);
+  });
+  hit.setAttribute('aria-valuemax', N);
+
+  // ---------- constants ----------
+  var DET = 15;        // 24 detents, 15 degrees each [doc]
+  var HYS = 1.5;       // detent hysteresis on drag, degrees [estimated]
+  var P = 44.5;        // row pitch 0.21 of the screen diameter [measured: tips video frame, Compass to Contacts about 70 of a 340 px screen; coarse]
+  var STICK = .4;      // detent feel on the ring: it follows the finger 1:1 on average, slows near a detent and speeds past the crest [estimated]
+  var W_BZ = 20;       // list glide per wheel or key click: critically damped spring, 90 % in about 195 ms, chains on fast turns [estimated]
+  var W_HOLD = 40;     // while the ring is held the list tracks the finger on a tighter spring, so it never waits for a click [estimated]
+  var L_STICK = .6;    // detent feel on the list while the ring is held: it follows the finger all the way, slower near a row, faster between rows [estimated]
+  var EP = 2e-3, EV = 2e-2;   // rest: under 0.09 px and 0.9 px/s the list snaps onto its row and the loop sleeps
+  var W_SNAP = 14;     // slow screen drag released between rows: snap to the nearest row in about 330 ms [estimated]
+  var W_FL = 6.5;      // screen fling: exponential glide, time constant 150 ms, lands centred on a row [estimated; doc: Wear OS snap fling]
+  var VMAX = 40;       // fling speed cap, rows per second [estimated]
+  var R_W = 55, R_Z = .72;   // ring settle to its detent after a click or release: spring 55 rad/s, damping 0.72 (small overshoot) [estimated]
+  var NUDGE = 3.3, NUDGE_T = .2;           // end of list: 4 px at 260 px = 3.3 px here, out and back [estimated]
+  var ARC_IDLE = 1000;                     // scroll arc hides 1 s after the last scroll [estimated], fades 80 ms in / 300 ms out (CSS)
+
+  // ---------- state ----------
+  var idx = 1;            // focused row (where the list lands)
+  var pos = 1, vel = 0, om = W_BZ;   // list position in rows, velocity rows/s, current spring rate
+  var det = 0;            // ring detents taken
+  var ra = 0, rv = 0;     // ring angle shown, degrees, and its velocity
+  var dang = 0;           // finger angle in a bezel drag, degrees, continuous
+  var g = null;           // one gesture at a time: {k: 'bz' | 'scr', id, sim}
+  var hold = 0;           // the ring clicked past a list end (+1 bottom, -1 top): the list stays on the end row until a real row change
+  var nd = null, dirty = true;
+
+  function setIdx(n) { idx = n; hit.setAttribute('aria-valuenow', idx + 1); hit.setAttribute('aria-valuetext', ITEMS[idx][0]); }
+  setIdx(idx);
+  var arcT = 0;
+  function showArc() { if (!ind.classList.contains('on')) ind.classList.add('on'); clearTimeout(arcT); arcT = setTimeout(function () { ind.classList.remove('on'); }, ARC_IDLE); }
+  function glideTo(n, w) { setIdx(cl(n, 0, N - 1)); om = w; if (RM) { pos = idx; vel = 0; } showArc(); dirty = true; kick(); }
+
+  // one bezel click: the ring always clicks; the list glides one row unless it is at an end
+  function step(s) {
+    det += s;
+    var ni = idx + s;
+    if (ni < 0 || ni > N - 1) { hold = s; if (!RM) nd = { d: s, t: 0 }; showArc(); dirty = true; kick(); }
+    else { hold = 0; glideTo(ni, g && g.k === 'bz' ? W_HOLD : W_BZ); }
+  }
+  // ring angle while dragging: average 1:1 with the finger, a soft notch at each detent (monotonic: STICK < 1)
+  function sticky(a) { var u = a / DET, n = Math.round(u), f = u - n; return DET * (n + f - STICK * Math.sin(2 * Math.PI * f) / (2 * Math.PI)); }
+  function ringTarget() { return g && g.k === 'bz' ? sticky(dang) : det * DET; }
+  // While the ring is held the list follows the finger between clicks, through the same kind of detent curve as the ring.
+  // The curve minus the finger travel is periodic, so the target is the same just before and just after a click: no jump.
+  function lead() {
+    if (RM || !g || g.k !== 'bz' || hold) return 0;
+    var f = dang / DET - det;
+    return cl(idx + f - L_STICK * Math.sin(2 * Math.PI * f) / (2 * Math.PI), 0, N - 1) - idx;
+  }
+
+  // ---------- one loop, fixed 240 Hz step ----------
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, frozen = false, clk = 0;
+  var inF = false;   // inside frame(): the frame itself decides whether to request the next one, so loops never stack
+  function kick() { if (!raf && !inF && vis && !frozen) { last = 0; raf = requestAnimationFrame(frame); } }
+  function listMoving() { return Math.abs(pos - idx) > EP || Math.abs(vel) > EV; }
+  function busy() { return !!(g || (auto && auto.seg) || listMoving() || Math.abs(ra - ringTarget()) > .005 || Math.abs(rv) > .01 || nd); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t;
+    inF = true;
+    if (!frozen) { acc += d; while (acc >= DT) { tick(DT); acc -= DT; } }
+    if (dirty) render();
+    inF = false;
+    if (!raf && busy() && !frozen) raf = requestAnimationFrame(frame);
+  }
+  function tick(dt) {
+    clk += dt;
+    if (auto && auto.seg) autoTick(dt);
+    // list: exact critically damped spring towards the landing row, or towards the finger position while the ring is held
+    if (!(g && g.k === 'scr')) {
+      var T = idx + lead();
+      if (RM) { pos = T; vel = 0; }
+      else {
+        var x = pos - T, e = Math.exp(-om * dt), c1 = vel + om * x;
+        pos = T + (x + c1 * dt) * e; vel = (vel - om * c1 * dt) * e;
+        if (!g && Math.abs(pos - T) <= EP && Math.abs(vel) <= EV) { pos = T; vel = 0; }
+      }
+    }
+    // ring: follows the finger through the detent curve while held, otherwise springs to the detent it clicked into
+    if (g && g.k === 'bz') { ra = sticky(dang); rv = 0; }
+    else if (RM) { ra = det * DET; rv = 0; }
+    else {
+      var rt = det * DET;
+      rv += (-R_W * R_W * (ra - rt) - 2 * R_Z * R_W * rv) * dt; ra += rv * dt;
+      if (Math.abs(ra - rt) < .005 && Math.abs(rv) < .01) { ra = rt; rv = 0; }
+    }
+    if (nd) { nd.t += dt; if (nd.t >= NUDGE_T) nd = null; }
+    dirty = true;
+  }
+  function F(u) { return u <= 2.5 ? u - .06 * u * u : 2.125 + (u - 2.5) * .7; }   // integral of the scale curve, keeps gaps proportional
+  function render() {
+    dirty = false;
+    bz.setAttribute('transform', 'rotate(' + ra.toFixed(3) + ' 150 150)');
+    var p = pos, off = 0;
+    if (nd) off = -nd.d * NUDGE * Math.sin(Math.PI * Math.min(1, nd.t / NUDGE_T)) * (1 - .3 * nd.t / NUDGE_T);
+    for (var k = 0; k < N; k++) {
+      var dd = k - p, u = Math.abs(dd), c = cards[k];
+      if (u > 2.8) { if (c.style.visibility !== 'hidden') c.style.visibility = 'hidden'; continue; }
+      if (c.style.visibility) c.style.visibility = '';
+      // rows shrink and dim towards the rim (tips video frame: the top row is smaller and dimmer) [measured: coarse]; curve 0.88 per row and 1 - 0.18 d^2 [estimated]
+      var sc = Math.max(.7, 1 - .12 * u), y = (dd < 0 ? -1 : 1) * P * F(u) + off, al = cl(1 - .18 * u * u, 0, 1);
+      c.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+      c.style.opacity = al.toFixed(3);
+    }
+    // scroll thumb on the right edge: short thick white capsule, no visible track, seen at about 2 and 2:30 o'clock (-32 and -17 degrees)
+    // [measured: two tips video frames, coarse]; travel -40..40 degrees, length 14 degrees, 6 px stroke [estimated from those frames]
+    var A0 = -40, A1 = 40, fr = 14 / 80, pp = cl(p / (N - 1), 0, 1), a0 = A0 + (A1 - A0) * (1 - fr) * pp, a1 = a0 + (A1 - A0) * fr;
+    thEl.setAttribute('d', arc(a0, a1));
+  }
+  function arc(a0, a1) {
+    var R = 100.5, r0 = a0 * Math.PI / 180, r1 = a1 * Math.PI / 180;
+    return 'M' + (106 + Math.cos(r0) * R).toFixed(2) + ' ' + (106 + Math.sin(r0) * R).toFixed(2) + 'A' + R + ' ' + R + ' 0 0 1 ' + (106 + Math.cos(r1) * R).toFixed(2) + ' ' + (106 + Math.sin(r1) * R).toFixed(2);
+  }
+  trEl.setAttribute('d', arc(-40, 40));
+
+  // ---------- layout ----------
+  var sc = 1, oy = 0;
+  function fit() {
+    var w = root.clientWidth || 300, h = root.clientHeight || 300;
+    sc = Math.min(1, w / 300, h / 300); oy = Math.max(0, (h - 300 * sc) / 2);
+    wrap.style.transform = 'translateY(' + oy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+  }
+  function loc(e) { var r = wrap.getBoundingClientRect(); return [(e.clientX - r.left) / sc, (e.clientY - r.top) / sc]; }
+  function finAt(x, y) { fin.style.left = x + 'px'; fin.style.top = y + 'px'; }
+  function finAng(d) { var r = (d - 90) * Math.PI / 180; finAt(150 + Math.cos(r) * 119, 150 + Math.sin(r) * 119); }
+
+  // ---------- gestures (shared by the pointer and the auto demo) ----------
+  function pang(x, y) { return Math.atan2(y - 150, x - 150) * 180 / Math.PI; }
+  function countDet() {
+    while (dang > (det + .5) * DET + HYS) step(1);
+    while (dang < (det - .5) * DET - HYS) step(-1);
+  }
+  function bzBegin(x, y, id, sim) { g = { k: 'bz', id: id, sim: !!sim, p: pang(x, y) }; dang = ra; hold = 0; om = W_HOLD; root.classList.add('gs-drag'); kick(); }
+  function bzMove(x, y) {
+    var p = pang(x, y), d = p - g.p; if (d > 180) d -= 360; if (d < -180) d += 360; g.p = p;
+    dang += d; countDet(); if (!hold && Math.abs(d) > 0) showArc(); dirty = true; kick();
+  }
+  // screen: the list follows the finger 1:1 (one row per row pitch), rubber band past the ends, fling on release
+  function rub(o) { return .35 * o / (1 + o); }
+  function scrBegin(x, y, id, sim, tm) { g = { k: 'scr', id: id, sim: !!sim, y0: y, p0: pos, m: 0, smp: [[tm, pos]] }; vel = 0; root.classList.add('gs-drag'); kick(); }
+  function scrMove(x, y, tm) {
+    var raw = g.p0 + (g.y0 - y) / P;
+    g.m = Math.max(g.m, Math.abs(g.y0 - y));
+    pos = raw < 0 ? -rub(-raw) : raw > N - 1 ? N - 1 + rub(raw - N + 1) : raw;
+    g.smp.push([tm, pos]); while (g.smp.length > 2 && tm - g.smp[0][0] > .1) g.smp.shift();
+    if (g.m > 3) showArc();
+    dirty = true; kick();
+  }
+  function endGesture(tm, fling) {
+    if (!g) return;
+    var was = g; g = null; root.classList.remove('gs-drag');
+    if (was.k === 'bz') {   // a detent ring has no flywheel: ring and list settle into the nearest click
+      if (fling !== false) { if (dang > (det + .5) * DET) step(1); else if (dang < (det - .5) * DET) step(-1); }
+      hold = 0; om = W_HOLD; dirty = true; kick(); return;   // same spring rate as while held: no overshoot on the way in
+    }
+    var v = 0, s = was.smp;
+    if (fling !== false && was.m > 3 && s.length > 1 && tm - s[s.length - 1][0] < .06) {   // finger still moving at lift
+      var a = s[0], b = s[s.length - 1]; if (b[0] - a[0] > .008) v = (b[1] - a[1]) / (b[0] - a[0]);
+    }
+    v = cl(v, -VMAX, VMAX);
+    if ((pos < 0 && v < 0) || (pos > N - 1 && v > 0)) v = 0;   // past an end: spring back, no push further out
+    var w = Math.abs(v) > 3 ? W_FL : W_SNAP, land = cl(Math.round(pos + v / w), 0, N - 1), dd = land - pos;
+    if (dd * v > 0) w = cl(v / dd, 6, 30);          // exact exponential glide: lands on the row with the release speed, no reversal
+    else if (Math.abs(v) < 1.5) v = 0;
+    vel = RM ? 0 : v; glideTo(land, w);
+  }
+  function gestureCancel() { endGesture(now(), false); }
+
+  // ---------- input ----------
+  var armed = false;
+  function arm(v) { armed = v; root.classList.toggle('gs-eng', v); }
+  var gtap = null;
+  hit.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    if (g && !g.sim) return;
+    user();
+    var p = loc(e), r = Math.hypot(p[0] - 150, p[1] - 150);
+    if (e.pointerType === 'touch' && !armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; return; }
+    arm(true);
+    if (r >= 100 && r <= 134) bzBegin(p[0], p[1], e.pointerId);
+    else if (r < 100) scrBegin(p[0], p[1], e.pointerId, false, now());
+    else return;
+    try { hit.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  hit.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (!g || g.sim || e.pointerId !== g.id) return;
+    var p = loc(e);
+    if (g.k === 'bz') bzMove(p[0], p[1]); else scrMove(p[0], p[1], now());
+  });
+  hit.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (now() - gtap.t < .5) arm(true); gtap = null; idle(); return; }
+    if (g && !g.sim && e.pointerId === g.id) endGesture(now());
+    idle();
+  });
+  hit.addEventListener('lostpointercapture', function (e) { if (g && !g.sim && e.pointerId === g.id) { endGesture(now()); idle(); } });
+  hit.addEventListener('pointercancel', function (e) { gtap = null; if (g && !g.sim && e.pointerId === g.id) gestureCancel(); idle(); });
+  // the mouse wheel turns the bezel only while the tile is engaged (hover a moment, or click or tap it) and the pointer is
+  // on the watch; otherwise the page scrolls
+  var wacc = 0, wlast = 0;
+  ctx.wheel(hit, function (e) {
+    if (!armed || (g && !g.sim)) return;
+    var d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 300 : 1), s = d > 0 ? 1 : -1;
+    if (!d) return;
+    var tm = now(), gap = tm - wlast;
+    if (s > 0 ? idx >= N - 1 : idx <= 0) {   // list cannot move that way: a new wheel gesture scrolls the page,
+      if (gap < .3) { e.preventDefault(); wlast = tm; wacc = 0; sched(); idle(); }   // but the tail of the one that hit the end is swallowed
+      return;
+    }
+    e.preventDefault(); user(); sched(); wlast = tm;
+    if (Math.abs(d) >= 90 || (Math.abs(d) >= 30 && gap > .045)) { wacc = 0; for (var n = cl(Math.round(Math.abs(d) / 100), 1, 4); n > 0; n--) step(s); }   // a wheel notch = one click, also on a fast spin and on scaled displays
+    else {   // trackpad or free-spinning wheel: a stream of small deltas, 60 px of travel per click, at most 2 clicks per event [estimated]
+      if (gap > .25 || wacc * d < 0) wacc = 0;
+      wacc = cl(wacc + d, -179, 179);
+      for (var m = 0; m < 2 && Math.abs(wacc) >= 60; m++) { wacc -= s * 60; step(s); }
+    }
+    idle();
+  });
+  hit.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); user(); step(k === 'ArrowDown' ? 1 : -1); idle(); }
+    else if (k === 'Home' || k === 'End') { e.preventDefault(); user(); glideTo(k === 'End' ? N - 1 : 0, W_SNAP); idle(); }
+  });
+  // the arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere, leaving the tile or the
+  // page taking the wheel releases it, so the fragment's own 4 s watchdog is gone
+  function sched() {}
+  ctx.onEngage(function (on) { arm(on); });
+
+  // ---------- idle demo: a simulated finger runs through the same gesture code, inside the one loop ----------
+  // Bezel: grip, turn 4 detents clockwise in one smooth 560 ms stroke, lift, regrip, 2 back [estimated from the doc: one grip turns
+  // 4 to 5 detents]. Every second cycle a finger flicks the screen. Turns round near a list end (so the end nudge can show).
+  var auto = null, idleT = 0;
+  function stopAuto() {
+    if (!auto) return; clearTimeout(auto.t);
+    if (g && g.sim) gestureCancel();
+    auto = null; fin.className = 'gs-fin';
+  }
+  function user() { stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function ein(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  function autoTick(dt) {
+    var sg = auto.seg; sg.t += dt;
+    var k = Math.min(1, sg.t / sg.dur);
+    if (sg.k === 'turn') {
+      var f = sg.a0 + (sg.a1 - sg.a0) * ein(k), r = (f - 90) * Math.PI / 180, x = 150 + Math.cos(r) * 119, y = 150 + Math.sin(r) * 119;
+      if (!g) bzBegin(x, y, -1, true); else bzMove(x, y);
+      finAt(x, y);
+    } else {
+      var yy = sg.y0 + (sg.y1 - sg.y0) * k * k;   // accelerating flick, released at full speed
+      if (!g) scrBegin(150, yy, -1, true, clk); else scrMove(150, yy, clk);
+      finAt(150, yy);
+    }
+    if (k >= 1) { var done = sg.done; auto.seg = null; endGesture(clk); done(); }
+  }
+  function startAuto() {
+    if (!vis || g || listMoving()) { idle(); return; }
+    stopAuto(); var a = auto = { dir: idx >= N - 3 ? -1 : 1, n: 0 };
+    function wait(ms, fn) { a.t = setTimeout(function () { if (auto === a) fn(); }, RM ? ms * 2 : ms); }
+    function press(f) { finAng(f); fin.className = 'gs-fin on'; }
+    function lift() { fin.className = 'gs-fin'; }
+    function seg(o, done) { o.t = 0; o.done = function () { if (auto === a) done(); }; a.seg = o; kick(); }
+    function turn(n, f0, done) { press(f0); wait(130, function () { seg({ k: 'turn', a0: f0, a1: f0 + n * DET + (n > 0 ? 1 : -1), dur: .14 * Math.abs(n) }, function () { wait(120, function () { lift(); done(); }); }); }); }
+    function swipe(s, done) {
+      var y0 = s > 0 ? 196 : 104, y1 = s > 0 ? 118 : 182;
+      finAt(150, y0); fin.className = 'gs-fin on';
+      wait(160, function () { seg({ k: 'scr', y0: y0, y1: y1, dur: .2 }, function () { lift(); done(); }); });
+    }
+    function cycle() {
+      if (a.dir > 0 && idx >= N - 3) a.dir = -1; else if (a.dir < 0 && idx <= 2) a.dir = 1;
+      var s = a.dir;
+      turn(4 * s, s > 0 ? 35 : 55, function () {
+        wait(450, function () {
+          turn(-2 * s, s > 0 ? 95 : -5, function () {
+            a.n++;
+            var room = s > 0 ? N - 1 - idx : idx;
+            if (a.n % 2 === 0 && room >= 5) wait(600, function () { swipe(s, function () { wait(1300, cycle); }); });
+            else wait(700, cycle);
+          });
+        });
+      });
+    }
+    wait(220, cycle);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { dirty = true; kick(); if (!g) { clearTimeout(idleT); idleT = setTimeout(startAuto, 100); } }
+      else {
+        stopAuto(); clearTimeout(idleT); arm(false); gestureCancel();
+        if (!RM) { pos = idx; vel = 0; ra = det * DET; rv = 0; nd = null; dirty = true; render(); }   // settle at once, nothing left to animate offscreen
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 100);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit(); render();
+  fxUid(root);   // the watch's SVG gradient ids get a per-instance suffix (after the bezel art is built)
+};
+CODE['galaxy-watch-bezel-scroll'] = [
+  '// 24 detents of 15 degrees; clockwise scrolls down; one click moves one row',
+  'const DET = 15, HYS = 1.5;                        // a click fires half way into the next detent',
+  '// the ring while held: 1:1 with the finger on average, with a soft notch at each detent',
+  'const notch = (a, k) => { const u = a / DET, n = Math.round(u), f = u - n; return DET * (n + f - k * Math.sin(2 * Math.PI * f) / (2 * Math.PI)); };',
+  'ring.angle = notch(fingerAngle, 0.4);',
+  '// the list does not wait for the click: it follows the finger between rows through the same kind of curve',
+  'const f = fingerAngle / DET - clicks;',
+  'target = row + f - 0.6 * Math.sin(2 * Math.PI * f) / (2 * Math.PI);',
+  '// exact critically damped spring to the target: 40 rad/s while held, 20 for wheel and keys',
+  'function chase(dt, w) { const x = pos - target, e = Math.exp(-w * dt), c = vel + w * x; pos = target + (x + c * dt) * e; vel = (vel - w * c * dt) * e; }',
+  '// screen fling: land on round(pos + v / 6.5) with one exponential glide that starts at the release speed',
+  '// rows: scale max(0.7, 1 - 0.12 d), opacity 1 - 0.18 d * d, where d is the distance from the centre in rows'
+].join('\n');
+/* ---------- Galaxy Watch bezel picker (gadgets round) ---------- */
+demos['galaxy-watch-bezel-picker'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="galaxy-watch-bezel-picker"><div class="gw-w"><div class="gw-in"><svg class="gw-s" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="gwbp-strap" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0d0e10"/><stop offset=".22" stop-color="#1c1d21"/><stop offset=".78" stop-color="#1a1b1f"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient><radialGradient id="gwbp-case" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5a5d63"/><stop offset=".5" stop-color="#2a2c30"/><stop offset="1" stop-color="#0e0e10"/></radialGradient><linearGradient id="gwbp-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccd2"/><stop offset=".35" stop-color="#55585e"/><stop offset=".7" stop-color="#1c1d21"/><stop offset="1" stop-color="#7b7e85"/></linearGradient><radialGradient id="gwbp-face" cx=".5" cy=".5" r=".5"><stop offset=".82" stop-color="#1d1e22"/><stop offset=".92" stop-color="#2c2e33"/><stop offset="1" stop-color="#202226"/></radialGradient><linearGradient id="gwbp-btn" x1="0" x2="1"><stop offset="0" stop-color="#18191c"/><stop offset=".6" stop-color="#55585e"/><stop offset="1" stop-color="#222326"/></linearGradient><linearGradient id="gwbp-spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="M86 -4 H214 V44 Q212 58 200 62 H100 Q88 58 86 44 Z" fill="url(#gwbp-strap)"/><path d="M86 304 H214 V256 Q212 242 200 238 H100 Q88 242 86 256 Z" fill="url(#gwbp-strap)"/><rect x="270" y="137" width="9" height="26" rx="3" fill="url(#gwbp-btn)" transform="rotate(-26 150 150)"/><rect x="270" y="137" width="9" height="26" rx="3" fill="url(#gwbp-btn)" transform="rotate(26 150 150)"/><circle cx="150" cy="150" r="125" fill="url(#gwbp-case)"/><circle cx="150" cy="150" r="124.4" fill="none" stroke="url(#gwbp-rim)" stroke-width="1.2" opacity=".8"/><circle cx="150" cy="150" r="121.4" fill="#060607"/><g class="gw-bz"></g><circle cx="150" cy="150" r="107.6" fill="#030304"/><circle cx="150" cy="150" r="106" fill="#000"/></svg><div class="gw-scr"><div class="gw-ttl">Set time</div><div class="gw-lab" style="left:42.4px">Hrs</div><div class="gw-lab" style="left:107px">Mins</div><div class="gw-f" data-i="0" style="left:42.4px"><span></span><span></span></div><div class="gw-colon"><i></i><i></i></div><div class="gw-f" data-i="1" style="left:107px"><span></span><span></span></div><div class="gw-ap">AM</div><div class="gw-set"><b>Set</b></div></div><div class="gw-glass"></div><span class="gw-fin" aria-hidden="true"></span><div class="gw-hit" tabindex="0" role="slider" aria-label="Watch time picker. Tap Hrs or Mins to pick a field, then turn the bezel: drag around the ring or use the mouse wheel. Clockwise raises the value. Tap AM to switch to PM. Keys: Left and Right pick a field, Up and Down turn the bezel one click." aria-valuemin="0" aria-valuemax="59" aria-valuenow="30"></div></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.gw-hit'));   // a finger swipe scrolls the page until the tile is tapped
+  function q(s) { return root.querySelector(s); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var NS = 'http://www.w3.org/2000/svg';
+  var wrap = q('.gw-w'), inner = q('.gw-in'), hit = q('.gw-hit'), fin = q('.gw-fin'), bz = q('.gw-bz'), apEl = q('.gw-ap'), setEl = q('.gw-set');
+
+  // ---------- bezel art (original drawing) ----------
+  // Shell: screen radius / case outer radius measured about 0.83, drawn 106 / 125 = 0.85 [measured: brightness profiles of f182, a
+  // Galaxy Watch Classic close-up from the scout video, 854x428 source; coarse, perspective and fingers]. Strap about 0.49 of
+  // the case width, side keys at about -26 and +26 degrees from 3 o'clock, small triangle at 12 on the bezel [estimated: by
+  // eye from f182]. Same watch as the bezel scroll tile, so bezel art and steel values are shared with it: 24 index marks, one
+  // per detent [doc: 24 detents], numerals 10..50 and 120 knurl teeth [estimated: not legible in f182], light steel greys so the
+  // turning ring reads at tile size [estimated: f182 shows a glossy, clearly visible bezel].
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || bz).appendChild(e); return e; }
+  el('circle', { cx: 150, cy: 150, r: 120.8, fill: '#26282c' });
+  var knurl = '', i;
+  for (i = 0; i < 120; i++) {
+    var a = i * 3 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    knurl += 'M' + (150 + c * 118).toFixed(2) + ' ' + (150 + s * 118).toFixed(2) + 'L' + (150 + c * 120.6).toFixed(2) + ' ' + (150 + s * 120.6).toFixed(2);
+  }
+  el('path', { d: knurl, stroke: '#4a4d53', 'stroke-width': 1.1, 'stroke-linecap': 'round' });
+  el('circle', { cx: 150, cy: 150, r: 117.6, fill: 'url(#gwbp-face)' });
+  el('circle', { cx: 150, cy: 150, r: 117.6, fill: 'none', stroke: '#3a3c41', 'stroke-width': .7 });
+  var tk = '';
+  for (i = 0; i < 24; i++) {
+    if (i % 4 === 0) continue;   // triangle at 0, numerals at 60 degree steps
+    var b = (i * 15 - 90) * Math.PI / 180;
+    tk += 'M' + (150 + Math.cos(b) * 111.6).toFixed(2) + ' ' + (150 + Math.sin(b) * 111.6).toFixed(2) + 'L' + (150 + Math.cos(b) * 116.2).toFixed(2) + ' ' + (150 + Math.sin(b) * 116.2).toFixed(2);
+  }
+  el('path', { d: tk, stroke: '#6a6d74', 'stroke-width': 1, 'stroke-linecap': 'round' });
+  for (i = 1; i < 6; i++) {
+    var t = el('text', { x: 150, y: 150 - 110.6, 'font-size': 5, 'text-anchor': 'middle', fill: '#7a7d84', 'font-family': '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif', transform: 'rotate(' + (i * 60) + ' 150 150)' });
+    t.textContent = String(i * 10);
+  }
+  el('path', { d: 'M150 115 L147.2 110 H152.8 Z', fill: '#c4c7cd' });   // marker at 12 [measured: f182, position]
+  el('circle', { cx: 150, cy: 150, r: 107.8, fill: 'none', stroke: '#0a0a0c', 'stroke-width': 2 });
+  var spec = el('circle', { cx: 150, cy: 150, r: 119.4, fill: 'none', stroke: 'url(#gwbp-spec)', 'stroke-width': 2.6 }, q('.gw-s'));
+  q('.gw-s').insertBefore(spec, q('.gw-s').querySelector('circle[r="107.6"]'));   // light on the knurl does not turn with the ring
+
+  // ---------- picker state ----------
+  // Layout, sizes and colours of the screen [measured: Samsung design guide figure Interaction_8.3.13 "Set time", scaled
+  // from a 360 px circle to the 212 px screen]. Bezel turns only Hrs or Mins; AM/PM and Set are taps [doc: same figure].
+  var ACC = [55, 162, 252], WHITE = [255, 255, 255];   // highlight colour = the figure's blue button text [doc colour; use as highlight estimated]
+  var F = [
+    { el: q('.gw-f[data-i="0"]'), v: 6, n: 12, fmt: function (v) { return String(v + 1); } },   // hours 1..12, not padded [doc figure: "8"]
+    { el: q('.gw-f[data-i="1"]'), v: 30, n: 60, fmt: function (v) { return v < 10 ? '0' + v : String(v); } }
+  ];
+  F.forEach(function (f) { f.sp = f.el.querySelectorAll('span'); f.o = 0; f.o0 = 0; f.rt = -1; f.h = 0; f.prev = f.v; });
+  var active = 1; F[1].h = 1;
+  var pm = false;
+  var DET = 15;   // 24 detents, 15 degrees each [doc]
+  var HYS = 1.5;  // detent hysteresis in degrees [estimated, keeps jitter at a boundary from flipping the value]
+  var ROLL = .1;  // number roll 100 ms, ease-out [estimated: not documented, no footage]
+  var HL = .15;   // highlight fade 150 ms [estimated]
+  var FAST = 400; // deg/s; above it a minute click moves 5 minutes [estimated: doc only says fast turns change faster]
+  var ang = 0, vel = 0, det = 0, spr = null, drag = null, sh = -1, dirty = true;
+
+  function stepVal(s) {
+    var f = F[active], old = f.v, fast = Math.abs(vel) > FAST;
+    if (active === 1 && fast) f.v = mod(s > 0 ? Math.floor(f.v / 5) * 5 + 5 : Math.ceil(f.v / 5) * 5 - 5, 60);
+    else f.v = mod(f.v + s, f.n);   // wraps 59 -> 00 and 12 -> 1 [estimated]
+    if (RM || fast) { f.o = 0; f.rt = -1; }   // clicks faster than the roll: plain swaps, so a spin does not stutter [estimated]
+    else { f.prev = old; f.dir = s; f.o0 = 1; f.o = 1; f.rt = 0; }
+    hit.setAttribute('aria-valuenow', active ? f.v : f.v + 1);
+    dirty = true;
+  }
+  function countDet() {
+    while (ang > (det + .5) * DET + HYS) { det++; stepVal(1); }
+    while (ang < (det - .5) * DET - HYS) { det--; stepVal(-1); }
+  }
+  function setActive(i) { if (i === active) return; active = i; if (RM) F.forEach(function (f, k) { f.h = k === i ? 1 : 0; }); hit.setAttribute('aria-valuemin', i ? 0 : 1); hit.setAttribute('aria-valuemax', i ? 59 : 12); hit.setAttribute('aria-valuenow', i ? F[i].v : F[i].v + 1); dirty = true; kick(); }
+  function toggleAp() { pm = !pm; apEl.textContent = pm ? 'PM' : 'AM'; flash(apEl); }
+  function flash(e) { e.classList.add('dn'); setTimeout(function () { e.classList.remove('dn'); }, 140); }
+  function springTo(t, v) { spr = { t: t, k: Math.pow(2 * Math.PI / .12, 2), c: 4 * Math.PI / .12 }; if (v !== undefined) vel = v; }   // critically damped, response 120 ms [estimated]
+
+  // ---------- one loop, fixed 240 Hz step ----------
+  var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, frozen = false;
+  function kick() { if (!raf && vis) { last = 0; raf = requestAnimationFrame(frame); } }
+  function busy() {
+    if (drag || spr || sh >= 0 || (auto && auto.seg)) return true;
+    for (var i = 0; i < 2; i++) { var f = F[i]; if (f.rt >= 0 || Math.abs(f.h - (i === active ? 1 : 0)) > 1e-3) return true; }
+    return false;
+  }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t;
+    if (!frozen) { acc += d; while (acc >= DT) { tick(DT); acc -= DT; } }
+    if (dirty) render();
+    if (auto && auto.done) { var fn = auto.done; auto.done = null; fn(); }
+    if (!raf && busy() && !frozen) raf = requestAnimationFrame(frame);   // a kick inside this frame already asked for the next one
+  }
+  function tick(dt) {
+    if (auto && auto.seg) {
+      var g = auto.seg; g.t += dt; var k = Math.min(1, g.t / g.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var pa = ang; ang = g.a0 + g.da * e; vel = (ang - pa) / dt;
+      finAng(g.f0 + (ang - g.a0));
+      if (k >= 1) { ang = g.a0 + g.da; vel = 0; auto.seg = null; auto.done = g.done; }
+      dirty = true;
+    } else if (spr && !drag) {
+      vel += (-spr.k * (ang - spr.t) - spr.c * vel) * dt; ang += vel * dt;
+      if (Math.abs(ang - spr.t) < .03 && Math.abs(vel) < 1) { ang = spr.t; vel = 0; spr = null; }
+      dirty = true;
+    }
+    countDet();
+    for (var i = 0; i < 2; i++) {
+      var f = F[i];
+      if (f.rt >= 0) { f.rt += dt; var kk = Math.min(1, f.rt / ROLL); f.o = f.o0 * Math.pow(1 - kk, 3); if (kk >= 1) { f.rt = -1; f.o = 0; } dirty = true; }
+      var ht = i === active ? 1 : 0;
+      if (f.h !== ht) { f.h = RM ? ht : ht > f.h ? Math.min(ht, f.h + dt / HL) : Math.max(ht, f.h - dt / HL); dirty = true; }
+    }
+    if (sh >= 0) { sh += dt; if (sh > .06) sh = -1; dirty = true; }
+  }
+  function col(h) { return 'rgb(' + Math.round(WHITE[0] + (ACC[0] - WHITE[0]) * h) + ',' + Math.round(WHITE[1] + (ACC[1] - WHITE[1]) * h) + ',' + Math.round(WHITE[2] + (ACC[2] - WHITE[2]) * h) + ')'; }
+  function render() {
+    dirty = false;
+    bz.setAttribute('transform', 'rotate(' + ang.toFixed(3) + ' 150 150)');
+    for (var i = 0; i < 2; i++) {
+      var f = F[i], a = f.sp[0], b = f.sp[1], c = col(f.h);
+      var txt = f.fmt(f.v); if (a.textContent !== txt) a.textContent = txt;
+      a.style.color = c; b.style.color = c;
+      if (f.rt >= 0 && f.o > .001) {   // the new number rolls in from below on +, from above on -; the old one leaves
+        var y = f.o * 48 * f.dir;
+        a.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+        var pt = f.fmt(f.prev); if (b.textContent !== pt) b.textContent = pt;
+        b.style.transform = 'translateY(' + (y - 48 * f.dir).toFixed(2) + 'px)'; b.style.opacity = f.o.toFixed(3);
+        a.style.opacity = (1 - f.o * .6).toFixed(3);
+      } else { a.style.transform = 'translateY(0px)'; a.style.opacity = '1'; b.style.opacity = '0'; }
+    }
+    // the documented vibration is not drawn: a real watch does not move on screen; the number roll shows each click
+  }
+
+  // ---------- layout ----------
+  var sc = 1;
+  function fit() {   // as the bezel scroll card: fit the width and the height of the tile, centred
+    var w = root.clientWidth || 300, h = root.clientHeight || 300; sc = Math.min(1, w / 300, h / 300);
+    wrap.style.transform = 'translateY(' + Math.max(0, (h - 300 * sc) / 2).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+  }
+  function loc(e) { var r = wrap.getBoundingClientRect(); return [(e.clientX - r.left) / sc, (e.clientY - r.top) / sc]; }
+  function finAt(x, y) { fin.style.left = x + 'px'; fin.style.top = y + 'px'; }
+  function finAng(d) { var r = (d - 90) * Math.PI / 180; finAt(150 + Math.cos(r) * 119, 150 + Math.sin(r) * 119); }
+
+  // ---------- input ----------
+  var armed = false;
+  function arm(v) { armed = v; root.classList.toggle('gw-eng', v); }
+  function tapAt(x, y) {
+    var sx = x - 44, sy = y - 44;
+    if (sy > 62 && sy < 140) {
+      if (Math.abs(sx - 42.4) < 30) setActive(0);
+      else if (Math.abs(sx - 107) < 30) setActive(1);
+      else if (Math.abs(sx - 162.5) < 28) toggleAp();
+    } else if (sy >= 156 && Math.abs(sx - 106) < 62) flash(setEl);
+  }
+  function pang(x, y) { return Math.atan2(y - 150, x - 150) * 180 / Math.PI; }
+  function beginDrag(x, y) {
+    if (auto && auto.seg) auto.seg = null;
+    spr = null; drag = { p: pang(x, y), a0: ang, sum: 0, s: [[performance.now(), ang]] }; vel = 0; root.classList.add('gw-drag'); kick();
+  }
+  function moveDrag(x, y) {
+    var p = pang(x, y), d = p - drag.p; if (d > 180) d -= 360; if (d < -180) d += 360; drag.p = p; drag.sum += d;
+    ang = drag.a0 + drag.sum;
+    var now = performance.now(); drag.s.push([now, ang]); while (drag.s.length > 2 && now - drag.s[0][0] > 80) drag.s.shift();
+    var s0 = drag.s[0]; if (now - s0[0] > 8) vel = (ang - s0[1]) / (now - s0[0]) * 1000;
+    dirty = true; kick();
+  }
+  function endDrag() {
+    if (!drag) return; var s = drag.s, a0 = s[0], b0 = s[s.length - 1];
+    var v = b0[0] - a0[0] > 8 && performance.now() - b0[0] < 80 ? (b0[1] - a0[1]) / (b0[0] - a0[0]) * 1000 : 0;
+    drag = null; root.classList.remove('gw-drag');
+    if (RM) { ang = Math.round(ang / DET) * DET; vel = 0; countDet(); dirty = true; }
+    else springTo(Math.round((ang + v * .05) / DET) * DET, v);   // snaps into the next detent, release velocity kept [estimated 50 ms projection]
+    kick();
+  }
+  var pend = null, gtap = null;
+  hit.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || drag) return; user();
+    var p = loc(e), r = Math.hypot(p[0] - 150, p[1] - 150);
+    if (e.pointerType === 'touch' && !armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), p: p }; return; }
+    arm(true);
+    if (r >= 104 && r <= 132) { beginDrag(p[0], p[1]); drag.pid = e.pointerId; try { hit.setPointerCapture(e.pointerId); } catch (err) {} }
+    else if (r < 104) pend = { id: e.pointerId, x: e.clientX, y: e.clientY, p: p };
+  });
+  hit.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (pend && e.pointerId === pend.id && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) > 8) pend = null;
+    if (drag && e.pointerId === drag.pid) { var p = loc(e); moveDrag(p[0], p[1]); }
+  });
+  hit.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (performance.now() - gtap.t < 500) { arm(true); tapAt(gtap.p[0], gtap.p[1]); } gtap = null; idle(); return; }
+    if (pend && e.pointerId === pend.id) { tapAt(pend.p[0], pend.p[1]); pend = null; }
+    if (drag && e.pointerId === drag.pid) endDrag();
+    idle();
+  });
+  hit.addEventListener('lostpointercapture', function (e) { if (drag && e.pointerId === drag.pid) { endDrag(); idle(); } });
+  hit.addEventListener('pointercancel', function (e) { gtap = null; pend = null; if (drag && e.pointerId === drag.pid) endDrag(); idle(); });
+  // the values wrap, so the wheel never reaches an end: it turns the bezel only while the tile is engaged (hover a moment,
+  // or click or tap it) and the pointer is on the watch; anywhere else the page scrolls
+  var wacc = 0;
+  ctx.wheel(hit, function (e) {
+    if (!armed || drag) return;
+    e.preventDefault(); user(); poke();
+    var d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 300 : 1), s = d > 0 ? 1 : -1;
+    if (Math.abs(d) >= 15) { wacc = 0; for (var n = Math.max(1, Math.round(Math.abs(d) / 100)); n > 0; n--) turn(s); }   // a mouse notch = one click
+    else { wacc += d; while (Math.abs(wacc) >= 40) { s = wacc > 0 ? 1 : -1; wacc -= s * 40; turn(s); } }   // trackpad: 40 px per click [estimated]
+    idle();
+  });
+  function turn(s) {
+    if (auto && auto.seg) auto.seg = null; var base = spr ? spr.t : Math.round(ang / DET) * DET;
+    if (RM) { spr = null; vel = 0; ang = base + s * DET; countDet(); dirty = true; kick(); return; }   // reduced motion: one jump per detent
+    springTo(base + s * DET); kick();
+  }
+  hit.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); user(); turn(k === 'ArrowUp' ? 1 : -1); idle(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); user(); setActive(k === 'ArrowLeft' ? 0 : 1); idle(); }
+  });
+  // the arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or leaving the tile
+  // releases it, so the fragment's own 4 s watchdog is gone
+  function poke() {}
+  ctx.onEngage(function (on) { arm(on); });
+
+  // ---------- idle demo: driven by the same loop, holds sleep on timers ----------
+  var auto = null, idleT = 0;
+  function stopAuto() {
+    if (!auto) return; clearTimeout(auto.t); var wasSeg = auto.seg; auto = null; fin.className = 'gw-fin';
+    if (wasSeg) springTo(Math.round(ang / DET) * DET, 0);
+  }
+  function user() { stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function startAuto() {
+    if (!vis || drag) { if (drag) idle(); return; }
+    stopAuto(); auto = { i: 0 }; var a = auto;
+    // press on the ring, turn, lift; tap a field; a fast spin shows the 5-minute jumps
+    var S = [
+      ['wait', 100], ['press', 40], ['rot', 75, 1000], ['lift'], ['wait', 650],
+      ['tap', 0], ['wait', 550], ['press', -50], ['rot', -45, 800], ['lift'], ['wait', 650],
+      ['tap', 1], ['wait', 550], ['press', 20], ['rot', RM ? 60 : 180, RM ? 900 : 420], ['lift'], ['wait', 900],
+      ['taps', 2], ['wait', 700], ['press', 130], ['rot', -60, 750], ['lift'], ['wait', 650],
+      ['tap', 0], ['wait', 500], ['press', -40], ['rot', 45, 800], ['lift'], ['wait', 600], ['tap', 1], ['wait', 1600]
+    ];
+    function wait(ms, fn) { a.t = setTimeout(function () { if (auto === a) { fn(); kick(); } }, ms); }
+    function next() {
+      if (auto !== a) return;
+      var s = S[a.i++ % S.length];
+      if (s[0] === 'wait') wait(s[1], next);
+      else if (s[0] === 'press') { a.f = s[1]; spr = null; ang = Math.round(ang / DET) * DET; finAng(a.f); fin.className = 'gw-fin on'; wait(130, next); }
+      else if (s[0] === 'rot' && RM) {   // reduced motion: the ring jumps one detent at a time, 420 ms apart, no in-between frames
+        var n = Math.round(Math.abs(s[1]) / DET), sg = s[1] > 0 ? 1 : -1;
+        (function one() { ang += sg * DET; a.f += sg * DET; finAng(a.f); countDet(); dirty = true; kick(); if (--n > 0) wait(420, one); else wait(420, next); })();
+      }
+      else if (s[0] === 'rot') { a.seg = { a0: ang, da: s[1], dur: s[2] / 1000, t: 0, f0: a.f, done: function () { a.f += s[1]; wait(120, next); } }; kick(); }
+      else if (s[0] === 'lift') { fin.className = 'gw-fin'; wait(150, next); }
+      else if (s[0] === 'tap' || s[0] === 'taps') {
+        var x = s[1] === 0 ? 86.4 : s[1] === 1 ? 151 : 206.5;
+        finAt(x, 152); fin.className = 'gw-fin on';
+        wait(170, function () { if (s[1] === 2) toggleAp(); else setActive(s[1]); fin.className = 'gw-fin'; wait(150, next); });
+      }
+    }
+    next();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { dirty = true; kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 150); } }
+      else { stopAuto(); clearTimeout(idleT); arm(false); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 150);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit(); render();
+  fxUid(root);   // the watch's SVG gradient ids get a per-instance suffix (after the bezel art is built)
+};
+CODE['galaxy-watch-bezel-picker'] = [
+  '// 24 detents of 15 degrees; one detent = one hour or one minute; clockwise raises the value',
+  'const DET = 15;',
+  'function click(dir, degPerSec) {',
+  '  const f = fields[active];                        // only the highlighted field follows the bezel',
+  '  if (active === MINS && degPerSec > 400) f.v = mod(Math.round(f.v / 5) * 5 + 5 * dir, 60);   // fast spin: by 5',
+  '  else f.v = mod(f.v + dir, f.n);                  // values wrap: 59 -> 00, 12 -> 1',
+  '  roll(f, dir);                                    // the new number rolls in from below (or above), 100 ms ease-out',
+  '}',
+  '// release: critically damped spring, 120 ms response, aimed 50 ms ahead and snapped to a detent',
+  'springTo(Math.round((angle + v * 0.05) / DET) * DET, v);'
+].join('\n');
+/* ---------- Wear OS edge-collapse list (gadgets round) ---------- */
+demos['wear-os-edge-collapse-list'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="wear-os-edge-collapse-list"><div class="wo-band wo-bt"></div><div class="wo-band wo-bb"></div><div class="wo-btn"></div><div class="wo-crown"><div class="wo-knurl"></div></div><div class="wo-case"></div><div class="wo-glass"></div><div class="wo-scr" tabindex="0" role="list" aria-label="Notifications"></div><div class="wo-sheen"></div><div class="wo-fin"></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  ctx.dragArea(root.querySelector('.wo-scr'));   // a finger swipe scrolls the page until the tile is tapped
+  var Q = function (s) { return root.querySelector(s); };
+  var scr = Q('.wo-scr'), cs = Q('.wo-case'), gl = Q('.wo-glass'), sh = Q('.wo-sheen'), crown = Q('.wo-crown'), knurl = Q('.wo-knurl'), btn = Q('.wo-btn'), fin = Q('.wo-fin'), bt = Q('.wo-bt'), bb = Q('.wo-bb');
+
+  // ---------- list content (invented, neutral). Lines are fixed so both engines wrap the same ----------
+  var DATA = [
+    { hd: 'Notifications' },
+    { ti: 'Coffee Break?', tm: 'now', bd: ['Step away and grab', 'a pick-me-up.'] },
+    { ti: 'Meeting soon', tm: '9:45', sub: 'Room 4B, 10:00', bd: ['Starts in 15 min'] },
+    { ti: 'Trail map', tm: '9:30', bd: ['Your 6.2 km loop', 'is saved offline.'] },
+    { ti: 'Delivered', tm: '9:12', bd: ['Left at your door'] },
+    { ti: 'Battery 80%', tm: '8:58', bd: ['Full in 25 min'] },
+    { ti: 'Rain soon', tm: '8:40', bd: ['Light rain from', '2 PM to 5 PM'] },
+    { ti: 'Timer done', tm: '8:15', bd: ['Pasta, 10 min'] },
+    { ti: 'Step goal', tm: '7:50', bd: ['8,000 steps today.', 'Keep it up.'] }
+  ];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var items = DATA.map(function (d) {
+    var it = document.createElement('div'); it.className = 'wo-it'; it.setAttribute('role', 'listitem');
+    if (d.hd) it.innerHTML = '<div class="wo-hd"><div class="wo-ct"><div class="wo-tx">' + esc(d.hd) + '</div></div></div>';
+    else it.innerHTML = '<div class="wo-card"><div class="wo-ct"><div class="wo-row"><div class="wo-ti">' + esc(d.ti) + '</div><div class="wo-tm">' + esc(d.tm) + '</div></div>' +
+      '<div class="wo-bd">' + d.bd.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' +
+      (d.sub ? '<div class="wo-sub">' + esc(d.sub) + '</div>' : '') + '</div></div>';   // TitleCardContent order: title row, 2 dp, content, 6 dp, subtitle [source: Card.kt]
+    scr.appendChild(it);
+    return { el: it, ct: it.querySelector('.wo-ct'), h: 64, pos: 0, th: 64, s: 1, ca: 1, ka: 1 };
+  });
+  var N = items.length;
+
+  // ---------- TransformingLazyColumn maths [source: androidx wear compose-material3 ResponsiveTransformationSpec.kt,
+  // TransitionAreaProgress.kt; foundation TransformingLazyColumnMeasuredItem.kt]. Re-implemented, not copied. ----------
+  var VH = 192;                       // viewport and screen size in dp [estimated: Pixel Watch 41 mm class = smallScreen 192 dp]
+  var SP = { minEl: .2, maxEl: .6, minTA: .35, maxTA: .55, scale: .7, cAlpha: .5, kAlpha: .5 };   // smallScreen() [source]
+  var PADH = 10, PADV = 20;           // 5.2 % and 10 % of 192 dp, rounded up [source: Padding.kt]
+  var GAP = 4;                        // Arrangement.spacedBy(4.dp) [source: TransformingLazyColumn.kt]
+  var DEN = 2.125;                    // px per dp, so transformedHeight can be ceil()ed in device pixels [estimated]
+  function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function ilerp(a, b, v) { return cl((v - a) / (b - a), 0, 1); }   // foundation inverseLerp clamps [source]
+  function bez(x1, y1, x2, y2) {     // CSS-style cubic bezier, Newton then bisection
+    function cx(t) { return ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t; }
+    function cy(t) { return ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t; }
+    function dx(t) { return 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1; }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x, i, d;
+      for (i = 0; i < 8; i++) { var e = cx(t) - x; if (Math.abs(e) < 1e-7) return cy(t); d = dx(t); if (Math.abs(d) < 1e-6) break; t -= e / d; }
+      var lo = 0, hi = 1; t = x;
+      for (i = 0; i < 40; i++) { var v = cx(t); if (Math.abs(v - x) < 1e-7) break; if (v > x) hi = t; else lo = t; t = (lo + hi) / 2; }
+      return cy(t);
+    };
+  }
+  var EASE = bez(.3, 0, .7, 1);       // CubicBezierEasing(0.3f, 0f, 0.7f, 1f) [source]
+  var rmOn = false;                   // Reduce motion: NoOp spec, no transforms [source]
+  // returns the eased progress (0 at the screen edge, 1 outside the transition area)
+  function prog(tF, bF) {
+    var relH = bF - tF, sr = ilerp(SP.minEl, SP.maxEl, relH);
+    var line = Math.min(SP.minTA + (SP.maxTA - SP.minTA) * sr, (1 + relH) / 2);
+    var p = bF < 1 - tF ? bF / line : (1 - tF) / line;
+    return EASE(cl(p, 0, 1));
+  }
+  function apply(o, tF, bF) {
+    if (rmOn) { o.s = 1; o.ca = 1; o.ka = 1; o.th = o.h; return; }
+    var e = prog(tF, bF);
+    o.s = SP.scale + (1 - SP.scale) * e; o.ca = SP.cAlpha + (1 - SP.cAlpha) * e; o.ka = SP.kAlpha + (1 - SP.kAlpha) * e;
+    o.th = Math.ceil(o.s * o.h * DEN - 1e-6) / DEN;    // transformedHeight = ceil(scale * measuredHeight) [source]
+  }
+  // Lay out outward from the anchor item (as the TLC measure pass does): below it, progress from (top, top + measured);
+  // above it, progress from (bottom - measured, bottom) [source: downward/upwardMeasuredItemScrollProgress]
+  var anc = 0, aoff = PADV;
+  function layout() {
+    var a = items[anc], i, o;
+    a.pos = aoff; apply(a, aoff / VH, (aoff + a.h) / VH);
+    for (i = anc + 1; i < N; i++) { o = items[i]; var t = items[i - 1].pos + items[i - 1].th + GAP; o.pos = t; apply(o, t / VH, (t + o.h) / VH); }
+    for (i = anc - 1; i >= 0; i--) { o = items[i]; var b = items[i + 1].pos - GAP; apply(o, (b - o.h) / VH, b / VH); o.pos = b - o.th; }
+  }
+  function lastBottom() { var o = items[N - 1]; return o.pos + o.th; }
+  function clampEnds() {
+    for (var k = 0; k < 40; k++) {
+      var e = 0;
+      if (items[0].pos > PADV) e = PADV - items[0].pos;
+      else if (lastBottom() < VH - PADV) e = VH - PADV - lastBottom();
+      if (Math.abs(e) < 1e-4) return; aoff += e; layout(); reanchor();
+    }
+  }
+  function reanchor() {
+    var best = 0, bd = 1e9;
+    for (var i = 0; i < N; i++) { var c = Math.abs(items[i].pos + items[i].th / 2 - VH / 2); if (c < bd) { bd = c; best = i; } }
+    if (best !== anc) { anc = best; aoff = items[best].pos; layout(); }
+  }
+  var dirty = true;
+  // d > 0 moves the content up (finger moving up). Returns the part of d that was used.
+  function scrollBy(d) {
+    if (!d) return 0;
+    var ref = items[anc].pos, refI = anc;
+    aoff -= d; layout(); clampEnds(); reanchor();
+    dirty = true;
+    return ref - items[refI].pos;
+  }
+  function canScroll(dir) { return dir > 0 ? lastBottom() > VH - PADV + .25 : items[0].pos < PADV - .25; }
+  function toTop() { anc = 0; aoff = PADV; layout(); clampEnds(); reanchor(); dirty = true; }
+
+  // ---------- fling: Android spline decay [source: compose animation SplineBasedDecay.kt + FlingCalculator.kt], friction 0.015
+  // [source: ViewConfiguration scroll friction], 0.84 physical coefficient, in dp so density = 1 ----------
+  var SPL = (function () {
+    var n = 100, P1 = .5 * .35, P2 = 1 - 1 * (1 - .35), pos = new Float64Array(n + 1), xMin = 0;
+    for (var i = 0; i < n; i++) {
+      var al = i / n, xMax = 1, x, tx, co;
+      while (true) { x = xMin + (xMax - xMin) / 2; co = 3 * x * (1 - x); tx = co * ((1 - x) * P1 + x * P2) + x * x * x; if (Math.abs(tx - al) < 1e-5) break; if (tx > al) xMax = x; else xMin = x; }
+      pos[i] = co * ((1 - x) * .5 + x) + x * x * x;
+    }
+    pos[n] = 1; return pos;
+  })();
+  function splinePos(t) { t = cl(t, 0, 1); var i = Math.floor(100 * t); if (i >= 100) return 1; var a = i / 100; return SPL[i] + (t - a) * (SPL[i + 1] - SPL[i]) * 100; }
+  var DECEL = Math.log(.78) / Math.log(.9), FC = .015 * 9.80665 * 39.37 * 160 * .84;
+  var fl = null;
+  function fling(v) {   // v in dp/s, positive = content moves up
+    fl = null; if (Math.abs(v) < 1) return;
+    var l = Math.log(.35 * Math.abs(v) / FC);
+    fl = { t: 0, dur: Math.exp(l / (DECEL - 1)), dist: FC * Math.exp(DECEL / (DECEL - 1) * l), sg: v > 0 ? 1 : -1, done: 0 };
+    kick();
+  }
+  function stepFling(h) {
+    if (!fl) return;
+    fl.t += h; var x = fl.dist * fl.sg * splinePos(fl.t / fl.dur), d = x - fl.done; fl.done = x;
+    var u = scrollBy(d); spinCrown(0);
+    if (Math.abs(u - d) > .01 || fl.t >= fl.dur) fl = null;   // hit the end of the list: the fling stops there
+  }
+  // ---------- rotary crown: wheel / crown deltas are eased in [estimated: smooth rotary scroll, ~50 ms time constant] ----------
+  var rot = 0, crownY = 0;
+  function stepRot(h) {
+    if (Math.abs(rot) < .02) { if (rot) { scrollBy(rot); rot = 0; } return; }
+    var m = rot * (1 - Math.exp(-h / .05)); rot -= m; var u = scrollBy(m); if (Math.abs(u - m) > .01) rot = 0;
+  }
+  function spinCrown(dp) { crownY = (crownY + dp * .35) % 3; knurl.style.transform = 'translateY(' + (-crownY * 2).toFixed(2) + 'px)'; }
+
+  // ---------- geometry of the tile ----------
+  var k = 1, sx = 0, sy = 0, D = 0, W = 0, H = 0;
+  function measure() {
+    for (var i = 0; i < N; i++) { var el = items[i].el, tr = el.style.transform; el.style.transform = "none"; items[i].h = Math.round(el.getBoundingClientRect().height / k); el.style.transform = tr; }
+    layout(); clampEnds(); reanchor(); dirty = true;
+  }
+  function fit() {
+    W = root.clientWidth; H = root.clientHeight; if (!W || !H) return;
+    var BZ = 14, RG = 8;   // metal ring ~8 dp [estimated: build spec]; black glass border round the active area 14 dp [estimated: not measured]
+    D = Math.floor(Math.min(H * .86, W * .7) / (1 + 2 * (BZ + RG) / VH)); k = D / VH;
+    var cx = Math.round(W / 2), cy = Math.round(H / 2);
+    sx = cx - D / 2; sy = cy - D / 2;
+    var g = (D / 2 + BZ * k), c = g + RG * k;
+    function box(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+    box(cs, cx - c, cy - c, 2 * c, 2 * c); box(gl, cx - g, cy - g, 2 * g, 2 * g); box(sh, cx - g, cy - g, 2 * g, 2 * g);
+    box(scr, sx, sy, D, D); scr.style.fontSize = k + 'px';
+    var bw = Math.round(c * 1.02); box(bt, cx - bw / 2, -20, bw, cy - c * .7 + 20); box(bb, cx - bw / 2, cy + c * .7, bw, H - (cy + c * .7) + 20);
+    var crH = Math.round(16 * k), crW = Math.round(7 * k);   // crown [estimated: build spec says ~12 dp; drawn 16 dp so it reads at tile size]
+    box(crown, cx + c - 2, cy - crH / 2, crW, crH);
+    var btH = Math.round(16 * k);   // flush side button below the crown [estimated: build spec]
+    box(btn, cx + c * Math.cos(.42) - 3, cy + c * Math.sin(.42) - btH / 2, Math.max(4, Math.round(4 * k)), btH);
+    var fd = Math.round(34 * k); fin.style.width = fin.style.height = fd + 'px';
+    measure(); render();
+  }
+  function render() {
+    if (!dirty) return; dirty = false;
+    for (var i = 0; i < N; i++) {
+      var o = items[i], vis = o.pos + o.th > -2 && o.pos < VH + 2;
+      if (!vis) { if (o.el.style.visibility !== 'hidden') o.el.style.visibility = 'hidden'; continue; }
+      if (o.el.style.visibility) o.el.style.visibility = '';
+      // container layer: scale about the top centre (centre pivot + translationY = -h(1-s)/2) and container alpha;
+      // the content layer inside it adds content alpha [source: Surface.kt layer order]
+      o.el.style.transform = 'translate3d(0,' + (o.pos * k).toFixed(2) + 'px,0) scale(' + o.s.toFixed(4) + ')';
+      o.el.style.opacity = o.ca.toFixed(3);
+      o.ct.style.opacity = o.ka.toFixed(3);
+    }
+  }
+
+  // ---------- one rAF loop, fixed 120 Hz step ----------
+  var raf = 0, last = 0, acc = 0, vis = false, frozen = false, STEP = 1 / 120;
+  function busy() { return !!(fl || Math.abs(rot) > 0 || (auto && auto.moving)); }
+  function kick() { if (!raf && vis && !frozen) { last = 0; raf = requestAnimationFrame(tick); } }
+  function tick(now) {
+    raf = 0; if (frozen || !vis) return;
+    var dt = last ? Math.min(.05, (now - last) / 1000) : STEP; last = now; acc += dt;
+    while (acc >= STEP - 1e-9) { acc -= STEP; stepAuto(STEP); stepFling(STEP); stepRot(STEP); }
+    render();
+    if (busy() && !raf) { raf = requestAnimationFrame(tick); }
+  }
+
+  // ---------- touch / mouse drag with release velocity ----------
+  var drag = null;
+  function beginDrag(y, auto_) { fl = null; rot = 0; drag = { y: y, s: [[performance.now(), y]], auto: !!auto_ }; root.classList.add('wo-drag'); }
+  function moveDrag(y) {
+    if (!drag) return; var d = (drag.y - y) / k; drag.y = y; var now = performance.now();
+    drag.s.push([now, y]); while (drag.s.length > 2 && now - drag.s[0][0] > 100) drag.s.shift();
+    scrollBy(d); spinCrown(0); render();
+  }
+  function endDrag(vo) {
+    if (!drag) return; var s = drag.s, a = s[0], b = s[s.length - 1], now = performance.now();
+    var v = b[0] - a[0] > 8 && now - b[0] < 80 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / k : 0;   // dp/s [estimated: simple 100 ms window, not Compose's LSQ tracker]
+    if (vo !== undefined) v = vo;
+    drag = null; root.classList.remove('wo-drag'); fling(v);
+  }
+  function locY(e) { return e.clientY - scr.getBoundingClientRect().top; }
+  var gtap = null;
+  scr.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return; user();
+    if (e.pointerType === 'touch' && !root.classList.contains('wo-eng')) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    if (e.pointerType !== 'touch') root.classList.add('wo-eng');
+    if (drag && !drag.auto) return;
+    beginDrag(locY(e)); drag.pid = e.pointerId; try { scr.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  scr.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (!drag || drag.auto || e.pointerId !== drag.pid) return; moveDrag(locY(e));
+  });
+  function up(e) {
+    if (gtap && e.pointerId === gtap.id) { if (e.type === 'pointerup' && performance.now() - gtap.t < 500) root.classList.add('wo-eng'); gtap = null; idle(); return; }
+    if (drag && !drag.auto && e.pointerId === drag.pid) { endDrag(); idle(); return; }
+    clearTimeout(idleT); idleT = setTimeout(startAuto, e.pointerType === 'touch' ? 1500 : 5000);   // a swipe the page took: the demo comes back
+  }
+  scr.addEventListener('pointerup', up); scr.addEventListener('pointercancel', up);
+  scr.addEventListener('lostpointercapture', function (e) { if (drag && !drag.auto && e.pointerId === drag.pid) { endDrag(); idle(); } });
+  // wheel = rotary crown. Only taken while the tile is engaged and the list can still move that way, so the page keeps scrolling.
+  ctx.wheel(root, function (e) {
+    if (!root.classList.contains('wo-eng')) return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 300 : 1) * .4;   // ~40 dp per mouse notch [estimated]
+    if (!dy || !canScroll(dy > 0 ? 1 : -1)) return;
+    e.preventDefault(); user(); fl = null; rot += dy; spinCrown(dy); idle(); kick();
+  });
+  scr.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowDown' ? 40 : e.key === 'ArrowUp' ? -40 : e.key === 'PageDown' ? 120 : e.key === 'PageUp' ? -120 : 0;
+    if (!d) return; e.preventDefault(); user(); rot += d; spinCrown(d); idle(); kick();
+  });
+  // the arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere, leaving the tile or the
+  // page taking the wheel releases it, so the fragment's own 4 s watchdog is gone
+  function off() { root.classList.remove('wo-eng'); }
+  ctx.onEngage(function (on) { if (on) root.classList.add('wo-eng'); else off(); });
+  function mq(m, fn) { if (!window.matchMedia) return; var l = matchMedia(m); fn(l.matches); var h = function () { fn(l.matches); layout(); clampEnds(); reanchor(); dirty = true; render(); if (auto) startAuto(); }; if (l.addEventListener) ctx.on(l, 'change', h); else if (l.addListener) { l.addListener(h); ctx.offs.push(function () { l.removeListener(h); }); } }
+  mq('(prefers-reduced-motion: reduce)', function (v) { rmOn = v; });
+
+  // ---------- idle demo, driven by the same loop; holds sleep on a timer ----------
+  // drag up slowly through the list, let go, flick to the end, turn the crown back a little, flick back to the top.
+  var auto = null, idleT = 0;
+  function smooth(x) { return x * x * (3 - 2 * x); }
+  function finAt(y) { fin.style.left = (sx + 128 * k - fin.offsetWidth / 2) + 'px'; fin.style.top = (sy + y * k - fin.offsetHeight / 2) + 'px'; }
+  function plan() {
+    if (rmOn) return [['wait', 250], ['drag', 150, 50, 1600, smooth], ['lift', 0], ['wait', 1200], ['drag', 150, 40, 1600, smooth], ['lift', 0], ['wait', 1200],
+      ['crown', -110, 1400], ['wait', 1200], ['top'], ['wait', 1400]];
+    return [['wait', 250], ['drag', 150, 62, 1100, smooth], ['wait', 250], ['lift', 0], ['wait', 900],
+      ['drag', 140, 92, 110, null], ['lift', 1500], ['wait', 1500],
+      ['crown', -90, 1300], ['wait', 900],
+      ['drag', 60, 110, 110, null], ['lift', -1550], ['wait', 1800]];
+  }
+  function startAuto() {
+    if (!vis || !W) return; if (drag && !drag.auto) { idle(); return; }
+    stopAuto(); auto = { q: plan(), i: -1, moving: false, t: 0 }; next();
+  }
+  function next() {
+    if (!auto) return; auto.i++;
+    if (auto.i >= auto.q.length) { auto.q = plan(); auto.i = 0; }
+    var s = auto.q[auto.i]; auto.t = 0; auto.moving = false;
+    if (s[0] === 'wait') { auto.to = setTimeout(next, s[1]); kick(); return; }
+    if (s[0] === 'lift') { fin.classList.remove('on'); endDrag(s[1]); next(); return; }
+    if (s[0] === 'top') { toTop(); render(); next(); return; }
+    if (s[0] === 'drag') { finAt(s[1]); fin.classList.add('on'); beginDrag(s[1] * k, true); auto.ly = s[1]; }
+    if (s[0] === 'crown') auto.done = 0;
+    auto.moving = true; kick();
+  }
+  function stepAuto(h) {
+    if (!auto || !auto.moving) return; var s = auto.q[auto.i]; auto.t += h * 1000;
+    var x = Math.min(1, auto.t / s[3 - (s[0] === 'crown' ? 1 : 0)]);
+    if (s[0] === 'drag') { var e = s[4] ? s[4](x) : x, y = s[1] + (s[2] - s[1]) * e; finAt(y); moveDrag(y * k); }
+    else if (s[0] === 'crown') { var tgt = s[1] * smooth(x), d = tgt - auto.done; auto.done = tgt; scrollBy(d); spinCrown(d); }
+    if (x >= 1) { auto.moving = false; next(); }
+  }
+  function stopAuto() { if (!auto) return; clearTimeout(auto.to); auto = null; fin.classList.remove('on'); if (drag && drag.auto) { drag = null; root.classList.remove('wo-drag'); } }
+  function user() { stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); if (!drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, 300); } }
+      else { stopAuto(); clearTimeout(idleT); fl = null; rot = 0; off(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else { vis = true; idleT = setTimeout(startAuto, 300); }
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(); });
+};
+CODE['wear-os-edge-collapse-list'] = [
+  '// androidx Wear Compose TransformingLazyColumn, small screen spec: a pure function of the scroll position',
+  'function progress(top, h, H = 192) {               // dp; H is the screen height',
+  '  const t = top / H, b = (top + h) / H, rel = b - t;',
+  '  const size = clamp((rel - 0.2) / 0.4, 0, 1);      // inverseLerp(0.2, 0.6, rel)',
+  '  const line = Math.min(0.35 + 0.2 * size, (1 + rel) / 2);',
+  '  const p = b < 1 - t ? b / line : (1 - t) / line;  // the top area or the bottom area',
+  '  return ease(clamp(p, 0, 1));                      // cubic-bezier(0.3, 0, 0.7, 1)',
+  '}',
+  '// the card scales about its top centre; container and content alpha multiply (0.25 for text at the edge)',
+  'card.style.transform = `translateY(${y}px) scale(${0.7 + 0.3 * e})`;',
+  'card.style.opacity = 0.5 + 0.5 * e; content.style.opacity = 0.5 + 0.5 * e;',
+  '// layout height = ceil(scale * measured height), so the neighbours close up; 4 dp gaps'
+].join('\n');
+/* ---------- Watch Flow face (gadgets round) ---------- */
+demos['watch-flow-face'] = function (st0, lx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="watch-flow-face" role="img" tabindex="0" aria-label="An Apple Watch showing the watchOS 26 Flow face: large glass numerals 10 over 09 in front of a liquid orb of peach and magenta colour that sloshes when you tilt the watch. Move the pointer over the watch, or tap and then drag, to tilt it."><div class="wf-sc"><div class="wf-band wf-top" aria-hidden="true"></div><div class="wf-band wf-bot" aria-hidden="true"></div><div class="wf-case" aria-hidden="true"><div class="wf-glass"><canvas class="wf-scr"></canvas><i class="wf-sheen"></i></div><i class="wf-crown"></i><i class="wf-btn"></i></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(lx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  lx.dragArea(root);   // a finger drag tilts only after a tap on the tile; before that a swipe scrolls the page
+  var cv = root.querySelector('.wf-scr'), ctx = cv.getContext('2d');
+  var SW = 150, SH = 180;                       // screen in CSS px; 416 x 496 grid ratio 0.84 [estimated: Series 10/11 46 mm]
+  var FW = 60, FH = 72;                         // low resolution colour field, upscaled smooth = soft liquid edge
+  var fcv = document.createElement('canvas'); fcv.width = FW; fcv.height = FH;
+  var fctx = fcv.getContext('2d'), fimg = fctx.createImageData(FW, FH), fd = fimg.data;
+  // glass fill field: same orb, strongly blurred, brightened, with a brightness floor, so a digit never goes dark over black
+  var gcv = document.createElement('canvas'); gcv.width = FW; gcv.height = FH;
+  var gfx = gcv.getContext('2d'), gimg = gfx.createImageData(FW, FH), gd = gimg.data, bt = new Float32Array(FW * FH * 3), bt2 = new Float32Array(FW * FH * 3);
+  var G = document.createElement('canvas'), gctx = G.getContext('2d');   // glyph layer
+  var SH2 = document.createElement('canvas'), MK = document.createElement('canvas'), RIM = document.createElement('canvas'), RC = document.createElement('canvas'), rctx = RC.getContext('2d');
+  var dpr = 1;
+
+  // ---------- own rounded glyphs (stroke paths), unit cell 100 x 127, stroke 29 % of width [measured: MacStories image, "0" strokes 68 and 64 px of 234 px at 2x; 9to5Mac hero 29 of 107 px] ----------
+  // drawn at 31 %: at 29 % the edge shade and rim made the strokes read thinner than the image in the 2x side-by-side [estimated: visual correction]
+  var ST = 31, I = ST / 2;
+  function rrect(p, x0, y0, x1, y1, r) { p.moveTo(x0 + r, y0); p.lineTo(x1 - r, y0); p.arcTo(x1, y0, x1, y0 + r, r); p.lineTo(x1, y1 - r); p.arcTo(x1, y1, x1 - r, y1, r); p.lineTo(x0 + r, y1); p.arcTo(x0, y1, x0, y1 - r, r); p.lineTo(x0, y0 + r); p.arcTo(x0, y0, x0 + r, y0, r); p.closePath(); }
+  var GL = {
+    '0': function (p) { rrect(p, I, I, 100 - I, 127 - I, 35); },
+    '1': function (p) { p.moveTo(26, 34); p.lineTo(60, I); p.lineTo(60, 127 - I); },
+    '9': function (p) { p.moveTo(100 - I, 46); p.bezierCurveTo(100 - I, 26, 80, I, 50, I); p.bezierCurveTo(22, I, I, 28, I, 46); p.bezierCurveTo(I, 66, 30, 80, 50, 80); p.bezierCurveTo(74, 80, 100 - I, 66, 100 - I, 46);
+      p.lineTo(100 - I, 66); p.bezierCurveTo(100 - I, 100, 76, 127 - I, 40, 127 - I); }
+  };
+  var TIME = ['1', '0', '0', '9'];             // invented time 10:09, hours over minutes [source: Face Gallery tile and MacStories]
+  // layout [measured: MacStories review image, rounded style]: digit 34.5 % of screen width, 1.27 tall, 5.5 % column and row gaps, block 78 % of the width
+  var CW = SW * .345, CH = CW * 1.27, GX = SW * .055, GY = SW * .055;
+  var BX = (SW - 2 * CW - GX) / 2, BY = (SH - 2 * CH - GY) / 2;
+  function glyphPaths(c, s) {
+    for (var i = 0; i < 4; i++) {
+      var ox = BX + (i % 2) * (CW + GX), oy = BY + (i >> 1) * (CH + GY);
+      c.save(); c.scale(s, s); c.translate(ox, oy); c.scale(CW / 100, CW / 100);
+      c.beginPath(); GL[TIME[i]](c); c.restore(); c.stroke();
+    }
+  }
+  function strokeAll(c, w, s) { c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = w * s * CW / 100; glyphPaths(c, s); }
+  function sized(c) { c.width = Math.round(SW * dpr); c.height = Math.round(SH * dpr); return c.getContext('2d'); }
+
+  function fit() {
+    dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    ctx = sized(cv); gctx = sized(G); rctx = sized(RC); rctx.imageSmoothingEnabled = true;
+    var m = sized(MK); m.strokeStyle = '#fff'; strokeAll(m, ST, dpr);
+    // rim: a soft bright band just inside the glyph edge, about 1.5 px each side [estimated: Liquid Glass look; MacStories image shows a light edge]
+    var r = sized(RIM); r.strokeStyle = '#fff'; strokeAll(r, ST, dpr); r.globalCompositeOperation = 'destination-out'; strokeAll(r, ST - 3 / (CW / 100), dpr);
+    // shade: inner shadow on the left and lower edges, the dark refracted rim seen in the image (#4B4B4C) [measured: pixel sample]
+    var tmp = document.createElement('canvas'), t = sized(tmp);
+    t.fillStyle = '#000'; t.fillRect(0, 0, tmp.width, tmp.height); t.globalCompositeOperation = 'destination-out'; t.drawImage(MK, 4.5 * dpr, -2.5 * dpr);
+    var s = sized(SH2), big = 4000;
+    s.shadowColor = 'rgba(10,8,12,.85)'; s.shadowBlur = 6 * dpr; s.shadowOffsetX = big; s.drawImage(tmp, -big, 0);
+    s.shadowColor = 'transparent'; s.globalCompositeOperation = 'destination-in'; s.drawImage(MK, 0, 0);
+    draw();
+  }
+
+  // ---------- colour field: orb of peach core with magenta flame edge on black ----------
+  // colours [measured: MacStories image, 12 px patch means]: glyph peach #DDA78C, background peach #B4866E (= 0.81 of glyph),
+  // background magenta up to #CD5AC6, edge magenta #361038. Background drawn at 0.81 so the glass reads brighter.
+  var PE = [221, 167, 140], MB = [255, 110, 245], MD = [54, 16, 56];
+  function sm(a, b, x) { x = (x - a) / (b - a); return x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); }
+  var st = { ox: 0, oy: 0, ovx: 0, ovy: 0, cx: 0, cy: 0, cvx: 0, cvy: 0, tx: 0, ty: 0, ph: 0, sw: 0, t: 0 };
+  function field() {
+    var t = st.t, th = st.ph, drx = 0, dry = 0;
+    if (!rmOn) { drx = .06 * Math.sin(t * 2 * Math.PI / 9); dry = .06 * Math.sin(t * 2 * Math.PI / 13 + 1); }   // idle drift 9 s / 13 s, 6 % [estimated]
+    var ocx = .5 + st.ox + drx, ocy = .6 + st.oy + dry, ccx = .52 + st.cx + drx * .8, ccy = .64 + st.cy + dry * .8;
+    var ol = [], cl = [], k;
+    for (k = 0; k < 4; k++) { var a = th + k * Math.PI / 2; ol.push(.22 * Math.cos(a), .3 * Math.sin(a)); }
+    for (k = 0; k < 3; k++) { var b = -th * .7 + k * 2.094; cl.push(.09 * Math.cos(b), .12 * Math.sin(b)); }
+    var p = 0;
+    for (var j = 0; j < FH; j++) {
+      var v = (j + .5) / FW;
+      for (var i = 0; i < FW; i++) {
+        var u = (i + .5) / FW;
+        var x = u - ocx + .045 * Math.sin(7 * v + t * 1.7 + 2 * Math.sin(3 * u - t * .6)) + .03 * Math.sin(15 * v - t * 2.3 + 4 * u),
+            y = v - ocy + .035 * Math.sin(6 * u - t * 1.3);
+        var o = 0;
+        for (k = 0; k < 8; k += 2) { var dx = x - ol[k], dy = y - ol[k + 1]; o += Math.exp(-(dx * dx + dy * dy) * 5.2); }   // lobe falloff 5.2: orb wide enough to keep covering most of the screen at the 30 % offset [estimated]
+        var x2 = u - ccx + .012 * Math.sin(9 * v + t * 1.1), y2 = (v - ccy) * .78, c = 0;
+        for (k = 0; k < 6; k += 2) { var ex = x2 - cl[k], ey = y2 - cl[k + 1]; c += Math.exp(-(ex * ex + ey * ey) * 14); }
+        var pa = sm(.12, .6, o), pb = sm(.55, 1.15, o), pm = sm(.62, .78, c);
+        var mr = (MD[0] + (MB[0] - MD[0]) * pb) * pa, mg = (MD[1] + (MB[1] - MD[1]) * pb) * pa, mb = (MD[2] + (MB[2] - MD[2]) * pb) * pa;
+        fd[p] = mr + (PE[0] - mr) * pm; fd[p + 1] = mg + (PE[1] - mg) * pm; fd[p + 2] = mb + (PE[2] - mb) * pm; fd[p + 3] = 255; p += 4;
+      }
+    }
+    fctx.putImageData(fimg, 0, 0);
+    glassField();
+  }
+  // glass colours [measured: MacStories "20 33", 10 px patch means at 2x]: over peach #DDA78C (= the orb core), over magenta #EB5DF1
+  // (about 1.15 x the background magenta), over black or the dark edge #E598AE. So: blur (radius 6 of 60 cells) x 1.15 [estimated: fitted
+  // to those patches], then lift anything darker than luma 140 toward #E598AE [measured colour, floor level estimated].
+  var GB = 6, GK = 1.15, GF = [229, 152, 174], GL0 = 140;
+  function glassField() {
+    var i, j, k, s0, s1, s2, n, q, R = GB;
+    for (j = 0; j < FH; j++) {                                      // horizontal box blur, edge clamped
+      s0 = s1 = s2 = 0; n = 0;
+      for (i = -R; i <= R; i++) { q = (j * FW + Math.max(0, Math.min(FW - 1, i))) * 4; s0 += fd[q]; s1 += fd[q + 1]; s2 += fd[q + 2]; }
+      for (i = 0; i < FW; i++) {
+        k = (j * FW + i) * 3; n = 2 * R + 1; bt[k] = s0 / n; bt[k + 1] = s1 / n; bt[k + 2] = s2 / n;
+        var a = (j * FW + Math.max(0, i - R)) * 4, b = (j * FW + Math.min(FW - 1, i + R + 1)) * 4;
+        s0 += fd[b] - fd[a]; s1 += fd[b + 1] - fd[a + 1]; s2 += fd[b + 2] - fd[a + 2];
+      }
+    }
+    for (i = 0; i < FW; i++) {                                      // vertical box blur
+      s0 = s1 = s2 = 0;
+      for (j = -R; j <= R; j++) { q = (Math.max(0, Math.min(FH - 1, j)) * FW + i) * 3; s0 += bt[q]; s1 += bt[q + 1]; s2 += bt[q + 2]; }
+      for (j = 0; j < FH; j++) {
+        k = (j * FW + i) * 3; n = 2 * R + 1; bt2[k] = s0 / n; bt2[k + 1] = s1 / n; bt2[k + 2] = s2 / n;
+        var c = (Math.max(0, j - R) * FW + i) * 3, d = (Math.min(FH - 1, j + R + 1) * FW + i) * 3;
+        s0 += bt[d] - bt[c]; s1 += bt[d + 1] - bt[c + 1]; s2 += bt[d + 2] - bt[c + 2];
+      }
+    }
+    for (k = 0, q = 0; k < FW * FH * 3; k += 3, q += 4) {
+      var r = bt2[k] * GK, g = bt2[k + 1] * GK, bb = bt2[k + 2] * GK, L = .299 * r + .587 * g + .114 * bb;
+      if (L < GL0) { var f = (GL0 - L) / GL0; f = Math.min(1, f * 1.6); r += (GF[0] - r) * f; g += (GF[1] - g) * f; bb += (GF[2] - bb) * f; }
+      gd[q] = r; gd[q + 1] = g; gd[q + 2] = bb; gd[q + 3] = 255;
+    }
+    gfx.putImageData(gimg, 0, 0);
+  }
+  function draw() {
+    if (!cv.width) return;
+    field();
+    var W = cv.width, H = cv.height;
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.globalAlpha = .81; ctx.drawImage(fcv, 0, 0, W, H); ctx.globalAlpha = 1;
+    // glass numerals: the orb seen through them is minified around the block centre and shifted against the tilt (refraction fake) [estimated]
+    gctx.globalCompositeOperation = 'source-over'; gctx.clearRect(0, 0, W, H); gctx.drawImage(MK, 0, 0);
+    gctx.globalCompositeOperation = 'source-in'; gctx.imageSmoothingEnabled = true; gctx.imageSmoothingQuality = 'high';
+    // opaque glass: filled from the blurred, brightened, floored glass field (see glassField), not see-through
+    var z = .86, sx = -(st.ox) * W * .12, sy = -(st.oy) * W * .12;
+    gctx.drawImage(gcv, W * (1 - z) / 2 + sx, H * (1 - z) / 2 + sy, W * z, H * z);
+    gctx.globalCompositeOperation = 'source-over'; gctx.globalAlpha = .75; gctx.drawImage(SH2, 0, 0); gctx.globalAlpha = 1;
+    // soft rim highlight lit by the glass colour (#F3C0A5 edge on #DDA78C glass) [measured: pixel sample]; about 3 px wide, low alpha [estimated]
+    rctx.globalCompositeOperation = 'source-over'; rctx.clearRect(0, 0, W, H); rctx.drawImage(RIM, 0, 0); rctx.globalCompositeOperation = 'source-in'; rctx.drawImage(gcv, 0, 0, W, H);
+    gctx.globalCompositeOperation = 'lighter'; gctx.globalAlpha = .22; gctx.drawImage(RC, 0, 0); gctx.globalAlpha = .05; gctx.drawImage(RIM, 0, 0); gctx.globalAlpha = 1;
+    gctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(G, 0, 0);
+  }
+
+  // ---------- motion: two fixed-step springs (orb edge and heavier core) = liquid with inertia ----------
+  // orb: response 0.6 s, damping 0.8; core: response 0.9 s, damping 0.75 [estimated: no official Flow values]
+  function kd(resp, damp) { var k = Math.pow(2 * Math.PI / resp, 2); return [k, 2 * damp * Math.sqrt(k)]; }
+  // offset = full tilt x 30 % of screen width [measured roughly: handheld video, field slides 30 to 40 % of the width; lower end used]
+  var SO = kd(.6, .8), SC = kd(.9, .75), DT = 1 / 240, MAXOFF = .30;
+  function step(dt) {
+    var tx = st.tx * MAXOFF, ty = st.ty * MAXOFF * 1.1;
+    st.ovx += (SO[0] * (tx - st.ox) - SO[1] * st.ovx) * dt; st.ovy += (SO[0] * (ty - st.oy) - SO[1] * st.ovy) * dt;
+    st.ox += st.ovx * dt; st.oy += st.ovy * dt;
+    st.cvx += (SC[0] * (tx * 1.15 - st.cx) - SC[1] * st.cvx) * dt; st.cvy += (SC[0] * (ty * 1.15 - st.cy) - SC[1] * st.cvy) * dt;
+    st.cx += st.cvx * dt; st.cy += st.cvy * dt;
+    st.ph += (rmOn ? 0 : .22) * dt;                                // slow lobe turn, 0.22 rad/s [estimated]
+    st.t += dt;
+  }
+  function settled() { return Math.abs(st.ovx) + Math.abs(st.ovy) + Math.abs(st.cvx) + Math.abs(st.cvy) < 1e-4 && Math.abs(st.tx * MAXOFF - st.ox) < 1e-4 && Math.abs(st.ty * MAXOFF * 1.1 - st.oy) < 1e-4; }
+  function moving() { return Math.abs(st.ovx) + Math.abs(st.ovy) + Math.abs(st.cvx) + Math.abs(st.cvy) > .01 || Math.abs(st.tx * MAXOFF - st.ox) + Math.abs(st.ty * MAXOFF * 1.1 - st.oy) > .002; }
+
+  // ---------- auto demo: a pure function of its own clock, so seek() can replay it ----------
+  // wrist tilts right, left-down, down, up, level; 8 s cycle [estimated]
+  var PATH = [[0, 0, 0], [.2, .9, -.3], [1.6, -.85, .5], [3.0, .2, .95], [4.4, -.35, -.9], [5.8, 0, 0]], CYC = 8;
+  function autoTarget(at) { var c = at % CYC, r = PATH[0]; for (var i = 0; i < PATH.length; i++) if (c >= PATH[i][0]) r = PATH[i]; return r; }
+
+  var RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null, rmOn = !!(RMQ && RMQ.matches);
+  var vis = true, raf = 0, tmr = 0, last = 0, acc = 0, quiet = 0, frozen = false, auto = false, autoT0 = 0, idleT = 0, rmT = 0, rmI = 0;
+  // frame budget: full rate while the user moves the springs; the auto demo and the idle drift run at 30 fps (timer between
+  // frames); with no auto demo and no motion for 3 s the loop sleeps until the next input or auto start [estimated: cost limit, not a device value]
+  var DRIFT_MS = 22, QUIET_MS = 3000;   // 22 ms timer + the wait for the next vsync = about 30 fps
+  function kick() {
+    if (raf || !vis || frozen) return;
+    if (tmr) { clearTimeout(tmr); tmr = 0; } else last = 0;        // from deep sleep: restart the clock; from a 30 fps gap: keep it
+    raf = requestAnimationFrame(frame);
+  }
+  function frame(now) {
+    raf = 0; if (!vis || frozen) return;
+    if (rmOn) { snap(); draw(); return; }                          // reduced motion: no loop, one still frame per change
+    if (!last) last = now; acc += Math.min(.1, (now - last) / 1000); last = now;
+    while (acc >= DT) {
+      if (auto) { var r = autoTarget(st.t - autoT0); st.tx = r[1]; st.ty = r[2]; }
+      step(DT); acc -= DT;
+    }
+    draw();
+    if (raf) return;   // something in this frame already asked for the next one
+    var mv = moving(); if (mv) quiet = now;
+    if (mv && !auto) { raf = requestAnimationFrame(frame); return; }
+    if (!quiet) quiet = now;
+    if (auto || now - quiet < QUIET_MS) { clearTimeout(tmr); tmr = setTimeout(function () { tmr = 0; if (!raf && vis && !frozen) raf = requestAnimationFrame(frame); }, DRIFT_MS); }
+    else last = 0;                                                  // deep sleep: nothing scheduled
+  }
+  function snap() { st.ox = st.tx * MAXOFF; st.oy = st.ty * MAXOFF * 1.1; st.cx = st.ox * 1.15; st.cy = st.oy * 1.15; st.ovx = st.ovy = st.cvx = st.cvy = 0; }
+  function wake() { quiet = 0; kick(); }
+  function stopAuto() { auto = false; clearTimeout(rmT); clearTimeout(idleT); }
+  function startAuto() {
+    if (!vis) return; stopAuto();
+    if (rmOn) {                                                     // reduced motion: jump between tilts with long holds, no in-between frames
+      (function hop() { var r = PATH[1 + (rmI++ % (PATH.length - 1))]; st.tx = r[1]; st.ty = r[2]; kick(); rmT = setTimeout(hop, 2500); })(); return;
+    }
+    auto = true; autoT0 = st.t; wake();
+  }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function user() { stopAuto(); idle(); }
+
+  // ---------- input: pointer over the watch stands in for wrist tilt ----------
+  function tiltFrom(e) {
+    var b = cv.getBoundingClientRect(); if (!b.width) return;
+    var x = (e.clientX - (b.left + b.width / 2)) / (b.width * .65), y = (e.clientY - (b.top + b.height / 2)) / (b.height * .65);
+    st.tx = Math.max(-1, Math.min(1, x)); st.ty = Math.max(-1, Math.min(1, y)); kick();
+  }
+  var tap = null;
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { user(); wake(); } });
+  root.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') { user(); tiltFrom(e); return; }
+    if (tap && e.pointerId === tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+    if (root.classList.contains('wf-arm')) { user(); tiltFrom(e); }
+  });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { st.tx = 0; st.ty = 0; kick(); idle(); } });
+  root.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return; user();
+    if (e.pointerType !== 'mouse' && !root.classList.contains('wf-arm')) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    if (e.pointerType !== 'mouse') { try { root.setPointerCapture(e.pointerId); } catch (err) {} tiltFrom(e); }
+    wake();
+  });
+  root.addEventListener('pointerup', function (e) {
+    if (tap && e.pointerId === tap.id) { if (performance.now() - tap.t < 500) { root.classList.add('wf-arm'); wake(); } tap = null; }
+    else if (e.pointerType !== 'mouse') { st.tx = 0; st.ty = 0; kick(); }   // finger lifts: wrist levels, spring keeps its velocity
+    idle();
+  });
+  root.addEventListener('pointercancel', function () { tap = null; st.tx = 0; st.ty = 0; kick(); idle(); });
+  root.addEventListener('keydown', function (e) {
+    var k = e.key, d = .45;
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); user(); wake(); return; }
+    if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault(); user();
+      if (k === 'ArrowLeft') st.tx = Math.max(-1, st.tx - d); if (k === 'ArrowRight') st.tx = Math.min(1, st.tx + d);
+      if (k === 'ArrowUp') st.ty = Math.max(-1, st.ty - d); if (k === 'ArrowDown') st.ty = Math.min(1, st.ty + d); kick();
+    }
+  });
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or leaving the tile
+  // releases it, so the fragment's own 4 s watchdog is gone
+  lx.onEngage(function (on) { if (on) root.classList.add('wf-arm'); else root.classList.remove('wf-arm'); });
+  if (RMQ) { var h = function () { rmOn = RMQ.matches; if (vis) startAuto(); kick(); }; if (RMQ.addEventListener) lx.on(RMQ, 'change', h); else if (RMQ.addListener) { RMQ.addListener(h); lx.offs.push(function () { RMQ.removeListener(h); }); } }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); clearTimeout(idleT); idleT = setTimeout(startAuto, 150); }
+      else { stopAuto(); root.classList.remove('wf-arm'); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (tmr) { clearTimeout(tmr); tmr = 0; } }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 150);
+  lx.on(window, 'resize', function () { var d = Math.max(1, Math.min(3, window.devicePixelRatio || 1)); if (d !== dpr) fit(); });
+  fit();
+  var box = root.querySelector('.wf-sc');
+  function scaleBox() { var w = root.clientWidth || 360, h = root.clientHeight || 300, s = Math.min(1, w / 240, h / 300); box.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; }
+  scaleBox(); if ('ResizeObserver' in window) new ResizeObserver(scaleBox).observe(root);
+};
+CODE['watch-flow-face'] = [
+  '// the tilt stands in for the wrist: a full tilt moves the orb 30 % of the screen width',
+  'const MAXOFF = 0.3 * SCREEN_W;',
+  '// the orb edge and its core follow on two springs, so the liquid sloshes behind fixed numerals',
+  'const edge = spring({ response: 0.6, damping: 0.8 }), core = spring({ response: 0.9, damping: 0.75 });',
+  'edge.to(tilt.x * MAXOFF, tilt.y * MAXOFF * 1.1);',
+  'core.to(edge.target.x * 1.15, edge.target.y * 1.15);',
+  '// glass digits: the same colour field, blurred, x 1.15, never darker than #E598AE,',
+  '// shrunk to 0.86 about the centre and shifted against the tilt (a fake refraction)',
+  'glass = lift(blur(field, 6).mul(1.15), \'#E598AE\').scale(0.86).shift(-0.12 * edge.offset);',
+  '// budget: full frame rate while you move it, about 30 fps for the demo and the drift, sleep after 3 s'
+].join('\n');
+/* ---------- Watch Photos face (gadgets round) ---------- */
+demos['watch-photos-face'] = function (st0, lx) {
+  st0.innerHTML = '<div class="fx-demo" data-slug="watch-photos-face" role="button" tabindex="0" aria-label="An Apple Watch showing the watchOS 26 Photos face: a full-screen photo with large glass numerals 10:09, and the subject of the photo standing in front of the time. Tap or click the screen, or press Enter, for the next photo. Move the pointer off the watch and wait to let it dim, then move back over it to raise the wrist."><div class="pf-sc"><div class="pf-band pf-top" aria-hidden="true"></div><div class="pf-band pf-bot" aria-hidden="true"></div><div class="pf-case" aria-hidden="true"><div class="pf-glass"><canvas class="pf-scr"></canvas><i class="pf-sheen"></i></div><i class="pf-crown"></i><i class="pf-btn"></i></div></div><span class="pf-fin" aria-hidden="true"></span></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(lx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var cv = root.querySelector('.pf-scr'), kase = root.querySelector('.pf-case'), fin = root.querySelector('.pf-fin');
+  var ctx = cv.getContext('2d');
+  var SW = 150, SH = 180;          // screen in CSS px, 0.833 aspect [measured: support still, screen 350 x 419 px]
+  var GW = 416, K = SW / GW, GH = SH / K;   // art is drawn on a 416-unit-wide grid [estimated: 46 mm class, 416 x 496 px]
+  var dpr = 1, PW = 0, PH = 0;
+  function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function g2(c) { return c.getContext('2d'); }
+
+  // ---------- seeded random so every engine paints the same art ----------
+  function rng(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function lin(g, x0, y0, x1, y1, st) { var gr = g.createLinearGradient(x0, y0, x1, y1); for (var i = 0; i < st.length; i++) gr.addColorStop(st[i][0], st[i][1]); return gr; }
+  function rad(g, x, y, r, st) { var gr = g.createRadialGradient(x, y, 0, x, y, r); for (var i = 0; i < st.length; i++) gr.addColorStop(st[i][0], st[i][1]); return gr; }
+  function poly(g, pts) { g.beginPath(); g.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); }
+  // rough a ridge line: each segment split 4 times with seeded midpoint jitter (rock edges, not a polygon)
+  function rough(pts, seed, amp, keep) {
+    var r = rng(seed), out = pts.slice(0, pts.length - (keep || 0));
+    for (var it = 0; it < 4; it++) {
+      var n = [out[0], out[1]];
+      for (var i = 2; i < out.length; i += 2) { var mx = (out[i - 2] + out[i]) / 2, my = (out[i - 1] + out[i + 1]) / 2; n.push(mx + (r() - .5) * amp * .4, my + (r() - .5) * amp, out[i], out[i + 1]); }
+      out = n; amp *= .55;
+    }
+    return keep ? out.concat(pts.slice(pts.length - keep)) : out;
+  }
+  function blob(g,x, y, rx, ry, col) { g.save(); g.translate(x, y); g.scale(1, ry / rx); g.fillStyle = rad(g, 0, 0, rx, [[0, col], [1, col.replace(/[\d.]+\)$/, '0)')]]); g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); }
+
+  // ---------- own scenes: each has a background layer and a foreground subject layer that sits in front of the time ----------
+  // [doc: MacStories, "time will poke out from behind key elements"; Apple support: subject is kept in front]
+  var SCENES = [
+    { // 1 back-lit portrait, head and shoulders, hair over the lower digits by about a quarter of their height [estimated]
+      bg: function (g) {
+        g.fillStyle = lin(g, 0, 0, GW, GH, [[0, '#2f5a5e'], [.45, '#5f8a7a'], [.8, '#d9a776'], [1, '#f2c48a']]); g.fillRect(0, 0, GW, GH);
+        var r = rng(23);
+        for (var i = 0; i < 22; i++) { var x = r() * GW, y = r() * GH * .8, rr = 14 + r() * 38; g.globalAlpha = .18 + r() * .3; g.fillStyle = rad(g, x, y, rr, [[0, r() < .5 ? '#fff2cf' : '#ffd29a'], [.75, 'rgba(255,220,170,.6)'], [1, 'rgba(255,220,170,0)']]); g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+        g.globalAlpha = 1; blob(g, 330, 140, 150, 140, 'rgba(255,214,150,.55)');
+      },
+      fg: function (g) {
+        var dark = lin(g, 0, 150, 0, GH, [[0, '#2b2120'], [.5, '#3a2a26'], [1, '#231a1a']]);
+        // a profile facing left: forehead, nose, lips, chin, then hair to the nape. Head top at about 146 units: over the
+        // lower quarter of the digits (they end at 184) [estimated]
+        function person() {
+          g.beginPath(); g.moveTo(150, 186);
+          g.bezierCurveTo(170, 150, 250, 138, 286, 178); g.bezierCurveTo(318, 214, 320, 292, 302, 340); g.bezierCurveTo(296, 362, 272, 374, 256, 374);
+          g.lineTo(258, 394); g.bezierCurveTo(330, 410, 400, 432, 430, GH); g.lineTo(-10, GH); g.bezierCurveTo(0, 440, 90, 410, 168, 396); g.lineTo(176, 350);
+          g.bezierCurveTo(160, 342, 142, 330, 137, 316); g.bezierCurveTo(132, 306, 129, 300, 132, 296); g.bezierCurveTo(125, 292, 126, 286, 129, 283);
+          g.bezierCurveTo(123, 280, 124, 276, 128, 274); g.bezierCurveTo(119, 271, 109, 266, 112, 259); g.bezierCurveTo(120, 248, 128, 236, 130, 224);
+          g.bezierCurveTo(130, 210, 136, 196, 150, 186); g.closePath();
+        }
+        g.fillStyle = dark; g.shadowColor = 'rgba(43,33,32,.9)'; g.shadowBlur = 2.5 * dpr; person(); g.fill(); g.shadowBlur = 0; g.shadowColor = 'transparent';
+        // fine flyaway hairs on the crown, lit from behind
+        g.strokeStyle = 'rgba(255,200,140,.5)'; g.lineWidth = .9; var r = rng(9);
+        for (var i = 0; i < 26; i++) { var a = -2.3 + r() * 1.9, x0 = 226 + Math.cos(a) * 82, y0 = 250 + Math.sin(a) * 100; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + Math.cos(a) * 6 + (r() - .5) * 8, y0 + Math.sin(a) * 6, x0 + Math.cos(a) * (5 + r() * 8), y0 + Math.sin(a) * (5 + r() * 8)); g.stroke(); }
+        // rim light along the whole edge, strongest at the back of the head (the bright side)
+        g.save(); person(); g.clip(); g.beginPath(); g.rect(0, 0, GW, 470); g.clip(); g.strokeStyle = 'rgba(255,186,120,.55)'; g.lineWidth = 5; person(); g.stroke(); g.restore();
+        // warm rim light on the right side, from the low sun
+        g.save(); g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = rad(g, 360, 230, 140, [[0, 'rgba(255,196,120,.95)'], [.45, 'rgba(255,170,100,.35)'], [1, 'rgba(255,170,100,0)']]); g.fillRect(0, 0, GW, GH);
+        g.restore();
+      }
+    },
+    { // 2 mountain lake at dawn, snow peak through the middle digits [estimated]
+      bg: function (g) {
+        g.fillStyle = lin(g, 0, 0, 0, 330, [[0, '#5f86c0'], [.5, '#9fbede'], [.85, '#e8d6c8'], [1, '#f4d2b0']]); g.fillRect(0, 0, GW, 340);
+        var r = rng(31); for (var i = 0; i < 12; i++) blob(g, r() * GW, 30 + r() * 120, 50 + r() * 60, 6 + r() * 8, 'rgba(255,255,255,.4)');
+      },
+      fg: function (g) {
+        function range(col, pts) { g.fillStyle = col; poly(g, pts); g.fill(); }
+        range(lin(g, 0, 220, 0, 330, [[0, '#7d8fb0'], [1, '#9aa7bf']]), [0, 270, 60, 236, 110, 252, 330, 240, 380, 222, 416, 236, 416, 330, 0, 330]);
+        var peak = rough([40, 330, 120, 262, 168, 214, 196, 176, 214, 156, 230, 144, 246, 160, 262, 182, 290, 206, 330, 246, 380, 290, 416, 312], 21, 10, 0).concat([416, 330]);
+        range(lin(g, 0, 140, 0, 330, [[0, '#56627c'], [1, '#33405a']]), peak);
+        g.save(); poly(g, peak); g.clip();
+        g.fillStyle = '#f6f8fc'; poly(g, [196, 176, 214, 156, 230, 144, 246, 160, 262, 182, 252, 192, 240, 184, 228, 200, 216, 188, 204, 202]); g.fill();
+        g.fillStyle = 'rgba(150,170,210,.75)'; poly(g, [230, 144, 246, 160, 262, 182, 252, 192, 240, 184, 234, 168]); g.fill();
+        g.fillStyle = 'rgba(255,214,180,.35)'; poly(g, [196, 176, 214, 156, 230, 144, 222, 190, 204, 202]); g.fill();
+        var rq = rng(6); for (var q = 0; q < 40; q++) { var qx = 120 + rq() * 260, qy = 170 + rq() * 150; g.strokeStyle = rq() < .5 ? 'rgba(230,236,250,.35)' : 'rgba(20,26,44,.3)'; g.lineWidth = 1 + rq() * 1.5; g.beginPath(); g.moveTo(qx, qy); g.lineTo(qx + (qx < 230 ? -1 : 1) * (6 + rq() * 12), qy + 16 + rq() * 26); g.stroke(); }
+        g.restore();
+        // lake with a soft mirrored peak
+        g.fillStyle = lin(g, 0, 330, 0, GH, [[0, '#c9c3c4'], [.3, '#6d86a6'], [1, '#2c4466']]); g.fillRect(0, 330, GW, GH - 330);
+        g.save(); g.globalAlpha = .26; g.translate(0, 660); g.scale(1, -1); range('#3c4a66', peak); g.restore();
+        var r = rng(3); g.fillStyle = 'rgba(255,255,255,.35)'; for (var i = 0; i < 40; i++) g.fillRect(r() * GW, 336 + r() * 150, 6 + r() * 30, 1.2);
+        // pines on both shores
+        g.fillStyle = '#15241f';
+        for (var j = 0; j < 14; j++) { var x = j < 7 ? j * 18 - 6 : 300 + (j - 7) * 18, h = 60 + r() * 70, b = 346 + r() * 8; poly(g, [x, b - h, x + 13, b, x - 13, b]); g.fill(); }
+        g.fillRect(0, 344, 130, 10); g.fillRect(292, 344, 124, 10);
+      }
+    },
+    { // 3 cat on a sunny sill, seen from behind, ears into the digits [estimated]
+      bg: function (g) {
+        g.fillStyle = lin(g, 0, 0, GW, GH, [[0, '#f3d9c8'], [.5, '#e9c1b7'], [1, '#b98e9c']]); g.fillRect(0, 0, GW, GH);
+        g.fillStyle = 'rgba(255,248,230,.65)'; for (var i = 0; i < 3; i++) { poly(g, [40 + i * 120, 0, 130 + i * 120, 0, 60 + i * 120 + 40, 330, -30 + i * 120 + 40, 330]); g.fill(); }
+        g.fillStyle = lin(g, 0, 380, 0, GH, [[0, '#c9a08a'], [1, '#8f6a62']]); g.fillRect(0, 384, GW, GH - 384);
+        g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 384, GW, 3);
+      },
+      fg: function (g) {
+        g.fillStyle = lin(g, 0, 140, 0, 400, [[0, '#3b302e'], [.6, '#4a3c38'], [1, '#2e2624']]);
+        // tail
+        g.lineCap = 'round'; g.strokeStyle = '#3a2f2d'; g.lineWidth = 22; g.beginPath(); g.moveTo(270, 388); g.bezierCurveTo(340, 392, 360, 360, 330, 330); g.stroke();
+        // body
+        g.beginPath(); g.moveTo(130, 392); g.bezierCurveTo(118, 320, 150, 262, 176, 240); g.lineTo(240, 240); g.bezierCurveTo(268, 262, 298, 320, 288, 392); g.closePath(); g.fill();
+        // head and ears: ear tips at about 142, the lower 30 % of the digits [estimated]
+        g.beginPath(); g.moveTo(150, 214); g.lineTo(158, 142); g.lineTo(196, 172); g.quadraticCurveTo(208, 168, 222, 172); g.lineTo(260, 142); g.lineTo(268, 214);
+        g.bezierCurveTo(268, 252, 242, 268, 209, 268); g.bezierCurveTo(176, 268, 150, 252, 150, 214); g.fill();
+        g.save(); g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = 'rgba(255,214,170,.55)'; g.fillRect(150, 140, 8, 140); g.fillRect(262, 140, 8, 140);
+        g.fillStyle = rad(g, 209, 150, 130, [[0, 'rgba(255,230,200,.35)'], [1, 'rgba(255,230,200,0)']]); g.fillRect(100, 130, 220, 270);
+        g.strokeStyle = 'rgba(30,24,22,.22)'; g.lineWidth = 4; for (var i = 0; i < 6; i++) { g.beginPath(); g.moveTo(140 + i * 3, 290 + i * 18); g.quadraticCurveTo(209, 280 + i * 18, 290 - i * 3, 290 + i * 18); g.stroke(); }
+        g.restore();
+        g.fillStyle = 'rgba(232,170,170,.7)'; poly(g, [162, 160, 166, 196, 186, 178]); g.fill(); poly(g, [256, 160, 252, 196, 232, 178]); g.fill();
+      }
+    },
+    { // 4 city at dusk with a needle tower through the digits [estimated]
+      bg: function (g) {
+        g.fillStyle = lin(g, 0, 0, 0, 340, [[0, '#14193f'], [.35, '#3b2f6e'], [.65, '#a1507e'], [.88, '#ec8a68'], [1, '#f6b17a']]); g.fillRect(0, 0, GW, 350);
+        var r = rng(41); g.fillStyle = '#fff'; for (var i = 0; i < 30; i++) { g.globalAlpha = r() * .7; g.fillRect(r() * GW, r() * 120, 1.4, 1.4); } g.globalAlpha = 1;
+        blob(g, 120, 320, 160, 40, 'rgba(255,190,140,.55)');
+      },
+      fg: function (g) {
+        var r = rng(17), x = 0, bs = [];
+        while (x < GW) { var w = 22 + r() * 34, h = 40 + r() * 110; if (x > 150 && x < 200) h += 40; bs.push([x, w, h]); x += w + 1; }
+        g.fillStyle = '#1b1830'; g.fillRect(0, 300, GW, 60);
+        // the tower: thin shaft, pod, needle to 128 units down [estimated]
+        g.fillStyle = '#211d38'; poly(g, [236, 350, 244, 196, 250, 196, 258, 350]); g.fill();
+        g.beginPath(); g.ellipse(247, 198, 18, 9, 0, 0, 7); g.fill(); g.fillRect(244.5, 128, 5, 70);
+        g.fillStyle = '#ffd27a'; g.fillRect(232, 197, 30, 2);
+        g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(247, 127, 2.4, 0, 7); g.fill();
+        for (var i = 0; i < bs.length; i++) {
+          var b = bs[i], top = 350 - b[2];
+          g.fillStyle = lin(g, 0, top, 0, 350, [[0, '#2a2546'], [1, '#18162b']]); g.fillRect(b[0], top, b[1], b[2] + 2);
+          for (var wy = top + 8; wy < 344; wy += 9) for (var wx = b[0] + 4; wx < b[0] + b[1] - 5; wx += 7) if (r() < .32) { g.fillStyle = r() < .8 ? 'rgba(255,214,140,.9)' : 'rgba(190,220,255,.85)'; g.fillRect(wx, wy, 3, 4); }
+        }
+        g.fillStyle = lin(g, 0, 350, 0, GH, [[0, '#7a4c6e'], [.3, '#3a2c58'], [1, '#14142c']]); g.fillRect(0, 350, GW, GH - 350);
+        for (var j = 0; j < 140; j++) { var y = 354 + Math.pow(r(), 1.4) * 140; g.fillStyle = r() < .8 ? 'rgba(255,200,130,' + (.15 + r() * .4) + ')' : 'rgba(255,120,150,.4)'; g.fillRect(r() * GW, y, 3 + r() * 14, 1.4); }
+      }
+    },
+    { // 5 bright, busy beach at midday: glass numerals lose contrast here [doc: MacStories, legibility on bright photos]
+      bg: function (g) {
+        g.fillStyle = lin(g, 0, 0, 0, 300, [[0, '#9cc8ec'], [.55, '#d6eaf8'], [1, '#f4f8fb']]); g.fillRect(0, 0, GW, 310);
+        var r = rng(77); for (var i = 0; i < 40; i++) blob(g, r() * GW, 30 + r() * 230, 30 + r() * 50, 14 + r() * 20, 'rgba(255,255,255,' + (.5 + r() * .45) + ')');
+      },
+      fg: function (g) {
+        g.fillStyle = lin(g, 0, 296, 0, 350, [[0, '#2aa6c2'], [1, '#6fd6d6']]); g.fillRect(0, 298, GW, 56);
+        g.fillStyle = 'rgba(255,255,255,.8)'; for (var k = 0; k < 4; k++) g.fillRect(0, 338 + k * 5, GW, 1.5);
+        g.fillStyle = lin(g, 0, 350, 0, GH, [[0, '#f6ead2'], [1, '#e7d2ac']]); g.fillRect(0, 352, GW, GH - 352);
+        var r = rng(8); for (var i = 0; i < 260; i++) { g.fillStyle = r() < .5 ? 'rgba(200,170,120,.35)' : 'rgba(255,255,255,.5)'; g.fillRect(r() * GW, 356 + r() * 140, 2, 2); }
+        // umbrella and towel
+        g.fillStyle = '#f4f4f0'; g.fillRect(118, 380, 3, 70);
+        g.fillStyle = '#ff7a59'; g.beginPath(); g.moveTo(60, 392); g.quadraticCurveTo(120, 330, 180, 392); g.closePath(); g.fill();
+        g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(100, 390); g.quadraticCurveTo(120, 336, 140, 390); g.closePath(); g.fill();
+        g.fillStyle = '#3a8fd6'; g.fillRect(200, 430, 90, 34); g.fillStyle = '#fff'; g.fillRect(200, 440, 90, 5); g.fillRect(200, 452, 90, 5);
+        // palm leaning in from the right, fronds across the minutes
+        g.strokeStyle = '#7a5a3a'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(410, GH); g.bezierCurveTo(400, 380, 380, 260, 350, 200); g.stroke();
+        g.fillStyle = '#2f7a3a';
+        [[-2.5, 120], [-2.0, 110], [-1.4, 90], [-.8, 100], [-.2, 110], [.5, 90]].forEach(function (f) {
+          var a = f[0], L = f[1]; g.save(); g.translate(350, 200); g.rotate(a);
+          g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * .5, -18, L, 12); g.quadraticCurveTo(L * .5, 6, 0, 0); g.fill(); g.restore();
+        });
+      }
+    }
+  ];
+  var ORDER = [1, 0, 2, 3, 4];   // lake, portrait, cat, city, beach [estimated: Apple picks up to 16 a day, shuffled]
+
+  // ---------- own glass numerals "10:09": tall, condensed, rounded [measured: support still, see card] ----------
+  // grid units: digit cap 50..184 (134 tall), stroke 18 (13 %), widths 57, colon dots 22 at y 82 and 152
+  var ST = 18;
+  function digitPaths(p) {
+    // "1": stem and flag
+    p.moveTo(81, 80); p.lineTo(97.5, 59); p.lineTo(97.5, 175);
+    // "0" twice: stadium centre lines
+    function zero(x0) { var x1 = x0 + 39, y0 = 59, y1 = 175, r = 14; p.moveTo(x0, y0 + r); p.arcTo(x0, y0, x0 + r, y0, r); p.arcTo(x1, y0, x1, y0 + r, r); p.lineTo(x1, y1 - r); p.arcTo(x1, y1, x1 - r, y1, r); p.arcTo(x0, y1, x0, y1 - r, r); p.closePath(); }
+    zero(129); zero(227);
+    // "9": closed bowl, right stem, tail curling left
+    var a = 296, b = 333, r = 15; p.moveTo(b, 100); p.lineTo(b, 77); p.arcTo(b, 59, b - r, 59, r); p.lineTo(a + r, 59); p.arcTo(a, 59, a, 77, r); p.lineTo(a, 109); p.arcTo(a, 127, a + r, 127, r); p.lineTo(b - r, 127); p.arcTo(b, 127, b, 109, r);
+    p.moveTo(b, 100); p.lineTo(b, 157); p.arcTo(b, 175, b - r, 175, r); p.lineTo(314, 175); p.quadraticCurveTo(300, 175, 296, 162);
+  }
+  function maskDraw(c, dx, dy) {
+    c.save(); c.setTransform(K * dpr, 0, 0, K * dpr, dx * K * dpr, dy * K * dpr);
+    c.lineWidth = ST; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.fillStyle = '#fff';
+    c.beginPath(); digitPaths(c); c.stroke();
+    c.beginPath(); c.arc(198, 82, 11, 0, 7); c.arc(198, 152.5, 11, 0, 7); c.fill();   // own colon dots [measured: still 19-20 px, 22 units]
+    c.restore();
+  }
+
+  // ---------- pre-rendered layers per scene ----------
+  var L = [], MK, RIMA, RIMB, NOISE;
+  function paint(fn) { var c = mk(PW, PH), g = g2(c); g.setTransform(K * dpr, 0, 0, K * dpr, 0, 0); fn(g); return c; }
+  function blurOf(src) {   // soft blur by two smooth downscales (same result in every engine) [estimated: about 6 px]
+    var a = mk(Math.max(1, PW >> 2), Math.max(1, PH >> 2)), b = mk(Math.max(1, PW >> 4), Math.max(1, PH >> 4)), o = mk(PW, PH);
+    [a, b, o].forEach(function (c) { var x = g2(c); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; });
+    g2(a).drawImage(src, 0, 0, a.width, a.height); g2(b).drawImage(a, 0, 0, b.width, b.height); g2(o).drawImage(b, 0, 0, PW, PH); return o;
+  }
+  function build() {
+    PW = Math.round(SW * dpr); PH = Math.round(SH * dpr);
+    MK = mk(PW, PH); maskDraw(g2(MK), 0, 0);
+    // rims: mask minus a shifted mask = a thin crescent on one side
+    RIMA = mk(PW, PH); var ra = g2(RIMA); maskDraw(ra, 0, 0); ra.globalCompositeOperation = 'destination-out'; maskDraw(ra, 1.6, 2);
+    RIMB = mk(PW, PH); var rb = g2(RIMB); maskDraw(rb, 0, 0); rb.globalCompositeOperation = 'destination-out'; maskDraw(rb, -1.4, -1.8);
+    NOISE = mk(PW, PH); var nz = g2(NOISE), id = nz.createImageData(PW, PH), d = id.data, r = rng(99);
+    for (var i = 0; i < d.length; i += 4) { var v = r() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 20; } nz.putImageData(id, 0, 0);
+    L = SCENES.map(function (s) {
+      var bg = paint(s.bg), fg = paint(s.fg);
+      var full = mk(PW, PH), fx = g2(full); fx.drawImage(bg, 0, 0); fx.drawImage(fg, 0, 0);
+      fx.globalCompositeOperation = 'overlay'; fx.drawImage(NOISE, 0, 0); fx.globalCompositeOperation = 'source-over';   // fine grain so the art reads as a photo
+      var bl = blurOf(full);
+      // Glass time colour [doc: 9to5Mac, watchOS 26]: the photo seen through the digits, blurred, a touch magnified, lifted
+      // toward warm white. Lift and rims [measured: still, sky 202,131,94 reads 254,186,149 inside the digit]
+      var gl = mk(PW, PH), gg = g2(gl); gg.drawImage(MK, 0, 0); gg.globalCompositeOperation = 'source-in';
+      var z = 1.05, cx = 206 * K * dpr, cy = 117 * K * dpr; gg.drawImage(bl, cx - cx * z, cy - cy * z, PW * z, PH * z);
+      gg.globalCompositeOperation = 'lighter'; gg.fillStyle = 'rgb(62,56,52)'; gg.fillRect(0, 0, PW, PH);
+      gg.globalCompositeOperation = 'source-over'; gg.fillStyle = 'rgba(255,244,232,.16)'; gg.fillRect(0, 0, PW, PH);
+      gg.globalCompositeOperation = 'destination-in'; gg.drawImage(MK, 0, 0);
+      gg.globalCompositeOperation = 'source-over'; gg.globalAlpha = .28; gg.drawImage(RIMA, 0, 0); gg.globalAlpha = 1;
+      gg.globalCompositeOperation = 'source-atop'; gg.globalAlpha = .12; gg.drawImage(RIMB, 0, 0); gg.globalAlpha = 1;   // faint lower-right lift
+      var bgn = mk(PW, PH), bx = g2(bgn); bx.drawImage(bg, 0, 0); bx.globalCompositeOperation = 'overlay'; bx.drawImage(NOISE, 0, 0);
+      var fgn = mk(PW, PH), fgx = g2(fgn); fgx.drawImage(fg, 0, 0); fgx.globalCompositeOperation = 'source-atop'; fgx.globalAlpha = 1; fgx.globalCompositeOperation = 'overlay'; fgx.drawImage(NOISE, 0, 0); fgx.globalCompositeOperation = 'destination-in'; fgx.drawImage(fg, 0, 0);
+      return { bg: bgn, glass: gl, fg: fgn };
+    });
+    TA = mk(PW, PH); TB = mk(PW, PH); TT = mk(PW, PH);
+    cv.width = PW; cv.height = PH; ctx = cv.getContext('2d');
+  }
+
+  // ---------- compositing: photo, glass time, subject; dim for the always-on state ----------
+  var TA, TB, TT;
+  function layer(dst, src, scale, dimA) {
+    var s = scale, w = PW * s, h = PH * s;
+    if (!dimA) { dst.drawImage(src, (PW - w) / 2, (PH - h) / 2, w, h); return; }
+    var t = g2(TT); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, PW, PH); t.drawImage(src, (PW - w) / 2, (PH - h) / 2, w, h);
+    t.globalCompositeOperation = 'source-atop'; t.fillStyle = 'rgba(0,0,0,' + dimA + ')'; t.fillRect(0, 0, PW, PH); t.globalCompositeOperation = 'source-over';
+    dst.drawImage(TT, 0, 0);
+  }
+  // Always-on: photo at about 35 % brightness, time kept brighter [estimated: general watchOS always-on, not documented here]
+  var DIM_PHOTO = .65, DIM_TIME = .3;
+  function compose(dst, i, scale, d) {
+    var l = L[i]; dst.globalCompositeOperation = 'source-over'; dst.globalAlpha = 1;
+    dst.fillStyle = '#000'; dst.fillRect(0, 0, PW, PH);
+    layer(dst, l.bg, scale, d * DIM_PHOTO);
+    layer(dst, l.glass, 1, d * DIM_TIME);            // the time layer stays put [estimated]
+    layer(dst, l.fg, scale, d * DIM_PHOTO);
+  }
+
+  // ---------- state ----------
+  var RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null, rmOn = !!(RMQ && RMQ.matches);
+  var cur = 1, prev = -1, fadeT0 = -1, scaleT0 = -1, dim = 0, dimTo = 0, dimFrom = 0, dimT0 = -1, lastTap = -1e9;
+  var FADE = 250, SETTLE = 400, SC0 = 1.03, DIMR = 200, DEB = 300, AOD = 6000;   // [estimated: no footage of the change was found]
+  // cubic-bezier(0.4, 0, 0.2, 1) for the cross-dissolve [estimated], solved on x then read on y
+  function bez(x1, y1, x2, y2) { return function (x) { var t = x; for (var i = 0; i < 8; i++) { var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x, dx = 3 * x1 * (1 - t) * (1 - 3 * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t; if (Math.abs(dx) < 1e-6) break; t -= cx / dx; t = t < 0 ? 0 : t > 1 ? 1 : t; } return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t; }; }
+  var EIO = bez(.4, 0, .2, 1);
+  function outC(k) { return 1 - Math.pow(1 - k, 3); }
+  var now = function () { return performance.now(); };
+  var clockT = null;   // fixed time base for seek(); null = real time
+
+  function nextPhoto(t) {
+    var n = (ORDER.indexOf(cur) + 1) % ORDER.length;
+    prev = cur; cur = ORDER[n]; fadeT0 = t; scaleT0 = rmOn ? -1 : t; kick();
+  }
+  function setDim(to, t) { if (dimTo === to) return; dimFrom = dim; dimTo = to; dimT0 = t; kick(); }
+  // "A new photo appears every time you raise your wrist or tap the display" [doc: Apple support]
+  function tapScreen() { var t = now(); if (t - lastTap < DEB) return; lastTap = t; if (dimTo > 0) setDim(0, t); nextPhoto(t); armAod(); }
+  function raise() { var t = now(); if (dimTo === 0) return; setDim(0, t); nextPhoto(t); armAod(); }
+  function lower() { setDim(1, now()); }
+  // always-on 6 s after the last tap or raise; the idle demo resumes only 5 s after the dim, so the dim is seen and can be woken by hand
+  var aodT = 0, aodAt = 0;
+  function armAod() { clearTimeout(aodT); aodAt = 0; if (auto) return; aodAt = now() + AOD; aodT = setTimeout(function () { aodAt = 0; if (auto) return; lower(); clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }, AOD); }
+
+  // ---------- one rAF loop, only while something moves ----------
+  var raf = 0, vis = true, frozen = false;
+  function kick() { if (!raf && vis && !frozen && PW) raf = requestAnimationFrame(frame); }
+  function frame() { raf = 0; if (!vis || frozen) return; if (render(now()) && !raf) raf = requestAnimationFrame(frame); }
+  function render(t) {
+    if (!PW) return false;
+    var moving = false;
+    if (dimT0 >= 0) { var kd = Math.min(1, (t - dimT0) / (rmOn ? 1 : DIMR)); dim = dimFrom + (dimTo - dimFrom) * EIO(kd); if (kd >= 1) dimT0 = -1; else moving = true; }
+    var e = 1; if (fadeT0 >= 0) { var kf = Math.min(1, (t - fadeT0) / FADE); e = EIO(kf); if (kf >= 1) { fadeT0 = -1; prev = -1; } else moving = true; }
+    var sc = 1; if (scaleT0 >= 0) { var ks = Math.min(1, (t - scaleT0) / SETTLE); sc = SC0 + (1 - SC0) * outC(ks); if (ks >= 1) scaleT0 = -1; else moving = true; }
+    if (prev >= 0 && e < 1) {
+      compose(g2(TA), prev, 1, dim); compose(g2(TB), cur, sc, dim);
+      ctx.globalAlpha = 1; ctx.drawImage(TA, 0, 0); ctx.globalAlpha = e; ctx.drawImage(TB, 0, 0); ctx.globalAlpha = 1;
+    } else compose(ctx, cur, sc, dim);
+    // wrist down: the watch tips away a little; raise brings it back [estimated]
+    kase.style.transform = dim > .001 ? 'translateY(' + (3 * dim).toFixed(2) + 'px) scale(' + (1 - .02 * dim).toFixed(4) + ')' : '';
+    return moving;
+  }
+
+  // ---------- idle auto demo: taps for new photos, then wrist down and up ----------
+  var auto = false, autoT = 0, idleT = 0;
+  function finAt(fx, fy) { var b = root.getBoundingClientRect(), s = cv.getBoundingClientRect(); fin.style.left = (s.left - b.left + fx * s.width) + 'px'; fin.style.top = (s.top - b.top + fy * s.height) + 'px'; }
+  function autoTap(fx, fy) { finAt(fx, fy); fin.className = 'pf-fin on'; lastTap = -1e9; tapScreen(); autoT = setTimeout(function () { fin.className = 'pf-fin'; }, 160); }
+  var STEPS = [[500, 'tap', .58, .72], [2300, 'tap', .44, .62], [4100, 'tap', .6, .7], [5900, 'down'], [7700, 'up'], [9700, 'tap', .5, .66], [11500, 'down'], [13300, 'up'], [15300, 'end']];
+  function startAuto() {
+    if (!vis) return; if (aodAt > now()) { clearTimeout(idleT); idleT = setTimeout(startAuto, aodAt - now() + 5000); return; }   // a dim is due: let it happen first
+    stopAuto(); auto = true;
+    var i = 0, t0 = now();
+    (function step() {
+      if (!auto) return;
+      var s = STEPS[i];
+      autoT = setTimeout(function () {
+        if (!auto) return;
+        if (s[1] === 'tap') autoTap(s[2], s[3]); else if (s[1] === 'down') lower(); else if (s[1] === 'up') raise(); else { i = -1; t0 = now(); }
+        i++; step();
+      }, Math.max(0, s[0] - (now() - t0)));
+    })();
+  }
+  function stopAuto() { auto = false; clearTimeout(autoT); fin.className = 'pf-fin'; }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 5000); }
+  function user() { stopAuto(); idle(); }
+
+  // ---------- input ----------
+  // Tap anywhere on the screen = next photo. A tap never blocks page scrolling (touch-action stays pan-y), so the tile needs no arming.
+  // Pointer onto the watch = wrist raise (wakes with a new photo); 6 s idle = wrist down. No swipe: swipes belong to the Photos app [doc].
+  var tp = null;
+  function onScreen(e) { var s = cv.getBoundingClientRect(); return e.clientX >= s.left - 10 && e.clientX <= s.right + 10 && e.clientY >= s.top - 10 && e.clientY <= s.bottom + 10; }
+  root.addEventListener('pointerdown', function (e) { if (e.button > 0) return; tp = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; });
+  root.addEventListener('pointermove', function (e) { if (tp && e.pointerId === tp.id && Math.hypot(e.clientX - tp.x, e.clientY - tp.y) > 10) tp = null; });
+  root.addEventListener('pointerup', function (e) {
+    if (!tp || e.pointerId !== tp.id) return; var ok = now() - tp.t < 600; tp = null;
+    if (ok && onScreen(e)) { user(); tapScreen(); } else idle();
+  });
+  root.addEventListener('pointercancel', function () { tp = null; });
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { stopAuto(); raise(); armAod(); idle(); } });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') idle(); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); user(); tapScreen(); } });
+  if (RMQ) { var h = function () { rmOn = RMQ.matches; kick(); }; if (RMQ.addEventListener) lx.on(RMQ, 'change', h); else if (RMQ.addListener) { RMQ.addListener(h); lx.offs.push(function () { RMQ.removeListener(h); }); } }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); clearTimeout(idleT); idleT = setTimeout(startAuto, 100); }
+      else { stopAuto(); clearTimeout(idleT); clearTimeout(aodT); aodAt = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 100);
+  function fit() { dpr = Math.max(1, Math.min(3, Math.round((window.devicePixelRatio || 1) * 2) / 2)); build(); render(now()); }
+  lx.on(window, 'resize', function () { var d = Math.max(1, Math.min(3, Math.round((window.devicePixelRatio || 1) * 2) / 2)); if (d !== dpr) fit(); });
+  fit();
+  var box = root.querySelector('.pf-sc');
+  function scaleBox() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(1, w / 240, h / 260); box.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; }
+  scaleBox(); if ('ResizeObserver' in window) new ResizeObserver(scaleBox).observe(root);
+};
+CODE['watch-photos-face'] = [
+  '// a new photo on every tap or wrist raise; always-on 6 s after the last one',
+  'function tap() { if (now - lastTap < 300) return; lastTap = now; wake(); next(); dimAfter(6000); }',
+  '// three layers per scene: the photo, the glass time, a cut-out of the subject in front of the digits',
+  'draw(photo, scale);',
+  'drawTime(blur(photo, 6), { magnify: 1.05, lift: 62, warmWhite: 0.16 });   // the photo shows through the glass',
+  'draw(subject, scale);',
+  '// change: 250 ms cross-dissolve on cubic-bezier(0.4, 0, 0.2, 1); the new photo settles from 1.03 to 1 over 400 ms',
+  '// always-on: photo at 35 %, time at 70 %, a 200 ms ramp; the watch tips 3 px away'
 ].join('\n');

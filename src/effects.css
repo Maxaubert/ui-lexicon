@@ -7447,3 +7447,272 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [data-slug="android-circle-to-search"] .fg{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2.5px rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s}
 [data-slug="android-circle-to-search"] .fg.on{opacity:1}
 @media (prefers-reduced-motion: reduce){[data-slug="android-circle-to-search"] .fg{transition:none}}
+
+/* ===== gadgets round (Windows native, Galaxy Watch, Wear OS, watchOS 26 faces): scoped by data-slug ===== */
+/* Windows taskbar flyout (gadgets round) */
+[data-slug="windows-taskbar-flyout"] .tf-ncard { display: none; }   /* would be cut by the tile top; left out so the calendar card reads whole */
+[data-slug="windows-taskbar-flyout"] { position: absolute; inset: 0; overflow: hidden; background: #10151b; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y pinch-zoom; cursor: default; font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+[data-slug="windows-taskbar-flyout"]:focus-visible { box-shadow: inset 0 0 0 2px #a6c8e4; }
+[data-slug="windows-taskbar-flyout"] * { box-sizing: border-box; }
+[data-slug="windows-taskbar-flyout"] svg { display: block; flex: none; }
+[data-slug="windows-taskbar-flyout"] .tf-stage { position: absolute; right: 0; bottom: 0; width: 831px; height: 600px; transform-origin: 100% 100%; overflow: hidden; color: #fff; }
+[data-slug="windows-taskbar-flyout"] .tf-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-slug="windows-taskbar-flyout"] .tf-t { position: absolute; white-space: nowrap; font-size: 14px; line-height: 20px; }
+[data-slug="windows-taskbar-flyout"] .tf-hv { transition: background-color 83ms linear; }
+
+/* flyouts: positions in epx, read from full.png (125 % scale) divided by 1.25 */
+[data-slug="windows-taskbar-flyout"] .tf-fly { position: absolute; right: 12px; bottom: 60px; pointer-events: none; }
+[data-slug="windows-taskbar-flyout"] .tf-fly.tf-live { pointer-events: auto; }
+[data-slug="windows-taskbar-flyout"] .tf-calw { width: 334px; height: 752px; }
+[data-slug="windows-taskbar-flyout"] .tf-card { position: absolute; left: 0; right: 0; border-radius: 8px; overflow: hidden; background: #262726; box-shadow: 0 8px 16px rgba(0, 0, 0, .26), 0 0 2px rgba(0, 0, 0, .2); }
+[data-slug="windows-taskbar-flyout"] .tf-card::after { content: ""; position: absolute; inset: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .085); border-bottom-color: rgba(0, 0, 0, .18); pointer-events: none; }
+[data-slug="windows-taskbar-flyout"] .tf-ncard { top: 0; height: 232px; background: #202124; }
+[data-slug="windows-taskbar-flyout"] .tf-ccard { top: 244px; height: 508px; background: linear-gradient(180deg, #26282a 0%, #282b25 45%, #2b2f21 100%); }
+[data-slug="windows-taskbar-flyout"] .tf-sq { position: absolute; width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .061); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+[data-slug="windows-taskbar-flyout"] .tf-sq.tf-h { background: rgba(255, 255, 255, .084); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-sq:hover { background: rgba(255, 255, 255, .084); } }
+
+[data-slug="windows-taskbar-flyout"] .tf-n-h { left: 16px; top: 15.6px; }
+[data-slug="windows-taskbar-flyout"] .tf-n-btn { position: absolute; left: 295px; top: 14px; width: 22px; height: 22px; border-radius: 4px; background: #a6c8e4; display: flex; align-items: center; justify-content: center; }
+[data-slug="windows-taskbar-flyout"] .tf-n-btn.tf-h { background: #b5d2ea; }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-n-btn:hover { background: #b5d2ea; } }
+[data-slug="windows-taskbar-flyout"] .tf-n-ico { position: absolute; left: 16px; top: 59px; }
+[data-slug="windows-taskbar-flyout"] .tf-n-dnd { left: 38px; top: 59.6px; font-weight: 600; }
+[data-slug="windows-taskbar-flyout"] .tf-n-body { left: 16px; top: 78.8px; line-height: 19.2px; color: rgba(255, 255, 255, .92); }
+[data-slug="windows-taskbar-flyout"] .tf-n-link { left: 16px; top: 131.6px; color: rgba(255, 255, 255, .92); text-decoration: underline; text-underline-offset: 2px; }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-n-link:hover { color: #fff; } }
+[data-slug="windows-taskbar-flyout"] .tf-n-empty { left: 0; right: 0; top: 189px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, .92); }
+
+[data-slug="windows-taskbar-flyout"] .tf-c-hd { position: absolute; left: 0; right: 0; top: 0; height: 146px; background: rgba(0, 0, 0, .17); border-bottom: 1px solid rgba(255, 255, 255, .045); }
+[data-slug="windows-taskbar-flyout"] .tf-c-time { left: 15px; top: 13px; font-size: 28px; line-height: 38px; font-weight: 600; letter-spacing: -.2px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-date { left: 16px; top: 52.4px; color: rgba(255, 255, 255, .786); }
+[data-slug="windows-taskbar-flyout"] .tf-c-col { left: 294px; top: 31px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-city { left: 16px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-wt { left: 167px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-w1 { top: 94.8px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-w2 { top: 114px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-mon { left: 16px; top: 164.4px; font-weight: 600; }
+[data-slug="windows-taskbar-flyout"] .tf-c-arr { position: absolute; top: 160px; width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+[data-slug="windows-taskbar-flyout"] .tf-c-arr.tf-h { background: rgba(255, 255, 255, .061); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-c-arr:hover { background: rgba(255, 255, 255, .061); } }
+[data-slug="windows-taskbar-flyout"] .tf-c-up { left: 256px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-dn { left: 296px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-grid { position: absolute; left: 2px; top: 202px; width: 330.4px; height: 256px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-wd, [data-slug="windows-taskbar-flyout"] .tf-c-d { position: absolute; width: 47.2px; text-align: center; font-size: 14px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-wd { height: 42px; line-height: 42px; font-weight: 600; }
+[data-slug="windows-taskbar-flyout"] .tf-c-d { height: 42.4px; line-height: 42.4px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-d::before { content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; transition: background-color 83ms linear; z-index: -1; }
+[data-slug="windows-taskbar-flyout"] .tf-c-d { z-index: 0; }
+[data-slug="windows-taskbar-flyout"] .tf-c-d.tf-h::before { background: rgba(255, 255, 255, .08); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-c-d:hover::before { background: rgba(255, 255, 255, .08); } }
+[data-slug="windows-taskbar-flyout"] .tf-c-d.tf-out { color: rgba(255, 255, 255, .4); }
+[data-slug="windows-taskbar-flyout"] .tf-c-d.tf-today { color: #141414; }
+[data-slug="windows-taskbar-flyout"] .tf-c-d.tf-today::before { background: #a6c8e4; }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-c-d.tf-today:hover::before { background: #b5d2ea; } }
+[data-slug="windows-taskbar-flyout"] .tf-c-ft { position: absolute; left: 0; right: 0; top: 460px; bottom: 0; border-top: 1px solid rgba(0, 0, 0, .22); }
+[data-slug="windows-taskbar-flyout"] .tf-c-minus { left: 15px; top: 12px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-mins { left: 56px; top: 14px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-mins b { font-weight: 600; }
+[data-slug="windows-taskbar-flyout"] .tf-c-plus { left: 121px; top: 12px; }
+[data-slug="windows-taskbar-flyout"] .tf-c-focus { left: 246px; top: 12px; width: 72px; height: 24px; line-height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255, 255, 255, .061); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+[data-slug="windows-taskbar-flyout"] .tf-c-focus.tf-h { background: rgba(255, 255, 255, .084); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-c-focus:hover { background: rgba(255, 255, 255, .084); } }
+
+
+/* taskbar: 48 epx [doc], tinted dark fill [measured #222515 over the clip's wallpaper] */
+[data-slug="windows-taskbar-flyout"] .tf-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #1f221a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
+[data-slug="windows-taskbar-flyout"] .tf-bar > span { position: absolute; top: 4px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+[data-slug="windows-taskbar-flyout"] .tf-bar .tf-h { background: rgba(255, 255, 255, .061); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-bar .tf-hv:hover { background: rgba(255, 255, 255, .061); } }
+[data-slug="windows-taskbar-flyout"] .tf-bar .tf-open { background: rgba(255, 255, 255, .061); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-bar .tf-open:hover { background: rgba(255, 255, 255, .061); } }
+[data-slug="windows-taskbar-flyout"] .tf-mid { position: absolute; top: 4px; height: 40px; right: 406px; display: flex; gap: 4px; }
+[data-slug="windows-taskbar-flyout"] .tf-app { position: relative; width: 40px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+[data-slug="windows-taskbar-flyout"] .tf-app.tf-run::after { content: ""; position: absolute; left: 17px; bottom: 1px; width: 6px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .55); }
+[data-slug="windows-taskbar-flyout"] .tf-search { position: relative; width: 132px; height: 32px; margin-top: 4px; border-radius: 16px; display: flex; align-items: center; gap: 8px; padding-left: 12px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+[data-slug="windows-taskbar-flyout"] .tf-search .tf-t { position: static; font-size: 13px; color: rgba(255, 255, 255, .8); }
+[data-slug="windows-taskbar-flyout"] .tf-search.tf-h { background: rgba(255, 255, 255, .09); }
+@media (hover: hover) { [data-slug="windows-taskbar-flyout"] .tf-search:hover { background: rgba(255, 255, 255, .09); } }
+[data-slug="windows-taskbar-flyout"] .tf-chev { right: 262px; width: 40px; }
+[data-slug="windows-taskbar-flyout"] .tf-sys { right: 124px; width: 78px; gap: 6px; }
+[data-slug="windows-taskbar-flyout"] .tf-clk { right: 14px; width: 106px; gap: 10px; justify-content: flex-end; padding-right: 6px; }
+[data-slug="windows-taskbar-flyout"] .tf-clk-t { position: relative; width: 64px; height: 40px; }
+[data-slug="windows-taskbar-flyout"] .tf-clk-t .tf-t { right: 0; font-size: 12px; line-height: 16px; text-align: right; }
+[data-slug="windows-taskbar-flyout"] .tf-clk-h { top: 4px; }
+[data-slug="windows-taskbar-flyout"] .tf-clk-d { top: 20px; }
+[data-slug="windows-taskbar-flyout"] .tf-cur { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .2s linear; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+[data-slug="windows-taskbar-flyout"] .tf-cur.tf-show { opacity: 1; }
+/* Windows Start menu (gadgets round) */
+[data-slug="windows-start-menu"].fx-demo { position: absolute; inset: 0; overflow:hidden; background:#0b0b18; font-family:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; color:#fff; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; outline:none; contain:layout paint; -webkit-font-smoothing:antialiased; cursor:default; }
+[data-slug="windows-start-menu"].fx-demo:focus-visible{box-shadow:0 0 0 2px #60cdff inset}
+[data-slug="windows-start-menu"] *{box-sizing:border-box}
+[data-slug="windows-start-menu"] .wsm-stage{position:absolute;left:0;top:0;width:1728px;height:1080px;transform-origin:0 0;overflow:hidden}
+[data-slug="windows-start-menu"] .wsm-wall{position:absolute;left:0;top:0;width:1728px;height:1080px;display:block}
+[data-slug="windows-start-menu"] .wsm-clip{position:absolute;left:0;top:0;width:1728px;height:1032px;overflow:hidden;pointer-events:none}
+[data-slug="windows-start-menu"] .wsm-menu{position:absolute;left:309px;top:153px;width:1110px;height:858px;visibility:hidden;pointer-events:none}
+[data-slug="windows-start-menu"] .wsm-menu.on{pointer-events:auto}
+[data-slug="windows-start-menu"] .wsm-pn{position:absolute;top:0;height:858px;border-radius:8px;overflow:hidden;background:rgba(30,30,42,.88);background-image:linear-gradient(128deg,rgba(255,255,255,.035) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,.025) 62%,rgba(255,255,255,0) 100%);-webkit-backdrop-filter:blur(40px) saturate(1.3);backdrop-filter:blur(40px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 32px rgba(0,0,0,.37)}
+[data-slug="windows-start-menu"] .wsm-main{left:0;width:825px}
+[data-slug="windows-start-menu"] .wsm-comp{left:831px;width:279px}
+[data-slug="windows-start-menu"] .wsm-a{position:absolute;white-space:nowrap;line-height:1.25}
+[data-slug="windows-start-menu"] .wsm-h2{font-size:14px;font-weight:600}
+[data-slug="windows-start-menu"] .wsm-sec{color:rgba(255,255,255,.79)}
+[data-slug="windows-start-menu"] .wsm-sb{position:absolute;left:40px;top:16px;width:745px;height:32px;border-radius:16px;background:rgba(14,14,24,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+[data-slug="windows-start-menu"] .wsm-sb.foc::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:#60cdff}
+[data-slug="windows-start-menu"] .wsm-sb svg{position:absolute;top:8px}
+[data-slug="windows-start-menu"] .wsm-inw{position:absolute;left:40px;top:0;height:32px;width:851px;transform:scale(.8125);transform-origin:0 50%}
+[data-slug="windows-start-menu"] .wsm-in{display:block;width:100%;height:32px;margin:0;padding:0;border:0;outline:0;background:transparent;color:#fff;caret-color:#fff;font-size:16px;line-height:32px;font-family:inherit;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+[data-slug="windows-start-menu"] .wsm-in::placeholder{color:rgba(255,255,255,.62);opacity:1}
+[data-slug="windows-start-menu"] .wsm-qo{position:absolute;left:40px;top:0;height:32px;display:none;align-items:center;font-size:13px;white-space:pre}
+[data-slug="windows-start-menu"].wsm-auto .wsm-qo{display:flex}
+[data-slug="windows-start-menu"].wsm-auto .wsm-inw{visibility:hidden}
+[data-slug="windows-start-menu"] .wsm-qo .ph{color:rgba(255,255,255,.62)}
+[data-slug="windows-start-menu"] .wsm-car{display:inline-block;width:1px;height:16px;background:#fff;margin:0 1px 0 0}
+[data-slug="windows-start-menu"] .wsm-car.off{visibility:hidden}
+[data-slug="windows-start-menu"] .wsm-home,[data-slug="windows-start-menu"] .wsm-res{position:absolute;left:0;top:0;width:825px;height:798px}
+[data-slug="windows-start-menu"] .wsm-res{opacity:0;visibility:hidden}
+[data-slug="windows-start-menu"] .wsm-hv{position:absolute;border-radius:4px;transition:background-color 83ms linear,transform 83ms linear}
+[data-slug="windows-start-menu"].wsm-live .wsm-hv{cursor:default}
+@media (hover:hover){[data-slug="windows-start-menu"].wsm-live .wsm-hv:hover{background-color:rgba(255,255,255,.06)}}
+[data-slug="windows-start-menu"] .wsm-hv.is-h{background-color:rgba(255,255,255,.06)}
+[data-slug="windows-start-menu"] .wsm-hv.is-p,[data-slug="windows-start-menu"].wsm-live .wsm-hv:active{background-color:rgba(255,255,255,.04);transform:scale(.97)}
+[data-slug="windows-start-menu"] .wsm-cell{width:88px;height:76px}
+[data-slug="windows-start-menu"] .wsm-cell svg{position:absolute;left:28px;top:10px}
+[data-slug="windows-start-menu"] .wsm-cell span{position:absolute;left:0;right:0;top:48px;font-size:13px;line-height:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="windows-start-menu"] .wsm-cat{width:140px;height:140px;border-radius:8px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+[data-slug="windows-start-menu"] .wsm-cat svg{position:absolute}
+[data-slug="windows-start-menu"] .wsm-cap{position:absolute;width:180px;font-size:13px;line-height:16px;text-align:center;color:rgba(255,255,255,.79);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="windows-start-menu"] .wsm-scr{position:absolute;right:4px;top:81px;width:2px;height:690px;border-radius:1px;background:rgba(255,255,255,.34)}
+[data-slug="windows-start-menu"] .wsm-ft{position:absolute;left:0;right:0;top:798px;height:60px;background:rgba(0,0,0,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+[data-slug="windows-start-menu"] .wsm-tb{position:absolute;left:0;top:1032px;width:1728px;height:48px;background:rgba(28,28,42,.86);-webkit-backdrop-filter:blur(30px) saturate(1.2);backdrop-filter:blur(30px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+[data-slug="windows-start-menu"] .wsm-tbb{top:4px;width:40px;height:40px}
+[data-slug="windows-start-menu"] .wsm-tbb .g{position:absolute;left:8px;top:8px;width:24px;height:24px;transition:transform 83ms linear}
+[data-slug="windows-start-menu"] .wsm-tbb.is-p .g,[data-slug="windows-start-menu"].wsm-live .wsm-tbb:active .g{transform:scale(.92)}
+[data-slug="windows-start-menu"] .wsm-tbb.is-p,[data-slug="windows-start-menu"].wsm-live .wsm-tbb:active{transform:none}
+[data-slug="windows-start-menu"] .wsm-tbb.is-open{background-color:rgba(255,255,255,.06)}
+[data-slug="windows-start-menu"] .wsm-pill{position:absolute;left:17px;bottom:2px;width:6px;height:3px;border-radius:1.5px;background:rgba(255,255,255,.55)}
+[data-slug="windows-start-menu"] .wsm-row{height:40px;width:400px;font-size:13px}
+[data-slug="windows-start-menu"] .wsm-row svg{position:absolute;left:14px;top:8px}
+[data-slug="windows-start-menu"] .wsm-row span{position:absolute;left:50px;top:11px;line-height:18px}
+[data-slug="windows-start-menu"] .wsm-chip{position:absolute;top:64px;height:28px;padding:0 13px;border-radius:14px;font-size:12px;line-height:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+[data-slug="windows-start-menu"] .wsm-chip.sel{background:#60cdff;color:#000;box-shadow:none}
+[data-slug="windows-start-menu"] .wsm-cur{position:absolute;left:0;top:0;width:24px;height:36px;pointer-events:none;display:none;will-change:transform}
+[data-slug="windows-start-menu"].wsm-auto .wsm-cur{display:block}
+/* Galaxy Watch bezel scroll (gadgets round) */
+[data-slug="galaxy-watch-bezel-scroll"] { position: absolute; inset: 0; background: #0f0f12; overflow: hidden; font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-w { position: absolute; left: 50%; top: 0; width: 300px; height: 300px; margin-left: -150px; transform-origin: 50% 0; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-s { position: absolute; left: 0; top: 0; width: 300px; height: 300px; display: block; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-scr { position: absolute; left: 44px; top: 44px; width: 212px; height: 212px; border-radius: 50%; overflow: hidden; background: #000; color: #fff; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-list { position: absolute; left: 0; top: 0; width: 212px; height: 212px; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-c { position: absolute; left: 26px; top: 83px; width: 160px; height: 46px; will-change: transform, opacity; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-c svg { position: absolute; left: 6px; top: 6px; width: 34px; height: 34px; display: block; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-c b { position: absolute; left: 50px; right: 4px; top: 23px; transform: translateY(-50%); font-size: 13px; line-height: 1.2; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-ind { position: absolute; left: 0; top: 0; width: 212px; height: 212px; opacity: 0; transition: opacity .3s linear; pointer-events: none; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-ind.on { opacity: 1; transition: opacity .08s linear; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-tr { fill: none; stroke: none; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-th { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-glass { position: absolute; left: 44px; top: 44px; width: 212px; height: 212px; border-radius: 50%; pointer-events: none; background: linear-gradient(140deg, rgba(255,255,255,.07), rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 92%, rgba(255,255,255,.05) 100%); }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-fin { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(255,255,255,.38); box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .15s; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-fin.on { opacity: 1; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-hit { position: absolute; left: 10px; top: 10px; width: 280px; height: 280px; border-radius: 50%; outline: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+[data-slug="galaxy-watch-bezel-scroll"].gs-eng .gs-hit { touch-action: none; }
+[data-slug="galaxy-watch-bezel-scroll"].gs-drag .gs-hit { cursor: grabbing; }
+[data-slug="galaxy-watch-bezel-scroll"] .gs-hit:focus-visible { box-shadow: 0 0 0 2px #6aa8ff; }
+@media (prefers-reduced-motion: reduce) { [data-slug="galaxy-watch-bezel-scroll"] .gs-fin, [data-slug="galaxy-watch-bezel-scroll"] .gs-ind, [data-slug="galaxy-watch-bezel-scroll"] .gs-ind.on { transition: none; } }
+/* Galaxy Watch bezel picker (gadgets round) */
+[data-slug="galaxy-watch-bezel-picker"] { position: absolute; inset: 0; background: #0f0f12; overflow: hidden; font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-w { position: absolute; left: 50%; top: 0; width: 300px; height: 300px; margin-left: -150px; transform-origin: 50% 0; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-in { position: absolute; inset: 0; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-s { position: absolute; inset: 0; width: 300px; height: 300px; display: block; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-scr { position: absolute; left: 44px; top: 44px; width: 212px; height: 212px; border-radius: 50%; overflow: hidden; background: #000; color: #fff; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+[data-slug="galaxy-watch-bezel-picker"] .gw-ttl { position: absolute; left: 0; right: 0; top: 41px; transform: translateY(-50%); text-align: center; font-size: 17px; line-height: 1; font-weight: 500; color: #008cff; white-space: nowrap; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-lab { position: absolute; top: 78px; width: 60px; margin-left: -30px; transform: translateY(-50%); text-align: center; font-size: 13px; line-height: 1; color: #fff; white-space: nowrap; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-f { position: absolute; top: 85px; width: 58px; height: 48px; margin-left: -29px; overflow: hidden; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-f span { position: absolute; left: 0; top: 0; width: 58px; height: 48px; line-height: 48px; text-align: center; font-size: 36.5px; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; will-change: transform; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-colon { position: absolute; left: 74px; top: 106px; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-colon i { position: absolute; left: -1.6px; width: 3.2px; height: 3.2px; border-radius: 50%; background: #fff; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-colon i:first-child { top: -6px; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-colon i:last-child { top: 3px; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-ap { position: absolute; left: 162.5px; top: 108.6px; width: 50px; margin-left: -25px; transform: translateY(-50%); text-align: center; font-size: 28px; line-height: 1; color: #fff; white-space: nowrap; transition: opacity .12s; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-ap.dn { opacity: .55; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-set { position: absolute; left: 46px; top: 159px; width: 120px; height: 39.5px; border-radius: 19.75px; background: #002442; transition: background-color .12s; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-set.dn { background: #0a3a63; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-set b { position: absolute; left: 0; right: 0; top: 19.75px; transform: translateY(-50%); text-align: center; font-size: 15.5px; font-weight: 500; line-height: 1; color: #37a2fc; }   /* weight 500 [measured: doc figure 8.3.13, stroke looks 500 to 600] */
+[data-slug="galaxy-watch-bezel-picker"] .gw-glass { position: absolute; left: 44px; top: 44px; width: 212px; height: 212px; border-radius: 50%; pointer-events: none; background: linear-gradient(140deg, rgba(255,255,255,.07), rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 92%, rgba(255,255,255,.05) 100%); }
+[data-slug="galaxy-watch-bezel-picker"] .gw-fin { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(255,255,255,.38); box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .15s; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-fin.on { opacity: 1; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-hit { position: absolute; left: 10px; top: 10px; width: 280px; height: 280px; border-radius: 50%; outline: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+[data-slug="galaxy-watch-bezel-picker"].gw-eng .gw-hit { touch-action: none; }
+[data-slug="galaxy-watch-bezel-picker"].gw-drag .gw-hit { cursor: grabbing; }
+[data-slug="galaxy-watch-bezel-picker"] .gw-hit:focus-visible { box-shadow: 0 0 0 2px #37a2fc; }
+@media (prefers-reduced-motion: reduce) { [data-slug="galaxy-watch-bezel-picker"] .gw-fin, [data-slug="galaxy-watch-bezel-picker"] .gw-ap, [data-slug="galaxy-watch-bezel-picker"] .gw-set { transition: none; } }
+/* Wear OS edge-collapse list (gadgets round) */
+[data-slug="wear-os-edge-collapse-list"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #1d1d21 0%, #111113 60%, #0b0b0c 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+[data-slug="wear-os-edge-collapse-list"] .wo-band { position: absolute; border-radius: 10px; background: linear-gradient(90deg, #1b1b1e 0%, #2a2a2e 30%, #2d2d31 50%, #26262a 72%, #19191c 100%); }
+[data-slug="wear-os-edge-collapse-list"] .wo-crown { position: absolute; border-radius: 3px 6px 6px 3px; background: linear-gradient(180deg, #4a4a4f, #8c8c92 35%, #a7a7ad 50%, #707076 70%, #3e3e43); overflow: hidden; box-shadow: inset -1px 0 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.6); }
+[data-slug="wear-os-edge-collapse-list"] .wo-knurl { position: absolute; left: 0; right: 2px; top: -20px; bottom: -20px; background: repeating-linear-gradient(180deg, rgba(0,0,0,.28) 0 1px, rgba(255,255,255,0) 1px 3px); }
+[data-slug="wear-os-edge-collapse-list"] .wo-btn { position: absolute; border-radius: 1px 3px 3px 1px; background: linear-gradient(180deg, #55555b, #9a9aa0 50%, #4c4c52); box-shadow: 1px 0 1px rgba(0,0,0,.5); }
+[data-slug="wear-os-edge-collapse-list"] .wo-case { position: absolute; border-radius: 50%; background: conic-gradient(from 200deg, #5b5b60, #a3a3a8 12%, #6a6a6f 26%, #3f3f44 40%, #8e8e94 55%, #c2c2c7 63%, #6c6c71 75%, #47474c 88%, #5b5b60); box-shadow: 0 10px 28px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.5); }
+[data-slug="wear-os-edge-collapse-list"] .wo-glass { position: absolute; border-radius: 50%; background: #050506; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 2px 6px rgba(255,255,255,.04); }
+[data-slug="wear-os-edge-collapse-list"] .wo-scr { position: absolute; border-radius: 50%; overflow: hidden; -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%); background: #000; outline: none; cursor: grab; touch-action: pan-y pinch-zoom; font-family: system-ui, Roboto, "Segoe UI", Helvetica, Arial, sans-serif; color: rgb(246,237,255); }
+[data-slug="wear-os-edge-collapse-list"].wo-eng .wo-scr { touch-action: none; }
+[data-slug="wear-os-edge-collapse-list"].wo-drag .wo-scr { cursor: grabbing; }
+[data-slug="wear-os-edge-collapse-list"] .wo-sheen { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.07), rgba(255,255,255,0) 60%), radial-gradient(60% 40% at 70% 92%, rgba(255,255,255,.025), rgba(255,255,255,0) 70%); }
+[data-slug="wear-os-edge-collapse-list"] .wo-it { position: absolute; left: 10em; top: 0; width: 172em; box-sizing: border-box; transform-origin: 50% 0; }
+[data-slug="wear-os-edge-collapse-list"] .wo-it > div { box-sizing: border-box; }
+[data-slug="wear-os-edge-collapse-list"] .wo-card { border-radius: 26em; background: rgb(51,46,60); padding: 12em; min-height: 64em; }
+[data-slug="wear-os-edge-collapse-list"] .wo-hd { min-height: 48em; padding: 16em 14em 12em; text-align: center; color: #fff; }
+[data-slug="wear-os-edge-collapse-list"] .wo-hd .wo-tx { font-size: 16em; line-height: 1.125; font-weight: 550; letter-spacing: .025em; white-space: nowrap; }
+[data-slug="wear-os-edge-collapse-list"] .wo-row { display: flex; align-items: flex-start; height: 18em; }
+[data-slug="wear-os-edge-collapse-list"] .wo-ti { flex: 1 1 auto; min-width: 0; font-size: 16em; line-height: 1.125; font-weight: 550; letter-spacing: .025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(246,237,255); padding-bottom: .2em; margin-bottom: -.2em; }
+[data-slug="wear-os-edge-collapse-list"] .wo-tm { flex: 0 0 auto; margin-left: .2857em; font-size: 14em; line-height: 1.1428; font-weight: 450; letter-spacing: .0286em; color: rgb(202,196,208); white-space: nowrap; }
+[data-slug="wear-os-edge-collapse-list"] .wo-sub { padding-bottom: .2em; margin-bottom: -.2em; margin-top: .4em; font-size: 15em; line-height: 1.2; font-weight: 500; letter-spacing: .0267em; color: rgb(255,220,194); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-slug="wear-os-edge-collapse-list"] .wo-bd { margin-top: .125em; font-size: 16em; line-height: 1.125; font-weight: 450; letter-spacing: .025em; color: rgb(202,196,208); }
+[data-slug="wear-os-edge-collapse-list"] .wo-bd span { padding-bottom: .2em; margin-bottom: -.2em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-slug="wear-os-edge-collapse-list"] .wo-fin { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,.34) 0%, rgba(255,255,255,.2) 55%, rgba(255,255,255,0) 72%); opacity: 0; transition: opacity .12s linear; }
+[data-slug="wear-os-edge-collapse-list"] .wo-fin.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { [data-slug="wear-os-edge-collapse-list"] .wo-fin { transition: none; } }
+/* Watch Flow face (gadgets round) */
+[data-slug="watch-flow-face"] { position: absolute; inset: 0; overflow: hidden; cursor: default; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y pinch-zoom; background: #0f0f12; }
+[data-slug="watch-flow-face"].wf-arm { touch-action: none; }
+[data-slug="watch-flow-face"]:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+[data-slug="watch-flow-face"] .wf-band { position: absolute; left: 50%; width: 130px; margin-left: -65px; height: 70px; background: linear-gradient(90deg, #1c1c1f 0%, #2d2d31 18%, #2a2a2e 82%, #18181b 100%); }
+[data-slug="watch-flow-face"] .wf-top { top: -324px; height: 370px; border-radius: 0 0 22px 22px; box-shadow: inset 0 -10px 14px -8px rgba(0, 0, 0, .6); }
+[data-slug="watch-flow-face"] .wf-bot { bottom: -324px; height: 370px; border-radius: 22px 22px 0 0; box-shadow: inset 0 10px 14px -8px rgba(0, 0, 0, .6); }
+[data-slug="watch-flow-face"] .wf-case { position: absolute; left: 50%; top: 50%; width: 176px; height: 206px; margin: -103px 0 0 -88px; border-radius: 46px / 48px;
+  background: linear-gradient(180deg, #3a3a3f 0%, #1d1d20 9%, #141416 55%, #0e0e10 92%, #2a2a2e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .06), inset -1px 0 0 rgba(255, 255, 255, .06), inset 0 -1px 0 rgba(255, 255, 255, .1), 0 20px 34px rgba(0, 0, 0, .5), 0 4px 10px rgba(0, 0, 0, .35); }
+[data-slug="watch-flow-face"] .wf-glass { position: absolute; left: 5px; top: 5px; right: 5px; bottom: 5px; border-radius: 41px / 43px; background: #000; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .05); }
+[data-slug="watch-flow-face"] .wf-scr { position: absolute; left: 8px; top: 8px; width: 150px; height: 180px; border-radius: 33px / 35px; display: block; }
+[data-slug="watch-flow-face"] .wf-sheen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .02) 6%, rgba(255, 255, 255, 0) 12%), linear-gradient(115deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, 0) 40%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+[data-slug="watch-flow-face"] .wf-crown { position: absolute; right: -8px; top: 52px; width: 10px; height: 28px; border-radius: 3px 5px 5px 3px;
+  background: repeating-linear-gradient(180deg, #2c2c30 0px, #2c2c30 1px, #121214 1px, #121214 2px), #1a1a1d; box-shadow: inset -1px 0 0 rgba(255, 255, 255, .18), inset 0 1px 0 rgba(255, 255, 255, .12), 1px 1px 2px rgba(0, 0, 0, .5); }
+[data-slug="watch-flow-face"] .wf-btn { position: absolute; right: -3px; top: 98px; width: 4px; height: 34px; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, #121214, #2a2a2e); box-shadow: inset -1px 0 0 rgba(255, 255, 255, .12); }
+/* the watch sits in a 360 x 300 box (the size it was drawn for), centred and scaled down to fit short or narrow tiles;
+   the band stubs run on past the box, so they always reach the tile edge */
+[data-slug="watch-flow-face"] .wf-sc { position: absolute; left: 50%; top: 50%; width: 360px; height: 300px; margin: -150px 0 0 -180px; pointer-events: none; }
+[data-slug="watch-flow-face"] .wf-sc > * { pointer-events: auto; }
+/* Watch Photos face (gadgets round) */
+[data-slug="watch-photos-face"] { position: absolute; inset: 0; overflow: hidden; cursor: pointer; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y pinch-zoom; background: radial-gradient(70% 90% at 14% 16%, #6a4a3a 0%, rgba(106, 74, 58, 0) 70%), radial-gradient(80% 100% at 90% 12%, #2c3a5c 0%, rgba(44, 58, 92, 0) 70%), linear-gradient(160deg, #2a2420 0%, #161a26 100%); }
+[data-slug="watch-photos-face"]:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+[data-slug="watch-photos-face"] .pf-band { position: absolute; left: 50%; width: 128px; margin-left: -64px; height: 70px; background: linear-gradient(90deg, #1b1b1d 0%, #2c2c30 18%, #29292d 82%, #17171a 100%); }
+[data-slug="watch-photos-face"] .pf-top { top: -324px; height: 370px; border-radius: 0 0 22px 22px; box-shadow: inset 0 -10px 14px -8px rgba(0, 0, 0, .6); }
+[data-slug="watch-photos-face"] .pf-bot { bottom: -324px; height: 370px; border-radius: 22px 22px 0 0; box-shadow: inset 0 10px 14px -8px rgba(0, 0, 0, .6); }
+[data-slug="watch-photos-face"] .pf-case { position: absolute; left: 50%; top: 50%; width: 174px; height: 204px; margin: -102px 0 0 -87px; border-radius: 40px / 42px;
+  background: linear-gradient(180deg, #d8d4ce 0%, #6e6b67 3%, #2b2d30 12%, #232427 60%, #2e2e2f 88%, #8a8680 97%, #c9c3bb 100%);
+  box-shadow: inset 0 0 0 1px rgba(200, 204, 210, .6), inset 1.5px 0 1px rgba(200, 204, 210, .35), inset -1.5px 0 1px rgba(200, 204, 210, .3), inset 0 1.5px 1px rgba(255, 255, 255, .6), 0 20px 34px rgba(0, 0, 0, .5), 0 4px 10px rgba(0, 0, 0, .35); will-change: transform; }
+[data-slug="watch-photos-face"] .pf-glass { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-radius: 36px / 38px; background: #000; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+[data-slug="watch-photos-face"] .pf-scr { position: absolute; left: 8px; top: 8px; width: 150px; height: 180px; border-radius: 20px; display: block; }
+[data-slug="watch-photos-face"] .pf-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .02) 5%, rgba(255, 255, 255, 0) 11%), linear-gradient(115deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 38%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+[data-slug="watch-photos-face"] .pf-crown { position: absolute; right: -9px; top: 48px; width: 11px; height: 32px; border-radius: 3px 5px 5px 3px;
+  background: repeating-linear-gradient(180deg, #9c9894 0px, #9c9894 1px, #3c3a38 1px, #3c3a38 2px), #5a5754; box-shadow: inset -2px 0 2px rgba(0, 0, 0, .35), inset 1px 0 0 rgba(255, 255, 255, .25), 1px 1px 2px rgba(0, 0, 0, .5); }
+[data-slug="watch-photos-face"] .pf-btn { position: absolute; right: -2px; top: 96px; width: 3px; height: 30px; border-radius: 0 2px 2px 0; background: linear-gradient(90deg, #3a3936, #77736e); }
+[data-slug="watch-photos-face"] .pf-fin { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(255, 255, 255, .38); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6), 0 2px 6px rgba(0, 0, 0, .45); opacity: 0; transform: scale(1.25); pointer-events: none; transition: opacity .14s, transform .14s; }
+[data-slug="watch-photos-face"] .pf-fin.on { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { [data-slug="watch-photos-face"] .pf-fin { transition: none; transform: none; } }
+/* the watch sits in a 360 x 260 box (the size it was drawn for), centred and scaled down to fit short or narrow tiles;
+   the band stubs run on past the box, so they always reach the tile edge */
+[data-slug="watch-photos-face"] .pf-sc { position: absolute; left: 50%; top: 50%; width: 360px; height: 260px; margin: -130px 0 0 -180px; pointer-events: none; }
+[data-slug="watch-photos-face"] .pf-sc > * { pointer-events: auto; }
