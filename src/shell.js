@@ -94,6 +94,7 @@ var SUBICON = {
   /* Android native */
   'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
   'Navigation': 'M9 8l-4 4 4 4M13.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0',
+  'Personalisation and search': 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM16 16l5 5M7.5 9h.01M10.5 7h.01M13.5 9h.01M8 12.5h.01',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 

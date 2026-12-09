@@ -7254,7 +7254,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asa .asa-cap.asa-on, .asa .asa-src.asa-on { opacity: 1; }
 .asa .asa-hint { height: 13%; display: flex; align-items: center; color: #6e5246; font-size: 3cqw; letter-spacing: 0.02em; }
 
-/* ===== Android native: the shared Pixel kit, once for all seven cards (scoped by [data-pk]) ===== */
+/* ===== Android native: the shared Pixel kit, once for all eleven cards (scoped by [data-pk]) ===== */
 /* Google Sans Flex is shipped below as a subset under the SIL Open Font License 1.1. Its notice and licence:
 
 Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex)
@@ -7707,6 +7707,207 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [data-slug="predictive-back-cross-activity-peek"] .sbx{position:absolute;inset:0;pointer-events:none;z-index:3}
 [data-slug="predictive-back-cross-activity-peek"] .fg{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#1d1b2038;box-shadow:0 0 0 3px #1d1b2070;opacity:0;pointer-events:none;z-index:6}
 
+/* ===== Android native: native round 3 (Live Updates chip, container transform, Material You palette, Circle to Search), scoped by data-slug; the kit above styles the Pixel ===== */
+/* Android Live Updates chip (native round 3) */
+[data-slug="android-live-updates-chip"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-slug="android-live-updates-chip"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-live-updates-chip"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-live-updates-chip"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-live-updates-chip"] .luc-sc{touch-action:pan-y;cursor:default}
+/* status chip: light translucent pill in the light theme [measured on Android 16 QPR1 footage], geometry from the Android doc crops at 3 px per dp [measured] */
+[data-slug="android-live-updates-chip"] .luc-ch{position:relative;display:block;flex:none;height:24px;width:78px;margin-left:3px;border-radius:12px;background:rgba(216,222,226,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden;color:#1D2125;pointer-events:none}
+[data-slug="android-live-updates-chip"] .luc-ch .cg{position:absolute;left:15px;top:5px;width:14px;height:14px}
+[data-slug="android-live-updates-chip"] .luc-ch .cg svg{display:block;width:14px;height:14px;fill:currentColor}
+[data-slug="android-live-updates-chip"] .luc-ch em{position:absolute;left:34px;top:0;line-height:24px;font-style:normal;font-size:14px;font-weight:500;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-ch .luc-cs{position:absolute;inset:0;background:#1D2125;opacity:0}
+/* heads-up card: container and content are separate so the container can lead [measured footage frames 46-54] */
+[data-slug="android-live-updates-chip"] .hu{position:absolute;left:15px;top:70px;width:382px;height:119px;z-index:30;border-radius:20px;background:rgba(207,214,218,.975);box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.10);opacity:0;pointer-events:none}
+[data-slug="android-live-updates-chip"] .luc-hc{position:absolute;left:15px;top:70px;width:382px;height:119px;z-index:31;opacity:0;pointer-events:none;color:#1F2326}
+[data-slug="android-live-updates-chip"] .luc-hc .ai{position:absolute;left:16px;top:13px;width:34px;height:34px}
+[data-slug="android-live-updates-chip"] .luc-hc .ai svg{display:block;width:34px;height:34px}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt{position:absolute;left:67px;top:13px;right:50px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt span{font-size:14px;font-weight:400;color:#5B6166;font-variant-numeric:tabular-nums}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt i.dt{font-style:normal;margin:0 3px}
+/* tile crop ends below the first icon row; labels on the bright part of the wallpaper get a firmer shadow [estimated, the launcher draws a soft label shadow] */
+[data-slug="android-live-updates-chip"] .pk-app span{text-shadow:0 0 calc(3*var(--dp)) rgba(0,0,0,.75),0 0 calc(7*var(--dp)) rgba(0,0,0,.4),0 calc(1*var(--dp)) calc(1*var(--dp)) rgba(0,0,0,.5)}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-ts{position:absolute;left:67px;top:34px;font-size:14px;line-height:20px;color:#5B6166;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-hc .cv{position:absolute;right:16px;top:15px;width:26px;height:19px;border-radius:9px;background:rgba(60,64,67,.08);display:grid;place-items:center;color:#3C4043}
+[data-slug="android-live-updates-chip"] .luc-hc .cv svg{width:17px;height:17px;fill:currentColor}
+[data-slug="android-live-updates-chip"] .luc-hc .bt{position:absolute;top:70px;height:33px;width:172px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:14px;font-weight:500;overflow:hidden}
+[data-slug="android-live-updates-chip"] .luc-hc .b1{left:15px;background:#C8221F}
+[data-slug="android-live-updates-chip"] .luc-hc .b2{left:195px;background:#4B4F54}
+[data-slug="android-live-updates-chip"] .luc-hc .bt svg{width:17px;height:17px;fill:currentColor;flex:none}
+[data-slug="android-live-updates-chip"] .luc-hc .bt i{position:absolute;inset:0;background:#fff;opacity:0}
+[data-slug="android-live-updates-chip"] .fg{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2.5px rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s;z-index:60}
+[data-slug="android-live-updates-chip"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-live-updates-chip"] .fg{transition:none}}
+/* Android container transform (native round 3) */
+[data-slug="android-container-transform"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-container-transform"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-container-transform"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-container-transform"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-container-transform"] .ctf-sc{background:#F3F6FB;touch-action:pan-y;cursor:default;color:#1A1C20}
+/* Material 3 light surfaces, blue seed [doc M3 roles]. Measured from a footage frame: list #F3F6FB, search pill #F8FAFC, pressed #E6E8EC, top bar #EBF0FB [measured]. Cards #F8FAFD and nav #EDF1F9 [estimated: the dithered gif gives no clean sample] */
+[data-slug="android-container-transform"] .lst{position:absolute;left:0;top:0;width:412px;height:915px;transform-origin:206px 420px}
+[data-slug="android-container-transform"] .srch{position:absolute;left:16px;top:56px;width:380px;height:56px;border-radius:28px;background:#F8FAFC;display:flex;align-items:center;padding:0 12px 0 16px;gap:14px;color:#44474F;font-size:16px}
+[data-slug="android-container-transform"] .srch svg{width:24px;height:24px;fill:currentColor;flex:none}
+[data-slug="android-container-transform"] .srch em{flex:1;font-style:normal}
+[data-slug="android-container-transform"] .srch .av{position:static;width:32px;height:32px;font-size:14px}
+[data-slug="android-container-transform"] .row{position:absolute;left:16px;width:380px;height:112px;border-radius:16px;background:#F8FAFD}
+[data-slug="android-container-transform"] .rc{position:absolute;left:0;top:0;width:380px;height:112px;overflow:hidden;border-radius:inherit}
+[data-slug="android-container-transform"] .av{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:500;letter-spacing:.2px;flex:none;box-shadow:inset 0 -2px 6px rgba(0,0,0,.08)}
+[data-slug="android-container-transform"] .rc .av{left:16px;top:16px}
+[data-slug="android-container-transform"] .rc .nm{position:absolute;left:68px;top:15px;font-size:14px;font-weight:500;line-height:20px;color:#1A1C20}
+[data-slug="android-container-transform"] .rc .tm{position:absolute;right:16px;top:15px;font-size:12px;line-height:20px;color:#44474F}
+[data-slug="android-container-transform"] .rc .sj{position:absolute;left:68px;top:35px;font-size:14px;font-weight:500;line-height:20px;color:#1A1C20}
+[data-slug="android-container-transform"] .rc .pv{position:absolute;left:68px;top:57px;width:262px;font-size:14px;line-height:20px;color:#44474F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-slug="android-container-transform"] .rc .ctf-sr{position:absolute;right:12px;top:44px;width:24px;height:24px;fill:#44474F}
+/* pressed state layer and ripple [doc M3: pressed state layer on on-surface; opacities .05 + .07 tuned to the gif pressed grey #E6E8EC, estimated] */
+[data-slug="android-container-transform"] .sl{position:absolute;inset:0;background:#1A1C20;opacity:0;pointer-events:none}
+[data-slug="android-container-transform"] .rw{position:absolute;left:0;top:0;border-radius:50%;background:rgba(26,28,32,.07);opacity:0;pointer-events:none}
+[data-slug="android-container-transform"] .ctf-fab{position:absolute;left:340px;top:739px;width:56px;height:56px;border-radius:16px;background:#C3EFCF;color:#0B2716;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.28),0 4px 8px 3px rgba(0,0,0,.14);z-index:3}
+[data-slug="android-container-transform"] .ctf-fab svg{width:24px;height:24px;fill:currentColor}
+[data-slug="android-container-transform"] .ctf-nav{position:absolute;left:0;top:811px;width:412px;height:104px;background:#EDF1F9;z-index:5}
+[data-slug="android-container-transform"] .ctf-nav i{position:absolute;top:16px;width:64px;height:32px;margin-left:-32px;border-radius:16px;display:grid;place-items:center;color:#44474F}
+[data-slug="android-container-transform"] .ctf-nav i.on{background:#D4E3FF;color:#001B3E}
+[data-slug="android-container-transform"] .ctf-nav svg{width:24px;height:24px;fill:currentColor}
+/* the one moving container [doc MaterialContainerTransform: single masked container, contents cross-fade inside it] */
+[data-slug="android-container-transform"] .ct{position:absolute;left:0;top:0;width:10px;height:10px;overflow:hidden;z-index:4;display:none;background:#F8FAFD;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+[data-slug="android-container-transform"] .ct .ctf-cs,[data-slug="android-container-transform"] .ct .ce{position:absolute;left:0;top:0;transform-origin:0 0}
+[data-slug="android-container-transform"] .ct .ctf-cs{width:380px;height:112px}
+[data-slug="android-container-transform"] .hb{position:absolute;left:0;top:0;width:412px;height:124px;z-index:4;opacity:0;display:none;overflow:hidden}
+[data-slug="android-container-transform"] .hb .tp{position:absolute;left:0;top:0;width:412px;height:124px;background:#EBF0FB}
+[data-slug="android-container-transform"] .hb .bk,[data-slug="android-container-transform"] .hb .ctf-kb{position:absolute;top:58px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#1A1C20;overflow:hidden}
+[data-slug="android-container-transform"] .hb .bk{left:16px;background:#FDFDFF}
+[data-slug="android-container-transform"] .hb .ctf-kb{right:12px}
+[data-slug="android-container-transform"] .hb .bk svg,[data-slug="android-container-transform"] .hb .ctf-kb svg{position:relative;width:24px;height:24px;fill:currentColor}
+[data-slug="android-container-transform"] .hb .bk b{position:absolute;inset:0;border-radius:50%;background:#1A1C20;opacity:0}
+[data-slug="android-container-transform"] .hb .ctf-tt{position:absolute;left:70px;right:70px;top:57px;text-align:center;font-size:18px;line-height:24px;color:#1A1C20}
+[data-slug="android-container-transform"] .hb .ctf-ts{position:absolute;left:70px;right:70px;top:81px;text-align:center;font-size:12px;line-height:16px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd{position:absolute;left:12px;width:388px;border-radius:20px;background:#fff}
+[data-slug="android-container-transform"] .ce .cd .av{left:16px;top:16px}
+[data-slug="android-container-transform"] .ce .cd .nm{position:absolute;left:68px;top:17px;font-size:14px;font-weight:500;line-height:20px}
+[data-slug="android-container-transform"] .ce .cd .tm{position:absolute;left:68px;top:37px;font-size:12px;line-height:16px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd .ctf-sr{position:absolute;right:16px;top:24px;width:24px;height:24px;fill:#44474F}
+[data-slug="android-container-transform"] .ce .cd .to{position:absolute;left:16px;top:72px;font-size:14px;line-height:20px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd p{position:absolute;left:16px;top:104px;width:356px;margin:0;font-size:16px;line-height:24px;color:#1A1C20}
+[data-slug="android-container-transform"] .ce .cd .bt{position:absolute;bottom:16px;width:172px;height:40px;border-radius:20px;background:#E9EDF6;display:grid;place-items:center;font-size:14px;font-weight:500;color:#1A1C20}
+[data-slug="android-container-transform"] .fg{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(48,52,60,.30);box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 3px 12px rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .12s}
+[data-slug="android-container-transform"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-container-transform"] .fg{transition:none}}
+/* Android Material You palette (native round 3) */
+[data-slug="android-material-you-palette"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-material-you-palette"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-material-you-palette"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-material-you-palette"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-material-you-palette"] .myp-sc{touch-action:pan-y pinch-zoom;cursor:default;background:var(--bg)}
+/* status bar follows the scheme [measured on a footage frame: light text in dark, dark text in light] */
+[data-slug="android-material-you-palette"] .myp-sc>.pk-sb{color:var(--on-surface)}
+[data-slug="android-material-you-palette"] .myp-sc>.pk-sb .pk-bat b{color:var(--bg)}
+[data-slug="android-material-you-palette"] .myp-sc>.pk-handle{background:var(--on-surface);opacity:.9}
+/* top row [measured f001/f190: close 40dp at x 44, "Colors" 22dp at x 87, Apply 70 x 48 dp ending 25dp from the right, centre y 85] */
+[data-slug="android-material-you-palette"] .xb{position:absolute;left:24px;top:65px;width:40px;height:40px;border-radius:20px;background:var(--xbg);color:var(--on-surface);display:grid;place-items:center}
+[data-slug="android-material-you-palette"] .xb svg{width:22px;height:22px;fill:currentColor}
+[data-slug="android-material-you-palette"] .ttl{position:absolute;left:87px;top:70px;font-size:22px;line-height:30px;font-weight:500;color:var(--on-surface);letter-spacing:0}
+[data-slug="android-material-you-palette"] .myp-ap{position:absolute;right:25px;top:61px;width:70px;height:48px;border-radius:24px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:15px;font-weight:500;overflow:hidden}
+/* phone preview card [measured f001: 0.50 W x 0.50 H, top 0.16 H, about 22dp corners; launcher = the kit home scaled 0.5] */
+[data-slug="android-material-you-palette"] .pv{position:absolute;left:103px;top:146px;width:206px;height:458px;border-radius:22px;overflow:hidden;background:#3a3050;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+[data-slug="android-material-you-palette"] .pv .pvi{position:absolute;left:0;top:0;width:412px;height:915px;transform:scale(.5);transform-origin:0 0}
+[data-slug="android-material-you-palette"] .pv .wps{position:absolute;inset:0;width:412px;height:915px;display:block}
+[data-slug="android-material-you-palette"] .pv .pk-glance i{display:none}
+[data-slug="android-material-you-palette"] .pv .pk-glance{top:64px}
+[data-slug="android-material-you-palette"] .pv .pk-glance b{font-size:20px}
+/* search bar takes the scheme: container fill and a primary outline [measured footage frames] */
+[data-slug="android-material-you-palette"] .pv .pk-search{background:var(--sb-bg);box-shadow:inset 0 0 0 5px var(--primary);right:calc(84*var(--dp))}
+/* the separate round button right of the pill (52dp, 8dp gap), same fill and outline [measured a light footage frame] */
+[data-slug="android-material-you-palette"] .pv .sbx{position:absolute;right:calc(24*var(--dp));top:calc(808*var(--dp));width:calc(52*var(--dp));height:calc(52*var(--dp));border-radius:50%;background:var(--sb-bg);box-shadow:inset 0 0 0 5px var(--primary);display:grid;place-items:center;color:var(--on-surface-v)}
+[data-slug="android-material-you-palette"] .pv .sbx svg{width:calc(24*var(--dp));height:calc(24*var(--dp));display:block}
+/* lower panel [measured: x 20..392 dp, y 624..807 dp, about 28dp corners] */
+[data-slug="android-material-you-palette"] .pn{position:absolute;left:20px;top:624px;width:372px;height:183px;border-radius:28px;background:var(--panel);overflow:hidden}
+[data-slug="android-material-you-palette"] .cap{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:12.5px;line-height:18px;color:var(--on-surface-v);white-space:nowrap}
+[data-slug="android-material-you-palette"] .row{position:absolute;left:0;top:47px;width:372px;height:56px;overflow:hidden;touch-action:pan-y}
+[data-slug="android-material-you-palette"] .rin{position:absolute;left:0;top:0;height:56px;width:900px}
+[data-slug="android-material-you-palette"] .rset{position:absolute;left:0;top:0;height:56px;width:900px}
+/* swatch: top half primary, lower left secondary, lower right tertiary; 42dp, 52dp pitch [measured f001/f190] */
+[data-slug="android-material-you-palette"] .sw{position:absolute;top:7px;width:42px;height:42px}
+[data-slug="android-material-you-palette"] .sw i{position:absolute;inset:0;border-radius:21px;overflow:hidden;display:block}
+[data-slug="android-material-you-palette"] .sw b{position:absolute;inset:-5.5px;border-radius:26.5px;border:2.5px solid var(--primary);opacity:0;display:block}
+[data-slug="android-material-you-palette"] .myp-dk{position:absolute;left:20px;top:128px;font-size:16px;line-height:24px;color:var(--on-surface)}
+/* M3 switch 52 x 32 [doc M3 switch tokens] */
+[data-slug="android-material-you-palette"] .swc{position:absolute;left:297px;top:126px;width:52px;height:32px;border-radius:16px;background:var(--trk);box-shadow:inset 0 0 0 2px var(--trk-b)}
+[data-slug="android-material-you-palette"] .swc i{position:absolute;left:0;top:0;width:28px;height:28px;margin:2px;border-radius:50%;background:var(--thm);display:grid;place-items:center}
+[data-slug="android-material-you-palette"] .swc i svg{width:16px;height:16px;fill:var(--thm-ic)}
+/* segmented chips [measured: centre y 847 dp, selected chip 172 dp wide with an icon] */
+[data-slug="android-material-you-palette"] .myp-ch{position:absolute;top:827px;height:40px;border-radius:20px;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px;font-weight:500;white-space:nowrap}
+[data-slug="android-material-you-palette"] .myp-ch svg{width:18px;height:18px;fill:currentColor}
+[data-slug="android-material-you-palette"] .c1{left:55px}
+[data-slug="android-material-you-palette"] .c2{left:240px}
+[data-slug="android-material-you-palette"] .rp{position:absolute;border-radius:50%;pointer-events:none;background:var(--on-surface);opacity:0}
+[data-slug="android-material-you-palette"] .fg{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 2px 10px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .1s}
+[data-slug="android-material-you-palette"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-material-you-palette"] .fg{transition:none}}
+/* Android Circle to Search (native round 3) */
+[data-slug="android-circle-to-search"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-circle-to-search"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-circle-to-search"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-circle-to-search"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-circle-to-search"] .cts-sc{touch-action:pan-y pinch-zoom;cursor:default}
+[data-slug="android-circle-to-search"].arm .cts-sc{touch-action:none}
+[data-slug="android-circle-to-search"] .L{position:absolute;left:0;top:0;width:412px;height:915px;pointer-events:none}
+[data-slug="android-circle-to-search"] .cap{z-index:1}
+/* edge glow: four Google colours, strongest at the bottom and the lower sides [measured footage; hex estimated] */
+[data-slug="android-circle-to-search"] .cts-gl{z-index:2;opacity:0;overflow:hidden;will-change:opacity}
+[data-slug="android-circle-to-search"] .cts-gl .wash{position:absolute;inset:0;background:linear-gradient(100deg,rgba(66,133,244,.20),rgba(120,170,255,.08) 45%,rgba(52,168,83,.10) 100%)}
+[data-slug="android-circle-to-search"] .cts-gl b{position:absolute;display:block;mix-blend-mode:screen}
+/* scrim with an undimmed hole at the selection [measured footage bottom row: about 40 % black] */
+[data-slug="android-circle-to-search"] .hole{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:14px;z-index:3;pointer-events:none;box-shadow:0 0 0 1600px rgba(0,0,0,0)}
+[data-slug="android-circle-to-search"] .lr{position:absolute;left:0;top:0;width:150px;height:90px;margin:-45px 0 0 -40px;z-index:4;pointer-events:none;opacity:0;border-radius:50%;filter:blur(14px);mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 22% 55%,#4285F4 0,rgba(66,133,244,0) 42%),radial-gradient(ellipse at 52% 50%,#34A853 0,rgba(52,168,83,0) 40%),radial-gradient(ellipse at 80% 50%,#FBBC04 0,rgba(251,188,4,0) 38%)}
+/* corner brackets [measured footage: white, rounded joins] */
+[data-slug="android-circle-to-search"] .bx{position:absolute;left:0;top:0;width:10px;height:10px;z-index:5;pointer-events:none;opacity:0}
+[data-slug="android-circle-to-search"] .bx i{position:absolute;width:26px;height:26px;border:0 solid #fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.35))}
+[data-slug="android-circle-to-search"] .bx .c1{left:-2px;top:-2px;border-top-width:3px;border-left-width:3px;border-top-left-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c2{right:-2px;top:-2px;border-top-width:3px;border-right-width:3px;border-top-right-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c3{left:-2px;bottom:-2px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c4{right:-2px;bottom:-2px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:16px}
+[data-slug="android-circle-to-search"] .cts-stk{z-index:6;overflow:visible}
+[data-slug="android-circle-to-search"] .cts-stk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* top row: close, wordmark, history and overflow [measured footage row 2; doc 9to5Google 2025-01-22] */
+[data-slug="android-circle-to-search"] .cts-tb{z-index:7;opacity:0}
+[data-slug="android-circle-to-search"] .cts-tb .rb{position:absolute;top:46px;width:40px;height:40px;border-radius:20px;background:rgba(32,33,36,.42);display:grid;place-items:center;color:#fff}
+[data-slug="android-circle-to-search"] .cts-tb .rb svg{width:22px;height:22px;fill:currentColor}
+[data-slug="android-circle-to-search"] .cts-tb .wm{position:absolute;left:0;width:412px;top:52px;text-align:center;color:#fff;font-size:23px;font-weight:500;letter-spacing:-.3px;line-height:28px;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* search bar [measured footage: 88 % wide, about 56 dp, centre at 91.5 % of the height] */
+[data-slug="android-circle-to-search"] .cts-bar{position:absolute;left:25px;top:809px;width:362px;height:56px;border-radius:28px;z-index:8;opacity:0;background:rgba(240,244,251,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;padding:0 8px 0 16px;gap:4px;color:#1f1f1f;pointer-events:none}
+[data-slug="android-circle-to-search"] .cts-bar .pk-ic{margin:0 -18px 0 -17px}
+[data-slug="android-circle-to-search"] .cts-bar em{flex:1;min-width:0;margin-left:10px;font-style:normal;font-size:17px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="android-circle-to-search"] .cts-bar .mi{width:36px;height:40px;display:grid;place-items:center}
+[data-slug="android-circle-to-search"] .cts-bar .cts-rd{width:40px;height:40px;border-radius:20px;background:#e3e8f1;display:grid;place-items:center}
+[data-slug="android-circle-to-search"] .cts-bar .mi svg,[data-slug="android-circle-to-search"] .cts-bar .cts-rd svg,[data-slug="android-circle-to-search"] .sh .mi svg{width:22px;height:22px;fill:currentColor}
+/* results sheet [measured footage: near white, 28 dp top corners, peek top at about 51 % of the height] */
+[data-slug="android-circle-to-search"] .sh{position:absolute;left:0;top:0;width:412px;height:960px;z-index:9;background:#f8f9fc;border-radius:28px 28px 0 0;box-shadow:0 -1px 10px rgba(0,0,0,.14);transform:translateY(960px);pointer-events:none;color:#1f1f1f;overflow:hidden}
+[data-slug="android-circle-to-search"] .sh .hd{position:absolute;left:190px;top:10px;width:32px;height:4px;border-radius:2px;background:#c4c7cc}
+[data-slug="android-circle-to-search"] .sh .cts-fld{position:absolute;left:12px;right:12px;top:26px;height:52px;display:flex;align-items:center;gap:10px;padding:0 6px 0 10px}
+[data-slug="android-circle-to-search"] .sh .cts-fld .pk-ic{margin:0 -17px 0 -16px}
+[data-slug="android-circle-to-search"] .sh .th{position:relative;width:40px;height:40px;border-radius:9px;overflow:hidden;flex:none;background:#dde3ea}
+[data-slug="android-circle-to-search"] .sh .th>div{position:absolute;left:0;top:0;width:412px;height:915px;transform-origin:0 0}
+[data-slug="android-circle-to-search"] .sh .cts-fld em{flex:1;font-style:normal;font-size:17px;color:#5f6368;white-space:nowrap}
+[data-slug="android-circle-to-search"] .sh .mi{width:36px;height:40px;display:grid;place-items:center;color:#444746}
+[data-slug="android-circle-to-search"] .sh .pl{position:absolute;left:18px;top:79px;height:3px;border-radius:2px;width:0;background:#0b57d0}
+[data-slug="android-circle-to-search"] .sh .ln{position:absolute;left:18px;right:18px;top:80px;height:1px;background:#dfe3eb}
+[data-slug="android-circle-to-search"] .sh .gr{position:absolute;left:14px;top:98px;width:384px;display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
+[data-slug="android-circle-to-search"] .sh .cl{min-width:0}
+[data-slug="android-circle-to-search"] .sh .cts-tl{position:relative;height:210px;border-radius:16px;background:#e8eaf0;overflow:hidden}
+[data-slug="android-circle-to-search"] .sh .cts-tl .im{position:absolute;inset:0;opacity:0}
+[data-slug="android-circle-to-search"] .sh .cts-tl .im .ri{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+[data-slug="android-circle-to-search"] .sh .cp{height:46px;padding:7px 4px 0;opacity:0}
+[data-slug="android-circle-to-search"] .sh .cp b{display:block;font-size:13px;font-weight:500;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="android-circle-to-search"] .sh .cp span{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:#5f6368;white-space:nowrap}
+[data-slug="android-circle-to-search"] .sh .cp span i{width:14px;height:14px;border-radius:7px;flex:none}
+[data-slug="android-circle-to-search"] .fg{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2.5px rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s}
+[data-slug="android-circle-to-search"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-circle-to-search"] .fg{transition:none}}
+
 </style>
 </head>
 <body>
@@ -7779,7 +7980,7 @@ function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 /* ---------- data ---------- */
 var CATS = [
   { id: 'apple', title: 'Apple native', blurb: 'The motion of Apple platforms, rebuilt for the web: Liquid Glass, sheets and navigation, gestures and scrolling, system surfaces, the Home and Lock Screen, then the Mac, iPad and Watch.', color: '#ff6b6b', keys: 'ios iphone ipados ipad macos mac watchos watch swiftui uikit native' },
-  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP: the lock screen, the notification shade and Quick Settings, then the gestures that leave an app, switch apps and go back.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native' },
+  { id: 'android', title: 'Android native', blurb: 'The motion of Android on a Pixel, rebuilt for the web with the values from AOSP and Material: the lock screen, the notification shade, Quick Settings and the Live Updates chip, then the gestures and transitions that leave an app, switch apps, go back and open a card, then Material You colours and Circle to Search.', color: '#3ddc84', keys: 'android pixel google aosp systemui launcher quickstep material m3 expressive native material you dynamic color circle to search live updates container transform' },
   { id: 'buttons', title: 'Buttons and actions', blurb: 'Every way to build a button or an action. Start with the plain button, then how it feels on press and on hover, then buttons that confirm or change state, then animated icons.', color: '#c8ff2e' },
   { id: 'inputs', title: 'Inputs and forms', blurb: 'Fields and controls that take input: text fields, passwords, codes and validation, choices and switches, sliders and pickers. The playful versions sit next to the plain ones.', color: '#3de0ff' },
   { id: 'lists', title: 'Lists and collections', blurb: 'Showing many items: lists, trees and pages, swipe and pull gestures on a list, drag and drop, grids, then carousels and galleries.', color: '#9a7bff', keys: 'sort' },
@@ -8064,9 +8265,13 @@ var E = [
   ['android', 'Android notification shade pull-down blur', 'Android notification shade, pull down the shade, swipe down for Quick Settings and notifications', 'Drag down anywhere on the Pixel home screen. A navy scrim fades in, the Quick Settings tiles and the notification cards appear from the top down as your finger passes them, and the home screen behind blurs and zooms back a little. Let go past half way, or flick down, and it settles open; drag or flick up to close. The core Android gesture.', 'new'],
   ['android', 'Android Quick Settings (full)', 'Android 16 Quick Settings full panel, Pixel shade, Quick Settings tiles', 'Pull down the shade on a Pixel: four big tiles sit above the media player and the notifications. Keep pulling and it grows into the full panel: the clock grows, a brightness bar appears and eight tiles fill two columns, with more pages to swipe through. Tap a tile and it turns sky blue, its corners tighten and its neighbours squeeze for a moment. Press and hold a tile for its settings. The Android counterpart of iOS 26 Control Center (full) in Apple native.', 'new'],
   ['android', 'Notification swipe dismiss, snap back', 'Android notification swipe it away, shade notification swipe, swipe to dismiss', 'A notification in the Pixel shade follows the finger sideways and fades as it goes. Past 60 % of its width, or fast enough, it flies off and the list closes the gap. Otherwise it springs back with a small bounce. The swiped row rounds all its corners, and the ongoing timer cannot be dismissed at all.', 'new'],
+  ['android', 'Android Live Updates chip', 'Live Updates status chip, Android 16 ongoing activity chip, status bar call chip, promoted ongoing notification', 'On Android 16, an ongoing activity such as a call shows as a small chip next to the clock. Tap the chip and the full Live Update card drops down below the status bar; tap it again and the card tucks back into the chip.', 'new'],
   ['android', 'Android swipe-up: Home or Recents', 'Swipe up to leave an app, Home or Overview (Pixel), gesture navigation home swipe, swipe up and hold for recents, quick switch along the bottom, Quickstep', 'The one gesture that leaves an app on a Pixel, and the decision the launcher makes on every upward swipe. Swipe up from the bar and the app window shrinks and follows the finger. Flick up and it flies into its icon while the home screen rows rise in; swipe up the same way but stop and hold, and the other apps attach beside it, so letting go lands in Overview. Swipe nearly flat along the bottom and the previous app slides in. Its twin in Apple native is iOS swipe-up: Home or switcher.', 'new'],
   ['android', 'Android Recents carousel', 'Android recent apps (Overview), Recents, Overview, app switcher, swipe up and hold', 'Recent apps on a Pixel (Overview). The open apps sit side by side as cards, newest on the right, each with its app chip on top. Swipe sideways to browse, flick a card up to close it and the others slide into the gap, tap a card to open it full screen. How you get here from an app is its own card, Android swipe-up: Home or Recents.', 'new'],
   ['android', 'Predictive back cross-activity peek', 'Android back swipe with a peek at the previous screen, predictive back gesture, cross-activity back preview', 'While the edge-swipe back is held, the current screen shrinks to 90 %, follows the finger up and down, rounds its corners and slides away from the edge, so the previous screen shows behind it. The back arrow appears once the finger is 16 dp in. Let go then and you go back; move back toward the edge first and the arrow shrinks, so letting go cancels.', 'new'],
+  ['android', 'Android container transform', 'Material container transform, card to full screen, list item grows into its detail screen, shared element expand', 'On Android, tapping a card in a list makes that card grow into the full screen it opens, so you can see where the new screen came from. Going back shrinks the screen into the same card.', 'new'],
+  ['android', 'Android Material You palette', 'Material You wallpaper colours, Wallpaper & style Colors picker, dynamic colour, Monet theming, palette from the wallpaper', 'On a Pixel, the Colors picker under Wallpaper & style offers palettes made from your wallpaper. Tap one and the whole picker screen takes that palette at once, in dark or light theme.', 'new'],
+  ['android', 'Android Circle to Search', 'Circle to Search, hold the navigation handle to search, search anything on screen, edge glow search, Google Lens on screen', 'On a Pixel, pressing and holding the bar at the bottom of the screen freezes what is on screen and lights its edges in Google colours. You circle, scribble on or tap anything, and a results sheet slides up with that part of the screen as the search.', 'new'],
   ['buttons', 'Venom button', 'symbiote button, goo button that grabs the cursor, tendril button', 'A glossy black pill button senses the pointer from a distance. Goo strands ooze from its nearest edge, reach out, wrap the cursor (drawn as a cartoon glove) and stretch like rope as you move away. Pull far enough and they snap and melt back into the button.', 'new'],
   ['inputs', 'Ruler picker, rolling digits', 'ruler picker with rolling digits, dial ruler, horizontal ruler slider, age ruler, rolling-number picker, curved ruler wheel', 'Drag or flick a ruler of ticks under a fixed needle to pick a whole number, such as an age. Each year snaps and clicks, the big number rolls only the digit that changed with a short vertical blur, and the ruler bends like a real wheel with faded edges.', 'new'],
   ['media', 'Image accordion', 'expanding image strips, expanding panels gallery, hover-expand gallery, flex accordion gallery, image slider accordion', 'A row of tall photo strips side by side. Hovering one widens it to a large panel while the others squeeze narrow, and its caption fades in a beat later. A big headline is split one letter per strip: the open strip\'s letter grows and the others condense.', 'new'],
@@ -8373,9 +8578,13 @@ var META = {
   'android-notification-shade-pull-down-blur': { c: 2, r: 2, bg: 'ink', hint: 'drag down on the phone, then back up. Tap a tile, or tap the empty shade below the notifications to close it. Enter opens and closes, Escape closes', act: 'Drag', hc: 'bl' },
   'android-quick-settings-full': { c: 2, r: 2, bg: 'ink', hint: 'drag down for the full panel. Tap a tile to switch it, or hold it for its settings. Drag the brightness bar, swipe sideways for the next page, drag up to close. Arrow Down and Arrow Up open and close', act: 'Drag', hc: 'bl' },
   'notification-swipe-dismiss-snap-back': { c: 2, r: 2, bg: 'ink', hint: 'drag a notification sideways: far or fast and it flies off, a short drag springs back. Arrow Right or Left dismisses the next one, Delete clears all', act: 'Drag', hc: 'bl' },
+  'android-live-updates-chip': { c: 2, r: 2, bg: 'ink', hint: 'tap the chip with the phone icon and the timer next to the clock: the call card drops below the status bar. Tap the chip again to tuck it back in. Hang up and Hold only show a press. Enter or Space toggles the card, Escape closes it', act: 'Click', hc: 'bl' },
   'android-swipe-up-home-or-recents': { c: 2, r: 2, bg: 'ink', hint: 'swipe up from the bar at the bottom: flick to go Home, or swipe up and hold for Overview; swipe sideways along the bottom for the previous app. Tap an icon or a card to go back to the app. Arrow Up, Enter and Arrow Left or Right do it too', act: 'Drag', hc: 'bl' },
   'android-recents-carousel': { c: 2, r: 2, bg: 'ink', hint: 'swipe sideways to browse the apps, flick a card up to close it, tap a card to open it. Arrow Left or Right browses, Arrow Up closes the centred card, Enter opens it', act: 'Drag', hc: 'bl' },
-  'predictive-back-cross-activity-peek': { c: 2, r: 2, bg: 'ink', hint: 'swipe in from the left or right edge and hold: the chat shrinks and the list shows behind it. Let go to go back, or slide back to the edge first to stay. Backspace goes back', act: 'Drag', hc: 'bl' }
+  'predictive-back-cross-activity-peek': { c: 2, r: 2, bg: 'ink', hint: 'swipe in from the left or right edge and hold: the chat shrinks and the list shows behind it. Let go to go back, or slide back to the edge first to stay. Backspace goes back', act: 'Drag', hc: 'bl' },
+  'android-container-transform': { c: 2, r: 2, bg: 'ink', hint: 'tap a message card and it grows into the full screen; tap the back arrow and the screen shrinks back into its card. Enter opens a message, Escape or Enter goes back', act: 'Click', hc: 'bl' },
+  'android-material-you-palette': { c: 2, r: 2, bg: 'ink', hint: 'tap a colour circle and the whole picker takes that palette at once; tap the Dark theme switch to flip between dark and light. Drag the row of circles sideways for more, or tap Other colors for a second set. Arrow Left and Right pick a palette, Enter flips Dark theme', act: 'Click or drag', hc: 'bl' },
+  'android-circle-to-search': { c: 2, r: 2, bg: 'ink', hint: 'press and hold the bar at the bottom of the phone for half a second, then circle or tap something on the screen (on a touch screen, tap the tile first to circle). Drag the results sheet up to expand it or down to close it, circle something else, or tap the X. Enter starts it and selects the tower, Arrow Up expands, Escape closes', act: 'Hold', hc: 'bl' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -8394,7 +8603,7 @@ var SUBS = {
   media: ['Compare and reveal', 'Distort and filter'],
   pointer: ['Cursors and trails', 'Grab and throw'],
   apple: ['Liquid Glass', 'Sheets and navigation', 'Gestures and scrolling', 'System surfaces', 'Home and Lock Screen', 'Mac, iPad and Watch'],
-  android: ['Lock screen and system UI', 'Navigation']
+  android: ['Lock screen and system UI', 'Navigation', 'Personalisation and search']
 };
 var SUB = {
   /* Buttons and actions: Button basics */
@@ -8724,10 +8933,15 @@ var SUB = {
   'android-notification-shade-pull-down-blur': 'Lock screen and system UI',
   'android-quick-settings-full': 'Lock screen and system UI',
   'notification-swipe-dismiss-snap-back': 'Lock screen and system UI',
+  'android-live-updates-chip': 'Lock screen and system UI',
   /* Android native: Navigation */
   'android-swipe-up-home-or-recents': 'Navigation',
   'android-recents-carousel': 'Navigation',
-  'predictive-back-cross-activity-peek': 'Navigation'
+  'predictive-back-cross-activity-peek': 'Navigation',
+  'android-container-transform': 'Navigation',
+  /* Android native: Personalisation and search */
+  'android-material-you-palette': 'Personalisation and search',
+  'android-circle-to-search': 'Personalisation and search'
 };
 var TILT_FIRST = 'tilt-card';
 
@@ -46771,7 +46985,7 @@ CODE['spiral-gallery'] = [
   'p += v * dt;'
 ].join('\n');
 /* ===== Android native: the Pixel cards (native round 2) =====
-   All seven draw the same Pixel with one shared kit: PIXEL_KIT below makes the markup (status bar, home screen, app icons,
+   All eleven draw the same Pixel with one shared kit: PIXEL_KIT below makes the markup (status bar, home screen, app icons,
    Quick Settings tiles, notification rows) and its CSS sits once in effects.css, under [data-pk], with the Google Sans Flex
    font. Each demo root carries data-pk. The app icons are look-alikes, not Google artwork. */
 /* ---------- Pixel kit (look-alike of Android 16 / Material 3 Expressive; sizes in dp, turned into px by --dp on .pk) ---------- */
@@ -49767,6 +49981,1433 @@ CODE['predictive-back-cross-activity-peek'] = [
   'const goesBack = (arrow, flungAway) => arrow === \'active\' || flungAway;   // active past 16 dp'
 ].join('\n');
 
+/* ===== Android native: native round 3, four more Pixel cards (Live Updates chip, container transform, Material You
+   palette, Circle to Search), ported from the approved chooser fragments. Like the seven above they use PIXEL_KIT and the
+   one kit CSS and font block in effects.css (data-pk on the root); none carries its own copy. Each one uses fxGuard for its
+   timers, frames and observers, and runs one requestAnimationFrame at most, none while it is idle or off screen. ===== */
+/* ---------- Android Live Updates chip (native round 3) ---------- */
+demos['android-live-updates-chip'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-live-updates-chip" tabindex="0" role="group" aria-label="Top of a Pixel phone running Android 16 with a call shown as a Live Update chip in the status bar. Tap the chip next to the clock to drop the full call card below the status bar, and tap the chip again to tuck it back in. Keyboard: Enter or Space toggles the card, Escape closes it."><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr luc-sc"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  // ===== Android 16 Live Update: status-bar chip <-> heads-up card. Units: dp on the kit's 412 x 915 dp screen. Times in ms. =====
+  // Tags: [measured] Android 16 QPR1 footage sMLBdtmTd1Q at 30 fps and the Android doc chip crops; [doc] developer.android.com live-update; [estimated] judgement.
+  var W = 412, H = 915, STW = 440, SCX = 14, SCY = 14;
+  var CARD = { x: 15, y: 70, w: 382, h: 119 };   // 15 dp margins, top 70 dp, 119 dp high [measured footage, x/1240*411]
+  var STRIP = { y: 12, h: 10, w: 300 };          // thin strip at the status bar where the card starts and ends [measured frames 7-8 and 46]
+  var CHIP_IO = 44;                              // icon-only chip width [measured footage: 132 px]
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.luc-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function bez(x1, y1, x2, y2) {
+    function cx(u) { var v = 1 - u; return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u; }
+    function cy(u) { var v = 1 - u; return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u; }
+    return function (t) { if (t <= 0) return 0; if (t >= 1) return 1; var a = 0, b = 1, m = t; for (var i = 0; i < 24; i++) { m = (a + b) / 2; if (cx(m) < t) a = m; else b = m; } return cy((a + b) / 2); };
+  }
+  var LIN = function (k) { return k; };
+  var EMPD = bez(.05, .7, .1, 1), EMPA = bez(.3, 0, .8, .15), STD = bez(.2, 0, 0, 1), STDA = bez(.3, 0, 1, 1), STDB = bez(.5, 0, 1, 1);   // M3 easing tokens [doc]
+
+  // ---- channels: tweens on a fixed 1/240 s step ----
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x) { var c = { x: x, t: x, m: 0, f: x, d: 1, e: LIN, at: 0 }; chans.push(c); return c; }
+  function set(c, x) { c.x = c.t = c.f = x; c.m = 0; }
+  function tw(c, t, dur, ease, dl, spatial) {
+    if (RM && spatial) dur = 0; else if (RM) dur = Math.min(dur, 120);
+    c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; if (!dur && !dl) set(c, t); kick();
+  }
+  function stepC(c) {
+    if (c.m === 2 && NOW >= c.at) { var k = clamp((NOW - c.at) / c.d, 0, 1); c.x = c.f + (c.t - c.f) * c.e(k); if (k >= 1) set(c, c.t); }
+  }
+  function job(ms, fn, tag) { jobs.push({ at: NOW + ms, fn: fn, tag: tag || '' }); kick(); }
+  function dropJobs(tag) { jobs = jobs.filter(function (j) { return j.tag !== tag; }); }
+  function runJobs() { var due = jobs.filter(function (j) { return j.at <= NOW; }); if (!due.length) return; jobs = jobs.filter(function (j) { return j.at > NOW; }); due.forEach(function (j) { j.fn(); }); }
+
+  var cTop = C(STRIP.y), cH = C(STRIP.h), cW = C(STRIP.w), cOp = C(0), ca = C(0), cbl = C(0), chw = C(1), press = C(0), bp1 = C(0), bp2 = C(0);
+  var phase = 'closed';   // closed | open (opening is just open with tweens running)
+
+  // ---------- build ----------
+  // invented calling app: violet-to-blue disc with a white handset and sound waves [content invented, no real brand]
+  var HANDSET = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z';
+  var APP = '<svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="__G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B61FF"/><stop offset="1" stop-color="#2F7BF5"/></linearGradient></defs>' +
+    '<circle cx="17" cy="17" r="17" fill="url(#__G)"/><g transform="translate(7.2 7.6) scale(.8)" fill="#fff"><path d="' + HANDSET + '"/></g>' +
+    '<path d="M19.2 9.6a5.6 5.6 0 0 1 5.2 5.2M19.4 6.4a8.8 8.8 0 0 1 8.2 8.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  APP = APP.replace(/__G/g, 'lug' + Math.random().toString(36).slice(2, 7));
+  var GL_CALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + HANDSET + '"/></svg>';
+  var GL_END = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.4 0L.29 13.08a1 1 0 0 1 0-1.41A16.9 16.9 0 0 1 12 7c4.54 0 8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.48a1 1 0 0 1-1.4 0 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg>';
+  var GL_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zm6.6 0H17v14h-3.4z"/></svg>';
+  sc.innerHTML = PK.wallpaper() + PK.home() +
+    '<div class="hu"></div>' +
+    '<div class="luc-hc"><i class="ai">' + APP + '</i><div class="luc-tt">Sam Rivera<span><i class="dt">·</i><b class="tm" style="font-weight:400">00:15</b></span></div><div class="luc-ts">Ongoing call</div>' +
+    '<span class="cv">' + PK.glyph('chev-down') + '</span>' +
+    '<span class="bt b1"><i></i>' + GL_END + 'Hang up</span><span class="bt b2"><i></i>' + GL_PAUSE + 'Hold</span></div>' +
+    PK.statusBar({ time: '9:30', icons: ['signal', 'wifi'], battery: 82 }) + PK.hole() + PK.handle();
+  function $(s) { return sc.querySelector(s); }
+  var sbl = $('.pk-sb-l');
+  var chip = document.createElement('span'); chip.className = 'luc-ch';
+  chip.innerHTML = '<i class="cg">' + GL_CALL + '</i><em>00:15</em><i class="luc-cs"></i>';
+  sbl.appendChild(chip);
+  var eHu = $('.hu'), eHc = $('.luc-hc'), eTm = $('.luc-hc .tm'), eEm = chip.querySelector('em'), eCs = chip.querySelector('.luc-cs'), eB1 = $('.b1 i'), eB2 = $('.b2 i');
+  var chipFull = 78;
+  function measure() {   // widest timer string, so digits never clip
+    var keep = eEm.textContent, mx = 0;
+    ['00:00', '08:08', '00:15', '44:44', '59:59', '11:11'].forEach(function (s) { eEm.textContent = s; mx = Math.max(mx, eEm.offsetWidth); });
+    eEm.textContent = keep; chipFull = Math.round(34 + mx + 11);
+  }   // icon 15 + 14 + 5, text, 11 dp right pad [measured doc crop chip-2]
+  measure(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (root.isConnected) { measure(); draw(); } });
+
+  // ---------- state changes ----------
+  function openCard() {
+    phase = 'open';
+    tw(chw, 0, 150, STD);                                     // chip drops its timer as the card comes [measured frame 45]
+    if (cOp.x < .05) { set(cTop, STRIP.y); set(cH, STRIP.h); set(cW, STRIP.w); }
+    tw(cOp, 1, 35, LIN, 0, true);                             // strip shows at once [measured frame 46]
+    tw(cW, CARD.w, 65, EMPD, 0, true);                        // full width by frames 47-48 [measured]
+    tw(cTop, CARD.y, 70, STD, 0, true);                       // strip drops to the card's top edge by frame 48 [measured]
+    tw(cH, CARD.h, 105, STDB, 0, true);                       // height stays a strip, then fills: full height by frame 49 [measured; curve estimated from 3 frames]
+    set(cbl, 0); tw(ca, 1, 100, STD, RM ? 0 : 175);           // empty container holds about 70 ms, then content fades in over about 100 ms [measured frames 49-54]
+  }
+  function closeCard() {
+    phase = 'closed';
+    tw(ca, 0, 40, LIN); tw(cbl, 1, 40, LIN);                  // content fades and blurs first, gone in one frame [measured frames 5-6]
+    tw(cH, STRIP.h, 100, STDA, 0, true);                      // height collapses toward the top, near full after one frame, a thick strip after two, thin after three [measured frames 6-8]
+    tw(cTop, STRIP.y, 100, STDA, 0, true);
+    tw(cW, STRIP.w, 120, STD, 0, true);
+    tw(cOp, 0, 50, LIN, RM ? 0 : 85);                         // thin strip dissolves by frame 9 [measured]
+    tw(chw, 1, 150, STD, 60);                                 // timer back in the chip [measured row 1 frame 9]
+  }
+  function toggle() { if (phase === 'open') closeCard(); else openCard(); }
+
+  // ---------- draw ----------
+  var lastSec = -1;
+  function secs() { return 15 + Math.floor(NOW / 1000) % 3585; }
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function draw() {
+    var s = secs();
+    if (s !== lastSec) { lastSec = s; var t = fmt(s); eEm.textContent = t; eTm.textContent = t; }
+    var w = CHIP_IO + (chipFull - CHIP_IO) * chw.x;
+    chip.style.width = w.toFixed(2) + 'px';
+    eEm.style.opacity = clamp((chw.x - .35) / .65, 0, 1).toFixed(3);
+    eCs.style.opacity = (press.x * .12).toFixed(3);           // M3 pressed state layer, 12 % [doc state layers; chip press look estimated]
+    var cw = cW.x;
+    eHu.style.left = ((W - cw) / 2).toFixed(2) + 'px'; eHu.style.width = cw.toFixed(2) + 'px';
+    eHu.style.top = cTop.x.toFixed(2) + 'px'; eHu.style.height = cH.x.toFixed(2) + 'px';
+    eHu.style.borderRadius = Math.min(20, cH.x / 2).toFixed(2) + 'px';
+    eHu.style.opacity = cOp.x.toFixed(3);
+    eHc.style.opacity = ca.x.toFixed(3);
+    var bl = cbl.x * 6;
+    eHc.style.filter = bl > .05 ? 'blur(' + bl.toFixed(2) + 'px)' : '';
+    eHc.style.transform = cbl.x > 0 ? 'translateY(' + (-cbl.x * 8).toFixed(2) + 'px)' : '';
+    eB1.style.opacity = (bp1.x * .16).toFixed(3); eB2.style.opacity = (bp2.x * .16).toFixed(3);
+  }
+
+  // ---------- loop: one requestAnimationFrame, fixed step ----------
+  var frozen = false, raf = 0, lastT = 0, acc = 0, vis = true, inF = false, tick = 0;
+  // While only a timed job is pending (the holds of the idle demo) the loop sleeps on one timer instead of running rAF.
+  var slT = 0, slN = 0, slR = 0, slAt = 0;
+  function moving() { return chans.some(function (c) { return c.m; }); }
+  function nextJob() { var m = Infinity; for (var i = 0; i < jobs.length; i++) if (jobs[i].at < m) m = jobs[i].at; return m; }
+  function slNow() { return Math.max(NOW, Math.min(slAt - DT, slN + Math.floor((performance.now() - slR) / DT) * DT)); }
+  function unsleep() { if (!slT) return; clearTimeout(slT); slT = 0; NOW = slNow(); }
+  function sleep(at) { slAt = at; slN = NOW; slR = performance.now(); slT = setTimeout(function () { slT = 0; NOW = Math.max(NOW, slAt - DT); kick(); }, Math.max(0, at - NOW - DT)); }
+  function kick() { unsleep(); if (!raf && vis && !inF) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; if (!vis) return; inF = true;
+    var d = lastT ? Math.min(100, now - lastT) : DT; lastT = now; acc += frozen ? 0 : d;
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); runJobs(); }
+    draw(); inF = false;
+    if (!vis || raf) return;
+    if (moving() || (frozen && jobs.length)) raf = requestAnimationFrame(frame);
+    else if (jobs.length) sleep(nextJob());
+  }
+  // the call timer ticks once a second while visible, without keeping a frame loop alive
+  function tickOn() { clearInterval(tick); tick = setInterval(function () { if (!raf && !frozen) { if (slT) NOW = slNow(); else NOW += 1000 - (NOW % 1000); draw(); } }, 1000); }
+  function tickOff() { clearInterval(tick); tick = 0; }
+
+  // ---------- hit testing in screen dp ----------
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function chipRect() {
+    var r = sc.getBoundingClientRect(), c = chip.getBoundingClientRect(), k = W / r.width;
+    return { x: (c.left - r.left) * k, y: (c.top - r.top) * k, w: c.width * k, h: c.height * k };
+  }
+  function hit(x, y) {
+    var c = chipRect();
+    if (x > c.x - 10 && x < c.x + c.w + 10 && y > c.y - 12 && y < c.y + c.h + 12) return 'chip';   // 48 dp touch target [doc M3]
+    if (phase === 'open' && ca.x > .5) {
+      var ly = y - CARD.y, lx = x - CARD.x;
+      if (ly >= 70 && ly <= 103 && lx >= 15 && lx <= 187) return 'b1';
+      if (ly >= 70 && ly <= 103 && lx >= 195 && lx <= 367) return 'b2';
+    }
+    return '';
+  }
+  var g = null;
+  function down(x, y, real) {
+    var k = hit(x, y); g = { k: k, x0: x, y0: y, moved: false, real: real };
+    if (k === 'chip') tw(press, 1, 60, STD);
+    else if (k === 'b1') tw(bp1, 1, 60, STD); else if (k === 'b2') tw(bp2, 1, 60, STD);
+  }
+  function up(cancel) {
+    var k = g; g = null; if (!k) return;
+    tw(press, 0, 150, STD); tw(bp1, 0, 150, STD); tw(bp2, 0, 150, STD);
+    if (cancel || k.moved) return;
+    if (k.k === 'chip') toggle();
+  }
+
+  // ---------- pointer input: taps only, so the page always scrolls ----------
+  var touched = false, pid = null;
+  function userIn() { touched = true; stopAuto(); clearTimeout(idleT); }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || pid !== null) return;
+    var p = toScr(e); if (!hit(p[0], p[1])) return;           // only real targets take the pointer
+    userIn(); pid = e.pointerId; down(p[0], p[1], true);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sc.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) end({ pointerId: pid, type: 'pointercancel' }); });
+  ctx.on(window, 'pointerup', function (e) { if (e.pointerId === pid) end({ pointerId: pid, type: 'pointercancel' }); });   // bubble phase: runs after .sc's own pointerup
+  sc.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid || !g) return; var p = toScr(e);
+    if (Math.hypot(p[0] - g.x0, p[1] - g.y0) > 10) { g.moved = true; tw(press, 0, 150, STD); tw(bp1, 0, 150, STD); tw(bp2, 0, 150, STD); }
+  });
+  function end(e) { if (e.pointerId !== pid) return; pid = null; up(e.type === 'pointercancel'); idle(6000); }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  // Escape is kept only for a state the user made (not the idle loop or the reduced-motion still); otherwise it closes the site's dialog
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); userIn(); toggle(); idle(6000); }
+    else if (k === 'Escape' && phase === 'open' && touched) { e.preventDefault(); userIn(); closeCard(); idle(6000); }
+  });
+
+  // ---------- idle demo: a ghost finger taps the chip, waits, taps again ----------
+  var autoOn = false, idleT = 0;
+  function fpos(x, y) { fg.style.left = (SCX + x).toFixed(1) + 'px'; fg.style.top = (SCY + y).toFixed(1) + 'px'; }
+  function gTap() {
+    var c = chipRect(), x = c.x + Math.min(c.w, CHIP_IO) / 2 + 2, y = c.y + c.h / 2 + 3;
+    fpos(x, y); fg.classList.add('on'); down(x, y, false);
+    job(110, function () { fg.classList.remove('on'); up(false); }, 'auto');
+  }
+  function cycle() {
+    if (!autoOn) return;
+    if (phase === 'open') { closeCard(); job(900, cycle, 'auto'); return; }
+    job(150, gTap, 'auto');                                   // tap: card opens at about 0.26 s, settled by about 0.55 s
+    job(150 + 110 + 1550, gTap, 'auto');                      // card held about 1.5 s, then the chip is tapped again
+    job(150 + 110 + 1550 + 110 + 1200, cycle, 'auto');        // chip alone about 1.2 s [measured gap in the footage]
+  }
+  function startAuto() {
+    if (autoOn || touched || !vis) return;
+    if (RM) { showStatic(); return; }
+    autoOn = true; cycle();
+  }
+  function stopAuto() {
+    if (!autoOn) return; autoOn = false; dropJobs('auto'); fg.classList.remove('on');
+    if (g && !g.real) { g = null; tw(press, 0, 150, STD); }
+  }
+  function idle(ms) { clearTimeout(idleT); idleT = setTimeout(function () { if (pid === null) { touched = false; startAuto(); } }, ms); }
+  function finishAll() { chans.forEach(function (c) { if (c.m) set(c, c.t); }); }
+  function showStatic() { if (phase !== 'open') { openCard(); finishAll(); draw(); } }   // Reduce Motion: the open card, still usable
+  function fit() {   // phone scaled to the tile width; it runs off the bottom (top of the phone only)
+    var w = root.clientWidth || 360, h = root.clientHeight || 480, s = Math.min(w / 360, h / 480), k = 346 * s / STW;
+    st.style.transform = 'translate(' + ((w - 360 * s) / 2 + 7 * s).toFixed(2) + 'px,' + ((h - 480 * s) / 2 + 8 * s).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); tickOn(); idle(300); }
+      else { clearTimeout(idleT); stopAuto(); tickOff(); if (slT) { clearTimeout(slT); slT = 0; } if (raf) { cancelAnimationFrame(raf); raf = 0; } finishAll(); draw(); }
+    }).observe(root);
+  } else { tickOn(); idle(300); }
+};
+CODE['android-live-updates-chip'] = [
+  '// a chip tap: a strip at the status bar becomes the card [measured on 30 fps frames]',
+  'function open() {',
+  '  tween(width, 382, 65, EMPHASIZED_DECELERATE);   // full width first',
+  '  tween(top, 70, 70, STANDARD);                   // the top edge drops to the card top',
+  '  tween(height, 119, 105, bezier(.5, 0, 1, 1));   // stays a strip, then fills',
+  '  tween(content, 1, 100, STANDARD, 175);          // the empty card holds, then the content',
+  '  tween(chipText, 0, 150, STANDARD);              // the chip keeps only its icon',
+  '}',
+  'function close() {                                // about 150 ms',
+  '  tween(content, 0, 40); tween(blur, 6, 40);',
+  '  tween(height, 10, 100, bezier(.3, 0, 1, 1)); tween(top, 12, 100, bezier(.3, 0, 1, 1));',
+  '  tween(opacity, 0, 50, LINEAR, 85);              // the last strip dissolves',
+  '  tween(chipText, 1, 150, STANDARD, 60);          // the timer comes back',
+  '}'
+].join('\n');
+
+/* ---------- Android container transform (native round 3) ---------- */
+demos['android-container-transform'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-container-transform" tabindex="0" role="group" aria-label="Pixel phone with a mail inbox. Tap a message to open it: the card grows into the full screen. Tap the back arrow to send it back into its card. Keyboard: Enter opens the highlighted message, Escape or Enter goes back."><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr ctf-sc"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  // ===== Material container transform (list card -> full screen and back) on a Pixel. Units: dp on a 412 x 915 dp screen. Times in ms. =====
+  // Tags: [doc] MaterialContainerTransform.java / Motion.md, [measured] container_transform_lineup.gif at 30 fps, [estimated] judgement.
+  var W = 412, H = 915, STW = 440, STH = 943, SCX = 14, SCY = 14;
+  var T_ENTER = 500, T_RETURN = 400;   // motionDurationLong2 / motionDurationMedium4 [doc; measured within one frame]
+  var T_PRESS = 300;                   // pressed overlay before the transform in the demo [measured gif frames 21-29]
+  var NAV = 811;                       // top of the bottom nav: it stays put, the container ends above it [measured gif frames 40-54]
+  var ROW0 = 128, ROWH = 112, ROWG = 8, R0 = 16;   // card list and card corner [estimated M3 filled card, 12-16 dp]
+  var TARGET = 2;                      // the demo opens the third card, as in the footage
+  var BACK = [36, 78];                 // back button centre
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.ctf-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function map(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+
+  // motionEasingEmphasized, the two-segment path M0,0 C.05,0 .133333,.06 .166666,.4 C.208333,.82 .25,1 1,1 [doc], sampled into a table
+  var EASE = (function () {
+    var segs = [[0, 0, .05, 0, .133333, .06, .166666, .4], [.166666, .4, .208333, .82, .25, 1, 1, 1]], xs = [], ys = [];
+    segs.forEach(function (s) {
+      for (var i = 0; i <= 600; i++) {
+        var u = i / 600, v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u;
+        xs.push(a * s[0] + b * s[2] + c * s[4] + d * s[6]); ys.push(a * s[1] + b * s[3] + c * s[5] + d * s[7]);
+      }
+    });
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = xs.length - 1;
+      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (xs[m] < x) lo = m; else hi = m; }
+      var k = xs[hi] > xs[lo] ? (x - xs[lo]) / (xs[hi] - xs[lo]) : 0;
+      return ys[lo] + (ys[hi] - ys[lo]) * k;
+    };
+  })();
+  var STD = function (k) { return 1 - Math.pow(1 - k, 3); };   // small state fades [estimated]
+  var LIN = function (k) { return k; };
+
+  // ---- channels: tweens on a fixed 1/240 s step (Material motion here is time-based Bezier, not a spring [doc]) ----
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x) { var c = { x: x, t: x, m: 0, f: x, d: 1, e: LIN, at: 0 }; chans.push(c); return c; }
+  function set(c, x) { c.x = c.t = c.f = x; c.m = 0; }
+  function tw(c, t, dur, ease, dl) { c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; if (!dur && !dl) set(c, t); kick(); }
+  function stepC(c) { if (c.m === 2 && NOW >= c.at) { var k = clamp((NOW - c.at) / c.d, 0, 1); c.x = c.f + (c.t - c.f) * c.e(k); if (k >= 1) set(c, c.t); } }
+  function job(ms, fn, tag) { jobs.push({ at: NOW + ms, fn: fn, tag: tag || '' }); kick(); }
+  function dropJobs(tag) { jobs = jobs.filter(function (j) { return j.tag !== tag; }); }
+  function runJobs() { var due = jobs.filter(function (j) { return j.at <= NOW; }); if (!due.length) return; jobs = jobs.filter(function (j) { return j.at > NOW; }); due.forEach(function (j) { j.fn(); }); }
+
+  var prog = C(0), sl = C(0), rw = C(0), fab = C(1), bkp = C(0);
+  var phase = 'list';   // list | press | enter | detail | back | return
+  var cur = TARGET, rip = { x: 0, y: 0, r: 0 };
+
+  // ---------- content (invented, neutral) ----------
+  var G = PK.glyph;
+  var SEARCH = 'M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z';   // the plain outlined Material search icon [doc]
+  function gl(d, cls) { return '<svg viewBox="0 0 24 24"' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  var STAR = 'M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z';
+  var NAVI = ['M19 3H4.99C3.88 3 3 3.9 3 5v14c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z',
+    'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z',
+    'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z',
+    'M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z'];
+  var MAIL = [
+    { n: 'Maya Chen', c: ['#8AB4F8', '#4C7FE0'], t: '5 min', s: 'Saturday hike', p: 'Trail opens at eight. Bring layers, it gets windy near the top.' },
+    { n: 'Oliver Grant', c: ['#F6B07A', '#E07B4C'], t: '12 min', s: 'Market photos', p: 'Here are the shots from Sunday. The peach stall ones came out really well.' },
+    { n: 'Priya Nair', c: ['#C6A2EC', '#8E62CF'], t: '20 min', s: 'Book club', p: 'Chapter nine was a lot to take in. Could we move this week to Thursday?',
+      b: 'Chapter nine was a lot to take in, so I think we need a little more time with it. Could we move this week to Thursday at seven instead? I will bring tea and the good biscuits.' },
+    { n: 'Sam Rivera', c: ['#7CCFB8', '#3A9C84'], t: '2 hours', s: 'Pottery class', p: 'Our spot is booked for the 14th. Aprons are provided, the clay is extra.' },
+    { n: 'Elena Rossi', c: ['#F19BB0', '#D2607E'], t: '6 hours', s: 'Recipe swap', p: 'The lemon cake is in the shared doc. Halve the sugar if you like it tart.' },
+    { n: 'Theo Weber', c: ['#F2CF6B', '#D6A21F'], t: '8 hours', s: 'Running club', p: 'New route this week along the river path, about seven kilometres.' }];
+  function av(m, size) { return '<span class="av" style="background:linear-gradient(150deg,' + m.c[0] + ',' + m.c[1] + ')' + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '">' + m.n.charAt(0) + '</span>'; }
+  function rowHTML(m) {
+    return '<div class="rc">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + '</span><span class="sj">' + m.s + '</span>' +
+      '<span class="pv">' + m.p + '</span>' + gl(STAR, 'ctf-sr') + '<i class="sl"></i><i class="rw"></i></div>';
+  }
+  function rowY(i) { return ROW0 + i * (ROWH + ROWG); }
+  function detailHTML(i) {
+    var m = MAIL[i], o = MAIL.filter(function (x, j) { return j !== i; }), first = function (x) { return x.n.split(' ')[0]; };
+    var body = m.b || (m.p + ' Let me know what works for you and I will sort out the rest this week.');
+    return ['<div class="tp"></div><span class="bk"><b></b>' + G('back') + '</span><span class="ctf-tt">' + m.s + '</span><span class="ctf-ts">2 Messages</span><span class="ctf-kb">' + G('more') + '</span>',
+      '<div class="cd" style="top:0;height:332px">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + ' ago</span>' + gl(STAR, 'ctf-sr') +
+      '<span class="to">To me, ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>' + body + '<br><br>' + first(m) + '</p>' +
+      '<span class="bt" style="left:16px">Reply</span><span class="bt" style="left:200px">Reply all</span></div>' +
+      '<div class="cd" style="top:340px;height:360px">' + av({ n: 'Kai', c: ['#F0A36E', '#C96A3A'] }) + '<span class="nm">Me</span><span class="tm">4 min ago</span>' + gl(STAR, 'ctf-sr') +
+      '<span class="to">To ' + first(m) + ', ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>Thursday works for me. I will check the calendar tonight and confirm with everyone by tomorrow morning.</p></div>'];
+  }
+  sc.innerHTML =
+    '<div class="lst"><div class="srch">' + gl(SEARCH) + '<em>Search mail</em>' + av({ n: 'Kai', c: ['#F0A36E', '#C96A3A'] }) + '</div>' +
+    MAIL.map(function (m, i) { return '<div class="row" style="top:' + rowY(i) + 'px">' + rowHTML(m) + '</div>'; }).join('') + '</div>' +
+    '<div class="ctf-fab">' + G('pencil') + '</div>' +
+    '<div class="hb"></div><div class="ct"><div class="ctf-cs"></div><div class="ce"></div></div>' +
+    '<div class="ctf-nav">' + NAVI.map(function (d, i) { return '<i' + (i ? '' : ' class="on"') + ' style="left:' + (51.5 + 103 * i) + 'px">' + gl(d) + '</i>'; }).join('') + '</div>' +
+    PK.statusBar({ time: '10:24', ink: true, icons: ['wifi', 'signal'] }) + PK.hole() + PK.handle(true);
+  function $(s) { return sc.querySelector(s); }
+  var eL = $('.lst'), eRows = sc.querySelectorAll('.lst .row'), eFab = $('.ctf-fab'), eCt = $('.ct'), eCs = $('.ctf-cs'), eCe = $('.ce'), eHb = $('.hb');
+  var eSl = null, eRw = null, eBkp = null;
+
+  // ---------- transitions ----------
+  function startBounds() { return { x: 16, y: rowY(cur), w: 380, h: ROWH }; }
+  var END = { x: 0, y: 124, w: W, h: NAV - 124 };   // the top app bar is not in the container: it fades in in place [measured footage frames 2-5: title fixed while the content rides up]
+  function press(i, x, y) {   // finger down on card i at screen (x, y)
+    dropJobs('end'); cur = i; phase = 'press';
+    eCs.innerHTML = rowHTML(MAIL[i]); var dh = detailHTML(i); eHb.innerHTML = dh[0]; eCe.innerHTML = dh[1];
+    eSl = eCs.querySelector('.sl'); eRw = eCs.querySelector('.rw'); eBkp = eHb.querySelector('.bk b');
+    var b = startBounds(); rip.x = x - b.x; rip.y = y - b.y;
+    rip.r = Math.max(Math.hypot(rip.x, rip.y), Math.hypot(b.w - rip.x, rip.y), Math.hypot(rip.x, b.h - rip.y), Math.hypot(b.w - rip.x, b.h - rip.y));
+    set(prog, 0); set(sl, 0); set(rw, 0);
+    tw(sl, 1, 90, STD); tw(rw, 1, RM ? 0 : 300, STD);     // pressed layer in fast, ripple spreads over the hold [estimated M3 ripple timing]
+    eRows[i].style.visibility = 'hidden'; eCt.style.display = 'block'; eHb.style.display = 'block';
+  }
+  function cancelPress() { if (phase !== 'press') return; phase = 'list'; tw(sl, 0, 150, STD); job(160, finishList, 'end'); }
+  function finishList() { phase = 'list'; set(prog, 0); set(sl, 0); set(rw, 0); eCt.style.display = 'none'; eHb.style.display = 'none'; for (var i = 0; i < eRows.length; i++) eRows[i].style.visibility = ''; }
+  function enter() {
+    if (phase !== 'press') return;
+    phase = 'enter'; set(prog, 0); tw(prog, 1, RM ? 150 : T_ENTER, LIN);
+    tw(fab, 0, RM ? 0 : 120, STD);                           // the FAB shrinks and fades as the container covers it [measured gif row 3, frames 30-32]
+    job(RM ? 150 : T_ENTER, function () { phase = 'detail'; set(sl, 0); set(rw, 0); }, 'end');
+  }
+  function backDown() { if (phase !== 'detail') return; phase = 'back'; tw(bkp, .1, 90, STD); }
+  function ret() {
+    if (phase !== 'detail' && phase !== 'back') return;
+    phase = 'return'; set(bkp, 0); set(prog, 0); tw(prog, 1, RM ? 150 : T_RETURN, LIN);
+    tw(fab, 1, RM ? 0 : 180, STD, RM ? 150 : T_RETURN - 120);   // FAB back at the end of the return [estimated]
+    job(RM ? 150 : T_RETURN, finishList, 'end');
+  }
+
+  // ---------- draw: everything derives from one linear progress and the emphasized curve ----------
+  function draw() {
+    var p = prog.x, e = EASE(p), S = startBounds(), mk, rad, aS, aE, aL, ctA = 1;
+    if (phase === 'list') { eL.style.opacity = '1'; eL.style.transform = ''; }
+    if (phase === 'press') { mk = 0; rad = R0; aS = 1; aE = 0; aL = 1; }
+    else if (phase === 'enter' || phase === 'detail' || phase === 'back') {
+      if (phase !== 'enter') { p = 1; e = 1; }
+      if (RM) { mk = 1; rad = 0; aS = 0; aE = 1; aL = 1 - p; ctA = p; }
+      else {
+        mk = e;                                  // container bounds and content scale: thresholds 0-1, straight path [doc]
+        rad = lerp(R0, 0, map(e, 0, .75));       // shape mask 0-0.75 [doc]
+        aE = map(p, 0, .25);                     // end content fades in over the first 25 % (fade 0-0.25), read in time: 125 ms [doc threshold; time base matched to gif frames 31-35]
+        aS = 1 - map(p, 0, .06);                 // start content gone after about 30 ms, the pale near-blank frame [measured gif frame 30; estimated]
+        aL = 1 - map(e, 0, .2);                  // the list behind fades to the surface within about 2 frames [measured gif row 3, frames 4-6]
+      }
+    } else if (phase === 'return') {
+      if (RM) { mk = 1; rad = 0; aS = 0; aE = 1; aL = p; ctA = 1 - p; }
+      else {
+        mk = 1 - map(e, 0, .9);                  // scale mask 0-0.9 [doc]
+        rad = lerp(0, R0, map(e, .3, .9));       // shape mask 0.3-0.9 [doc]
+        aS = map(e, .6, .9);                     // the card content fades back in late, fade 0.6-0.9 [doc]
+        aE = 1 - map(e, .25, .6);                // detail text gone by about frame 88-89 [measured]; range [estimated]
+        aL = map(e, .2, .6);                     // list fades back in behind the shrinking container [measured ret frames 3-5]; range [estimated]
+      }
+    }
+    if (phase !== 'list') {
+      var x = lerp(S.x, END.x, mk), y = lerp(S.y, END.y, mk), w = lerp(S.w, END.w, mk), h = lerp(S.h, END.h, mk);
+      var s = eCt.style; s.left = x.toFixed(2) + 'px'; s.top = y.toFixed(2) + 'px'; s.width = w.toFixed(2) + 'px'; s.height = h.toFixed(2) + 'px';
+      s.borderRadius = rad.toFixed(2) + 'px'; s.opacity = ctA.toFixed(3);
+      // container colour runs from the card colour to the screen surface with the fade [doc: start/end container colours]
+      var k = Math.max(aE, 1 - aS) , c0 = [248, 250, 253], c1 = [251, 252, 254];
+      s.backgroundColor = 'rgb(' + c0.map(function (v, j) { return Math.round(lerp(v, c1[j], k)); }).join(',') + ')';
+      // both contents ride the container's top-left corner, scaled to its width (fit to width) [doc fit mode; estimated for this pair]
+      eCs.style.transform = 'scale(' + (w / 380).toFixed(4) + ')'; eCs.style.opacity = aS.toFixed(3);
+      eCe.style.transform = 'scale(' + (w / W).toFixed(4) + ')'; eCe.style.opacity = aE.toFixed(3); eHb.style.opacity = (aE * ctA).toFixed(3);
+      eL.style.opacity = aL.toFixed(3);
+      if (eSl) {
+        eSl.style.opacity = (.05 * sl.x).toFixed(3);
+        var rr = rip.r * (.25 + .75 * rw.x);
+        eRw.style.width = eRw.style.height = (2 * rr).toFixed(1) + 'px';
+        eRw.style.transform = 'translate(' + (rip.x - rr).toFixed(1) + 'px,' + (rip.y - rr).toFixed(1) + 'px)';
+        eRw.style.opacity = (sl.x * (1 - .5 * rw.x)).toFixed(3);
+        eBkp.style.opacity = bkp.x.toFixed(3);
+      }
+    }
+    eFab.style.opacity = fab.x.toFixed(3);
+    eFab.style.transform = 'scale(' + (.6 + .4 * fab.x).toFixed(3) + ')';
+  }
+
+  // ---------- loop: one requestAnimationFrame, fixed step ----------
+  var frozen = false, raf = 0, lastT = 0, acc = 0, vis = true, g = null, inF = false;
+  // While only a timed job is pending (the holds of the idle demo) the loop sleeps on one timer instead of running rAF.
+  var slT = 0, slN = 0, slR = 0, slAt = 0;
+  function moving() { return chans.some(function (c) { return c.m; }); }
+  function nextJob() { var m = Infinity; for (var i = 0; i < jobs.length; i++) if (jobs[i].at < m) m = jobs[i].at; return m; }
+  function unsleep() { if (!slT) return; clearTimeout(slT); slT = 0; NOW = Math.max(NOW, Math.min(slAt - DT, slN + Math.floor((performance.now() - slR) / DT) * DT)); }
+  function sleep(at) { slAt = at; slN = NOW; slR = performance.now(); slT = setTimeout(function () { slT = 0; NOW = Math.max(NOW, slAt - DT); kick(); }, Math.max(0, at - NOW - DT)); }
+  function kick() { unsleep(); if (!raf && vis && !inF) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0; if (!vis) return; inF = true;
+    var d = lastT ? Math.min(100, now - lastT) : DT; lastT = now; acc += frozen ? 0 : d;
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); runJobs(); }
+    draw(); inF = false;
+    if (!vis || raf) return;
+    if (moving() || (frozen && jobs.length)) raf = requestAnimationFrame(frame);
+    else if (jobs.length) sleep(nextJob());
+  }
+
+  // ---------- gesture core (pointer and ghost finger share it). Tap only: no drags, so page scrolling is never held. ----------
+  function rowAt(x, y) {
+    if (x < 16 || x > 396 || y > NAV) return -1;
+    for (var i = 0; i < MAIL.length; i++) { var t = rowY(i); if (y >= t && y <= t + ROWH && t + ROWH <= NAV) return i; }
+    return -1;
+  }
+  function down(x, y) {
+    g = { x0: x, y0: y, moved: false, k: 'none' };
+    if (phase === 'list') { var i = rowAt(x, y); if (i >= 0) { g.k = 'row'; press(i, x, y); } }
+    else if (phase === 'detail' && Math.hypot(x - BACK[0], y - BACK[1]) < 26) { g.k = 'back'; backDown(); }
+    kick();
+  }
+  function move(x, y) {
+    if (!g) return;
+    if (Math.hypot(x - g.x0, y - g.y0) > 10 && !g.moved) { g.moved = true; if (g.k === 'row') cancelPress(); else if (g.k === 'back') { phase = 'detail'; tw(bkp, 0, 120, STD); } }
+  }
+  function up(cancel) {
+    var k = g; g = null; if (!k) return;
+    if (k.k === 'row') { if (cancel || k.moved) cancelPress(); else enter(); }      // the transform starts on touch-up [doc: click listener]
+    else if (k.k === 'back') { if (cancel || k.moved) { if (phase === 'back') { phase = 'detail'; tw(bkp, 0, 120, STD); } } else ret(); }
+    kick();
+  }
+
+  // ---------- pointer input ----------
+  var touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { touched = true; stopAuto(); clearTimeout(idleT); }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || pid !== null) return;
+    userIn(); pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1]);
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1]); });
+  function end(e) { if (e.pointerId !== pid) return; pid = null; up(e.type === 'pointercancel'); idle(6000); }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  sc.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) end({ pointerId: pid, type: 'pointercancel' }); });
+  // Escape is kept only for a state the user made (not the idle loop or the reduced-motion still); otherwise it closes the site's dialog
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'Enter' || k === ' ') {
+      e.preventDefault(); userIn();
+      if (phase === 'list') { var y = rowY(TARGET) + 56; press(TARGET, 206, y); enter(); }
+      else if (phase === 'detail') ret();
+      idle(6000);
+    } else if ((k === 'Backspace' || (k === 'Escape' && touched)) && phase === 'detail') { e.preventDefault(); userIn(); ret(); idle(6000); }
+  });
+
+  // ---------- idle demo: a ghost finger runs the same code ----------
+  var autoOn = false, idleT = 0;
+  function fpos(x, y) { fg.style.left = (SCX + x).toFixed(1) + 'px'; fg.style.top = (SCY + y).toFixed(1) + 'px'; }
+  function gTap(x, y, hold) { fpos(x, y); fg.classList.add('on'); down(x, y); job(hold, function () { fg.classList.remove('on'); up(false); }, 'auto'); }
+  function cycle() {
+    if (!autoOn) return;
+    if (phase !== 'list') { if (phase === 'detail') ret(); job(700, cycle, 'auto'); return; }
+    var ty = rowY(TARGET) + 58;
+    job(300, function () { gTap(214, ty, T_PRESS); }, 'auto');            // tap lands at 0.3 s, transform starts at 0.6 s
+    job(300 + T_PRESS + T_ENTER + 1100, function () { gTap(BACK[0], BACK[1], 140); }, 'auto');   // hold about 1 s, then back
+    job(300 + T_PRESS + T_ENTER + 1100 + 140 + T_RETURN + 1300, cycle, 'auto');
+  }
+  function startAuto() { if (autoOn || touched || !vis || RM) return; autoOn = true; cycle(); }
+  function stopAuto() {
+    if (!autoOn) return; autoOn = false; dropJobs('auto'); fg.classList.remove('on');
+    if (g) { g = null; if (phase === 'press') cancelPress(); else if (phase === 'back') { phase = 'detail'; tw(bkp, 0, 120, STD); } }
+  }
+  function idle(ms) { clearTimeout(idleT); idleT = setTimeout(function () { if (pid === null) { touched = false; startAuto(); } }, ms); }
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 8) / STW, (h - 8) / STH);
+    st.style.transform = 'translate(' + ((w - STW * k) / 2).toFixed(2) + 'px,' + ((h - STH * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); idle(250); }
+      else { clearTimeout(idleT); stopAuto(); if (slT) { clearTimeout(slT); slT = 0; } if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else idle(250);
+};
+CODE['android-container-transform'] = [
+  '// motionEasingEmphasized: two cubic segments that meet at (1/6, 0.4) [doc]',
+  'const EASE = bezierPath(\'M0,0 C.05,0 .133333,.06 .166666,.4 C.208333,.82 .25,1 1,1\');',
+  'const map = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));',
+  'function enterFrame(p) {                     // p: linear time 0..1 over 500 ms',
+  '  const e = EASE(p);',
+  '  box = lerpRect(cardRect, screenRect, e);   // bounds and content scale, straight path',
+  '  radius = 16 * (1 - map(e, 0, 0.75));       // shape mask 0..0.75',
+  '  detail.opacity = map(p, 0, 0.25);          // fade 0..0.25, read in time: 125 ms',
+  '  card.opacity = 1 - map(p, 0, 0.06);        // the card content is gone in about 30 ms',
+  '}',
+  'function returnFrame(p) {                    // 400 ms, the same curve',
+  '  const e = EASE(p);',
+  '  box = lerpRect(screenRect, cardRect, map(e, 0, 0.9));',
+  '  radius = 16 * map(e, 0.3, 0.9);',
+  '  card.opacity = map(e, 0.6, 0.9);',
+  '}'
+].join('\n');
+
+/* ---------- Android Material You palette (native round 3) ---------- */
+demos['android-material-you-palette'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-material-you-palette" tabindex="0" role="group" aria-label="Pixel phone on the Wallpaper and style Colors screen. Tap a colour circle and the whole screen takes that palette. Tap the Dark theme switch to flip between dark and light. Drag the row of circles sideways to see more, or tap Other colors for a second set. Keyboard: Arrow Left and Right pick a palette, Enter flips Dark theme."><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr myp-sc"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  // ===== Pixel "Wallpaper & style > Colors" picker. Units: dp on a 412 x 915 dp screen (Pixel kit). Times in ms. =====
+  // Tags: [measured] Pixel 10a screen recording wvT-Mtq_eks (frames f001 to f192), [doc] AOSP / material-color-utilities, [estimated] judgement.
+  var W = 412, H = 915, STW = 440, STH = 943, SCX = 14, SCY = 14;
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.myp-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function bez(x1, y1, x2, y2) {
+    function cx(u) { var v = 1 - u; return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u; }
+    function cy(u) { var v = 1 - u; return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u; }
+    return function (t) { if (t <= 0) return 0; if (t >= 1) return 1; var a = 0, b = 1, m = t; for (var i = 0; i < 24; i++) { m = (a + b) / 2; if (cx(m) < t) a = m; else b = m; } return cy((a + b) / 2); };
+  }
+  var LIN = function (k) { return k; };
+  var STD = bez(.4, 0, .2, 1);       // swatch recolour: soft ease-in-out, about 380 ms [measured curve shape a footage frame; curve estimated]
+  var DEC = bez(.2, 0, 0, 1);        // theme flip: decelerating, about 450 ms [measured panel means; curve estimated]
+
+  // ================= HCT (CAM16 + L*), after material-color-utilities [doc] =================
+  var HCT = (function () {
+    var WP = [95.047, 100, 108.883];
+    var M16 = [[0.401288, 0.650173, -0.051461], [-0.250268, 1.204414, 0.045854], [-0.002079, 0.048952, 0.953127]];
+    var M16I = [[1.8620678, -1.0112547, 0.14918678], [0.38752654, 0.62144744, -0.00897398], [-0.0158415, -0.03412294, 1.0499644]];
+    var S2X = [[0.41233895, 0.35762064, 0.18051042], [0.2126, 0.7152, 0.0722], [0.01932141, 0.11916382, 0.95034478]];
+    var X2S = [[3.2413774792388685, -1.5376652402851851, -0.49885366846268053], [-0.9691452513005321, 1.8758853451067872, 0.04156585616912061], [0.05562093689691305, -0.20395524564742123, 1.0571799111220335]];
+    function mul(m, v) { return [m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2], m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2], m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2]]; }
+    function yFromL(l) { var ft = (l + 16) / 116, f3 = ft * ft * ft; return 100 * (f3 > 216 / 24389 ? f3 : (116 * ft - 16) / (24389 / 27)); }
+    function lFromY(y) { var t = y / 100, f = t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116; return 116 * f - 16; }
+    function lin(c) { c /= 255; return 100 * (c <= 0.040449936 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); }
+    function del(l) { var n = l / 100, v = n <= 0.0031308 ? n * 12.92 : 1.055 * Math.pow(n, 1 / 2.4) - 0.055; return clamp(Math.round(v * 255), 0, 255); }
+    // default viewing conditions [doc ViewingConditions.DEFAULT]
+    var La = 200 / Math.PI * yFromL(50) / 100, f = 1, c = 0.69, nc = 1;
+    var rW = mul(M16, WP);
+    var d = clamp(f * (1 - (1 / 3.6) * Math.exp((-La - 42) / 92)), 0, 1);
+    var rgbD = rW.map(function (w) { return d * (100 / w) + 1 - d; });
+    var k = 1 / (5 * La + 1), k4 = k * k * k * k, k4F = 1 - k4;
+    var fl = k4 * La + 0.1 * k4F * k4F * Math.cbrt(5 * La);
+    var n = yFromL(50) / WP[1], z = 1.48 + Math.sqrt(n), nbb = 0.725 / Math.pow(n, 0.2), ncb = nbb;
+    var rgbA = rW.map(function (w, i) { var p = Math.pow(fl * rgbD[i] * w / 100, 0.42); return 400 * p / (p + 27.13); });
+    var aw = (2 * rgbA[0] + rgbA[1] + 0.05 * rgbA[2]) * nbb;
+    var tC = Math.pow(1.64 - Math.pow(0.29, n), 0.73);
+    function fromRgb(rgb) {
+      var xyz = mul(S2X, rgb.map(lin)), cc = mul(M16, xyz);
+      var a3 = cc.map(function (v, i) { var dd = rgbD[i] * v, p = Math.pow(fl * Math.abs(dd) / 100, 0.42); return Math.sign(dd) * 400 * p / (p + 27.13); });
+      var a = (11 * a3[0] - 12 * a3[1] + a3[2]) / 11, b = (a3[0] + a3[1] - 2 * a3[2]) / 9;
+      var u = (20 * a3[0] + 20 * a3[1] + 21 * a3[2]) / 20, p2 = (40 * a3[0] + 20 * a3[1] + a3[2]) / 20;
+      var h = ((Math.atan2(b, a) * 180 / Math.PI) % 360 + 360) % 360;
+      var J = 100 * Math.pow(p2 * nbb / aw, c * z);
+      var hp = h < 20.14 ? h + 360 : h, eH = 0.25 * (Math.cos(hp * Math.PI / 180 + 2) + 3.8);
+      var t = 50000 / 13 * eH * nc * ncb * Math.hypot(a, b) / (u + 0.305);
+      return { h: h, c: Math.pow(t, 0.9) * tC * Math.sqrt(J / 100), t: lFromY(xyz[1]) };
+    }
+    function linFromJch(J, C, h) {   // CAM16 inverse -> linear sRGB 0..100
+      var al = (C === 0 || J === 0) ? 0 : C / Math.sqrt(J / 100), t = Math.pow(al / tC, 1 / 0.9);
+      var hr = h * Math.PI / 180, eH = 0.25 * (Math.cos(hr + 2) + 3.8);
+      var ac = aw * Math.pow(J / 100, 1 / c / z), p1 = eH * (50000 / 13) * nc * ncb, p2 = ac / nbb;
+      var hs = Math.sin(hr), hc = Math.cos(hr);
+      var g = 23 * (p2 + 0.305) * t / (23 * p1 + 11 * t * hc + 108 * t * hs), a = g * hc, b = g * hs;
+      var A = [(460 * p2 + 451 * a + 288 * b) / 1403, (460 * p2 - 891 * a - 261 * b) / 1403, (460 * p2 - 220 * a - 6300 * b) / 1403];
+      var F = A.map(function (v, i) { var base = Math.max(0, 27.13 * Math.abs(v) / (400 - Math.abs(v))); return Math.sign(v) * (100 / fl) * Math.pow(base, 1 / 0.42) / rgbD[i]; });
+      return mul(X2S, mul(M16I, F));
+    }
+    function linY(l) { return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }
+    function atChroma(h, C, Y) {     // J for this chroma that lands on the target Y (Y grows with J)
+      var lo = 0, hi = 100, l = null;
+      for (var i = 0; i < 26; i++) { var m = (lo + hi) / 2; l = linFromJch(m, C, h); if (linY(l) < Y) lo = m; else hi = m; }
+      return linFromJch((lo + hi) / 2, C, h);
+    }
+    function inG(l) { return l[0] > -0.01 && l[1] > -0.01 && l[2] > -0.01 && l[0] < 100.01 && l[1] < 100.01 && l[2] < 100.01; }
+    function solve(h, C, T) {        // hue, chroma, tone -> sRGB, chroma reduced to the gamut edge like HctSolver
+      if (T <= 0.0001) return [0, 0, 0]; if (T >= 99.9999) return [255, 255, 255];
+      var Y = yFromL(T); h = ((h % 360) + 360) % 360;
+      var l = atChroma(h, C, Y);
+      if (!inG(l)) { var lo = 0, hi = C, best = atChroma(h, 0, Y); for (var i = 0; i < 16; i++) { var m = (lo + hi) / 2, x = atChroma(h, m, Y); if (inG(x)) { lo = m; best = x; } else hi = m; } l = best; }
+      return [del(clamp(l[0], 0, 100)), del(clamp(l[1], 0, 100)), del(clamp(l[2], 0, 100))];
+    }
+    return { fromRgb: fromRgb, solve: solve };
+  })();
+
+  // ================= schemes [doc scheme_tonal_spot / vibrant / expressive / neutral .dart, classic spec] =================
+  function rot(h, hs, rs) { for (var i = 0; i < hs.length - 1; i++) if (h >= hs[i] && h < hs[i + 1]) return (h + rs[i] + 360) % 360; return h; }
+  function variant(v, h) {   // -> palettes p, s, t, n, nv as [hue, chroma]
+    if (v === 'tonal') return { p: [h, 36], s: [h, 16], t: [h + 60, 24], n: [h, 6], nv: [h, 8] };
+    if (v === 'neutral') return { p: [h, 12], s: [h, 8], t: [h, 16], n: [h, 2], nv: [h, 2] };
+    if (v === 'vibrant') { var VH = [0, 41, 61, 101, 131, 181, 251, 301, 360];
+      return { p: [h, 200], s: [rot(h, VH, [18, 15, 10, 12, 15, 18, 15, 12, 12]), 24], t: [rot(h, VH, [35, 30, 20, 25, 30, 35, 30, 25, 25]), 32], n: [h, 10], nv: [h, 12] }; }
+    var EH = [0, 21, 51, 121, 151, 191, 271, 321, 360];   // expressive
+    return { p: [h + 240, 40], s: [rot(h, EH, [45, 95, 45, 20, 45, 90, 45, 45, 45]), 24], t: [rot(h, EH, [120, 120, 20, 45, 20, 15, 20, 120, 120]), 32], n: [h + 15, 8], nv: [h + 15, 12] };
+  }
+  function tone(pal, t) { return HCT.solve(pal[0], pal[1], t); }
+  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+  // role tones [doc M3 dark/light role mapping]. Screen background and panel picked to match the footage:
+  // dark bg = surface (6), panel = surfaceContainerHigh (17) [measured panel mean (45,43,43) neutral, (52-56,33-36,25-30) orange];
+  // light bg = surfaceContainer (94) [measured: tinted peach], panel = surface (98) [measured: near white, slightly warm].
+  function roles(v, h, dark) {
+    var P = variant(v, h), T = function (pal, a, b) { return tone(P[pal], dark ? a : b); };
+    var bg = T('n', 6, 94), r = {
+      bg: bg, panel: T('n', 17, 98), 'on-surface': T('n', 90, 10), 'on-surface-v': T('nv', 80, 30),
+      primary: T('p', 80, 40), 'on-primary': T('p', 20, 100),
+      'sec-c': T('s', 30, 90), 'on-sec-c': T('s', 90, 10),
+      'sb-bg': T('n', 12, 96),
+      trk: dark ? tone(P.p, 80) : tone(P.n, 90), 'trk-b': dark ? tone(P.p, 80) : tone(P.nv, 50),
+      thm: dark ? tone(P.p, 20) : tone(P.nv, 50), 'thm-ic': dark ? tone(P.p, 80) : tone(P.nv, 50),
+      xbg: dark ? bg : mix(bg, tone(P.p, 90), .7)
+    };
+    return r;
+  }
+  function pie(v, h, dark) { var P = variant(v, h); return dark ? [tone(P.p, 80), tone(P.s, 40), tone(P.t, 70)] : [tone(P.p, 40), tone(P.s, 80), tone(P.t, 60)]; }
+  // candidates. Wallpaper set: seeds from the dusk wallpaper drawn below (peach sun, cool haze, pink cloud, orange glow, teal shade, violet sky).
+  // Variant order follows the footage row: tonal, two quiet neutrals, a vibrant, an expressive, then more tonal [measured swatch look; seeds estimated].
+  var SETS = [
+    [['tonal', 55], ['neutral', 250], ['neutral', 30], ['vibrant', 48], ['expressive', 170], ['tonal', 215], ['tonal', 300]],
+    [['tonal', 265], ['tonal', 145], ['tonal', 85], ['tonal', 25], ['tonal', 300], ['tonal', 190], ['tonal', 0], ['tonal', 110]]   // Other colors [not measured; basic seeds estimated]
+  ];
+  var cache = {};
+  function R(si, i, dark) { var key = si + ':' + i + ':' + (dark ? 1 : 0); if (!cache[key]) { var cd = SETS[si][i]; cache[key] = { r: roles(cd[0], cd[1], dark), pie: SETS.map(function (s) { return s.map(function (x) { return pie(x[0], x[1], dark); }); }) }; } return cache[key]; }
+  var ROLE_KEYS = Object.keys(roles('tonal', 0, true));
+
+  // ================= channels: springs and tweens on a fixed 1/240 s step =================
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x) { var c = { x: x, v: 0, t: x, m: 0, k: 0, c: 0, f: x, d: 1, e: LIN, at: 0 }; chans.push(c); return c; }
+  function set(c, x) { c.x = c.t = c.f = x; c.v = 0; c.m = 0; }
+  function spK(c, t, k, z, v) { wake(); c.t = t; if (v !== undefined) c.v = v; c.k = k; c.c = 2 * z * Math.sqrt(k); c.m = 1; if (RM) set(c, t); kick(); }   // Material: stiffness, damping ratio [doc]
+  function tw(c, t, dur, ease, dl, spatial) {
+    wake();
+    if (RM && spatial) dur = 0; else if (RM) dur = Math.min(dur, 150);
+    c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; c.v = 0; if (!dur && !dl) set(c, t); kick();
+  }
+  function stepC(c) {
+    if (c.m === 1) {
+      var dt = DT / 1000; c.v += (-c.k * (c.x - c.t) - c.c * c.v) * dt; c.x += c.v * dt;
+      if (Math.abs(c.x - c.t) < .002 && Math.abs(c.v) < .02) set(c, c.t);
+    } else if (c.m === 2 && NOW >= c.at) {
+      var k = clamp((NOW - c.at) / c.d, 0, 1); c.x = c.f + (c.t - c.f) * c.e(k); if (k >= 1) set(c, c.t);
+    }
+  }
+  function job(ms, fn, tag) { wake(); jobs.push({ at: NOW + ms, fn: fn, tag: tag || '' }); kick(); }   // catch the clock up first if the loop slept
+  function dropJobs(tag) { jobs = jobs.filter(function (j) { return j.tag !== tag; }); }
+  function runJobs() { var due = jobs.filter(function (j) { return j.at <= NOW; }); if (!due.length) return; jobs = jobs.filter(function (j) { return j.at > NOW; }); due.forEach(function (j) { j.fn(); }); }
+
+  // ================= build =================
+  var G = PK.glyph;
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>';
+  var WPI = '<svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v9.6l3.6-3.6 4 4 2.4-2.4 4 4V5zm0 14h14v-.2l-4-4-2.4 2.4-4-4L5 17.4zM15.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" fill-rule="evenodd"/></svg>';
+  // dusk street wallpaper, drawn for this demo [look after the footage wallpaper: violet sky with pink clouds on top, an overpass at
+  // about 0.2 H, warm-lit blocks under it, a dark car with violet under-light just above the app row; all shapes invented]
+  var WP = (function () {
+    var s = '<svg class="wps" viewBox="0 0 412 915" preserveAspectRatio="xMidYMid slice"><defs>' +
+      '<linearGradient id="mysk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f8c"/><stop offset=".45" stop-color="#8a62b0"/><stop offset=".8" stop-color="#d48aa8"/><stop offset="1" stop-color="#f3b59a"/></linearGradient>' +
+      '<radialGradient id="mysn" cx=".12" cy=".42" r=".55"><stop offset="0" stop-color="#ffe6b8"/><stop offset=".22" stop-color="#ffbe86" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a78" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="myrd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a3c"/><stop offset=".3" stop-color="#231a2a"/><stop offset="1" stop-color="#0e0b14"/></linearGradient>' +
+      '<linearGradient id="mybd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a5a50"/><stop offset=".45" stop-color="#6a4450"/><stop offset="1" stop-color="#3b2e42"/></linearGradient>' +
+      '<linearGradient id="mydk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3044"/><stop offset="1" stop-color="#1e1826"/></linearGradient></defs>' +
+      '<rect width="412" height="330" fill="url(#mysk)"/>' +
+      '<g fill="#f4a3b4"><path d="M-10 150q34-12 76-6t90-6 66 8-40 10-112 4-80-10z" opacity=".9"/><path d="M200 108q30-10 66-4t76-4 80 8-36 8-104 4-82-12z" opacity=".75"/>' +
+      '<path d="M70 214q30-10 70-4t70-2 50 8-50 8-96 2-44-12z" opacity=".8"/><path d="M260 190q24-8 56-2t60 0 40 6-40 6-80 0z" opacity=".6"/></g>' +
+      '<g fill="#7e58a6" opacity=".55"><path d="M120 176q28-8 60-2t50 2-20 8-60 2z"/><path d="M-20 250q50-10 96-2t40 6-80 6z"/></g>' +
+      // under the deck: warm blocks lit from the left
+      '<rect y="300" width="412" height="330" fill="#4a3446"/><rect y="300" width="412" height="330" fill="url(#mysn)"/>' +
+      '<g fill="url(#mybd)"><rect x="-4" y="352" width="74" height="280"/><rect x="66" y="386" width="54" height="246"/><rect x="118" y="340" width="84" height="292"/>' +
+      '<rect x="200" y="372" width="62" height="260"/><rect x="260" y="346" width="92" height="286"/><rect x="350" y="380" width="70" height="252"/></g>';
+    var xs = [6, 20, 34, 48, 76, 92, 128, 144, 160, 176, 210, 226, 242, 270, 286, 302, 318, 334, 360, 376, 392];
+    s += '<g fill="#ffcf8f">';
+    for (var i = 0; i < xs.length; i++) for (var y = 0; y < 9; y++) if ((i * 5 + y * 3) % 7 > 1) s += '<rect x="' + xs[i] + '" y="' + (398 + y * 22) + '" width="8" height="11" opacity="' + (0.45 + ((i + y) % 3) * 0.2).toFixed(2) + '"/>';
+    s += '</g><g fill="#2a2132" opacity=".55"><rect x="66" y="386" width="54" height="246"/><rect x="200" y="372" width="62" height="260"/></g>';
+    // overpass deck with a railing, two piers
+    s += '<path d="M-10 262 L430 236 L430 300 L-10 330z" fill="url(#mydk)"/><path d="M-10 330 L430 300 L430 312 L-10 344z" fill="#5a3c4e"/>' +
+      '<g stroke="#2c2436" stroke-width="2.5"><path d="M-10 256 L430 230"/>';
+    for (var x = 0; x < 412; x += 22) s += '<path d="M' + x + ' ' + (262 - x * 26 / 440).toFixed(1) + 'v-12"/>';
+    s += '</g><g fill="#ffe8c6"><rect x="60" y="333" width="44" height="3" rx="1.5"/><rect x="196" y="322" width="44" height="3" rx="1.5"/><rect x="320" y="314" width="40" height="3" rx="1.5"/></g>' +
+      '<rect x="300" y="306" width="18" height="330" fill="#241c2c"/><rect x="34" y="336" width="18" height="300" fill="#241c2c"/>' +
+      '<path d="M376 236 V120 q0-10 10-10 h14" stroke="#2c2436" stroke-width="3" fill="none"/><rect x="396" y="106" width="14" height="5" rx="2" fill="#fff2d0"/>' +
+      // road, lane light, car
+      '<rect y="560" width="412" height="355" fill="url(#myrd)"/><path d="M0 560 H412 V566 H0z" fill="#6a4a58"/>' +
+      '<g stroke="#f2b36e" stroke-width="2" opacity=".5"><path d="M0 700 L412 668"/><path d="M0 790 L412 752" opacity=".5"/></g>' +
+      // low coupe, rear three-quarter: shaded body, tinted rear glass with a sky reflection, light bar, rims, violet under-light
+      '<defs><linearGradient id="mycb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d66"/><stop offset=".35" stop-color="#241c33"/><stop offset="1" stop-color="#0f0b16"/></linearGradient>' +
+      '<linearGradient id="mycg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7fc4"/><stop offset=".45" stop-color="#3a2f55"/><stop offset="1" stop-color="#1a1426"/></linearGradient>' +
+      '<radialGradient id="mycr" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8a8496"/><stop offset=".6" stop-color="#3e3a48"/><stop offset="1" stop-color="#1c1a22"/></radialGradient>' +
+      '<radialGradient id="mycl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a6a" stop-opacity=".7"/><stop offset="1" stop-color="#ff2a44" stop-opacity="0"/></radialGradient></defs>' +
+      '<g transform="translate(26 470)"><ellipse cx="150" cy="106" rx="178" ry="14" fill="#6a52ff" opacity=".5"/><ellipse cx="150" cy="104" rx="122" ry="6" fill="#c2b4ff" opacity=".5"/>' +
+      '<path d="M8 90 q0-24 30-33 l60-29 q38-12 86-7 l56 21 q34 7 48 21 l6 24 q1 13-11 13 H20 q-14 0-12-10z" fill="url(#mycb)"/>' +
+      '<path d="M40 57 l58-27 q38-11 86-6 l56 21 q22 4 36 12" stroke="#a993e6" stroke-width="1.6" fill="none" opacity=".55"/>' +
+      '<path d="M90 34 l33-17 q33-8 67-3 l35 18 q-60-6-135 2z" fill="url(#mycg)"/><path d="M118 22 l20-6 q20-3 40 0 l-34 12z" fill="#f4b9c9" opacity=".45"/>' +
+      '<rect x="16" y="64" width="268" height="14" rx="7" fill="url(#mycl)"/><rect x="18" y="66.5" width="52" height="7" rx="3.5" fill="#ff3a4e"/><rect x="230" y="66.5" width="52" height="7" rx="3.5" fill="#ff3a4e"/>' +
+      '<rect x="70" y="69" width="160" height="2" fill="#ff6b7a" opacity=".8"/><rect x="24" y="67.5" width="40" height="1.6" rx=".8" fill="#ffd0d6"/><rect x="236" y="67.5" width="40" height="1.6" rx=".8" fill="#ffd0d6"/>' +
+      '<rect x="128" y="78" width="44" height="9" rx="1.5" fill="#cfc7de" opacity=".85"/><path d="M40 92 h220 l-8 8 H48z" fill="#0a0810"/>' +
+      '<g stroke="#2c2538" stroke-width="2"><path d="M110 93v6M126 93v6M142 93v6M158 93v6M174 93v6M190 93v6"/></g><ellipse cx="88" cy="96" rx="6" ry="3.4" fill="#3a3444"/><ellipse cx="212" cy="96" rx="6" ry="3.4" fill="#3a3444"/>' +
+      '<circle cx="62" cy="100" r="18" fill="#07060b"/><circle cx="238" cy="100" r="18" fill="#07060b"/><circle cx="62" cy="100" r="11" fill="url(#mycr)"/><circle cx="238" cy="100" r="11" fill="url(#mycr)"/>' +
+      '<g stroke="#15131a" stroke-width="2.2"><path d="M62 89v22M51 100h22M54 92l16 16M70 92l-16 16"/><path d="M238 89v22M227 100h22M230 92l16 16M246 92l-16 16"/></g><circle cx="62" cy="100" r="3" fill="#9a94a6"/><circle cx="238" cy="100" r="3" fill="#9a94a6"/></g>' +
+      '</svg>';
+    return s;
+  })();
+  var UIDS = '-u' + (fxUid.n = (fxUid.n || 0) + 1);   // per instance, so the tile and its open dialog never share an SVG id
+  WP = WP.replace(/(id=\x22|url\(#)(my(?:sk|sn|rd|bd|dk|cb|cg|cr|cl))\b/g, '$1$2' + UIDS);
+  // round search button glyph: a magnifier with a small sparkle (look-alike, drawn here)
+  var SBX = '<span class="sbx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10.5" r="5.6"/><path d="M14.2 14.7l5 5"/><path d="M18.6 2.6c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6z" fill="currentColor" stroke="none"/></svg></span>';
+  var home = PK.home({ rows: [['play', 'gmail', 'photos', 'youtube']], dock: ['phone', 'messages', 'chrome', 'camera'], blob: false, date: 'Tue, Mar 4' });
+  function swH(si) { return SETS[si].map(function (c, i) { return '<span class="sw" style="left:' + (25 + i * 52) + 'px"><i></i><b></b></span>'; }).join(''); }
+  sc.innerHTML =
+    '<span class="xb">' + G('close') + '</span><span class="ttl">Colors</span><span class="myp-ap">Apply</span>' +
+    '<div class="pv"><div class="pvi">' + WP + home + SBX + '</div></div>' +
+    '<div class="pn"><div class="cap">Icons, text, and more match colors in your wallpaper</div>' +
+    '<div class="row"><div class="rin"><div class="rset s0">' + swH(0) + '</div><div class="rset s1">' + swH(1) + '</div></div></div>' +
+    '<span class="myp-dk">Dark theme</span><span class="swc"><i>' + CHECK + '</i></span></div>' +
+    '<span class="myp-ch c1">' + WPI + 'Wallpaper colors</span><span class="myp-ch c2">Other colors</span>' +
+    '<i class="rp"></i>' +
+    PK.statusBar({ time: '8:45', icons: ['signal', 'wifi'], battery: 81 }) + PK.hole() + PK.handle();
+  function $(s) { return sc.querySelector(s); }
+  var eSets = [$('.s0'), $('.s1')], eCap = $('.cap'), eThm = $('.swc i'), eIc = $('.swc i svg'), eC1 = $('.c1'), eC2 = $('.c2'), eRp = $('.rp'), eRow = $('.row');
+  var eSw = [eSets[0].querySelectorAll('.sw'), eSets[1].querySelectorAll('.sw')];
+  eCap.textContent = 'Icons, text, and more match colors in your wallpaper';
+
+  // ================= state =================
+  var dark = true, cur = { s: 0, i: 2 }, tab = 0;            // start: dark, the quiet taupe palette selected [measured f001]
+  var from = null, to = R(0, 2, true), kc = C(1);            // colour crossfade channel
+  var thumb = C(1), sizeC = C(1);                            // switch thumb position and size, 1 = on
+  var morph = [[], []], ring = [[], []];
+  for (var si = 0; si < 2; si++) for (var i = 0; i < SETS[si].length; i++) { morph[si].push(C(0)); ring[si].push(C(0)); }
+  set(morph[0][2], 1); set(ring[0][2], 1);
+  var tabC = C(0), scr = [C(0), C(0)], rpC = C(0), rpX = 0, rpY = 0, rpR = 20;
+  function maxScroll(si) { return Math.max(0, 25 + SETS[si].length * 52 - 10 + 25 - 372); }
+  function snapshot() {   // the colours on screen now, so a change mid-fade starts from what is visible
+    var k = kc.x, o = { r: {}, pie: [] };
+    ROLE_KEYS.forEach(function (key) { o.r[key] = from ? mix(from.r[key], to.r[key], k) : to.r[key]; });
+    o.pie = to.pie.map(function (s, a) { return s.map(function (p, b) { return p.map(function (col, c2) { return from ? mix(from.pie[a][b][c2], col, k) : col; }); }); });
+    return o;
+  }
+  function recolor(dur, ease, dl) { from = snapshot(); to = R(cur.s, cur.i, dark); set(kc, 0); tw(kc, 1, dur, ease, dl); }
+  function pick(si, i) {
+    if (si === cur.s && i === cur.i) return;
+    var o = cur; cur = { s: si, i: i };
+    spK(morph[o.s][o.i], 0, 1400, .9); tw(ring[o.s][o.i], 0, 150, LIN);
+    spK(morph[si][i], 1, 1400, .9);                             // circle to rounded square, M3 fast spatial spring [doc tokens; shape measured f190]
+    tw(ring[si][i], 1, 250, STD, 60);                           // ring inside the same fade [measured on a footage frame, about 300 ms]
+    recolor(380, STD, 80);                                      // starts about 170 ms after contact, about 400 ms long [measured on a footage frame and panel means]
+  }
+  function flip() {
+    dark = !dark;
+    spK(thumb, dark ? 1 : 0, 1400, .9);                         // thumb slide, M3 fast spatial spring [doc]
+    tw(sizeC, dark ? 1 : 0, 150, STD);
+    recolor(450, DEC, 0);                                       // whole screen crossfade, about 450 ms decelerating [measured]
+  }
+  function setTab(t) { if (t === tab) return; tab = t; tw(tabC, t, 300, DEC); }
+
+  // ================= draw =================
+  function css(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+  function pieCss(p) { return 'conic-gradient(from 270deg,' + css(p[0]) + ' 0 180deg,' + css(p[2]) + ' 180deg 270deg,' + css(p[1]) + ' 270deg 360deg)'; }
+  var lastKey = '';
+  function draw() {
+    var S = snapshot(), s = sc.style;
+    var key = kc.x.toFixed(4) + (from ? 1 : 0) + cur.s + cur.i + dark;
+    if (key !== lastKey) {
+      lastKey = key;
+      ROLE_KEYS.forEach(function (k) { s.setProperty('--' + k, css(S.r[k])); });
+      for (var a = 0; a < 2; a++) for (var b = 0; b < eSw[a].length; b++) eSw[a][b].firstChild.style.background = pieCss(S.pie[a][b]);
+    }
+    for (var a2 = 0; a2 < 2; a2++) for (var b2 = 0; b2 < eSw[a2].length; b2++) {
+      var m = morph[a2][b2].x, r = 21 - 9 * clamp(m, -.2, 1.2), sw = eSw[a2][b2];
+      sw.firstChild.style.borderRadius = r.toFixed(2) + 'px';
+      sw.lastChild.style.borderRadius = (r + 5.5).toFixed(2) + 'px'; sw.lastChild.style.opacity = ring[a2][b2].x.toFixed(3);
+    }
+    eC1.style.background = 'rgba(' + S.r['sec-c'].map(Math.round).join(',') + ',' + (1 - tabC.x).toFixed(3) + ')';
+    eC2.style.background = 'rgba(' + S.r['sec-c'].map(Math.round).join(',') + ',' + tabC.x.toFixed(3) + ')';
+    eC1.style.color = css(mix(S.r['on-surface-v'], S.r['on-sec-c'], 1 - tabC.x)); eC2.style.color = css(mix(S.r['on-surface-v'], S.r['on-sec-c'], tabC.x));
+    // swatch sets: the active set slides in, the other fades [not measured, estimated]
+    eSets[0].style.opacity = (1 - tabC.x).toFixed(3); eSets[1].style.opacity = tabC.x.toFixed(3);
+    eSets[0].style.transform = 'translateX(' + (-scr[0].x - tabC.x * 40).toFixed(2) + 'px)';
+    eSets[1].style.transform = 'translateX(' + (-scr[1].x + (1 - tabC.x) * 40).toFixed(2) + 'px)';
+    eSets[0].style.visibility = tabC.x > .999 ? 'hidden' : ''; eSets[1].style.visibility = tabC.x < .001 ? 'hidden' : '';
+    eCap.style.opacity = '1';
+    // switch: thumb 28 (on, with check) or 16 (off) [doc M3 switch]
+    var th = thumb.x, sz = 16 + 12 * sizeC.x;
+    eThm.style.width = eThm.style.height = sz.toFixed(2) + 'px';
+    eThm.style.transform = 'translate(' + (th * 20 + (28 - sz) / 2).toFixed(2) + 'px,' + ((28 - sz) / 2).toFixed(2) + 'px)';
+    eIc.style.opacity = sizeC.x.toFixed(3);
+    // touch ripple [estimated: Material ripple, about 300 ms]
+    eRp.style.opacity = (rpC.x > 0 && rpC.x < 1 ? .16 * (1 - rpC.x) : 0).toFixed(3);
+    var rr = rpR * (.3 + .7 * rpC.x);
+    eRp.style.width = eRp.style.height = (2 * rr).toFixed(1) + 'px'; eRp.style.left = (rpX - rr).toFixed(1) + 'px'; eRp.style.top = (rpY - rr).toFixed(1) + 'px';
+  }
+
+  // ================= loop: one requestAnimationFrame, fixed step =================
+  var frozen = false, raf = 0, lastT = 0, acc = 0, vis = true, g = null, gm = null, inF = false, wakeT = 0, sleepAt = 0;
+  function moving() { return !!g || !!gm || chans.some(function (c) { return c.m; }); }
+  function busy() { return moving() || jobs.length > 0; }
+  function kick() {
+    if (raf || !vis || inF) return;
+    clearTimeout(wakeT); wakeT = 0;
+    wake();
+    lastT = 0; raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (sleepAt) { if (!frozen) NOW += performance.now() - sleepAt; sleepAt = 0; } }   // the virtual clock catches up with the time slept
+  function sleep() {   // nothing animates: no frames until the next scheduled job (or input) wakes the loop
+    var nx = Infinity; for (var i = 0; i < jobs.length; i++) nx = Math.min(nx, jobs[i].at);
+    sleepAt = performance.now(); clearTimeout(wakeT);
+    wakeT = setTimeout(function () { wakeT = 0; kick(); }, Math.max(0, nx - NOW - DT));
+  }
+  function frame(now) {
+    raf = 0; if (!vis) return; inF = true;
+    var d = lastT ? Math.min(100, now - lastT) : DT; lastT = now; acc += frozen ? 0 : d;
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); runJobs(); ghostStep(); }
+    draw(); inF = false;
+    if (!vis || raf) return;
+    if (moving()) raf = requestAnimationFrame(frame);
+    else if (jobs.length) sleep();
+  }
+
+  // ================= hit testing and gestures (real pointer and ghost finger share these) =================
+  var PN = { x: 20, y: 624 }, ROW = { y0: 671, y1: 727 };
+  function hit(x, y) {
+    if (y >= ROW.y0 && y <= ROW.y1 && x >= PN.x && x <= PN.x + 372) {
+      var rx = x - PN.x + scr[tab].x - 25, i = Math.floor((rx + 5) / 52);
+      if (i >= 0 && i < SETS[tab].length && Math.abs(rx - i * 52 - 21) < 26) return { k: 'sw', i: i, cx: PN.x + 25 + i * 52 + 21 - scr[tab].x, cy: 698 };
+      return { k: 'row' };
+    }
+    if (y >= 740 && y <= 795 && x >= PN.x && x <= PN.x + 372) return { k: 'myp-dk', cx: 343, cy: 766 };
+    if (y >= 822 && y <= 872) { if (x >= 50 && x < 236) return { k: 't0', cx: 141, cy: 847 }; if (x >= 236 && x <= 370) return { k: 't1', cx: 298, cy: 847 }; }
+    if (Math.hypot(x - 352, y - 85) < 40) return { k: 'myp-ap', cx: 352, cy: 85 };
+    if (Math.hypot(x - 44, y - 85) < 26) return { k: 'x', cx: 44, cy: 85 };
+    return { k: 'none' };
+  }
+  function ripple(h, r) { rpX = h.cx; rpY = h.cy; rpR = r; set(rpC, 0); tw(rpC, 1, 320, DEC); }
+  function down(x, y, real) { wake();
+    var h = hit(x, y);
+    g = { x0: x, y0: y, x: x, y: y, h: h, real: real, moved: false, s: [[NOW, x]], sx0: scr[tab].x, drag: false };
+    if (h.k === 'sw' || h.k === 'row') { scr[tab].m = 0; scr[tab].v = 0; }
+    kick();
+  }
+  function move(x, y) { wake();
+    if (!g) return; g.x = x; g.y = y;
+    if (Math.hypot(x - g.x0, y - g.y0) > 8) g.moved = true;
+    g.s.push([NOW, x]); while (g.s.length > 2 && NOW - g.s[0][0] > 100) g.s.shift();
+    if ((g.h.k === 'sw' || g.h.k === 'row') && g.moved && Math.abs(x - g.x0) > Math.abs(y - g.y0)) g.drag = true;
+    if (g.drag) {   // finger-drag scroll with a rubber band past the ends [measured: row scrolls; band estimated]
+      var c = scr[tab], m = maxScroll(tab), v = g.sx0 - (x - g.x0);
+      c.x = v < 0 ? v * .35 : v > m ? m + (v - m) * .35 : v; c.t = c.x;
+    }
+    kick();
+  }
+  function up(cancel) { wake();
+    var k = g; g = null; if (!k) return;
+    if (k.drag) {
+      var a = k.s[0], b = k.s[k.s.length - 1], v = b[0] - a[0] > 8 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0, c = scr[tab], m = maxScroll(tab);
+      var target = clamp(c.x + v * .25, 0, m);                  // fling: projected stop, then a spring that keeps the release velocity [estimated]
+      spK(c, target, 300, 1, v);
+    } else if (!cancel && !k.moved) {
+      var h = k.h;
+      if (h.k === 'sw') { ripple(h, 30); pick(tab, h.i); }
+      else if (h.k === 'myp-dk') { ripple(h, 34); flip(); }
+      else if (h.k === 't0') { ripple(h, 40); setTab(0); }
+      else if (h.k === 't1') { ripple(h, 40); setTab(1); }
+      else if (h.k === 'myp-ap' || h.k === 'x') ripple(h, 30);
+    }
+    kick();
+  }
+  function ghostStep() {
+    if (!gm) return;
+    var k = clamp((NOW - gm.t0) / gm.d, 0, 1), p = gm.f(k); fpos(p[0], p[1]); move(p[0], p[1]);
+    if (k >= 1) { var e = gm.end; gm = null; if (e) e(); }
+  }
+
+  // ---------- pointer input. The tile never blocks vertical page scrolling or page pinch zoom (touch-action: pan-y pinch-zoom), so it needs no arming. ----------
+  var touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { touched = true; stopAuto(); clearTimeout(idleT); }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || pid !== null) return;
+    userIn(); pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1], true);
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1]); });
+  function end(e) { if (e.pointerId !== pid) return; pid = null; up(e.type === 'pointercancel'); idle(6000); }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  sc.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) end({ pointerId: pid, type: 'pointercancel' }); });
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') {
+      e.preventDefault(); userIn();
+      var n = SETS[tab].length, i = cur.s === tab ? cur.i : 0; i = clamp(i + (k === 'ArrowRight' ? 1 : -1), 0, n - 1); pick(tab, i);
+      var x = 25 + i * 52, c = scr[tab]; if (x - c.x > 372 - 67) spK(c, clamp(x - 305, 0, maxScroll(tab)), 700, .9); else if (x - c.x < 25) spK(c, clamp(x - 25, 0, maxScroll(tab)), 700, .9);
+      idle(6000);
+    } else if (k === 'Enter' || k === ' ') { e.preventDefault(); userIn(); flip(); idle(6000); }
+  });
+
+  // ================= idle demo: a ghost finger runs the same gesture code =================
+  var autoOn = false, idleT = 0;
+  function fpos(x, y) { fg.style.left = (SCX + x).toFixed(1) + 'px'; fg.style.top = (SCY + y).toFixed(1) + 'px'; }
+  function gTap(x, y, at) {
+    job(at, function () { fpos(x, y); fg.classList.add('on'); down(x, y, false); }, 'auto');
+    job(at + 110, function () { fg.classList.remove('on'); up(false); }, 'auto');
+  }
+  function swX(i) { return PN.x + 25 + i * 52 + 21; }
+  function cycle() {
+    if (!autoOn) return;
+    // demo plan [spec]: tap swatch 4, hold, Dark theme off, hold, tap swatch 6, hold, Dark theme on, back to the start palette
+    var o = 0;
+    if (tab !== 0) { gTap(141, 847, 200); o += 700; }           // back to the wallpaper set after a user visit to Other colors
+    if (!dark) { gTap(343, 766, 200 + o); o += 1300; }          // and back to dark first, so the loop always reads the same way
+    gTap(swX(3), 698, 300 + o);
+    gTap(343, 766, 2100 + o);
+    gTap(swX(5), 698, 3700 + o);
+    gTap(343, 766, 5300 + o);
+    gTap(swX(2), 698, 6900 + o);
+    job(8300 + o, cycle, 'auto');
+  }
+  function startAuto() { if (autoOn || touched || !vis) return; if (RM) { showStatic(); return; } autoOn = true; cycle(); }
+  function stopAuto() { if (!autoOn) return; autoOn = false; dropJobs('auto'); fg.classList.remove('on'); if (g && !g.real) g = null; }
+  function idle(ms) { clearTimeout(idleT); idleT = setTimeout(function () { if (pid === null) { touched = false; startAuto(); } }, ms); }
+  function finishAll() { chans.forEach(function (c) { if (c.m) set(c, c.t); }); }
+  function showStatic() { if (cur.i !== 3 || cur.s !== 0) pick(0, 3); finishAll(); draw(); }   // Reduce Motion: the picked state, still usable
+  function fit() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 8) / STW, (h - 8) / STH);
+    st.style.transform = 'translate(' + ((w - STW * k) / 2).toFixed(2) + 'px,' + ((h - STH * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); idle(300); }
+      else { clearTimeout(idleT); stopAuto(); clearTimeout(wakeT); wakeT = 0; sleepAt = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else idle(300);
+};
+CODE['android-material-you-palette'] = [
+  '// a seed becomes five tonal palettes; each role takes one tone of one palette [doc material-color-utilities]',
+  'const tonalSpot = h => ({ p: [h, 36], s: [h, 16], t: [h + 60, 24], n: [h, 6], nv: [h, 8] });   // [hue, chroma]',
+  'const DARK = { bg: [\'n\', 6], panel: [\'n\', 17], primary: [\'p\', 80], onPrimary: [\'p\', 20] };',
+  'const LIGHT = { bg: [\'n\', 94], panel: [\'n\', 98], primary: [\'p\', 40], onPrimary: [\'p\', 100] };',
+  'function scheme(pal, dark) {',
+  '  const out = {};',
+  '  for (const [role, [k, tone]] of Object.entries(dark ? DARK : LIGHT))',
+  '    out[role] = hct(pal[k][0], pal[k][1], tone);   // CAM16 hue and chroma at an L* tone, to sRGB',
+  '  return out;',
+  '}',
+  '// a swatch tap: every surface crossfades together, 80 ms after release, 380 ms [measured]',
+  'function pick(seed) { from = onScreen(); to = scheme(tonalSpot(seed), dark); tween(k, 0, 1, 380, bezier(.4, 0, .2, 1), 80); }',
+  '// Dark theme: the same crossfade over the whole screen, 450 ms, decelerating [measured]',
+  'function flip() { dark = !dark; from = onScreen(); to = scheme(current, dark); tween(k, 0, 1, 450, bezier(.2, 0, 0, 1)); }'
+].join('\n');
+
+/* ---------- Android Circle to Search (native round 3) ---------- */
+demos['android-circle-to-search'] = function (st0, ctx) {
+  st0.innerHTML = '<div class="fx-demo" data-pk data-slug="android-circle-to-search" tabindex="0" role="group" aria-label="Pixel phone home screen with Circle to Search. Press and hold the bar at the bottom of the screen to start it, then circle, scribble or tap anything on the screen to search it. Drag the results sheet up to expand it or down to close it, or tap the close button. Keyboard: Enter starts it and then selects the bell tower, Arrow Up expands the results, Escape closes."><div class="st"><div class="pk" style="--dp:1px"><div class="pk-phone"><div class="pk-scr cts-sc"></div></div></div><div class="fg" aria-hidden="true"></div></div></div>';
+  var root = st0.firstChild;
+  var G_ = fxGuard(ctx), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed
+  var PK = PIXEL_KIT;   // the one shared Pixel kit (see the Android native header above)
+  ctx.dragArea(root.querySelector('.cts-sc'));   // a finger swipe scrolls the page until the tile is tapped (the demo's own tap-to-arm agrees)
+  // ===== Circle to Search on a Pixel, gesture navigation. Units: dp on a 412 x 915 dp screen (Pixel kit). Times in ms. =====
+  // Tags: [measured] Pixel footage xjPYFDjYVGQ, [doc] 9to5Google articles / android.com, [estimated] judgement.
+  var W = 412, H = 915, STW = 440, STH = 943, SCX = 14, SCY = 14;
+  var HOLD = 450;                 // hold before activation [estimated 0.4-0.5 s from footage; system long press 400 ms]
+  var PEEK = 466, EXP = 96;       // sheet top at peek, 0.51 H [measured 0.50-0.52]; expanded top [estimated]
+  var TAPBOX = 78;                // tap selection square, 19 % of the width [measured footage frame 5]
+  var PAD = 10;                   // bracket padding around a circled area [estimated 8-12 dp]
+  var ZONE = 64;                  // press zone at the bottom edge [estimated, generous for a mouse]
+  var X_BTN = [34, 66], TARGET = { x: 232, y: 330, rx: 92, ry: 122 };   // close button centre; demo target: the bell tower and dome
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var st = root.querySelector('.st'), sc = root.querySelector('.cts-sc'), fg = root.querySelector('.fg');
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  // cubic-bezier easing (bisection, robust for steep curves)
+  function bez(x1, y1, x2, y2) {
+    function cx(u) { var v = 1 - u; return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u; }
+    function cy(u) { var v = 1 - u; return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u; }
+    return function (t) { if (t <= 0) return 0; if (t >= 1) return 1; var a = 0, b = 1, m = t; for (var i = 0; i < 24; i++) { m = (a + b) / 2; if (cx(m) < t) a = m; else b = m; } return cy((a + b) / 2); };
+  }
+  var LIN = function (k) { return k; };
+  var EMPD = bez(.05, .7, .1, 1), EMPA = bez(.3, 0, .8, .15), STD = bez(.2, 0, 0, 1);   // M3 emphasized decelerate / accelerate, standard [doc]
+
+  // ---- channels: springs (mass 1) and tweens on a fixed 1/240 s step ----
+  var NOW = 0, DT = 1000 / 240, chans = [], jobs = [];
+  function C(x) { var c = { x: x, v: 0, t: x, m: 0, k: 0, c: 0, f: x, d: 1, e: LIN, at: 0 }; chans.push(c); return c; }
+  function set(c, x) { c.x = c.t = c.f = x; c.v = 0; c.m = 0; }
+  function spK(c, t, k, z, v) { wake(); c.t = t; if (v !== undefined) c.v = v; c.k = k; c.c = 2 * z * Math.sqrt(k); c.m = 1; if (RM) set(c, t); kick(); }   // Material: stiffness, damping ratio [doc]
+  function tw(c, t, dur, ease, dl, spatial) {
+    wake();
+    if (RM && spatial) dur = 0; else if (RM) dur = Math.min(dur, 150);
+    c.f = c.x; c.t = t; c.d = Math.max(1, dur); c.e = ease || LIN; c.at = NOW + (dl || 0); c.m = 2; c.v = 0; if (!dur && !dl) set(c, t); kick();
+  }
+  function stepC(c) {
+    if (c.m === 1) {
+      var dt = DT / 1000; c.v += (-c.k * (c.x - c.t) - c.c * c.v) * dt; c.x += c.v * dt;
+      if (Math.abs(c.x - c.t) < .05 && Math.abs(c.v) < 2) set(c, c.t);
+    } else if (c.m === 2 && NOW >= c.at) {
+      var k = clamp((NOW - c.at) / c.d, 0, 1); c.x = c.f + (c.t - c.f) * c.e(k); if (k >= 1) set(c, c.t);
+    }
+  }
+  function job(ms, fn, tag) { wake(); jobs.push({ at: NOW + ms, fn: fn, tag: tag || '' }); kick(); }   // catch the clock up first if the loop slept
+  function dropJobs(tag) { jobs = jobs.filter(function (j) { return j.tag !== tag; }); }
+  function runJobs() { var due = jobs.filter(function (j) { return j.at <= NOW; }); if (!due.length) return; jobs = jobs.filter(function (j) { return j.at > NOW; }); due.forEach(function (j) { j.fn(); }); }
+
+  var hs = C(0), bar = C(0), barOut = C(0), top = C(0), glow = C(0), sel = C(0), bk = C(0), loc = C(0), sk = C(0),
+    sy = C(H + 45), sa = C(0), prog = C(0), res = C(0), bxX = C(0), bxY = C(0), bxW = C(TAPBOX), bxH = C(TAPBOX);
+  var phase = 'idle';   // idle | press | active | result | closing
+
+  // ---------- build ----------
+  var G2 = PK.glyph;
+  var P_MIC = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.5 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.4 2.7 6.2 6 6.7V21h2v-3.3c3.3-.5 6-3.3 6-6.7z"/></svg>';
+  var P_NOTE = '<svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg>';
+  var P_TR = '<svg viewBox="0 0 24 24"><path d="m12.9 15.1-2.5-2.5c1.7-1.9 3-4.2 3.7-6.6H17V4h-7V2H8v2H1v2h11.2c-.7 1.9-1.7 3.8-3.2 5.4-.9-1-1.7-2.2-2.3-3.4h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5L4 19l5-5 3.1 3.1zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2zm-2.6 7 1.6-4.3 1.6 4.3z"/></svg>';
+  function capHTML() { return PK.wallpaper() + PK.home(); }   // the frozen screen: home screen as in the footage [measured]
+  // glow blobs: [x, y, w, h, colour] in dp; half outside the screen so only the soft edge shows [measured hues, footage]
+  var BLOBS = [[-46, 140, 110, 330, '#4285F4'], [-30, -40, 220, 120, '#5B8DEF'], [-50, 470, 110, 300, '#3D7BF2'], [-40, 740, 170, 220, '#1FC3D6'],
+    [110, 860, 240, 120, '#8AB4F8'], [300, 820, 170, 170, '#34A853'], [350, 560, 100, 260, '#34A853'], [360, 380, 90, 90, '#FBBC04'],
+    [362, 450, 86, 70, '#EA4335'], [360, 505, 90, 70, '#A142F4'], [330, -40, 140, 110, '#4285F4']];
+  // each blob is an ellipse softened by a 26 px blur; drawn as a radial gradient over a box 52 px larger on each side
+  var glH = '<i class="wash"></i>' + BLOBS.map(function (b) {
+    var m = 52, k = Math.round(100 * Math.min(b[2], b[3]) / 2 / (Math.min(b[2], b[3]) / 2 + m));
+    var bg = 'radial-gradient(closest-side,' + b[4] + ' 0%,' + b[4] + ' ' + Math.max(0, k - 30) + '%,' + b[4] + '80 ' + k + '%,' + b[4] + '00 100%)';
+    return '<b style="left:' + (b[0] - m) + 'px;top:' + (b[1] - m) + 'px;width:' + (b[2] + 2 * m) + 'px;height:' + (b[3] + 2 * m) + 'px;background:' + bg + '"></b>';
+  }).join('');
+  // results: neutral visual matches, each its own drawn scene [content invented]
+  var RES = [
+    { r: [150, 200, 170, 250], t: 'Whitewashed chapel with a blue dome', s: 'Travel blog', c: '#1a73e8', f: '' },
+    { r: [180, 250, 120, 140], t: 'Bell tower in the old town', s: 'City guide', c: '#e37400', f: 'scaleX(-1)', fl: 1 },
+    { r: [60, 300, 330, 380], t: 'Hilltop church at noon', s: 'Photo library', c: '#188038', f: '' },
+    { r: [200, 210, 110, 180], t: 'Dome and lantern, close up', s: 'Architecture notes', c: '#a142f4', f: '' },
+    { r: [0, 380, 412, 420], t: 'Quiet square by the church', s: 'Walking routes', c: '#d93025', f: 'scaleX(-1)', fl: 1 },
+    { r: [150, 330, 200, 260], t: 'Clock tower, morning light', s: 'Print shop', c: '#00796b', f: '' }];
+  // result images: six distinct invented scenes, drawn as vectors at the tile size (188 x 210 dp), so they stay sharp
+  var RIMG = (function () {
+    function sv(id, body, defs) { return '<svg class="ri" viewBox="0 0 188 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + defs + '</defs>' + body + '</svg>'; }
+    function lg(id, x2, y2, st) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '">' + st.map(function (s) { return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"/>'; }).join('') + '</linearGradient>'; }
+    var out = [];
+    // 0 whitewashed chapel with a blue dome, sea behind
+    out.push(sv('r0',
+      '<rect width="188" height="210" fill="url(#ctr0s)"/><rect y="118" width="188" height="26" fill="url(#ctr0w)"/><path d="M0 118h188" stroke="#d8ecfb" stroke-width="1"/>' +
+      '<path d="M0 144h188v66H0z" fill="#ece6dc"/><path d="M0 150h188" stroke="#d9d0c2" stroke-width="2"/>' +
+      '<rect x="44" y="96" width="92" height="74" fill="#fbfaf7"/><rect x="118" y="96" width="18" height="74" fill="#e4e0d8"/>' +
+      '<path d="M58 96a32 32 0 0 1 64 0z" fill="url(#ctr0d)"/><rect x="54" y="92" width="72" height="6" rx="1" fill="#fbfaf7"/>' +
+      '<path d="M90 58v-14M85 49h10" stroke="#fbfaf7" stroke-width="2.6" stroke-linecap="round"/><path d="M88 64h4v-6h-4z" fill="#fbfaf7"/>' +
+      '<path d="M80 170v-26a10 10 0 0 1 20 0v26z" fill="#1d5fa8"/><path d="M58 128v-12a5 5 0 0 1 10 0v12zM112 128v-12a5 5 0 0 1 10 0v12z" fill="#1d5fa8"/>' +
+      '<rect x="136" y="132" width="40" height="38" fill="#f6f3ee"/><rect x="146" y="142" width="9" height="12" fill="#2b6cb8"/><path d="M136 132h40" stroke="#ddd6ca" stroke-width="2"/>' +
+      '<path d="M8 170c6-14 14-18 22-12 4-8 12-8 14 2" fill="#5c8a3a"/><circle cx="18" cy="158" r="3" fill="#d9478a"/><circle cx="27" cy="155" r="2.5" fill="#e45c9b"/>',
+      lg('ctr0s', 0, 1, [[0, '#2f86e0'], [1, '#a9d4f7']]) + lg('ctr0w', 0, 1, [[0, '#1767b8'], [1, '#3a8fd6']]) + lg('ctr0d', 1, 1, [[0, '#3f8ef0'], [.6, '#1557b8'], [1, '#0d3f8a']])));
+    // 1 bell tower in the old town, warm afternoon
+    out.push(sv('r1',
+      '<rect width="188" height="210" fill="url(#ctr1s)"/><circle cx="150" cy="40" r="18" fill="#fff3d6" opacity=".8"/>' +
+      '<rect x="76" y="44" width="38" height="150" fill="url(#ctr1t)"/><path d="M72 44h46l-23-30z" fill="#a8452e"/><path d="M95 14v-8" stroke="#5a3a2a" stroke-width="1.6"/>' +
+      '<rect x="72" y="44" width="46" height="5" fill="#d9c3a0"/><rect x="72" y="92" width="46" height="4" fill="#d9c3a0"/>' +
+      '<path d="M82 86V64a6 6 0 0 1 12 0v22zM98 86V64a6 6 0 0 1 12 0v22z" fill="#2c1e18"/><path d="M85 74q3-6 6 0v4h-6z" fill="#c9962e"/>' +
+      '<rect x="87" y="112" width="6" height="12" rx="3" fill="#3a2a22"/><rect x="97" y="112" width="6" height="12" rx="3" fill="#3a2a22"/>' +
+      '<path d="M0 150l20-14 22 14v60H0z" fill="#e2b48a"/><path d="M-2 152l22-16 24 16" fill="none" stroke="#b5532f" stroke-width="7"/>' +
+      '<path d="M118 160l26-18 26 18v50h-52z" fill="#ecc79c"/><path d="M114 162l30-21 30 21" fill="none" stroke="#c0603a" stroke-width="7"/><path d="M168 166l20-12v56h-20z" fill="#d9a77a"/>' +
+      '<rect x="10" y="166" width="8" height="12" fill="#5a3f2e"/><rect x="28" y="166" width="8" height="12" fill="#5a3f2e"/><rect x="132" y="172" width="8" height="12" fill="#5a3f2e"/><rect x="152" y="172" width="8" height="12" fill="#5a3f2e"/>' +
+      '<path d="M0 196h188v14H0z" fill="#b99a7a"/>',
+      lg('ctr1s', 0, 1, [[0, '#6aa8e8'], [.6, '#bcd6ef'], [1, '#f6d9b6']]) + lg('ctr1t', 1, 0, [[0, '#e9cfa6'], [.7, '#d4b184'], [1, '#b48d62']])));
+    // 2 hilltop church at noon
+    out.push(sv('r2',
+      '<rect width="188" height="210" fill="url(#ctr2s)"/><path d="M0 130q40-22 92-26t96 22v84H0z" fill="#79b553"/><path d="M0 160q60-26 188-6v56H0z" fill="#5c9a3e"/>' +
+      '<path d="M86 210q8-40 10-82" stroke="#e8dcc0" stroke-width="5" fill="none"/>' +
+      '<rect x="72" y="88" width="44" height="28" fill="#fbfaf6"/><path d="M68 90l26-14 26 14z" fill="#c4553a"/><rect x="102" y="62" width="12" height="54" fill="#f3f0ea"/><path d="M100 64l8-18 8 18z" fill="#c4553a"/>' +
+      '<path d="M108 46v-8M105 41h6" stroke="#6a5a4a" stroke-width="1.4"/><path d="M90 116v-12a4 4 0 0 1 8 0v12z" fill="#5b4636"/><rect x="106" y="74" width="4" height="7" rx="2" fill="#5b4636"/>' +
+      '<path d="M30 140c-4-24 2-40 6-40s10 16 6 40z" fill="#2f5e2a"/><path d="M150 132c-4-26 2-44 6-44s10 18 6 44z" fill="#2f5e2a"/><path d="M164 136c-3-18 1-30 4-30s7 12 4 30z" fill="#386b30"/>' +
+      '<path d="M20 30q10-8 22-2 10-6 18 2-14 6-40 0z" fill="#fff" opacity=".9"/><path d="M124 22q8-6 18-1 8-5 15 1-12 5-33 0z" fill="#fff" opacity=".8"/>',
+      lg('ctr2s', 0, 1, [[0, '#1f78e0'], [1, '#9fd0ff']])));
+    // 3 dome and lantern, close up from below
+    out.push(sv('r3',
+      '<rect width="188" height="210" fill="url(#ctr3s)"/>' +
+      '<path d="M10 210c0-70 36-118 84-118s84 48 84 118z" fill="url(#ctr3d)"/><path d="M94 92c-18 24-26 70-26 118M94 92c18 24 26 70 26 118M94 92c-40 22-60 70-64 118M94 92c40 22 60 70 64 118" stroke="#c9ccd4" stroke-width="2" fill="none"/>' +
+      '<rect x="76" y="54" width="36" height="42" fill="#f7f8fa"/><rect x="104" y="54" width="8" height="42" fill="#d7dae0"/><rect x="72" y="50" width="44" height="6" fill="#ffffff"/><rect x="72" y="92" width="44" height="6" fill="#e7e9ee"/>' +
+      '<path d="M82 88V66a5 5 0 0 1 10 0v22zM96 88V66a5 5 0 0 1 10 0v22z" fill="#23324a"/>' +
+      '<path d="M78 50q16-26 32 0z" fill="#f3f4f7"/><path d="M94 26v-12M89 19h10" stroke="#8d939e" stroke-width="2.4" stroke-linecap="round"/><circle cx="94" cy="28" r="3" fill="#c7a24a"/>',
+      lg('ctr3s', 0, 1, [[0, '#0f4fae'], [.6, '#3d8be6'], [1, '#8ec2f5']]) + lg('ctr3d', 1, 0, [[0, '#ffffff'], [.55, '#eef0f4'], [1, '#c3c8d2']])));
+    // 4 quiet square by the church
+    out.push(sv('r4',
+      '<rect width="188" height="210" fill="url(#ctr4s)"/>' +
+      '<rect x="40" y="64" width="108" height="96" fill="#eadfca"/><path d="M36 66l58-32 58 32z" fill="#e3d4b8"/><path d="M36 66l58-32 58 32" fill="none" stroke="#cdbb98" stroke-width="2"/>' +
+      '<circle cx="94" cy="88" r="13" fill="#c9b28c"/><circle cx="94" cy="88" r="9" fill="#5a6f8f"/><path d="M94 79v18M85 88h18M88 82l12 12M100 82l-12 12" stroke="#c9b28c" stroke-width="1.2"/>' +
+      '<path d="M82 160v-30a12 12 0 0 1 24 0v30z" fill="#5a3d2b"/><path d="M52 130v-16a6 6 0 0 1 12 0v16zM124 130v-16a6 6 0 0 1 12 0v16z" fill="#6c7f99"/>' +
+      '<path d="M0 160h188v50H0z" fill="url(#ctr4p)"/><path d="M0 172h188M0 186h188M0 200h188M30 160l-12 50M70 160l-6 50M118 160l6 50M158 160l12 50" stroke="#c7b597" stroke-width="1"/>' +
+      '<rect x="14" y="94" width="5" height="66" fill="#6b4a32"/><circle cx="16" cy="88" r="22" fill="#5f8f3e"/><circle cx="6" cy="98" r="14" fill="#4f7f33"/>' +
+      '<rect x="150" y="166" width="28" height="4" rx="2" fill="#6b4a32"/><rect x="152" y="170" width="3" height="8" fill="#4a3426"/><rect x="173" y="170" width="3" height="8" fill="#4a3426"/>',
+      lg('ctr4s', 0, 1, [[0, '#84b9ef'], [1, '#e6f0fa']]) + lg('ctr4p', 0, 1, [[0, '#e3d3b4'], [1, '#cdb894']])));
+    // 5 clock tower, morning light
+    out.push(sv('r5',
+      '<rect width="188" height="210" fill="url(#ctr5s)"/><circle cx="40" cy="150" r="46" fill="url(#ctr5g)"/>' +
+      '<rect x="80" y="58" width="30" height="152" fill="url(#ctr5t)"/><path d="M76 58h38l-19-34z" fill="#4a5a78"/><path d="M95 24v-10" stroke="#3a4560" stroke-width="1.6"/>' +
+      '<rect x="76" y="58" width="38" height="5" fill="#cfa98a"/><circle cx="95" cy="84" r="11" fill="#fbf7ee" stroke="#8a6a50" stroke-width="2"/><path d="M95 84v-7M95 84l5 3" stroke="#2c2c2c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M89 120v-10a6 6 0 0 1 12 0v10zM89 150v-10a6 6 0 0 1 12 0v10z" fill="#5a3f36"/>' +
+      '<path d="M0 182q40-12 80-4v32H0zM110 176q40-10 78 2v32h-78z" fill="#6a4f5a"/>' +
+      '<path d="M136 46q4-3 8 0 4-3 8 0M152 36q3-2 6 0 3-2 6 0M124 58q3-2 6 0 3-2 6 0" stroke="#4a3a4a" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+      lg('ctr5s', 0, 1, [[0, '#7fa3d9'], [.5, '#f2b9a6'], [1, '#ffd89a']]) + '<radialGradient id="ctr5g"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffc480" stop-opacity="0"/></radialGradient>' +
+      lg('ctr5t', 1, 0, [[0, '#f0c9a4'], [.6, '#dba987'], [1, '#b08068']])));
+    return out;
+  })();
+  var UIDS = '-u' + (fxUid.n = (fxUid.n || 0) + 1);   // per instance, so the tile and its open dialog never share an SVG id
+  RIMG = RIMG.map(function (s) { return s.replace(/(id=\x22|url\(#)(ctr\d[a-z])/g, '$1$2' + UIDS); });
+  var grid = RES.map(function (r, i) { return '<div class="cl"><div class="cts-tl"><div class="im">' + RIMG[i] + '</div></div><div class="cp"><b>' + r.t + '</b><span><i style="background:' + r.c + '"></i>' + r.s + '</span></div></div>'; }).join('');
+  sc.innerHTML =
+    '<div class="L cap">' + capHTML() + '</div>' +
+    '<div class="L cts-gl">' + glH + '</div>' +
+    '<div class="hole"></div><div class="lr"></div>' +
+    '<div class="bx"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>' +
+    '<svg class="L cts-stk" viewBox="0 0 412 915"><path class="p2" stroke="rgba(255,255,255,.35)" stroke-width="16"/><path class="p1" stroke="#fff" stroke-width="7"/></svg>' +
+    '<div class="L cts-tb"><span class="rb" style="left:14px">' + G2('close') + '</span><span class="wm">Google</span>' +
+    '<span class="rb" style="right:62px">' + G2('history') + '</span><span class="rb" style="right:14px">' + G2('more') + '</span></div>' +
+    '<div class="cts-bar">' + PK.icon('google-g', 58) + '<em>Ask about this screen</em><span class="mi">' + P_MIC + '</span><span class="cts-rd">' + P_NOTE + '</span><span class="cts-rd">' + P_TR + '</span></div>' +
+    '<div class="sh"><i class="hd"></i><div class="cts-fld">' + PK.icon('google-g', 54) + '<span class="th"><div>' + capHTML() + '</div></span><em>Ask about this image</em><span class="mi">' + P_MIC + '</span></div>' +
+    '<i class="ln"></i><i class="pl"></i><div class="gr">' + grid + '</div></div>' +
+    PK.statusBar({ time: '3:25' }) + PK.hole() + PK.handle();
+  function $(s) { return sc.querySelector(s); }
+  var eGl = $('.cts-gl'), eHole = $('.hole'), eLr = $('.lr'), eBx = $('.bx'), eStk = $('.cts-stk'), eP1 = $('.p1'), eP2 = $('.p2'), eTb = $('.cts-tb'), eBar = $('.cts-bar'),
+    eSh = $('.sh'), eTh = $('.th>div'), ePl = $('.pl'), eLs = $('.cap .pk-search'), eHd = sc.querySelector('.pk-handle');
+  var eIm = sc.querySelectorAll('.sh .cts-tl .im'), eCp = sc.querySelectorAll('.sh .cp');
+  function cropTo(el, r, w, h, flip) {   // show region r = [x, y, w, h] of the 412 x 915 screen in a w x h box
+    var s = Math.max(w / r[2], h / r[3]), x = -(r[0] + r[2] / 2) * s + w / 2, y = -(r[1] + r[3] / 2) * s + h / 2;
+    el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')' + (flip ? '' : '');
+  }
+
+  // ---------- state changes ----------
+  var pts = [];
+  function haptic(real, ms) { if (real && navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) { try { navigator.vibrate(ms); } catch (e) {} } }
+  function startPress(real) {
+    phase = 'press'; tw(hs, 1, 150, STD);                     // the handle shrinks while held [doc 9to5Google 2025-02-11]
+    job(HOLD, function () { activate(real); }, 'press');
+  }
+  function cancelPress() { dropJobs('press'); phase = 'idle'; tw(hs, 0, 150, STD); }
+  function activate(real) {
+    phase = 'active'; haptic(real, 30);                       // haptic at activation [doc]
+    if (real) root.classList.add('arm');
+    set(barOut, 0); set(sk, 0); pts = []; drawPath();
+    tw(bar, 1, 200, EMPD, 0, true);                           // pill grows to full width in about 200 ms [measured footage frames 7-10]
+    tw(top, 1, 250, STD, 150);                                // wordmark and buttons in by t0 + 0.4 s [measured footage row 2]
+    tw(glow, 1, 450, STD, 150);                               // edge glow ramps from t0 + 0.15 to t0 + 0.6 s [measured footage frames 10-18]
+  }
+  function select(b, real) {
+    var first = phase !== 'result';
+    phase = 'result'; if (real) root.classList.add('arm');
+    if (first || RM) { set(bxX, b[0]); set(bxY, b[1]); set(bxW, b[2]); set(bxH, b[3]); }
+    else { spK(bxX, b[0], 1400, .9); spK(bxY, b[1], 1400, .9); spK(bxW, b[2], 1400, .9); spK(bxH, b[3], 1400, .9); }   // M3 fast spatial spring [doc]
+    tw(bk, 1, 40);                                            // brackets show at the first frame after the selection [measured footage frame 5]
+    tw(sel, 1, 200, STD); tw(glow, 0, 180, STD);              // glow out, scrim in, about 0.2 s [measured footage frames 5-7]
+    tw(sk, 0, 200, STD, 60);
+    if (!RM) { tw(loc, 1, 90, STD); job(300, function () { tw(loc, 0, 500, STD); }, 'loc'); }   // small rainbow at the box for about 0.5 s [measured]
+    cropTo(eTh, b, 40, 40);
+    if (first) {                                              // the bar turns into the sheet: rises from 0.55 H, opaque, 250 ms decelerate [measured footage frames 6-10]
+      set(sy, H * .55); set(sa, 0); tw(sa, 1, 150, STD); tw(sy, PEEK, 250, EMPD, 0, true); tw(barOut, 1, 150, STD);
+    } else if (sy.x > PEEK + 2) spK(sy, PEEK, 700, .9);
+    set(prog, 0); set(res, 0); dropJobs('res');
+    tw(prog, 1, 500, LIN, first ? 250 : 0);                   // progress line runs about 0.5 s [measured]
+    job((first ? 250 : 0) + 520, function () { tw(res, 1, 260, STD); }, 'res');
+  }
+  function close(v) {
+    if (phase === 'idle' || phase === 'closing') return;
+    if (phase === 'press') { cancelPress(); return; }
+    phase = 'closing'; dropJobs('res'); dropJobs('loc');
+    if (v) spK(sy, H + 45, 700, .9, v); else tw(sy, H + 45, 200, EMPA, 0, true);   // reverse of opening, about 200 ms [estimated]
+    tw(sel, 0, 200, STD); tw(bk, 0, 150, STD); tw(glow, 0, 200, STD); tw(top, 0, 200, STD); tw(bar, 0, 160, STD); tw(sk, 0, 150); tw(loc, 0, 150); tw(hs, 0, 150);
+    job(RM ? 160 : 260, function () { phase = 'idle'; set(barOut, 0); set(prog, 0); set(res, 0); set(sa, 0); set(sy, H + 45); pts = []; drawPath(); }, 'close');
+  }
+  function tapSelect(x, y, real) { var s = TAPBOX; select([clamp(x - s / 2, 6, W - s - 6), clamp(y - s / 2, 96, H - s - 6), s, s], real); }
+  function strokeSelect(real) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    x0 = Math.max(6, x0 - PAD); y0 = Math.max(92, y0 - PAD); x1 = Math.min(W - 6, x1 + PAD); y1 = Math.min(H - 6, y1 + PAD);
+    var w = Math.max(48, x1 - x0), h = Math.max(48, y1 - y0);
+    select([x0, y0, w, h], real);
+  }
+  function drawPath() {
+    if (!pts.length) { eP1.setAttribute('d', ''); eP2.setAttribute('d', ''); return; }
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) d += 'L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+    if (pts.length === 1) d += 'l.1 0';
+    eP1.setAttribute('d', d); eP2.setAttribute('d', d);
+  }
+
+  // ---------- draw ----------
+  function draw() {
+    var t = NOW / 1000;
+    eHd.style.transform = 'scaleX(' + (1 - .3 * hs.x).toFixed(3) + ')';
+    var sheetOn = sy.x < H - 20;
+    eHd.classList.toggle('pk-ink', sheetOn && sy.x < H - 40);
+    // bar: grows from a small pill at its left end [measured footage], fades as the sheet takes its place
+    var b = bar.x, ri = (1 - b) * 262;
+    eBar.style.opacity = (clamp(b * 2.5, 0, 1) * (1 - barOut.x)).toFixed(3);
+    eBar.style.clipPath = eBar.style.webkitClipPath = 'inset(0 ' + ri.toFixed(1) + 'px 0 0 round 28px)';
+    eBar.style.transform = 'translateY(' + ((1 - b) * 10 - barOut.x * 18).toFixed(1) + 'px)';
+    if (eLs) eLs.style.opacity = (1 - clamp(b * 1.6, 0, 1)).toFixed(3);
+    eTb.style.opacity = top.x.toFixed(3);
+    var br = RM || phase !== 'active' ? 1 : 1 + .08 * Math.sin(t * 2 * Math.PI / 2.5);   // gentle breathing, +/- 8 %, 2.5 s [estimated]
+    eGl.style.opacity = clamp(glow.x * .9 * br, 0, 1).toFixed(3);
+    var x = bxX.x, y = bxY.x, w = bxW.x, h = bxH.x;
+    eHole.style.transform = eBx.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    eHole.style.width = eBx.style.width = w.toFixed(1) + 'px'; eHole.style.height = eBx.style.height = h.toFixed(1) + 'px';
+    eHole.style.boxShadow = '0 0 0 1600px rgba(0,0,0,' + (.4 * sel.x).toFixed(3) + ')';   // scrim about 40 % black [measured; estimated opacity]
+    eBx.style.opacity = bk.x.toFixed(3);
+    eLr.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y + h).toFixed(1) + 'px)'; eLr.style.opacity = (loc.x * .95).toFixed(3);
+    eStk.style.opacity = sk.x.toFixed(3);
+    eSh.style.transform = 'translateY(' + sy.x.toFixed(1) + 'px)'; eSh.style.opacity = sa.x.toFixed(3);
+    ePl.style.width = (prog.x * 376).toFixed(1) + 'px'; ePl.style.opacity = (prog.x > 0 && res.x < 1 ? 1 - res.x : 0).toFixed(3);
+    var r = res.x.toFixed(3); for (var i = 0; i < eIm.length; i++) { eIm[i].style.opacity = r; eCp[i].style.opacity = r; }
+  }
+
+  // ---------- loop: one requestAnimationFrame, fixed step ----------
+  var frozen = false, raf = 0, lastT = 0, acc = 0, vis = true, g = null, gm = null, wakeT = 0, sleepAt = 0;
+  // frames run only while something moves: a tween or spring, the ghost finger's stroke, a real drag, or the waiting state
+  // (bar up, nothing circled yet) where the glow breathes. Holds sleep on a timer until the next scheduled job.
+  function moving() { return !!gm || (g && g.k === 'draw') || (g && g.k === 'sheet') || (phase === 'active' && !RM) || chans.some(function (c) { return c.m; }); }
+  var inF = false;
+  function kick() {
+    if (raf || !vis || inF) return;
+    clearTimeout(wakeT); wakeT = 0;
+    wake();
+    lastT = 0; raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (sleepAt) { if (!frozen) NOW += performance.now() - sleepAt; sleepAt = 0; } }   // the virtual clock catches up with the time slept
+  function sleep() {
+    var nx = Infinity; for (var i = 0; i < jobs.length; i++) nx = Math.min(nx, jobs[i].at);
+    sleepAt = performance.now(); clearTimeout(wakeT);
+    if (nx < Infinity) wakeT = setTimeout(function () { wakeT = 0; kick(); }, Math.max(0, nx - NOW - DT));
+  }
+  function frame(now) {
+    raf = 0; if (!vis) return; inF = true;
+    var d = lastT ? Math.min(250, now - lastT) : DT; lastT = now; acc += frozen ? 0 : d;   // up to 250 ms per frame, so slow devices keep real time
+    while (acc >= DT) { acc -= DT; NOW += DT; for (var i = 0; i < chans.length; i++) stepC(chans[i]); runJobs(); ghostStep(); }
+    draw(); inF = false;
+    if (!vis || raf) return;
+    if (moving()) raf = requestAnimationFrame(frame);
+    else sleep();
+  }
+
+  // ---------- gesture core (real pointer and the ghost finger both call these) ----------
+  function down(x, y, real, armed) { wake();
+    g = { x0: x, y0: y, x: x, y: y, real: real, moved: false, s: [[NOW, y]] };
+    if (phase === 'idle') { if (y > H - ZONE) { g.k = 'hold'; startPress(real); } else g.k = 'tap'; }
+    else if (phase === 'press') g.k = 'none';
+    else if (phase === 'closing') g.k = 'none';
+    else if (Math.hypot(x - X_BTN[0], y - X_BTN[1]) < 28) g.k = 'x';
+    else if (phase === 'result' && y >= sy.x - 10) { g.k = 'sheet'; g.s0 = sy.x; sy.m = 0; sy.v = 0; }
+    else if (phase === 'active' && y > 795) g.k = 'none';
+    else if (!armed) g.k = 'tapsel';                          // unarmed touch: the page may scroll, so only a tap selects
+    else { g.k = 'draw'; pts = [[x, y]]; set(sk, 1); drawPath(); }
+    kick();
+  }
+  function move(x, y) { wake();
+    if (!g) return; g.x = x; g.y = y;
+    if (Math.hypot(x - g.x0, y - g.y0) > 8) g.moved = true;
+    g.s.push([NOW, y]); while (g.s.length > 2 && NOW - g.s[0][0] > 100) g.s.shift();
+    if (g.k === 'draw') { var l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) > 1.5) { pts.push([x, y]); drawPath(); } }
+    else if (g.k === 'sheet') { var s = g.s0 + (y - g.y0); sy.x = s < EXP ? EXP - (EXP - s) * .25 : s; sy.t = sy.x; }
+    else if (g.k === 'hold' && g.moved && phase === 'press') cancelPress();
+    kick();
+  }
+  function up(cancel) { wake();
+    var k = g; g = null; if (!k) return;
+    if (k.k === 'hold') { if (phase === 'press') cancelPress(); else tw(hs, 0, 150, STD); }
+    else if (k.k === 'draw') {
+      var len = 0; for (var i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      if (cancel) { tw(sk, 0, 150); } else if (len < 12) { set(sk, 0); tapSelect(k.x0, k.y0, k.real); } else strokeSelect(k.real);
+    }
+    else if (k.k === 'tapsel') { if (!cancel && !k.moved) tapSelect(k.x0, k.y0, k.real); }
+    else if (k.k === 'x') { if (!cancel) close(); }
+    else if (k.k === 'sheet') {
+      var a = k.s[0], b = k.s[k.s.length - 1], v = b[0] - a[0] > 8 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // dp per ms, last 100 ms
+      if (v > .6 || (sy.x > PEEK + 110 && v > -.3)) close(v * 1000);
+      else spK(sy, v < -.6 || sy.x < (PEEK + EXP) / 2 ? EXP : PEEK, 700, .9, v * 1000);   // M3 default spatial spring, release velocity kept [doc]
+    }
+    else if (k.k === 'tap' && !cancel && !k.moved) root.classList.add('arm');
+    kick();
+  }
+  function ghostStep() {
+    if (!gm) return;
+    var k = clamp((NOW - gm.t0) / gm.d, 0, 1), p = gm.f(k); fpos(p[0], p[1]); move(p[0], p[1]);
+    if (k >= 1) { var e = gm.end; gm = null; if (e) e(); }
+  }
+
+  // ---------- pointer input with the tap-to-arm touch rule ----------
+  var touched = false, pid = null;
+  function toScr(e) { var r = sc.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function userIn() { touched = true; stopAuto(); clearTimeout(idleT); }
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || pid !== null) return;
+    userIn(); if (e.pointerType !== 'touch') root.classList.add('arm');
+    pid = e.pointerId; var p = toScr(e);
+    try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+    down(p[0], p[1], true, e.pointerType !== 'touch' || root.classList.contains('arm'));
+  });
+  sc.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var p = toScr(e); move(p[0], p[1]); });
+  function end(e) {
+    if (e.pointerId !== pid) return; pid = null;
+    var cancel = e.type === 'pointercancel'; up(cancel);
+    if (cancel && e.pointerType === 'touch' && !root.classList.contains('arm')) { touched = false; idle(1500); } else idle(6000);
+  }
+  sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', end);
+  sc.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) end({ pointerId: pid, type: 'pointercancel', pointerType: e.pointerType }); });
+  // Escape is kept only for a state the user made (not the idle loop or the reduced-motion still); otherwise it closes the site's dialog
+  root.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'Enter' || k === ' ') {
+      e.preventDefault(); userIn();
+      if (phase === 'idle') { phase = 'press'; activate(true); }
+      else if (phase === 'active') { var tg = TARGET; select([tg.x - tg.rx - PAD, tg.y - tg.ry - PAD, 2 * (tg.rx + PAD), 2 * (tg.ry + PAD)], true); }
+      else if (phase === 'result') close();
+      idle(6000);
+    } else if (k === 'Escape' && phase !== 'idle' && touched) { e.preventDefault(); userIn(); close(); idle(6000); }
+    else if ((k === 'ArrowUp' || k === 'ArrowDown') && phase === 'result') { e.preventDefault(); userIn(); if (k === 'ArrowUp') spK(sy, EXP, 700, .9); else if (sy.x < PEEK - 2) spK(sy, PEEK, 700, .9); else close(); idle(6000); }
+  });
+  // the touch arm follows the site's engaged state: a tap on the tile engages it, and a tap elsewhere or the tile
+  // leaving the screen releases it (no timer of its own, so the drag and the page never disagree)
+  ctx.onEngage(function (on) { if (on) root.classList.add('arm'); else { root.classList.remove('arm'); } });
+
+  // ---------- idle demo: a ghost finger runs the same gesture code ----------
+  var autoOn = false, idleT = 0;
+  function fpos(x, y) { fg.style.left = (SCX + x).toFixed(1) + 'px'; fg.style.top = (SCY + y).toFixed(1) + 'px'; }
+  function gPress(x, y) { fpos(x, y); fg.classList.add('on'); down(x, y, false, true); }
+  function gLift() { fg.classList.remove('on'); up(false); }
+  function circ(k) {   // hand-drawn loop around the tower, a little over one turn [estimated path; stroke not frame-measured]
+    var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, a = -1.95 + e * 2 * Math.PI * 1.1, T = TARGET;
+    return [T.x + 4 * e + T.rx * (1 + .05 * Math.sin(3 * a)) * Math.cos(a), T.y - 6 * e + T.ry * (1 + .03 * Math.cos(2 * a)) * Math.sin(a)];
+  }
+  function cycle() {
+    if (!autoOn) return;
+    if (phase !== 'idle') { close(); job(700, cycle, 'auto'); return; }
+    job(250, function () { gPress(206, 903); }, 'auto');                                   // finger on the handle
+    job(250 + HOLD + 200, gLift, 'auto');                                                 // lifted after the bar is up
+    job(1200, function () {                                                                // circle over about 1 s [estimated 0.8-1.1 s]; starts as the glow peaks
+      var p = circ(0); gPress(p[0], p[1]); gm = { t0: NOW, d: 1000, f: circ, end: gLift };
+    }, 'auto');
+    job(5800, function () { gPress(X_BTN[0], X_BTN[1]); }, 'auto');                       // close with the X
+    job(5930, gLift, 'auto');
+    job(7100, cycle, 'auto');
+  }
+  function startAuto() {
+    if (autoOn || touched || !vis) return;
+    if (RM) { showStatic(); return; }
+    autoOn = true; cycle();
+  }
+  function stopAuto() {
+    if (!autoOn) return; autoOn = false; dropJobs('auto'); fg.classList.remove('on');
+    if (gm) gm = null;
+    if (g && !g.real) { if (phase === 'press') cancelPress(); g = null; if (sk.x > 0 && phase === 'active') { pts = []; drawPath(); set(sk, 0); } }
+  }
+  function idle(ms) { clearTimeout(idleT); idleT = setTimeout(function () { if (pid === null) { touched = false; startAuto(); } }, ms); }
+  function finishAll() { for (var n = 0; n < 40 && jobs.length; n++) { NOW = Math.max(NOW, Math.min.apply(null, jobs.map(function (j) { return j.at; }))); runJobs(); } chans.forEach(function (c) { if (c.m) set(c, c.t); }); }
+  function showStatic() {   // Reduce Motion: no ghost loop; the settled result is shown and can be used
+    if (phase !== 'idle') return;
+    phase = 'press'; activate(false); var T = TARGET; select([T.x - T.rx - PAD, T.y - T.ry - PAD, 2 * (T.rx + PAD), 2 * (T.ry + PAD)], false); finishAll(); draw();
+  }
+  function fit() {   // the whole phone, as large as the tile allows, centred
+    var w = root.clientWidth || 360, h = root.clientHeight || 540, k = Math.min((w - 8) / STW, (h - 8) / STH);
+    st.style.transform = 'translate(' + ((w - STW * k) / 2).toFixed(2) + 'px,' + ((h - STH * k) / 2).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { kick(); idle(300); }
+      else { clearTimeout(idleT); stopAuto(); root.classList.remove('arm'); clearTimeout(wakeT); wakeT = 0; sleepAt = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else idle(300);
+};
+CODE['android-circle-to-search'] = [
+  '// hold the handle 450 ms, then the bar, the top row and the edge glow come in [measured]',
+  'function activate() {',
+  '  tween(bar, 1, 200, EMPHASIZED_DECELERATE);       // the pill grows from its left end',
+  '  tween(top, 1, 250, STANDARD, 150);               // wordmark, close and overflow',
+  '  tween(glow, 1, 450, STANDARD, 150);              // four-colour edge glow',
+  '}',
+  'function select(box) {                             // a tap: 78 dp square; a circle: stroke bounds + 10 dp',
+  '  brackets.show(box);                              // at the first frame',
+  '  tween(scrim, 0.4, 200); tween(glow, 0, 180);     // about 40 % black, the glow goes out',
+  '  sheetTop.from(0.55 * H).to(466, 250, EMPHASIZED_DECELERATE);   // the bar turns into the results sheet',
+  '}',
+  '// letting go of the sheet: M3 default spatial spring, the finger\'s speed kept [doc tokens]',
+  'spring(sheetTop, v < -0.6 || top < (466 + 96) / 2 ? 96 : 466, { stiffness: 700, dampingRatio: 0.9, velocity: v });'
+].join('\n');
+
 /* ===== Heroes: pictures made of points and characters (particle portrait, dither explosion, ASCII animation) ===== */
 demos['particle-portrait'] = function (stg, xc) {
   stg.innerHTML = '<div class="ppt" tabindex="0" role="img" aria-label="Particle portrait. A photo of a young man with dark curly hair and a dark t-shirt, rebuilt from about twenty thousand small points with real depth, so the face sways gently in 3D in front of a big pixel headline. Moving the pointer over the face pushes the points away and they spring back. Click, Enter or Space plays the scroll: the camera pushes in until the face turns into a dot grid, then it dissolves into a speckle cloud.">' +
@@ -51243,9 +52884,13 @@ HOW['keyguard-unlock-reveal'] = 'All timings and factors come from AOSP Keyguard
 HOW['android-notification-shade-pull-down-blur'] = 'The window behind the shade is blurred as a function of the shade expansion [doc: AOSP NotificationShadeDepthController.kt, https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/statusbar/NotificationShadeDepthController.kt]. The largest blur is 60 dp (max_shade_window_blur_radius [doc: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/res/values/dimens.xml]). The blur is 0.8 x the finger-driven part (INTERACTION_BLUR_FRACTION) plus 0.2 x a settle part (ANIMATION_BLUR_FRACTION) that springs to full when the shade opens and to 0 when it closes [spring stiffness 200, damping 1, estimated]. The zoom-out is the blur over its maximum, sent to the wallpaper and the launcher, so the Pixel home screen behind both blurs and zooms back (scale 1 to 0.97 [estimated]). The scrim tween is 220 ms with a decelerate curve [doc: ScrimController.java, https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/statusbar/phone/ScrimController.java]. The shade is full screen: a navy tint (#1C345F at the top to #0B1B3C) over the blurred home screen, with no sheet edge and no grabber [measured on footage, https://www.youtube.com/watch?v=ITKg6RRADZ0]. Content stays at its final place and is revealed top-down to the finger: tile row 1, then row 2, then the notifications, each fading in and growing from about 90 % as the finger passes it [order measured on the same footage; fade length and 90 % estimated]. The scrim and the finger part of the blur follow an ease-in-out over the first half of the pull, (1 - cos(pi x f / 0.5)) / 2; the panel content fades in from 10 % to 55 %; the home status bar fades out over the first 15 % and the shade header only fades in from 35 % to 65 %, so mid-pull there is no status bar at all [estimated by eye]. The panel follows the finger 1:1 and stretches past full with 0.22 resistance [estimated]. On release a fling faster than 250 dp/s decides [estimated]; otherwise it opens when past half. The settle uses the Material 3 standard spatial spring (stiffness 700, damping ratio 0.9 [doc: M3 motion tokens]) and keeps the release speed, on a fixed 1/240 s step. The tiles are stadiums when off and 24 of 72 dp corners when on, with a 16 dp chip for the dual-target ones, on the Compose default spring (stiffness 1500, damping 1) [doc: AOSP CommonTile.kt, Tile.kt]. Notifications use 28 dp outer and 4 dp inner corners [doc: su_dimens.xml]. The blur is a CSS filter on the home layer plus a 2D scale, the same look in WebKit and Chromium. Reduced motion has no idle demo, and the shade jumps open or closed on release; the drag still follows the finger.';
 HOW['android-quick-settings-full'] = 'The grid has 4 columns: the large capsule tiles span 2 and the small round ones 1 [doc: AOSP config.xml, LargeTileSpanRepository.kt]. The compact shade shows 2 x 2 large tiles (Internet, Bluetooth, Flashlight, Wallet) over the media card, a notification and the Clear all row; the full panel page 1 is 2 columns x 4 rows (Internet, Bluetooth, Flashlight, Wallet, Modes, Alarm, Airplane mode, Home) [measured on footage, https://www.youtube.com/watch?v=ITKg6RRADZ0; page 2 order and page 3 tiles estimated]. Wallet and Alarm open their app, so a tap only bounces them. A tile is 72 dp tall with 8 dp padding, 6 dp gaps and 16 dp side margins; inactive tiles are stadiums (50 dp corners), active ones 24 dp, and the dual-target icon square is 56 dp with its corners going from a circle to 16 dp [doc: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/src/com/android/systemui/qs/panels/ui/compose/infinitegrid/CommonTile.kt and Tile.kt]. Colours, dark theme: shade #1C345F to #0B1B3C, inactive tile #09193C, active #52ACE0 with ink #03253D, slider #51ABDF [measured, about 8 levels]; the light theme is a lilac shade with pale pill tiles [measured by eye]. The container colour moves in Oklab on the Compose default spring (damping 1, stiffness 1500), while the label and icon colour switch at once [doc: Tile.kt]. A tap toggles, and the tile grows 8 dp in its row and comes back on two default springs while its neighbours shrink by the same amount, so the row width never changes [doc: BounceableTileViewModel.kt, Bounceable.kt]. Dragging tracks 1:1 (170 dp of travel opens it all), with a 0.18 rubber band past either end, and the release keeps the finger speed into the M3 Expressive default spatial spring (damping 0.9, stiffness 700) [estimated]. On the way, the status-bar clock scales x 2.57 into the big clock (qqs_expand_clock_scale [doc: su_dimens.xml]), the date drops under it, the brightness bar opens, rows 3 and 4 grow from 55 % to full height under rows 1 and 2, and the media card stays attached under the grid [estimated order]. There are three pages 16 dp apart with 6 dp dots 8 dp apart; the active dot widens to a pill [doc: PaginatedGridLayout.kt; dot look measured]. Press and hold for 450 ms and the tile grows into a settings dialog (28 dp corners, 32 % scrim [shape estimated]) whose switch is the tile\'s own state [doc: Tile.kt combinedClickable]. The brightness bar is a 44 dp M3 Expressive slider with a 4 x 56 dp handle, and it really dims the screen. The media card has 28 dp corners and a wavy progress line that moves while it plays (paused offscreen and with reduced motion). Dark theme on page 2 starts on and really switches the panel to the light theme. Reduced motion has no idle demo, and the springs jump to their end.';
 HOW['notification-swipe-dismiss-snap-back'] = 'Values from AOSP SwipeHelper.java and StackStateAnimator.java (main, read 2026-12-07, https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/main/packages/SystemUI/src/com/android/systemui/SwipeHelper.java) [doc]. While dragging, the row moves 1:1 with the finger and its alpha is 1 - clamp(progress / 0.6), where progress is the distance over the row width (SWIPE_PROGRESS_FADE_END 0.6). On release it is dismissed when it moves faster than 500 dp/s (SWIPE_ESCAPE_VELOCITY) or has travelled more than 0.6 of its width (SWIPED_FAR_ENOUGH_SIZE_FRACTION); the speed is capped at 4000 dp/s. The fly-out goes a full row width past the drag side and lasts min(400 ms, distance x 1000 / speed), or 200 ms with no speed; dismissed by distance alone it uses FAST_OUT_LINEAR_IN, cubic-bezier(0.4, 0, 1, 1). A cancel springs back to 0 with stiffness 200 (STIFFNESS_LOW) and damping ratio 0.75 (DAMPING_RATIO_LOW_BOUNCY), starting from the release speed [doc: https://developer.android.com/reference/androidx/dynamicanimation/animation/SpringForce]. After a dismiss the list closes the gap in 360 ms (ANIMATION_DURATION_STANDARD). While swiping, the row rounds all four corners to 28 dp and the rows above and below round the corners that face it; grouped rows are 28 dp outside, 4 dp inside and 2 dp apart [doc: NotificationRoundnessManager, su_dimens.xml; gap estimated], with the corner change eased over 180 ms [estimated]. On a phone a falsing check also runs, which the web cannot copy; a leak reports extra friction in Android 16 builds, so these are the AOSP baseline [9to5Google, pre-release, https://9to5google.com/2025/05/01/android-16-redesign-new-animations-leak/]. dp/s map 1:1 to CSS px/s [estimated]. The look is the Pixel shade with 2 x 2 tiles and look-alike app icons [measured on footage, https://www.youtube.com/watch?v=ITKg6RRADZ0]. Clear all sends each row off fully rounded, like a swiped row [estimated]. The ongoing timer only resists and springs back.';
+HOW['android-live-updates-chip'] = 'Android 16 Live Updates on a Pixel, in the light theme (https://developer.android.com/develop/ui/views/notifications/live-update) [doc]. The chip and the card are read from Android 16 QPR1 hands-on footage at 30 fps (https://www.youtube.com/watch?v=sMLBdtmTd1Q), and the chip geometry from the Android doc crops at 3 px per dp (https://developer.android.com/static/images/ui/notifications/status-chip-1.png) [measured]. The chip is 24 dp tall and fully rounded, centred on the camera hole about 12 dp after the clock; with only its icon it is 44 dp wide, with the timer about 87 dp, and its text is 14 dp medium like the clock [measured]. In this theme it is a light translucent pill, about #D8DEE2 at 85 %, with a dark glyph and digits [measured]. It shows the timer while the card is closed and only the icon while it is open [measured; the footage is not consistent]. A tap drops a heads-up card: 15 dp side margins, top at 70 dp, 119 dp tall, about 20 dp corners, a 34 dp app icon, the caller and the timer, and two 33 dp pills, red Hang up and grey Hold [measured]. Expand takes about 270 ms: a 10 dp strip appears at the status bar, reaches full width and drops its top edge to the card top in about 65 ms, fills its height by about 100 ms, holds empty for about 70 ms, then the content fades in over about 100 ms, with no overshoot [measured frame counts]. Collapse takes about 150 ms: the content fades and blurs in about 40 ms, the container shrinks toward the top over 100 ms, and the last thin strip dissolves in 50 ms from 85 ms [measured]. The curves are not published: width on M3 emphasized decelerate (65 ms), top on M3 standard (70 ms), height on cubic-bezier(.5,0,1,1) (105 ms) and the content on standard after 175 ms; the collapse on cubic-bezier(.3,0,1,1) [estimated, fitted to the 30 fps frames]. The chip press uses a 12 % state layer [doc M3 state layers; look estimated]. Swiping the card up and tapping it to open the app are not confirmed and are not built; Hang up and Hold only show a press. The caller and the calling app are invented.';
 HOW['android-swipe-up-home-or-recents'] = 'From AOSP Launcher3 Quickstep, branch android16-release [doc: https://android.googlesource.com/platform/packages/apps/Launcher3/+/refs/heads/android16-release/quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java, MotionPauseDetector.java, OtherActivityInputConsumer.java, RectFSpringAnim.java, StaggeredWorkspaceAnim.java, quickstep res/values/dimens.xml and config.xml]. The Pixel Launcher is a closed build of it, so the phone may differ in small ways. Units are dp on a 412 x 915 dp screen [estimated]. The window follows after an 8 dp touch slop [estimated]. On every move the angle is atan(up / sideways): 15 degrees or flatter (OVERVIEW_MIN_DEGREES) means a new app is likely; a slow swipe can only go Home, and a pause only counts, after 36 dp of travel (motion_pause_detector_min_displacement_from_app). The pause test uses the vertical speed over the last 100 ms [estimated window]: two samples in a row under 0.0285 dp/ms, or on the first pause a drop below 0.6 x the previous speed and under 0.285 dp/ms; 300 ms with no move forces it (FORCE_PAUSE_TIMEOUT), and it ends only when two samples in a row reach 1.4 dp/ms. On the first pause the other apps attach over 300 ms (RECENTS_ATTACH_DURATION) and a click haptic plays. The window scales from 1 to the Overview card, 0.667 of the screen (275 x 610 dp, top 117 dp, about 21 dp corners [measured on Pixel footage, https://www.youtube.com/watch?v=ZNGsS2bGHA4 at 29.7 s]), over 188 dp of travel, then resists [estimated]. The release (calculateEndTarget): a fling is no pause and more than 0.5 dp/ms up or down. Fling up goes Home, or to a new app when mostly sideways; fling down goes back to the app. Without a fling: a sideways speed over 0.5 dp/ms toward another app switches to it, a pause opens Overview, and a slow upward release goes Home when allowed, else back to the app. Durations are min(350 ms, ...) [doc]: Overview with OVERSHOOT_1_2, Home and back with DECELERATE. Home flies the window into its icon on RectFSpringAnim springs (position stiffness 200, damping 0.8; size and corner 200, 0.75; speed capped at 7.619 dp/ms), and the icon stays hidden until it lands. The home rows rise in from the bottom 10 ms apart, each from (0.2 + 0.9 v / 22) x -60 dp on a spring (stiffness 150, damping 0.7), while their alpha goes 0 to 1 over 250 ms [doc: StaggeredWorkspaceAnim]. Overview darkens the blurred wallpaper heavily, puts the app chip on each card and the Screenshot and Select pills below [measured on the same footage]. The idle demo plays a flick Home and then the same swipe, slower and held, into Overview, so the two decisions show side by side, then a sideways switch and back. Reduced motion has no idle demo and every animation jumps to its end. The iOS twin decides differently: there the pause is a spike in deceleration, and Home is a card zooming into its icon.';
 HOW['android-recents-carousel'] = 'Values from AOSP Launcher3 [doc: https://android.googlesource.com/platform/packages/apps/Launcher3/+/refs/heads/main/quickstep/src/com/android/quickstep/views/RecentsView.java, quickstep res/values/dimens.xml, DeviceProfile.java]. Cards are 16 dp apart (overview_page_spacing) and capped at 0.7 of the screen (overview_max_scale), so on a 412 x 915 dp phone a card is 288 x 640 dp, the next one sits 304 dp away and about 46 dp of it peeks in. Below the card the actions row (Screenshot, Select) has a 24 dp top margin, 48 dp height and 36 dp between buttons [doc]. In portrait the layout runs right to left, so the newest app is on the right [doc, partly inferred]. Closing a card takes 300 ms (DISMISS_TASK_DURATION) with FAST_OUT_SLOW_IN (0.4, 0, 0.2, 1): the card moves up twice its height and its alpha snaps to 0 half way; the neighbours slide into the gap LINEAR from 0.55 of the way to the end [doc]. A drag commits the close past half the card height or with an upward flick over 600 dp/s (recents_fast_fling_velocity) [doc for the speed; the half-height rule estimated], and the rest plays with LINEAR_OUT_SLOW_IN from where the drag let go [estimated]. The page snap is a critically damped spring (stiffness 600) that settles in about 270 ms, to match OVERSCROLL_PAGE_SNAP_ANIMATION_DURATION 270 ms [doc for 270 ms, spring estimated]; it keeps the fling speed and projects 120 ms ahead, with a one-third rubber band past the ends [estimated]. The card corner is the 48 dp screen corner times the card scale [estimated]. The app chip (44 dp, 32 dp icon) sits on the card top left [estimated from footage]. From an open app, a swipe up from the bar that stops and holds comes back here; the full decision is in Android swipe-up: Home or Recents. The idle demo browses, closes and opens cards, then fades back to Overview (a demo reset, not the phone\'s behaviour). The carousel is driven by transforms, not native scroll snapping, so the timing matches the source, on a fixed 1/240 s step.';
 HOW['predictive-back-cross-activity-peek'] = 'Values from AOSP WindowManager Shell CrossActivityBackAnimation.kt and DefaultCrossActivityBackAnimation.kt (main, read 2026-12-07) [doc: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/WindowManager/Shell/src/com/android/wm/shell/back/CrossActivityBackAnimation.kt] and the predictive back guide [doc: https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back]. The back progress (finger travel over 412 dp, navigation_edge_action_progress_threshold) is smoothed by a spring (stiffness 1500, no bounce [doc: BackProgressAnimator]) and eased with cubic-bezier(0.1, 0.1, 0, 1) [doc: BackGestureInterpolator]. While the finger is down the closing screen goes from full size to 0.9 about its centre; on a left-edge swipe it also shifts so its right side ends 8 dp from the screen edge, and a right-edge swipe gets no shift. It follows the finger up and down by min(H/2, |dy|) / (H/2) through a decelerate curve, times (H - its height) / 2 - 8 dp, so it never comes within 8 dp of the top or bottom. The previous screen starts 96 dp to the side (cross_activity_back_entering_start_offset) and scales to 0.9 in step. The scrim is 0.8 in the dark theme and 0.2 in the light one, used here. The arrow turns active once the finger is 16 dp in (navigation_edge_action_drag_threshold); moving 32 dp back toward the edge, at least 300 ms later, makes it inactive, and 32 dp out again makes it active [doc: SystemUI BackPanelController.kt]. Letting go while active goes back; while inactive it cancels, unless flung away from the edge (8 dp, 400 dp/s [estimated]). The arrow panel is 48 x 48 dp with 24 dp corners, 14 dp from the edge, and stretches to 60 dp wide [doc: su_dimens.xml]; its colours and easing are [estimated]. Going back takes 450 ms on the EMPHASIZED path: the closing screen moves off sideways by its left edge plus 96 dp and fades by 1 - 5t, so it is gone by a fifth of the way, while the scrim fades out and the previous screen grows to full size; a scale spring (stiffness 200, damping 0.75) adds a small shrink and return. A cancel springs the progress back to 0 [exact curve not in the source, gap]. The phone is the shared Pixel kit (412 x 915 dp, 48 dp screen corners [estimated]); the Messages-style app uses light roles computed from the kit wallpaper and is a look-alike [estimated], not measured.';
+HOW['android-container-transform'] = 'The Material Components container transform, from a list card to the full screen and back (https://raw.githubusercontent.com/material-components/material-components-android/master/lib/java/com/google/android/material/transition/MaterialContainerTransform.java) [doc]. It is a time-based Bezier, not a spring: enter takes 500 ms (motionDurationLong2) and return 400 ms (motionDurationMedium4), both on motionEasingEmphasized, the two-segment path M0,0 C0.05,0 0.133333,0.06 0.166666,0.4 C0.208333,0.82 0.25,1 1,1, sampled into a table (https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) [doc]. One rounded container moves on a straight path; the card content and the full-screen content are drawn inside it and cross-fade. On enter the bounds and the content scale follow the eased progress from 0 to 1, the corner radius goes to 0 over 0 to 0.75, and the new content fades in over the first 25 % [doc thresholds], read here in linear time (125 ms), which matches the official footage (https://raw.githubusercontent.com/material-components/material-components-android/master/docs/theming/assets/motion/container_transform_lineup.gif) [measured]. The card content is gone after about 30 ms, which gives the near-blank pale first frame [measured look; value estimated], and the list behind fades out by eased 0.2 [measured]. On return the bounds use eased 0 to 0.9, the corner comes back over 0.3 to 0.9 and the card content fades in over 0.6 to 0.9 [doc]; the detail fades out over 0.25 to 0.6 and the list fades back in over 0.2 to 0.6 [measured look; ranges estimated]. The container ends below the top app bar and above the bottom nav, which stay put, and the top bar title fades in at its final place [measured]. The scrim stays clear and the container is flat, as in the footage [measured; the library\'s 32 % black scrim is for partial-screen starts, doc]. A press shows the M3 pressed state layer and a ripple from the touch point; the idle demo holds it 300 ms before the transform starts on touch-up [measured press time; ripple timing estimated]. The FAB shrinks and fades in 120 ms as the container covers it [estimated]. Colours sampled from the footage: list #F3F6FB, search pill #F8FAFC, pressed card #E6E8EC, top bar #EBF0FB [measured]; cards #F8FAFD and nav #EDF1F9 [estimated]. Predictive back scrubbing and interruption are not built. The mail content is invented.';
+HOW['android-material-you-palette'] = 'Read from a Pixel 10a screen recording of the Wallpaper & style Colors picker (https://www.youtube.com/watch?v=wvT-Mtq_eks; its frames come in pairs, so about 30 fps) [measured]. The recolour happens on the picker screen itself, and the wallpaper in the preview never changes [measured]. On a 412 by 915 dp screen the close button is 40 dp at x 44, the title Colors is 22 dp at x 87 and the Apply pill is 70 by 48 dp ending 25 dp from the right, all centred at y 85 [measured]. The preview card is 206 by 458 dp (half the screen) at y 146 with about 22 dp corners [measured]. The lower panel runs from x 20 to 392 and y 624 to 807 with 28 dp corners; it holds the caption, one row of 42 dp swatches on a 52 dp pitch that scrolls sideways, and the Dark theme switch, 52 by 32 dp [measured; switch size doc M3]. Each swatch shows primary on top, secondary lower left and tertiary lower right. The picked one morphs from a circle to a rounded square (radius about 12 of 21 dp) on the M3 fast spatial spring (stiffness 1400, damping ratio 0.9) and gets a ring in the primary colour [measured shape; spring estimated]. A swatch tap recolours every surface together, with no stagger: it starts about 170 ms after contact and lasts about 400 ms; here it starts 80 ms after release and runs 380 ms on cubic-bezier(.4,0,.2,1) [measured; curve estimated]. Dark theme crossfades the whole screen in about 450 ms, decelerating; here cubic-bezier(.2,0,0,1) [measured; curve estimated]. The palettes come from a seed through HCT (CAM16 hue and chroma with an L* tone), written in JS after material-color-utilities (https://github.com/material-foundation/material-color-utilities/blob/main/dart/lib/scheme/scheme_tonal_spot.dart and its Vibrant, Expressive and Neutral siblings): Tonal Spot primary chroma 36, secondary 16, tertiary hue + 60 at 24, neutrals 6 and 8; Vibrant primary 200 (clamped to the gamut) with the hue rotation tables; Expressive primary hue + 240 at 40; Neutral 12, 8, 16, 2 and 2 [doc]. Dark roles: surface 6, primary 80, on primary 20, containers 30; light: surface 98, primary 40, containers 90 [doc]. Which surface role each region uses was picked to match the footage: after the orange pick in dark the panel is rgb(54,39,30) and Apply rgb(255,182,142), against a measured rgb(52-56,33-36,25-30) panel [estimated]. The seven seeds, their variants and the Other colors set are invented for the drawn dusk wallpaper [estimated]. Dynamic colour background: https://source.android.com/docs/core/display/material [doc]. The Android 17 hue slider and intensity choices are not in the footage and are not shown.';
+HOW['android-circle-to-search'] = 'This tile mixes three Circle to Search builds. The timings and layout come from handheld 60 fps footage of a Pixel (https://www.youtube.com/watch?v=xjPYFDjYVGQ, frames sampled at 8 and 20 fps) [measured]; the bar grows in place from its left end as in the older build (https://www.androidauthority.com/circle-to-search-bar-new-animation-look-apk-teardown-3516339) [doc]; the circled close and overflow buttons and the song and translate buttons in the bar come from the redesign (https://9to5google.com/2025/01/22/circle-to-search-redesign/) [doc]. You hold the gesture handle (https://www.android.com/intl/en_us/articles/how-to-use-circle-to-search/) [doc]: here for 450 ms while the handle shrinks 30 % in 150 ms, and letting go before the bar is up cancels (https://9to5google.com/2025/02/11/circle-to-search-vibration-update/) [doc; hold time estimated from 0.4 to 0.5 s in the footage]. The bar is 88 % of the width and 56 dp tall, centred at 91.5 % of the height, and grows in about 200 ms (M3 emphasized decelerate) while the launcher bar fades [measured]. The edge glow in blue, green, yellow and red is strongest at the bottom and the lower sides (https://9to5google.com/2024/12/16/circle-to-search-shimmer-color/) [doc]. It ramps in over 450 ms after a 150 ms delay, with the wordmark and top buttons in 250 ms after 150 ms [measured], then breathes by 8 % over 2.5 s while it waits [estimated: the footage shows no clear pulse]. A tap draws white corner brackets around a 78 dp square (19 % of the width) at the first frame; a circle gives the stroke bounds plus 10 dp [measured tap box; padding estimated]. The scrim comes in at about 40 % black and the glow goes out in about 200 ms, with a small rainbow at the box for about 0.5 s [measured; opacity estimated]. The results sheet rises from 0.55 of the height to a top at 0.51 (466 dp) in 250 ms on emphasized decelerate, and its progress line runs 500 ms before the results fade in [measured]. Dragging the sheet ends on the M3 default spatial spring (stiffness 700, damping ratio 0.9) with the release speed, and a new selection moves the box on the fast spatial spring (1400, 0.9) [doc tokens]. The nav bar is transparent over the sheet (https://9to5google.com/2025/02/22/circle-to-search-transparent-nav-bar) [doc]. Closing takes 200 ms on emphasized accelerate [estimated]. The white stroke is 7 dp with a 16 dp halo at 35 % [estimated: the stroke was not frame-measured]. The glow colours, the close time and the hold threshold stay estimates. The home screen and the six result pictures are drawn for this demo.';
 HOW['venom-button'] = 'The button is a real button element. Its pill and the goo are drawn in one SVG group with a goo filter (blur 3.4 px, then alpha x 26 - 12), so the pill, the bulge and the strand roots weld into one body; the same filter adds a top light, a thin rim light and a drop shadow. The distance from the pointer to the capsule outline drives a small state machine (values at a 348 px wide stage). Under 105 px the edge bulges and short stubs sprout. Under 62 px, or 0.2 s later, 9 cords and 10 hairlines lunge out on an under-damped spring (stiffness 420, damping ratio 0.42) and latch onto the glove cursor. Past 165 px they let go one after another, 0 to 60 ms apart, and melt back on a critically damped spring while the pill wobbles and throws up a few drops. Each strand is a verlet rope of 14 points, solved 10 times per step at a fixed 240 Hz. The strands are pulled into one bundle near the root and fan out near the glove, and each tip follows where the glove was up to 60 ms ago, so the bundle shimmers. A click squashes the pill and throws spikes. On touch a swipe scrolls the page; a tap arms the tile, a finger then drags the glove, and it disarms after 4 s. An idle ghost glove plays the grab and the snap. Reduced motion shows a still pill with the normal cursor.';
 HOW['ruler-picker-rolling-digits'] = 'The ruler is drawn on a canvas as a horizontal cylinder. Each year sits 0.055 rad further round, at x = R sin(angle) with a perspective scale (viewer 4 radii away), so ticks get shorter, closer and dimmer toward the rim, and a mask fades both edges. There is a tick every year, a taller one every 5 and a label every 10, under a fixed orange needle (#ff6a2b). A drag moves the wheel 1:1 with the finger. On release the speed is a least-squares fit over the last 100 ms, and the wheel glides with the iOS decay (speed x 0.998 per ms) plus a small constant friction (it starts from about 6 to 10 years/s^2), solved so the glide stops exactly on a whole year, with no slow creep. Past the ends it rubber-bands and springs back. Every year crossed gets its own 13 ms click and a short vibration. The number uses three fixed tabular slots, and only the digit that changed rolls: the old glyph slides up and out, the new one slides up from below, over 45 to 130 ms depending on speed, smeared by a vertical motion blur made of stacked copies; the tens digit starts a moment later. The arrow keys step one year and Page Up and Page Down ten; a sideways trackpad swipe turns the wheel, and a vertical wheel still scrolls the page. An idle ghost finger drags and flicks. Reduced motion settles without the glide and the roll.';
 HOW['image-accordion'] = 'Seven strips share the width by weight. At rest each weighs 1; the open one goes to 3.15 and the others to (7 - 3.15) / 6, about 0.64, so the total never changes. Each weight follows a damped spring (13 rad/s, damping ratio 0.86) at a fixed 120 Hz step, so moving to another strip retargets the springs mid-flight with no reset. Everything is drawn on one canvas: at rest a strip shows a narrow, duotone, grainy slice of its photo, and as it opens the crop slides to the full colour photo. The caption fades in only once the strip is 55 % open (at 4.5 per second) and fades out faster (11 per second), so two captions never overlap. Each strip carries one letter of the headline, scaled with its strip: 1 to 2.5 times as tall as it opens, and never wider than the strip, so the open letter grows and the others condense while the word still reads across the row. The rotated elevation label fades as a strip opens. The arrow keys, Home and End open strips; on touch a tap pins one. An idle ghost cursor visits strips. Reduced motion shows one strip open, with no tween.';
@@ -51354,6 +52999,7 @@ var SUBICON = {
   /* Android native */
   'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
   'Navigation': 'M9 8l-4 4 4 4M13.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0',
+  'Personalisation and search': 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM16 16l5 5M7.5 9h.01M10.5 7h.01M13.5 9h.01M8 12.5h.01',
   '': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 
