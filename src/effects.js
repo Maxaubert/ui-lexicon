@@ -42356,7 +42356,7 @@ demos['android-container-transform'] = function (st0, ctx) {
       '<div class="cd" style="top:0;height:332px">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + ' ago</span>' + gl(STAR, 'ctf-sr') +
       '<span class="to">To me, ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>' + body + '<br><br>' + first(m) + '</p>' +
       '<span class="bt" style="left:16px">Reply</span><span class="bt" style="left:200px">Reply all</span></div>' +
-      '<div class="cd" style="top:340px;height:360px">' + av({ n: 'Kai', c: ['#F0A36E', '#C96A3A'] }) + '<span class="nm">Me</span><span class="tm">4 min ago</span>' + gl(STAR, 'ctf-sr') +
+      '<div class="cd" style="top:340px;height:360px">' + av({ n: 'Kai', c: ['#9FC3A0', '#5E9A63'] }) + '<span class="nm">Me</span><span class="tm">4 min ago</span>' + gl(STAR, 'ctf-sr') +
       '<span class="to">To ' + first(m) + ', ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>Thursday works for me. I will check the calendar tonight and confirm with everyone by tomorrow morning.</p></div>'];
   }
   sc.innerHTML =
@@ -42512,7 +42512,7 @@ demos['android-container-transform'] = function (st0, ctx) {
       if (phase === 'list') { var y = rowY(TARGET) + 56; press(TARGET, 206, y); enter(); }
       else if (phase === 'detail') ret();
       idle(6000);
-    } else if ((k === 'Backspace' || (k === 'Escape' && touched)) && phase === 'detail') { e.preventDefault(); userIn(); ret(); idle(6000); }
+    } else if ((k === 'Backspace' || (k === 'Escape' && (touched || RM))) && phase === 'detail') { e.preventDefault(); userIn(); ret(); idle(6000); }
   });
 
   // ---------- idle demo: a ghost finger runs the same code ----------
