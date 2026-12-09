@@ -45496,7 +45496,7 @@ demos['galaxy-watch-bezel-scroll'] = function (st0, ctx) {
   var sc = 1, oy = 0;
   function fit() {
     var w = root.clientWidth || 300, h = root.clientHeight || 300;
-    sc = Math.min(1, w / 300, h / 300); oy = Math.max(0, (h - 300 * sc) / 2);
+    sc = Math.min(w / 300, h / 300); oy = Math.max(0, (h - 300 * sc) / 2);
     wrap.style.transform = 'translateY(' + oy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
   }
   function loc(e) { var r = wrap.getBoundingClientRect(); return [(e.clientX - r.left) / sc, (e.clientY - r.top) / sc]; }
@@ -45831,7 +45831,7 @@ demos['galaxy-watch-bezel-picker'] = function (st0, ctx) {
   // ---------- layout ----------
   var sc = 1;
   function fit() {   // as the bezel scroll card: fit the width and the height of the tile, centred
-    var w = root.clientWidth || 300, h = root.clientHeight || 300; sc = Math.min(1, w / 300, h / 300);
+    var w = root.clientWidth || 300, h = root.clientHeight || 300; sc = Math.min(w / 300, h / 300);
     wrap.style.transform = 'translateY(' + Math.max(0, (h - 300 * sc) / 2).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
   }
   function loc(e) { var r = wrap.getBoundingClientRect(); return [(e.clientX - r.left) / sc, (e.clientY - r.top) / sc]; }
@@ -46302,7 +46302,8 @@ demos['watch-flow-face'] = function (st0, lx) {
   var gfx = gcv.getContext('2d'), gimg = gfx.createImageData(FW, FH), gd = gimg.data, bt = new Float32Array(FW * FH * 3), bt2 = new Float32Array(FW * FH * 3);
   var G = document.createElement('canvas'), gctx = G.getContext('2d');   // glyph layer
   var SH2 = document.createElement('canvas'), MK = document.createElement('canvas'), RIM = document.createElement('canvas'), RC = document.createElement('canvas'), rctx = RC.getContext('2d');
-  var dpr = 1;
+  var dpr = 1, bs = 1;   // bs: the box scale, rounded up to quarters, so the canvas stays sharp when the dialog enlarges the face
+  function wantDpr() { return Math.max(1, Math.min(4, (window.devicePixelRatio || 1) * bs)); }
 
   // ---------- own rounded glyphs (stroke paths), unit cell 100 x 127, stroke 29 % of width [measured: MacStories image, "0" strokes 68 and 64 px of 234 px at 2x; 9to5Mac hero 29 of 107 px] ----------
   // drawn at 31 %: at 29 % the edge shade and rim made the strokes read thinner than the image in the 2x side-by-side [estimated: visual correction]
@@ -46329,7 +46330,7 @@ demos['watch-flow-face'] = function (st0, lx) {
   function sized(c) { c.width = Math.round(SW * dpr); c.height = Math.round(SH * dpr); return c.getContext('2d'); }
 
   function fit() {
-    dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    dpr = wantDpr();
     ctx = sized(cv); gctx = sized(G); rctx = sized(RC); rctx.imageSmoothingEnabled = true;
     var m = sized(MK); m.strokeStyle = '#fff'; strokeAll(m, ST, dpr);
     // rim: a soft bright band just inside the glyph edge, about 1.5 px each side [estimated: Liquid Glass look; MacStories image shows a light edge]
@@ -46535,10 +46536,14 @@ demos['watch-flow-face'] = function (st0, lx) {
       else { stopAuto(); root.classList.remove('wf-arm'); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (tmr) { clearTimeout(tmr); tmr = 0; } }
     }).observe(root);
   } else idleT = setTimeout(startAuto, 150);
-  lx.on(window, 'resize', function () { var d = Math.max(1, Math.min(3, window.devicePixelRatio || 1)); if (d !== dpr) fit(); });
+  lx.on(window, 'resize', function () { if (wantDpr() !== dpr) fit(); });
   fit();
   var box = root.querySelector('.wf-sc');
-  function scaleBox() { var w = root.clientWidth || 360, h = root.clientHeight || 300, s = Math.min(1, w / 240, h / 300); box.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; }
+  function scaleBox() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 300, s = Math.min(w / 240, h / 300);
+    box.style.transform = 'scale(' + s.toFixed(4) + ')';
+    bs = s > 1 ? Math.ceil(s * 4) / 4 : 1; if (wantDpr() !== dpr) fit();
+  }
   scaleBox(); if ('ResizeObserver' in window) new ResizeObserver(scaleBox).observe(root);
 };
 CODE['watch-flow-face'] = [
@@ -46563,7 +46568,8 @@ demos['watch-photos-face'] = function (st0, lx) {
   var ctx = cv.getContext('2d');
   var SW = 150, SH = 180;          // screen in CSS px, 0.833 aspect [measured: support still, screen 350 x 419 px]
   var GW = 416, K = SW / GW, GH = SH / K;   // art is drawn on a 416-unit-wide grid [estimated: 46 mm class, 416 x 496 px]
-  var dpr = 1, PW = 0, PH = 0;
+  var dpr = 1, PW = 0, PH = 0, bs = 1;   // bs: the box scale, rounded up to quarters, so the canvas stays sharp when the dialog enlarges the face
+  function wantDpr() { return Math.max(1, Math.min(4, Math.round((window.devicePixelRatio || 1) * bs * 2) / 2)); }
   function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function g2(c) { return c.getContext('2d'); }
 
@@ -46887,11 +46893,15 @@ demos['watch-photos-face'] = function (st0, lx) {
       else { stopAuto(); clearTimeout(idleT); clearTimeout(aodT); aodAt = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
     }).observe(root);
   } else idleT = setTimeout(startAuto, 100);
-  function fit() { dpr = Math.max(1, Math.min(3, Math.round((window.devicePixelRatio || 1) * 2) / 2)); build(); render(now()); }
-  lx.on(window, 'resize', function () { var d = Math.max(1, Math.min(3, Math.round((window.devicePixelRatio || 1) * 2) / 2)); if (d !== dpr) fit(); });
+  function fit() { dpr = wantDpr(); build(); render(now()); }
+  lx.on(window, 'resize', function () { if (wantDpr() !== dpr) fit(); });
   fit();
   var box = root.querySelector('.pf-sc');
-  function scaleBox() { var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(1, w / 240, h / 260); box.style.transform = s < 1 ? 'scale(' + s.toFixed(4) + ')' : ''; }
+  function scaleBox() {
+    var w = root.clientWidth || 360, h = root.clientHeight || 260, s = Math.min(w / 240, h / 260);
+    box.style.transform = 'scale(' + s.toFixed(4) + ')';
+    bs = s > 1 ? Math.ceil(s * 4) / 4 : 1; if (wantDpr() !== dpr) fit();
+  }
   scaleBox(); if ('ResizeObserver' in window) new ResizeObserver(scaleBox).observe(root);
 };
 CODE['watch-photos-face'] = [

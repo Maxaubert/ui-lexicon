@@ -7657,6 +7657,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [data-slug="wear-os-edge-collapse-list"] .wo-scr { position: absolute; border-radius: 50%; overflow: hidden; -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%); background: #000; outline: none; cursor: grab; touch-action: pan-y pinch-zoom; font-family: system-ui, Roboto, "Segoe UI", Helvetica, Arial, sans-serif; color: rgb(246,237,255); }
 [data-slug="wear-os-edge-collapse-list"].wo-eng .wo-scr { touch-action: none; }
 [data-slug="wear-os-edge-collapse-list"].wo-drag .wo-scr { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { [data-slug="wear-os-edge-collapse-list"] .wo-scr, [data-slug="wear-os-edge-collapse-list"] .wo-scr * { transition: none !important; } }
 [data-slug="wear-os-edge-collapse-list"] .wo-sheen { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.07), rgba(255,255,255,0) 60%), radial-gradient(60% 40% at 70% 92%, rgba(255,255,255,.025), rgba(255,255,255,0) 70%); }
 [data-slug="wear-os-edge-collapse-list"] .wo-it { position: absolute; left: 10em; top: 0; width: 172em; box-sizing: border-box; transform-origin: 50% 0; }
 [data-slug="wear-os-edge-collapse-list"] .wo-it > div { box-sizing: border-box; }
