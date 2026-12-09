@@ -42350,7 +42350,7 @@ demos['android-container-transform'] = function (st0, ctx) {
       b: 'Chapter nine was a lot to take in, so I think we need a little more time with it. Could we move this week to Thursday at seven instead? I will bring tea and the good biscuits.' },
     { n: 'Sam Rivera', c: ['#7CCFB8', '#3A9C84'], t: '2 hours', s: 'Pottery class', p: 'Our spot is booked for the 14th. Aprons are provided, the clay is extra.' },
     { n: 'Elena Rossi', c: ['#F19BB0', '#D2607E'], t: '6 hours', s: 'Recipe swap', p: 'The lemon cake is in the shared doc. Halve the sugar if you like it tart.' },
-    { n: 'Jonas Weber', c: ['#F2CF6B', '#D6A21F'], t: '8 hours', s: 'Running club', p: 'New route this week along the river path, about seven kilometres.' }];
+    { n: 'Theo Weber', c: ['#F2CF6B', '#D6A21F'], t: '8 hours', s: 'Running club', p: 'New route this week along the river path, about seven kilometres.' }];
   function av(m, size) { return '<span class="av" style="background:linear-gradient(150deg,' + m.c[0] + ',' + m.c[1] + ')' + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '">' + m.n.charAt(0) + '</span>'; }
   function rowHTML(m) {
     return '<div class="rc">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + '</span><span class="sj">' + m.s + '</span>' +
