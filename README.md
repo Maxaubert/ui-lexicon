@@ -9,13 +9,13 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-273 effects in 14 groups and 50 subsections. The groups follow what you are building (a button, a form, a list,
+283 effects in 14 groups and 51 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
 | Key | Group | Effects | Subsections, basic to advanced |
 |---|---|---|---|
-| `1` | Apple native | 28 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Mac, iPad and Watch |
+| `1` | Apple native | 38 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Home and Lock Screen · Mac, iPad and Watch |
 | `2` | Android native | 7 | Lock screen and system UI · Navigation |
 | `3` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
 | `4` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
@@ -32,15 +32,17 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
-lift, glass slider thumb, glass menu bubble, glass toolbar morph, tab bar minimize on scroll, glass merging and the glass
-dialog morph from its source button. Sheets and
-navigation has the Now Playing card expand, the zoom navigation transition, the interruptible push and edge-swipe back,
+lift, glass slider thumb, the iOS text loupe, glass menu bubble, glass toolbar morph, tab bar minimize on scroll, glass
+merging and the glass dialog morph from its source button. Sheets and
+navigation has the Now Playing card expand, the iOS message effects with Replay, the zoom navigation transition, the interruptible push and edge-swipe back,
 and the app open and close zoom. Gestures and scrolling has the lock screen button press hint, the interruptible spring
 hand-off, the momentum-projected corner throw and the iOS swipe-up to Home or the app switcher (it replaced the
 pause-to-reveal app switcher, and the old link still opens it; its Android twin is in Android native). System surfaces has the Dynamic Island Live Activity expand,
-Control Center open, the full iOS 26 Control Center, the glass lock slab swipe-up unlock and the glass cover sheet
-pull-down. Mac, iPad and Watch has the Stage Manager window swap, the iPad pointer morph and snap, the iPad pointer lift
-and highlight, the iPadOS flick-to-tile window, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid (watchOS 10 and 11 grid
+the AirPods setup card, NameDrop, Control Center open, the full iOS 26 Control Center, the glass lock slab swipe-up unlock
+and the glass cover sheet pull-down. Home and Lock Screen has the Spatial Scene parallax, the icon appearance switcher
+(Default, Dark, Clear and Tinted) and the StandBy clock. Mac, iPad and Watch has the Stage Manager window swap, the Mac
+Spaces swipe, the Mac Spotlight launcher, the iPad pointer morph and snap, the iPad pointer lift and highlight, the iPadOS
+flick-to-tile window, the Mac drag-edge tiling, the Digital Crown list fisheye, the Smart Stack and the Watch honeycomb app grid (watchOS 10 and 11 grid
 view). The older Apple-style effects (segmented control, wheel picker, liquid glass, sheet recede, jiggle mode, the
 Dynamic Island morph, symbol bounce, the Dock and genie effects and the rest) stay in the groups for what they build.
 

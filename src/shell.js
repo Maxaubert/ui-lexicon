@@ -89,6 +89,7 @@ var SUBICON = {
   'Sheets and navigation': 'M6 3h12v18H6zM6 10h12M11 12.5h2',
   'Gestures and scrolling': 'M16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 12h9M6 9l-3 3 3 3',
   'System surfaces': 'M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 14.5h14M7 18h10',
+  'Home and Lock Screen': 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM9.5 7.5h1.5M13 7.5h1.5M9.5 11h1.5M13 11h1.5M10.5 18.5h3',
   'Mac, iPad and Watch': 'M3 4h18v12H3zM7 13h10M12 16v4M8 20h8',
   /* Android native */
   'Lock screen and system UI': 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v4h-7zM8.5 13h7',
