@@ -6052,6 +6052,243 @@ circle.vc-l { fill: #fff; stroke: none; }
 [data-slug="ipados-flick-to-tile-window"] .hb i{position:absolute;left:50%;bottom:3px;width:56px;height:3px;margin-left:-28px;border-radius:2px;background:rgba(255,255,255,.85)}
 [data-slug="ipados-flick-to-tile-window"] .fg{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffffff40;border:1.3px solid #ffffffc0;box-sizing:border-box;opacity:0;pointer-events:none;z-index:70;transition:opacity .15s}
 
+/* iOS text loupe (native round 3): scoped by data-slug */
+[data-slug="ios-text-loupe"]{position:absolute;inset:0;background: #0f0f12;color: #ededec;overflow: hidden;font-family: -apple-system, system-ui, "Segoe UI", sans-serif;-webkit-user-select: none;user-select: none;-webkit-touch-callout: none;touch-action: pan-y pinch-zoom}
+[data-slug="ios-text-loupe"] .tl-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[data-slug="ios-text-loupe"] .tl-grip { position: absolute; left: 0; top: 0; cursor: text; outline: none; touch-action: pan-y pinch-zoom; border-radius: 12px; }
+[data-slug="ios-text-loupe"].tl-eng .tl-grip { touch-action: none; }
+[data-slug="ios-text-loupe"] .tl-grip:focus-visible { box-shadow: 0 0 0 2px #0a84ff; }
+[data-slug="ios-text-loupe"].tl-drag .tl-grip { cursor: grabbing; }
+[data-slug="ios-text-loupe"] .tl-fin { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(120, 120, 128, .22); box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 2px 6px rgba(0, 0, 0, .3); opacity: 0; pointer-events: none; transition: opacity .12s; }
+[data-slug="ios-text-loupe"] .tl-fin.on { opacity: 1; }
+[data-slug="ios-text-loupe"] .tl-fb { position: absolute; inset: 0; background: #0f0f12; }
+[data-slug="ios-text-loupe"] .tl-fb canvas { display: block; width: 100%; height: 100%; }
+[data-slug="ios-text-loupe"] .tl-fb[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { [data-slug="ios-text-loupe"] .tl-fin { transition: none; } }
+
+/* iOS message effects, Replay (native round 3): scoped by data-slug */
+[data-slug="ios-message-effects-replay"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;outline:none}
+[data-slug="ios-message-effects-replay"]:focus-visible{box-shadow:inset 0 0 0 2px #0a84ff}
+[data-slug="ios-message-effects-replay"] .me-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;cursor:default}
+[data-slug="ios-message-effects-replay"].arm .me-c{touch-action:none}
+
+/* iOS AirPods setup card (native round 3): scoped by data-slug */
+[data-slug="ios-airpods-setup-card"]{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="ios-airpods-setup-card"] button{font:inherit;-webkit-appearance:none;appearance:none;border:0;margin:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-slug="ios-airpods-setup-card"] button:focus,[data-slug="ios-airpods-setup-card"]:focus{outline:none}
+[data-slug="ios-airpods-setup-card"]:focus-visible{box-shadow:inset 0 0 0 3px rgba(10,132,255,.8)}
+[data-slug="ios-airpods-setup-card"] button:focus-visible{box-shadow:0 0 0 3px rgba(10,132,255,.8)}
+[data-slug="ios-airpods-setup-card"] .st{position:absolute;left:0;top:0;width:360px;height:540px;transform-origin:0 0}
+[data-slug="ios-airpods-setup-card"] .ph{position:absolute;left:16px;top:12px;width:246px;height:516px;border-radius:44px;background:linear-gradient(160deg,#55565d,#1b1c20 40%,#2e2f35);box-shadow:inset 0 0 0 1.5px #7a7b82,inset 0 0 0 4px #0b0b0d,0 12px 34px rgba(0,0,0,.65)}
+[data-slug="ios-airpods-setup-card"] .sv{position:absolute;left:7px;top:7px;width:232px;height:502px;border-radius:37px;overflow:hidden;-webkit-clip-path:inset(0 round 37px);clip-path:inset(0 round 37px);background:#000;isolation:isolate}
+[data-slug="ios-airpods-setup-card"] .ap-sc{position:absolute;left:0;top:0;width:393px;height:852px;transform-origin:0 0;transform:scale(.59033)}
+[data-slug="ios-airpods-setup-card"] .hm{position:absolute;left:0;top:0;width:393px;height:852px}
+[data-slug="ios-airpods-setup-card"] .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+[data-slug="ios-airpods-setup-card"] .di{position:absolute;left:134px;top:11px;width:125px;height:37px;border-radius:19px;background:#000}
+[data-slug="ios-airpods-setup-card"] .hi{position:absolute;left:131px;bottom:8px;width:131px;height:5px;border-radius:3px;background:#000;opacity:.85;pointer-events:none}
+[data-slug="ios-airpods-setup-card"] .ap-card{position:absolute;left:14px;right:14px;bottom:14px;height:420px;border-radius:44px;background:linear-gradient(180deg,rgba(243,240,250,.985),rgba(239,235,248,.985));box-shadow:0 0 0 .5px rgba(255,255,255,.7) inset,0 -2px 24px rgba(0,0,0,.18);visibility:hidden;color:#000;touch-action:pan-y pinch-zoom;will-change:transform}
+[data-slug="ios-airpods-setup-card"].arm .ap-card{touch-action:none}
+[data-slug="ios-airpods-setup-card"] .ttl{position:absolute;left:56px;right:56px;top:20px;text-align:center;font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:28px}
+[data-slug="ios-airpods-setup-card"] .x{position:absolute;right:16px;top:16px;width:30px;height:30px;border-radius:50%;background:transparent}
+[data-slug="ios-airpods-setup-card"] .x svg{display:block;width:30px;height:30px}
+[data-slug="ios-airpods-setup-card"] .art{position:absolute;left:50%;top:54px;width:232px;height:197px;margin-left:-116px}
+[data-slug="ios-airpods-setup-card"] .art svg,[data-slug="ios-airpods-setup-card"] .case svg{display:block;width:100%;height:100%;overflow:visible}
+[data-slug="ios-airpods-setup-card"] .ok{position:absolute;left:50%;top:204px;width:34px;height:34px;margin-left:52px;opacity:0;transform:scale(.6)}
+[data-slug="ios-airpods-setup-card"] .ok svg{display:block;width:34px;height:34px}
+[data-slug="ios-airpods-setup-card"] .note{position:absolute;left:34px;right:34px;top:248px;text-align:center;font-size:10.5px;line-height:13px;color:rgba(60,60,67,.55);letter-spacing:-.05px}
+[data-slug="ios-airpods-setup-card"] .ctl{position:absolute;left:0;right:0;top:298px}
+[data-slug="ios-airpods-setup-card"] .btn{position:absolute;left:24px;right:24px;height:50px;border-radius:25px;background:#3478f6;color:#fff;font-size:17px;font-weight:600;letter-spacing:-.4px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
+[data-slug="ios-airpods-setup-card"] .ap-bc{top:0}
+[data-slug="ios-airpods-setup-card"] .lnk{position:absolute;left:60px;right:60px;top:62px;text-align:center;font-size:15px;line-height:19px;color:rgba(60,60,67,.85);letter-spacing:-.2px}
+[data-slug="ios-airpods-setup-card"] .cing{position:absolute;left:0;right:0;top:334px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;color:rgba(60,60,67,.6);opacity:0;visibility:hidden}
+[data-slug="ios-airpods-setup-card"] .spin{position:relative;width:16px;height:16px}
+[data-slug="ios-airpods-setup-card"] .spin i{position:absolute;left:7px;top:0;width:2px;height:5px;border-radius:1px;background:#6e6e78;transform-origin:1px 8px}
+[data-slug="ios-airpods-setup-card"] .bd{top:330px;opacity:0;visibility:hidden}
+[data-slug="ios-airpods-setup-card"] .case{position:absolute;left:264px;top:286px;width:90px;height:92px;touch-action:manipulation}
+[data-slug="ios-airpods-setup-card"] .fin{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(255,255,255,.65),0 2px 6px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+
+/* iOS NameDrop (native round 3): scoped by data-slug */
+[data-slug="ios-namedrop"]{position:absolute;inset:0;background: #0f0f12;overflow: hidden;font-family: -apple-system, system-ui, "Segoe UI", sans-serif;-webkit-user-select: none;user-select: none;touch-action: pan-y pinch-zoom;outline: none;-webkit-tap-highlight-color: transparent}
+[data-slug="ios-namedrop"].nd-eng { touch-action: none; }
+[data-slug="ios-namedrop"]:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; }
+[data-slug="ios-namedrop"] .nd-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+[data-slug="ios-namedrop"].nd-drag .nd-c { cursor: grabbing; }
+
+/* iOS Spatial Scene parallax (native round 3): scoped by data-slug */
+[data-slug="ios-spatial-scene-parallax"]{position:absolute;inset:0;background: radial-gradient(ellipse at 50% 45%, #1c1d23 0, #0d0d10 72%);overflow: hidden;font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;-webkit-user-select: none;user-select: none;touch-action: pan-y pinch-zoom}
+[data-slug="ios-spatial-scene-parallax"] .ss-st { position: absolute; left: 0; top: 0; width: 360px; height: 540px; transform-origin: 0 0; -webkit-perspective: 1100px; perspective: 1100px; }
+[data-slug="ios-spatial-scene-parallax"] .ss-ph { position: absolute; left: 57px; top: 14px; width: 246px; height: 512px; border-radius: 44px; background: linear-gradient(160deg, #4a4b52, #1b1c20 40%, #2c2d33); box-shadow: inset 0 0 0 1.5px #75767d, inset 0 0 0 4px #0b0b0d, 0 12px 34px rgba(0, 0, 0, .55); will-change: transform; }
+[data-slug="ios-spatial-scene-parallax"] .ss-sc { position: absolute; left: 7px; top: 7px; width: 232px; height: 498px; border-radius: 37px; overflow: hidden; -webkit-clip-path: inset(0 round 37px); clip-path: inset(0 round 37px); background: #000; }
+[data-slug="ios-spatial-scene-parallax"] .ss-c { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+[data-slug="ios-spatial-scene-parallax"] .ss-gl { position: absolute; left: 0; top: 0; width: 360px; height: 540px; display: none; }
+[data-slug="ios-spatial-scene-parallax"].ss-webgl .ss-gl { display: block; }
+[data-slug="ios-spatial-scene-parallax"].ss-webgl .ss-ph { visibility: hidden; }
+[data-slug="ios-spatial-scene-parallax"] .ss-hit { position: absolute; inset: 0; outline: none; touch-action: pan-y pinch-zoom; cursor: default; }
+[data-slug="ios-spatial-scene-parallax"].ss-eng .ss-hit { touch-action: none; }
+[data-slug="ios-spatial-scene-parallax"] .ss-hit:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; border-radius: 14px; }
+
+/* iOS icon appearance switcher (native round 3): scoped by data-slug */
+[data-slug="ios-icon-appearance-switcher"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="ios-icon-appearance-switcher"]:focus-visible{box-shadow:inset 0 0 0 2px #0a84ff}
+[data-slug="ios-icon-appearance-switcher"] .st{position:absolute;left:0;top:0;width:421px;height:880px;transform-origin:0 0}
+[data-slug="ios-icon-appearance-switcher"] .ph{position:absolute;left:0;top:0;width:421px;height:880px;border-radius:70px;background:linear-gradient(90deg,#9c9ea3 0,#e9eaec 2.2%,#c4c6ca 4%,#bfc1c5 96%,#eceef0 97.8%,#9a9ca1 100%);box-shadow:inset 0 0 0 1px #7d7f84,0 18px 40px rgba(0,0,0,.6)}
+[data-slug="ios-icon-appearance-switcher"] .ph:before{content:"";position:absolute;left:5px;top:5px;right:5px;bottom:5px;border-radius:65px;background:#050506;box-shadow:inset 0 0 0 1px #2a2a2c}
+[data-slug="ios-icon-appearance-switcher"] .ph i{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#8e9095,#d4d6da)}
+[data-slug="ios-icon-appearance-switcher"] .ph .b1{left:-3px;top:150px;height:30px}
+[data-slug="ios-icon-appearance-switcher"] .ph .b2{left:-3px;top:215px;height:62px}
+[data-slug="ios-icon-appearance-switcher"] .ph .b3{left:-3px;top:292px;height:62px}
+[data-slug="ios-icon-appearance-switcher"] .ph .b4{right:-3px;top:240px;height:96px}
+[data-slug="ios-icon-appearance-switcher"] .ias-sc{position:absolute;left:14px;top:14px;width:393px;height:852px;border-radius:56px;overflow:hidden;-webkit-clip-path:inset(0 round 56px);clip-path:inset(0 round 56px);background:#123;isolation:isolate}
+[data-slug="ios-icon-appearance-switcher"] .ias-hc{position:absolute;left:0;top:0;width:393px;height:852px}
+[data-slug="ios-icon-appearance-switcher"] .sh{position:absolute;left:13px;top:639px;width:367px;height:202px;border-radius:38px;overflow:hidden;-webkit-clip-path:inset(0 round 38px);clip-path:inset(0 round 38px);isolation:isolate;color:#fff}
+[data-slug="ios-icon-appearance-switcher"] .bkw{position:absolute;left:0;top:0;width:473px;height:932px}
+[data-slug="ios-icon-appearance-switcher"] .bk{position:absolute;left:0;top:0;width:473px;height:932px;-webkit-filter:blur(15px) saturate(1.4) brightness(1.03);filter:blur(15px) saturate(1.4) brightness(1.03)}
+[data-slug="ios-icon-appearance-switcher"] .ias-gl{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 100%);box-shadow:inset 0 1.2px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.22)}
+[data-slug="ios-icon-appearance-switcher"] .tn{position:absolute;inset:0;opacity:0;background:rgb(40,90,210)}
+[data-slug="ios-icon-appearance-switcher"] .in{position:absolute;inset:0}
+[data-slug="ios-icon-appearance-switcher"] .sun{position:absolute;left:22px;top:24px;width:22px;height:22px}
+[data-slug="ios-icon-appearance-switcher"] .ttl{position:absolute;left:0;right:0;top:24px;height:22px;line-height:22px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.2px}
+[data-slug="ios-icon-appearance-switcher"] .sz{position:absolute;right:20px;top:20px;width:30px;height:30px;cursor:pointer}
+[data-slug="ios-icon-appearance-switcher"] .sz i{position:absolute;box-sizing:border-box;border:1.4px solid #fff;transition:background-color .2s ease-out}
+[data-slug="ios-icon-appearance-switcher"] .sz .s1{left:3px;top:15px;width:7px;height:7px;border-radius:2px}
+[data-slug="ios-icon-appearance-switcher"] .sz .s2{left:12px;top:7px;width:15px;height:15px;border-radius:4px}
+[data-slug="ios-icon-appearance-switcher"] .sz.lg .s2,[data-slug="ios-icon-appearance-switcher"] .sz.sm .s1{background:#fff}
+[data-slug="ios-icon-appearance-switcher"] .op{position:absolute;top:70px;width:84px;height:110px;margin-left:-42px;cursor:pointer}
+[data-slug="ios-icon-appearance-switcher"] .op:nth-of-type(1){left:15.5%}
+[data-slug="ios-icon-appearance-switcher"] .pi{position:absolute;left:12px;top:3px;width:60px;height:60px}
+[data-slug="ios-icon-appearance-switcher"] .lb{position:absolute;left:-20px;right:-20px;top:76px;height:26px;text-align:center;white-space:nowrap;font-size:15px;line-height:26px;font-weight:500;letter-spacing:-.15px}
+[data-slug="ios-icon-appearance-switcher"] .lb span{display:inline-block;padding:0 12px;border-radius:13px;background-color:rgba(255,255,255,0);transition:color .2s ease-out,background-color .2s ease-out}
+[data-slug="ios-icon-appearance-switcher"] .lb.on span{background-color:rgba(255,255,255,.22)}
+[data-slug="ios-icon-appearance-switcher"] .so b{position:absolute;left:-12px;right:-12px;top:0;bottom:0;border-radius:13px;background:rgba(255,255,255,.22);opacity:0;transition:opacity .2s ease-out}
+[data-slug="ios-icon-appearance-switcher"] .lb span,[data-slug="ios-icon-appearance-switcher"] .so span{position:relative;color:rgb(112,112,112);mix-blend-mode:plus-lighter;transition:color .2s ease-out}
+[data-slug="ios-icon-appearance-switcher"] .on b{opacity:1}
+
+[data-slug="ios-icon-appearance-switcher"] .tc{position:absolute;left:0;right:0;top:0;height:380px;opacity:0;visibility:hidden;transform-origin:50% 230px}
+[data-slug="ios-icon-appearance-switcher"] .sl{position:absolute;left:30px;right:30px;height:32px;border-radius:16px;cursor:pointer;touch-action:pan-y pinch-zoom}
+[data-slug="ios-icon-appearance-switcher"].arm .sl{touch-action:none}
+[data-slug="ios-icon-appearance-switcher"] .hue{top:208px;background:linear-gradient(90deg,#ef3b36 0,#f58a2f 11%,#f3d93f 21%,#9be04b 31%,#45d86e 40%,#43dcc8 52%,#3c9cf0 62%,#2f63e8 70%,#7a4ff0 80%,#c246e6 88%,#f0386a 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+[data-slug="ios-icon-appearance-switcher"] .lit{top:263px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+[data-slug="ios-icon-appearance-switcher"] .th{position:absolute;top:-1px;width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border-radius:50%;border:3.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+[data-slug="ios-icon-appearance-switcher"] .sw{position:absolute;top:319px;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+[data-slug="ios-icon-appearance-switcher"] .sw svg{width:24px;height:24px}
+[data-slug="ios-icon-appearance-switcher"] .w0{left:19.6%;background:linear-gradient(180deg,#d5c8bb,#b5a594)}
+[data-slug="ios-icon-appearance-switcher"] .w1{left:39.7%;background:rgba(0,0,0,.1)}
+[data-slug="ios-icon-appearance-switcher"] .w2{left:59.9%;background:#3f72ea}
+[data-slug="ios-icon-appearance-switcher"] .w3{cursor:default;left:80.2%;background:linear-gradient(180deg,#3a70f0,#2453d8)}
+[data-slug="ios-icon-appearance-switcher"] .sw.on{box-shadow:0 0 0 3.5px #fff}
+[data-slug="ios-icon-appearance-switcher"] .sw.on svg{width:26px;height:26px}
+[data-slug="ios-icon-appearance-switcher"] .sg{position:absolute;left:50%;height:36px;opacity:0;visibility:hidden;display:flex}
+[data-slug="ios-icon-appearance-switcher"] .so{position:relative;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14.5px;font-weight:500;letter-spacing:-.1px}
+[data-slug="ios-icon-appearance-switcher"] .so b{left:0;right:0;border-radius:18px;background:rgba(255,255,255,.2)}
+[data-slug="ios-icon-appearance-switcher"] .so span{color:rgb(115,115,115)}
+[data-slug="ios-icon-appearance-switcher"] .lb.on span,[data-slug="ios-icon-appearance-switcher"] .so.on span{color:#fff;mix-blend-mode:normal;font-weight:600}
+[data-slug="ios-icon-appearance-switcher"] .sgA{width:250px;margin-left:-125px}
+[data-slug="ios-icon-appearance-switcher"] .sgA .so{width:125px}
+[data-slug="ios-icon-appearance-switcher"] .sgA .so b{left:3px;right:3px}
+[data-slug="ios-icon-appearance-switcher"] .sgB{width:210px;margin-left:-105px}
+[data-slug="ios-icon-appearance-switcher"] .sgB .so{width:70px}
+[data-slug="ios-icon-appearance-switcher"] .fg{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.32);box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 2px 8px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
+[data-slug="ios-icon-appearance-switcher"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="ios-icon-appearance-switcher"] .lb span,[data-slug="ios-icon-appearance-switcher"] .so b,[data-slug="ios-icon-appearance-switcher"] .fg{transition:none}}
+
+/* iOS StandBy clock (native round 3): scoped by data-slug */
+[data-slug="ios-standby-clock"]{position:absolute;inset:0;background:#202328;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none}
+[data-slug="ios-standby-clock"]:focus-visible{box-shadow:inset 0 0 0 2px #0a84ff}
+[data-slug="ios-standby-clock"] .sb-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;cursor:grab}
+[data-slug="ios-standby-clock"].sb-arm .sb-c{touch-action:none}
+[data-slug="ios-standby-clock"].sb-drag .sb-c{cursor:grabbing}
+[data-slug="ios-standby-clock"] .sb-fin{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(255,255,255,.65),0 2px 6px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .15s}
+[data-slug="ios-standby-clock"] .sb-fin.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="ios-standby-clock"] .sb-fin{transition:none}}
+
+/* Mac Spaces swipe (native round 3): scoped by data-slug */
+[data-slug="mac-spaces-swipe"]{position:absolute;inset:0;background: #0f0f12;color: #ededec;overflow: hidden;font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;-webkit-user-select: none;user-select: none;-webkit-touch-callout: none;touch-action: pan-y pinch-zoom;-webkit-tap-highlight-color: transparent}
+[data-slug="mac-spaces-swipe"] .sp-st { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+[data-slug="mac-spaces-swipe"] .sp-floor { position: absolute; left: 20px; top: 214px; width: 320px; height: 46px; background: radial-gradient(50% 60% at 50% 30%, rgba(120, 124, 140, .16), rgba(120, 124, 140, 0)); }
+[data-slug="mac-spaces-swipe"] .sp-mon { position: absolute; left: 12px; top: 10px; width: 300px; height: 174.5px; border-radius: 7px; background: #070708; box-shadow: 0 0 0 1px #8d8d93, 0 0 0 1.6px #2c2c30, 0 10px 22px rgba(0, 0, 0, .55); }
+[data-slug="mac-spaces-swipe"] .sp-scr { position: absolute; left: 6px; top: 6px; width: 288px; height: 162px; overflow: hidden; background: #000; border-radius: 1.5px; }
+[data-slug="mac-spaces-swipe"] .sp-strip { position: absolute; left: 0; top: 0; width: 2589px; height: 720px; transform-origin: 0 0; will-change: transform; }
+[data-slug="mac-spaces-swipe"] .sp-strip canvas { position: absolute; top: 0; width: 1280px; height: 720px; }
+[data-slug="mac-spaces-swipe"] .sp-fade { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; opacity: 0; pointer-events: none; }
+[data-slug="mac-spaces-swipe"] .sp-neck { position: absolute; left: 142px; top: 180px; width: 40px; height: 44px; background: linear-gradient(90deg, #6f6f74, #c9c9ce 30%, #e2e2e6 50%, #b9b9be 72%, #6a6a6f); }
+[data-slug="mac-spaces-swipe"] .sp-neck::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); }
+[data-slug="mac-spaces-swipe"] .sp-foot { position: absolute; left: 110px; top: 222px; width: 104px; height: 7px; border-radius: 2px 2px 4px 4px; background: linear-gradient(#e6e6ea, #a7a7ad 60%, #5d5d62); box-shadow: 0 5px 9px rgba(0, 0, 0, .6); }
+[data-slug="mac-spaces-swipe"] .sp-padw { position: absolute; left: 236px; top: 196px; width: 108px; height: 58px; filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .6)); }
+[data-slug="mac-spaces-swipe"] .sp-pad { position: absolute; left: 0; top: 0; overflow: visible; }
+[data-slug="mac-spaces-swipe"] .sp-dot { position: absolute; left: 0; top: 0; width: 10px; height: 6.4px; margin: -3.2px 0 0 -5px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, rgba(255, 255, 255, .78), rgba(255, 255, 255, .42) 70%); box-shadow: 0 0 0 .8px rgba(255, 255, 255, .75), 0 0 7px rgba(255, 255, 255, .35); opacity: 0; transition: opacity .12s; }
+[data-slug="mac-spaces-swipe"] .sp-dot.on { opacity: 1; }
+[data-slug="mac-spaces-swipe"] .sp-grip { position: absolute; inset: 0; cursor: grab; outline: none; border-radius: 14px; touch-action: pan-y pinch-zoom; }
+[data-slug="mac-spaces-swipe"].sp-eng .sp-grip { touch-action: none; }
+[data-slug="mac-spaces-swipe"].sp-drag .sp-grip { cursor: grabbing; }
+[data-slug="mac-spaces-swipe"] .sp-grip:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; }
+@media (prefers-reduced-motion: reduce) { [data-slug="mac-spaces-swipe"] .sp-dot { transition: none; } }
+
+/* Mac Spotlight launcher (native round 3): scoped by data-slug */
+[data-slug="mac-spotlight-launcher"]{position:absolute;inset:0;overflow:hidden;background:#a9d3e4;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+[data-slug="mac-spotlight-launcher"]:focus-visible{box-shadow:inset 0 0 0 2px #0a84ff}
+[data-slug="mac-spotlight-launcher"] .sl-st{position:absolute;left:0;top:0;width:640px;height:462px;transform-origin:0 0}
+[data-slug="mac-spotlight-launcher"] .sl-wp,[data-slug="mac-spotlight-launcher"] .sl-wp svg{position:absolute;left:0;top:0;width:640px;height:462px;display:block}
+[data-slug="mac-spotlight-launcher"] .sl-mb{position:absolute;left:0;top:0;width:640px;height:26px;display:flex;align-items:center;gap:19px;padding-left:20px;box-sizing:border-box;font-size:13px;line-height:26px;color:rgba(0,0,0,.85);letter-spacing:-.1px}
+[data-slug="mac-spotlight-launcher"] .sl-mb b{font-weight:700}
+[data-slug="mac-spotlight-launcher"] .sl-sys{width:13px;height:15px;margin-right:-1px;fill:rgba(0,0,0,.85);flex:none}
+[data-slug="mac-spotlight-launcher"] .sl-mr{margin-left:auto;margin-right:14px;display:flex;align-items:center;gap:15px}
+[data-slug="mac-spotlight-launcher"] .sl-mr svg{display:block;flex:none}
+[data-slug="mac-spotlight-launcher"] .sl-dk{position:absolute;left:50%;bottom:6px;height:56px;padding:0 7px;display:flex;align-items:center;gap:3px;transform:translateX(-50%);border-radius:19px;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 8px 22px rgba(20,40,60,.18),inset 0 1px .5px rgba(255,255,255,.75),inset 0 0 0 .6px rgba(255,255,255,.5)}
+[data-slug="mac-spotlight-launcher"] .sl-dk>span{display:block;width:46px;height:46px;flex:none}
+[data-slug="mac-spotlight-launcher"] .sl-dk>span svg{width:100%;height:100%;display:block}
+[data-slug="mac-spotlight-launcher"] .sl-dk>i{display:block;width:1px;height:40px;margin:0 4px;background:rgba(40,48,52,.22)}
+[data-slug="mac-spotlight-launcher"] .sl-l{position:absolute;left:0;top:0;width:582px;height:52px;transform-origin:291px 0;will-change:transform,opacity}
+[data-slug="mac-spotlight-launcher"] .sl-cap,[data-slug="mac-spotlight-launcher"] .sl-c{position:absolute;top:0;box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.36));-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(1.1);backdrop-filter:blur(14px) saturate(1.6) brightness(1.1);box-shadow:0 7px 20px rgba(20,40,60,.2),0 1px 3px rgba(20,40,60,.14),inset 0 1.2px .6px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 0 .6px rgba(255,255,255,.55)}
+[data-slug="mac-spotlight-launcher"] .sl-cap{left:0;height:52px;width:582px;border-radius:26px;overflow:hidden;cursor:text;touch-action:pan-y pinch-zoom}
+[data-slug="mac-spotlight-launcher"].sl-arm .sl-cap{touch-action:none}
+[data-slug="mac-spotlight-launcher"] .sl-c{left:0;width:50px;height:50px;top:1px;border-radius:50%;cursor:default;display:grid;place-items:center;transition:background-color .12s}
+[data-slug="mac-spotlight-launcher"] .sl-c svg{width:27px;height:27px;fill:none;stroke:rgba(30,36,40,.78);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-slug="mac-spotlight-launcher"] .sl-c.on{background:#2f86f6;box-shadow:0 7px 20px rgba(20,60,140,.25),0 1px 3px rgba(20,40,60,.14),inset 0 1.2px .6px rgba(255,255,255,.55),inset 0 0 0 .6px rgba(255,255,255,.3)}
+[data-slug="mac-spotlight-launcher"] .sl-c.on svg{stroke:#fff;stroke-width:1.7}
+[data-slug="mac-spotlight-launcher"] .sl-c.pr{filter:brightness(.92)}
+[data-slug="mac-spotlight-launcher"] .sl-sr{position:absolute;left:0;top:0;right:0;height:52px;display:flex;align-items:center}
+[data-slug="mac-spotlight-launcher"] .sl-mg{flex:none;width:25px;height:25px;margin:0 10px 0 16px;fill:none;stroke:rgba(30,36,40,.72);stroke-width:2;stroke-linecap:round}
+[data-slug="mac-spotlight-launcher"] .sl-tx{flex:1 1 auto;min-width:0;display:flex;align-items:center;height:52px;white-space:nowrap;overflow:hidden}
+[data-slug="mac-spotlight-launcher"] .sl-q{flex:none;font-size:22px;font-weight:600;letter-spacing:-.2px;color:rgba(20,26,22,.92)}
+[data-slug="mac-spotlight-launcher"] .sl-ph{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:22px;font-weight:400;letter-spacing:-.2px;color:rgba(30,38,40,.66)}
+[data-slug="mac-spotlight-launcher"] .sl-ca{flex:none;width:1.7px;height:25px;margin:0 1px;background:rgba(30,34,38,.85);border-radius:1px;animation:sl-blink 1.06s steps(1) infinite}
+[data-slug="mac-spotlight-launcher"].sl-off .sl-ca{animation-play-state:paused}
+@keyframes sl-blink{0%{opacity:1}50%{opacity:0}}
+[data-slug="mac-spotlight-launcher"] .sl-gh{flex:0 1 auto;min-width:0;display:none;align-items:center;height:24px;margin-left:4px;padding:0 7px 0 6px;border-radius:5px;background:rgba(255,255,255,.32);font-size:13.5px;color:rgba(40,48,52,.5);overflow:hidden}
+[data-slug="mac-spotlight-launcher"] .sl-gh b{flex:none;display:block;width:9px;height:1.2px;margin-right:8px;background:rgba(40,48,52,.42)}
+[data-slug="mac-spotlight-launcher"] .sl-gn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-slug="mac-spotlight-launcher"] .sl-kb{flex:none;display:none;align-items:center;gap:9px;margin:0 16px 0 8px;font-size:12px;color:rgba(40,48,52,.5)}
+[data-slug="mac-spotlight-launcher"] .sl-k1{display:block;width:9px;height:9px;border:1.3px solid rgba(40,48,52,.42);border-radius:2.5px;box-sizing:border-box}
+[data-slug="mac-spotlight-launcher"] .sl-k2{display:block;width:5px;height:5px;border-radius:50%;background:rgba(40,48,52,.42)}
+[data-slug="mac-spotlight-launcher"] .sl-ti{flex:none;width:26px;height:26px;margin:0 14px 0 8px;display:none}
+[data-slug="mac-spotlight-launcher"] .sl-ti svg,[data-slug="mac-spotlight-launcher"] .sl-ri svg{width:100%;height:100%;display:block;overflow:visible}
+[data-slug="mac-spotlight-launcher"] .sl-ls{position:absolute;left:0;right:0;top:52px;padding:2px 7px 0}
+[data-slug="mac-spotlight-launcher"] .sl-r{display:flex;align-items:center;height:50px;padding:0 10px;border-radius:12px;cursor:default}
+[data-slug="mac-spotlight-launcher"] .sl-r.on{background:rgba(30,50,60,.1)}
+[data-slug="mac-spotlight-launcher"] .sl-r.pr{background:rgba(30,50,60,.2)}
+[data-slug="mac-spotlight-launcher"] .sl-ri{flex:none;width:30px;height:30px;margin-right:12px}
+[data-slug="mac-spotlight-launcher"] .sl-rt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+[data-slug="mac-spotlight-launcher"] .sl-rn{font-size:14px;line-height:18px;color:rgba(20,26,22,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="mac-spotlight-launcher"] .sl-rm{font-size:12px;line-height:16px;color:rgba(40,48,52,.52);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="mac-spotlight-launcher"] .sl-cur{position:absolute;left:0;top:0;width:24px;height:24px;margin:-3px 0 0 -5px;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+[data-slug="mac-spotlight-launcher"] .sl-cur svg{width:24px;height:24px;display:block}
+[data-slug="mac-spotlight-launcher"] .sl-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){[data-slug="mac-spotlight-launcher"] .sl-ca{animation:none}[data-slug="mac-spotlight-launcher"] .sl-c{transition:none}}
+
+/* Mac drag-edge tiling (native round 3): scoped by data-slug */
+[data-slug="mac-drag-edge-tiling"]{position:absolute;inset:0;background: #0f0f12;color: #ededec;overflow: hidden;font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;-webkit-user-select: none;user-select: none;-webkit-touch-callout: none;touch-action: pan-y pinch-zoom;-webkit-tap-highlight-color: transparent}
+[data-slug="mac-drag-edge-tiling"] .dt-st { position: absolute; left: 0; top: 0; width: 360px; height: 260px; transform-origin: 0 0; }
+[data-slug="mac-drag-edge-tiling"] .dt-floor { position: absolute; left: 20px; top: 214px; width: 320px; height: 46px; background: radial-gradient(50% 60% at 50% 30%, rgba(120, 124, 140, .16), rgba(120, 124, 140, 0)); }
+[data-slug="mac-drag-edge-tiling"] .dt-mon { position: absolute; left: 6px; top: 7px; width: 348px; height: 201px; border-radius: 7px; background: #070708; box-shadow: 0 0 0 1px #8d8d93, 0 0 0 1.6px #2c2c30, 0 10px 22px rgba(0, 0, 0, .55); }
+[data-slug="mac-drag-edge-tiling"] .dt-scr { position: absolute; left: 6px; top: 6px; width: 336px; height: 189px; overflow: hidden; background: #000; border-radius: 1.5px; }
+[data-slug="mac-drag-edge-tiling"] .dt-cv { position: absolute; left: 0; top: 0; width: 336px; height: 189px; }
+[data-slug="mac-drag-edge-tiling"] .dt-neck { position: absolute; left: 160px; top: 204px; width: 40px; height: 32px; background: linear-gradient(90deg, #6f6f74, #c9c9ce 30%, #e2e2e6 50%, #b9b9be 72%, #6a6a6f); }
+[data-slug="mac-drag-edge-tiling"] .dt-neck::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); }
+[data-slug="mac-drag-edge-tiling"] .dt-foot { position: absolute; left: 128px; top: 234px; width: 104px; height: 7px; border-radius: 2px 2px 4px 4px; background: linear-gradient(#e6e6ea, #a7a7ad 60%, #5d5d62); box-shadow: 0 5px 9px rgba(0, 0, 0, .6); }
+[data-slug="mac-drag-edge-tiling"] .dt-grip { position: absolute; inset: 0; cursor: default; outline: none; border-radius: 14px; touch-action: pan-y pinch-zoom; }
+[data-slug="mac-drag-edge-tiling"].dt-eng .dt-grip { touch-action: none; }
+[data-slug="mac-drag-edge-tiling"] .dt-grip:focus-visible { box-shadow: inset 0 0 0 2px #0a84ff; }
+
 /* ===== Apple native: the rest of System surfaces, then the Mac, iPad and Watch ===== */
 /* Control Center open */
 .acn{position:absolute;inset:0;container-type:size;background:#0f0f12;color:#ededec;overflow:hidden;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;outline:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
@@ -6557,7 +6794,7 @@ circle.vc-l { fill: #fff; stroke: none; }
 .asa .asa-cap.asa-on, .asa .asa-src.asa-on { opacity: 1; }
 .asa .asa-hint { height: 13%; display: flex; align-items: center; color: #6e5246; font-size: 3cqw; letter-spacing: 0.02em; }
 
-/* ===== Android native: the shared Pixel kit, once for all seven cards (scoped by [data-pk]) ===== */
+/* ===== Android native: the shared Pixel kit, once for all eleven cards (scoped by [data-pk]) ===== */
 /* Google Sans Flex is shipped below as a subset under the SIL Open Font License 1.1. Its notice and licence:
 
 Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex)
@@ -7009,3 +7246,204 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [data-slug="predictive-back-cross-activity-peek"] .ez.r{right:0}
 [data-slug="predictive-back-cross-activity-peek"] .sbx{position:absolute;inset:0;pointer-events:none;z-index:3}
 [data-slug="predictive-back-cross-activity-peek"] .fg{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#1d1b2038;box-shadow:0 0 0 3px #1d1b2070;opacity:0;pointer-events:none;z-index:6}
+
+/* ===== Android native: native round 3 (Live Updates chip, container transform, Material You palette, Circle to Search), scoped by data-slug; the kit above styles the Pixel ===== */
+/* Android Live Updates chip (native round 3) */
+[data-slug="android-live-updates-chip"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-slug="android-live-updates-chip"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-live-updates-chip"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-live-updates-chip"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-live-updates-chip"] .luc-sc{touch-action:pan-y;cursor:default}
+/* status chip: light translucent pill in the light theme [measured on Android 16 QPR1 footage], geometry from the Android doc crops at 3 px per dp [measured] */
+[data-slug="android-live-updates-chip"] .luc-ch{position:relative;display:block;flex:none;height:24px;width:78px;margin-left:3px;border-radius:12px;background:rgba(216,222,226,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden;color:#1D2125;pointer-events:none}
+[data-slug="android-live-updates-chip"] .luc-ch .cg{position:absolute;left:15px;top:5px;width:14px;height:14px}
+[data-slug="android-live-updates-chip"] .luc-ch .cg svg{display:block;width:14px;height:14px;fill:currentColor}
+[data-slug="android-live-updates-chip"] .luc-ch em{position:absolute;left:34px;top:0;line-height:24px;font-style:normal;font-size:14px;font-weight:500;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-ch .luc-cs{position:absolute;inset:0;background:#1D2125;opacity:0}
+/* heads-up card: container and content are separate so the container can lead [measured footage frames 46-54] */
+[data-slug="android-live-updates-chip"] .hu{position:absolute;left:15px;top:70px;width:382px;height:119px;z-index:30;border-radius:20px;background:rgba(207,214,218,.975);box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.10);opacity:0;pointer-events:none}
+[data-slug="android-live-updates-chip"] .luc-hc{position:absolute;left:15px;top:70px;width:382px;height:119px;z-index:31;opacity:0;pointer-events:none;color:#1F2326}
+[data-slug="android-live-updates-chip"] .luc-hc .ai{position:absolute;left:16px;top:13px;width:34px;height:34px}
+[data-slug="android-live-updates-chip"] .luc-hc .ai svg{display:block;width:34px;height:34px}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt{position:absolute;left:67px;top:13px;right:50px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt span{font-size:14px;font-weight:400;color:#5B6166;font-variant-numeric:tabular-nums}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-tt i.dt{font-style:normal;margin:0 3px}
+/* tile crop ends below the first icon row; labels on the bright part of the wallpaper get a firmer shadow [estimated, the launcher draws a soft label shadow] */
+[data-slug="android-live-updates-chip"] .pk-app span{text-shadow:0 0 calc(3*var(--dp)) rgba(0,0,0,.75),0 0 calc(7*var(--dp)) rgba(0,0,0,.4),0 calc(1*var(--dp)) calc(1*var(--dp)) rgba(0,0,0,.5)}
+[data-slug="android-live-updates-chip"] .luc-hc .luc-ts{position:absolute;left:67px;top:34px;font-size:14px;line-height:20px;color:#5B6166;white-space:nowrap}
+[data-slug="android-live-updates-chip"] .luc-hc .cv{position:absolute;right:16px;top:15px;width:26px;height:19px;border-radius:9px;background:rgba(60,64,67,.08);display:grid;place-items:center;color:#3C4043}
+[data-slug="android-live-updates-chip"] .luc-hc .cv svg{width:17px;height:17px;fill:currentColor}
+[data-slug="android-live-updates-chip"] .luc-hc .bt{position:absolute;top:70px;height:33px;width:172px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:14px;font-weight:500;overflow:hidden}
+[data-slug="android-live-updates-chip"] .luc-hc .b1{left:15px;background:#C8221F}
+[data-slug="android-live-updates-chip"] .luc-hc .b2{left:195px;background:#4B4F54}
+[data-slug="android-live-updates-chip"] .luc-hc .bt svg{width:17px;height:17px;fill:currentColor;flex:none}
+[data-slug="android-live-updates-chip"] .luc-hc .bt i{position:absolute;inset:0;background:#fff;opacity:0}
+[data-slug="android-live-updates-chip"] .fg{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2.5px rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s;z-index:60}
+[data-slug="android-live-updates-chip"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-live-updates-chip"] .fg{transition:none}}
+/* Android container transform (native round 3) */
+[data-slug="android-container-transform"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-container-transform"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-container-transform"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-container-transform"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-container-transform"] .ctf-sc{background:#F3F6FB;touch-action:pan-y;cursor:default;color:#1A1C20}
+/* Material 3 light surfaces, blue seed [doc M3 roles]. Measured from a footage frame: list #F3F6FB, search pill #F8FAFC, pressed #E6E8EC, top bar #EBF0FB [measured]. Cards #F8FAFD and nav #EDF1F9 [estimated: the dithered gif gives no clean sample] */
+[data-slug="android-container-transform"] .lst{position:absolute;left:0;top:0;width:412px;height:915px;transform-origin:206px 420px}
+[data-slug="android-container-transform"] .srch{position:absolute;left:16px;top:56px;width:380px;height:56px;border-radius:28px;background:#F8FAFC;display:flex;align-items:center;padding:0 12px 0 16px;gap:14px;color:#44474F;font-size:16px}
+[data-slug="android-container-transform"] .srch svg{width:24px;height:24px;fill:currentColor;flex:none}
+[data-slug="android-container-transform"] .srch em{flex:1;font-style:normal}
+[data-slug="android-container-transform"] .srch .av{position:static;width:32px;height:32px;font-size:14px}
+[data-slug="android-container-transform"] .row{position:absolute;left:16px;width:380px;height:112px;border-radius:16px;background:#F8FAFD}
+[data-slug="android-container-transform"] .rc{position:absolute;left:0;top:0;width:380px;height:112px;overflow:hidden;border-radius:inherit}
+[data-slug="android-container-transform"] .av{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:500;letter-spacing:.2px;flex:none;box-shadow:inset 0 -2px 6px rgba(0,0,0,.08)}
+[data-slug="android-container-transform"] .rc .av{left:16px;top:16px}
+[data-slug="android-container-transform"] .rc .nm{position:absolute;left:68px;top:15px;font-size:14px;font-weight:500;line-height:20px;color:#1A1C20}
+[data-slug="android-container-transform"] .rc .tm{position:absolute;right:16px;top:15px;font-size:12px;line-height:20px;color:#44474F}
+[data-slug="android-container-transform"] .rc .sj{position:absolute;left:68px;top:35px;font-size:14px;font-weight:500;line-height:20px;color:#1A1C20}
+[data-slug="android-container-transform"] .rc .pv{position:absolute;left:68px;top:57px;width:262px;font-size:14px;line-height:20px;color:#44474F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-slug="android-container-transform"] .rc .ctf-sr{position:absolute;right:12px;top:44px;width:24px;height:24px;fill:#44474F}
+/* pressed state layer and ripple [doc M3: pressed state layer on on-surface; opacities .05 + .07 tuned to the gif pressed grey #E6E8EC, estimated] */
+[data-slug="android-container-transform"] .sl{position:absolute;inset:0;background:#1A1C20;opacity:0;pointer-events:none}
+[data-slug="android-container-transform"] .rw{position:absolute;left:0;top:0;border-radius:50%;background:rgba(26,28,32,.07);opacity:0;pointer-events:none}
+[data-slug="android-container-transform"] .ctf-fab{position:absolute;left:340px;top:739px;width:56px;height:56px;border-radius:16px;background:#C3EFCF;color:#0B2716;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.28),0 4px 8px 3px rgba(0,0,0,.14);z-index:3}
+[data-slug="android-container-transform"] .ctf-fab svg{width:24px;height:24px;fill:currentColor}
+[data-slug="android-container-transform"] .ctf-nav{position:absolute;left:0;top:811px;width:412px;height:104px;background:#EDF1F9;z-index:5}
+[data-slug="android-container-transform"] .ctf-nav i{position:absolute;top:16px;width:64px;height:32px;margin-left:-32px;border-radius:16px;display:grid;place-items:center;color:#44474F}
+[data-slug="android-container-transform"] .ctf-nav i.on{background:#D4E3FF;color:#001B3E}
+[data-slug="android-container-transform"] .ctf-nav svg{width:24px;height:24px;fill:currentColor}
+/* the one moving container [doc MaterialContainerTransform: single masked container, contents cross-fade inside it] */
+[data-slug="android-container-transform"] .ct{position:absolute;left:0;top:0;width:10px;height:10px;overflow:hidden;z-index:4;display:none;background:#F8FAFD;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+[data-slug="android-container-transform"] .ct .ctf-cs,[data-slug="android-container-transform"] .ct .ce{position:absolute;left:0;top:0;transform-origin:0 0}
+[data-slug="android-container-transform"] .ct .ctf-cs{width:380px;height:112px}
+[data-slug="android-container-transform"] .hb{position:absolute;left:0;top:0;width:412px;height:124px;z-index:4;opacity:0;display:none;overflow:hidden}
+[data-slug="android-container-transform"] .hb .tp{position:absolute;left:0;top:0;width:412px;height:124px;background:#EBF0FB}
+[data-slug="android-container-transform"] .hb .bk,[data-slug="android-container-transform"] .hb .ctf-kb{position:absolute;top:58px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#1A1C20;overflow:hidden}
+[data-slug="android-container-transform"] .hb .bk{left:16px;background:#FDFDFF}
+[data-slug="android-container-transform"] .hb .ctf-kb{right:12px}
+[data-slug="android-container-transform"] .hb .bk svg,[data-slug="android-container-transform"] .hb .ctf-kb svg{position:relative;width:24px;height:24px;fill:currentColor}
+[data-slug="android-container-transform"] .hb .bk b{position:absolute;inset:0;border-radius:50%;background:#1A1C20;opacity:0}
+[data-slug="android-container-transform"] .hb .ctf-tt{position:absolute;left:70px;right:70px;top:57px;text-align:center;font-size:18px;line-height:24px;color:#1A1C20}
+[data-slug="android-container-transform"] .hb .ctf-ts{position:absolute;left:70px;right:70px;top:81px;text-align:center;font-size:12px;line-height:16px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd{position:absolute;left:12px;width:388px;border-radius:20px;background:#fff}
+[data-slug="android-container-transform"] .ce .cd .av{left:16px;top:16px}
+[data-slug="android-container-transform"] .ce .cd .nm{position:absolute;left:68px;top:17px;font-size:14px;font-weight:500;line-height:20px}
+[data-slug="android-container-transform"] .ce .cd .tm{position:absolute;left:68px;top:37px;font-size:12px;line-height:16px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd .ctf-sr{position:absolute;right:16px;top:24px;width:24px;height:24px;fill:#44474F}
+[data-slug="android-container-transform"] .ce .cd .to{position:absolute;left:16px;top:72px;font-size:14px;line-height:20px;color:#44474F}
+[data-slug="android-container-transform"] .ce .cd p{position:absolute;left:16px;top:104px;width:356px;margin:0;font-size:16px;line-height:24px;color:#1A1C20}
+[data-slug="android-container-transform"] .ce .cd .bt{position:absolute;bottom:16px;width:172px;height:40px;border-radius:20px;background:#E9EDF6;display:grid;place-items:center;font-size:14px;font-weight:500;color:#1A1C20}
+[data-slug="android-container-transform"] .fg{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(48,52,60,.30);box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 3px 12px rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .12s}
+[data-slug="android-container-transform"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-container-transform"] .fg{transition:none}}
+/* Android Material You palette (native round 3) */
+[data-slug="android-material-you-palette"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-material-you-palette"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-material-you-palette"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-material-you-palette"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-material-you-palette"] .myp-sc{touch-action:pan-y pinch-zoom;cursor:default;background:var(--bg)}
+/* status bar follows the scheme [measured on a footage frame: light text in dark, dark text in light] */
+[data-slug="android-material-you-palette"] .myp-sc>.pk-sb{color:var(--on-surface)}
+[data-slug="android-material-you-palette"] .myp-sc>.pk-sb .pk-bat b{color:var(--bg)}
+[data-slug="android-material-you-palette"] .myp-sc>.pk-handle{background:var(--on-surface);opacity:.9}
+/* top row [measured f001/f190: close 40dp at x 44, "Colors" 22dp at x 87, Apply 70 x 48 dp ending 25dp from the right, centre y 85] */
+[data-slug="android-material-you-palette"] .xb{position:absolute;left:24px;top:65px;width:40px;height:40px;border-radius:20px;background:var(--xbg);color:var(--on-surface);display:grid;place-items:center}
+[data-slug="android-material-you-palette"] .xb svg{width:22px;height:22px;fill:currentColor}
+[data-slug="android-material-you-palette"] .ttl{position:absolute;left:87px;top:70px;font-size:22px;line-height:30px;font-weight:500;color:var(--on-surface);letter-spacing:0}
+[data-slug="android-material-you-palette"] .myp-ap{position:absolute;right:25px;top:61px;width:70px;height:48px;border-radius:24px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:15px;font-weight:500;overflow:hidden}
+/* phone preview card [measured f001: 0.50 W x 0.50 H, top 0.16 H, about 22dp corners; launcher = the kit home scaled 0.5] */
+[data-slug="android-material-you-palette"] .pv{position:absolute;left:103px;top:146px;width:206px;height:458px;border-radius:22px;overflow:hidden;background:#3a3050;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+[data-slug="android-material-you-palette"] .pv .pvi{position:absolute;left:0;top:0;width:412px;height:915px;transform:scale(.5);transform-origin:0 0}
+[data-slug="android-material-you-palette"] .pv .wps{position:absolute;inset:0;width:412px;height:915px;display:block}
+[data-slug="android-material-you-palette"] .pv .pk-glance i{display:none}
+[data-slug="android-material-you-palette"] .pv .pk-glance{top:64px}
+[data-slug="android-material-you-palette"] .pv .pk-glance b{font-size:20px}
+/* search bar takes the scheme: container fill and a primary outline [measured footage frames] */
+[data-slug="android-material-you-palette"] .pv .pk-search{background:var(--sb-bg);box-shadow:inset 0 0 0 5px var(--primary);right:calc(84*var(--dp))}
+/* the separate round button right of the pill (52dp, 8dp gap), same fill and outline [measured a light footage frame] */
+[data-slug="android-material-you-palette"] .pv .sbx{position:absolute;right:calc(24*var(--dp));top:calc(808*var(--dp));width:calc(52*var(--dp));height:calc(52*var(--dp));border-radius:50%;background:var(--sb-bg);box-shadow:inset 0 0 0 5px var(--primary);display:grid;place-items:center;color:var(--on-surface-v)}
+[data-slug="android-material-you-palette"] .pv .sbx svg{width:calc(24*var(--dp));height:calc(24*var(--dp));display:block}
+/* lower panel [measured: x 20..392 dp, y 624..807 dp, about 28dp corners] */
+[data-slug="android-material-you-palette"] .pn{position:absolute;left:20px;top:624px;width:372px;height:183px;border-radius:28px;background:var(--panel);overflow:hidden}
+[data-slug="android-material-you-palette"] .cap{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:12.5px;line-height:18px;color:var(--on-surface-v);white-space:nowrap}
+[data-slug="android-material-you-palette"] .row{position:absolute;left:0;top:47px;width:372px;height:56px;overflow:hidden;touch-action:pan-y}
+[data-slug="android-material-you-palette"] .rin{position:absolute;left:0;top:0;height:56px;width:900px}
+[data-slug="android-material-you-palette"] .rset{position:absolute;left:0;top:0;height:56px;width:900px}
+/* swatch: top half primary, lower left secondary, lower right tertiary; 42dp, 52dp pitch [measured f001/f190] */
+[data-slug="android-material-you-palette"] .sw{position:absolute;top:7px;width:42px;height:42px}
+[data-slug="android-material-you-palette"] .sw i{position:absolute;inset:0;border-radius:21px;overflow:hidden;display:block}
+[data-slug="android-material-you-palette"] .sw b{position:absolute;inset:-5.5px;border-radius:26.5px;border:2.5px solid var(--primary);opacity:0;display:block}
+[data-slug="android-material-you-palette"] .myp-dk{position:absolute;left:20px;top:128px;font-size:16px;line-height:24px;color:var(--on-surface)}
+/* M3 switch 52 x 32 [doc M3 switch tokens] */
+[data-slug="android-material-you-palette"] .swc{position:absolute;left:297px;top:126px;width:52px;height:32px;border-radius:16px;background:var(--trk);box-shadow:inset 0 0 0 2px var(--trk-b)}
+[data-slug="android-material-you-palette"] .swc i{position:absolute;left:0;top:0;width:28px;height:28px;margin:2px;border-radius:50%;background:var(--thm);display:grid;place-items:center}
+[data-slug="android-material-you-palette"] .swc i svg{width:16px;height:16px;fill:var(--thm-ic)}
+/* segmented chips [measured: centre y 847 dp, selected chip 172 dp wide with an icon] */
+[data-slug="android-material-you-palette"] .myp-ch{position:absolute;top:827px;height:40px;border-radius:20px;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px;font-weight:500;white-space:nowrap}
+[data-slug="android-material-you-palette"] .myp-ch svg{width:18px;height:18px;fill:currentColor}
+[data-slug="android-material-you-palette"] .c1{left:55px}
+[data-slug="android-material-you-palette"] .c2{left:240px}
+[data-slug="android-material-you-palette"] .rp{position:absolute;border-radius:50%;pointer-events:none;background:var(--on-surface);opacity:0}
+[data-slug="android-material-you-palette"] .fg{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 2px 10px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .1s}
+[data-slug="android-material-you-palette"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-material-you-palette"] .fg{transition:none}}
+/* Android Circle to Search (native round 3) */
+[data-slug="android-circle-to-search"]{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1c1d23 0,#0d0d10 72%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;outline:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+[data-slug="android-circle-to-search"]:focus-visible{box-shadow:inset 0 0 0 2px #8ab4f8}
+[data-slug="android-circle-to-search"] .st{position:absolute;left:0;top:0;width:440px;height:943px;transform-origin:0 0}
+[data-slug="android-circle-to-search"] .st>.pk{position:absolute;left:7px;top:7px}
+[data-slug="android-circle-to-search"] .cts-sc{touch-action:pan-y pinch-zoom;cursor:default}
+[data-slug="android-circle-to-search"].arm .cts-sc{touch-action:none}
+[data-slug="android-circle-to-search"] .L{position:absolute;left:0;top:0;width:412px;height:915px;pointer-events:none}
+[data-slug="android-circle-to-search"] .cap{z-index:1}
+/* edge glow: four Google colours, strongest at the bottom and the lower sides [measured footage; hex estimated] */
+[data-slug="android-circle-to-search"] .cts-gl{z-index:2;opacity:0;overflow:hidden;will-change:opacity}
+[data-slug="android-circle-to-search"] .cts-gl .wash{position:absolute;inset:0;background:linear-gradient(100deg,rgba(66,133,244,.20),rgba(120,170,255,.08) 45%,rgba(52,168,83,.10) 100%)}
+[data-slug="android-circle-to-search"] .cts-gl b{position:absolute;display:block;mix-blend-mode:screen}
+/* scrim with an undimmed hole at the selection [measured footage bottom row: about 40 % black] */
+[data-slug="android-circle-to-search"] .hole{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:14px;z-index:3;pointer-events:none;box-shadow:0 0 0 1600px rgba(0,0,0,0)}
+[data-slug="android-circle-to-search"] .lr{position:absolute;left:0;top:0;width:150px;height:90px;margin:-45px 0 0 -40px;z-index:4;pointer-events:none;opacity:0;border-radius:50%;filter:blur(14px);mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 22% 55%,#4285F4 0,rgba(66,133,244,0) 42%),radial-gradient(ellipse at 52% 50%,#34A853 0,rgba(52,168,83,0) 40%),radial-gradient(ellipse at 80% 50%,#FBBC04 0,rgba(251,188,4,0) 38%)}
+/* corner brackets [measured footage: white, rounded joins] */
+[data-slug="android-circle-to-search"] .bx{position:absolute;left:0;top:0;width:10px;height:10px;z-index:5;pointer-events:none;opacity:0}
+[data-slug="android-circle-to-search"] .bx i{position:absolute;width:26px;height:26px;border:0 solid #fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.35))}
+[data-slug="android-circle-to-search"] .bx .c1{left:-2px;top:-2px;border-top-width:3px;border-left-width:3px;border-top-left-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c2{right:-2px;top:-2px;border-top-width:3px;border-right-width:3px;border-top-right-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c3{left:-2px;bottom:-2px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:16px}
+[data-slug="android-circle-to-search"] .bx .c4{right:-2px;bottom:-2px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:16px}
+[data-slug="android-circle-to-search"] .cts-stk{z-index:6;overflow:visible}
+[data-slug="android-circle-to-search"] .cts-stk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* top row: close, wordmark, history and overflow [measured footage row 2; doc 9to5Google 2025-01-22] */
+[data-slug="android-circle-to-search"] .cts-tb{z-index:7;opacity:0}
+[data-slug="android-circle-to-search"] .cts-tb .rb{position:absolute;top:46px;width:40px;height:40px;border-radius:20px;background:rgba(32,33,36,.42);display:grid;place-items:center;color:#fff}
+[data-slug="android-circle-to-search"] .cts-tb .rb svg{width:22px;height:22px;fill:currentColor}
+[data-slug="android-circle-to-search"] .cts-tb .wm{position:absolute;left:0;width:412px;top:52px;text-align:center;color:#fff;font-size:23px;font-weight:500;letter-spacing:-.3px;line-height:28px;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* search bar [measured footage: 88 % wide, about 56 dp, centre at 91.5 % of the height] */
+[data-slug="android-circle-to-search"] .cts-bar{position:absolute;left:25px;top:809px;width:362px;height:56px;border-radius:28px;z-index:8;opacity:0;background:rgba(240,244,251,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;padding:0 8px 0 16px;gap:4px;color:#1f1f1f;pointer-events:none}
+[data-slug="android-circle-to-search"] .cts-bar .pk-ic{margin:0 -18px 0 -17px}
+[data-slug="android-circle-to-search"] .cts-bar em{flex:1;min-width:0;margin-left:10px;font-style:normal;font-size:17px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="android-circle-to-search"] .cts-bar .mi{width:36px;height:40px;display:grid;place-items:center}
+[data-slug="android-circle-to-search"] .cts-bar .cts-rd{width:40px;height:40px;border-radius:20px;background:#e3e8f1;display:grid;place-items:center}
+[data-slug="android-circle-to-search"] .cts-bar .mi svg,[data-slug="android-circle-to-search"] .cts-bar .cts-rd svg,[data-slug="android-circle-to-search"] .sh .mi svg{width:22px;height:22px;fill:currentColor}
+/* results sheet [measured footage: near white, 28 dp top corners, peek top at about 51 % of the height] */
+[data-slug="android-circle-to-search"] .sh{position:absolute;left:0;top:0;width:412px;height:960px;z-index:9;background:#f8f9fc;border-radius:28px 28px 0 0;box-shadow:0 -1px 10px rgba(0,0,0,.14);transform:translateY(960px);pointer-events:none;color:#1f1f1f;overflow:hidden}
+[data-slug="android-circle-to-search"] .sh .hd{position:absolute;left:190px;top:10px;width:32px;height:4px;border-radius:2px;background:#c4c7cc}
+[data-slug="android-circle-to-search"] .sh .cts-fld{position:absolute;left:12px;right:12px;top:26px;height:52px;display:flex;align-items:center;gap:10px;padding:0 6px 0 10px}
+[data-slug="android-circle-to-search"] .sh .cts-fld .pk-ic{margin:0 -17px 0 -16px}
+[data-slug="android-circle-to-search"] .sh .th{position:relative;width:40px;height:40px;border-radius:9px;overflow:hidden;flex:none;background:#dde3ea}
+[data-slug="android-circle-to-search"] .sh .th>div{position:absolute;left:0;top:0;width:412px;height:915px;transform-origin:0 0}
+[data-slug="android-circle-to-search"] .sh .cts-fld em{flex:1;font-style:normal;font-size:17px;color:#5f6368;white-space:nowrap}
+[data-slug="android-circle-to-search"] .sh .mi{width:36px;height:40px;display:grid;place-items:center;color:#444746}
+[data-slug="android-circle-to-search"] .sh .pl{position:absolute;left:18px;top:79px;height:3px;border-radius:2px;width:0;background:#0b57d0}
+[data-slug="android-circle-to-search"] .sh .ln{position:absolute;left:18px;right:18px;top:80px;height:1px;background:#dfe3eb}
+[data-slug="android-circle-to-search"] .sh .gr{position:absolute;left:14px;top:98px;width:384px;display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
+[data-slug="android-circle-to-search"] .sh .cl{min-width:0}
+[data-slug="android-circle-to-search"] .sh .cts-tl{position:relative;height:210px;border-radius:16px;background:#e8eaf0;overflow:hidden}
+[data-slug="android-circle-to-search"] .sh .cts-tl .im{position:absolute;inset:0;opacity:0}
+[data-slug="android-circle-to-search"] .sh .cts-tl .im .ri{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+[data-slug="android-circle-to-search"] .sh .cp{height:46px;padding:7px 4px 0;opacity:0}
+[data-slug="android-circle-to-search"] .sh .cp b{display:block;font-size:13px;font-weight:500;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-slug="android-circle-to-search"] .sh .cp span{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:#5f6368;white-space:nowrap}
+[data-slug="android-circle-to-search"] .sh .cp span i{width:14px;height:14px;border-radius:7px;flex:none}
+[data-slug="android-circle-to-search"] .fg{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2.5px rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s}
+[data-slug="android-circle-to-search"] .fg.on{opacity:1}
+@media (prefers-reduced-motion: reduce){[data-slug="android-circle-to-search"] .fg{transition:none}}
