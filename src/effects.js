@@ -29999,18 +29999,21 @@ demos['ios-text-loupe'] = function (st0, ctx) {
   // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
   // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
   // same state, so the demo carries on where it was.
-  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
+  var lostN = 0, farT = 0, gone = false, lostH = null;   // gone: the demo was closed, so a late retry must not build a context
   function freshCanvas() { var c = document.createElement('canvas'); c.className = 'tl-c'; c.setAttribute('aria-hidden', 'true'); return c; }
   function glMake() {
     clearTimeout(farT);
     if (gone || gl || glDead || !vis || !glbTake(root, glFree, glMake)) return;
     var c = freshCanvas();
     if (!setupGL(c)) { glbGive(root); glNone(); return; }
-    ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c) return; glFree(); if (++lostN > 2) glNone(); else glbLater(root, glMake); });
+    lostH = function (e) { e.preventDefault(); if (cv !== c) return; glFree(); if (++lostN > 2) glNone(); else glbLater(root, glMake); };
+    c.addEventListener('webglcontextlost', lostH);   // removed again in glFree, so scroll passes do not pile up listeners
     cv.replaceWith(c); cv = c; fit(); render(); kick();
   }
   function glFree() {
-    clearTimeout(farT); glbGive(root); if (!gl) return;
+    clearTimeout(farT); glbGive(root);
+    if (lostH) { cv.removeEventListener('webglcontextlost', lostH); lostH = null; }
+    if (!gl) return;
     var g = gl; gl = null;
     if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
     var c = freshCanvas(); cv.replaceWith(c); cv = c;
@@ -32070,18 +32073,21 @@ demos['ios-spatial-scene-parallax'] = function (st0, ctx) {
   // The WebGL context comes from the site's shared budget (glbTake): it is made while the tile is on screen and given
   // back 0.7 s after it leaves, when a nearer tile needs it, or when the demo is closed. A new context starts from the
   // same state, so the demo carries on where it was.
-  var lostN = 0, farT = 0, gone = false;   // gone: the demo was closed, so a late retry must not build a context
+  var lostN = 0, farT = 0, gone = false, lostH = null;   // gone: the demo was closed, so a late retry must not build a context
   function freshCanvas() { var c = document.createElement('canvas'); c.className = 'ss-gl'; c.setAttribute('aria-hidden', 'true'); return c; }
   function glMake() {
     clearTimeout(farT);
     if (gone || gl || glDead || !vis || !glbTake(root, glFree, glMake)) return;
     var c = freshCanvas();
     if (!setupGL(c)) { glbGive(root); glNone(); return; }
-    ctx.on(c, 'webglcontextlost', function (e) { e.preventDefault(); if (glc !== c) return; glFree(); if (++lostN > 2) glNone(); else glbLater(root, glMake); });
+    lostH = function (e) { e.preventDefault(); if (glc !== c) return; glFree(); if (++lostN > 2) glNone(); else glbLater(root, glMake); };
+    c.addEventListener('webglcontextlost', lostH);   // removed again in glFree, so scroll passes do not pile up listeners
     glc.replaceWith(c); glc = c; root.classList.add('ss-webgl'); fit();
   }
   function glFree() {
-    clearTimeout(farT); glbGive(root); if (!gl) return;
+    clearTimeout(farT); glbGive(root);
+    if (lostH) { glc.removeEventListener('webglcontextlost', lostH); lostH = null; }
+    if (!gl) return;
     var g = gl; gl = null;
     if (!g.isContextLost()) { var lx = g.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); }
     var c = freshCanvas(); glc.replaceWith(c); glc = c; root.classList.remove('ss-webgl'); if (!gone) render();
@@ -33599,13 +33605,15 @@ demos['mac-spotlight-launcher'] = function (st0, ctx) {
   var SCOPES = ['Applications', 'Files', 'Actions', 'Clipboard'];
 
   // ---------- invented content (no real apps, files or people; app names are made-up compounds) ----------
-  function sq(g1, g2, inner) {   // macOS-style app tile: rounded square, vertical gradient, light rim
-    var id = 'sl' + Math.random().toString(36).slice(2, 8);
+  function sq(g1, g2, inner) {   // macOS-style app tile: rounded square, vertical gradient, light rim; ic() puts in a fresh gradient id per use
+    var id = '@G@';
     return '<svg viewBox="0 0 30 30"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g1 + '"/><stop offset="1" stop-color="' + g2 + '"/></linearGradient></defs>' +
       '<rect x="1.5" y="1.5" width="27" height="27" rx="6.2" fill="url(#' + id + ')"/>' + inner +
       '<rect x="1.75" y="1.75" width="26.5" height="26.5" rx="6" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".5"/></svg>';
   }
   var W = 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var icN = 0, icB = 'sl' + Math.random().toString(36).slice(2, 6);
+  function ic(k) { return ICON[k].replace(/@G@/g, icB + (++icN)); }   // one icon can show in the Dock, a result row and the field at once: each copy needs its own id
   var ICON = {
     tide: sq('#4fd8de', '#1a72c8', '<path d="M6.5 13.2c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 3-1.6 3.8-1.2" ' + W + '/><path d="M6.5 18.6c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 3-1.6 3.8-1.2" ' + W + ' opacity=".7"/>'),
     tree: sq('#6fd38a', '#23955a', '<path d="M15 6.5l-6 9h3.6l-4 5.8h12.8l-4-5.8H21z" fill="#fff"/><rect x="14" y="21" width="2" height="3.4" rx=".6" fill="#fff"/>'),
@@ -33627,8 +33635,8 @@ demos['mac-spotlight-launcher'] = function (st0, ctx) {
   };
   (function () {   // Dock: invented app icons only [measured: the evidence desktop has a Dock at the bottom]
     var d = q$('.sl-dk'), ks = ['tide', 'tree', 'tally', 'plane', 'quill', 'sun', 'harbor', 'timer', 'note'], h = '';
-    ks.forEach(function (k) { h += '<span>' + ICON[k] + '</span>'; });
-    d.innerHTML = h + '<i></i><span>' + ICON.folder + '</span>';
+    ks.forEach(function (k) { h += '<span>' + ic(k) + '</span>'; });
+    d.innerHTML = h + '<i></i><span>' + ic('folder') + '</span>';
   })();
   // k: 0 app, 1 file, 2 action, 3 clipboard
   var DB = [
@@ -33691,14 +33699,14 @@ demos['mac-spotlight-launcher'] = function (st0, ctx) {
   function buildRows() {
     var h = '';
     rows.forEach(function (r, i) {
-      h += '<div class="sl-r' + (i === sel ? ' on' : '') + '" role="option" data-r="' + i + '"><span class="sl-ri">' + ICON[r.i] + '</span><span class="sl-rt"><span class="sl-rn"></span>' + (r.m ? '<span class="sl-rm"></span>' : '') + '</span></div>';
+      h += '<div class="sl-r' + (i === sel ? ' on' : '') + '" role="option" data-r="' + i + '"><span class="sl-ri">' + ic(r.i) + '</span><span class="sl-rt"><span class="sl-rn"></span>' + (r.m ? '<span class="sl-rm"></span>' : '') + '</span></div>';
     });
     elLs.innerHTML = h;
     [].forEach.call(elLs.children, function (e, i) { e.querySelector('.sl-rn').textContent = rows[i].n; var m = e.querySelector('.sl-rm'); if (m) m.textContent = rows[i].m; });
     elQ.textContent = query;
     var top = hits[0];
     elGn.textContent = top ? (top.k === 0 ? top.n + ' app' : top.n) : '';
-    elTi.innerHTML = top ? ICON[top.i] : '';
+    elTi.innerHTML = top ? ic(top.i) : '';
   }
   function markSel() { [].forEach.call(elLs.children, function (e, i) { e.className = 'sl-r' + (i === sel ? ' on' : '') + (i === press ? ' pr' : ''); }); }
   function setScope(i) {
@@ -42342,7 +42350,7 @@ demos['android-container-transform'] = function (st0, ctx) {
       b: 'Chapter nine was a lot to take in, so I think we need a little more time with it. Could we move this week to Thursday at seven instead? I will bring tea and the good biscuits.' },
     { n: 'Sam Rivera', c: ['#7CCFB8', '#3A9C84'], t: '2 hours', s: 'Pottery class', p: 'Our spot is booked for the 14th. Aprons are provided, the clay is extra.' },
     { n: 'Elena Rossi', c: ['#F19BB0', '#D2607E'], t: '6 hours', s: 'Recipe swap', p: 'The lemon cake is in the shared doc. Halve the sugar if you like it tart.' },
-    { n: 'Theo Weber', c: ['#F2CF6B', '#D6A21F'], t: '8 hours', s: 'Running club', p: 'New route this week along the river path, about seven kilometres.' }];
+    { n: 'Jonas Weber', c: ['#F2CF6B', '#D6A21F'], t: '8 hours', s: 'Running club', p: 'New route this week along the river path, about seven kilometres.' }];
   function av(m, size) { return '<span class="av" style="background:linear-gradient(150deg,' + m.c[0] + ',' + m.c[1] + ')' + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '">' + m.n.charAt(0) + '</span>'; }
   function rowHTML(m) {
     return '<div class="rc">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + '</span><span class="sj">' + m.s + '</span>' +
@@ -42356,7 +42364,7 @@ demos['android-container-transform'] = function (st0, ctx) {
       '<div class="cd" style="top:0;height:332px">' + av(m) + '<span class="nm">' + m.n + '</span><span class="tm">' + m.t + ' ago</span>' + gl(STAR, 'ctf-sr') +
       '<span class="to">To me, ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>' + body + '<br><br>' + first(m) + '</p>' +
       '<span class="bt" style="left:16px">Reply</span><span class="bt" style="left:200px">Reply all</span></div>' +
-      '<div class="cd" style="top:340px;height:360px">' + av({ n: 'Kai', c: ['#9FC3A0', '#5E9A63'] }) + '<span class="nm">Me</span><span class="tm">4 min ago</span>' + gl(STAR, 'ctf-sr') +
+      '<div class="cd" style="top:340px;height:360px">' + av({ n: 'Me', c: ['#9FC3A0', '#5E9A63'] }) + '<span class="nm">Me</span><span class="tm">4 min ago</span>' + gl(STAR, 'ctf-sr') +
       '<span class="to">To ' + first(m) + ', ' + first(o[0]) + ' and ' + first(o[3]) + '</span><p>Thursday works for me. I will check the calendar tonight and confirm with everyone by tomorrow morning.</p></div>'];
   }
   sc.innerHTML =
