@@ -69,6 +69,7 @@ var SUBICON = {
   /* Text and numbers */
   'Text reveals': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   'Glowing and moving type': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  'Breaking and falling type': 'M4 4h8M8 4v6M15 10l4 2-2 4-4-2zM8.5 14.5l3 .8-.8 3-3-.8zM3 21h18',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
   /* Heroes and backgrounds */
   'Hero section and centrepieces': 'M4 4h16v7H4zM4 15h16M4 19.5h10',

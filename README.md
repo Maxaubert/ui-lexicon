@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-294 effects in 15 groups and 54 subsections. The groups follow what you are building (a button, a form, a list,
+301 effects in 15 groups and 55 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -25,9 +25,9 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `8` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
 | `9` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `0` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
-| the key right of `0` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
+| the key right of `0` | Text and numbers | 22 | Text reveals · Glowing and moving type · Breaking and falling type · Numbers and boards |
 | the next key | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
-| the second key right of `P` | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the second key right of `P` | Page and scroll | 16 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key next to that one | Images and media | 14 | Compare and reveal · Distort and filter |
 | none | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
 
