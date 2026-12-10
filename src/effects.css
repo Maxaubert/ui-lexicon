@@ -7899,3 +7899,45 @@ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(52,199,1
 .fx-demo[data-slug="physics-lanyard-badge"] .plb-fb-strap { position: absolute; left: 50%; top: 0; width: 5%; height: 24%; transform: translateX(-50%); background: repeating-linear-gradient(0deg, #16161a 0 3px, #1b1b20 3px 4px); box-shadow: inset 2px 0 0 #0c0c0f, inset -2px 0 0 #0c0c0f; }
 .fx-demo[data-slug="physics-lanyard-badge"] .plb-fb-clip { position: absolute; left: 50%; top: 22.5%; width: 7%; height: 4%; transform: translateX(-50%); border-radius: 3px; background: linear-gradient(#a9aab0, #6d6e74); }
 .fx-demo[data-slug="physics-lanyard-badge"] .plb-fb-card { position: absolute; left: 50%; top: 27%; height: 56%; aspect-ratio: 0.711; transform: translateX(-50%) rotate(-3deg); transform-origin: 50% 0; border-radius: 5.6% / 4%; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+
+/* ===== fx round 7, batch 3 ===== */
+/* ---------- Cloth banner in wind (fx round 7) ---------- */
+[data-slug="cloth-banner-in-wind"] { position: absolute; inset: 0; overflow: hidden; background: #26324a; -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; outline: none; cursor: default; contain: layout paint; }
+[data-slug="cloth-banner-in-wind"].cbw-arm { touch-action: none; }
+[data-slug="cloth-banner-in-wind"].cbw-hov { cursor: grab; }
+[data-slug="cloth-banner-in-wind"].cbw-drag { cursor: grabbing; }
+[data-slug="cloth-banner-in-wind"] > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* ---------- Infinite pan canvas (fx round 7) ---------- */
+[data-slug="infinite-pan-canvas"] { position: absolute; inset: 0; overflow: hidden; background: #05060a; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; outline: none; }
+[data-slug="infinite-pan-canvas"].ipc-drag { cursor: grabbing; }
+[data-slug="infinite-pan-canvas"].ipc-arm { touch-action: none; }
+[data-slug="infinite-pan-canvas"]:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
+[data-slug="infinite-pan-canvas"] .ipc-st { position: absolute; inset: 0; }
+[data-slug="infinite-pan-canvas"] .ipc-st canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- 3D slice blinds reveal (fx round 7) ---------- */
+[data-slug="3d-slice-blinds-reveal"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 50% 42%, #24252c 0%, #17181d 55%, #0f1013 100%); cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+[data-slug="3d-slice-blinds-reveal"] .sbr-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+[data-slug="3d-slice-blinds-reveal"] .sbr-floor { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.55) 0%, rgba(0,0,0,.28) 45%, rgba(0,0,0,0) 72%); pointer-events: none; }
+
+/* ---------- Paper plane fold and send (fx round 7) ---------- */
+.fx-demo[data-slug="paper-plane-fold-and-send"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(70% 80% at 50% 42%, #2a2d36 0%, #1d1f26 55%, #15161b 100%); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; contain: layout paint; cursor: pointer; outline: none; }
+.fx-demo[data-slug="paper-plane-fold-and-send"]:focus-visible { box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+.fx-demo[data-slug="paper-plane-fold-and-send"] .pps-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Spring shape morph (fx round 7) ---------- */
+.fx-demo[data-slug="spring-shape-morph"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 62% 70% at 50% 46%, #1c2030 0%, #151822 45%, #0f1115 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; cursor: pointer; contain: layout paint; }
+.fx-demo[data-slug="spring-shape-morph"] > svg { position: absolute; left: 50%; top: 50%; height: 56%; aspect-ratio: 1 / 1; width: auto; max-height: 170px; overflow: visible; transform: translate(-50%, -50%); display: block; }
+.fx-demo[data-slug="spring-shape-morph"] > .fsm-glow { position: absolute; left: 50%; top: 50%; height: 92%; aspect-ratio: 1 / 1; max-height: 280px; border-radius: 50%; pointer-events: none; will-change: transform; }
+.fx-demo[data-slug="spring-shape-morph"] > svg .fsm-badge { will-change: transform; }
+
+/* ---------- Scribble underline (fx round 7) ---------- */
+[data-slug="scribble-underline"] { position: absolute; inset: 0; overflow: hidden; background: #fefaee; color: #340824; container-type: inline-size; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; contain: layout paint; }
+[data-slug="scribble-underline"] .su-row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI Variable Text", Roboto, system-ui, Arial, sans-serif; font-weight: 500; font-size: 36px; font-size: clamp(22px, 9cqw, 60px); letter-spacing: -0.015em; padding-bottom: .2em; }
+[data-slug="scribble-underline"] .su-link { position: relative; display: inline-block; margin: 0 .45em -.417em; padding-bottom: .417em; cursor: pointer; outline: none; line-height: 1.1; }
+[data-slug="scribble-underline"] .su-word { display: block; white-space: nowrap; }
+[data-slug="scribble-underline"] .su-box { position: absolute; left: 0; width: 100%; top: 1.1em; height: .417em; color: #e55050; pointer-events: none; }
+[data-slug="scribble-underline"] .su-box svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+[data-slug="scribble-underline"] .su-box svg.su-rm { opacity: 0; transition: opacity .2s ease; }
+[data-slug="scribble-underline"] .su-box svg.su-rm.su-on { opacity: 1; }
