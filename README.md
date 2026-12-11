@@ -55,7 +55,7 @@ snap back and the Live Updates chip. Navigation has the Android swipe-up to Home
 swipe-up card in Apple native), the Recents carousel, the predictive back cross-activity peek and the container
 transform. Personalisation and search has the Material You palette (wallpaper colours worked out in HCT) and Circle to
 Search. These eleven phone cards draw the same Pixel from one shared kit (status bar, home screen, look-alike app icons, Quick
-Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1. Watch has the Galaxy Watch bezel scroll
+Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1. The variable weight wave, shader glyph fill and word-dragging trail tiles embed glyph outlines of the Archivo and Outfit fonts under the same licence; its full text is in src/effects.js. Watch has the Galaxy Watch bezel scroll
 and bezel picker (a rotating bezel with 24 detents, from Samsung's bezel guide) and the Wear OS edge-collapse list (the
 TransformingLazyColumn maths from the androidx source). They draw their own watches and use the system font.
 

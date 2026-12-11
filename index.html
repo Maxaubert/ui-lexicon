@@ -12030,7 +12030,7 @@ demos['fluid-cursor'] = function (st, x) {
   try { gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (err) { gl = null; }
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return fail();
   var lose = gl.getExtension('WEBGL_lose_context');
-  x.offs.push(function () { if (lose) lose.loseContext(); });
+  x.offs.push(function () { if (lose && !gl.isContextLost()) lose.loseContext(); });
 
   var HEAD = '#version 300 es\nprecision highp float;precision highp sampler2D;in vec2 vUv,vL,vR,vT,vB;out vec4 o;';
   var VS_SRC = '#version 300 es\nin vec2 aP;uniform vec2 tx;out vec2 vUv,vL,vR,vT,vB;void main(){vUv=aP*.5+.5;vL=vUv-vec2(tx.x,0.);vR=vUv+vec2(tx.x,0.);vT=vUv+vec2(0.,tx.y);vB=vUv-vec2(0.,tx.y);gl_Position=vec4(aP,0.,1.);}';
@@ -12810,7 +12810,7 @@ demos['liquid-glass'] = function (st, x) {
   x.on(cv, 'webglcontextlost', function (e) { e.preventDefault(); fallback(); });
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive && W) { paintTex(); dirty = true; } });
-  x.offs.push(function () { alive = false; var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
+  x.offs.push(function () { alive = false; var ext = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
   fit();
   x.loop(function (t) {
     var dt = clamp((t - prev) / 1000, 0, .033); prev = t;
@@ -12899,7 +12899,7 @@ demos['metallic-paint'] = function (st, x) {
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
   fit();
   x.on(cv, 'webglcontextlost', function (e) { e.preventDefault(); lost = true; });
-  x.offs.push(function () { var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
+  x.offs.push(function () { var ext = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
   // pointer in shader space: origin at centre, y up, 1 unit = the short side
   var tgt = null, M = [-.3, .35], Hv = 0, T = 2, last = 0;
   function toS(e) { var r = box.getBoundingClientRect(), s = Math.min(r.width, r.height); tgt = [(e.clientX - r.left - r.width / 2) / s, -(e.clientY - r.top - r.height / 2) / s]; }
@@ -13355,7 +13355,7 @@ demos['webgpu-cloth-carousel'] = function (st, x) {
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
   fit();
   x.on(cvs, 'webglcontextlost', function (e) { e.preventDefault(); dead = true; });
-  x.offs.push(function () { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); });
+  x.offs.push(function () { var e = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); });
   function mul(a, b) { var o = new Array(16), r, c, k, s; for (c = 0; c < 4; c++) for (r = 0; r < 4; r++) { s = 0; for (k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
   var D = 3.4, TAN = Math.tan(18 * Math.PI / 180), CURVE = .05;
   // state: eased values only, so nothing snaps
@@ -15833,6 +15833,33 @@ function glbTake(el, drop, retry) {
   GLB.live.push({ el: el, drop: drop, retry: retry }); return true;
 }
 
+/* ---------- the four older WebGL tiles: built again after the browser takes their context ----------
+   These tiles keep one context each, outside the budget above. WebKit allows 16 contexts per page and also counts
+   contexts that other tiles already gave back with loseContext() until they are garbage collected (tested in WebKit),
+   so a long scroll through the page can make it kill one of these. The tile is then built again the next time it is on
+   screen, at most 6 times, in a fresh Ctx so its listeners, loops and timers go with the old copy. */
+function glRevive(slug) {
+  var f = demos[slug]; if (!f) return;
+  demos[slug] = function (st, x) {
+    var sub = null, gone = false, lostAt = 0, n = 0;
+    function mount() {
+      var old = st.firstElementChild, keep = old ? { ta: old.style.touchAction, cls: ['sg-t', 'sg-s', 'sg-z'].filter(function (c) { return old.classList.contains(c); }) } : null;
+      sub = new Ctx(st); f(st, sub);
+      var nu = st.firstElementChild;   // what the hint and the scroll guard set on the old root goes on the new one
+      if (keep && nu && nu !== old) { if (keep.ta) nu.style.touchAction = keep.ta; keep.cls.forEach(function (c) { nu.classList.add(c); }); if (st._sg && st._sg.scanned && typeof sgScan === 'function') sgScan(st); }
+    }
+    x.on(st, 'webglcontextlost', function (e) { if (!gone && !lostAt && e.target.isConnected && st.contains(e.target)) lostAt = performance.now(); }, true);
+    x.loop(function () {   // runs only while the tile is near the screen
+      if (!lostAt || gone || document.hidden || performance.now() - lostAt < 400) return;
+      lostAt = 0; if (++n > 6) return;
+      sub.destroy(); mount();
+    });
+    x.offs.push(function () { gone = true; if (sub) sub.destroy(); });
+    mount();
+  };
+}
+['metallic-paint', 'fluid-cursor', 'webgpu-cloth-carousel', 'liquid-glass'].forEach(glRevive);
+
 /* ---------- advanced 1: WebGL2 tile runner, shared by the three shader tiles below ----------
    The GL context only exists while the tile is near the screen: it is made about 600 px before the tile scrolls in and
    given back (WEBGL_lose_context) 5 s after it is far away, so a page full of shader tiles stays under the browser's
@@ -15866,7 +15893,7 @@ function adv1Gl(x, host, o) {
   function release() {
     clearTimeout(farT); pend = null; glbGive(host); if (!cv) return;
     var c = cv, g = gl; cv = gl = R = null;
-    if (g) { var e = g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+    if (g && !g.isContextLost()) { var e = g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
     c.remove();
   }
   function fail() { release(); dead = true; host.classList.add(o.cls + '-nogl'); }
@@ -16344,7 +16371,7 @@ function adv3Gl(x, host, o) {
   }
   function release() {
     glbGive(host); if (!S.gl) return;
-    var gl = S.gl, cv = S.cv, ext = gl.getExtension('WEBGL_lose_context');
+    var gl = S.gl, cv = S.cv, ext = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context');
     S.gl = null; S.cv = null; cv._bye = true; cv.remove();
     if (ext) ext.loseContext();
   }
@@ -16932,7 +16959,7 @@ function adv5Free(gl, T) { if (T) { gl.deleteTexture(T.t); gl.deleteFramebuffer(
    { size(pw, ph, w, h), draw() }; o.fail() shows the stand-in when WebGL2 is missing. o.px caps the pixel count. */
 function adv5Gl(x, host, o) {
   var cur = null, offT = 0, failed = false, lost = 0, W = 0, H = 0, near = !('IntersectionObserver' in window);
-  function lose(gl) { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+  function lose(gl) { if (gl.isContextLost()) return; var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
   function fit() {
     var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; W = w; H = h;
     if (!cur) return;
@@ -35500,7 +35527,7 @@ demos['glass-dialog-morph-from-source-button'] = function (st0, ctx) {
     var sh = function (t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
     var vs = sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 a;\nvoid main(){gl_Position=vec4(a,0.,1.);}'), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
     if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
-    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    if (!prog) { var lx = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -37030,7 +37057,7 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
     if (!gl) return false;
     var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
     if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
-    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    if (!prog) { var lx = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
     gl.useProgram(prog);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -37546,7 +37573,7 @@ demos['glass-cover-sheet-pull-down'] = function (st0, ctx) {
     if (!gl) return false;
     var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
     if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
-    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    if (!prog) { var lx = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
     gl.useProgram(prog);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -38328,7 +38355,7 @@ demos['ios-text-loupe'] = function (st0, ctx) {
     if (!gl) return false;
     var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
     if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
-    if (!prog) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    if (!prog) { var lx = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
     gl.useProgram(prog);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -40174,7 +40201,7 @@ demos['ios-spatial-scene-parallax'] = function (st0, ctx) {
     var fs = sh(gl.FRAGMENT_SHADER, 'precision mediump float; uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor = texture2D(t, v); }');
     var pr = null;
     if (vs && fs) { pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) pr = null; }
-    if (!pr) { var lx = gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
+    if (!pr) { var lx = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); gl = null; return false; }
     gl.useProgram(pr);
     var pb = gl.createBuffer(), ub = gl.createBuffer(), pl = gl.getAttribLocation(pr, 'p'), ul = gl.getAttribLocation(pr, 'u');
     gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -46754,7 +46781,7 @@ demos['liquid-distortion-scroll'] = function (stg, xc) {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       heroT = mkTex(0, 0, gl.LINEAR); nextT = mkTex(0, 0, gl.LINEAR);
-    } catch (e) { var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; return false; }
+    } catch (e) { var lc = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; return false; }
     return true;
   }
   function make() {
@@ -52155,7 +52182,7 @@ demos['particle-portrait'] = function (stg, xc) {
     var c0 = document.createElement('canvas'); c0.className = 'ppt-gl'; c0.setAttribute('aria-hidden', 'true');
     try { gl = c0.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (err) { gl = null; }
     if (!gl) { glbGive(root); noGL(); return; }
-    try { initGL(); } catch (err) { var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; glbGive(root); noGL(); return; }
+    try { initGL(); } catch (err) { var lc = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; glbGive(root); noGL(); return; }
     xc.on(c0, 'webglcontextlost', function (e) { e.preventDefault(); if (cv !== c0) return; release(); if (++lostN > 2) noGL(); else glbLater(root, make); });
     cv = c0; bg.parentNode.insertBefore(c0, bg.nextSibling);
     sizeCanvas(c0); render(S.t);
@@ -52635,7 +52662,7 @@ demos['dither-explosion'] = function (stg, xc) {
       if (inst) gl.bufferData(gl.ARRAY_BUFFER, inst, gl.STATIC_DRAW);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); // additive: dense streaks bloom to white
       gl.disable(gl.DEPTH_TEST);
-    } catch (e) { var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; ext = null; return false; }
+    } catch (e) { var lc = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; ext = null; return false; }
     return true;
   }
   /* the WebGL context comes from the shared budget (glbTake): made when the tile is near the screen, given back 0.7 s
@@ -55741,7 +55768,7 @@ demos['ink-bleed-scroll'] = function (fxSt, fxC) {
   }
   function dropGL() {
     glbGive(root);
-    if (G) { G.cv.__released = true; var ext = null; try { ext = G.gl.getExtension('WEBGL_lose_context'); } catch (e) {} if (ext) try { ext.loseContext(); } catch (e) {} if (G.cv.parentNode) G.cv.parentNode.removeChild(G.cv); G = null; }
+    if (G) { G.cv.__released = true; var ext = null; try { ext = G.gl.isContextLost() ? null : G.gl.getExtension('WEBGL_lose_context'); } catch (e) {} if (ext) try { ext.loseContext(); } catch (e) {} if (G.cv.parentNode) G.cv.parentNode.removeChild(G.cv); G = null; }
     if (cv2) { if (cv2.parentNode) cv2.parentNode.removeChild(cv2); cv2 = null; }
     drawn = '';
   }
@@ -55853,12 +55880,14 @@ demos['ink-bleed-scroll'] = function (fxSt, fxC) {
     applyDom();
     return auto || S !== T || vel !== 0 || !!drag;
   }
-  var raf = 0, lastTs = 0, vis = false;
-  function kick() { if (!raf && vis) { lastTs = 0; raf = requestAnimationFrame(frame); } }
+  var raf = 0, lastTs = 0, vis = false, rmN = 0;
+  function kick() { if (RM) rmN = 3; if (!raf && vis) { lastTs = 0; raf = requestAnimationFrame(frame); } }
   function frame(ts) {
     raf = 0;
     var dt = lastTs ? Math.min(.05, Math.max(.001, (ts - lastTs) / 1000)) : 1 / 60; lastTs = ts;
-    var more = step(dt); draw();
+    var more = step(dt);
+    if (rmN > 0) { rmN--; drawn = ''; more = true; }   // reduced motion: the still is drawn on a few frames, so every engine presents it
+    draw();
     if (more && vis && !raf) raf = requestAnimationFrame(frame);
   }
 
@@ -57167,7 +57196,7 @@ demos['fluid-ink-text'] = function (fxSt, fxC) {
   function destroy(lost) {
     glbGive(root);
     if (!gl) return;
-    if (!lost) { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+    if (!lost && !gl.isContextLost()) { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
     if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
     cv = null; gl = null; X = null; W = H = 0;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -57846,6 +57875,104 @@ CODE['falling-letters-pile-up'] = [
   '// rebuild: each letter eases home, cubic in-out over 0.9 s, 20 ms apart in reading order'
 ].join('\n');
 /* ---------- Variable weight wave (fx round 7) ---------- */
+/* The variable weight wave, shader glyph fill and word-dragging trail tiles embed glyph outlines of Archivo and Outfit
+   under the SIL Open Font License 1.1. Their notices and licence:
+
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
 /* Variable weight wave. Original re-implementation from measured behaviour and permissively licensed references
    (springface, ISC; Fancy Components, MIT; two public CSS pens). No code copied.
    Glyph outlines: Archivo variable (wdth 62..125, wght 100..900), the nine master instances of the letters used,
@@ -58679,7 +58806,7 @@ demos['word-dragging-trail'] = function (fxSt, fxC) {
   function destroyGL() {
     glbGive(root);
     if (gl) {
-      try { var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {}
+      try { var lc = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {}
     }
     if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
     cv = gl = prog = texF = texM = texB = null; U = {};
@@ -61996,11 +62123,12 @@ demos['infinite-pan-canvas'] = function (fxSt, fxC) {
     if (w !== cv.width || h !== cv.height) { cv.width = w; cv.height = h; }
     CW = r.width; CHt = r.height;
     dirty = true; if (!raf) draw();
+    kick();
   }
 
   // ---- camera, motion ----
   var camX = 0, camY = 0, vx = 0, vy = 0, zoom = 1, zT = 1, vz = 0, drag = null, accX = 0, accY = 0;
-  var clock = 0, idleFor = 0, nextFling = 0.35, flingN = 0, intro = RM ? 2 : 0, dirty = true;
+  var clock = 0, idleFor = 0, nextFling = 0.35, flingN = 0, intro = RM ? 2 : 0, dirty = true, rmN = 0;
   function geom() {
     var s = Math.max(0.55, CW / REF_W) * zoom;
     var tile = TILE0 * s, gap = GAP0 * s;
@@ -62091,11 +62219,12 @@ demos['infinite-pan-canvas'] = function (fxSt, fxC) {
     if (!vis || frozen) return;
     var dt = last ? Math.min(50, now - last) : 16.7; last = now;
     step(dt);
+    if (rmN > 0) { rmN--; dirty = true; }   // reduced motion: the still is drawn on a few frames, so every engine presents it
     if (dirty) draw();
     var moving = drag || vx || vy || Math.abs(zT - zoom) > 1e-4 || intro < 2;
-    if (!RM || moving || dirty) raf = requestAnimationFrame(frame);
+    if (!RM || moving || dirty || rmN > 0) raf = requestAnimationFrame(frame);
   }
-  function kick() { if (!raf && vis && !frozen && cv) { last = 0; raf = requestAnimationFrame(frame); } }
+  function kick() { if (RM) rmN = 3; if (!raf && vis && !frozen && cv) { last = 0; raf = requestAnimationFrame(frame); } }   // every make, retry, restore, show and resize comes through here
 
   // ---- input: mouse and pen drag directly; touch taps to arm first so the page still scrolls ----
   var armed = false, gtap = null, wt = 0, pts = new Map(), pinch0 = 0, z0 = 1;
@@ -62500,7 +62629,7 @@ demos['3d-slice-blinds-reveal'] = function (fxSt, fxC) {
         S.u = { S: gl.getUniformLocation(p, 'uS'), V: gl.getUniformLocation(p, 'uV'), P: gl.getUniformLocation(p, 'uP'), A: gl.getUniformLocation(p, 'uA'), B: gl.getUniformLocation(p, 'uB') };
         cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); S.dead = true; if (G === S) { setTimeout(function () { if (G === S) { down(); if (visible) { up(); paintNow(); } } }, 400); } });
         root.appendChild(cv); G = S; sizeCanvas(); return;
-      } catch (e) { if (window.console) console.warn(SLUG, e); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); noGL = true; cv = document.createElement('canvas'); cv.className = 'sbr-cv'; cv.setAttribute('aria-hidden', 'true'); }
+      } catch (e) { if (window.console) console.warn(SLUG, e); var x = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); noGL = true; cv = document.createElement('canvas'); cv.className = 'sbr-cv'; cv.setAttribute('aria-hidden', 'true'); }
     } else noGL = true;
     glbGive(root); C2 = { cv: cv, ctx: cv.getContext('2d') }; root.appendChild(cv); sizeCanvas();     // no WebGL: flat picture, turns become a cross-fade
   }
