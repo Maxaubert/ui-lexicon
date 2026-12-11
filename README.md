@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-294 effects in 15 groups and 54 subsections. The groups follow what you are building (a button, a form, a list,
+314 effects in 15 groups and 55 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -18,18 +18,18 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `1` | Apple native | 40 | Liquid Glass · Sheets and navigation · Gestures and scrolling · System surfaces · Home and Lock Screen · Mac, iPad and Watch |
 | `2` | Android native | 14 | Lock screen and system UI · Navigation · Personalisation and search · Watch |
 | `3` | Windows native | 2 | Taskbar and Start |
-| `4` | Buttons and actions | 27 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
+| `4` | Buttons and actions | 29 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
 | `5` | Inputs and forms | 24 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers |
-| `6` | Lists and collections | 30 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
+| `6` | Lists and collections | 32 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
 | `7` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
-| `8` | Navigation | 11 | Bars and docks · Tabs and view switches · Steps and paths |
+| `8` | Navigation | 12 | Bars and docks · Tabs and view switches · Steps and paths |
 | `9` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `0` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
-| the key right of `0` | Text and numbers | 16 | Text reveals · Glowing and moving type · Numbers and boards |
-| the next key | Heroes and backgrounds | 30 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
-| the second key right of `P` | Page and scroll | 15 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the key right of `0` | Text and numbers | 23 | Text reveals · Glowing and moving type · Breaking and falling type · Numbers and boards |
+| the next key | Heroes and backgrounds | 31 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| the second key right of `P` | Page and scroll | 16 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key next to that one | Images and media | 14 | Compare and reveal · Distort and filter |
-| none | Cursor and pointer | 8 | Cursors and trails · Grab and throw |
+| none | Cursor and pointer | 14 | Cursors and trails · Grab and throw |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
@@ -55,7 +55,7 @@ snap back and the Live Updates chip. Navigation has the Android swipe-up to Home
 swipe-up card in Apple native), the Recents carousel, the predictive back cross-activity peek and the container
 transform. Personalisation and search has the Material You palette (wallpaper colours worked out in HCT) and Circle to
 Search. These eleven phone cards draw the same Pixel from one shared kit (status bar, home screen, look-alike app icons, Quick
-Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1. Watch has the Galaxy Watch bezel scroll
+Settings tiles), with the Google Sans Flex font under the SIL Open Font License 1.1. The variable weight wave, shader glyph fill and word-dragging trail tiles embed glyph outlines of the Archivo and Outfit fonts under the same licence; its full text is in src/effects.js. Watch has the Galaxy Watch bezel scroll
 and bezel picker (a rotating bezel with 24 detents, from Samsung's bezel guide) and the Wear OS edge-collapse list (the
 TransformingLazyColumn maths from the androidx source). They draw their own watches and use the system font.
 
