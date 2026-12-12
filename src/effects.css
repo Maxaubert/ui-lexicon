@@ -8029,3 +8029,257 @@ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(52,199,1
 [data-slug="cursor-swept-block-pile"].sbp-arm { touch-action: none; }
 [data-slug="cursor-swept-block-pile"] .sbp-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 [data-slug="cursor-swept-block-pile"]::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(120% 110% at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.38) 100%); }
+
+/* ===== fx round 8, batch 2 ===== */
+/* ---------- Keycap press with synthesized click (fx round 8) ---------- */
+[data-slug="keycap-press-click"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(80% 95% at 50% 38%, #f2efe9 0%, #e4e0d7 62%, #d6d1c5 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; outline: none; contain: layout paint; }
+[data-slug="keycap-press-click"].kc-eng, [data-slug="keycap-press-click"].kc-eng .kc-k { touch-action: none; }
+[data-slug="keycap-press-click"] .kc-w { position: absolute; left: 50%; top: 50%; width: 284px; height: 214px; margin: -107px 0 0 -142px; transform-origin: 50% 50%; }
+/* brushed aluminium deck with a front lip and a soft floor shadow */
+[data-slug="keycap-press-click"] .kc-deck { position: absolute; left: 0; top: 0; width: 284px; height: 206px; border-radius: 18px; will-change: transform;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.025) 1px 2.5px), linear-gradient(180deg, #d9dce0 0%, #c4c8cd 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(0,0,0,.08), 0 6px 0 #9fa3a9, 0 7px 0 #8d9197, 0 20px 30px -6px rgba(60,50,35,.38), 0 6px 10px rgba(60,50,35,.18); }
+[data-slug="keycap-press-click"] .kc-k { position: absolute; height: 80px; cursor: pointer; outline: none; touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; }
+/* the switch well: dark housing seen through the plate cut-out, with a lit chamfer on its lower edge */
+[data-slug="keycap-press-click"] .kc-hole { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 10px; background: linear-gradient(180deg, #2a2b2f 0%, #3a3c41 100%); box-shadow: inset 0 3px 6px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.7); }
+[data-slug="keycap-press-click"] .kc-led { position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-radius: 9px; background: #ffe1b8; box-shadow: 0 0 9px 3px rgba(255,196,130,.75), 0 0 22px 6px rgba(255,176,100,.32); opacity: 0; pointer-events: none; }
+/* the clip box hides the cap below the well's lower edge, so the front wall shortens as the cap sinks */
+[data-slug="keycap-press-click"] .kc-clip { position: absolute; left: -8px; right: -8px; top: -40px; bottom: 1px; overflow: hidden; pointer-events: none; }
+[data-slug="keycap-press-click"] .kc-cap { position: absolute; left: 10px; right: 10px; top: 30px; height: 89px; border-radius: 11px 11px 9px 9px; will-change: transform;
+  background: linear-gradient(90deg, rgba(0,0,0,.07), rgba(0,0,0,0) 14%, rgba(0,0,0,0) 86%, rgba(0,0,0,.1)), linear-gradient(180deg, #e6e0d3 0%, #d6cfc0 62%, #bdb5a4 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+[data-slug="keycap-press-click"] .kc-top { position: absolute; left: 6px; right: 6px; top: 3px; height: 66px; border-radius: 9px;
+  background: radial-gradient(130% 80% at 50% 0%, rgba(90,80,60,.11) 0%, rgba(90,80,60,0) 62%), linear-gradient(180deg, #ebe5d9 0%, #f5f0e6 52%, #fbf8f2 100%);
+  box-shadow: inset 0 1px 2px rgba(80,70,50,.16), inset 0 -1px 0 rgba(255,255,255,.85), 0 1px 0 rgba(255,255,255,.35); }
+[data-slug="keycap-press-click"] .kc-ao { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(20,16,10,.0), rgba(20,16,10,.5)); opacity: 0; pointer-events: none; }
+[data-slug="keycap-press-click"] .kc-lg { position: absolute; left: 10px; top: 8px; font: 600 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #5a554c; letter-spacing: .01em; pointer-events: none; }
+[data-slug="keycap-press-click"] .kc-wide .kc-cap { background: linear-gradient(90deg, rgba(0,0,0,.08), rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(0,0,0,.12)), linear-gradient(180deg, #d8673f 0%, #c25633 62%, #a3452a 100%); }
+[data-slug="keycap-press-click"] .kc-wide .kc-top { background: radial-gradient(130% 80% at 50% 0%, rgba(90,30,10,.16) 0%, rgba(90,30,10,0) 62%), linear-gradient(180deg, #e06d44 0%, #ea7a50 52%, #f0875c 100%); box-shadow: inset 0 1px 2px rgba(90,30,10,.25), inset 0 -1px 0 rgba(255,220,200,.6), 0 1px 0 rgba(255,220,200,.25); }
+[data-slug="keycap-press-click"] .kc-ic { position: absolute; left: 9px; top: 7px; width: 18px; height: 18px; display: block; pointer-events: none; }
+@media (hover: hover) { [data-slug="keycap-press-click"] .kc-k:hover .kc-top { filter: brightness(1.025); } }
+[data-slug="keycap-press-click"] .kc-k:focus-visible .kc-hole { box-shadow: inset 0 4px 7px rgba(0,0,0,.6), 0 0 0 2px rgba(40,90,160,.55); }
+/* ---------- Inertial rotary dial (fx round 8) ---------- */
+.fx-demo[data-slug="inertial-rotary-dial"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(70% 90% at 50% 30%, #23252a 0%, #18191c 52%, #0e0f11 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; contain: layout paint; }
+.fx-demo[data-slug="inertial-rotary-dial"]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.05), inset 0 0 0 1px rgba(255,255,255,.025); }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-armed, .fx-demo[data-slug="inertial-rotary-dial"].ird-armed .ird-hit { touch-action: none; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-st { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; transform-origin: 50% 50%; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ring { position: absolute; left: 0; top: 0; width: 240px; height: 240px; display: block; overflow: visible; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ring:not(.ird-dyn) { will-change: transform; }
+/* the turned spot-face the knob sits in: a faint machined disc, a groove for the value arc and a dark well with a lit lower lip */
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-spot { fill: url(#ird-g-spot); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-grv { fill: none; stroke: rgba(0,0,0,.55); stroke-width: 7; stroke-linecap: round; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-glp { fill: none; stroke: url(#ird-g-glip); stroke-width: .7; stroke-linecap: round; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-tr { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 2.2; stroke-linecap: round; transition: stroke .25s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-hov .ird-tr { stroke: rgba(255,255,255,.11); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-arc { fill: none; stroke: #7fcdff; stroke-width: 2.2; stroke-linecap: round; transition: stroke .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-arc { stroke: #a8dcff; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-glow { fill: none; stroke: rgba(108,196,255,.16); stroke-width: 6; stroke-linecap: round; transition: stroke .2s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-glow { stroke: rgba(108,196,255,.3); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-well { fill: url(#ird-g-well); stroke: url(#ird-g-lip); stroke-width: 1; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-wlb { fill: none; stroke: rgba(127,205,255,.2); stroke-width: 1; opacity: 0; transition: opacity .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-wlb { opacity: 1; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-mt line { stroke: rgba(255,255,255,.24); stroke-width: .7; stroke-linecap: round; transition: stroke .2s; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-mt line.on { stroke: rgba(127,205,255,.5); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ticks line { stroke: rgba(255,255,255,.4); stroke-width: 1.3; stroke-linecap: round; transition: stroke .2s; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ticks line.big { stroke-width: 1.6; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-hov .ird-ticks line { stroke: rgba(255,255,255,.55); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ticks line.on { stroke: #7fcdff; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ticks line.fl { stroke: #eaf7ff; transition: none; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-num text { font: 500 8px/1 -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .02em; text-anchor: middle; fill: rgba(255,255,255,.34); transition: fill .2s; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-num text.on { fill: rgba(255,255,255,.58); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-num text.cur { fill: #fff; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-k { position: absolute; left: 64px; top: 64px; width: 112px; height: 112px; border-radius: 50%; will-change: transform; transition: transform .14s ease-out; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-k { transform: scale(.985); }
+/* machined aluminium knob: layered shadow, a knurled skirt that turns, a fixed turned face with its light baked in, a turning indicator */
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-body { position: absolute; inset: -.5px; border-radius: 50%; background: #050506; box-shadow: 1.2px 1.5px 2px rgba(0,0,0,.7), 3.1px 4px 7px rgba(0,0,0,.38); transition: box-shadow .14s; }
+/* the long soft shadow is a gradient, not a blur, so a turning knob never re-rasterises it */
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-sh { position: absolute; left: 45.8px; top: 48px; width: 164px; height: 164px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(0,0,0,.4) 60%, rgba(0,0,0,.28) 68%, rgba(0,0,0,.13) 79%, rgba(0,0,0,.04) 90%, rgba(0,0,0,0) 100%); transform-origin: 45% 43.9%; transition: transform .14s ease-out, opacity .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-sh { transform: translate(-3.9px, -5px) scale(.9); opacity: .85; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-body { box-shadow: .8px 1px 1.5px rgba(0,0,0,.75), 2px 2.5px 5px rgba(0,0,0,.45); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-rot { position: absolute; inset: 0; will-change: transform; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-pw { position: absolute; left: 56px; top: 56px; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-kn, .fx-demo[data-slug="inertial-rotary-dial"] .ird-face { position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: block; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-ptr { position: absolute; left: -1.3px; top: -43px; width: 2.6px; height: 15px; border-radius: 1.3px; box-shadow: 0 0 5px rgba(108,196,255,.45); transform-origin: 50% 50%; transition: box-shadow .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-pc { position: absolute; left: -2px; top: -2px; width: 6.6px; height: 19px; display: block; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-ptr { box-shadow: 0 0 8px rgba(127,205,255,.8); }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-light { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(38% 30% at 36% 28%, rgba(255,255,255,.16), rgba(255,255,255,0) 100%); transition: opacity .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-light { opacity: .4; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-veil { position: absolute; left: 0; top: 0; width: 112px; height: 112px; border-radius: 50%; pointer-events: none; background: rgba(0,0,0,.07); opacity: 0; transition: opacity .14s; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-veil { opacity: 1; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-fin { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: rgba(255,255,255,.3); box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 2px 6px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-fin.on { opacity: 1; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-hit { position: absolute; left: 30px; top: 30px; width: 180px; height: 180px; border-radius: 50%; outline: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+.fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-hit { cursor: grabbing; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-hit::after { content: ""; position: absolute; inset: 29px; border-radius: 50%; box-shadow: 0 0 0 1.2px rgba(127,205,255,.7); opacity: 0; pointer-events: none; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-hit:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fx-demo[data-slug="inertial-rotary-dial"] .ird-k, .fx-demo[data-slug="inertial-rotary-dial"] .ird-body, .fx-demo[data-slug="inertial-rotary-dial"] .ird-fin, .fx-demo[data-slug="inertial-rotary-dial"] .ird-sh, .fx-demo[data-slug="inertial-rotary-dial"] .ird-ptr, .fx-demo[data-slug="inertial-rotary-dial"] .ird-light, .fx-demo[data-slug="inertial-rotary-dial"] .ird-veil, .fx-demo[data-slug="inertial-rotary-dial"] .ird-wlb, .fx-demo[data-slug="inertial-rotary-dial"] .ird-arc, .fx-demo[data-slug="inertial-rotary-dial"] .ird-glow, .fx-demo[data-slug="inertial-rotary-dial"] .ird-tr, .fx-demo[data-slug="inertial-rotary-dial"] .ird-mt line, .fx-demo[data-slug="inertial-rotary-dial"] .ird-ticks line, .fx-demo[data-slug="inertial-rotary-dial"] .ird-num text { transition: none; } }
+/* ---------- Slot reels with cascade stop (fx round 8) ---------- */
+[data-slug="slot-reels-cascade"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(60% 55% at 48% 34%, rgba(255,120,60,.16) 0%, rgba(255,120,60,0) 70%), radial-gradient(120% 100% at 50% 40%, #2a0d18 0%, #14070d 52%, #070508 100%); -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; outline: none; --c: 60px; --g: 5px; }
+[data-slug="slot-reels-cascade"]:focus-visible { box-shadow: inset 0 0 0 2px rgba(255,200,90,.6); }
+[data-slug="slot-reels-cascade"] .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+[data-slug="slot-reels-cascade"] .sr-mach { position: absolute; left: 50%; top: 50%; display: -webkit-box; display: flex; -webkit-box-orient: vertical; flex-direction: column; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+[data-slug="slot-reels-cascade"] .sr-mach::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: calc(var(--c) * -.16); height: calc(var(--c) * .3); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); z-index: -1; }
+/* marquee: dark sign box with a chrome rim, a ring of bulbs and a gold sign */
+[data-slug="slot-reels-cascade"] .sr-top { position: relative; height: calc(var(--c) * .94); margin: 0 calc(var(--c) * .14) calc(var(--c) * -.02); border: calc(var(--c) * .09) solid transparent; border-radius: calc(var(--c) * .48) calc(var(--c) * .48) calc(var(--c) * .1) calc(var(--c) * .1); background: radial-gradient(70% 90% at 50% 50%, #4a0a16 0%, #22040b 70%, #160208 100%) padding-box, linear-gradient(180deg, #ffffff 0%, #c6cbd2 13%, #5b616a 30%, #f4f6f8 48%, #8d949e 63%, #2c3138 84%, #b4bac2 100%) border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 calc(var(--c) * .05) calc(var(--c) * .12) rgba(0,0,0,.5), inset 0 0 0 max(1px, calc(var(--c) * .016)) rgba(0,0,0,.7), inset 0 0 calc(var(--c) * .18) rgba(0,0,0,.6); }
+/* win glow over the sign: screen-blended, so the gold letters run white-hot and the box behind them warms up */
+[data-slug="slot-reels-cascade"] .sr-glow { position: absolute; left: 10%; top: 10%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,236,170,1) 0%, rgba(255,190,70,.75) 40%, rgba(255,120,30,.3) 75%, rgba(255,120,30,0) 100%); mix-blend-mode: screen; opacity: 0; display: none; pointer-events: none; }
+[data-slug="slot-reels-cascade"].sr-glowing .sr-glow { display: block; }
+[data-slug="slot-reels-cascade"] .sr-bulbs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+[data-slug="slot-reels-cascade"] .sr-bulb { position: absolute; width: calc(var(--c) * .12); height: calc(var(--c) * .12); margin: calc(var(--c) * -.06) 0 0 calc(var(--c) * -.06); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #7a5a36 0%, #4a2c14 55%, #1e1008 100%); box-shadow: inset 0 -1px 1px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.35); }
+[data-slug="slot-reels-cascade"] .sr-bulb.on { background: radial-gradient(circle at 42% 38%, #ffffff 0%, #fff3c4 28%, #ffc449 62%, #d97800 100%); box-shadow: 0 0 calc(var(--c) * .07) calc(var(--c) * .015) rgba(255,200,90,.85), 0 0 calc(var(--c) * .22) rgba(255,150,40,.4); }
+[data-slug="slot-reels-cascade"] .sr-sign { position: absolute; left: 17%; top: 27%; width: 66%; height: 46%; overflow: visible; -webkit-filter: drop-shadow(0 0 calc(var(--c) * .07) rgba(255,190,60,.55)); filter: drop-shadow(0 0 calc(var(--c) * .07) rgba(255,190,60,.55)); }
+/* cabinet body: deep red lacquer inside a chrome rim, with side reflections */
+[data-slug="slot-reels-cascade"] .sr-body { position: relative; padding: calc(var(--c) * .2) calc(var(--c) * .24) calc(var(--c) * .15); border: calc(var(--c) * .09) solid transparent; border-radius: calc(var(--c) * .22) calc(var(--c) * .22) calc(var(--c) * .28) calc(var(--c) * .28); background: linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(255,255,255,.1) 6%, rgba(255,255,255,0) 16%, rgba(255,255,255,0) 82%, rgba(255,255,255,.08) 93%, rgba(0,0,0,.42) 100%) padding-box, linear-gradient(180deg, #a3142a 0%, #6a0a1a 38%, #47060f 72%, #2a030a 100%) padding-box, linear-gradient(180deg, #ffffff 0%, #9ea5af 8%, #f2f4f6 20%, #5b616a 38%, #e6e9ed 56%, #7d848e 72%, #f0f2f5 86%, #3a3f46 100%) border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 calc(var(--c) * .18) calc(var(--c) * .4) rgba(0,0,0,.6), inset 0 0 0 max(1px, calc(var(--c) * .016)) rgba(0,0,0,.7); }
+/* chrome bezel round the reel glass */
+[data-slug="slot-reels-cascade"] .sr-bez { position: relative; padding: calc(var(--c) * .11) calc(var(--c) * .2); border-radius: calc(var(--c) * .16); background: linear-gradient(180deg, #ffffff 0%, #b9bfc8 14%, #6e7580 34%, #e9ecf0 52%, #8a919b 74%, #3f454e 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.5), 0 calc(var(--c) * .04) calc(var(--c) * .1) rgba(0,0,0,.55); }
+[data-slug="slot-reels-cascade"] .sr-mk { position: absolute; top: 50%; width: 0; height: 0; margin-top: calc(var(--c) * -.1); border-top: calc(var(--c) * .1) solid transparent; border-bottom: calc(var(--c) * .1) solid transparent; }
+[data-slug="slot-reels-cascade"] .sr-mk-l { left: calc(var(--c) * .04); border-left: calc(var(--c) * .12) solid #e8132b; -webkit-filter: drop-shadow(0 0 2px rgba(255,40,60,.7)); filter: drop-shadow(0 0 2px rgba(255,40,60,.7)); }
+[data-slug="slot-reels-cascade"] .sr-mk-r { right: calc(var(--c) * .04); border-right: calc(var(--c) * .12) solid #e8132b; -webkit-filter: drop-shadow(0 0 2px rgba(255,40,60,.7)); filter: drop-shadow(0 0 2px rgba(255,40,60,.7)); }
+[data-slug="slot-reels-cascade"] .sr-win { position: relative; display: -webkit-box; display: flex; gap: var(--g); padding: var(--g); border-radius: calc(var(--c) * .07); overflow: hidden; background: linear-gradient(180deg, #050405 0%, #141012 50%, #050405 100%); box-shadow: inset 0 calc(var(--c) * .03) calc(var(--c) * .08) #000; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+[data-slug="slot-reels-cascade"] .sr-col { position: relative; width: var(--c); height: var(--h); border-radius: calc(var(--c) * .035); overflow: hidden; background: #f9f4e6; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+[data-slug="slot-reels-cascade"] .sr-persp { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+[data-slug="slot-reels-cascade"] .sr-drum { position: absolute; left: 0; top: 50%; width: 100%; height: var(--c); margin-top: calc(var(--c) / -2); }
+/* each drum face is a piece of an ivory reel strip */
+[data-slug="slot-reels-cascade"] .sr-face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, #fffcf3 0%, #f6efdd 100%); -webkit-backface-visibility: hidden; backface-visibility: hidden; will-change: transform; box-shadow: inset 0 1px 0 rgba(140,104,50,calc(.22 - .22 * var(--sm, 0))), inset 0 -1px 0 rgba(140,104,50,calc(.18 - .18 * var(--sm, 0))); }
+[data-slug="slot-reels-cascade"] .sr-col.sr-full .sr-face { box-shadow: none; }
+/* while moving, the faces drop their own ivory (the column behind is the same ivory), so a streak runs on into the next face instead of being cut flat by it */
+[data-slug="slot-reels-cascade"] .sr-col.sr-mv .sr-face { background: none; }
+[data-slug="slot-reels-cascade"] .sr-tile { position: absolute; left: var(--ti); top: var(--ti); right: var(--ti); bottom: var(--ti); border-radius: calc(var(--c) * .1); }
+/* win highlight: the warm fill and glow sit BEHIND the symbol (::before, painted under the svg), only the gold ring is drawn on top */
+[data-slug="slot-reels-cascade"] .sr-tile::before { content: ""; position: absolute; left: -1px; top: -1px; right: -1px; bottom: -1px; border-radius: inherit; background: radial-gradient(closest-side, rgba(255,236,170,.9) 0%, rgba(255,214,100,.55) 60%, rgba(255,190,50,.35) 100%); box-shadow: inset 0 0 calc(var(--c) * .14) rgba(255,170,20,.75); opacity: var(--gw, 0); pointer-events: none; }
+[data-slug="slot-reels-cascade"] .sr-tile::after { content: ""; position: absolute; left: -1px; top: -1px; right: -1px; bottom: -1px; border-radius: inherit; box-shadow: inset 0 0 0 calc(var(--c) * .035) #f2a900, 0 0 calc(var(--c) * .08) rgba(255,180,30,.8); opacity: var(--gw, 0); pointer-events: none; }
+[data-slug="slot-reels-cascade"] .sr-tile svg { position: absolute; left: 9%; top: 9%; width: 82%; height: 82%; overflow: visible; -webkit-filter: drop-shadow(0 calc(var(--c) * .015) calc(var(--c) * .02) rgba(60,30,0,.35)); filter: drop-shadow(0 calc(var(--c) * .015) calc(var(--c) * .02) rgba(60,30,0,.35)); }
+[data-slug="slot-reels-cascade"] .sr-tile .sr-sharp { opacity: calc(1 - var(--sm, 0)); }
+[data-slug="slot-reels-cascade"] .sr-tile .sr-smear { position: absolute; left: 9%; top: -52.5%; width: 82%; height: 155.8%; background: no-repeat 0 0 / 100% 100%; opacity: var(--sm, 0); pointer-events: none; }
+[data-slug="slot-reels-cascade"] .sr-col:not(.sr-mv) .sr-smear, [data-slug="slot-reels-cascade"] .sr-col.sr-full .sr-sharp { display: none; }
+/* cylinder shading: pure black at falling alpha, which darkens like a multiply (no milky brown or white fog), so colours stay rich
+   and only get darker toward the top, bottom and side edges. Plain alpha, no blend mode, so it costs nothing per frame. */
+[data-slug="slot-reels-cascade"] .sr-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 15%, rgba(0,0,0,0) 85%, rgba(0,0,0,.2) 100%), linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.84) 8%, rgba(0,0,0,.6) 17%, rgba(0,0,0,.31) 26%, rgba(0,0,0,.1) 34%, rgba(0,0,0,0) 41%, rgba(0,0,0,0) 59%, rgba(0,0,0,.1) 66%, rgba(0,0,0,.31) 74%, rgba(0,0,0,.6) 83%, rgba(0,0,0,.84) 92%, rgba(0,0,0,.98) 100%); }
+/* dims the two rows off the payline while a win shows, so the win row pops */
+[data-slug="slot-reels-cascade"] .sr-dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.3) calc(50% - var(--c) * .5 - var(--g) * .5), rgba(0,0,0,0) calc(50% - var(--c) * .5 - var(--g) * .5), rgba(0,0,0,0) calc(50% + var(--c) * .5 + var(--g) * .5), rgba(0,0,0,.3) calc(50% + var(--c) * .5 + var(--g) * .5), rgba(0,0,0,.3) 100%); opacity: var(--wl, 0); }
+/* payline, gold win line, and the glass on top. While a win shows the red centre line fades out and the gold box lines and cell rings carry it. */
+[data-slug="slot-reels-cascade"] .sr-pl { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+[data-slug="slot-reels-cascade"] .sr-pl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--c) * -.5 - var(--g) * .5); height: calc(var(--c) + var(--g)); border-top: calc(var(--c) * .03) solid #ffd040; border-bottom: calc(var(--c) * .03) solid #ffd040; box-shadow: 0 0 calc(var(--c) * .2) rgba(255,190,50,.55); opacity: var(--wl, 0); }
+[data-slug="slot-reels-cascade"] .sr-pl::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--c) * -.016); height: calc(var(--c) * .032); min-height: 2px; background: linear-gradient(90deg, rgba(255,30,50,0) 0%, #ff1f35 3%, #ff1f35 97%, rgba(255,30,50,0) 100%); box-shadow: 0 0 calc(var(--c) * .06) rgba(255,30,50,.75); opacity: calc(.78 - .78 * var(--wl, 0)); }
+[data-slug="slot-reels-cascade"] .sr-glass { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,0) 31%, rgba(255,255,255,.13) 39%, rgba(255,255,255,0) 47%), linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.17) 27%, rgba(255,255,255,.05) 33%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 64%, rgba(255,255,255,.07) 70%, rgba(255,255,255,0) 75%), linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 16%); box-shadow: inset 0 0 calc(var(--c) * .22) rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08); }
+/* bottom panel: two LED meters and a SPIN button */
+[data-slug="slot-reels-cascade"] .sr-panel { display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: justify; justify-content: space-between; gap: calc(var(--c) * .18); margin-top: calc(var(--c) * .18); }
+[data-slug="slot-reels-cascade"] .sr-led { position: relative; -webkit-box-flex: 1; flex: 1 1 0; max-width: calc(var(--c) * 1.9); height: calc(var(--c) * .66); display: -webkit-box; display: flex; -webkit-box-orient: vertical; flex-direction: column; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; border: calc(var(--c) * .055) solid transparent; border-radius: calc(var(--c) * .12); background: linear-gradient(180deg, #0a0506 0%, #170a0c 100%) padding-box, linear-gradient(180deg, #ffffff 0%, #b9bfc7 18%, #5b616a 42%, #eef1f4 62%, #6f7680 84%, #c9ced4 100%) border-box; box-shadow: inset 0 0 0 max(1px, calc(var(--c) * .014)) rgba(0,0,0,.8), inset 0 calc(var(--c) * .03) calc(var(--c) * .08) #000, 0 0 0 1px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.5); }
+[data-slug="slot-reels-cascade"] .sr-led b { font: 700 calc(var(--c) * .115)/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .16em; color: #e9bd62; margin-bottom: calc(var(--c) * .05); }
+[data-slug="slot-reels-cascade"] .sr-num { position: relative; display: inline-block; text-align: right; font: 700 calc(var(--c) * .29)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: #ff4a2c; text-shadow: 0 0 calc(var(--c) * .07) rgba(255,70,40,.85); }
+[data-slug="slot-reels-cascade"] .sr-num::before { content: attr(data-g); position: absolute; right: 0; top: 0; color: rgba(255,70,40,.09); text-shadow: none; }
+[data-slug="slot-reels-cascade"] .sr-num-w { color: #ffb52a; text-shadow: 0 0 calc(var(--c) * .07) rgba(255,170,40,.85); }
+[data-slug="slot-reels-cascade"] .sr-num-w::before { color: rgba(255,170,40,.09); }
+[data-slug="slot-reels-cascade"] .sr-btn { position: relative; -webkit-box-flex: 0; flex: 0 0 auto; width: calc(var(--c) * .74); height: calc(var(--c) * .74); border-radius: 50%; display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; border: calc(var(--c) * .04) solid transparent; background: radial-gradient(circle at 50% 30%, #ffb0a4 0%, #ff3a32 30%, #c40016 68%, #6e000b 100%) padding-box, linear-gradient(180deg, #ffffff, #7b828c 55%, #d6dadf) border-box; box-shadow: 0 calc(var(--c) * .055) 0 #3b0008, 0 calc(var(--c) * .1) calc(var(--c) * .16) rgba(0,0,0,.6), inset 0 calc(var(--c) * .03) calc(var(--c) * .05) rgba(255,255,255,.5); -webkit-transform: translateY(0); transform: translateY(0); }
+[data-slug="slot-reels-cascade"] .sr-btn span { font: 800 calc(var(--c) * .16)/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 0 rgba(90,0,10,.8); }
+[data-slug="slot-reels-cascade"] .sr-btn.sr-press { -webkit-transform: translateY(calc(var(--c) * .045)); transform: translateY(calc(var(--c) * .045)); box-shadow: 0 calc(var(--c) * .01) 0 #3b0008, 0 calc(var(--c) * .04) calc(var(--c) * .08) rgba(0,0,0,.6), inset 0 calc(var(--c) * .03) calc(var(--c) * .06) rgba(0,0,0,.35); }
+/* pull lever on the right side: chrome housing, chrome arm, red ball. Only the lever blocks touch scrolling, so it can be dragged. */
+[data-slug="slot-reels-cascade"] .sr-lv { position: absolute; left: 100%; top: var(--py, 50%); width: 0; height: 0; }
+[data-slug="slot-reels-cascade"] .sr-lv-plate { position: absolute; left: calc(var(--c) * -.06); top: calc(var(--c) * -.7); width: calc(var(--c) * .2); height: calc(var(--c) * 1.4); border-radius: 0 calc(var(--c) * .08) calc(var(--c) * .08) 0; background: radial-gradient(circle at 50% 12%, #f2f4f6 0, #6a717b calc(var(--c) * .035), rgba(0,0,0,0) calc(var(--c) * .04)), radial-gradient(circle at 50% 88%, #f2f4f6 0, #6a717b calc(var(--c) * .035), rgba(0,0,0,0) calc(var(--c) * .04)), linear-gradient(90deg, #2a2e34 0%, #8d949e 35%, #c9ced5 55%, #4a5059 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 calc(var(--c) * .04) calc(var(--c) * .1) rgba(0,0,0,.55); }
+[data-slug="slot-reels-cascade"] .sr-lv-house { position: absolute; left: calc(var(--c) * .02); top: calc(var(--c) * -.46); width: calc(var(--c) * .36); height: calc(var(--c) * .92); border-radius: calc(var(--c) * .04) calc(var(--c) * .16) calc(var(--c) * .16) calc(var(--c) * .04); background: linear-gradient(180deg, rgba(0,0,0,0) 22%, #0d0e11 24%, #26292e 50%, #0d0e11 76%, rgba(0,0,0,0) 78%) calc(var(--c) * .13) 0 / calc(var(--c) * .1) 100% no-repeat, linear-gradient(90deg, #3c424b 0%, #c8cdd4 30%, #ffffff 48%, #9aa1ab 72%, #4a5059 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 calc(var(--c) * .04) calc(var(--c) * .1) rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.6); }
+[data-slug="slot-reels-cascade"] .sr-lv-arm { position: absolute; left: calc(var(--c) * .12); top: calc(var(--L) * -1); width: calc(var(--c) * .16); height: var(--L); border-radius: calc(var(--c) * .08); background: linear-gradient(90deg, #4a515b 0%, #d9dde2 26%, #ffffff 40%, #a7aeb7 62%, #353a42 100%); box-shadow: calc(var(--c) * -.05) calc(var(--c) * .02) calc(var(--c) * .08) rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.25); -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; touch-action: none; cursor: grab; }
+[data-slug="slot-reels-cascade"] .sr-lv-knuckle { position: absolute; left: calc(var(--c) * .07); top: calc(var(--c) * -.13); width: calc(var(--c) * .26); height: calc(var(--c) * .26); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #ffffff 0%, #c5cad1 35%, #6a717b 75%, #3a3f47 100%); box-shadow: 0 calc(var(--c) * .02) calc(var(--c) * .05) rgba(0,0,0,.55); pointer-events: none; }
+[data-slug="slot-reels-cascade"] .sr-lv-ball { position: absolute; left: calc(var(--c) * -.05); top: calc(var(--c) * -.25); width: calc(var(--c) * .5); height: calc(var(--c) * .5); border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffffff 0%, #ffb3b3 7%, #ff2a3a 30%, #b0000f 68%, #4e0006 100%); box-shadow: 0 calc(var(--c) * .06) calc(var(--c) * .12) rgba(0,0,0,.55), inset 0 calc(var(--c) * -.04) calc(var(--c) * .06) rgba(60,0,8,.5); touch-action: none; cursor: grab; }
+[data-slug="slot-reels-cascade"] .sr-lv-ball::before { content: ""; position: absolute; left: -45%; top: -45%; right: -45%; bottom: -45%; border-radius: 50%; }
+/* ---------- Vinyl tonearm drop (fx round 8) ---------- */
+[data-slug="vinyl-tonearm-drop"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(110% 90% at 50% 40%, #1b1b1e 0%, #131315 60%, #0c0c0e 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+[data-slug="vinyl-tonearm-drop"] .vt-b, [data-slug="vinyl-tonearm-drop"] .vt-c { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+[data-slug="vinyl-tonearm-drop"] .vt-b, [data-slug="vinyl-tonearm-drop"] .vt-r, [data-slug="vinyl-tonearm-drop"] .vt-s { pointer-events: none; }
+[data-slug="vinyl-tonearm-drop"] .vt-r, [data-slug="vinyl-tonearm-drop"] .vt-s { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 50%; }
+[data-slug="vinyl-tonearm-drop"] .vt-r { will-change: transform; }
+[data-slug="vinyl-tonearm-drop"] .vt-c { outline: none; touch-action: pan-y pinch-zoom; }
+[data-slug="vinyl-tonearm-drop"].vt-armed .vt-c { touch-action: none; }
+[data-slug="vinyl-tonearm-drop"] .vt-c:focus-visible { box-shadow: inset 0 0 0 2px #6aa8ff; border-radius: 14px; }
+/* ---------- Domino chain (fx round 8) ---------- */
+.fx-demo[data-slug="domino-chain"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 38%, #1a1b20 0%, #111216 55%, #0c0d10 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; cursor: default; }
+.fx-demo[data-slug="domino-chain"].dc-arm { touch-action: none; }
+.fx-demo[data-slug="domino-chain"].dc-hot { cursor: pointer; }
+.fx-demo[data-slug="domino-chain"] .dc-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+/* ---------- Drag-to-turn puzzle cube (fx round 8) ---------- */
+[data-slug="drag-turn-rubiks-cube"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 75% 85% at 50% 47%, #314766 0%, #101724 58%, #05070b 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; cursor: grab; }
+[data-slug="drag-turn-rubiks-cube"].rc-arm { touch-action: none; }
+[data-slug="drag-turn-rubiks-cube"] .rc-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: inherit; }
+[data-slug="drag-turn-rubiks-cube"].rc-arm .rc-cv { touch-action: none; }
+/* ---------- Trauma screen shake (fx round 8) ---------- */
+[data-slug="trauma-screen-shake"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, #15171d 0%, #0d0e12 62%, #09090c 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; outline: none; font-family: ui-sans-serif, -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif; }
+[data-slug="trauma-screen-shake"]::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.2px); background-size: 18px 18px; background-position: center; pointer-events: none; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%); }
+[data-slug="trauma-screen-shake"].ts-arm, [data-slug="trauma-screen-shake"].ts-arm .ts-panel { touch-action: manipulation; }
+[data-slug="trauma-screen-shake"] .ts-fit { position: absolute; left: 50%; top: 50%; width: 300px; height: 196px; margin: -98px 0 0 -150px; transform-origin: 50% 50%; }
+[data-slug="trauma-screen-shake"] .ts-rest { position: absolute; inset: -1px; border-radius: 19px; border: 1px dashed rgba(255,255,255,.13); pointer-events: none; opacity: 0; }
+[data-slug="trauma-screen-shake"] .ts-shake { position: absolute; inset: 0; transform-origin: 50% 50%; }
+[data-slug="trauma-screen-shake"] .ts-shake.ts-live { will-change: transform; }
+[data-slug="trauma-screen-shake"] .ts-shake.ts-live .ts-fr { will-change: transform, opacity; }
+[data-slug="trauma-screen-shake"] .ts-glow { position: absolute; inset: 0; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,170,120,.35), 0 0 34px 6px rgba(255,120,80,.28); opacity: 0; pointer-events: none; }
+[data-slug="trauma-screen-shake"] .ts-fr { position: absolute; inset: 0; border-radius: 18px; opacity: 0; pointer-events: none; }
+[data-slug="trauma-screen-shake"] .ts-fr-a { background: rgba(255,52,96,.75); }
+[data-slug="trauma-screen-shake"] .ts-fr-b { background: rgba(40,210,255,.75); }
+[data-slug="trauma-screen-shake"] .ts-panel { position: absolute; inset: 0; border-radius: 18px; padding: 16px 18px 14px; box-sizing: border-box; background: linear-gradient(180deg, #1e2028 0%, #17181f 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -12px rgba(0,0,0,.75), 0 4px 10px -4px rgba(0,0,0,.5); color: #eceef4; cursor: pointer; outline: none; display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; }
+[data-slug="trauma-screen-shake"] .ts-panel:focus-visible { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -12px rgba(0,0,0,.75), 0 0 0 2px rgba(255,255,255,.45); }
+[data-slug="trauma-screen-shake"] .ts-top { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 500; color: #9aa0ad; letter-spacing: .01em; }
+[data-slug="trauma-screen-shake"] .ts-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 3px rgba(255,122,69,.16), 0 0 10px rgba(255,122,69,.6); }
+[data-slug="trauma-screen-shake"] .ts-pill { margin-left: auto; font-size: 10.5px; font-weight: 600; color: #c9cdd6; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+[data-slug="trauma-screen-shake"] .ts-num { display: flex; align-items: baseline; gap: 7px; margin-top: 9px; }
+[data-slug="trauma-screen-shake"] .ts-big { font-size: 34px; font-weight: 700; letter-spacing: -.025em; line-height: 1; font-variant-numeric: tabular-nums; color: #f5f6fa; }
+[data-slug="trauma-screen-shake"] .ts-unit { font-size: 12px; color: #858b98; font-weight: 500; }
+[data-slug="trauma-screen-shake"] .ts-delta { margin-left: auto; font-size: 11.5px; font-weight: 600; color: #4ee0a2; }
+[data-slug="trauma-screen-shake"] .ts-bars { position: relative; height: 46px; margin-top: 12px; display: flex; align-items: flex-end; gap: 4px; }
+[data-slug="trauma-screen-shake"] .ts-bars i { flex: 1; border-radius: 2.5px 2.5px 1px 1px; background: linear-gradient(180deg, rgba(160,170,190,.42), rgba(160,170,190,.16)); }
+[data-slug="trauma-screen-shake"] .ts-bars i.ts-hi { height: 100%; transform-origin: 50% 100%; background: linear-gradient(180deg, #ffb27a 0%, #ff8a52 30%, #ff5d3a 100%); box-shadow: 0 0 12px rgba(255,110,70,.45); }
+[data-slug="trauma-screen-shake"] .ts-dot { transform-origin: 50% 50%; }
+[data-slug="trauma-screen-shake"] .ts-row { display: flex; gap: 8px; margin-top: auto; }
+[data-slug="trauma-screen-shake"] .ts-btn { flex: 1; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+[data-slug="trauma-screen-shake"] .ts-ghost { color: #cfd3dc; background: rgba(255,255,255,.055); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+[data-slug="trauma-screen-shake"] .ts-pri { color: #1b0f0a; background: linear-gradient(180deg, #ff9466, #ff6a3d); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px -4px rgba(255,100,60,.6); }
+/* ---------- Hit-stop and damage numbers (fx round 8) ---------- */
+[data-slug="hit-stop-damage-numbers"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, #10302f 0%, #0a1d1d 52%, #050c0c 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+[data-slug="hit-stop-damage-numbers"].hs-eng, [data-slug="hit-stop-damage-numbers"].hs-eng .hs-card { touch-action: manipulation; }
+[data-slug="hit-stop-damage-numbers"] .hs-arena, [data-slug="hit-stop-damage-numbers"] .hs-nums { position: absolute; left: 50%; top: 50%; width: 300px; height: 210px; margin: -105px 0 0 -150px; transform-origin: 50% 50%; }
+[data-slug="hit-stop-damage-numbers"] .hs-nums { pointer-events: none; z-index: 3; }
+[data-slug="hit-stop-damage-numbers"] .hs-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+[data-slug="hit-stop-damage-numbers"] .hs-floor { position: absolute; left: 10px; right: 10px; top: 188px; height: 46px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); pointer-events: none; }
+[data-slug="hit-stop-damage-numbers"] .hs-card { position: absolute; left: 0; top: 0; width: 300px; height: 210px; cursor: pointer; outline: none; will-change: transform; touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; }
+[data-slug="hit-stop-damage-numbers"] .hs-card:focus-visible .hs-frame path:first-child { stroke: #fde68a; stroke-width: 3; }
+[data-slug="hit-stop-damage-numbers"] .hs-ko { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 85%; transition: transform .5s cubic-bezier(.34,1.56,.64,1), filter .5s cubic-bezier(.34,1.56,.64,1);
+  -webkit-clip-path: polygon(20px 0, 280px 0, 300px 20px, 300px 190px, 280px 210px, 20px 210px, 0 190px, 0 20px); clip-path: polygon(20px 0, 280px 0, 300px 20px, 300px 190px, 280px 210px, 20px 210px, 0 190px, 0 20px); }
+[data-slug="hit-stop-damage-numbers"] .hs-ko.hs-down { transform: translateY(8px) rotate(5deg); filter: saturate(.4) brightness(.75); }
+[data-slug="hit-stop-damage-numbers"] .hs-face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 28%, rgba(45,212,191,.16) 0%, rgba(45,212,191,0) 62%), repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, rgba(255,255,255,0) 2px 9px), linear-gradient(180deg, #123433 0%, #0b2222 100%); }
+[data-slug="hit-stop-damage-numbers"] .hs-frame { position: absolute; left: 0; top: 0; display: block; }
+[data-slug="hit-stop-damage-numbers"] .hs-aura { position: absolute; left: 50%; top: 70px; width: 170px; height: 120px; margin: -60px 0 0 -85px; border-radius: 50%; background: radial-gradient(closest-side, rgba(94,234,212,.3), rgba(94,234,212,0)); animation: hs-pulse 2.6s ease-in-out infinite; }
+[data-slug="hit-stop-damage-numbers"] .hs-shadow { position: absolute; left: 50%; top: 112px; width: 74px; height: 14px; margin-left: -37px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+[data-slug="hit-stop-damage-numbers"] .hs-gem { position: absolute; left: 50%; top: 14px; width: 96px; height: 104px; margin-left: -48px; will-change: transform; transform-origin: 50% 92%; }
+[data-slug="hit-stop-damage-numbers"] .hs-gem svg { display: block; overflow: visible; animation: hs-bob 2.6s ease-in-out infinite; }
+@keyframes hs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes hs-pulse { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+[data-slug="hit-stop-damage-numbers"] .hs-name { position: absolute; left: 0; right: 0; top: 128px; text-align: center; font: 650 14px/1 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .01em; color: #fde7c4; text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+[data-slug="hit-stop-damage-numbers"] .hs-bar { position: absolute; left: 36px; right: 36px; top: 152px; height: 10px; border-radius: 2px; background: rgba(0,0,0,.35); box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px rgba(245,180,90,.28); overflow: hidden; }
+[data-slug="hit-stop-damage-numbers"] .hs-ghost, [data-slug="hit-stop-damage-numbers"] .hs-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 50%; will-change: transform; }
+[data-slug="hit-stop-damage-numbers"] .hs-ghost { background: rgba(255,240,214,.9); }
+[data-slug="hit-stop-damage-numbers"] .hs-fill { background: linear-gradient(180deg, #5eead4 0%, #14b8a6 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+[data-slug="hit-stop-damage-numbers"] .hs-fill.hs-lo { background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%); opacity: 0; transition: opacity .3s ease-out; }
+[data-slug="hit-stop-damage-numbers"] .hs-bar.hs-low .hs-lo { opacity: 1; }
+[data-slug="hit-stop-damage-numbers"] .hs-ticks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 17.5px, rgba(6,24,24,.85) 17.5px 19px); }
+[data-slug="hit-stop-damage-numbers"] .hs-row { position: absolute; left: 36px; right: 36px; top: 170px; display: flex; justify-content: space-between; font: 600 10.5px/1 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: rgba(253,231,196,.55); letter-spacing: .02em; }
+[data-slug="hit-stop-damage-numbers"] .hs-hp { font-variant-numeric: tabular-nums; color: rgba(253,231,196,.8); }
+[data-slug="hit-stop-damage-numbers"] .hs-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff6e0; opacity: 0; pointer-events: none; will-change: opacity; }
+[data-slug="hit-stop-damage-numbers"] .hs-num { position: absolute; left: 0; top: 0; white-space: nowrap; font: 800 26px/1 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .01em; color: #fff4dc; opacity: 0; will-change: transform, opacity; visibility: hidden;
+  text-shadow: 0 2px 0 #041514, 1.5px 0 0 #041514, -1.5px 0 0 #041514, 0 -1.5px 0 #041514, 1px 1px 0 #041514, -1px 1px 0 #041514, 1px -1px 0 #041514, -1px -1px 0 #041514, 0 4px 10px rgba(0,0,0,.45); }
+[data-slug="hit-stop-damage-numbers"] .hs-num.hs-heavy { font-size: 36px; color: #ffb547; color: oklch(.82 .16 70); }
+[data-slug="hit-stop-damage-numbers"].hs-off .hs-gem svg, [data-slug="hit-stop-damage-numbers"].hs-off .hs-aura { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { [data-slug="hit-stop-damage-numbers"] .hs-ko { transition-duration: .3s; transition-timing-function: ease-out; } [data-slug="hit-stop-damage-numbers"] .hs-ko.hs-down { transform: none; } [data-slug="hit-stop-damage-numbers"] .hs-gem svg, [data-slug="hit-stop-damage-numbers"] .hs-aura { animation: none; } }
+/* ---------- Loot chest light rays (fx round 8) ---------- */
+[data-slug="loot-chest-light-rays"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(85% 80% at 50% 48%, #1b1630 0%, #0b0a14 75%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; cursor: pointer; isolation: isolate; }
+[data-slug="loot-chest-light-rays"].lr-eng { touch-action: manipulation; }
+[data-slug="loot-chest-light-rays"] .lr-rays { position: absolute; left: 0; top: 0; width: 200px; height: 200px; pointer-events: none; opacity: 0; mix-blend-mode: screen; will-change: transform, opacity; visibility: hidden;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.6) 43%, rgba(0,0,0,.18) 77%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.6) 43%, rgba(0,0,0,.18) 77%, transparent 100%); }
+[data-slug="loot-chest-light-rays"] .lr-ra, [data-slug="loot-chest-light-rays"] .lr-rb, [data-slug="loot-chest-light-rays"] .lr-rc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; will-change: transform; }
+[data-slug="loot-chest-light-rays"] .lr-rb { opacity: .5; }
+[data-slug="loot-chest-light-rays"] .lr-rc { opacity: 0; display: none; }
+[data-slug="loot-chest-light-rays"] .lr-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-slug="loot-chest-light-rays"] .lr-card { position: absolute; left: 50%; top: 0; display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; border-radius: 999px; white-space: nowrap; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(180deg, rgba(30,26,52,.92), rgba(16,14,30,.92)); border: 1px solid rgba(148,163,184,.55); box-shadow: 0 0 18px rgba(148,163,184,.3), inset 0 1px 0 rgba(255,255,255,.07);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[data-slug="loot-chest-light-rays"] .lr-pill { padding: 3px 8px 3px; border-radius: 999px; font-size: 9.5px; font-weight: 800; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: #0d0b18; background: #94a3b8; }
+[data-slug="loot-chest-light-rays"] .lr-name { font-size: 13px; font-weight: 650; line-height: 1.2; letter-spacing: .01em; color: #f5f3ff; }
+[data-slug="loot-chest-light-rays"] .lr-hit { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 14px; outline: none; }
+[data-slug="loot-chest-light-rays"] .lr-hit:focus-visible { box-shadow: 0 0 0 2px rgba(11,10,20,.9), 0 0 0 4px rgba(251,191,36,.85); }
