@@ -345,6 +345,15 @@ var E = [
   ['buttons', 'Paper plane fold and send', 'send button paper plane, origami send, fold into a plane, message sent animation, fly away send', 'A square Send card folds along its creases into a paper plane in 3D, winds back and darts off past the corner. It glides back in from the opposite side and unfolds into a pale green card stamped Sent.', 'new'],
   ['buttons', 'Spring shape morph', 'shape morph, flubber morph, SVG path morph, springy badge morph, outline morph with overshoot', 'A glossy badge morphs between unrelated outlines, a bolt seal, a star seal and a shield, and its cut-out morphs too. It overshoots each new shape, bulges past it, then springs back and settles.', 'new'],
   ['nav', 'Scribble underline', 'hand-drawn underline, scribble hover, marker underline, sketchy link underline, pen stroke on hover', 'Hovering a word draws a thick, hand-drawn scribble under it, like a quick pen stroke that spills past the word. Leaving wipes it away in the same direction, and each hover picks the next of six strokes.', 'new'],
+  ['text', 'Magnetic letter field', 'magnetic text, repel text, cursor field typography, letters push away from the cursor, magnetic headline', 'A headline where every letter is a small magnet: letters near the pointer are pushed away, tilt and glow cyan, then spring home with a soft wobble. Left alone, an invisible pointer also shows the swirl and pull modes, and between passes the line breathes in a slow travelling wave.', 'new'],
+  ['text', 'Hanging letters on strings', 'hanging type, pendulum letters, string physics text, swinging letters, dangling word', 'A warm glowing word where every letter hangs from its own thin string and sways in a soft breeze. Grab any letter, pull it and let go: it swings like a pendulum, bumps its neighbours and settles back into the sway.', 'new'],
+  ['text', 'Elastic dent text', 'rubber text, jelly text, soft-body type, squishy letters, stretchy outline text', 'A big bold word made of rubber: its outline is a ring of springs. The edge nearest the pointer caves in and wobbles back. Grab an edge and pull to stretch a letter like taffy, then let go and it snaps back with a bounce.', 'new'],
+  ['text', 'Fold text', 'paper fold text, letter fold reveal, hinge text, folding headline, 3D fold letters', 'A headline that unfolds letter by letter, each glyph swinging down from a hinge on its top edge like a creased sheet of paper. Near the pointer the letters fold back again with a soft falloff and a dark crease shade, then relax flat when it moves away.', 'new'],
+  ['text', 'Text continuity morph', 'text morph, number morph, FLIP text transition, rolling digits, shared letter morph, Torph', 'A big order total and a delivery status that change without a hard swap. Only the digits that differ roll through a clipped line, place by place, and the status pill keeps the words it shares and slides them to their new place while the rest cross-fades, as the pill eases to its new width.', 'new'],
+  ['pointer', 'Elastic drag stretch', 'wobbly card, wobbly windows, jelly drag, elastic drag, spring mesh card', 'A print card that is soft like jelly. The part you hold follows your hand at once; the far side trails, so the card bends and shears when you move fast or change direction, and it wobbles back into shape when you stop or let go.', 'new'],
+  ['pointer', 'Squishy soft-body blob', 'soft body, jelly blob, pressure blob, squishy ball, verlet blob', 'A jelly blob made of a ring of points that keeps its volume: push it and it dents, bulges on the far side and wobbles back. It sits on a soft floor, flattens under its own weight and can be thrown.', 'new'],
+  ['pointer', 'Plucked strings that ring', 'guitar string, plucked string, vibrating string, strum the strings, harp strings, string pluck', 'Four taut metal strings of different lengths between an ivory nut and a slanted bridge. Pull one into a triangle and let go, or sweep across them: each rings at its own pitch, the corner splits into two travelling kinks, and the fast string blurs into a soft warm lens of light that narrows as it dies away.', 'new'],
+  ['heroes', 'Cursor swept dice', 'dice tray, rigid-body dice, physics dice, swept pile, dice roll, push the pile', 'Fourteen dice on green felt in a walnut tray, moved by real rigid-body physics. The pointer pushes them like a hand and a click or tap rolls them: they tumble, bounce a little, slide, and come to rest flat on a face, then go still.', 'new'],
 ];
 var CUT = [
   ['Gradient text', 'Background-clip text; too common to need a guide entry.', 'gt'],
@@ -673,7 +682,16 @@ var META = {
   '3d-slice-blinds-reveal': { c: 2, r: 2, bg: 'ink', hint: 'hover or wait: the slabs turn to reveal the next scene. Click or tap to turn at once; a click during a turn queues one more. The pattern changes each time: left to right, out from the centre, then alternating directions', act: 'Hover or click' },
   'paper-plane-fold-and-send': { c: 2, r: 2, bg: 'ink', hint: 'it sends by itself every few seconds. Click or tap the card, or press Enter when it has focus, to send it at once; clicks during a flight are ignored. Watch the creases: each triangle is lit by its own angle', act: 'Click' },
   'spring-shape-morph': { c: 2, r: 2, bg: 'ink', hint: 'it steps through the shapes by itself. Hover with the mouse or tap the badge to jump to the next shape at once; tap again mid-morph and it starts from wherever it is. Press and hold to squeeze it', act: 'Hover or tap' },
-  'scribble-underline': { c: 2, r: 2, bg: 'light', hint: 'hover a word, then move to the next one: each gets a different scribble and the old one wipes away. Moving down onto the scribble keeps it. On touch, tap a word; a scroll swipe never draws. With the keyboard, Tab through the words. It plays by itself when left alone', act: 'Hover' }
+  'scribble-underline': { c: 2, r: 2, bg: 'light', hint: 'hover a word, then move to the next one: each gets a different scribble and the old one wipes away. Moving down onto the scribble keeps it. On touch, tap a word; a scroll swipe never draws. With the keyboard, Tab through the words. It plays by itself when left alone', act: 'Hover' },
+  'magnetic-letter-field': { c: 2, r: 2, bg: 'ink', hint: 'move across the headline. Letters near the pointer are pushed away, light up and tilt slightly, then spring home with a small wobble when you leave. Left alone, the tile shows all three modes in turn: push, swirl and pull. On touch, tap once to arm, then drag.', act: 'Move' },
+  'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, drag a letter with a finger; a finger on the empty room still scrolls the page. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
+  'elastic-dent-text': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer toward the letters: the edge that faces it caves in. Inside a stroke, both edges pinch toward the pointer. Press on an edge and drag to stretch it, then release. On touch, tap once to arm, then drag. Left alone, an invisible hand pulls a corner of the T or the S first, then brushes along the top of the word.', act: 'Move or drag' },
+  'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away.', act: 'Move' },
+  'text-continuity-morph': { c: 2, r: 2, bg: 'ink', hint: 'it plays on its own: the total rolls only the changed digits, and the status pill slides the words it keeps (for example "your order" and "today") while the rest cross-fades. Click or tap anywhere to jump to the next values; click again mid-morph and it carries on from where the text is on screen. Hovering with a mouse pauses the autoplay.', act: 'Watch or click' },
+  'elastic-drag-stretch': { c: 2, r: 2, bg: 'light', hint: 'grab the card near the top edge and swing it left and right, then stop dead: the bottom keeps going and wobbles back. Grab a corner for a stronger bend. Throw it to watch it glide and settle. On touch, tap once to arm it.', act: 'Drag' },
+  'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, drag on the blob to push it. Tap beside it to arm the tile, then you can push from anywhere. It plays a short demo when left alone.', act: 'Hover or drag' },
+  'plucked-strings-that-ring': { c: 2, r: 2, bg: 'ink', hint: 'press on a string and drag up or down, then let go. Click or tap a string for a small strike. Sweep the pointer fast across the strings to strum them all. On touch, drag a string with a finger. To strum, tap empty space once to arm the tile, then swipe across the strings (it gives the page its scroll back after 4 s or a tap outside). Left alone it plucks one string, then sweeps all four.', act: 'Drag or click' },
+  'cursor-swept-dice': { c: 2, r: 2, bg: 'ink', hint: 'sweep the pointer through the dice to push them; a fast flick throws them. Click to roll the dice near the pointer. On touch, a tap rolls the dice and arms the tile, then a drag sweeps them; the tile disarms after 4 s so the page scrolls again.', act: 'Move or click' }
 };
 /* ---------- subgroups ----------
    Each group is split into subsections (SUBS, in page order, basic to advanced). Every effect has one subsection (SUB),
@@ -686,7 +704,7 @@ var SUBS = {
   nav: ['Bars and docks', 'Tabs and view switches', 'Steps and paths'],
   menus: ['Action menus and tooltips', 'Site menus and launchers', 'Press-and-hold menus', 'Dialogs and banners', 'Drawers, sheets and windows'],
   feedback: ['Loading and progress', 'Badges and alerts', 'Success and celebration'],
-  text: ['Text reveals', 'Glowing and moving type', 'Breaking and falling type', 'Numbers and boards'],
+  text: ['Text reveals', 'Glowing and moving type', 'Springy and physical type', 'Breaking and falling type', 'Numbers and boards'],
   heroes: ['Hero section and centrepieces', 'Animated backgrounds', '3D backdrops', 'Interactive simulations'],
   page: ['Scroll reveals and progress', 'Pinned and paged scrolling', 'Page and theme transitions'],
   media: ['Compare and reveal', 'Distort and filter'],
@@ -888,6 +906,7 @@ var SUB = {
   /* Text and numbers: Text reveals */
   'split-text-animation': 'Text reveals',
   'blur-in-word-cascade': 'Text reveals',
+  'fold-text': 'Text reveals',
   'typewriter': 'Text reveals',
   'rotating-word-headline': 'Text reveals',
   'text-scramble': 'Text reveals',
@@ -902,6 +921,10 @@ var SUB = {
   'variable-weight-wave': 'Glowing and moving type',
   'fluid-ink-text': 'Glowing and moving type',
   'shader-glyph-fill': 'Glowing and moving type',
+  /* Text and numbers: Springy and physical type */
+  'magnetic-letter-field': 'Springy and physical type',
+  'hanging-letters-on-strings': 'Springy and physical type',
+  'elastic-dent-text': 'Springy and physical type',
   /* Text and numbers: Breaking and falling type */
   'headline-hits-the-roof': 'Breaking and falling type',
   'falling-letters-pile-up': 'Breaking and falling type',
@@ -911,6 +934,7 @@ var SUB = {
   'digit-drop-in': 'Numbers and boards',
   'odometer-number': 'Numbers and boards',
   'directional-number-swap': 'Numbers and boards',
+  'text-continuity-morph': 'Numbers and boards',
   'split-flap-board': 'Numbers and boards',
   /* Heroes and backgrounds: Hero section and centrepieces */
   'hero-section': 'Hero section and centrepieces',
@@ -942,6 +966,7 @@ var SUB = {
   'raymarched-sdf-scene': '3D backdrops',
   /* Heroes and backgrounds: Interactive simulations */
   'physics-particles': 'Interactive simulations',
+  'cursor-swept-dice': 'Interactive simulations',
   'boids-flocking': 'Interactive simulations',
   'magnet-lines': 'Interactive simulations',
   'dot-grid-shockwave': 'Interactive simulations',
@@ -993,9 +1018,12 @@ var SUB = {
   'smoke-wisp-trail': 'Cursors and trails',
   /* Cursor and pointer: Grab and throw */
   'inertia-flick': 'Grab and throw',
+  'elastic-drag-stretch': 'Grab and throw',
   'thrown-physical-cards': 'Grab and throw',
   'slingshot-drag': 'Grab and throw',
+  'squishy-soft-body-blob': 'Grab and throw',
   'verlet-rope': 'Grab and throw',
+  'plucked-strings-that-ring': 'Grab and throw',
   'cloth-banner-in-wind': 'Grab and throw',
   'physics-lanyard-badge': 'Grab and throw',
   /* Apple native: Liquid Glass */
@@ -55360,4 +55388,4178 @@ CODE['scribble-underline'] = [
   '// on leave: keep going past 0, so it wipes away in the pen direction',
   'path.style.strokeDashoffset = -L * ease(p);',
   'next = (next + 1) % 6;                       // each hover takes the next of six strokes'
+].join('\n');
+
+/* ===== fx round 8, batch 1 ===== */
+/* ---------- Magnetic letter field (fx round 8) ---------- */
+demos['magnetic-letter-field'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="magnetic-letter-field" role="img" aria-label="A dark tile with the two-line headline ORBITAL SIGNAL. Letters near the pointer are pushed away, pulled in or swirled, light up cyan and tilt, then spring home with a small wobble and a slow breathing wave."><div class="mlf-head" aria-hidden="true"></div></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(12000);   // an autoplay tile sleeps after 12 s without input (one full idle cycle)
+  var head = root.querySelector('.mlf-head');
+  var LINES = ['Orbital', 'Signal'];
+  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var RM = !!(mq && mq.matches);
+
+  // ---- build one span per letter ----
+  var L = [], gi = 0;
+  LINES.forEach(function (w) {
+    var line = document.createElement('div');
+    line.className = 'mlf-line';
+    for (var k = 0; k < w.length; k++) {
+      var s = document.createElement('span');
+      s.className = 'mlf-ch';
+      s.textContent = w[k];
+      line.appendChild(s);
+      L.push({ el: s, i: gi++, ax: 0, ay: 0, x: 0, y: 0, r: 0, s: 1, vx: 0, vy: 0, vr: 0, vs: 0, h: 0, col: '', sh: '', tf: '' });
+    }
+    head.appendChild(line);
+  });
+  var N = L.length;
+
+  // ---- layout (measured once and on resize, never in the loop) ----
+  var W = 0, H = 0, FS = 0, R = 0, S = 0, BR = 0, box = { l: 0, r: 0, t: 0, b: 0, cx: 0, cy: 0, gap: 0 };
+  function layout() {
+    W = root.clientWidth; H = root.clientHeight;
+    if (!W || !H) return;
+    // up to 25 percent of tile height per line, capped so the longest word fits in ~78 percent of the width
+    FS = Math.max(22, Math.min(H * 0.25, W * 0.78 / (7 * 0.72)));
+    head.style.fontSize = FS.toFixed(2) + 'px';
+    R = Math.max(W * 0.28, FS * 1.9);           // field radius [spec: ~28 percent of tile width]
+    S = FS * 0.24;                              // peak push [16px at a 100px font measured; raised for small tiles]
+    BR = Math.max(2, FS * 0.05);                // breathing amplitude [3px at 100px measured; raised to 5 percent so it reads at tile size]
+    var l = 1e9, r = -1e9, t = 1e9, b = -1e9;
+    for (var i = 0; i < N; i++) {
+      var e = L[i].el;
+      L[i].w = e.offsetWidth; L[i].ax = e.offsetLeft + e.offsetWidth / 2; L[i].ay = e.offsetTop + e.offsetHeight / 2;
+      l = Math.min(l, e.offsetLeft); r = Math.max(r, e.offsetLeft + e.offsetWidth);
+      t = Math.min(t, L[i].ay); b = Math.max(b, L[i].ay);
+    }
+    box = { l: l, r: r, t: t, b: b, cx: (l + r) / 2, cy: (t + b) / 2, gap: b - t };
+    if (RM && !raf) still();
+  }
+
+  // ---- field ----
+  var MODES = ['repel', 'vortex', 'attract'];
+  var mode = 'repel', userN = 0;
+  var P = { on: false, x: 0, y: 0 };          // the pointer the field follows (real or auto)
+  var real = false;                           // a real pointer is driving
+  var absentFor = 2, breath = 0, clock = 0;
+
+  function target(o, px, py, on, gain, md) {
+    var tx = 0, ty = 0, tr = 0, ts = 1, f = 0;
+    if (on) {
+      var dx = o.ax - px, dy = o.ay - py, d = Math.sqrt(dx * dx + dy * dy);
+      var t = 1 - d / R;
+      if (t > 0) {
+        f = t * t;
+        var ux = d > 0.5 ? dx / d : 0, uy = d > 0.5 ? dy / d : -1, mag = f * S * gain;
+        if (md === 'repel') { tx = ux * mag; ty = uy * mag; tr = f * 6 * (dx >= 0 ? 1 : -1); }
+        else if (md === 'attract') { var m = Math.min(mag * 0.5, d * 0.3, (o.w || FS * 0.6) * 0.35); tx = -ux * m; ty = -uy * m; tr = -f * 6 * (dx >= 0 ? 1 : -1); }
+        else { tx = -uy * mag * 1.1 + ux * mag * 0.25; ty = ux * mag * 1.1 + uy * mag * 0.25; tr = f * 7; }
+        tr *= gain; ts = 1 + f * 0.08 * gain;
+      }
+    }
+    o.tx = tx; o.ty = ty; o.tr = tr; o.ts = ts; o.f = f;
+  }
+
+  var C0 = [230, 241, 255], C1 = [92, 200, 255], C2 = [61, 107, 255];
+  function paint(o) {
+    var tf = 'translate(' + o.x.toFixed(2) + 'px,' + o.y.toFixed(2) + 'px) rotate(' + o.r.toFixed(2) + 'deg) scale(' + o.s.toFixed(4) + ')';
+    if (tf !== o.tf) { o.el.style.transform = tf; o.tf = tf; }
+    var col = '', sh = '';
+    if (o.h > 0.01) {
+      var h = o.h, a, b, u;
+      if (h <= 0.7) { a = C0; b = C1; u = h / 0.7; } else { a = C1; b = C2; u = (h - 0.7) / 0.3 * 0.42; }
+      col = 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * u) + ',' + Math.round(a[1] + (b[1] - a[1]) * u) + ',' + Math.round(a[2] + (b[2] - a[2]) * u) + ')';
+      sh = '0 0 ' + (14 * h * FS / 100 + 2 * h).toFixed(1) + 'px rgba(92,200,255,' + (h * 0.8).toFixed(3) + ')';
+    }
+    if (col !== o.col) { o.el.style.color = col; o.col = col; }
+    if (sh !== o.sh) { o.el.style.textShadow = sh; o.sh = sh; }
+  }
+
+  // ---- auto demo: an invisible pointer sweeps, orbits and sweeps back, one mode per pass ----
+  var auto = !RM, autoT = 0.55, pass = 0, resumeAt = 0;
+  var PASS = [2.7, 3.2, 2.7], GAP = 0.9;
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+  function autoPointer(dt) {
+    autoT += dt;
+    var T = PASS[pass % 3];
+    if (autoT > T + GAP) { autoT -= T + GAP; pass++; T = PASS[pass % 3]; }
+    mode = MODES[pass % 3];
+    if (autoT > T) { P.on = false; return; }
+    var u = autoT / T, span = (box.r - box.l) + R * 0.4;
+    P.on = true;
+    if (mode === 'vortex') {
+      var a = -Math.PI * 0.9 + u * Math.PI * 2.4, rad = 0.35 + 0.5 * Math.sin(u * Math.PI);
+      P.x = box.cx + Math.cos(a) * (box.r - box.l) * 0.42 * rad;
+      P.y = box.cy + Math.sin(a) * box.gap * 0.9 * rad;
+    } else {
+      var e = ease(u), dir = mode === 'repel' ? 1 : -1;
+      P.x = dir > 0 ? box.l - R * 0.2 + e * span : box.r + R * 0.2 - e * span;
+      P.y = box.cy + Math.sin(u * Math.PI * 2 * 1.1 + (dir > 0 ? 0 : 1.4)) * box.gap * 0.62;
+    }
+  }
+
+  // ---- loop (one RAF only) ----
+  var raf = 0, last = 0, visible = true, staticPose = false;
+  function wake() { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+  function sleep() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function tick(now) {
+    raf = 0;
+    var dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+    last = now; clock += dt;
+    if (!real && auto && now / 1000 >= resumeAt) autoPointer(dt);
+    else if (!real) P.on = false;
+    var on = P.on, gain = RM ? 0.5 : 1;
+    var rx = P.x, ry = P.y;
+    if (RM && !on) { on = true; rx = RMX(); ry = RMY(); }
+    absentFor = P.on ? 0 : absentFor + dt;
+    if (!RM) breath = absentFor > 1 ? Math.min(1, breath + dt / 0.6) : Math.max(0, breath - dt / 0.2);
+    var decay = Math.pow(0.94, dt * 60), busy = false;
+    for (var i = 0; i < N; i++) {
+      var o = L[i];
+      target(o, rx, ry, on, gain, RM && !P.on ? 'repel' : mode);
+      if (breath > 0) { var ph = Math.sin(clock * 1.1 + o.i * 0.55); o.ty += ph * BR * breath; o.ts += ph * 0.012 * breath; }
+      o.h = Math.max(o.h * decay, (P.on || RM) ? o.f : 0);
+      if (o.h < 0.004) o.h = 0;
+      var k = 170 - 30 * o.h, c = RM ? 2 * Math.sqrt(k) : 12;
+      o.vx += (-k * (o.x - o.tx) - c * o.vx) * dt; o.x += o.vx * dt;
+      o.vy += (-k * (o.y - o.ty) - c * o.vy) * dt; o.y += o.vy * dt;
+      o.vr += (-k * (o.r - o.tr) - c * o.vr) * dt; o.r += o.vr * dt;
+      o.vs += (-k * (o.s - o.ts) - c * o.vs) * dt; o.s += o.vs * dt;
+      paint(o);
+      if (Math.abs(o.vx) + Math.abs(o.vy) + Math.abs(o.vr) > 0.02 || Math.abs(o.x - o.tx) + Math.abs(o.y - o.ty) > 0.02 || Math.abs(o.h - o.f) > 0.01) busy = true;
+    }
+    // reduced motion: run only while something still moves; otherwise breathing and auto keep it alive
+    if (!RM || busy || real) raf = requestAnimationFrame(tick);
+  }
+  function RMX() { return L[2] ? L[2].ax + FS * 0.25 : box.cx; }
+  function RMY() { return L[2] ? L[2].ay - FS * 0.35 : box.cy; }
+  function still() {   // reduced motion: one settled frame, letters displaced and lit, not blank
+    for (var i = 0; i < N; i++) {
+      var o = L[i];
+      target(o, RMX(), RMY(), true, 0.5, 'repel');
+      o.x = o.tx; o.y = o.ty; o.r = o.tr; o.s = o.ts; o.h = o.f; o.vx = o.vy = o.vr = o.vs = 0;
+      paint(o);
+    }
+  }
+
+  // ---- input ----
+  function local(e) { var b = root.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  function enter(e) {
+    mode = 'repel';   // a real pointer always pushes; the auto demo shows swirl and pull
+    real = true; P.on = true; var p = local(e); P.x = p[0]; P.y = p[1]; wake();
+  }
+  function move(e) { var p = local(e); P.x = p[0]; P.y = p[1]; P.on = true; real = true; wake(); }
+  function release() { real = false; P.on = false; mode = 'repel'; resumeAt = performance.now() / 1000 + 2.2; autoT = 0; pass++; wake(); }
+
+  var armed = false, tap = null, wt = 0;
+  function armRaw(v) { armed = v; root.classList.toggle('mlf-armed', v); if (!v) { clearTimeout(wt); if (real) release(); } }
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { arm(false); }, 4000); }
+
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') enter(e); });
+  root.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') { if (armed && real) { move(e); sched(); } return; }
+    if (!real) enter(e); else move(e);
+  });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && real) release(); });
+  root.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    if (!armed) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    sched(); enter(e);
+  });
+  function up(e) {
+    if (e.pointerType !== 'touch') return;
+    if (tap && e.pointerId === tap.id) {
+      var ok = performance.now() - tap.t < 500 && Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) < 14;
+      tap = null;
+      if (ok && e.type === 'pointerup') { arm(true); sched(); enter(e); setTimeout(function () { if (real) release(); }, 260); }
+      return;
+    }
+    if (armed && real) { release(); sched(); }
+  }
+  root.addEventListener('pointerup', up);
+  root.addEventListener('pointercancel', up);
+  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) arm(false); }, true);
+
+  if (mq) {
+    var onRM = function () { RM = mq.matches; auto = !RM; breath = 0; if (RM) { sleep(); still(); } else wake(); };
+    if (mq.addEventListener) fxC.on(mq, 'change', onRM); else if (mq.addListener) mq.addListener(onRM);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(function () { layout(); }).observe(root);
+  else fxC.on(window, 'resize', layout);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      if (visible) { if (!RM) wake(); } else { sleep(); if (armed) arm(false); }
+    }, { rootMargin: '60px' }).observe(root);
+  }
+  fxC.on(document, 'visibilitychange', function () { if (document.hidden) sleep(); else if (!RM) wake(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+
+  layout();
+  if (RM) still(); else wake();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['magnetic-letter-field'] = [
+  '// each letter: an inline-block span with its home (ax, ay) measured once',
+  'function target(o, px, py) {',
+  '  const dx = o.ax - px, dy = o.ay - py, d = Math.hypot(dx, dy), t = 1 - d / R;',
+  '  if (t <= 0) return { x: 0, y: 0, r: 0, s: 1, f: 0 };',
+  '  const f = t * t, ux = dx / d, uy = dy / d;      // falloff and the push direction',
+  '  return { x: ux * f * S, y: uy * f * S, r: f * 6 * Math.sign(dx), s: 1 + f * .08, f };',
+  '}',
+  '// every frame: x, y, rotation and scale each chase the target on a spring',
+  'o.vx += (-170 * (o.x - T.x) - 12 * o.vx) * dt; o.x += o.vx * dt;',
+  'o.heat = Math.max(o.heat * .94, T.f);            // colour wake: white to cyan',
+  'o.el.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${o.s})`;'
+].join('\n');
+
+/* ---------- Hanging letters on strings (fx round 8) ---------- */
+demos['hanging-letters-on-strings'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="hanging-letters-on-strings"><canvas class="hl-c" aria-label="The word LANTERN, each warm glowing letter hanging on its own string. Drag a letter and let go to make it swing." role="img"></canvas></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(12000);   // an autoplay tile sleeps after 12 s without input (one full idle cycle)
+  var cv = root.querySelector('.hl-c'), ctx = cv.getContext('2d');
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function now() { return (window.performance && performance.now ? performance.now() : Date.now()) / 1000; }
+  function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+
+  // ---------- content and look (own word, own warm palette, system font) ----------
+  var WORD = 'LANTERN';
+  var FONT = '"SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+  // Knot height of each letter as a share of the tile height, and its own tilt against the string.
+  // Uneven heights and tilts as in the reference still [measured: reference still, by eye]; lowered to 0.41 to 0.52 of the
+  // height so the letters sit close to the floor and every letter casts a clear reflection [estimated: review at 430 px].
+  var LEN = [0.46, 0.41, 0.49, 0.44, 0.52, 0.43, 0.48];
+  var TILT = [-2.5, 4.5, -3, 6.5, -5.5, 2.5, -4].map(function (d) { return d * Math.PI / 180; });
+
+  // ---------- physics constants (reference stage is 600 px tall; everything scales with s = H / 600) ----------
+  var DT = 1 / 120;            // fixed substep [spec]
+  var G0 = 1800;               // gravity px/s2 at 600 px: L = 200 gives a 2.1 s period [estimated: pendulum formula]
+  var DAMP = 0.995;            // velocity kept per substep: free swing falls under 5 % in about 5 s [estimated: tuned to the 4 to 6 s settle]
+  var ROPE_Z = 0.18;           // radial damping of the slightly elastic string: one or two bounces on the drop [estimated]
+  var OVERSHOOT = 0.12;        // the drop stretches the string about 12 % past its length [spec, estimated]
+  var STAGGER = 0.06;          // entrance stagger left to right, s [spec]
+  var BREEZE = 0.05;           // breeze force as a share of g: sway of about +-3 to +-6 deg [estimated: measured in the trace]
+  var FOLLOW = 0.35;           // drag spring: lerp per 60 Hz frame [spec]
+  var VCAP = 2500, PLUCK = 120;// release speed cap and hover pluck, px/s at 600 px [spec]
+  var ROT_LAG = 0.18;          // the letter turns after its string: lerp per 60 Hz frame [spec]
+  var WALL_E = 0.35;           // a letter that reaches the tile edge bounces back with 35 % of its speed [estimated]
+
+  // ---------- state ----------
+  var W = 0, H = 0, DPR = 1, s = 1, g = G0, fs = 60, capH = 43, gap = 4, yf = 0;
+  var L = [], bg = null;
+  var t = 0, breezeOn = 0, entered = false, entT = 0;
+  var drag = null, hoverI = -1, queue = [], dust = [];
+  for (var di = 0; di < 22; di++) dust.push({ x: Math.random(), y: 0.12 + Math.random() * 0.62, r: 0.6 + Math.random() * 1.1, p: Math.random() * 6.28, sp: 0.15 + Math.random() * 0.35 });
+
+  function layout() {
+    if (drag && !drag.sim) endDrag(false);   // the old drag target is in the old size
+    var r = root.getBoundingClientRect();
+    W = Math.max(200, Math.round(r.width)); H = Math.max(200, Math.round(r.height));
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    s = H / 600; g = G0 * s; yf = H * 0.79;
+    // font size: fill about 86 % of the width, cap height at most 0.2 of the height [measured: reference still, cap about 0.16 to 0.2]
+    ctx.font = '800 100px ' + FONT;
+    var m = ctx.measureText('H'), capR = (m.actualBoundingBoxAscent || 72) / 100, sum = 0, inks = [];
+    for (var i = 0; i < WORD.length; i++) {
+      var mm = ctx.measureText(WORD[i]);
+      var lft = mm.actualBoundingBoxLeft != null ? mm.actualBoundingBoxLeft : 0, rgt = mm.actualBoundingBoxRight != null ? mm.actualBoundingBoxRight : mm.width;
+      inks.push([lft, rgt]); sum += (lft + rgt) / 100;
+    }
+    var track = 0.11;
+    fs = Math.min(W * 0.86 / (sum + track * (WORD.length - 1)), H * 0.2 / capR);
+    capH = capR * fs; gap = Math.max(3, 0.07 * fs);
+    var total = sum * fs + track * fs * (WORD.length - 1), x = (W - total) / 2, old = L;
+    L = [];
+    for (i = 0; i < WORD.length; i++) {
+      var iw = (inks[i][0] + inks[i][1]) / 100 * fs, cx = x + iw / 2;
+      var len = LEN[i % LEN.length] * H;
+      var o = old[i] || {};
+      var lt = { ch: WORD[i], ax: cx, ay: -2, len: len, w: iw, inkL: inks[i][0] / 100 * fs, tilt: TILT[i % TILT.length],
+        x: cx, y: len, vx: 0, vy: 0, rot: 0, on: true, inT: true, om: 0, rest: len, spr: null, ref: null };
+      // string stiffness: a free fall of len plus the start offset meets the string at v = sqrt(2 g d); stretch peak v / om = 12 % of len
+      var d = len + capH + gap + 24;
+      lt.om = Math.sqrt(2 * g * d) / (OVERSHOOT * len);
+      lt.rest = len - g / (lt.om * lt.om);   // equilibrium sits exactly at len
+      if (old.length && o.ch) { var k = len / o.len; lt.x = cx + (o.x - o.ax) * k; lt.y = (o.y - o.ay) * k + lt.ay; lt.vx = o.vx * k; lt.vy = o.vy * k; lt.rot = o.rot; lt.on = o.on; lt.inT = o.inT; }
+      lt.px = lt.x; lt.py = lt.y; lt.prot = lt.rot;
+      sprite(lt);
+      L.push(lt); x += iw + track * fs;
+    }
+    // resting gap between neighbour centres (with their own tilts): the bump limit stays 1 px under it,
+    // so letters at rest never push each other
+    for (i = 0; i < L.length - 1; i++) {
+      var A = L[i], B = L[i + 1], d0 = gap + capH / 2;
+      A.rsep = ((B.ax - Math.sin(B.tilt) * d0) - (A.ax - Math.sin(A.tilt) * d0)) - 1;
+    }
+    background();
+  }
+
+  // glyph sprite with its glow, and a pre-blurred copy for the floor reflection (shadow-offset blur works the same in WebKit)
+  function sprite(lt) {
+    var pad = Math.ceil(capH * 0.7), w = lt.w + pad * 2, h = capH + pad * 2, c = mk(w * DPR, h * DPR), x = c.getContext('2d');
+    x.scale(DPR, DPR); x.font = '800 ' + fs + 'px ' + FONT; x.textBaseline = 'alphabetic';
+    var bx = pad + lt.inkL, by = pad + capH;
+    // wide warm bloom, then a tighter halo, then the filament-white face
+    x.shadowColor = 'rgba(255,150,60,.75)'; x.shadowBlur = capH * 0.6 * DPR; x.fillStyle = 'rgba(255,170,90,.6)'; x.fillText(lt.ch, bx, by);
+    x.shadowColor = 'rgba(255,196,120,.9)'; x.shadowBlur = capH * 0.18 * DPR; x.fillStyle = '#ffd59a'; x.fillText(lt.ch, bx, by);
+    x.shadowBlur = 0; x.shadowColor = 'transparent';
+    var gr = x.createLinearGradient(0, pad, 0, pad + capH); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(0.55, '#ffeccc'); gr.addColorStop(1, '#ffd79e');
+    x.fillStyle = gr; x.fillText(lt.ch, bx, by);
+    lt.spr = c; lt.pad = pad;
+    var r = mk(w * DPR, h * DPR), y = r.getContext('2d');
+    y.scale(DPR, DPR); y.font = '800 ' + fs + 'px ' + FONT;
+    y.shadowColor = 'rgba(255,184,110,1)'; y.shadowBlur = capH * 0.14 * DPR; y.shadowOffsetX = 4000 * DPR; y.fillStyle = '#000';
+    y.fillText(lt.ch, bx - 4000, by);
+    lt.ref = r;
+  }
+
+  function background() {
+    bg = mk(W * DPR, H * DPR); var b = bg.getContext('2d'); b.scale(DPR, DPR);
+    // charcoal room, a touch warmer toward the floor
+    var gr = b.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0d0c0b'); gr.addColorStop(0.72, '#171412'); gr.addColorStop(0.78, '#211b16'); gr.addColorStop(1, '#0e0c0a');
+    b.fillStyle = gr; b.fillRect(0, 0, W, H);
+    // soft warm pool of light behind the word, low and centred
+    var cg = b.createRadialGradient(W * 0.5, H * 0.62, 0, W * 0.5, H * 0.62, Math.max(W, H) * 0.6);
+    cg.addColorStop(0, 'rgba(255,170,90,.13)'); cg.addColorStop(0.5, 'rgba(255,140,60,.05)'); cg.addColorStop(1, 'rgba(255,140,60,0)');
+    b.fillStyle = cg; b.fillRect(0, 0, W, H);
+    // floor: a satin plane with a faint warm horizon line
+    var fl = b.createLinearGradient(0, yf - 2, 0, H); fl.addColorStop(0, 'rgba(255,190,120,.13)'); fl.addColorStop(0.15, 'rgba(255,160,90,.06)'); fl.addColorStop(1, 'rgba(10,8,6,0)');
+    b.fillStyle = fl; b.fillRect(0, yf - 2, W, H - yf + 2);
+    var hl = b.createLinearGradient(0, 0, W, 0); hl.addColorStop(0, 'rgba(255,200,140,0)'); hl.addColorStop(0.5, 'rgba(255,205,150,.32)'); hl.addColorStop(1, 'rgba(255,200,140,0)');
+    b.fillStyle = hl; b.fillRect(0, yf - 0.5, W, 1);
+    // vignette
+    var vg = b.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * 0.35, W / 2, H * 0.5, Math.max(W, H) * 0.8);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)');
+    b.fillStyle = vg; b.fillRect(0, 0, W, H);
+  }
+
+  // ---------- geometry helpers ----------
+  // string angle; while a letter is still above or near its anchor (the slack drop) it stays upright instead of flipping
+  function ang(lt) { var dy = lt.y - lt.ay; return dy < lt.len * 0.25 ? 0 : -Math.atan2(lt.x - lt.ax, dy); }
+  function drawRot(lt) { return lt.rot + lt.tilt; }
+  function centre(lt) { var a = drawRot(lt), d = gap + capH / 2; return [lt.x - Math.sin(a) * d, lt.y + Math.cos(a) * d]; }
+  function hitTest(px, py, pad) {
+    var k = pad == null ? 8 : pad;
+    for (var i = L.length - 1; i >= 0; i--) {
+      var lt = L[i]; if (!lt.on) continue;
+      var a = -drawRot(lt), dx = px - lt.x, dy = py - lt.y, lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      if (lx > -lt.w / 2 - k && lx < lt.w / 2 + k && ly > gap - k - 6 && ly < gap + capH + k) return i;
+    }
+    return -1;
+  }
+  // the knot may never leave the tile: half a letter of margin on each side
+  // (measured on the turned letter body, which hangs to one side of the knot when the string leans)
+  function xExt(lt) { var a = drawRot(lt), c = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a)); return [lt.w * 0.5 * c + capH * 0.5 * sn, -Math.sin(a) * (gap + capH / 2)]; }
+  function xMin(lt) { var e = xExt(lt); return Math.min(lt.ax, e[0] + 4 - e[1]); }
+  function xMax(lt) { var e = xExt(lt); return Math.max(lt.ax, W - e[0] - 4 - e[1]); }
+  // a dragged letter can shove the letters beside it (at a similar height) only until they are packed against
+  // the wall: past that it is blocked, instead of piling them on top of each other
+  function rowBound(d, side) {
+    var c = centre(L[d]), e = 4, k;
+    for (k = side > 0 ? L.length - 1 : 0; k !== d; k -= side) {
+      var lk = L[k]; if (!lk.on) continue;
+      if (Math.abs(centre(lk)[1] - c[1]) >= capH * 1.05) continue;
+      e += lk.w + 3;
+    }
+    var ex = xExt(L[d]), b = side > 0 ? W - e - ex[0] - ex[1] : e + ex[0] - ex[1];
+    return side > 0 ? Math.max(b, L[d].ax) : Math.min(b, L[d].ax);
+  }
+  // nor the top edge, and the letter never sinks through the floor
+  function yMin() { return 6; }
+  function yMax() { return yf - gap - capH * 0.9; }
+
+  // ---------- simulation ----------
+  function entrance() {
+    entered = true; entT = t;
+    for (var i = 0; i < L.length; i++) {
+      var lt = L[i]; lt.on = false; lt.x = lt.ax + (Math.random() - 0.5) * 6 * s; lt.y = -(capH + gap + 24); lt.vx = 0; lt.vy = 0; lt.rot = 0;
+      lt.px = lt.x; lt.py = lt.y; lt.prot = 0; lt.inT = false;
+    }
+    breezeOn = 0;
+  }
+  function settleAll() { for (var i = 0; i < L.length; i++) { var lt = L[i]; lt.on = true; lt.x = lt.px = lt.ax; lt.y = lt.py = lt.ay + lt.len; lt.vx = lt.vy = 0; lt.rot = lt.prot = 0; } }
+  function step(dt) {
+    t += dt;
+    // keep the previous substep, so the render can draw between two substeps on any refresh rate
+    for (var p0 = 0; p0 < L.length; p0++) { var l0 = L[p0]; l0.px = l0.x; l0.py = l0.y; l0.prot = l0.rot; }
+    var lerpF = 1 - Math.pow(1 - FOLLOW, dt * 60), rotF = 1 - Math.pow(1 - ROT_LAG, dt * 60);
+    // breeze ramps in after the drop [spec: starts after the entrance]
+    var entEnd = entT + STAGGER * L.length + 1.2;
+    if (!RM && entered && t > entEnd) breezeOn = Math.min(1, breezeOn + dt / 1.5);
+    var gust = 0.5 + 0.5 * Math.sin(0.23 * t);
+    // delayed ripple impulses from a hover pluck
+    for (var q = queue.length - 1; q >= 0; q--) { if (t >= queue[q].at) { var it = L[queue[q].i]; if (it && it.on) { it.vx += queue[q].vx; it.vy += queue[q].vy; } queue.splice(q, 1); } }
+    for (var i = 0; i < L.length; i++) {
+      var lt = L[i];
+      if (!lt.on) { if (t >= entT + i * STAGGER) lt.on = true; else continue; }
+      var dx = lt.x - lt.ax, dy = lt.y - lt.ay, dist = Math.sqrt(dx * dx + dy * dy) || 1e-6, ux = dx / dist, uy = dy / dist;
+      if (drag && drag.i === i) {
+        var tx = cl(drag.tx, Math.max(xMin(lt), rowBound(i, -1)), Math.min(xMax(lt), rowBound(i, 1))), ty = cl(drag.ty, Math.max(yMin(), lt.len * 0.3), yMax()), ox = tx - lt.ax, oy = ty - lt.ay, od = Math.sqrt(ox * ox + oy * oy) || 1e-6;
+        if (od > lt.len) { tx = lt.ax + ox / od * lt.len; ty = lt.ay + oy / od * lt.len; }   // clamped to the string: moves on the circle
+        var nx = lt.x + (tx - lt.x) * lerpF, ny = lt.y + (ty - lt.y) * lerpF;
+        lt.vx = (nx - lt.x) / dt; lt.vy = (ny - lt.y) / dt; lt.x = nx; lt.y = ny;
+      } else {
+        var ax = 0, ay = g;
+        if (breezeOn > 0) ax += BREEZE * g * breezeOn * gust * (Math.sin(0.7 * t + 0.35 * i) * 0.6 + Math.sin(1.9 * t + 0.8 * i + 1.3) * 0.4);
+        if (dist > lt.rest) {   // string only pulls when stretched; slack otherwise
+          var vr = lt.vx * ux + lt.vy * uy, f = -lt.om * lt.om * (dist - lt.rest) - (vr > 0 ? 2 * ROPE_Z * lt.om * vr : 0.6 * ROPE_Z * lt.om * vr);
+          ax += f * ux; ay += f * uy;
+        }
+        lt.vx = (lt.vx + ax * dt) * DAMP; lt.vy = (lt.vy + ay * dt) * DAMP;
+        lt.x += lt.vx * dt; lt.y += lt.vy * dt;
+        dx = lt.x - lt.ax; dy = lt.y - lt.ay; dist = Math.sqrt(dx * dx + dy * dy);
+        var cap = lt.len * 1.22;
+        if (dist > cap) { lt.x = lt.ax + dx / dist * cap; lt.y = lt.ay + dy / dist * cap; var vr2 = (lt.vx * dx + lt.vy * dy) / dist; if (vr2 > 0) { lt.vx -= vr2 * dx / dist; lt.vy -= vr2 * dy / dist; } }
+        // soft walls at the tile edges: a hard fling bounces back instead of leaving the picture
+        if (lt.x < xMin(lt)) { lt.x = xMin(lt); if (lt.vx < 0) lt.vx = -lt.vx * WALL_E; }
+        else if (lt.x > xMax(lt)) { lt.x = xMax(lt); if (lt.vx > 0) lt.vx = -lt.vx * WALL_E; }
+        // guards only (the release speed is capped so a fling stays inside): top edge and floor
+        if (lt.y >= yMin()) lt.inT = true;   // the entrance drop starts above the tile
+        if (lt.inT && lt.y < yMin()) { lt.y = yMin(); if (lt.vy < 0) lt.vy = -lt.vy * WALL_E; }
+        else if (lt.y > yMax()) { lt.y = yMax(); if (lt.vy > 0) lt.vy = -lt.vy * WALL_E; }
+      }
+      lt.rot += (ang(lt) - lt.rot) * rotF;
+    }
+    collide(); collide();
+  }
+  // neighbours bump: the letters' boxes (ink width plus a 3 px air gap) may not overlap sideways while they hang at a
+  // similar height; the overlap is split half each (all on the neighbour when one is dragged), with a small nudge [estimated]
+  // Every pair is checked (a letter lifted over its neighbour can meet the next one). A pair that first meets already
+  // deep in overlap (one came down from above, or they crossed) passes through until it has fully separated, instead
+  // of being shoved apart in one jump; letters on the wrong side of each other untangle by gravity. The push per pass
+  // is capped, so even a fast drag never makes a neighbour teleport.
+  var pass = {};
+  function collide() {
+    var i, j;
+    // a dragged letter shoves the row beside it in one sweep outward, so the whole row makes way at once
+    // (a split shove would push the middle letters back into the dragged one and leave them overlapping)
+    if (drag) {
+      for (j = drag.i + 1; j < L.length; j++) pair(j - 1, j, 0);
+      for (i = drag.i - 1; i >= 0; i--) pair(i, i + 1, 1);
+      // when the row is packed against the wall, sweep back: the squeezed letters push the dragged one back
+      for (j = L.length - 1; j > drag.i; j--) pair(j - 1, j, 1, true);
+      for (i = 0; i < drag.i; i++) pair(i, i + 1, 0, true);
+    }
+    for (i = 0; i < L.length - 1; i++) for (j = i + 1; j < L.length; j++) pair(i, j, -1);
+  }
+  // pa: the share of the shove taken by the left letter (0 or 1 in the sweep; -1 means split evenly, or all on
+  // the letter that is not dragged)
+  function pair(i, j, pa, force) {
+    {
+      var a = L[i], b = L[j], key = i * 8 + j; if (!a.on || !b.on) { pass[key] = 0; return; }
+      var ca = centre(a), cb = centre(b);
+      var dy = cb[1] - ca[1];
+      var tilt = Math.max(Math.abs(Math.sin(drawRot(a))), Math.abs(Math.sin(drawRot(b))));
+      var minX = (a.w + b.w) / 2 + 3 + tilt * capH * 0.25;
+      if (j === i + 1) minX = Math.min(minX, a.rsep || 1e9);
+      var need = minX - (cb[0] - ca[0]);
+      if (Math.abs(dy) >= capH * 1.05 || need <= 0) { pass[key] = 0; return; }
+      // a pair that passed through each other stops passing once it is back in the right order and overlaps by
+      // under 40 %; the capped push then separates it without a jump (else small tiles stayed overlapped for seconds)
+      if (pass[key] && cb[0] > ca[0] && need < minX * 0.4) pass[key] = 0;
+      if (pass[key] || need > minX * 0.8) { pass[key] = 1; return; }
+      var da = drag && drag.i === i, db = drag && drag.i === j;
+      if (da && db) return;
+      if (pa < 0) pa = da ? 0 : db ? 1 : 0.5; else if (!force && da) pa = 0; else if (!force && db) pa = 1;
+      var pb = 1 - pa;
+      var mv = Math.min(need, 8 * s + 2);
+      // a shove never pushes a letter out of the tile: what the wall stops goes back to the other letter,
+      // so a pulled letter is blocked by the squeezed row instead of piling the letters on top of each other
+      var na = Math.max(xMin(a), a.x - mv * pa), nb = Math.min(xMax(b), b.x + mv * pb);
+      var ra = (a.x - mv * pa) - na, rb = (b.x + mv * pb) - nb;   // ra >= 0 when a hit the left wall, rb <= 0 at the right wall
+      a.x = na; b.x = nb;
+      if (rb < 0) a.x = Math.max(xMin(a), a.x + rb);
+      if (ra > 0) b.x = Math.min(xMax(b), b.x + ra);
+      var kick = cl(need * 40, 30 * s, 80 * s);   // tiny nudge so they bump, 30 to 80 px/s [spec]
+      if (!da && pa > 0) a.vx = Math.min(a.vx, -kick * pa * 2); if (!db && pb > 0) b.vx = Math.max(b.vx, kick * pb * 2);
+    }
+  }
+  function energy() { var e = 0; for (var i = 0; i < L.length; i++) { var lt = L[i]; e += Math.abs(lt.vx) + Math.abs(lt.vy) + Math.abs(ang(lt) - lt.rot) * 100; } return e; }
+
+  // ---------- render ----------
+  // draw between the last two fixed substeps (alpha = leftover time / DT): smooth on 60, 120 and 144 Hz screens alike
+  function render(alpha) {
+    var a0 = alpha == null ? 1 : alpha, sv = [];
+    for (var m = 0; m < L.length; m++) {
+      var q = L[m]; sv.push([q.x, q.y, q.rot]);
+      q.x = q.px + (q.x - q.px) * a0; q.y = q.py + (q.y - q.py) * a0; q.rot = q.prot + (q.rot - q.prot) * a0;
+      q.gx = q.x; q.gy = q.y;
+    }
+    draw();
+    for (m = 0; m < L.length; m++) { L[m].x = sv[m][0]; L[m].y = sv[m][1]; L[m].rot = sv[m][2]; }
+  }
+  function draw() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalAlpha = 1; ctx.drawImage(bg, 0, 0, W, H);
+    // warm dust specks drifting up through the light
+    for (var k = 0; k < dust.length; k++) {
+      var p = dust[k], yy = ((p.y - (RM ? 0 : t * p.sp * 0.02)) % 0.8 + 0.8) % 0.8 + 0.05, tw = RM ? 0.6 : 0.45 + 0.45 * Math.sin(t * 1.3 + p.p);
+      ctx.globalAlpha = tw * 0.55; ctx.fillStyle = '#ffcf94';
+      ctx.beginPath(); ctx.arc(p.x * W, yy * H, p.r * Math.max(0.8, s * 1.4), 0, 6.283); ctx.fill();
+    }
+    var i, lt;
+    // floor reflections: flipped, blurred, squashed, fading with height above the floor
+    for (i = 0; i < L.length; i++) {
+      lt = L[i]; if (!lt.on) continue;
+      var c = centre(lt), bottom = c[1] + capH / 2, hgt = Math.max(0, yf - bottom), al = cl(1 - hgt / (H * 0.34), 0, 1) * 0.6;
+      if (al <= 0.01) continue;
+      var ry = yf + 3 + hgt * 0.18;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(c[0], ry + capH * 0.3); ctx.rotate(-drawRot(lt)); ctx.scale(1, -0.6);
+      ctx.drawImage(lt.ref, -lt.w / 2 - lt.pad, -capH / 2 - lt.pad, lt.w + lt.pad * 2, capH + lt.pad * 2);
+      ctx.restore();
+    }
+    // strings: 1 px brass threads, bright near the knot, fading toward the top edge
+    ctx.globalAlpha = 1; ctx.lineCap = 'round';
+    for (i = 0; i < L.length; i++) {
+      lt = L[i]; if (!lt.on || lt.y < -capH) continue;
+      var gr = ctx.createLinearGradient(lt.ax, lt.ay, lt.x, lt.y);
+      gr.addColorStop(0, 'rgba(200,160,110,.10)'); gr.addColorStop(0.6, 'rgba(220,175,120,.5)'); gr.addColorStop(1, 'rgba(255,214,160,.95)');
+      ctx.strokeStyle = 'rgba(255,180,100,.08)'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(lt.ax, lt.ay); ctx.lineTo(lt.x, lt.y); ctx.stroke();
+      ctx.strokeStyle = gr; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(lt.ax, lt.ay); ctx.lineTo(lt.x, lt.y); ctx.stroke();
+    }
+    // letters with their glow, then the knot on top
+    for (i = 0; i < L.length; i++) {
+      lt = L[i]; if (!lt.on) continue;
+      ctx.save(); ctx.translate(lt.x, lt.y); ctx.rotate(drawRot(lt));
+      ctx.drawImage(lt.spr, -lt.w / 2 - lt.pad, gap - lt.pad, lt.w + lt.pad * 2, capH + lt.pad * 2);
+      ctx.restore();
+      var kr = Math.max(2.2, 2.6 * s * 1.4);
+      ctx.globalAlpha = 0.3; ctx.fillStyle = '#ffb060'; ctx.beginPath(); ctx.arc(lt.x, lt.y, kr * 2.2, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = '#ffe2b8'; ctx.beginPath(); ctx.arc(lt.x, lt.y, kr, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- one loop ----------
+  var raf = 0, last = 0, acc = 0, vis = false, inF = false, frozen = false;
+  function busy() { return !!(drag || auto.seg || queue.length || (!RM && entered) || energy() > 0.5); }
+  function kick() { if (!raf && !inF && vis && !frozen) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(ts) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(0.05, (ts - last) / 1000) : 1 / 60; last = ts;
+    inF = true;
+    if (!frozen) { acc += d; var n = 0; while (acc >= DT && n < 8) { if (auto.seg) autoTick(DT); step(DT); acc -= DT; n++; } if (n === 8) acc = 0; }
+    render(acc / DT);
+    inF = false;
+    if (!raf && busy() && !frozen) raf = requestAnimationFrame(frame);
+  }
+
+  // ---------- pointer ----------
+  var samples = [];
+  function loc(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function beginDrag(i, x, y, id, sim) {
+    var lt = L[i]; drag = { i: i, id: id, sim: !!sim, ox: x - lt.x, oy: y - lt.y, tx: lt.x, ty: lt.y };
+    samples = [[sim ? t : now(), x, y]]; if (!sim) root.classList.add('hl-drag'); kick();
+  }
+  // pointer samples are stamped with wall time (sim time only moves once per frame, which made throws
+  // weaker and dependent on the refresh rate); the idle hand stamps with sim time
+  function moveDrag(x, y) {
+    if (!drag) return;
+    drag.tx = x - drag.ox; drag.ty = y - drag.oy;
+    var ts = drag.sim ? t : now();
+    samples.push([ts, x, y]); while (samples.length > 2 && ts - samples[0][0] > 0.08) samples.shift();
+    kick();
+  }
+  function endDrag(fling) {
+    if (!drag) return;
+    var lt = L[drag.i], vx = 0, vy = 0;
+    if (fling !== false && samples.length > 1) {
+      // only the moves of the last 80 ms count; a drag that stopped and was held still (newest move older
+      // than 60 ms) lets go without a fling
+      var tn = drag.sim ? t : now(), b = samples[samples.length - 1];
+      if (tn - b[0] <= 0.06) {
+        var win = samples.filter(function (q) { return b[0] - q[0] <= 0.08 + 1e-6; });
+        var a = win[0], dtm = b[0] - a[0];
+        if (dtm > 0.008) { vx = (b[1] - a[1]) / dtm; vy = (b[2] - a[2]) / dtm; }
+      }
+      var sp = Math.sqrt(vx * vx + vy * vy), cap = VCAP * s;
+      if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      // an upward fling may not carry the knot past the top edge
+      var up = Math.sqrt(2 * g * Math.max(0, lt.y - yMin() - capH * 0.25));
+      if (vy < -up) vy = -up;
+    }
+    lt.vx = vx; lt.vy = vy;   // keeps the pointer velocity [spec], then swings free
+    drag = null; root.classList.remove('hl-drag'); kick();
+  }
+  function pluck(i, dirx, diry) {
+    var m = Math.sqrt(dirx * dirx + diry * diry) || 1, ux = dirx / m, uy = diry / m * 0.3, v = PLUCK * s;
+    var lt = L[i]; lt.vx += ux * v; lt.vy += uy * v;
+    [[1, 0.4, 0.06], [2, 0.15, 0.12]].forEach(function (r) {
+      [i - r[0], i + r[0]].forEach(function (j) { if (j >= 0 && j < L.length) queue.push({ i: j, at: t + r[2], vx: ux * v * r[1], vy: uy * v * r[1] }); });
+    });
+    kick();
+  }
+  var lastMove = null;
+  // Touch: a finger on a letter grabs it at once (its touchstart is cancelled, so the page does not scroll);
+  // a finger on the empty room scrolls the page as usual. No tap-to-arm step, nothing to learn.
+  function slop(e) { return e.pointerType === 'mouse' ? 8 : 16; }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    user();
+    var p = loc(e);
+    var i = hitTest(p[0], p[1], slop(e)); if (i < 0) { idle(); return; }
+    if (drag) endDrag(false);
+    beginDrag(i, p[0], p[1], e.pointerId);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  function touchHit(e) {
+    var tt = e.changedTouches && e.changedTouches[0]; if (!tt) return false;
+    var p = loc(tt); return hitTest(p[0], p[1], 16) >= 0;
+  }
+  cv.addEventListener('touchstart', function (e) { if (touchHit(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchmove', function (e) { if (drag && !drag.sim && e.cancelable) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('pointermove', function (e) {
+    var p = loc(e);
+    if (drag && !drag.sim && e.pointerId === drag.id) {
+      // a mouse button let go where no pointerup reached us (outside the window): end the drag instead of sticking
+      if (e.pointerType === 'mouse' && !e.buttons) { endDrag(); idle(); return; }
+      moveDrag(p[0], p[1]); return;
+    }
+    if (e.pointerType !== 'mouse' || e.buttons) return;
+    var i = hitTest(p[0], p[1]);
+    root.classList.toggle('hl-over', i >= 0);
+    if (i >= 0 && i !== hoverI && lastMove && !(auto.seg && auto.seg.k === 'drag')) { user(); pluck(i, p[0] - lastMove[0], p[1] - lastMove[1]); idle(); }
+    hoverI = i; lastMove = p;
+  });
+  function up(e) {
+    if (drag && !drag.sim && e.pointerId === drag.id) endDrag(e.type !== 'pointercancel');
+    idle();
+  }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('lostpointercapture', function (e) { if (drag && !drag.sim && e.pointerId === drag.id) { endDrag(); idle(); } });
+  cv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hoverI = -1; lastMove = null; root.classList.remove('hl-over'); } });
+
+  // ---------- idle auto demo: an invisible hand plays the same gestures, inside the one loop ----------
+  var auto = { seg: null, t: 0, n: 0, run: false }, idleT = 0;
+  var ORDER = [4, 1, 5, 2, 0, 6, 3];
+  function stopAuto() { clearTimeout(auto.t); if (drag && drag.sim) endDrag(false); auto.seg = null; auto.run = false; }
+  function user() { stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); if (!RM) idleT = setTimeout(startAuto, 5000); }
+  function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  function autoTick(dt) {
+    var sg = auto.seg; sg.t += dt; var k = Math.min(1, sg.t / sg.dur), e = ease(k);
+    var x = sg.x0 + (sg.x1 - sg.x0) * e, y = sg.y0 + (sg.y1 - sg.y0) * e + (sg.arc || 0) * Math.sin(Math.PI * k);
+    if (sg.k === 'drag') { if (!drag) beginDrag(sg.i, sg.x0, sg.y0, -1, true); moveDrag(x, y); }
+    else { var h = hitTest(x, y); if (h >= 0 && h !== sg.last) pluck(h, sg.x1 - sg.x0, 0); sg.last = h; }
+    if (k >= 1) { var done = sg.done; auto.seg = null; if (sg.k === 'drag') { samples = [[t - 0.05, x - (sg.x1 - sg.x0) * 0.12, y], [t, x, y]]; endDrag(); } done(); }
+  }
+  function startAuto() {
+    if (!vis || drag || RM) return;
+    stopAuto(); auto.run = true; var me = auto;
+    function wait(ms, fn) { me.t = setTimeout(function () { if (me.run) fn(); }, ms); }
+    function cycle() {
+      var n = me.n++;
+      if (n % 3 === 2) {   // sweep across the word: pluck and wave
+        var y0 = H * 0.5 + capH * 0.6, dir = (n % 2) ? 1 : -1, x0 = dir > 0 ? W * 0.06 : W * 0.94;
+        wait(250, function () { me.seg = { k: 'sweep', t: 0, dur: 1.1, x0: x0, y0: y0, x1: W - x0, y1: y0, arc: -H * 0.03, last: -1, done: function () { wait(2800, cycle); } }; kick(); });
+        return;
+      }
+      var i = ORDER[(n - Math.floor(n / 3)) % ORDER.length], lt = L[i], c = centre(lt), last = L.length - 1;
+      // pull toward the nearer edge, so fewer neighbours get shoved; the end letters pull inward
+      var side = i === 0 ? 1 : i === last ? -1 : i < L.length / 2 ? -1 : 1;
+      if (i > 0 && i < last && Math.random() < 0.25) side = -side;
+      // pull target stays inside the tile, half a letter from the edge
+      // and never further than the row beside it can make way (else the hand would squeeze the letters into a pile);
+      // when that side is packed, the hand pulls the other way
+      var want = lt.len * 0.48, room = function (sd) { return sd > 0 ? rowBound(i, 1) - lt.x : lt.x - rowBound(i, -1); };
+      if (room(side) < want * 0.6 && room(-side) > room(side)) side = -side;
+      var x1 = cl(c[0] + side * Math.min(want, Math.max(0, room(side))), xMin(lt) + lt.w * 0.5, xMax(lt) - lt.w * 0.5);
+      wait(200, function () {
+        me.seg = { k: 'drag', i: i, t: 0, dur: 0.55, x0: c[0], y0: c[1], x1: x1, y1: c[1] - lt.len * 0.12, done: function () { wait(3300, cycle); } };
+        kick();
+      });
+    }
+    cycle();
+  }
+
+  // ---------- visibility, size, start ----------
+  function show(v) {
+    if (v === vis) return; vis = v;
+    if (v) {
+      if (!entered && !RM) entrance();
+      kick(); if (!RM && !drag) { clearTimeout(idleT); idleT = setTimeout(startAuto, entered && t > 0.5 ? 400 : 1700); }
+    } else {
+      stopAuto(); clearTimeout(idleT); if (drag) endDrag(false);
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+  }
+  layout();
+  if (RM) { entered = true; settleAll(); }
+  else entrance();   // letters wait above the tile, so the first paint never flashes the word at rest
+  render();
+  // background tab: drop a real drag and restart the clock on return (no catch-up jump)
+  fxC.on(document, 'visibilitychange', function () {
+    if (document.hidden) { if (drag && !drag.sim) endDrag(false); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    else { acc = 0; kick(); }
+  });
+  fxC.on(window, 'blur', function () { if (drag && !drag.sim) { endDrag(false); idle(); } });
+  // zoom or a move to another screen changes devicePixelRatio without a resize
+  (function watchDpr() {
+    if (!window.matchMedia) return;
+    var mq = matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+    var fn = function () { if (mq.removeEventListener) mq.removeEventListener('change', fn); else if (mq.removeListener) mq.removeListener(fn); layout(); render(); kick(); watchDpr(); };
+    if (mq.addEventListener) fxC.on(mq, 'change', fn); else if (mq.addListener) mq.addListener(fn);
+  })();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { show(es[es.length - 1].isIntersecting); }).observe(root);
+  else show(true);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { var r = root.getBoundingClientRect(); if (Math.round(r.width) !== W || Math.round(r.height) !== H) { layout(); render(); kick(); } }).observe(root);
+};
+CODE['hanging-letters-on-strings'] = [
+  '// one letter: a point mass at the knot, on a string from an anchor at the top edge',
+  'const dx = l.x - l.ax, dy = l.y - l.ay, d = Math.hypot(dx, dy);',
+  'let ax = breeze(t, i), ay = g;',
+  'if (d > l.rest) {                                // the string only pulls when stretched',
+  '  const f = -l.om * l.om * (d - l.rest);',
+  '  ax += f * dx / d; ay += f * dy / d;',
+  '}',
+  'l.vx = (l.vx + ax * dt) * .995; l.vy = (l.vy + ay * dt) * .995;',
+  'l.x += l.vx * dt; l.y += l.vy * dt;               // fixed 1/120 s steps',
+  'l.rot += (-Math.atan2(l.x - l.ax, l.y - l.ay) - l.rot) * .18;   // the letter turns after its string',
+  '// drag: the knot lerps toward the pointer; release keeps the last 80 ms of pointer velocity'
+].join('\n');
+
+/* ---------- Elastic dent text (fx round 8) ---------- */
+/* Elastic dent text. Original re-implementation, written from scratch. Studied (not copied): the Codrops
+   "Interactive Text Destruction" tutorial and its source (no licence, parameters only: spring 0.05, friction 0.9),
+   and the public write-up of "The Elastic Limit" (contour nodes, neighbour coupling, chromatic fringe).
+   Canvas 2D only: the word is rasterised once with a system font, its outline is traced with marching squares,
+   resampled into a ring of nodes, and every node is a damped spring. One rAF loop. */
+demos['elastic-dent-text'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="elastic-dent-text"><canvas class="ed-cv" aria-hidden="true"></canvas><span class="ed-sr">Soft</span></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(8000);   // an autoplay tile sleeps after 8 s without input (one full idle cycle)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var WORD = 'SOFT';
+  var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif';
+  var K = 0.05, FRICT = 0.9;          // [source] per-frame spring and friction at 60 Hz
+  var K_HOLD = 0.22;                  // [estimated] tighter spring while a node is held, so the stretch follows the finger
+  var COUPLE = 0.18;                  // [estimated] neighbour coupling (Elastic Limit style skip links, as a Laplacian)
+  var R_HOVER = 0.8, DENT = 0.34;     // [estimated] radius 0.8 x cap height, max dent 0.34 x cap height along the inward normal, w = (1 - (d/R)^2)^2
+  var PINCH = 0.75;                   // [estimated] pointer inside a stroke: both edges cave in toward it, never past 45 % of the way to the pointer
+  var PRESS = 1.5, WAKE = 0.06;       // [estimated] press multiplier, pointer velocity wake (tangential only)
+  var MAXD = 0.3;                     // [estimated] hover displacement cap (x cap height): about half the space to the next letter
+  var SMOOTH_PASSES = 3;              // [estimated] Laplacian passes on the hover target field, so neighbours never get opposite pushes
+  var R_GRAB = 0.85, PICK = 0.6;      // [estimated] grab falloff radius and pick distance (x cap height)
+  var SMOOTH = 0.35;                  // [estimated] pointer lerp per frame
+  var SPACING = 4;                    // [source: 6 px in Elastic Limit; 4 px here keeps the corners of a bold face crisp]
+  var BREATH_A = 0.5, BREATH_F = 0.6; // [source: "breathes gently"; amplitude and rate estimated]
+  var IDLE_AFTER = 1.5;               // [estimated] ghost pointer takes over after 1.5 s without input
+
+  var cv = root.querySelector('.ed-cv'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1, cap = 100;
+  // nodes
+  var thick, N = 0, rx, ry, px, py, vx, vy, prv, nxt, prv2, nxt2, gw, mag, nx, ny, htx, hty, tmpx, tmpy;
+  var inkAt = null;
+  var inkAt = null;                    // rest-shape ink test (mask lookup), set in build
+  var loops = [];                      // [start, count]
+  var bb = { l: 0, t: 0, r: 0, b: 0 };
+
+  // ---------- build: rasterise, trace, resample ----------
+  function build() {
+    var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return false;
+    W = w; H = h; DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+
+    var m = document.createElement('canvas'), mc = m.getContext('2d');
+    mc.font = '800 100px ' + FONT;
+    var track = 0.035, adv = [], tw = 0;
+    for (var i = 0; i < WORD.length; i++) { adv.push(mc.measureText(WORD[i]).width); tw += adv[i] + (i ? track * 100 : 0); }
+    var fs = 100 * (W * 0.74) / tw;
+    fs = Math.min(fs, H * 0.56 / 0.72);
+    // mask at 3x over the word only, so the traced outline is smooth at the tile's size
+    var SC = 3, mfs = fs * SC;
+    var MW = Math.ceil(tw * mfs / 100 + mfs * 0.3), MH = Math.ceil(mfs * 1.25);
+    m.width = MW; m.height = MH;
+    mc.font = '800 ' + mfs + 'px ' + FONT; mc.textBaseline = 'alphabetic'; mc.fillStyle = '#fff';
+    var x = (MW - tw * mfs / 100) / 2, base = MH / 2 + mfs * 0.36;
+    for (i = 0; i < WORD.length; i++) { mc.fillText(WORD[i], x, base); x += (adv[i] + track * 100) * mfs / 100; }
+    var img = mc.getImageData(0, 0, MW, MH).data;
+    var A = new Float32Array(MW * MH);
+    for (i = 0; i < MW * MH; i++) A[i] = img[i * 4 + 3] / 255;
+
+    // marching squares, edge ids: h(x,y) = 2*(y*MW+x), v(x,y) = 2*(y*MW+x)+1
+    var adj = new Map(), pos = new Map();
+    function ept(id) {
+      if (pos.has(id)) return;
+      var c = id >> 1, ex = c % MW, ey = (c - ex) / MW, a0 = A[c], a1, t;
+      if (id & 1) { a1 = A[c + MW]; t = (0.5 - a0) / (a1 - a0); pos.set(id, [ex, ey + t]); }
+      else { a1 = A[c + 1]; t = (0.5 - a0) / (a1 - a0); pos.set(id, [ex + t, ey]); }
+    }
+    function link(a, b) {
+      ept(a); ept(b);
+      var la = adj.get(a); if (!la) adj.set(a, la = []); la.push(b);
+      var lb = adj.get(b); if (!lb) adj.set(b, lb = []); lb.push(a);
+    }
+    for (var y = 0; y < MH - 1; y++) for (x = 0; x < MW - 1; x++) {
+      var o = y * MW + x;
+      var tl = A[o] > 0.5, tr = A[o + 1] > 0.5, br = A[o + MW + 1] > 0.5, bl = A[o + MW] > 0.5;
+      var cs = (tl ? 8 : 0) | (tr ? 4 : 0) | (br ? 2 : 0) | (bl ? 1 : 0);
+      if (cs === 0 || cs === 15) continue;
+      var T = 2 * o, L = 2 * o + 1, R = 2 * (o + 1) + 1, B = 2 * (o + MW);
+      switch (cs) {
+        case 1: case 14: link(L, B); break;
+        case 2: case 13: link(B, R); break;
+        case 3: case 12: link(L, R); break;
+        case 4: case 11: link(T, R); break;
+        case 6: case 9: link(T, B); break;
+        case 7: case 8: link(T, L); break;
+        case 5: if ((A[o] + A[o + 1] + A[o + MW] + A[o + MW + 1]) / 4 > 0.5) { link(T, L); link(B, R); } else { link(T, R); link(L, B); } break;
+        case 10: if ((A[o] + A[o + 1] + A[o + MW] + A[o + MW + 1]) / 4 > 0.5) { link(T, R); link(L, B); } else { link(T, L); link(B, R); } break;
+      }
+    }
+    // chain into loops
+    var seen = new Set(), raw = [];
+    adj.forEach(function (_, start) {
+      if (seen.has(start)) return;
+      var pts = [], prev = -1, cur = start;
+      while (cur !== undefined && !seen.has(cur)) {
+        seen.add(cur); pts.push(pos.get(cur));
+        var nb = adj.get(cur), nx = nb[0] !== prev ? nb[0] : nb[1];
+        prev = cur; cur = nx;
+      }
+      if (pts.length > 12) raw.push(pts);
+    });
+    // resample each loop at SPACING by arc length
+    // orient loops: outer outlines one way, counters (holes) the other, so overlapping letters merge under nonzero fill
+    function area(p) { var s = 0; for (var j = 0, n = p.length; j < n; j++) { var a = p[j], b = p[(j + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
+    function inside(pt, p) {
+      var c = false;
+      for (var j = 0, n = p.length, k2 = n - 1; j < n; k2 = j++) {
+        var a = p[j], b = p[k2];
+        if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+      }
+      return c;
+    }
+    raw.forEach(function (p, li) {
+      var depth = 0;
+      for (var j = 0; j < raw.length; j++) if (j !== li && inside(p[0], raw[j])) depth++;
+      var want = depth % 2 ? -1 : 1;
+      if (area(p) * want < 0) p.reverse();
+    });
+    var out = []; loops = [];
+    raw.forEach(function (pts) {
+      var n = pts.length, cum = [0];
+      for (var j = 1; j <= n; j++) { var p0 = pts[j - 1], p1 = pts[j % n]; cum.push(cum[j - 1] + Math.hypot(p1[0] - p0[0], p1[1] - p0[1])); }
+      var Ltot = cum[n] / SC; if (Ltot < 20) return;
+      var cnt = Math.max(10, Math.round(Ltot / SPACING)), k = 0, s0 = out.length;
+      for (var q = 0; q < cnt; q++) {
+        var s = q * cum[n] / cnt;
+        while (cum[k + 1] < s) k++;
+        var f = (s - cum[k]) / Math.max(1e-6, cum[k + 1] - cum[k]), a = pts[k], b = pts[(k + 1) % n];
+        out.push((a[0] + (b[0] - a[0]) * f) / SC, (a[1] + (b[1] - a[1]) * f) / SC);
+      }
+      loops.push([s0 / 2, cnt]);
+    });
+    N = out.length / 2;
+    rx = new Float32Array(N); ry = new Float32Array(N); px = new Float32Array(N); py = new Float32Array(N);
+    vx = new Float32Array(N); vy = new Float32Array(N); gw = new Float32Array(N); mag = new Float32Array(N);
+    prv = new Int32Array(N); nxt = new Int32Array(N); prv2 = new Int32Array(N); nxt2 = new Int32Array(N);
+    var l = 1e9, t = 1e9, r = -1e9, b2 = -1e9;
+    for (i = 0; i < N; i++) { rx[i] = out[2 * i]; ry[i] = out[2 * i + 1]; l = Math.min(l, rx[i]); r = Math.max(r, rx[i]); t = Math.min(t, ry[i]); b2 = Math.max(b2, ry[i]); }
+    var dx = (W - (l + r)) / 2, dy = (H - (t + b2)) / 2;
+    for (i = 0; i < N; i++) { rx[i] += dx; ry[i] += dy; px[i] = rx[i]; py[i] = ry[i]; }
+    bb.l = l + dx; bb.r = r + dx; bb.t = t + dy; bb.b = b2 + dy;
+    cap = bb.b - bb.t;
+    loops.forEach(function (lp) {
+      var s = lp[0], c = lp[1];
+      for (var j = 0; j < c; j++) {
+        var id = s + j;
+        prv[id] = s + (j - 1 + c) % c; nxt[id] = s + (j + 1) % c;
+        prv2[id] = s + (j - 2 + c) % c; nxt2[id] = s + (j + 2) % c;
+      }
+    });
+    // outward normals (pointing out of the ink), checked against the mask per loop by majority vote
+    nx = new Float32Array(N); ny = new Float32Array(N); htx = new Float32Array(N); hty = new Float32Array(N); tmpx = new Float32Array(N); tmpy = new Float32Array(N);
+    inkAt = ink;
+    function ink(x, y) { var mx2 = Math.round((x - dx) * SC), my2 = Math.round((y - dy) * SC); if (mx2 < 0 || my2 < 0 || mx2 >= MW || my2 >= MH) return 0; return A[my2 * MW + mx2]; }
+    loops.forEach(function (lp) {
+      var s = lp[0], c = lp[1], vote = 0;
+      for (var j = 0; j < c; j++) {
+        var id = s + j, a = prv2[id], b = nxt2[id], tx = rx[b] - rx[a], ty = ry[b] - ry[a], tl = Math.hypot(tx, ty) || 1;
+        nx[id] = ty / tl; ny[id] = -tx / tl;
+        var off = Math.max(1.2, cap * 0.03);
+        vote += ink(rx[id] + nx[id] * off, ry[id] + ny[id] * off) - ink(rx[id] - nx[id] * off, ry[id] - ny[id] * off);
+      }
+      if (vote > 0) for (j = 0; j < c; j++) { nx[s + j] = -nx[s + j]; ny[s + j] = -ny[s + j]; }
+    });
+    // local stroke thickness along the inward normal (march the mask), so a dent never cuts through a stroke
+    thick = new Float32Array(N);
+    for (i = 0; i < N; i++) { var st = 0.5, lim = cap * 0.6; while (st < lim && ink(rx[i] - nx[i] * st, ry[i] - ny[i] * st) > 0.5) st += 0.5; thick[i] = st; }
+    hold.on = false; hold.node = -1;
+    return true;
+  }
+
+  // ---------- input ----------
+  var ptr = { x: 0, y: 0, t: -1e9, in: false, down: false };   // real pointer (tile coords)
+  var sp = { x: 0, y: 0, vx: 0, vy: 0, ok: false };             // smoothed pointer used by the physics
+  var hold = { on: false, node: -1, ox: 0, oy: 0 };              // grabbed node and its grab origin
+  function now() { return performance.now() / 1000; }
+  function local(e) { var rr = root.getBoundingClientRect(); return [e.clientX - rr.left, e.clientY - rr.top]; }
+  function pick(x, y) {
+    var best = -1, bd = PICK * cap;
+    for (var i = 0; i < N; i++) { var d = Math.hypot(px[i] - x, py[i] - y); if (d < bd) { bd = d; best = i; } }
+    return best;
+  }
+  function grab(x, y, real) {
+    var n = pick(x, y); if (n < 0) return false;
+    hold.on = true; hold.node = n; hold.ox = px[n]; hold.oy = py[n];
+    var R = R_GRAB * cap;
+    for (var i = 0; i < N; i++) { var d = Math.hypot(rx[i] - rx[n], ry[i] - ry[n]) / R; gw[i] = d < 1 ? (1 - d) * (1 - d) : 0; }
+    if (real) root.classList.add('ed-hold');
+    return true;
+  }
+  function release() { hold.on = false; hold.node = -1; root.classList.remove('ed-hold'); }
+
+  function onMove(e) {
+    if (e.pointerType === 'touch' && !armed) return;
+    var p = local(e);
+    ptr.x = p[0]; ptr.y = p[1]; ptr.t = now();
+    ptr.in = p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H;
+    if (armed) sched();
+    if (ptr.in || ptr.down) takeOver();
+    kick();
+  }
+  function takeOver() { if (ghost.held) { release(); ghost.held = false; } ghost.on = false; }
+  fxC.on(window, 'pointermove', onMove, { passive: true });
+  fxC.on(window, 'pointerup', function (e) { if (ptr.down && e.pointerType !== 'touch') { ptr.down = false; release(); kick(); } });
+  fxC.on(document.documentElement, 'mouseleave', function () { ptr.in = false; });
+  root.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') {
+      if (!armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; return; }
+      sched();
+    } else if (e.button !== 0) return;
+    var p = local(e); ptr.x = p[0]; ptr.y = p[1]; ptr.t = now(); ptr.in = true; ptr.down = true;
+    takeOver();
+    if (!sp.ok) { sp.x = p[0]; sp.y = p[1]; sp.ok = true; }
+    sp.x = p[0]; sp.y = p[1];
+    grab(p[0], p[1], true);
+    if (root.setPointerCapture && e.pointerType !== 'touch') { try { root.setPointerCapture(e.pointerId); } catch (_) {} }
+    kick();
+  });
+
+  // touch: tap to arm, then press and drag letters; outside touch or 4 s idle disarms
+  var armed = false, wt = 0, gtap = null;
+  function armRaw(v) { armed = v; root.classList.toggle('ed-arm', v); if (!v) { ptr.in = false; ptr.down = false; release(); kick(); } }
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { arm(false); }, 4000); }
+  root.addEventListener('pointermove', function (e) { if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null; });
+  root.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (now() - gtap.t < 0.5) { arm(true); sched(); } gtap = null; return; }
+    if (e.pointerType === 'touch' && armed) { ptr.down = false; ptr.in = false; release(); sched(); kick(); }
+  });
+  root.addEventListener('pointercancel', function () { gtap = null; if (ptr.down) { ptr.down = false; release(); } });
+  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
+
+  // ---------- idle ghost: Lissajous sweep, then a grab, pull and release ----------
+  // Cycle: grab and pull first (the clear part shows inside 1.2 s), release and snap back, then a short dent pass
+  // over the word, then a rest. Pulls alternate between the top right of the last letter and the top left of the first.
+  var CYCLE = 6.2;                     // [estimated] 0.15 s lead-in, 0.85 s pull, 1.5 s snap-back, 2.6 s dent pass, 1.1 s rest
+  var ghost = { on: false, x: 0, y: 0, t0: 0, held: false, wasReal: true, gx: 0, gy: 0, n: -1, side: 1 };
+  function ghostStep(t) {
+    var el = t - ghost.t0, cyc = Math.floor(el / CYCLE), u = el - cyc * CYCLE;
+    if (cyc !== ghost.n) { ghost.n = cyc; ghost.side = cyc % 2 ? -1 : 1; if (ghost.held) { release(); ghost.held = false; } }
+    var cx = (bb.l + bb.r) / 2, cy = (bb.t + bb.b) / 2, hw = (bb.r - bb.l) / 2, hh = (bb.b - bb.t) / 2;
+    if (u < 0.15) { ghost.on = false; }
+    else if (u < 1.0) {
+      var k = (u - 0.15) / 0.85, sd = ghost.side;
+      if (!ghost.held) {
+        // top corner of the last letter (or the first one on odd cycles)
+        var tx = sd > 0 ? bb.l + (bb.r - bb.l) * 0.93 : bb.l + (bb.r - bb.l) * 0.07, best = -1, bd = 1e9;
+        for (var i = 0; i < N; i++) { var d = Math.abs(rx[i] - tx) * 3 + (ry[i] - bb.t); if (d < bd) { bd = d; best = i; } }
+        ghost.on = true; ghost.x = rx[best]; ghost.y = ry[best];
+        sp.x = ghost.x; sp.y = ghost.y;
+        grab(ghost.x, ghost.y, false); ghost.held = hold.on;
+        ghost.gx = ghost.x; ghost.gy = ghost.y;
+      }
+      var e2 = 1 - Math.pow(1 - Math.min(1, k * 1.15), 3);
+      ghost.on = true;
+      ghost.x = ghost.gx + sd * cap * 0.34 * e2;
+      ghost.y = ghost.gy - cap * 0.6 * e2;
+    } else if (u < 2.5) {
+      if (ghost.held) { release(); ghost.held = false; }
+      ghost.on = false;
+    } else if (u < 5.1) {
+      // one dent pass along the word, just above the baseline middle, direction alternating
+      var v = (u - 2.5) / 2.6, sd2 = ghost.side;
+      ghost.on = true;
+      ghost.x = cx + sd2 * hw * (-1.1 + 2.2 * v);
+      var dip = Math.sin(v * Math.PI * 4); ghost.y = cy - hh * 1.16 + hh * 0.3 * dip * dip;
+    } else { ghost.on = false; }
+  }
+
+  // ---------- physics: per-node spring to rest + push, neighbour coupling, fixed 1/60 s steps ----------
+  var clock = 0;
+  function stepPhys(src) {
+    clock += 1 / 60;
+    // smoothed pointer and its velocity (px per frame)
+    var hx = 0, hy = 0, live = false;
+    if (src) {
+      if (!sp.ok) { sp.x = src.x; sp.y = src.y; sp.ok = true; }
+      var ox = sp.x, oy = sp.y;
+      sp.x += (src.x - sp.x) * SMOOTH; sp.y += (src.y - sp.y) * SMOOTH;
+      sp.vx = sp.x - ox; sp.vy = sp.y - oy;
+      hx = sp.x; hy = sp.y; live = true;
+    } else { sp.vx *= 0.8; sp.vy *= 0.8; }
+    var R = R_HOVER * cap, amp = DENT * cap * (ptr.down && !ghost.on ? PRESS : 1);
+    var holding = hold.on, gx = 0, gy = 0;
+    if (holding) {
+      gx = sp.x - hold.ox; gy = sp.y - hold.oy;
+      var gl = Math.hypot(gx, gy), mx = 1.3 * cap;
+      if (gl > 0) { var s = mx * Math.tanh(gl / mx) / gl; gx *= s; gy *= s; }   // soft limit on the stretch
+    }
+    var fr = RM ? 0.55 : FRICT;   // reduced motion: heavily damped, follows without wobble
+    var br = RM ? 0 : BREATH_A, bw = clock * BREATH_F * Math.PI * 2;
+    // hover target field: every node moves only along its own normal. Nodes whose outside faces the pointer cave in
+    // (the dent), nodes facing away swell a little (the displaced rubber). The facing term uses a minimum distance,
+    // so it never flips sign right under the pointer, then the field is smoothed along each outline.
+    var i, hov = live && !holding, minD = 0.14 * cap;
+    var inside = hov && inkAt && inkAt(hx, hy) > 0.5;
+    if (hov) {
+      var tvx = sp.vx * WAKE, tvy = sp.vy * WAKE, mxd = MAXD * cap;
+      for (i = 0; i < N; i++) {
+        var dx = hx - rx[i], dy = hy - ry[i], d = Math.hypot(dx, dy), tx0 = 0, ty0 = 0;
+        if (d < R) {
+          var w = 1 - (d / R) * (d / R); w *= w;
+          var face = (dx * nx[i] + dy * ny[i]) / Math.max(d, minD); if (face > 1) face = 1; else if (face < -1) face = -1;
+          var push = 0;
+          if (face > 0) push = -face * amp * w;                       // outside the stroke: the facing edge caves in
+          else if (inside) { var pin = -(dx * nx[i] + dy * ny[i]); push = -Math.min(-face * amp * PINCH * w, 0.45 * pin); }   // inside: pinch toward the pointer
+          // tangential wake from pointer speed, normal component removed
+          var wn = tvx * nx[i] + tvy * ny[i], wx = (tvx - wn * nx[i]) * w, wy = (tvy - wn * ny[i]) * w;
+          tx0 = nx[i] * push + wx; ty0 = ny[i] * push + wy;
+          if (push < 0 && -push > 0.32 * thick[i]) { var sc2 = 0.32 * thick[i] / -push; tx0 -= nx[i] * push * (1 - sc2); ty0 -= ny[i] * push * (1 - sc2); }   // keep about 2/3 of the stroke
+          var tl = Math.hypot(tx0, ty0); if (tl > mxd) { tx0 *= mxd / tl; ty0 *= mxd / tl; }
+        }
+        htx[i] = tx0; hty[i] = ty0;
+      }
+      for (var pass = 0; pass < SMOOTH_PASSES; pass++) {
+        for (i = 0; i < N; i++) { tmpx[i] = (htx[prv[i]] + htx[nxt[i]] + 2 * htx[i]) / 4; tmpy[i] = (hty[prv[i]] + hty[nxt[i]] + 2 * hty[i]) / 4; }
+        var sw2 = htx; htx = tmpx; tmpx = sw2; sw2 = hty; hty = tmpy; tmpy = sw2;
+      }
+    }
+    for (i = 0; i < N; i++) {
+      var tx = 0, ty = 0, k = K;
+      if (holding && gw[i] > 0) { tx = gx * gw[i]; ty = gy * gw[i]; k = K + (K_HOLD - K) * gw[i]; }
+      else if (hov) { tx = htx[i]; ty = hty[i]; }
+      if (br) { tx += Math.sin(bw + rx[i] * 0.02) * br; ty += Math.cos(bw * 0.8 + ry[i] * 0.025 + rx[i] * 0.01) * br; }
+      var ddx = px[i] - rx[i], ddy = py[i] - ry[i];
+      var ax = (px[prv[i]] - rx[prv[i]] + px[nxt[i]] - rx[nxt[i]] + 0.5 * (px[prv2[i]] - rx[prv2[i]] + px[nxt2[i]] - rx[nxt2[i]])) / 3 - ddx;
+      var ay = (py[prv[i]] - ry[prv[i]] + py[nxt[i]] - ry[nxt[i]] + 0.5 * (py[prv2[i]] - ry[prv2[i]] + py[nxt2[i]] - ry[nxt2[i]])) / 3 - ddy;
+      vx[i] += (tx - ddx) * k + ax * COUPLE;
+      vy[i] += (ty - ddy) * k + ay * COUPLE;
+      vx[i] *= fr; vy[i] *= fr;
+    }
+    for (i = 0; i < N; i++) { px[i] += vx[i]; py[i] += vy[i]; }
+  }
+
+  // ---------- render ----------
+  function tracePath(c) {
+    for (var l = 0; l < loops.length; l++) {
+      var s = loops[l][0], n = loops[l][1];
+      var a = s + n - 1, b = s;
+      c.moveTo((px[a] + px[b]) / 2, (py[a] + py[b]) / 2);
+      for (var j = 0; j < n; j++) {
+        var i = s + j, nn = s + (j + 1) % n;
+        c.quadraticCurveTo(px[i], py[i], (px[i] + px[nn]) / 2, (py[i] + py[nn]) / 2);
+      }
+      c.closePath();
+    }
+  }
+  var BUCKETS = [0.25, 0.5, 0.75, 1];
+  function fringe(color, ox, oy, lw, minA) {
+    var thr = 0.035 * cap, span = 0.22 * cap, drew = false;
+    for (var bk = 0; bk < BUCKETS.length; bk++) {
+      var lo = bk ? BUCKETS[bk - 1] : 0, hi = BUCKETS[bk], any = false;
+      ctx.beginPath();
+      for (var i = 0; i < N; i++) {
+        var nn = nxt[i], m = (mag[i] + mag[nn]) / 2;
+        var a = (m - thr) / span; if (a <= minA) continue; if (a > 1) a = 1;
+        if (a > lo && a <= hi) { ctx.moveTo(px[i] + ox, py[i] + oy); ctx.lineTo(px[nn] + ox, py[nn] + oy); any = true; }
+      }
+      if (any) { ctx.globalAlpha = hi; ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); drew = true; }
+    }
+    ctx.globalAlpha = 1;
+    return drew;
+  }
+  var fillGrad = null, gradKey = '';
+  function draw() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var mx = 0, cxw = 0, cyw = 0, sw = 0;
+    for (var i = 0; i < N; i++) {
+      var m = Math.hypot(px[i] - rx[i], py[i] - ry[i]); mag[i] = m;
+      if (m > mx) mx = m;
+      var q = m * m; cxw += px[i] * q; cyw += py[i] * q; sw += q;
+    }
+    var key = W + 'x' + H;
+    if (gradKey !== key) {
+      fillGrad = ctx.createLinearGradient(0, bb.t, 0, bb.b);
+      fillGrad.addColorStop(0, '#f8f5ee'); fillGrad.addColorStop(1, '#e4dfd4');
+      gradKey = key;
+    }
+    // soft contact shadow under the word
+    ctx.save();
+    ctx.beginPath(); tracePath(ctx);
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = cap * 0.12; ctx.shadowOffsetY = cap * 0.04;
+    ctx.fillStyle = fillGrad; ctx.fill();
+    ctx.restore();
+    // warm stretch tint where the rubber is most displaced
+    if (mx > 0.05 * cap && sw > 0) {
+      var a = Math.min(1, (mx - 0.05 * cap) / (0.4 * cap));
+      var gx = cxw / sw, gy = cyw / sw, rr = cap * 0.9;
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';
+      var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rr);
+      g.addColorStop(0, 'rgba(255,170,140,' + (0.42 * a).toFixed(3) + ')');
+      g.addColorStop(0.55, 'rgba(255,190,170,' + (0.16 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,200,180,0)');
+      ctx.fillStyle = g; ctx.fillRect(gx - rr, gy - rr, rr * 2, rr * 2);
+      ctx.restore();
+    }
+    // chromatic fringe on stretched edges: pink and blue offset passes behind the letters, pink edge on top
+    if (mx > 0.04 * cap) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-over';
+      fringe('#3d6bff', 2.2, 0.9, 3, 0);
+      fringe('#ff3366', -2.2, -0.9, 3, 0);
+      ctx.restore();
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      fringe('rgba(255,84,124,0.95)', 0, 0, 2, 0.1);
+      ctx.restore();
+    }
+  }
+
+  // ---------- loop ----------
+  var vis = true, raf = 0, lastT = 0, acc = 0;
+  function frame(ts) {
+    raf = 0;
+    var t = ts / 1000, dt = lastT ? Math.min(0.1, t - lastT) : 1 / 60;
+    lastT = t;
+    var tn = now(), src = null;
+    var realActive = (ptr.in || ptr.down) && tn - ptr.t < IDLE_AFTER || ptr.down;
+    if (realActive) { src = (ptr.in || ptr.down) ? { x: ptr.x, y: ptr.y } : null; }
+    else if (!RM) {
+      if (ghost.wasReal) { ghost.t0 = tn; ghost.wasReal = false; }
+      ghostStep(tn);
+      src = ghost.on ? { x: ghost.x, y: ghost.y } : null;
+    }
+    if (realActive) ghost.wasReal = true;
+    acc += dt; var n = 0;
+    while (acc >= 1 / 60 && n < 4) { stepPhys(src); acc -= 1 / 60; n++; }
+    if (n === 4) acc = 0;
+    draw();
+    var moving = false;
+    if (RM) { for (var q = 0; q < N; q++) if (Math.abs(vx[q]) + Math.abs(vy[q]) > 0.01 || Math.abs(px[q] - rx[q]) + Math.abs(py[q] - ry[q]) > 0.05) { moving = true; break; } }
+    if (vis && (!RM || moving || realActive)) raf = requestAnimationFrame(frame); else lastT = 0;
+  }
+  function kick() { if (vis && !raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+
+  function rebuild() { if (build()) { gradKey = ''; draw(); kick(); } }
+  rebuild();
+  if (window.ResizeObserver) {
+    var lw = 0, lh = 0;
+    new ResizeObserver(function () { if (root.clientWidth !== lw || root.clientHeight !== lh) { lw = root.clientWidth; lh = root.clientHeight; rebuild(); } }).observe(root);
+  } else fxC.on(window, 'resize', rebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting;
+      if (v === vis) return; vis = v;
+      if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; clearTimeout(wt); arm(false); }
+      else { ghost.t0 = now(); kick(); }
+    }).observe(root);
+  }
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['elastic-dent-text'] = [
+  '// outline nodes traced from the word (marching squares), each with a rest place and an outward normal',
+  'for (let i = 0; i < N; i++) {',
+  '  const d = Math.hypot(px - rx[i], py - ry[i]);',
+  '  let w = d < R ? (1 - (d / R) ** 2) ** 2 : 0;    // falloff',
+  '  const face = Math.max(-1, Math.min(1, ((px - rx[i]) * nx[i] + (py - ry[i]) * ny[i]) / Math.max(d, .14 * cap)));',
+  '  const push = face > 0 ? -face * DENT * w : 0;  // the edge facing the pointer caves in',
+  '  tx[i] = nx[i] * push; ty[i] = ny[i] * push;',
+  '}',
+  '// spring to rest + target, coupled to the neighbours (fixed 1/60 s steps)',
+  'vx[i] += (tx[i] - (x[i] - rx[i])) * .05 + mean(neighbours) * .18;',
+  'vx[i] *= .9; x[i] += vx[i];'
+].join('\n');
+
+/* ---------- Fold text (fx round 8) ---------- */
+/* Fold text. Re-implementation of a public MIT + Commons Clause component (React Bits FoldText: structure, values and formulas taken from the source,
+   re-written in vanilla JS) and Josh Comeau's "Folding the DOM" notes. DOM + CSS 3D only, one rAF loop. */
+demos['fold-text'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="fold-text"><div class="ft-stage"><h3 class="ft-line" aria-hidden="true"></h3><span class="ft-sr">Paper thin ideas</span></div></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(8000);   // an autoplay tile sleeps after 8 s without input (one full idle cycle)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (RM) root.classList.add('ft-rm');
+
+  var TEXT = 'Paper thin ideas';
+  var DUR = 0.65, STAG = 0.045, ANG = 92;            // [source] tween 0.65 s, stagger 0.045 s, fold angle 92 deg
+  var HOLD = 1.4, OUTK = 0.75, GAP = 0.35;            // [source loop mode] hold 1.4 s, refold at 0.75 x duration, 0.35 s pause
+  var PMIN = 0.2;                                     // [estimated] the loop folds back only to 20 %, so the tile is never empty
+  var CREASE = 0.8;                                   // [estimated] crease strength (source 0.55), so the crease reads on near-white letters
+  var RAD = 140, TILT = 65, R_UP = 14, R_DN = 6;      // [source] radius 140 px, rates 14 / 6 per s; [estimated] refold 65 deg (source 45) so the hinge reads at tile size
+  var AMAX = 86;                                      // [estimated] a refolded letter never passes 86 deg, so backface-hidden letters never vanish
+  var SWEEP = 1.7;                                    // [estimated] idle ghost-pointer sweep across the line during the hold
+  var RM_DUR = 0.22, RM_STAG = 0.02;                  // [source] reduced motion fade
+
+  var line = root.querySelector('.ft-line');
+  var pcs = [], segs = [];
+  TEXT.split(' ').forEach(function (w, wi) {
+    if (wi) line.appendChild(document.createTextNode(' '));
+    var ws = document.createElement('span'); ws.className = 'ft-word';
+    for (var i = 0; i < w.length; i++) {
+      var s = document.createElement('span'); s.className = 'ft-seg';
+      var p = document.createElement('span'); p.className = 'ft-pc'; p.textContent = w[i]; p.setAttribute('data-text', w[i]);
+      s.appendChild(p); ws.appendChild(s); pcs.push(p); segs.push(s);
+    }
+    line.appendChild(ws);
+  });
+  var N = pcs.length;
+  var r = new Float32Array(N), aim = new Float32Array(N), cx = new Float32Array(N), cy = new Float32Array(N);
+  var last = []; for (var k = 0; k < N; k++) last.push({ t: '', o: '', c: '' });
+  var box = { l: 0, t: 0, r: 0, b: 0 };
+
+  // ---------- layout: one line at up to 80 px [source size] when it fits at 34 px or more, else two balanced lines ----------
+  function fit() {
+    var W = root.clientWidth, H = root.clientHeight; if (!W || !H) return;
+    line.style.whiteSpace = 'nowrap'; line.style.lineHeight = ''; line.style.fontSize = '100px';
+    var one = Math.min(80, 100 * line.clientWidth / Math.max(1, line.scrollWidth), H * 0.4);
+    if (one >= 34) { line.style.fontSize = Math.floor(one) + 'px'; measure(); return; }
+    line.style.whiteSpace = ''; line.style.lineHeight = '1.04';
+    var lo = 14, hi = 80;
+    for (var it = 0; it < 9; it++) {
+      var m = (lo + hi) / 2; line.style.fontSize = m + 'px';
+      var ok = line.scrollWidth <= line.clientWidth + 0.5 && line.offsetHeight <= H * 0.6 && line.offsetHeight <= m * 2.3;
+      if (ok) lo = m; else hi = m;
+    }
+    line.style.fontSize = Math.floor(lo) + 'px';
+    measure();
+  }
+  function measure() {
+    var rr = root.getBoundingClientRect();
+    var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+    for (var i = 0; i < N; i++) {
+      var b = segs[i].getBoundingClientRect();
+      cx[i] = b.left - rr.left + b.width / 2; cy[i] = b.top - rr.top + b.height / 2;
+      L = Math.min(L, b.left - rr.left); T = Math.min(T, b.top - rr.top); R = Math.max(R, b.right - rr.left); B = Math.max(B, b.bottom - rr.top);
+    }
+    box.l = L; box.t = T; box.r = R; box.b = B;
+  }
+
+  // ---------- pointer (real or ghost) ----------
+  var ptr = { x: 0, y: 0, on: false, t: -1e9 };   // real pointer in tile coords
+  var ghost = { x: 0, y: 0, on: false };
+  function setAims(px, py, on) {
+    var near = on && px > box.l - RAD && px < box.r + RAD && py > box.t - RAD && py < box.b + RAD;
+    for (var i = 0; i < N; i++) {
+      if (!near) { aim[i] = 0; continue; }
+      var d = Math.hypot(px - cx[i], py - cy[i]) / RAD;
+      aim[i] = d < 1 ? 1 - d * d * (3 - 2 * d) : 0;    // 1 - smoothstep(d) [source]
+    }
+    return near;
+  }
+  function onMove(e) {
+    if (e.pointerType === 'touch' && !armed) return;
+    var rr = root.getBoundingClientRect();
+    ptr.x = e.clientX - rr.left; ptr.y = e.clientY - rr.top; ptr.on = true; ptr.t = now();
+    if (armed) sched();
+    kick();
+  }
+  fxC.on(window, 'pointermove', onMove, { passive: true });
+  fxC.on(window, 'scroll', function () { if (ptr.on) { ptr.on = false; kick(); } }, { passive: true, capture: true });
+  fxC.on(document, 'pointerleave', function () { ptr.on = false; kick(); });
+  fxC.on(document.documentElement, 'mouseleave', function () { ptr.on = false; kick(); });
+
+  // touch: tap to arm, then drag a finger over the letters; outside touch or 4 s idle disarms
+  var armed = false, wt = 0, gtap = null;
+  function armRaw(v) { armed = v; root.classList.toggle('ft-arm', v); if (!v) { ptr.on = false; kick(); } }
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { arm(false); }, 4000); }
+  root.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    if (!armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; return; }
+    sched(); onMove(e);
+  });
+  root.addEventListener('pointermove', function (e) { if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null; });
+  root.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (now() - gtap.t < 0.5) { arm(true); sched(); onMove(e); } gtap = null; return; }
+    if (e.pointerType === 'touch' && armed) { ptr.on = false; sched(); kick(); }
+  });
+  root.addEventListener('pointercancel', function () { gtap = null; });
+  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
+
+  // ---------- timeline ----------
+  function now() { return performance.now() / 1000; }
+  var span = (N - 1) * STAG;
+  var T_IN = DUR + span, T_OUT = DUR * OUTK + span;
+  var phase = 'in', pt = 0, p0 = 0;     // phase time; p0 = where the unfold starts (0 on load, PMIN in the loop)
+  var vis = true, raf = 0, lastT = 0;
+  function e3(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); }   // power3.out [source]
+  // a real pointer near the line holds the loop for as long as it stays there, moving or parked (no time limit)
+  function userNear() { return ptr.on && setAims(ptr.x, ptr.y, true); }
+
+  function step(dt) {
+    pt += dt;
+    if (RM) { if (phase === 'in' && pt > RM_DUR + (N - 1) * RM_STAG) phase = 'rest'; return; }
+    if (phase === 'in' && pt >= T_IN) { phase = 'hold'; pt = 0; }
+    else if (phase === 'hold') {
+      var near = userNear();
+      if (near) { pt = Math.min(pt, 0.4); }            // never fold away while someone is playing with it
+      else if (pt >= HOLD + SWEEP + 0.5) { phase = 'out'; pt = 0; }
+    }
+    else if (phase === 'out' && pt >= T_OUT + GAP) { phase = 'in'; pt = 0; p0 = PMIN; }
+  }
+  function prog(i) {
+    if (RM) { var t = (pt - i * RM_STAG) / RM_DUR; return t < 0 ? 0 : t > 1 ? 1 : t; }
+    if (phase === 'in') return p0 + (1 - p0) * e3((pt - i * STAG) / DUR);
+    // fold back: raw 1 -> 0 through power2.in [source], stopped at PMIN so faint folded slivers stay [estimated]
+    if (phase === 'out') { var u = (pt - i * STAG) / (DUR * OUTK); u = u < 0 ? 0 : u > 1 ? 1 : u; return 1 - (1 - PMIN) * u * u; }
+    return 1;
+  }
+  function ghostPos() {
+    // idle demo: a soft invisible pointer sweeps left to right through the middle of the line during the hold
+    ghost.on = false;
+    if (phase !== 'hold' || pt < 0.35 || pt > 0.35 + SWEEP || (ptr.on && now() - ptr.t < 3)) return;
+    var u = (pt - 0.35) / SWEEP; u = u * u * (3 - 2 * u);
+    ghost.x = box.l - RAD * 0.6 + (box.r - box.l + RAD * 1.2) * u;
+    ghost.y = box.t + (box.b - box.t) * 0.5;
+    ghost.on = true;
+  }
+
+  function render(dt) {
+    var busy = false;
+    if (!RM) {
+      ghostPos();
+      if (!(ptr.on && setAims(ptr.x, ptr.y, true))) { if (ghost.on) setAims(ghost.x, ghost.y, true); else setAims(0, 0, false); }
+    }
+    for (var i = 0; i < N; i++) {
+      var p = prog(i), tf, op, cr;
+      if (RM) { op = p.toFixed(3); tf = ''; cr = ''; if (p < 1) busy = true; }
+      else {
+        var a = aim[i], rate = a > r[i] ? R_UP : R_DN;
+        r[i] += (a - r[i]) * (1 - Math.exp(-rate * dt));
+        if (Math.abs(a - r[i]) < 0.0005) r[i] = a;
+        if (r[i] !== a) busy = true;
+        var tilt = r[i] * TILT;
+        var ang = Math.min((1 - p) * ANG + tilt, Math.max((1 - p) * ANG, AMAX));
+        var sh = CREASE * Math.min(1, Math.max(0, 1 - p + tilt / 90));
+        tf = ang < 0.05 ? 'none' : 'rotateX(' + (-ang).toFixed(2) + 'deg)';
+        op = Math.min(1, Math.max(0, p)).toFixed(3);
+        cr = sh.toFixed(3);
+      }
+      var c = last[i], st = pcs[i].style;
+      if (c.t !== tf) { st.webkitTransform = tf; st.transform = tf; c.t = tf; }
+      if (c.o !== op) { st.opacity = op; c.o = op; }
+      if (c.c !== cr) { st.setProperty('--fc', cr); c.c = cr; }
+    }
+    return busy;
+  }
+
+  function frame(ts) {
+    raf = 0;
+    var t = ts / 1000, dt = lastT ? Math.min(0.064, t - lastT) : 1 / 60;   // dt clamp 64 ms [source]
+    lastT = t;
+    step(dt);
+    var busy = render(dt);
+    var more = vis && (RM ? (phase === 'in' || busy) : true);
+    if (more) raf = requestAnimationFrame(frame); else lastT = 0;
+  }
+  function kick() { if (vis && !raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+
+  // ---------- life cycle ----------
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(root);
+  else fxC.on(window, 'resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fxC.on(window, 'scroll', function () { if (vis) measure(); }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting;
+      if (v === vis) return; vis = v;
+      if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; clearTimeout(wt); arm(false); }
+      else { measure(); if (!RM) { phase = 'in'; pt = 0; } kick(); }
+    }).observe(root);
+  }
+  render(0);
+  kick();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['fold-text'] = [
+  '.seg { display: inline-block; perspective: 700px; }',
+  '.pc { display: inline-block; transform-origin: 50% 0%; backface-visibility: hidden; }',
+  '.pc::after { content: attr(data-text); position: absolute; inset: 0; color: transparent;',
+  '  background: linear-gradient(180deg, rgba(0,0,0,.58), rgba(0,0,0,.22) 42%, rgba(255,255,255,.26));',
+  '  background-clip: text; opacity: var(--fc); }   /* the crease */',
+  '',
+  '// per letter i: unfold with a stagger, refold near the pointer',
+  'const p = 1 - (1 - clamp((t - i * .045) / .65, 0, 1)) ** 3;',
+  'r[i] += (aim[i] - r[i]) * (1 - Math.exp(-(aim[i] > r[i] ? 14 : 6) * dt));   // aim = 1 - smoothstep(d / 140)',
+  'const tilt = r[i] * 65, ang = Math.min((1 - p) * 92 + tilt, 86);',
+  'pc[i].style.transform = `rotateX(${-ang}deg)`; pc[i].style.opacity = p;',
+  'pc[i].style.setProperty(\'--fc\', .8 * clamp(1 - p + tilt / 90, 0, 1));'
+].join('\n');
+
+/* ---------- Text continuity morph (fx round 8) ---------- */
+/* Text continuity morph. Original re-implementation from measured behaviour of two public MIT components (Torph and
+   motion-primitives TextMorph; sources read, not copied). Pure DOM + Web Animations API: FLIP per letter run or per
+   place-value digit, container size eased with the same curve, interruptible from the on-screen state. No rAF loop. */
+demos['text-continuity-morph'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="text-continuity-morph"><div class="tcm-stack"><div class="tcm-row tcm-r1"><span class="tcm-m tcm-price" role="status"></span></div><div class="tcm-row tcm-r2"><div class="tcm-pill"><span class="tcm-ico" aria-hidden="true"><svg class="tcm-i tcm-i0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/><path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="#f5b54a" stroke-width="2" stroke-linecap="round"/></svg><svg class="tcm-i tcm-i1" viewBox="0 0 16 16"><path d="M8 1.6l5.8 3v6.8L8 14.4l-5.8-3V4.6z" fill="#d9a066"/><path d="M2.4 4.7L8 7.6l5.6-2.9M8 7.6v6.6" fill="none" stroke="#6b4320" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="tcm-i tcm-i2" viewBox="0 0 16 16"><rect x="0.8" y="4" width="9" height="7" rx="1.3" fill="#7aa2ff"/><path d="M9.8 6.2h2.7l2.4 2.6v2.2H9.8z" fill="#a9c1ff"/><circle cx="4" cy="12" r="1.8" fill="#0f1b3d" stroke="#a9c1ff" stroke-width="1.1"/><circle cx="12" cy="12" r="1.8" fill="#0f1b3d" stroke="#a9c1ff" stroke-width="1.1"/></svg><svg class="tcm-i tcm-i3" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2fbf71"/><path d="M4.9 8.3l2.1 2.1 4.2-4.6" fill="none" stroke="#0d2a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tcm-m tcm-status" role="status"></span></div></div></div></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(10000);   // an autoplay tile sleeps after 10 s without input (one full idle cycle)
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var WAAPI = typeof root.animate === 'function';
+  if (!WAAPI) RM = true;
+  if (RM) root.classList.add('tcm-rm');
+
+  var CURVE = 'cubic-bezier(0.19, 1, 0.22, 1)', DUR = 400;          // [measured: logged Element.animate calls] 400 ms expo-like out
+  var PERIOD = RM ? 3200 : 2300, FIRST = 650, CASCADE = 120;           // [estimated] autoplay ~2.3 s, first change inside 1 s
+  var MINRUN = 3;                                                       // [estimated] only shared runs of 3+ letters slide; the rest cross-fade
+
+  function parseTy(tr) {
+    if (!tr || tr === 'none') return 0;
+    var m = /matrix(3d)?\(([^)]+)\)/.exec(tr); if (!m) return 0;
+    var a = m[2].split(','); return parseFloat(a[m[1] ? 13 : 5]) || 0;
+  }
+  function tr(x, y) { return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; }
+  function tyS(y) { return 'translateY(' + y.toFixed(2) + 'px)'; }
+  function kill(el) { if (el.getAnimations) { var a = el.getAnimations(); for (var i = 0; i < a.length; i++) a[i].cancel(); } }
+
+  // ordered run matching: take the longest common run, recurse left and right of it, keep runs of MINRUN or more.
+  // Kept letters therefore never cross each other and unrelated labels never turn into letter soup.
+  function runs(A, B, a0, a1, b0, b1, out) {
+    var best = 0, ba = 0, bb = 0, i, j, k;
+    for (i = a0; i < a1; i++) for (j = b0; j < b1; j++) {
+      k = 0; while (i + k < a1 && j + k < b1 && A[i + k].ch === B[j + k].ch) k++;
+      if (k > best) { best = k; ba = i; bb = j; }
+    }
+    if (best < MINRUN) return;
+    for (k = 0; k < best; k++) out[bb + k] = A[ba + k];
+    runs(A, B, a0, ba, b0, bb, out); runs(A, B, ba + best, a1, bb + best, b1, out);
+  }
+
+  // ---------- one morphing label ----------
+  // mode 'text': pieces are letters, matched by shared runs [refines motion-primitives char + occurrence ids]
+  // mode 'num' : pieces are keyed by place value around the decimal point [source: Torph number-animate]
+  function Morph(el, mode, dur, ease) {
+    this.el = el; this.mode = mode; this.dur = dur; this.ease = ease;
+    this.live = []; this.exiting = []; this.tok = 0; this.str = null; this.val = 0; this.timer = 0;
+  }
+  Morph.prototype.parse = function (s) {
+    var out = [], i, ch;
+    if (this.mode === 'text') {
+      var w = 0;
+      for (i = 0; i < s.length; i++) { ch = s[i]; if (ch === ' ') { w++; continue; } out.push({ ch: ch, w: w }); }
+    } else {
+      var dot = s.indexOf('.'); if (dot < 0) dot = s.length;
+      var lead = 0; while (lead < dot && !/[0-9]/.test(s[lead])) lead++;
+      for (i = 0; i < s.length; i++) {
+        ch = s[i];
+        var key = i < lead ? 'p' + i : i < dot ? 'i' + (dot - 1 - i) : i === dot ? 'dot' : 'f' + (i - dot);
+        out.push({ key: key, ch: ch, w: 0 });
+      }
+    }
+    return out;
+  };
+  Morph.prototype.mk = function (p) {
+    p.slot = document.createElement('span'); p.slot.className = 'tcm-sl'; p.slot.setAttribute('aria-hidden', 'true');
+    p.mv = document.createElement('span'); p.mv.className = 'tcm-mv'; p.mv.textContent = p.ch;
+    p.slot.appendChild(p.mv);
+  };
+  Morph.prototype.layout = function (ps, ex) {
+    var el = this.el; while (el.firstChild) el.removeChild(el.firstChild);
+    if (this.mode !== 'num') {
+      var cur = null, cw = -1;
+      for (var i = 0; i < ps.length; i++) {
+        if (ps[i].w !== cw) { if (cur) el.appendChild(document.createTextNode(' ')); cur = document.createElement('span'); cur.className = 'tcm-w'; el.appendChild(cur); cw = ps[i].w; }
+        cur.appendChild(ps[i].slot);
+      }
+    } else for (var j = 0; j < ps.length; j++) el.appendChild(ps[j].slot);
+    for (var k = 0; k < ex.length; k++) el.appendChild(ex[k].slot);
+    for (var q = 0; q < ps.length; q++) { var st = ps[q].slot.style; st.position = st.left = st.top = st.willChange = ''; }
+  };
+  Morph.prototype.natural = function () {
+    var el = this.el; el.style.width = ''; el.style.height = '';
+    var r = el.getBoundingClientRect();
+    el.style.width = r.width + 'px';
+    return { w: r.width, h: r.height, cR: el.getBoundingClientRect() };
+  };
+  Morph.prototype.set = function (s, instant) {
+    var self = this, el = this.el, tok = ++this.tok, i, o, n;
+    var nv = parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0;
+    var dir = nv >= this.val ? 1 : -1; this.val = nv;
+    el.setAttribute('aria-label', s);
+    var np = this.parse(s);
+    if (instant || this.str === null || RM) {
+      clearTimeout(this.timer); kill(el);
+      for (i = 0; i < this.live.length; i++) { kill(this.live[i].slot); kill(this.live[i].mv); }
+      for (i = 0; i < np.length; i++) this.mk(np[i]);
+      this.exiting = []; this.live = np; this.str = s;
+      this.layout(np, []); this.natural(); el.style.height = '';
+      return;
+    }
+    this.str = s;
+    // 1. read what is on screen right now (mid-morph included) [doc: "text picks up from where it is on screen"]
+    var cR = el.getBoundingClientRect(), oldW = cR.width, oldH = cR.height;
+    function snap(q) { var r = q.slot.getBoundingClientRect(), cs = getComputedStyle(q.mv); q.ox = r.left - cR.left; q.oy = r.top - cR.top; q.op = +cs.opacity; q.ty = parseTy(cs.transform); }
+    for (i = 0; i < this.live.length; i++) snap(this.live[i]);
+    for (i = 0; i < this.exiting.length; i++) snap(this.exiting[i]);
+    kill(el);
+    for (i = 0; i < this.live.length; i++) { kill(this.live[i].slot); kill(this.live[i].mv); this.live[i].nref = null; this.live[i].next = null; }
+    for (i = 0; i < this.exiting.length; i++) { kill(this.exiting[i].slot); kill(this.exiting[i].mv); }
+    // 2. diff old vs new
+    var L = this.live, mo = [], map = {};
+    for (i = 0; i < L.length; i++) { L[i].used = false; if (L[i].key) map[L[i].key] = L[i]; }
+    if (this.mode === 'text') runs(L, np, 0, L.length, 0, np.length, mo);
+    else for (i = 0; i < np.length; i++) { o = map[np[i].key]; if (o && o.ch === np[i].ch) mo[i] = o; }
+    for (i = 0; i < np.length; i++) {
+      n = np[i]; o = mo[i];
+      if (o) { n.slot = o.slot; n.mv = o.mv; n.old = o; o.nref = n; o.used = true; }
+      else { this.mk(n); n.old = null; o = this.mode === 'num' ? map[n.key] : null; n.prev = o || null; if (o) o.next = n; }
+    }
+    var gone = [];
+    for (i = 0; i < L.length; i++) { o = L[i]; if (!o.used) { o.idx = i; gone.push(o); } }
+    var prevEx = this.exiting;
+    this.live = np; this.exiting = prevEx.concat(gone);
+    // 3. new layout, measured at rest
+    this.layout(np, this.exiting);
+    for (i = 0; i < this.exiting.length; i++) { var es = this.exiting[i].slot.style; es.position = 'absolute'; es.left = '-9999px'; es.top = '0px'; }
+    var nat = this.natural(), c2 = nat.cR;
+    for (i = 0; i < np.length; i++) { var r2 = np[i].slot.getBoundingClientRect(); np[i].nx = r2.left - c2.left; np[i].ny = r2.top - c2.top; }
+    // 4. freeze: pieces absolute at their new spots, exiting pieces where they were seen
+    el.style.height = nat.h + 'px';
+    for (i = 0; i < np.length; i++) { var st = np[i].slot.style; st.position = 'absolute'; st.left = np[i].nx + 'px'; st.top = np[i].ny + 'px'; st.willChange = 'transform'; }
+    for (i = 0; i < this.exiting.length; i++) {
+      o = this.exiting[i]; var xs = o.slot.style; xs.left = o.ox + 'px'; xs.top = o.oy + 'px'; xs.willChange = 'transform';
+      o.mv.style.transform = o.ty ? tyS(o.ty) : ''; o.mv.style.opacity = String(o.op);
+    }
+    for (i = 0; i < np.length; i++) if (np[i].old) { np[i].dx = np[i].old.ox - np[i].nx; np[i].dy = np[i].old.oy - np[i].ny; }
+    var D = this.dur, E = this.ease, lh = parseFloat(getComputedStyle(el).fontSize) * 1.1, num = this.mode === 'num';
+    // [source: fade ratios 0.5 / 0.25 / 0.25]; letters: exit shortened to 72 ms and entry delay to 48 ms, so an
+    // unrelated label cross-fades without a blank moment and without old and new letters stacking [estimated]
+    var fIn = D * 0.5, fDel = num ? D * 0.25 : D * 0.12, fOut = num ? D * 0.25 : D * 0.18;
+    // 5. container size old -> new with the same curve [measured: width 111.422px -> 107.266px, 400 ms]
+    el.animate([{ width: oldW + 'px', height: oldH + 'px' }, { width: nat.w + 'px', height: nat.h + 'px' }], { duration: D, easing: E });
+    for (i = 0; i < np.length; i++) {
+      n = np[i];
+      if (n.old) {
+        n.slot.animate([{ transform: tr(n.dx, n.dy) }, { transform: 'none' }], { duration: D, easing: E, fill: 'backwards' });
+        if (n.old.op < 0.999 || Math.abs(n.old.ty) > 0.1) n.mv.animate([{ transform: tyS(n.old.ty), opacity: n.old.op }, { transform: 'none', opacity: 1 }], { duration: D * 0.6, easing: E, fill: 'backwards' });
+        continue;
+      }
+      if (num) {
+        // a changed place rolls through the line mask in its own column, travelling sideways from where its old
+        // digit was; a brand new place (more digits) and a new separator roll in at their spot with the digits
+        var dx = n.prev ? n.prev.ox - n.nx : 0, dy = n.prev ? n.prev.oy - n.ny : 0;
+        if (dx || dy) n.slot.animate([{ transform: tr(dx, dy) }, { transform: 'none' }], { duration: D, easing: E, fill: 'backwards' });
+        n.mv.animate([{ transform: tyS(-dir * lh) }, { transform: 'none' }], { duration: D, easing: E, fill: 'backwards' });
+        n.mv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.25, easing: 'linear', fill: 'backwards' });
+      } else {
+        // a new letter rides with its nearest kept letter in the same word (right side first, so a new capital
+        // stays glued to the word it starts), and fades in
+        var a = null, d2;
+        for (d2 = 1; d2 < np.length && !a; d2++) {
+          var R1 = np[i + d2], L1 = np[i - d2];
+          if (R1 && R1.old && R1.w === n.w) a = R1; else if (L1 && L1.old && L1.w === n.w) a = L1;
+        }
+        if (a && Math.abs(a.ny - n.ny) < 2) n.slot.animate([{ transform: tr(a.dx, a.dy) }, { transform: 'none' }], { duration: D, easing: E, fill: 'backwards' });
+        n.mv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fIn, delay: fDel, easing: 'linear', fill: 'backwards' });
+      }
+    }
+    for (i = 0; i < gone.length; i++) {
+      o = gone[i];
+      if (num) {
+        var ex = o.next ? o.next.nx - o.ox : 0;
+        if (ex) o.slot.animate([{ transform: 'none' }, { transform: tr(ex, 0) }], { duration: D, easing: E, fill: 'both' });
+        o.mv.animate([{ transform: tyS(o.ty) }, { transform: tyS(dir * lh) }], { duration: D, easing: E, fill: 'both' });
+        o.mv.animate([{ opacity: o.op }, { opacity: 0 }], { duration: D * 0.45, easing: 'linear', fill: 'both' });
+      } else {
+        // letters that leave fade where they stand (no travel), so they never slide over the icon or out of the pill
+        o.mv.animate([{ opacity: o.op }, { opacity: 0 }], { duration: fOut, easing: 'linear', fill: 'both' });
+      }
+    }
+    for (i = 0; i < prevEx.length; i++) prevEx[i].mv.animate([{ opacity: prevEx[i].op }, { opacity: 0 }], { duration: fOut, easing: 'linear', fill: 'both' });
+    // 6. settle: drop exiting pieces, return to plain in-flow text
+    clearTimeout(this.timer);
+    this.timer = setTimeout(function () { if (tok === self.tok) self.rest(); }, D + 40);
+  };
+  Morph.prototype.rest = function () {
+    var i; kill(this.el);
+    for (i = 0; i < this.exiting.length; i++) { var s = this.exiting[i].slot; kill(s); kill(this.exiting[i].mv); if (s.parentNode) s.parentNode.removeChild(s); }
+    this.exiting = [];
+    for (i = 0; i < this.live.length; i++) { kill(this.live[i].slot); kill(this.live[i].mv); var st = this.live[i].slot.style; st.position = st.left = st.top = st.willChange = ''; }
+    this.el.style.height = '';
+  };
+
+  // ---------- content (invented, neutral): an order total and its delivery status ----------
+  var STATUS = ['Preparing your order', 'Your order shipped', 'Arriving today', 'Delivered today'];
+  var PRICES = ['$2,486.10', '$2,531.75', '$948.20', '$1,072.65'];
+
+  var mPrice = new Morph(root.querySelector('.tcm-price'), 'num', DUR, CURVE);
+  var mStatus = new Morph(root.querySelector('.tcm-status'), 'text', DUR, CURVE);
+  var icons = root.querySelectorAll('.tcm-i');
+  var si = 0, pi = 0;
+
+  function fit() {
+    var W = root.clientWidth, H = root.clientHeight; if (!W || !H) return;
+    var s = Math.max(0.9, Math.min(1.3, Math.min(W / 480, H / 270)));
+    // never wider than the tile: the widest price is 9 tabular glyphs at about 0.6 em
+    s = Math.min(s, W * 0.84 / (70 * 0.6 * 9));
+    root.style.setProperty('--s', s.toFixed(3));
+    render(true);
+  }
+  function setIcon() { for (var i = 0; i < icons.length; i++) icons[i].classList.toggle('tcm-on', i === si); }
+  function render(instant) { setIcon(); mPrice.set(PRICES[pi], instant); mStatus.set(STATUS[si], instant); }
+
+  var casc = [];
+  function advance() {
+    for (var i = 0; i < casc.length; i++) clearTimeout(casc[i]); casc = [];
+    pi = (pi + 1) % PRICES.length; mPrice.set(PRICES[pi]);
+    casc.push(setTimeout(function () { si = (si + 1) % STATUS.length; setIcon(); mStatus.set(STATUS[si]); }, RM ? 0 : CASCADE));
+  }
+
+  // ---------- autoplay, hover pause, offscreen pause ----------
+  var vis = true, hover = false, timer = 0;
+  function plan(ms) { clearTimeout(timer); timer = 0; if (vis && !hover) timer = setTimeout(tick, ms); }
+  function tick() { timer = 0; if (!vis || hover) return; advance(); plan(PERIOD); }
+  // hover pause only where a real hovering pointer exists; a still pointer releases the pause after 6 s
+  var canHover = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches), hoverT = 0;
+  function unhover() { clearTimeout(hoverT); hoverT = 0; if (hover) { hover = false; plan(PERIOD * 0.6); } }
+  function hoverOn() { if (!canHover) return; clearTimeout(hoverT); hoverT = setTimeout(unhover, 6000); if (!hover) { hover = true; plan(0); } }
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverOn(); });
+  root.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && hover) hoverOn(); });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') unhover(); });
+  // click or tap anywhere = next value; interrupts continue from the on-screen state. Touch is a plain tap only.
+  root.addEventListener('click', function () { advance(); plan(PERIOD + 1200); });
+
+  fit();
+  if (window.ResizeObserver) { var lw = root.clientWidth, lh0 = root.clientHeight; new ResizeObserver(function () { if (root.clientWidth !== lw || root.clientHeight !== lh0) { lw = root.clientWidth; lh0 = root.clientHeight; fit(); } }).observe(root); }
+  else fxC.on(window, 'resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(true); });
+  // no frame loop here, so the site's attention state drives it: on screen and awake the autoplay runs; off screen or
+  // asleep (no input for 10 s) it stops on the current values and the spinner holds still
+  fxC.onAct(function (v) {
+    if (v === vis) return; vis = v; root.classList.toggle('tcm-off', !v);
+    if (v) plan(FIRST); else { clearTimeout(timer); timer = 0; }
+  });
+  plan(FIRST);
+};
+CODE['text-continuity-morph'] = [
+  '// FLIP: measure what is on screen, lay out the new text, then animate the difference',
+  'const before = pieces.map(p => p.el.getBoundingClientRect());',
+  'render(next);                                   // kept pieces reuse their elements',
+  'kept.forEach((p, i) => {',
+  '  const a = before[p.old], b = p.el.getBoundingClientRect();',
+  '  p.el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }],',
+  '    { duration: 400, easing: \'cubic-bezier(0.19, 1, 0.22, 1)\' });',
+  '});',
+  'entering.forEach(p => p.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 48, fill: \'backwards\' }));',
+  '// numbers: pieces are keyed by place value (i0, i1, dot, f0), so only changed digits roll through a clip-path mask',
+  'label.animate([{ width: oldW + \'px\' }, { width: newW + \'px\' }], { duration: 400, easing: \'cubic-bezier(0.19, 1, 0.22, 1)\' });'
+].join('\n');
+
+/* ---------- Elastic drag stretch (fx round 8) ---------- */
+demos['elastic-drag-stretch'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="elastic-drag-stretch"><canvas class="eds-g" aria-hidden="true"></canvas><canvas class="eds-c" role="img" aria-label="A print card you can drag. It is soft like jelly: the side away from your hand trails and bends when you change direction, and it wobbles back into shape when you stop or let go."></canvas><span class="eds-fin" aria-hidden="true"></span></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(8000);   // an autoplay tile sleeps after 8 s without input (one full idle cycle)
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function now() { return (window.performance && performance.now ? performance.now() : Date.now()) / 1000; }
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cv = root.querySelector('.eds-c'), ctx = cv.getContext('2d'), fin = root.querySelector('.eds-fin'), glc = root.querySelector('.eds-g');
+
+  // ---------- constants (design px on a 520 x 325 stage) ----------
+  var SW = 520, SH = 325, CW = 300, CH = 196, HW = CW / 2, HH = CH / 2, RAD = 16;
+  var NX = 9, NY = 6;            // spring grid 9 x 6 nodes, 40 quads [estimated; Compiz default grid resolution is 8 [doc]]
+  // Each node is pulled toward its place in the rigid card by a spring that is stiff near the hand and soft far from it,
+  // and tied to its neighbours. Far-side free swing 1.75 Hz with damping ratio 0.22 [measured: 30 fps corner track of a
+  // real wobbly-window clip, swing 0.57 s per cycle, about a quarter of it left each cycle, settled in about 0.7 s].
+  var K_FAR = 7, K_NEAR = 1600, SIG = 125;   // stiffness per node while held, falling off from the grab point with sigma 125 px [estimated]
+  var K_FREE = 90;                             // every node once let go: about the same swing period as while held [measured: Playwright trace, about 265 ms per half swing]
+  var ZETA = .27;                             // damping ratio [measured, as above]
+  var ZETA_FREE = .35;                        // once let go: three visible swings (about 45, 14, 4 px), asleep in under 1.5 s; at .27 it rang for 2 to 4 s, at .5 it died after one [measured: Playwright trace]
+  var K_NB = 50, C_NB = 2;                     // neighbour coupling keeps the bend smooth [estimated]
+  var DMAX = 52;                               // no node strays more than 52 px from its rigid place, so the sheet never folds over [estimated]
+  var GLIDE = 5, VMAX = 2400, M_IN = 10;   // throw glide decay per second, cap px/s, wall inset [estimated]
+  var HOME_K = 30, HOME_FR = .9;               // home spring for a card let go outside its safe area: k .0083, friction .9 per 60 fps frame [source: practical-ui-physics, formula only]
+  var RUB = 40;                                // past the safe area a dragged card rubber-bands, at most 40 px further, so it never leaves the tile [estimated]
+  var K_RIG = 220, C_RIG = 2 * Math.sqrt(220); // once let go, the card's sideways lag as a whole (not its bend) settles critically damped, so it does not sway for seconds [estimated]
+
+  // ---------- state ----------
+  var H = { x: SW / 2, y: SH / 2 + 2 };
+  var A = { x: H.x, y: H.y }, T = { x: H.x, y: H.y }, Av = { x: 0, y: 0 }, Ap = { x: H.x, y: H.y }, Avel = { x: 0, y: 0 };
+  var N = NX * NY, R = [], P = [], V = [], Kk = new Float64Array(N), Cc = new Float64Array(N);
+  for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) { var rx = -HW + CW * i / (NX - 1), ry = -HH + CH * j / (NY - 1); R.push([rx, ry]); P.push([H.x + rx, H.y + ry]); V.push([0, 0]); }
+  var NB = [];                                 // neighbour pairs: grid edges and both diagonals
+  for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) {
+    var a = j * NX + i;
+    if (i < NX - 1) NB.push([a, a + 1, 1]); if (j < NY - 1) NB.push([a, a + NX, 1]);
+    if (i < NX - 1 && j < NY - 1) { NB.push([a, a + NX + 1, .5]); NB.push([a + 1, a + NX, .5]); }
+  }
+  function stiffFrom(gx, gy) {                 // stiffness map for a grab at card-local (gx, gy); gx null = uniform (let go)
+    for (var n = 0; n < N; n++) {
+      var k = K_FAR;
+      if (gx !== null) { var d = Math.hypot(R[n][0] - gx, R[n][1] - gy) / SIG; k = K_FAR + (K_NEAR - K_FAR) * Math.exp(-d * d); }
+      Kk[n] = k; Cc[n] = 2 * ZETA * Math.sqrt(k);
+    }
+  }
+  var gNow = { x: 0, y: -HH * .6 }, gk = 0;     // grab point and how strongly the stiffness map follows it (eases off after release)
+  stiffFrom(null, null);
+  var homing = false, g = null, clk = 0, settled = true;
+
+  function bounds() { return [HW + M_IN, SW - HW - M_IN, HH + M_IN, SH - HH - M_IN]; }
+
+  // ---------- physics, fixed 1/240 s step ----------
+  function step(dt) {
+    clk += dt;
+    if (auto && auto.seg) autoTick(dt);
+    if (!g) {
+      if (homing) {
+        Av.x += HOME_K * (H.x - A.x) * dt; Av.y += HOME_K * (H.y - A.y) * dt; var fh = Math.pow(HOME_FR, 60 * dt); Av.x *= fh; Av.y *= fh;
+        A.x += Av.x * dt; A.y += Av.y * dt;
+        // stop within a quarter pixel without snapping (its slow sub-pixel tail kept the loop awake for another second)
+        if (Math.abs(H.x - A.x) + Math.abs(H.y - A.y) < .25 && Math.abs(Av.x) + Math.abs(Av.y) < 4) { Av.x = Av.y = 0; homing = false; }
+      } else if (Av.x || Av.y) {
+        var fg = Math.exp(-GLIDE * dt); Av.x *= fg; Av.y *= fg; A.x += Av.x * dt; A.y += Av.y * dt;
+        var b = bounds();
+        if (A.x < b[0]) { A.x = b[0] + (b[0] - A.x) * .5; Av.x = -Av.x * .5; } else if (A.x > b[1]) { A.x = b[1] - (A.x - b[1]) * .5; Av.x = -Av.x * .5; }
+        if (A.y < b[2]) { A.y = b[2] + (b[2] - A.y) * .5; Av.y = -Av.y * .5; } else if (A.y > b[3]) { A.y = b[3] - (A.y - b[3]) * .5; Av.y = -Av.y * .5; }
+        if (Math.abs(Av.x) + Math.abs(Av.y) < .6) Av.x = Av.y = 0;
+      }
+    }
+    var e = 1 - Math.exp(-dt / .04);
+    Avel.x += ((A.x - Ap.x) / dt - Avel.x) * e; Avel.y += ((A.y - Ap.y) / dt - Avel.y) * e; Ap.x = A.x; Ap.y = A.y;
+    if (RM) { for (var n = 0; n < N; n++) { P[n][0] = A.x + R[n][0]; P[n][1] = A.y + R[n][1]; V[n][0] = V[n][1] = 0; } settled = !g && !homing && !Av.x && !Av.y; return; }
+    // the grab weighting fades out over about 150 ms after release, so the whole card wobbles freely
+    if (!g && gk > 0) { gk = Math.max(0, gk - dt / .15); }
+    var F = acc, zt = g ? ZETA : ZETA + (ZETA_FREE - ZETA) * (1 - gk);
+    for (n = 0; n < N; n++) {
+      var k = K_FREE + (Kk[n] - K_FREE) * gk, c = 2 * zt * Math.sqrt(k);
+      F[n][0] = k * (A.x + R[n][0] - P[n][0]) - c * (V[n][0] - Avel.x);
+      F[n][1] = k * (A.y + R[n][1] - P[n][1]) - c * (V[n][1] - Avel.y);
+    }
+    for (var q = 0; q < NB.length; q++) {
+      var s = NB[q], p0 = s[0], p1 = s[1], w = s[2];
+      var dx = (P[p1][0] - P[p0][0]) - (R[p1][0] - R[p0][0]), dy = (P[p1][1] - P[p0][1]) - (R[p1][1] - R[p0][1]);
+      var fx = w * (K_NB * dx + C_NB * (V[p1][0] - V[p0][0])), fy = w * (K_NB * dy + C_NB * (V[p1][1] - V[p0][1]));
+      F[p0][0] += fx; F[p0][1] += fy; F[p1][0] -= fx; F[p1][1] -= fy;
+    }
+    // let go: the mean offset of the sheet from its rigid place is a sideways sway of the whole card, not a bend.
+    // Give that one mode a stiff, critically damped spring (it fades in with the release), so only the bend rings.
+    var wr = g ? 0 : 1 - gk;
+    if (wr > 0) {
+      var mdx = 0, mdy = 0, mvx = 0, mvy = 0;
+      for (n = 0; n < N; n++) { mdx += A.x + R[n][0] - P[n][0]; mdy += A.y + R[n][1] - P[n][1]; mvx += V[n][0] - Avel.x; mvy += V[n][1] - Avel.y; }
+      mdx /= N; mdy /= N; mvx /= N; mvy /= N;
+      var kx = wr * (K_RIG - K_FREE), cx = wr * (C_RIG - 2 * zt * Math.sqrt(K_FREE));
+      var ex2 = kx * mdx - cx * mvx, ey2 = kx * mdy - cx * mvy;
+      for (n = 0; n < N; n++) { F[n][0] += ex2; F[n][1] += ey2; }
+    }
+    var mx = 0;
+    for (n = 0; n < N; n++) {
+      V[n][0] += F[n][0] * dt; V[n][1] += F[n][1] * dt; P[n][0] += V[n][0] * dt; P[n][1] += V[n][1] * dt;
+      var ox = P[n][0] - A.x - R[n][0], oy = P[n][1] - A.y - R[n][1], om = Math.hypot(ox, oy);
+      if (om > DMAX) { var f = DMAX / om; P[n][0] = A.x + R[n][0] + ox * f; P[n][1] = A.y + R[n][1] + oy * f; var vr = ((V[n][0] - Avel.x) * ox + (V[n][1] - Avel.y) * oy) / om; if (vr > 0) { V[n][0] -= vr * ox / om; V[n][1] -= vr * oy / om; } }
+      mx = Math.max(mx, Math.abs(A.x + R[n][0] - P[n][0]) + Math.abs(A.y + R[n][1] - P[n][1]), .02 * (Math.abs(V[n][0] - Avel.x) + Math.abs(V[n][1] - Avel.y)));
+    }
+    settled = !g && !homing && !Av.x && !Av.y && mx < .1 && Math.abs(Avel.x) + Math.abs(Avel.y) < .5;
+    if (settled) { for (n = 0; n < N; n++) { P[n][0] = A.x + R[n][0]; P[n][1] = A.y + R[n][1]; V[n][0] = V[n][1] = 0; } Avel.x = Avel.y = 0; }
+    if (rec) { var D = P[NX * (NY - 1)], T = P[0]; rec.push([+(clk * 1000).toFixed(1), +(A.x).toFixed(2), +(P[NX * NY - 1][0] - A.x - R[NX * NY - 1][0]).toFixed(2), +(P[0][0] - A.x - R[0][0]).toFixed(2), g ? 'drag' : 'free']); }
+  }
+  var acc = []; for (var z = 0; z < N; z++) acc.push([0, 0]);
+
+  // ---------- card texture, drawn once per size in code ----------
+  var cw = 0, ch = 0, dpr = 1, sc = 1, OX = 0, OY = 0, tex = null, TK = 1;
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  function buildTex() {
+    TK = Math.min(4, sc * dpr * 1.15);
+    tex = document.createElement('canvas'); tex.width = Math.ceil(CW * TK); tex.height = Math.ceil(CH * TK);
+    var c = tex.getContext('2d'); c.setTransform(TK, 0, 0, TK, 0, 0);
+    rr(c, 0, 0, CW, CH, RAD); c.save(); c.clip();
+    c.fillStyle = '#fbf8f2'; c.fillRect(0, 0, CW, CH);
+    var AH = 118, sky = c.createLinearGradient(0, 0, 0, AH); sky.addColorStop(0, '#f3e3cc'); sky.addColorStop(.55, '#f1c39c'); sky.addColorStop(1, '#e79a72');
+    c.fillStyle = sky; c.fillRect(0, 0, CW, AH);
+    var sun = c.createRadialGradient(196, 50, 0, 196, 50, 46); sun.addColorStop(0, '#fff8ec'); sun.addColorStop(.5, 'rgba(255,239,216,.9)'); sun.addColorStop(1, 'rgba(255,230,200,0)');
+    c.fillStyle = sun; c.fillRect(140, 0, 120, 100);
+    c.beginPath(); c.arc(196, 50, 17, 0, 7); c.fillStyle = '#fff6ea'; c.fill();
+    var hz = c.createLinearGradient(0, 36, 0, 70); hz.addColorStop(0, 'rgba(255,244,230,0)'); hz.addColorStop(1, 'rgba(255,244,230,.5)'); c.fillStyle = hz; c.fillRect(0, 36, CW, 34);
+    function dune(y0, pts, col) { c.beginPath(); c.moveTo(0, y0); for (var k = 0; k < pts.length; k += 6) c.bezierCurveTo(pts[k], pts[k + 1], pts[k + 2], pts[k + 3], pts[k + 4], pts[k + 5]); c.lineTo(CW, AH); c.lineTo(0, AH); c.closePath(); c.fillStyle = col; c.fill(); }
+    function lg(a, b) { var gr = c.createLinearGradient(0, 50, CW, AH); gr.addColorStop(0, a); gr.addColorStop(1, b); return gr; }
+    dune(72, [50, 62, 90, 58, 138, 63, 186, 68, 230, 58, 300, 55], lg('#e2a07a', '#cf7f5b'));
+    dune(88, [58, 76, 110, 74, 158, 82, 202, 88, 254, 78, 300, 74], lg('#c46a4b', '#a5523d'));
+    c.beginPath(); c.moveTo(158, 82); c.bezierCurveTo(202, 88, 254, 78, 300, 74); c.lineTo(300, 79); c.bezierCurveTo(256, 83, 210, 94, 166, 87); c.closePath(); c.fillStyle = 'rgba(233,167,134,.45)'; c.fill();
+    dune(103, [66, 93, 132, 89, 196, 96, 240, 100, 274, 97, 300, 94], lg('#8a4136', '#5e2c2a'));
+    c.fillStyle = '#1f1b16'; c.font = '650 20px ' + FONT; c.textBaseline = 'alphabetic'; c.fillText('Dune Study No. 4', 18, 150);
+    c.fillStyle = '#8c8273'; c.font = '15px ' + FONT; c.fillText('Archival print, 40 x 50', 18, 176);
+    c.fillStyle = '#1f1b16'; c.font = '650 17px ' + FONT; c.textAlign = 'right'; c.fillText('$180', CW - 18, 176);
+    c.restore();
+    rr(c, .5, .5, CW - 1, CH - 1, RAD - .5); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke();
+  }
+  function fit() {
+    var w = root.clientWidth || 400, h = root.clientHeight || 250;
+    dpr = fxC.glDpr(2);   // DPR 1 in the gallery while idle, up to 2 when engaged or in the dialog
+    if (w === cw && h === ch && tex && tex.__d === dpr) return;
+    cw = w; ch = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    sc = Math.min(w / SW, h / SH); OX = (w - SW * sc) / 2; OY = (h - SH * sc) / 2;
+    buildTex(); tex.__d = dpr; if (gl) glUpload(); render();
+  }
+
+  // ---------- WebGL mesh (one context): a 25 x 17 vertex grid, smoothed from the spring nodes with Catmull-Rom ----------
+  // A textured, bending mesh is the one thing Canvas 2D does slowly (80 clipped triangles cost 33 ms a frame at 4x CPU
+  // throttle), so the card itself is drawn in WebGL; the shadow stays in Canvas 2D underneath. Without WebGL, or while the
+  // context is lost, the Canvas 2D triangle path below draws the card instead.
+  var GX = 25, GY = 17, gl = null, glp = null, glBuf = null, glTex = null, glVerts = new Float32Array(GX * GY * 2), glN = 0, glLoseExt = null, glWant = true, glFresh = false;
+  function glInit() {
+    if (!glWant || gl) return;
+    if (!glbTake(root, glDrop, glRetry)) { glWant = false; return; }   // the shared WebGL budget may say wait: the card is drawn in 2D meanwhile
+    try { gl = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: TEST_PDB }) || null; } catch (e) { gl = null; }
+    if (!gl) { glbGive(root); glWant = false; return; }
+    glLoseExt = gl.getExtension('WEBGL_lose_context');
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    glp = gl.createProgram();
+    gl.attachShader(glp, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute vec2 t;uniform vec4 xf;varying vec2 v;void main(){v=t;gl_Position=vec4(p.x*xf.x+xf.z,p.y*xf.y+xf.w,0.,1.);}'));
+    gl.attachShader(glp, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D s;void main(){gl_FragColor=texture2D(s,v);}'));
+    gl.linkProgram(glp);
+    if (!gl.getProgramParameter(glp, gl.LINK_STATUS)) { gl = null; glbGive(root); glWant = false; return; }
+    gl.useProgram(glp);
+    var uv = new Float32Array(GX * GY * 2), idx = [];
+    for (var j = 0; j < GY; j++) for (var i = 0; i < GX; i++) { uv[(j * GX + i) * 2] = i / (GX - 1); uv[(j * GX + i) * 2 + 1] = j / (GY - 1); }
+    for (j = 0; j < GY - 1; j++) for (i = 0; i < GX - 1; i++) { var a = j * GX + i; idx.push(a, a + 1, a + GX + 1, a, a + GX + 1, a + GX); }
+    glN = idx.length;
+    var tb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+    var lt = gl.getAttribLocation(glp, 't'); gl.enableVertexAttribArray(lt); gl.vertexAttribPointer(lt, 2, gl.FLOAT, false, 0, 0);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    glBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, glBuf);
+    var lp = gl.getAttribLocation(glp, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    glFresh = true;
+  }
+  function glUpload() {
+    if (!gl || !tex) return;
+    if (glTex) gl.deleteTexture(glTex);
+    glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    glFresh = false;
+  }
+  // The context comes from the site's shared WebGL budget (glbTake). It is given back off screen, when the budget needs it
+  // for a nearer tile, on context loss and when the dialog closes; each new context gets a fresh canvas (WebKit counts
+  // lost contexts until they are collected, so restoreContext on the old one is not used).
+  function glDropNow() {
+    if (gl && glLoseExt && !gl.isContextLost()) glLoseExt.loseContext();
+    gl = null; glTex = null; glLoseExt = null;
+    var c = document.createElement('canvas'); c.className = 'eds-g'; c.setAttribute('aria-hidden', 'true');
+    if (glc.parentNode) glc.parentNode.replaceChild(c, glc); glc = c; glWatch(c);
+  }
+  function glDrop() { glWant = false; glDropNow(); }                     // the budget took it: draw in 2D until there is room
+  function glRetry() { if (vis && !gl) { glWant = true; glInit(); if (gl) { glUpload(); render(); } } }
+  function glFree() {                // release the context while hidden; it is rebuilt when the tile shows again
+    glWant = false; glbGive(root);
+    if (!gl) return;
+    glDropNow();
+  }
+  function glWatch(c) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (c !== glc) return; glbGive(root); glDropNow(); if (vis) setTimeout(function () { if (vis && !gl) glResume(); }, 300); }); }
+  glWatch(glc);
+  fxC.offs.push(function () { vis = false; glFree(); });   // closing the dialog gives the context back
+  function glResume() {
+    glWant = true;
+    if (gl) return;
+    glInit(); if (gl) glUpload();
+  }
+  function cr(p0, p1, p2, p3, t) { var t2 = t * t, t3 = t2 * t; return .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3); }
+  var DX = new Float64Array(N), DY = new Float64Array(N);
+  function glDraw() {
+    for (var n = 0; n < N; n++) { DX[n] = P[n][0] - A.x - R[n][0]; DY[n] = P[n][1] - A.y - R[n][1]; }
+    function D(arr, i, j) { i = i < 0 ? 0 : i > NX - 1 ? NX - 1 : i; j = j < 0 ? 0 : j > NY - 1 ? NY - 1 : j; return arr[j * NX + i]; }
+    for (var gj = 0; gj < GY; gj++) {
+      var fv = gj / (GY - 1) * (NY - 1), j0 = Math.min(NY - 2, Math.floor(fv)), tv = fv - j0;
+      for (var gi = 0; gi < GX; gi++) {
+        var fu = gi / (GX - 1) * (NX - 1), i0 = Math.min(NX - 2, Math.floor(fu)), tu = fu - i0, dx = 0, dy = 0, rx = [], ry = [];
+        for (var k = -1; k <= 2; k++) {
+          rx.push(cr(D(DX, i0 - 1, j0 + k), D(DX, i0, j0 + k), D(DX, i0 + 1, j0 + k), D(DX, i0 + 2, j0 + k), tu));
+          ry.push(cr(D(DY, i0 - 1, j0 + k), D(DY, i0, j0 + k), D(DY, i0 + 1, j0 + k), D(DY, i0 + 2, j0 + k), tu));
+        }
+        dx = cr(rx[0], rx[1], rx[2], rx[3], tv); dy = cr(ry[0], ry[1], ry[2], ry[3], tv);
+        var o = (gj * GX + gi) * 2;
+        glVerts[o] = A.x - HW + CW * gi / (GX - 1) + dx; glVerts[o + 1] = A.y - HH + CH * gj / (GY - 1) + dy;
+      }
+    }
+    if (glc.width !== cv.width || glc.height !== cv.height) { glc.width = cv.width; glc.height = cv.height; }
+    gl.viewport(0, 0, glc.width, glc.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(glp); gl.bindTexture(gl.TEXTURE_2D, glTex);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glBuf); gl.bufferData(gl.ARRAY_BUFFER, glVerts, gl.DYNAMIC_DRAW);
+    gl.uniform4f(gl.getUniformLocation(glp, 'xf'), 2 * sc / cw, -2 * sc / ch, 2 * OX / cw - 1, 1 - 2 * OY / ch);
+    gl.drawElements(gl.TRIANGLES, glN, gl.UNSIGNED_SHORT, 0); fxC.glDrawn();
+  }
+  // ---------- render: shadow, then the card through the deformed grid (two textured triangles per quad) ----------
+  function tri(x0, y0, x1, y1, x2, y2, u0, v0, u1, v1, u2, v2) {
+    var cx = (x0 + x1 + x2) / 3, cy = (y0 + y1 + y2) / 3, ex = .9 / (sc * dpr);   // grow the clip a hair so no seams show
+    function o(x, y) { var dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; return [x + dx / l * ex, y + dy / l * ex]; }
+    var a = o(x0, y0), b = o(x1, y1), d = o(x2, y2);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.clip();
+    var det = u0 * (v1 - v2) + u1 * (v2 - v0) + u2 * (v0 - v1);
+    var m11 = (x0 * (v1 - v2) + x1 * (v2 - v0) + x2 * (v0 - v1)) / det, m12 = (y0 * (v1 - v2) + y1 * (v2 - v0) + y2 * (v0 - v1)) / det;
+    var m21 = (x0 * (u2 - u1) + x1 * (u0 - u2) + x2 * (u1 - u0)) / det, m22 = (y0 * (u2 - u1) + y1 * (u0 - u2) + y2 * (u1 - u0)) / det;
+    var dx = (x0 * (u1 * v2 - u2 * v1) + x1 * (u2 * v0 - u0 * v2) + x2 * (u0 * v1 - u1 * v0)) / det, dy = (y0 * (u1 * v2 - u2 * v1) + y1 * (u2 * v0 - u0 * v2) + y2 * (u0 * v1 - u1 * v0)) / det;
+    ctx.transform(m11, m12, m21, m22, dx, dy);
+    var su = Math.max(0, Math.min(u0, u1, u2) - 2), sv = Math.max(0, Math.min(v0, v1, v2) - 2), eu = Math.min(CW, Math.max(u0, u1, u2) + 2), ev = Math.min(CH, Math.max(v0, v1, v2) + 2);
+    ctx.drawImage(tex, su * TK, sv * TK, (eu - su) * TK, (ev - sv) * TK, su, sv, eu - su, ev - sv);
+    ctx.restore();
+  }
+  var lf = 0;
+  function render() {
+    if (!tex) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    var s = sc * dpr; ctx.setTransform(s, 0, 0, s, OX * dpr, OY * dpr);
+    // shadow from the deformed outline: the shape is drawn far off-canvas and only its blur lands here
+    ctx.save(); ctx.beginPath();
+    var ring = [], n;
+    for (n = 0; n < NX; n++) ring.push(n); for (n = 1; n < NY; n++) ring.push(n * NX + NX - 1);
+    for (n = NX - 2; n >= 0; n--) ring.push((NY - 1) * NX + n); for (n = NY - 2; n > 0; n--) ring.push(n * NX);
+    var off = 4000;
+    for (n = 0; n < ring.length; n++) { var pt = P[ring[n]]; if (n) ctx.lineTo(pt[0] - off, pt[1]); else ctx.moveTo(pt[0] - off, pt[1]); }
+    ctx.closePath();
+    ctx.shadowColor = 'rgba(74,52,28,' + (.26 + .1 * lf).toFixed(3) + ')'; ctx.shadowBlur = (22 + 22 * lf) * s; ctx.shadowOffsetX = off * s; ctx.shadowOffsetY = (10 + 12 * lf) * s;
+    ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
+    if (glWant && !gl) glResume();
+    if (gl && (glFresh || !glTex)) glUpload();
+    if (gl && glTex) { glDraw(); return; }
+    if (settled) { ctx.drawImage(tex, 0, 0, tex.width, tex.height, A.x - HW, A.y - HH, CW, CH); return; }   // at rest: one plain blit
+    for (var j = 0; j < NY - 1; j++) for (var i = 0; i < NX - 1; i++) {
+      var a = j * NX + i, b = a + 1, c = a + NX, d = c + 1, ua = R[a][0] + HW, va = R[a][1] + HH, ud = R[d][0] + HW, vd = R[d][1] + HH;
+      tri(P[a][0], P[a][1], P[b][0], P[b][1], P[d][0], P[d][1], ua, va, ud, va, ud, vd);
+      tri(P[a][0], P[a][1], P[d][0], P[d][1], P[c][0], P[c][1], ua, va, ud, vd, ua, vd);
+    }
+  }
+
+  // ---------- one rAF loop ----------
+  var DT = 1 / 240, accT = 0, last = 0, raf = 0, vis = true, frozen = false, inF = false, rec = null;
+  function busy() { return !!(g || (auto && auto.seg) || homing || Av.x || Av.y || !settled || Math.abs(lf - (g ? 1 : 0)) > .002); }
+  function kick() { if (!raf && !inF && vis && !frozen) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var d = last ? Math.min(.05, (t - last) / 1000) : 1 / 60; last = t;
+    inF = true;
+    if (!frozen && d > 0) {
+      // whole substeps of at most 1/240 s that fill this frame exactly: the same physics at 30, 60, 120 or 144 Hz, and no
+      // 1-step / 2-step beat at 144 Hz.
+      var ns = Math.max(1, Math.ceil(d / DT - 1e-6)), hs = d / ns;
+      for (var si = 0; si < ns; si++) step(hs);
+      var lt = g ? 1 : 0; lf += (lt - lf) * (1 - Math.exp(-d / .06)); if (Math.abs(lt - lf) < .002) lf = lt; }
+    render();
+    if (g) { fin.style.left = (OX + g.fx * sc).toFixed(1) + 'px'; fin.style.top = (OY + g.fy * sc).toFixed(1) + 'px'; }
+    inF = false;
+    if (!raf && busy() && !frozen) raf = requestAnimationFrame(frame);
+  }
+
+  // ---------- gestures (real pointer and ghost finger share them) ----------
+  function begin(x, y, id, sim, tm) {
+    var lx = cl(x - A.x, -HW, HW), ly = cl(y - A.y, -HH, HH);
+    stiffFrom(lx, ly); gk = 1; homing = false; Av.x = Av.y = 0; settled = false;
+    g = { id: id, sim: !!sim, ox: x - A.x, oy: y - A.y, fx: x, fy: y, smp: [[tm, x, y]] };
+    T.x = A.x; T.y = A.y;
+    root.classList.add('eds-drag'); kick();
+  }
+  function rub(v, lo, hi) {                   // soft wall: past the safe area the card follows the hand less and less
+    if (v < lo) { var o = lo - v; return lo - RUB * o / (o + RUB); }
+    if (v > hi) { var o2 = v - hi; return hi + RUB * o2 / (o2 + RUB); }
+    return v;
+  }
+  function move(x, y, tm) {
+    g.fx = x; g.fy = y;
+    var b = bounds();
+    T.x = rub(x - g.ox, b[0], b[1]); T.y = rub(y - g.oy, b[2], b[3]);
+    A.x = T.x; A.y = T.y;
+    g.smp.push([tm, x, y]); while (g.smp.length > 2 && tm - g.smp[0][0] > .1) g.smp.shift();
+    settled = false; kick();
+  }
+  function end(tm, throwIt) {
+    if (!g) return;
+    var s = g.smp, vx = 0, vy = 0;
+    if (throwIt !== false && !RM && s.length > 1 && tm - s[s.length - 1][0] < .08) {
+      var b = s[s.length - 1], a = s[0];
+      for (var i = 0; i < s.length; i++) if (b[0] - s[i][0] <= .08) { a = s[i]; break; }
+      var dt = b[0] - a[0]; if (dt > .008) { vx = (b[1] - a[1]) / dt; vy = (b[2] - a[2]) / dt; }
+      var sp = Math.hypot(vx, vy); if (sp > VMAX) { vx *= VMAX / sp; vy *= VMAX / sp; }
+    }
+    g = null; root.classList.remove('eds-drag');
+    Av.x = vx; Av.y = vy;
+    var bb = bounds(); if (A.x < bb[0] || A.x > bb[1] || A.y < bb[2] || A.y > bb[3]) { homing = true; Av.x = Av.y = 0; }
+    if (RM && homing) { A.x = H.x; A.y = H.y; homing = false; }
+    settled = false; kick();
+  }
+
+  // ---------- input ----------
+  // client px to design px; the ratio to the layout size keeps it right when a parent is scaled with a CSS transform
+  function loc(e) { var r = cv.getBoundingClientRect(), kx = r.width / (cw || r.width || 1) || 1, ky = r.height / (ch || r.height || 1) || 1; return [((e.clientX - r.left) / kx - OX) / sc, ((e.clientY - r.top) / ky - OY) / sc]; }
+  function onCard(p) { return Math.abs(p[0] - A.x) < HW + 6 && Math.abs(p[1] - A.y) < HH + 6; }
+  var armed = false, gtap = null;
+  function armRaw(v) { armed = v; root.classList.toggle('eds-armed', v); }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    // a mouse drag whose release was lost (button let go outside the window, a context menu, a tab switch) must not
+    // block every later grab: a new press with the mouse or the same pointer replaces it. A second finger is ignored.
+    if (g && !g.sim) { if (e.pointerType === 'mouse' || e.pointerId === g.id) end(now(), false); else return; }
+    var p = loc(e); if (!onCard(p)) return;
+    user();
+    if (e.pointerType === 'touch' && !armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; return; }
+    arm(true);
+    if (g && g.sim) { end(clk, false); fin.className = 'eds-fin'; }
+    begin(p[0], p[1], e.pointerId, false, now());
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    var p = loc(e);
+    if (!g || g.sim || e.pointerId !== g.id) { if (e.pointerType === 'mouse' && !g) cv.style.cursor = onCard(p) ? 'grab' : ''; return; }
+    if (e.pointerType === 'mouse' && e.buttons === 0) {   // the button is already up: the release was lost
+      var rc = cv.getBoundingClientRect();                 // only trust that over the tile; outside the window some engines report 0 while held
+      if (e.clientX >= rc.left && e.clientX <= rc.right && e.clientY >= rc.top && e.clientY <= rc.bottom) { end(now(), false); cv.style.cursor = onCard(p) ? 'grab' : ''; idle(); }
+      return;
+    }
+    cv.style.cursor = 'grabbing'; move(p[0], p[1], now());
+  });
+  fxC.on(window, 'blur', function () { if (g && !g.sim) { end(now(), false); cv.style.cursor = ''; idle(); } });
+  cv.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) { if (now() - gtap.t < .5) arm(true); gtap = null; sched(); idle(); return; }
+    if (g && !g.sim && e.pointerId === g.id) { end(now()); cv.style.cursor = 'grab'; }
+    idle();
+  });
+  cv.addEventListener('lostpointercapture', function (e) { if (g && !g.sim && e.pointerId === g.id) { end(now()); idle(); } });
+  cv.addEventListener('pointercancel', function (e) { gtap = null; if (g && !g.sim && e.pointerId === g.id) end(now(), false); idle(); });
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // arm watchdog: 4 s idle or a touch outside gives page scrolling back
+  var wt = 0, wn = 0;
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { if (wn > 0) sched(); else arm(false); }, 4000); }
+  root.addEventListener('pointerdown', function () { wn++; sched(); }, true);
+  function rel() { if (wn > 0) wn--; sched(); }
+  fxC.on(window, 'pointerup', rel, true); fxC.on(window, 'pointercancel', rel, true);
+  fxC.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); wn = 0; arm(false); } }, true);
+
+  // ---------- idle demo: a ghost finger grabs the top edge and swings the card side to side, like the reference clip ----------
+  var auto = null, idleT = 0, side = 1;
+  function stopAuto() { if (!auto) return; clearTimeout(auto.t); if (g && g.sim) end(clk, false); auto = null; fin.className = 'eds-fin'; }
+  function user() { stopAuto(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 4000); }
+  function ease(k, e) { return e === 'io' ? (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : k; }
+  function autoTick(dt) {
+    var sg = auto.seg; sg.t += dt;
+    var k = Math.min(1, sg.t / sg.dur), e = ease(k, sg.ease), x = sg.x0 + (sg.x1 - sg.x0) * e, y = sg.y0 + (sg.y1 - sg.y0) * e;
+    if (!g) begin(x, y, -1, true, clk); else move(x, y, clk);
+    if (k >= sg.cut) { var done = sg.done; auto.seg = null; if (sg.hold) { done(); return; } end(clk); fin.className = 'eds-fin'; done(); }
+  }
+  function startAuto() {
+    if (!vis || g) { idle(); return; }
+    stopAuto();
+    if (RM) return;
+    var a = auto = {}, fx0 = 0, fy0 = 0;
+    function wait(ms, fn) { a.t = setTimeout(function () { if (auto === a) fn(); }, ms); }
+    function calm(fn) { (function w() { if (auto !== a) return; if (!busy()) fn(); else a.t = setTimeout(w, fxC.mode() < 2 ? 500 : 60); })(); }
+    // card-centre targets are fixed around home (not offsets from wherever the card was left), so a demo that starts
+    // with the card off centre still swings it inside the tile and ends at home
+    function seg(cx, cy, dur, ez, cut, hold, done) {
+      var x0 = g ? g.fx : fx0, y0 = g ? g.fy : fy0, ax = g ? A.x : fx0 - gox, ay = g ? A.y : fy0 - goy;
+      var dx = cx - ax, dy = cy - ay; dur = Math.max(dur, Math.hypot(dx, dy) / 330);
+      a.seg = { x0: x0, y0: y0, x1: x0 + dx, y1: y0 + dy, dur: dur, ease: ez, cut: cut, hold: hold, t: 0, done: function () { if (auto === a) done(); } }; kick();
+    }
+    var gox = 0, goy = 0;
+    function cycle() {
+      side = -side;
+      gox = side * HW * .3; goy = -HH * .72;   // a point near the top edge, like grabbing a title bar
+      fx0 = A.x + gox; fy0 = A.y + goy;
+      fin.style.left = (OX + fx0 * sc).toFixed(1) + 'px'; fin.style.top = (OY + fy0 * sc).toFixed(1) + 'px'; fin.className = 'eds-fin on';
+      wait(140, function () {
+        seg(H.x + side * 40, H.y + 5, .38, 'io', 1, true, function () {
+          seg(H.x - side * 40, H.y + 2, .54, 'io', 1, true, function () {
+            seg(H.x, H.y, .36, 'io', 1, true, function () {
+              wait(60, function () { end(clk, false); fin.className = 'eds-fin'; calm(function () { wait(700, cycle); }); });
+            });
+          });
+        });
+      });
+    }
+    wait(100, cycle);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      if (vis) { glResume(); render(); kick(); if (!g) { clearTimeout(idleT); idleT = setTimeout(startAuto, 250); } }
+      else {
+        user(); arm(false); if (g) end(clk, false);
+        Av.x = Av.y = 0; homing = false; var b = bounds(); A.x = cl(A.x, b[0], b[1]); A.y = cl(A.y, b[2], b[3]);
+        for (var n = 0; n < N; n++) { P[n][0] = A.x + R[n][0]; P[n][1] = A.y + R[n][1]; V[n][0] = V[n][1] = 0; }
+        Ap.x = A.x; Ap.y = A.y; Avel.x = Avel.y = 0; settled = true; lf = 0; fin.className = 'eds-fin'; glFree(); render();
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+    }).observe(root);
+  } else idleT = setTimeout(startAuto, 250);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else fxC.on(window, 'resize', fit);
+  fxC.onDpr(fit);
+  fit();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['elastic-drag-stretch'] = [
+  '// 9 x 6 nodes; R[n] is each node\'s place in the rigid card, A the card centre that follows the hand',
+  'for (let n = 0; n < N; n++) {                       // grab: stiff near the hand, loose far from it',
+  '  const d = Math.hypot(R[n][0] - gx, R[n][1] - gy) / 125;',
+  '  K[n] = 7 + 1593 * Math.exp(-d * d);',
+  '}',
+  'for (let n = 0; n < N; n++) {                       // fixed 1/240 s steps',
+  '  const k = K[n], c = 2 * .27 * Math.sqrt(k);',
+  '  F[n][0] = k * (A.x + R[n][0] - P[n][0]) - c * (V[n][0] - Avel.x);',
+  '  F[n][1] = k * (A.y + R[n][1] - P[n][1]) - c * (V[n][1] - Avel.y);',
+  '}',
+  '// + neighbour springs (k 50), then V += F * dt; P += V * dt',
+  '// the card art is one texture on a 25 x 17 WebGL mesh, smoothed from the nodes with Catmull-Rom'
+].join('\n');
+
+/* ---------- Squishy soft-body blob (fx round 8) ---------- */
+demos['squishy-soft-body-blob'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="squishy-soft-body-blob" role="img" aria-label="A soft coral blob that squashes, bulges and wobbles when pushed. Hover or drag to push it; flick to throw it."><canvas class="sb-c"></canvas></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(14000);   // an autoplay tile sleeps after 14 s without input (one full idle cycle)
+  var cv = root.querySelector('.sb-c'), ctx = cv.getContext('2d');
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function nowS() { return (window.performance && performance.now ? performance.now() : Date.now()) / 1000; }
+
+  // ---------- model ----------
+  // Pressure soft body, re-written from a study of an MIT reference (one-sided hull links, area constraint along
+  // secant normals, Jacobi averaging). World is 800 units wide like the reference stage; height follows the tile.
+  var WW = 800, WH = 500, FLOOR = 470;
+  var P = {
+    n: 28,            // ring points: 20 in the reference [source], 28 hides polygon corners at tile size [estimated]
+    size: 0.14,       // radius as a share of the width: 0.15 in the reference [source], 0.14 leaves air above the bounce [estimated]
+    puff: 1.6,        // desired area = pi R^2 * puff [source]
+    elast: 1.32,      // hull link may stretch to this x rest chord, never pushes: 1.4 in the reference [source]; 1.32 keeps a rounder dome at rest [estimated: 1.4 settles into a flat loaf at tile size]
+    grav: 0.36,       // units per step^2 at 60 steps/s: 0.5 in the reference [source], 0.36 gives a rounder, calmer jelly [estimated]
+    damp: 0.99,       // per step [source]
+    iters: 10,        // solver iterations [source]
+    hoverK: 0.55,     // mouse hover pusher radius as a share of R [estimated: lighter than a press]
+    pressK: 0.8,      // press pusher radius, 0.8 R [source: applyMouseConstraint]
+    vmax: 34,         // per-step speed cap, units [estimated: stops a wild flick from inverting the ring]
+    fric: 0.86        // tangential keep factor for points touching the floor or a wall [estimated]
+  };
+  var R, N, X, Y, PX, PY, DX, DY, CNT;
+  function build(cx, cy) {
+    N = P.n; R = P.size * WW;
+    X = new Float64Array(N); Y = new Float64Array(N); PX = new Float64Array(N); PY = new Float64Array(N);
+    DX = new Float64Array(N); DY = new Float64Array(N); CNT = new Float64Array(N);
+    var r0 = R * Math.sqrt(P.puff);   // start already inflated
+    for (var i = 0; i < N; i++) {
+      var a = i / N * Math.PI * 2;
+      X[i] = PX[i] = cx + Math.cos(a) * r0; Y[i] = PY[i] = cy + Math.sin(a) * r0;
+    }
+  }
+  function area() { var s = 0; for (var i = 0, j = N - 1; i < N; j = i++) s += X[j] * Y[i] - X[i] * Y[j]; return s * 0.5; }
+  function inPoly(x, y) { var c = false; for (var i = 0, j = N - 1; i < N; j = i++) if ((Y[i] > y) !== (Y[j] > y) && x < (X[j] - X[i]) * (y - Y[i]) / (Y[j] - Y[i]) + X[i]) c = !c; return c; }
+  function centroid() { var x = 0, y = 0; for (var i = 0; i < N; i++) { x += X[i]; y += Y[i]; } return [x / N, y / N]; }
+
+  // pointer (real or the demo actor); radius eases in so a pointer that appears inside the blob does not pop it
+  var ptr = { on: false, x: 0, y: 0, px: 0, py: 0, k: 0, kT: 0, r: 0, press: false, src: '' };
+  var puffNow = P.puff, clk = 0, bad = 0, swN = 0, steps = 0, DP = [0, 0, 0, 0, 0, 0];
+
+  function step() {
+    clk += 1 / 60;
+    // idle breathing: puffiness +-0.03 at 0.4 Hz [estimated]; off under reduced motion so the blob can settle and the loop can sleep
+    puffNow = RM ? P.puff : P.puff + 0.03 * Math.sin(clk * Math.PI * 2 * 0.4);
+    // pusher radius eases toward its target in about 100 ms.
+    // Swallow guard: a presser that started outside and then got wrapped inside the ring (the reference's known issue, and what a
+    // fast flick onto the blob does) lets go for a moment, then re-grows from inside and pushes the blob from within, like a press
+    // that started inside. So a fast entry never leaves a dead pointer.
+    var ins = ptr.on && inPoly(ptr.x, ptr.y);
+    if (!ins) { ptr.sw = false; ptr.in0 = false; }
+    else if (!ptr.in0 && ptr.k > 0.3) { if (!ptr.sw) swN++; ptr.sw = true; }
+    if (ptr.sw) { ptr.k *= 0.7; if (ptr.k < 0.05) { ptr.k = 0; ptr.sw = false; ptr.in0 = true; } }
+    else { ptr.k += (ptr.kT - ptr.k) * 0.18; if (Math.abs(ptr.kT - ptr.k) < 1e-3) ptr.k = ptr.kT; }
+    ptr.r = ptr.k * R;
+    if (ptr.kT === 0 && ptr.k < 0.02 && ptr.src !== 'demo') { ptr.on = false; ptr.k = 0; ptr.src = ''; }
+    var i, j, vx, vy, vm;
+    // home pull: with no hand on it, a blob left more than 0.8 R off centre is drawn gently back to the middle of the tile,
+    // so it never rests half out of the composition after a throw [estimated: about 1.5 s to drift back from a wall]
+    // (a velocity target, not a force: the blob glides home at up to 1.4 units per step and brakes as it reaches the zone)
+    var hp = 0;
+    if (!(ptr.on && ptr.src === 'user')) {
+      var cc = centroid()[0] - WW / 2, dz = 0.8 * R;
+      if (Math.abs(cc) > dz) {
+        var mv = 0; for (i = 0; i < N; i++) mv += X[i] - PX[i]; mv /= N;
+        hp = (cl(-(cc - (cc > 0 ? dz : -dz)) * 0.012, -1.4, 1.4) - mv) * 0.05;
+      }
+    }
+    for (i = 0; i < N; i++) {
+      // reduced motion: heavier damping (0.95) so a push settles in about a second instead of ringing [estimated]
+      vx = (X[i] - PX[i]) * (RM ? 0.95 : P.damp) + hp; vy = (Y[i] - PY[i]) * (RM ? 0.95 : P.damp) + P.grav;
+      if (Y[i] >= FLOOR - 0.5) vx *= P.fric;                 // floor friction
+      if (X[i] <= 0.5 || X[i] >= WW - 0.5) vy *= P.fric;      // wall friction
+      vm = Math.sqrt(vx * vx + vy * vy); if (vm > P.vmax) { vx *= P.vmax / vm; vy *= P.vmax / vm; }
+      PX[i] = X[i]; PY[i] = Y[i]; X[i] += vx; Y[i] += vy;
+    }
+    var chord = 2 * Math.PI * R / N, lim = chord * P.elast, want = Math.PI * R * R * puffNow;
+    // the pusher sweeps from its last position to its new one across the iterations, so a fast flick cannot jump the hull
+    var sx = ptr.px, sy = ptr.py, ex = ptr.x, ey = ptr.y;
+    for (var it = 0; it < P.iters; it++) {
+      for (i = 0; i < N; i++) { DX[i] = 0; DY[i] = 0; CNT[i] = 0; }
+      // (1) one-sided hull links
+      for (i = 0; i < N; i++) {
+        j = (i + 1) % N;
+        var dx = X[j] - X[i], dy = Y[j] - Y[i], d = Math.sqrt(dx * dx + dy * dy);
+        if (d > lim && d > 1e-6) {
+          var e = (d - lim) / d * 0.5;
+          DX[i] += dx * e; DY[i] += dy * e; DX[j] -= dx * e; DY[j] -= dy * e; CNT[i]++; CNT[j]++;
+        }
+      }
+      // (2) area: move each point along the outward secant normal by error / circumference
+      var A = area();
+      if (A > 0 && A < 2 * want) {
+        var circ = 0;
+        for (i = 0; i < N; i++) { j = (i + 1) % N; circ += Math.sqrt((X[j] - X[i]) * (X[j] - X[i]) + (Y[j] - Y[i]) * (Y[j] - Y[i])); }
+        var off = (want - A) / circ;
+        for (i = 0; i < N; i++) {
+          var nx = (i + 1) % N, pv = (i + N - 1) % N, tx = X[nx] - X[pv], ty = Y[nx] - Y[pv], tl = Math.sqrt(tx * tx + ty * ty);
+          if (tl < 1e-6) continue;
+          DX[i] += ty / tl * off; DY[i] -= tx / tl * off; CNT[i]++;
+        }
+      }
+      // (4) apply averaged displacements
+      for (i = 0; i < N; i++) if (CNT[i]) { X[i] += DX[i] / CNT[i]; Y[i] += DY[i] / CNT[i]; }
+      // (4b) un-fold: links only resist stretch, so a hard flick could crumple the edge into hooks and toes that fold back
+      // on themselves (p95 turn 147 degrees at one point in fast flicks). A point that turns more than 90 degrees eases toward
+      // the middle of its neighbours; dents and the squash turn far less, so the rest pose and the demo barely change
+      // [measured: demo max turn per frame p50 46 and p95 74-75 degrees before and after]
+      unfold();
+      // (5) box, then pointer
+      box();
+      if (ptr.on && ptr.r > 1) {
+        var f = (it + 1) / P.iters, cx = sx + (ex - sx) * f, cy = sy + (ey - sy) * f, rr = ptr.r;
+        for (i = 0; i < N; i++) {
+          var qx = X[i] - cx, qy = Y[i] - cy, q2 = qx * qx + qy * qy;
+          if (q2 < rr * rr) {
+            var q = Math.sqrt(q2);
+            if (q < 1e-4) { qx = 0; qy = -1; q = 1; }
+            X[i] = cx + qx / q * rr; Y[i] = cy + qy / q * rr;
+          }
+        }
+      }
+    }
+    box();
+    ptr.px = ptr.x; ptr.py = ptr.y;
+    // pusher pose at the end of the last two steps, for the interpolated draw
+    DP[0] = DP[3]; DP[1] = DP[4]; DP[2] = DP[5]; DP[3] = ptr.x; DP[4] = ptr.y; DP[5] = ptr.on ? ptr.r : 0;
+    steps++;
+    // guard: rebuild the ring if it went NaN or stayed inverted
+    var A2 = area();
+    if (!(A2 === A2) || A2 <= 0) bad++; else bad = 0;
+    if (bad > 30 || !(A2 === A2)) { var c = centroid(); if (!(c[0] === c[0])) c = [WW / 2, FLOOR - R * 1.3]; build(cl(c[0], R * 1.4, WW - R * 1.4), cl(c[1], R * 1.4, FLOOR - R * 1.3)); bad = 0; }
+  }
+  function unfold() {
+    for (var i = 0; i < N; i++) {
+      var a = (i + N - 1) % N, b = (i + 1) % N, ux = X[i] - X[a], uy = Y[i] - Y[a], vx = X[b] - X[i], vy = Y[b] - Y[i];
+      // cos of the turn angle < 0 means it turns more than 90 degrees
+      if (ux * vx + uy * vy < 0) { X[i] += ((X[a] + X[b]) * 0.5 - X[i]) * 0.3; Y[i] += ((Y[a] + Y[b]) * 0.5 - Y[i]) * 0.3; }
+    }
+  }
+  function box() {
+    for (var i = 0; i < N; i++) {
+      if (Y[i] > FLOOR) Y[i] = FLOOR;
+      if (X[i] < 0) X[i] = 0; else if (X[i] > WW) X[i] = WW;
+      if (Y[i] < 0) Y[i] = 0;   // ceiling at the tile top: a carry or a flick upward can no longer take the blob out of view
+    }
+  }
+  // keep the pusher from pinning points against the floor or a wall (min gap 6 units)
+  function setPtr(x, y) {
+    var r = Math.max(ptr.kT, ptr.k) * R + 6;
+    // a user pusher also stays under the tile top, so it cannot carry the blob out through the top (the demo enters from above)
+    ptr.x = cl(x, r, WW - r); ptr.y = ptr.src === 'demo' ? Math.min(y, FLOOR - r) : cl(y, r, FLOOR - r);
+  }
+
+  // ---------- drawing ----------
+  var dpr = 1, cw = 0, ch = 0, sc = 1, DEBUG = false;
+  function fit() {
+    var w = root.clientWidth || 640, h = root.clientHeight || 400;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W2 = Math.round(w * dpr), H2 = Math.round(h * dpr);
+    if (W2 !== cv.width || H2 !== cv.height) { cv.width = W2; cv.height = H2; }
+    cw = w; ch = h; sc = w / WW;
+    var nh = h / sc;
+    if (Math.abs(nh - WH) > 0.5) {   // keep the floor 30 units above the tile bottom
+      var dy = (nh - 30) - FLOOR; WH = nh; FLOOR = nh - 30;
+      if (X) for (var i = 0; i < N; i++) { Y[i] += dy; PY[i] += dy; }
+    }
+  }
+  var MX = new Float64Array(64), MY = new Float64Array(64);
+  function path() {
+    for (var i = 0; i < N; i++) { var j = (i + 1) % N; MX[i] = (X[i] + X[j]) / 2; MY[i] = (Y[i] + Y[j]) / 2; }
+    ctx.beginPath(); ctx.moveTo(MX[N - 1], MY[N - 1]);
+    for (i = 0; i < N; i++) ctx.quadraticCurveTo(X[i], Y[i], MX[i], MY[i]);
+    ctx.closePath();
+  }
+  function ell(x, y, rx, ry, rot, stops) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(rx, ry);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (var k = 0; k < stops.length; k += 2) g.addColorStop(stops[k], stops[k + 1]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  // Render interpolation: the sim runs at a fixed 60 steps/s, so on a 120 Hz or 144 Hz screen most frames fall between
+  // two steps. Drawing the raw state held every other frame (120 Hz) or an uneven 2-3 frame cadence (144 Hz), which
+  // reads as judder. Draw the state blended between the last two steps by the leftover time instead (one step of lag).
+  var IX = new Float64Array(64), IY = new Float64Array(64), dPx = 0, dPy = 0, dPr = 0, dCx = 0, dCy = 0;
+  function draw(a) {
+    var sX = X, sY = Y, i;
+    if (a == null || !(a < 1)) { dPx = ptr.x; dPy = ptr.y; dPr = ptr.on ? ptr.r : 0; }
+    else {
+      if (a < 0) a = 0;
+      for (i = 0; i < N; i++) { IX[i] = PX[i] + (X[i] - PX[i]) * a; IY[i] = PY[i] + (Y[i] - PY[i]) * a; }
+      X = IX; Y = IY;
+      var o = DP[2] > 0 ? 0 : 3;   // a pusher that just appeared has no previous pose: draw it where it is
+      dPx = DP[o] + (DP[3] - DP[o]) * a; dPy = DP[o + 1] + (DP[4] - DP[o + 1]) * a; dPr = DP[2] + (DP[5] - DP[2]) * a;
+    }
+    try { drawNow(); } finally { X = sX; Y = sY; }
+  }
+  function drawNow() {
+    var c0 = centroid(); dCx = c0[0]; dCy = c0[1];
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0);
+    // studio sweep: warm grey, a touch darker toward the floor
+    var bg = ctx.createLinearGradient(0, 0, 0, WH);
+    if (DEBUG) { bg.addColorStop(0, '#fdfdfd'); bg.addColorStop(1, '#fdfdfd'); }
+    else { bg.addColorStop(0, '#f7f6f3'); bg.addColorStop(0.62, '#f2f1ed'); bg.addColorStop(1, '#e8e6e1'); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, WW, WH);
+
+    // blob bounds
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, i, nb = 0, bx0 = 1e9, bx1 = -1e9;
+    for (i = 0; i < N; i++) {
+      if (X[i] < x0) x0 = X[i]; if (X[i] > x1) x1 = X[i]; if (Y[i] < y0) y0 = Y[i]; if (Y[i] > y1) y1 = Y[i];
+      if (Y[i] > FLOOR - 0.12 * R) { nb++; if (X[i] < bx0) bx0 = X[i]; if (X[i] > bx1) bx1 = X[i]; }
+    }
+    var bw = x1 - x0, bh = y1 - y0, bcx = (x0 + x1) / 2;
+    if (DEBUG) {
+      path(); ctx.fillStyle = '#334'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#334'; ctx.stroke();
+      drawPtr(); return;
+    }
+    // contact shadow: widens with the base, fades as the blob lifts
+    var lift = cl((FLOOR - y1) / (R * 1.6), 0, 1), base = nb > 1 ? (bx1 - bx0) : bw * 0.35;
+    var sw = Math.max(base * 0.62 + bw * 0.22, bw * 0.4) * (1 + lift * 0.25), sa = (1 - lift) * (1 - lift);
+    ell(bcx, FLOOR + 2, sw * 0.95, 16 + 10 * lift, 0, [0, 'rgba(70,30,40,' + (0.22 * sa).toFixed(3) + ')', 0.55, 'rgba(70,30,40,' + (0.09 * sa).toFixed(3) + ')', 1, 'rgba(70,30,40,0)']);
+    ell(bcx, FLOOR + 1, Math.max(base * 0.55, bw * 0.2), 5, 0, [0, 'rgba(60,20,35,' + (0.35 * sa).toFixed(3) + ')', 1, 'rgba(60,20,35,0)']);
+    // warm bounce light on the floor under the blob
+    ell(bcx, FLOOR + 4, bw * 0.7, 26, 0, [0, 'rgba(255,90,110,' + (0.10 * sa).toFixed(3) + ')', 1, 'rgba(255,90,110,0)']);
+
+    // body
+    path();
+    var g = ctx.createLinearGradient(x0, y0, x1 * 0.6 + x0 * 0.4, y1 + bh * 0.2);
+    g.addColorStop(0, '#ff8f62'); g.addColorStop(0.5, '#ff5a6e'); g.addColorStop(1, '#f2316f');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.save(); path(); ctx.clip();
+    // subsurface: a soft core glow toward the upper left, and a deeper tone along the lower edge
+    ell(x0 + bw * 0.42, y0 + bh * 0.38, bw * 0.55, bh * 0.5, 0, [0, 'rgba(255,190,140,0.38)', 1, 'rgba(255,190,140,0)']);
+    var lo = ctx.createLinearGradient(0, y0 + bh * 0.45, 0, y1);
+    lo.addColorStop(0, 'rgba(150,10,60,0)'); lo.addColorStop(1, 'rgba(150,10,60,0.30)');
+    ctx.fillStyle = lo; ctx.fillRect(x0 - 10, y0, bw + 20, bh + 10);
+    // inner rim light: a wide soft stroke clipped to the inside
+    // (lit from the upper left only, so it never reads as an outline)
+    var rim = ctx.createLinearGradient(x0, y0, x0 + bw * 0.62, y0 + bh * 0.75);
+    rim.addColorStop(0, 'rgba(255,225,210,0.26)'); rim.addColorStop(1, 'rgba(255,225,210,0)');
+    path(); ctx.lineWidth = 12; ctx.strokeStyle = rim; ctx.stroke();
+    // specular: follows the blob, squashes with it
+    var hx = x0 + bw * 0.31, hy = y0 + bh * 0.22;
+    ell(hx, hy, bw * 0.24, bh * 0.15, -0.38, [0, 'rgba(255,255,255,0.42)', 0.5, 'rgba(255,255,255,0.14)', 1, 'rgba(255,255,255,0)']);
+    ell(hx - bw * 0.02, hy - bh * 0.015, bw * 0.085, bh * 0.045, -0.38, [0, 'rgba(255,255,255,0.9)', 0.6, 'rgba(255,255,255,0.35)', 1, 'rgba(255,255,255,0)']);
+    ctx.restore();
+    drawPtr();
+  }
+  // the presser: a faint glass disc drawn at the true push radius, so the dent starts where the disc is
+  function drawPtr() {
+    if (dPr < 4) return;
+    var a = cl(dPr / (P.pressK * R), 0, 1), pr = dPr, px = dPx, py = dPy;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
+    var g = ctx.createRadialGradient(px - pr * 0.3, py - pr * 0.35, pr * 0.1, px, py, pr);
+    g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(0.7, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(235,236,242,0.35)');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 1.1 / sc; ctx.strokeStyle = 'rgba(40,42,56,0.24)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, Math.max(0.5, pr - 2.5), Math.PI * 1.05, Math.PI * 1.55); ctx.lineWidth = 1.6 / sc; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke();
+    ctx.restore();
+  }
+
+  // ---------- loop: one rAF, fixed 60 Hz steps ----------
+  var raf = 0, last = 0, acc = 0, vis = true, frozen = false, frames = 0;
+  function kick() { if (!raf && vis && !frozen) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    raf = 0; if (!vis || frozen) return;
+    raf = requestAnimationFrame(frame);   // book the next frame first, so one bad frame can never stop the loop
+    frames++;
+    // a gap over 250 ms (background tab, a stalled frame, the tile coming back) resumes with one step instead of a
+    // 100 ms catch-up jump; a negative or zero delta (coarse or repeated timestamps) adds nothing
+    var d = last ? (t - last) / 1000 : 1 / 60; last = t;
+    if (d > 0.25) d = 1 / 60; else if (d > 0.1) d = 0.1; else if (!(d > 0)) d = 0;
+    acc += d; var n = 0;
+    while (acc >= 1 / 60 && n < 4) { if (demo) demoTick(); step(); acc -= 1 / 60; n++; }
+    if (n === 4 && acc >= 1 / 60) acc = 0;
+    draw(RM ? 1 : acc * 60);
+    // reduced motion: sleep once the blob is at rest and no pointer is on it; any input calls kick() again
+    if (RM) { calm = (!ptr.on && !demo && restV() < 0.05) ? calm + 1 : 0; if (calm > 20) { calm = 0; cancelAnimationFrame(raf); raf = 0; } }
+  }
+  var calm = 0;
+  function restV() { var m = 0; for (var i = 0; i < N; i++) m = Math.max(m, Math.abs(X[i] - PX[i]) + Math.abs(Y[i] - PY[i])); return m; }
+
+  // ---------- auto demo: a glass presser runs through the same pointer path ----------
+  var demo = null, idleT = 0;
+  function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  // each segment: duration s, from/to in blob-relative units (x from the blob centre, y up from the floor, both in R), radius k
+  var SEQ = [
+    { d: 0.9, off: 1 },
+    { d: 0.55, a: [-0.5, 4.2], b: [-0.15, 2.6], k: 0.8, e: 1 },          // come in from above
+    { d: 0.6, a: [-0.15, 2.6], b: [-0.1, 1.55], k: 0.8, e: 1 },          // press down, the sides bulge
+    { d: 0.35, a: [-0.1, 1.55], b: [-0.1, 1.5], k: 0.8 },                // hold
+    { d: 0.16, a: [-0.1, 1.5], b: [-0.2, 4.4], k: 0.8 },                 // let go fast: it springs up
+    { d: 1.1, off: 1 },
+    { d: 0.45, a: [-2.0, 4.0], b: [-1.55, 2.6], k: 0.8, e: 1 },        // drop in over the shoulder on the wall side
+    { d: 0.75, a: [-1.55, 2.6], b: [-0.95, 1.25], k: 0.8, e: 1 },      // lean in: the shoulder dents, the far side bulges, it slides to the middle
+    { d: 0.2, a: [-0.95, 1.25], b: [-0.9, 1.2], k: 0.8 },
+    { d: 0.45, a: [-0.9, 1.2], b: [-1.8, 3.8], k: 0.8, e: 1 },         // back off
+    { d: 0.9, off: 1 },
+    { d: 0.5, a: [2.6, 3.0], b: [1.25, 2.0], k: 0.55, e: 1 },         // graze across the top like a hover
+    { d: 1.0, a: [1.25, 2.0], b: [-1.25, 2.0], k: 0.55, e: 1 },
+    { d: 0.4, a: [-1.25, 2.0], b: [-2.8, 3.2], k: 0.55, e: 1 },
+    { d: 0.9, off: 1 },
+    { d: 0.22, a: [0.0, 4.0], b: [0.0, 1.25], k: 0.8 },                // quick slam and flick
+    { d: 0.12, a: [0.0, 1.25], b: [0.6, 4.6], k: 0.8 },
+    { d: 1.6, off: 1 }
+  ];
+  function startDemo() { if (RM || !vis) return; demo = { i: 0, t: 0, cx: null, sd: 1 }; ptr.src = 'demo'; }
+  function stopDemo() { if (!demo) return; demo = null; if (ptr.src === 'demo') { ptr.on = false; ptr.kT = 0; ptr.k = 0; ptr.src = ''; } }
+  function demoTick() {
+    var s = SEQ[demo.i];
+    // a gesture group starts after a pause: anchor it to the blob once, and push from the wall side so the blob drifts back to the middle
+    if (demo.t === 0 && !s.off && (demo.cx === null || SEQ[(demo.i + SEQ.length - 1) % SEQ.length].off)) {
+      var c = centroid(); demo.cx = c[0]; demo.sd = c[0] < WW / 2 ? -1 : 1;
+    }
+    demo.t += 1 / 60;
+    var k = Math.min(1, demo.t / s.d);
+    if (s.off) { ptr.kT = 0; if (ptr.k < 0.02) ptr.on = false; }
+    else {
+      var kk = s.e ? ease(k) : k, x = demo.cx - demo.sd * lerp(s.a[0], s.b[0], kk) * R, y = FLOOR - lerp(s.a[1], s.b[1], kk) * R;
+      if (!ptr.on) { ptr.on = true; ptr.k = 0; ptr.sw = false; ptr.in0 = false; setPtr(x, y); ptr.px = ptr.x; ptr.py = ptr.y; }
+      ptr.kT = s.k; setPtr(x, y);
+    }
+    if (k >= 1) { demo.i = (demo.i + 1) % SEQ.length; demo.t = 0; }
+  }
+  function user() { stopDemo(); clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!ptr.on || ptr.src === '') { ptr.on = false; ptr.kT = 0; startDemo(); } }, 3500); }
+
+  // ---------- input ----------
+  // map with the on-screen rect, not clientWidth, so a CSS transform or zoom on any ancestor keeps the pusher under the finger
+  function loc(e) { var r = cv.getBoundingClientRect(), s = (r.width || cw || 1) / WW, t = r.height ? r.height / WH : s; return [(e.clientX - r.left) / s, (e.clientY - r.top) / t]; }
+  var armed = false, tap = null, wt = 0;
+  function armRaw(v) { armed = v; root.classList.toggle('sb-arm', v); if (v) sched(); }
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { if (ptr.press && ptr.touch) sched(); else arm(false); }, 4000); }
+  function ptrAt(e, press) {
+    var p = loc(e);
+    if (!ptr.on || ptr.src !== 'user') { ptr.on = true; ptr.src = 'user'; ptr.k = 0; ptr.sw = false; setPtr(p[0], p[1]); ptr.px = ptr.x; ptr.py = ptr.y; ptr.in0 = inPoly(ptr.x, ptr.y); DP[2] = DP[5] = 0; }
+    ptr.kT = press ? P.pressK : P.hoverK; setPtr(p[0], p[1]);
+  }
+  function release() { ptr.kT = 0; ptr.press = false; }
+  cv.addEventListener('pointermove', function (e) {
+    if (tap && e.pointerId === tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+    if (e.pointerType === 'touch') {
+      if (ptr.press && ptr.touch && e.pointerId === ptr.id) { if (Math.hypot(e.clientX - ptr.cx0, e.clientY - ptr.cy0) > 8) ptr.mv = true; ptrAt(e, true); if (armed) sched(); }
+      return;
+    }
+    // a mouse button released where we never got the pointerup (outside the window, a context menu) must not leave a stuck press
+    if (ptr.press && !ptr.touch && e.buttons === 0) ptr.press = false;
+    user();
+    if (!ptr.press && outside(e)) { if (ptr.on && ptr.src === 'user') release(); idle(); return; }   // hover only counts over the tile
+    ptrAt(e, ptr.press); idle(); kick();
+  });
+  function outside(e) {
+    if (e.clientX == null) return false;
+    var r = cv.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  }
+  // a tap is the only touch input before the tile is armed, so it pokes the blob where it lands (touch has no hover)
+  var pkT = 0;
+  function poke(p) {
+    ptr.on = true; ptr.src = 'user'; ptr.k = 0; ptr.sw = false; setPtr(p[0], p[1]); ptr.px = ptr.x; ptr.py = ptr.y; ptr.in0 = inPoly(ptr.x, ptr.y); DP[2] = DP[5] = 0;
+    ptr.kT = P.pressK; clearTimeout(pkT); pkT = setTimeout(function () { if (!ptr.press) ptr.kT = 0; }, 200); kick();
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    user();
+    // touch: a finger that lands on the blob pushes at once (its touchstart is cancelled, so the page does not scroll);
+    // a finger on empty space scrolls the page, and a tap there pokes the blob and arms the tile
+    if (ptr.press && e.pointerId !== ptr.id) return;   // one finger at a time; extra fingers are ignored
+    if (e.pointerType === 'touch' && !armed && !onBlob(e)) { if (!tap || nowS() - tap.t > 1) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: nowS(), p: loc(e) }; idle(); return; }
+    if (e.pointerType === 'touch' && armed) sched();
+    ptr.press = true; ptr.id = e.pointerId; ptr.touch = e.pointerType === 'touch'; ptr.t0 = nowS(); ptr.cx0 = e.clientX; ptr.cy0 = e.clientY; ptr.mv = false; ptrAt(e, true);
+    if (!ptr.sw) ptr.in0 = inPoly(ptr.x, ptr.y); else { ptr.sw = false; ptr.in0 = true; }
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    kick();
+  });
+  function up(e) {
+    if (tap && e.pointerId === tap.id) { if (e.type === 'pointerup' && nowS() - tap.t < 0.5) { arm(true); poke(tap.p); } tap = null; idle(); return; }
+    if (ptr.press && e.pointerId === ptr.id) {
+      // a mouse released outside the tile lets go (no hover pusher parked on the edge waiting for a pointerleave that
+      // some engines never send after capture); released inside, it goes back to hover
+      // a quick tap on the blob pokes it as hard as a tap beside it (the pusher stays 200 ms in all) and arms the tile
+      var held = nowS() - (ptr.t0 || 0), tapd = ptr.touch && e.type === 'pointerup' && held < 0.5 && !ptr.mv;
+      if (tapd) arm(true);
+      if (tapd && held < 0.2) { ptr.press = false; ptr.touch = false; clearTimeout(pkT); pkT = setTimeout(function () { if (!ptr.press) ptr.kT = 0; }, (0.2 - held) * 1000); }
+      else if (ptr.touch || outside(e)) { release(); ptr.touch = false; }
+      else { ptr.press = false; ptr.kT = P.hoverK; }
+      sched();
+    }
+    idle();
+  }
+  cv.addEventListener('pointerup', up);
+  function onBlob(e) { var p = loc(e); return inPoly(p[0], p[1]); }
+  cv.addEventListener('touchstart', function (e) {
+    if (!e.cancelable) return;
+    var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
+    if (armed || (ptr.press && ptr.touch) || onBlob(t0)) e.preventDefault();
+  }, { passive: false });
+  cv.addEventListener('touchmove', function (e) { if (ptr.press && ptr.touch && e.cancelable) e.preventDefault(); }, { passive: false });
+  // focus lost mid-press (alt-tab, a dialog): let go instead of sticking
+  fxC.on(window, 'blur', function () { if (ptr.press) { release(); ptr.touch = false; idle(); } });
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('lostpointercapture', function (e) { if (ptr.press && e.pointerId === ptr.id) up({ type: 'pointerup', pointerId: e.pointerId, pointerType: e.pointerType }); });
+  cv.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && !ptr.press) { release(); idle(); } });
+  fxC.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
+
+  // ---------- lifecycle ----------
+  fit();
+  R = P.size * WW;
+  build(WW * 0.5, FLOOR - R * 2.45);   // starts in view, already dropping
+  if (RM) { for (var s0 = 0; s0 < 360; s0++) step(); }
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting;
+      if (v === vis && raf) return;
+      vis = v;
+      if (vis) { if (!demo) { if (ptr.on && ptr.src === 'user') idle(); else startDemo(); } kick(); }
+      // offscreen: just pause. The demo and its presser stay where they are and carry on when the tile is back, and a user
+      // pusher eases out on return, so the blob no longer pops up from a press that vanished while it was hidden
+      else { clearTimeout(idleT); clearTimeout(pkT); arm(false); tap = null; if (ptr.src !== 'demo') release(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    }).observe(root);
+  } else { startDemo(); kick(); }
+  if ('ResizeObserver' in window) new ResizeObserver(function () { fit(); draw(); }).observe(root);
+  fxC.on(window, 'resize', function () { fit(); draw(); });
+  if (!RM) startDemo();
+  kick();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); } } else if (armed) arm(false); });
+};
+CODE['squishy-soft-body-blob'] = [
+  '// a ring of Verlet points; each step: integrate, then 10 rounds of constraints',
+  'for (const p of ring) { const vx = (p.x - p.px) * .99, vy = (p.y - p.py) * .99 + g; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy; }',
+  'for (let it = 0; it < 10; it++) {',
+  '  links.forEach(([a, b]) => { if (dist(a, b) > rest * 1.32) pullTogether(a, b); });   // stretch only',
+  '  const off = (Math.PI * R * R * 1.6 - area(ring)) / perimeter(ring);                 // keep the volume',
+  '  ring.forEach((p, i) => moveAlong(p, outwardNormal(i), off));',
+  '  ring.forEach(p => {                              // the pointer pushes points out to its radius',
+  '    const d = Math.hypot(p.x - mx, p.y - my);',
+  '    if (d < r) { p.x = mx + (p.x - mx) / d * r; p.y = my + (p.y - my) / d * r; }',
+  '  });',
+  '}'
+].join('\n');
+
+/* ---------- Plucked strings that ring (fx round 8) ---------- */
+demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="plucked-string-rings" role="img" aria-label="Four taut metal strings of different lengths stretched between a nut and a slanted bridge on a dark card. Pull one into a triangle and let go, or sweep across them: each string rings at its own pitch, blurring into a soft lens of light that narrows as it dies away."><canvas aria-hidden="true"></canvas></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(8000);   // an autoplay tile sleeps after 8 s without input (one full idle cycle)
+  var cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  // ---- constants (tags: see the card spec) ----
+  var NS = 4;                              // strings [estimated: several strings swept at once, as in the Chrome Music Lab Strings toy]
+  var NM = 20;                             // modes per string [source: Vibration Playground string config, modes 20]
+  var NP = 120;                            // samples along a string [estimated]
+  var F1 = [6.4, 5.4, 4.6, 3.9];           // fundamental per string, Hz, top (short, thin) to bottom (long, wound) [estimated: design value; the reference runs at about 1 Hz]
+  var G0 = 1.0, G1 = 0.035;                // damping per mode g_n = G0 + G1 n^2, 1/s [estimated: kinks survive one round trip, about 5 s ring-out]
+  var SP = 0.18;                            // string spacing, share of tile height [estimated]
+  var NUT = 0.1;                           // nut x, share of width [estimated]
+  var BR0 = 0.72, BR1 = 0.9;               // slanted bridge x for the top and bottom string [estimated]
+  var LW = [2.0, 2.4, 2.9, 3.4];           // core width per string, px [estimated]
+  var GRAB_R = 16;                         // grab distance from a string, px [estimated]
+  var TOUCH_R = 20;                        // a finger grabs a string within 20 px [estimated]
+  var LAG = 0.06;                          // apex follows the pointer with 60 ms lag [estimated]
+  var HMAX = 0.86;                         // drag clamp, share of the spacing, so strings never cross [estimated]
+  var STRIKE = 5;                          // click without drag: 5 px pluck [estimated]
+  var REST = 0.15;                         // below this summed amplitude (px) a string snaps straight [estimated]
+  var TRAIL = 12, TDT = 1 / 240;           // blur: the last 12 samples, one every 1/240 s, so it always spans 50 ms whatever the refresh rate [estimated]
+  var GAP = 0.92;                          // two neighbours' swings together never exceed 92 % of the spacing, so strings never cross [estimated]
+  var STRUM_GAP = 0.05;                    // a string is not strummed twice within 50 ms (the pointer overtaking a string it just kicked) [estimated]
+
+  // ---- geometry ----
+  var W = 0, H = 0, DPR = 1;
+  var SS = [];                             // shared sine table SS[n][i] = sin((n+1) pi i / NP)
+  for (var n = 0; n < NM; n++) { var r = new Float32Array(NP + 1); for (var i = 0; i <= NP; i++) r[i] = Math.sin((n + 1) * Math.PI * i / NP); SS.push(r); }
+  var STR = [];
+  for (var k = 0; k < NS; k++) {
+    var s = { k: k, q: new Float64Array(NM), v: new Float64Array(NM), wn: new Float64Array(NM), gn: new Float64Array(NM), wd: new Float64Array(NM),
+      ys: new Float32Array(NP + 1), hist: [], hn: 0, hi: 0, amp: 0, x0: 0, x1: 0, L: 1, y: 0, fade: null, glow: 0, acc: 0, ls: -1 };
+    for (n = 0; n < NM; n++) {
+      s.wn[n] = 2 * Math.PI * F1[k] * (n + 1); s.gn[n] = G0 + G1 * (n + 1) * (n + 1);
+      s.wd[n] = Math.sqrt(Math.max(1, s.wn[n] * s.wn[n] - s.gn[n] * s.gn[n]));   // always under-damped here; the max() keeps it finite anyway
+    }
+    for (i = 0; i < TRAIL; i++) s.hist.push(new Float32Array(NP + 1));
+    STR.push(s);
+  }
+  function fit() {
+    var rc = root.getBoundingClientRect(), oh = H;
+    W = Math.max(1, rc.width); H = Math.max(1, rc.height);
+    // a resize keeps every swing the same share of the spacing, so a ringing or held string never ends up past its neighbour
+    if (oh > 1 && H !== oh) {
+      var f = H / oh;
+      for (var j = 0; j < NS; j++) { scaleS(STR[j], f); STR[j].hn = 0; if (STR[j].fade) for (var n = 0; n < NM; n++) STR[j].fade.from[n] *= f; STR[j].amp = evalInto(STR[j], STR[j].ys); }
+      if (grab) { grab.hy *= f; grab.ty *= f; }
+    }
+    DPR = Math.min(2.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    for (var k = 0; k < NS; k++) {
+      var s = STR[k];
+      s.y = H * (0.5 + (k - (NS - 1) / 2) * SP);
+      s.x0 = W * NUT; s.x1 = W * (BR0 + (BR1 - BR0) * k / (NS - 1)); s.L = s.x1 - s.x0;
+    }
+    dirty = true; kick();
+  }
+
+  // Fourier sine coefficients of a triangle with apex at p (0..1) and height h [doc: standard Fourier series of a plucked string]
+  var tmp = new Float64Array(NM);
+  function tri(p, h, out) {
+    var c = 2 * h / (Math.PI * Math.PI * p * (1 - p));
+    for (var n = 0; n < NM; n++) { var m = n + 1; out[n] = c * Math.sin(m * Math.PI * p) / (m * m); }
+    return out;
+  }
+  function dispAt(s, p) { var a = 0; for (var n = 0; n < NM; n++) a += s.q[n] * Math.sin((n + 1) * Math.PI * p); return a; }
+  // exact step of each damped mode (analytic, stable at any dt)
+  function stepS(s, dt) {
+    for (var n = 0; n < NM; n++) {
+      var g = s.gn[n], wd = s.wd[n], e = Math.exp(-g * dt), c = Math.cos(wd * dt), sn = Math.sin(wd * dt);
+      var x = s.q[n], u = s.v[n];
+      s.q[n] = e * (x * c + (u + g * x) * sn / wd);
+      s.v[n] = e * (u * c - (wd * x + g * (u + g * x) / wd) * sn);
+    }
+  }
+  function energy(s) { var a = 0; for (var n = 0; n < NM; n++) a += Math.abs(s.q[n]) + Math.abs(s.v[n]) / s.wn[n]; return a; }
+  function zero(s) { for (var n = 0; n < NM; n++) { s.q[n] = 0; s.v[n] = 0; } s.hn = 0; s.amp = 0; s.acc = 0; }
+  // swing envelope: the largest displacement this string can still reach, summed over its modes. Unlike the
+  // live displacement it does not drop to 0 when the string passes through straight, so caps based on it cannot be dodged by phase
+  function env(s) {
+    var a = 0;
+    for (var n = 0; n < NM; n++) { var x = s.q[n], u = (s.v[n] + s.gn[n] * x) / s.wd[n]; a += Math.sqrt(x * x + u * u); }
+    return a;
+  }
+  function envNb(k) { var a = 0; if (k > 0) a = env(STR[k - 1]); if (k < NS - 1) a = Math.max(a, env(STR[k + 1])); return a; }
+  function scaleS(s, f) { for (var n = 0; n < NM; n++) { s.q[n] *= f; s.v[n] *= f; } }
+  function evalInto(s, out) {
+    var m = 0;
+    for (var i = 0; i <= NP; i++) { var a = 0; for (var n = 0; n < NM; n++) a += s.q[n] * SS[n][i]; out[i] = a; if (a > m) m = a; else if (-a > m) m = -a; }
+    return m;
+  }
+  function stringY(s, px) { var p = (px - s.x0) / s.L; if (p <= 0 || p >= 1) return s.y; return s.y + dispAt(s, p); }
+
+  // ---- interaction state ----
+  var grab = null;        // {s, p, hy (current apex), ty (target apex), id, sim, sx, sy, moved}
+  var hovS = -1, tm = 0;
+  function hmax() { return H * SP * HMAX; }
+  function beginGrab(s, px, py, id, sim) {
+    var p = cl((px - s.x0) / s.L, 0.06, 0.94);
+    grab = { s: s, p: p, hy: dispAt(s, p), ty: cl(py - s.y, -hmax(), hmax()), id: id, sim: !!sim, sx: px, sy: py, moved: false };   // start from the current shape: no jump [estimated]
+    s.fade = null;
+    root.classList.add('psr-grab'); kick();
+  }
+  function moveGrab(px, py) {
+    if (!grab) return;
+    if (Math.abs(py - grab.sy) > 4 || Math.abs(px - grab.sx) > 4) grab.moved = true;
+    grab.ty = cl(py - grab.s.y, -hmax(), hmax()); kick();
+  }
+  function endGrab(strike) {
+    if (!grab) return;
+    var g = grab, s = g.s; grab = null; root.classList.remove('psr-grab');
+    for (var n = 0; n < NM; n++) s.v[n] = 0;        // release at rest [source: ref plucks from a held triangle]
+    if (strike) { tri(g.p, (g.sy < s.y ? -1 : 1) * STRIKE, tmp); for (n = 0; n < NM; n++) s.q[n] += tmp[n]; }
+    if (RM) rmRelease(s);
+    kick();
+  }
+  // a fast pass across a string: velocity kick at the crossing point, in the direction of travel [estimated]
+  var kv = new Float64Array(NM), sv = new Float64Array(NM);
+  function strum(s, px, dir, speed) {
+    if (grab && grab.s === s) return;
+    var now = performance.now() / 1000;   // wall time: tm stands still while the loop sleeps (reduced motion)
+    if (s.ls >= 0 && now - s.ls < STRUM_GAP) return;
+    s.ls = now;
+    var p = cl((px - s.x0) / s.L, 0.06, 0.94), h = cl(speed * 0.03, 4, H * SP * 0.6) * dir, n;
+    tri(p, h, tmp);
+    for (n = 0; n < NM; n++) { kv[n] = s.wn[n] * tmp[n]; sv[n] = s.v[n]; }
+    // the kick is scaled down until this string's swing fits under half the gap (so a sweep rings all four evenly and two
+    // strummed neighbours still fit) and beside its neighbours' swings, whatever phase it is in, so strums never stack into a neighbour
+    // a strum never cuts a string that already rings louder than the limit: the limit is at least its swing before the kick
+    var lim = Math.max(1, env(s), Math.min(H * SP * GAP / 2, H * SP * GAP - envNb(s.k)));
+    var lo = 0, hi = 1, f = 1, e0 = env(s);
+    for (n = 0; n < NM; n++) s.v[n] = sv[n] + kv[n];
+    // a kick against the motion of a ringing string would cut its swing in one frame: a strum only ever adds
+    if (env(s) < e0) { for (n = 0; n < NM; n++) s.v[n] = sv[n]; return; }
+    if (env(s) > lim) {
+      for (var it = 0; it < 10; it++) {
+        f = (lo + hi) / 2;
+        for (n = 0; n < NM; n++) s.v[n] = sv[n] + kv[n] * f;
+        if (env(s) > lim) hi = f; else lo = f;
+      }
+      for (n = 0; n < NM; n++) s.v[n] = sv[n] + kv[n] * lo;
+    }
+    if (RM) rmRelease(s);
+    kick();
+  }
+  // pointer moved from a to b at a vertical speed (px/s): strum every string it crossed
+  function sweep(ax, ay, bx, by, sp) {
+    if (sp < 120) return false;
+    var hit = false;
+    for (var k = 0; k < NS; k++) {
+      var s = STR[k], xm = (ax + bx) / 2;
+      if (xm <= s.x0 || xm >= s.x1) continue;
+      var da = ay - stringY(s, ax), db = by - stringY(s, bx);
+      if ((da <= 0) !== (db <= 0)) { strum(s, xm, db > 0 ? 1 : -1, sp); hit = true; }
+    }
+    return hit;
+  }
+
+  // ---- reduced motion: no ringing, a released string eases straight in 600 ms ----
+  function rmRelease(s) { s.fade = { from: Float64Array.from(s.q), t: 0 }; for (var n = 0; n < NM; n++) s.v[n] = 0; }
+
+  // ---- loop ----
+  var raf = 0, last = 0, vis = false, ioVis = false, frozen = false, dirty = true, inF = false;
+  function kick() { if (!raf && !inF && vis && !frozen) { last = 0; raf = requestAnimationFrame(frame); } }
+  function anyFade() { for (var k = 0; k < NS; k++) if (STR[k].fade) return true; return false; }
+  // while visible the loop keeps running for the idle shimmer; under reduced motion it sleeps once nothing moves
+  function busy() { return !RM || !!grab || anyFade(); }
+  function frame(t) {
+    raf = 0; if (!vis) return;
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
+    inF = true;
+    if (!frozen) tick(dt);
+    if (dirty) draw();
+    inF = false;
+    if (!raf && busy() && !frozen && vis) raf = requestAnimationFrame(frame);
+  }
+  function tick(dt) {
+    tm += dt;
+    if (auto) autoTick(dt);
+    var ge = 0;
+    for (var k = 0; k < NS; k++) {
+      var s = STR[k], n;
+      if (grab && grab.s === s) {
+        // apex chases the pointer with a 60 ms lag; the whole shape blends towards the live triangle
+        var kk = 1 - Math.exp(-dt / LAG);
+        grab.hy += (grab.ty - grab.hy) * kk;
+        tri(grab.p, grab.hy, tmp);
+        for (n = 0; n < NM; n++) { s.q[n] += (tmp[n] - s.q[n]) * kk; s.v[n] = 0; }
+        s.amp = evalInto(s, s.ys); s.hn = 0; s.acc = 0;
+        ge = env(s);
+        // the held string swings this far both ways once let go: neighbours that would meet it are muted, as a finger would
+        var room = Math.max(0, H * SP * GAP - ge);
+        for (var j = k - 1; j <= k + 1; j += 2) {
+          if (j < 0 || j >= NS || STR[j].fade) continue;
+          var e = env(STR[j]);
+          if (e > room) scaleS(STR[j], Math.max(room / e, Math.exp(-dt / 0.03)));
+        }
+      } else if (s.fade) {
+        s.fade.t += dt; var f = Math.max(0, 1 - s.fade.t / 0.6); f = f * f * (3 - 2 * f);
+        for (n = 0; n < NM; n++) s.q[n] = s.fade.from[n] * f;
+        if (s.fade.t >= 0.6) { s.fade = null; zero(s); }
+        s.amp = evalInto(s, s.ys);
+      } else if (!RM) {
+        if (s.amp === 0 && energy(s) === 0) { s.hn = 0; s.acc = 0; }
+        else {
+          // trail samples on a fixed 1/240 s grid: the frame time is split at each grid point, a sample is recorded
+          // there, and the rest is stepped exactly, so the blur covers the same 50 ms at 30, 60, 120 or 144 Hz
+          var rem = dt;
+          while (s.acc + rem >= TDT) {
+            var d = TDT - s.acc;
+            stepS(s, d); rem -= d; s.acc = 0;
+            s.hi = (s.hi + 1) % TRAIL; evalInto(s, s.hist[s.hi]); if (s.hn < TRAIL) s.hn++;
+          }
+          if (rem > 0) { stepS(s, rem); s.acc += rem; }
+          s.amp = evalInto(s, s.ys);
+          if (energy(s) < REST) zero(s);
+        }
+      }
+      s.glow += (cl(s.amp / 14, 0, 1) - s.glow) * (1 - Math.exp(-dt / (s.amp / 14 > s.glow ? 0.03 : 0.5)));
+    }
+    dirty = true;
+  }
+
+  // ---- drawing ----
+  function path(s, arr, dy) {
+    ctx.beginPath();
+    for (var i = 0; i <= NP; i++) { var x = s.x0 + s.L * i / NP, y = s.y + arr[i] + (dy || 0); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+  }
+  function draw() {
+    dirty = false;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var top = STR[0].y - H * SP * 0.95, bot = STR[NS - 1].y + H * SP * 0.95;
+    // nut: an ivory bar with a soft drop shadow (drawn as a gradient, no blur filter)
+    var nx = W * NUT, nw = Math.max(7, W * 0.018);
+    var sg = ctx.createLinearGradient(nx - nw, 0, nx + nw * 2.2, 0);
+    sg.addColorStop(0, 'rgba(0,0,0,0)'); sg.addColorStop(0.45, 'rgba(0,0,0,0.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg; ctx.fillRect(nx - nw, top + 4, nw * 3.2, bot - top);
+    var ng = ctx.createLinearGradient(nx - nw / 2, 0, nx + nw / 2, 0);
+    ng.addColorStop(0, '#cfc6b4'); ng.addColorStop(0.35, '#f3ecdd'); ng.addColorStop(1, '#a99f8c');
+    ctx.fillStyle = ng; rr(nx - nw / 2, top, nw, bot - top, nw / 2); ctx.fill();
+    // bridge: a slanted dark metal bar under the right ends
+    var b0x = STR[0].x1, b1x = STR[NS - 1].x1, bw = Math.max(8, W * 0.02);
+    ctx.save();
+    var ang = Math.atan2(b1x - b0x, bot - top - H * SP * 0.0);
+    ctx.translate((b0x + b1x) / 2, (top + bot) / 2); ctx.rotate(-ang);
+    var len = Math.hypot(b1x - b0x, bot - top);
+    var bs = ctx.createLinearGradient(-bw, 0, bw * 2.4, 0);
+    bs.addColorStop(0, 'rgba(0,0,0,0)'); bs.addColorStop(0.45, 'rgba(0,0,0,0.4)'); bs.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bs; ctx.fillRect(-bw, -len / 2 + 4, bw * 3.4, len);
+    var bg = ctx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+    bg.addColorStop(0, '#3a3f4a'); bg.addColorStop(0.4, '#8a919e'); bg.addColorStop(0.55, '#5b616d'); bg.addColorStop(1, '#262a32');
+    ctx.fillStyle = bg; rr(-bw / 2, -len / 2, bw, len, bw / 2); ctx.fill();
+    ctx.restore();
+
+    for (var k = 0; k < NS; k++) {
+      var s = STR[k], lw = LW[k] + (k === hovS || (grab && grab.s === s) ? 0.8 : 0), i;
+      var rest = !RM && s.amp === 0 && !(grab && grab.s === s);
+      if (rest) { var sh = 0.35 * Math.sin(2 * Math.PI * 0.3 * tm + k * 1.3); for (i = 0; i <= NP; i++) s.ys[i] = sh * SS[0][i]; }   // idle shimmer 0.35 px at 0.3 Hz [estimated]
+      // shadow of the string on the card, 2 px down
+      path(s, s.ys, 2.2); ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = lw + 1.5; ctx.stroke();
+      // vibration blur: the last 12 samples (50 ms, one every 1/240 s), added as light, so a fast string reads as a soft lens of light
+      if (!RM && s.hn > 1 && s.amp > 0.6) {
+        ctx.globalCompositeOperation = 'lighter';
+        var a0 = 0.16 * cl(s.amp / 6, 0.4, 1);
+        for (var j = 0; j < s.hn; j++) {
+          var h = s.hist[(s.hi - j + TRAIL * 4) % TRAIL];
+          path(s, h); ctx.strokeStyle = 'rgba(255,196,128,' + (a0 * (1 - j / s.hn)).toFixed(3) + ')'; ctx.lineWidth = lw * 1.1; ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      // warm glow while it rings [estimated: ringing strings light up warm, as in the Chrome Music Lab toy]
+      if (s.glow > 0.02) { path(s, s.ys); ctx.strokeStyle = 'rgba(255,170,90,' + (0.16 * s.glow).toFixed(3) + ')'; ctx.lineWidth = lw + 9; ctx.stroke(); }
+      // core: brushed steel, warmer while it rings
+      path(s, s.ys);
+      var gl = s.glow, cr = Math.round(206 + 49 * gl), cg = Math.round(204 - 10 * gl), cb = Math.round(198 - 70 * gl);
+      ctx.strokeStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')'; ctx.lineWidth = lw; ctx.stroke();
+      // wound strings: a fine winding texture
+      if (k >= 2) { ctx.setLineDash([0.8, 1.6]); ctx.strokeStyle = 'rgba(40,36,30,0.55)'; ctx.lineWidth = lw * 0.9; ctx.stroke(); ctx.setLineDash([]); }
+      // specular line along the top of the string
+      path(s, s.ys, -lw * 0.22); ctx.strokeStyle = 'rgba(255,252,244,' + (0.75).toFixed(2) + ')'; ctx.lineWidth = Math.max(0.7, lw * 0.3); ctx.stroke();
+      // end posts: a brass pin at the nut and a steel saddle on the bridge
+      post(s.x0, s.y, lw + 3.2, '#f6dca0', '#c79a48', '#7a5520');
+      post(s.x1, s.y, lw + 3.6, '#f1f3f6', '#a8aeb8', '#4b505a');
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function post(x, y, r, c0, c1, c2) {
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(x + 1, y + 2, r, 0, 6.2832); ctx.fill();
+    var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+    g.addColorStop(0, c0); g.addColorStop(0.55, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  }
+
+  // ---- input ----
+  function loc(e) { var rc = root.getBoundingClientRect(); return [e.clientX - rc.left, e.clientY - rc.top]; }
+  function nearS(x, y, rad) {
+    var gr = rad || GRAB_R, best = -1, bd = gr + 1;
+    for (var k = 0; k < NS; k++) { var s = STR[k]; if (x < s.x0 - 6 || x > s.x1 + 6) continue; var d = Math.abs(y - stringY(s, x)); if (d <= gr && d < bd) { bd = d; best = k; } }
+    return best;
+  }
+  // every pointer keeps its own last position and speed window, so two fingers never strum from each other's positions
+  var armed = false, tap = null, pts = {}, down = {}, nDown = 0;
+  function armRaw(on) { armed = on; root.classList.toggle('psr-armed', on); }
+  // vertical speed measured against the newest sample at least 16 ms old, so a 1000 Hz mouse or 120 Hz touch
+  // reads the same speed as 60 Hz input (per-event deltas would shrink with the event rate)
+  function track(q, x, y, now) {
+    q.px = q.x; q.py = q.y; q.x = x; q.y = y; q.t = now;
+    var h = q.h, ref = null;
+    for (var i = h.length - 1; i >= 0; i--) if (now - h[i][0] >= 16) { ref = h[i]; break; }
+    if (!ref && h.length) ref = h[0];
+    // after a pause the reference would be the resting sample, which makes the start of a flick read slow: then the
+    // previous event is used instead, and if that one is the resting sample too, the step is timed as one 16 ms frame
+    if (ref && now - ref[0] > 50) { ref = h[h.length - 1]; if (now - ref[0] > 50) ref = [now - 16, ref[1]]; }
+    var sp = ref ? Math.abs(y - ref[1]) / Math.max(8, now - ref[0]) * 1000 : 0;
+    h.push([now, y]); while (h.length > 1 && now - h[1][0] >= 16) h.shift();   // keep just one sample older than 16 ms
+    if (h.length > 24) h.shift();
+    return sp;
+  }
+  function newPt(x, y, now, strum) { return { x: x, y: y, t: now, px: x, py: y, h: [[now, y]], strum: strum }; }
+  function strike(s, px, py) { tri(cl((px - s.x0) / s.L, 0.06, 0.94), (py < s.y ? -1 : 1) * STRIKE, tmp); for (var n = 0; n < NM; n++) s.q[n] += tmp[n]; s.fade = null; if (RM) rmRelease(s); kick(); }
+  root.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    user();
+    var p = loc(e), now = performance.now();
+    // touch: a finger that lands on a string grabs it at once (its touchstart is cancelled, so the page does not scroll);
+    // a finger on empty space scrolls the page, and a tap there arms the tile for strumming
+    if (e.pointerType === 'touch' && !armed && !(grab && !grab.sim) && nearS(p[0], p[1], TOUCH_R) < 0) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now }; return; }
+    if (!down[e.pointerId]) { down[e.pointerId] = 1; nDown++; }
+    if (grab && !grab.sim) pts[e.pointerId] = newPt(p[0], p[1], now, true);   // a second finger may strum while the first holds a string
+    else {
+      var k = nearS(p[0], p[1], e.pointerType === 'touch' ? TOUCH_R : GRAB_R);
+      if (k >= 0) { beginGrab(STR[k], p[0], p[1], e.pointerId, false); pts[e.pointerId] = newPt(p[0], p[1], now, false); }
+      else pts[e.pointerId] = newPt(p[0], p[1], now, true);   // swipe across the strings to strum
+    }
+    try { root.setPointerCapture(e.pointerId); } catch (err) {}
+    if (e.pointerType !== 'mouse') e.preventDefault();
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (tap && e.pointerId === tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+    var p = loc(e), now = performance.now(), q = pts[e.pointerId];
+    // a mouse button let go where no pointerup reached us (outside the window): end the grab or strum instead of sticking
+    if (e.pointerType === 'mouse' && !e.buttons && down[e.pointerId]) { if (grab && !grab.sim && e.pointerId === grab.id) endGrab(false); done(e); idle(); }
+    if (grab && !grab.sim && e.pointerId === grab.id) { moveGrab(p[0], p[1]); if (q) track(q, p[0], p[1], now); return; }
+    var hover = e.pointerType === 'mouse' && !grab && !(q && q.strum);
+    if (!q) { if (e.pointerType !== 'mouse') return; q = pts[e.pointerId] = newPt(p[0], p[1], now, false); }
+    else {
+      var sp = track(q, p[0], p[1], now);
+      if ((hover || q.strum) && sweep(q.px, q.py, p[0], p[1], sp)) { user(); if (hover) idle(); }   // a hover strum does not end with a pointerup, so the idle demo is re-armed here
+    }
+    if (e.pointerType === 'mouse') { var hn = grab ? -1 : nearS(p[0], p[1]); if (hn !== hovS) { hovS = hn; root.classList.toggle('psr-near', hn >= 0); dirty = true; kick(); } }
+  });
+  function done(e) {
+    if (down[e.pointerId]) { delete down[e.pointerId]; nDown--; }
+    if (e.pointerType === 'mouse') { if (pts[e.pointerId]) pts[e.pointerId].strum = false; } else delete pts[e.pointerId];
+    if (armed && !nDown) sched();
+  }
+  function up(e) {
+    if (tap && e.pointerId === tap.id) {
+      if (performance.now() - tap.t < 500) {
+        arm(true); sched();
+        // the arming tap is answered at once: on a string it gives the same small strike as a click [estimated: own addition, so the first touch is not silent]
+        var p = loc(e), k = nearS(p[0], p[1]); if (k >= 0) strike(STR[k], p[0], p[1]);
+      }
+      tap = null; idle(); return;
+    }
+    if (grab && !grab.sim && e.pointerId === grab.id) {
+      var tapped = !grab.moved; endGrab(tapped);
+      if (tapped && e.pointerType === 'touch') arm(true);   // a tap on a string strikes it and arms the tile, as a tap beside the strings does
+    }
+    done(e);
+    idle();
+  }
+  root.addEventListener('pointerup', up);
+  // touch on a string, or any touch while a string is held or the tile is armed: no page scroll
+  function touchP(t) { var rc = root.getBoundingClientRect(); return [t.clientX - rc.left, t.clientY - rc.top]; }
+  root.addEventListener('touchstart', function (e) {
+    if (!e.cancelable) return;
+    var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
+    var p = touchP(t0);
+    if (armed || (grab && !grab.sim) || nearS(p[0], p[1], TOUCH_R) >= 0) e.preventDefault();
+  }, { passive: false });
+  root.addEventListener('touchmove', function (e) { if (grab && !grab.sim && e.cancelable) e.preventDefault(); }, { passive: false });
+  // focus lost mid-drag (alt-tab, a dialog): let go instead of sticking
+  fxC.on(window, 'blur', function () {
+    if (!(grab && !grab.sim) && !nDown) return;
+    if (grab && !grab.sim) endGrab(false);
+    down = {}; nDown = 0; for (var id in pts) if (pts[id].strum) pts[id].strum = false;
+    if (armed) sched(); idle();
+  });
+  root.addEventListener('pointercancel', function (e) { if (tap && tap.id === e.pointerId) tap = null; if (grab && !grab.sim && e.pointerId === grab.id) endGrab(false); done(e); idle(); });
+  root.addEventListener('lostpointercapture', function (e) { if (grab && !grab.sim && e.pointerId === grab.id) { endGrab(false); done(e); idle(); } });
+  root.addEventListener('pointerleave', function (e) {
+    if (grab && !grab.sim && e.pointerId === grab.id && !root.hasPointerCapture(e.pointerId)) { endGrab(false); done(e); idle(); }
+    if (e.pointerType === 'mouse') { delete pts[e.pointerId]; if (hovS >= 0) { hovS = -1; root.classList.remove('psr-near'); dirty = true; kick(); } }
+  });
+  // touch arming: a tap arms the tile; 4 s after the last finger lifts, or a touch outside, gives the page its scroll back
+  var wt = 0;
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { if (nDown || (grab && !grab.sim)) sched(); else arm(false); }, 4000); }
+  root.addEventListener('pointerdown', function () { if (armed) sched(); }, true);
+  fxC.on(document, 'pointerdown', function (e) { if (!root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
+
+  // ---- idle demo: a simulated finger pulls one string and lets go, then sweeps across all four, through the same code ----
+  // Nothing is drawn for the finger: only the strings move.
+  var auto = null, idleT = 0, round = 0;
+  function user() { if (auto) { if (grab && grab.sim) { grab = null; root.classList.remove('psr-grab'); } auto = null; } clearTimeout(idleT); }
+  function idle() { clearTimeout(idleT); if (!RM) idleT = setTimeout(startAuto, 5000); }
+  function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  var PLAN = [[1, 0.34, -1], [2, 0.62, 1], [0, 0.4, 1], [3, 0.3, -1]];   // string, grab point and side per round [estimated]
+  function startAuto() {
+    if (!vis || grab || RM) { idle(); return; }
+    var pl = PLAN[round++ % PLAN.length];
+    auto = { ph: 0, t: 0, s: STR[pl[0]], p: pl[1], sd: pl[2], fy: 0 };
+    kick();
+  }
+  function autoTick(dt) {
+    var a = auto; a.t += dt;
+    var s = a.s, gx = s.x0 + s.L * a.p;
+    if (a.ph === 0) { beginGrab(s, gx, s.y, -1, true); a.ph = 1; a.t = 0; }
+    else if (a.ph === 1) {       // pull, 450 ms, hold 150 ms
+      moveGrab(gx, s.y + hmax() * 0.95 * a.sd * ease(Math.min(1, a.t / 0.45)));
+      if (a.t >= 0.6) { a.ph = 2; a.t = 0; endGrab(false); }
+    } else if (a.ph === 2) {     // ring
+      if (a.t >= 1.5) { a.ph = 3; a.t = 0; a.sx = W * (0.42 + 0.12 * ((round % 3) - 1)); a.fy = a.sd > 0 ? STR[0].y - H * SP : STR[NS - 1].y + H * SP; }
+    } else if (a.ph === 3) {     // a quick sweep across all four strings, 360 ms
+      var u = Math.min(1, a.t / 0.36), y0 = a.sd > 0 ? STR[0].y - H * SP : STR[NS - 1].y + H * SP, y1 = a.sd > 0 ? STR[NS - 1].y + H * SP : STR[0].y - H * SP;
+      var ny = y0 + (y1 - y0) * ease(u);
+      if (a.t > 0) sweep(a.sx, a.fy, a.sx, ny, Math.abs(ny - a.fy) / Math.max(dt, 0.001));
+      a.fy = ny;
+      if (u >= 1) { a.ph = 4; a.t = 0; }
+    } else if (a.t >= 2.6) { auto = null; idleT = setTimeout(startAuto, 300); }
+  }
+
+  // ---- visibility: the tile runs only when it is in view and the page is visible ----
+  function rmPose() { for (var k = 0; k < NS; k++) { zero(STR[k]); STR[k].fade = null; } poseAt(STR[1], 0.5, -H * SP * HMAX, 0.11 / F1[1]); for (k = 0; k < NS; k++) STR[k].amp = evalInto(STR[k], STR[k].ys); }
+  function setVis(on) {
+    if (on === vis) return;
+    vis = on;
+    if (on) {
+      if (RM && !grab) rmPose();
+      dirty = true; kick();
+      if (!grab && !auto) { clearTimeout(idleT); if (!RM) idleT = setTimeout(startAuto, 200); }
+    } else {
+      user(); if (grab) endGrab(false);
+      if (!RM) for (var k = 0; k < NS; k++) zero(STR[k]);   // under reduced motion the posed frame is kept
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+  }
+  function sync() { setVis(ioVis && !document.hidden); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { ioVis = es[es.length - 1].isIntersecting; sync(); }).observe(root);
+  else { ioVis = true; }
+  fxC.on(document, 'visibilitychange', sync);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else fxC.on(window, 'resize', fit);
+  // a move to a screen with another pixel ratio (or browser zoom without a size change) re-sizes the canvas so it stays sharp
+  (function watchDpr() { if (!window.matchMedia) return; var mq = matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)'); function h() { if (mq.removeEventListener) mq.removeEventListener('change', h); else mq.removeListener(h); fit(); watchDpr(); } if (mq.addEventListener) fxC.on(mq, 'change', h); else mq.addListener(h); })();
+
+  // reduced motion still frame: the second string in the flat-topped shape just after a mid pluck, the signature moment [estimated]
+  function poseAt(s, p, h, t) { zero(s); tri(p, h, s.q); var r = t; while (r > 0) { var d = Math.min(1 / 480, r); stepS(s, d); r -= d; } }
+  fit();
+  if (RM) rmPose();
+  if (!('IntersectionObserver' in window)) sync();
+  draw();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['plucked-strings-that-ring'] = [
+  '// a string = 20 sine modes; pluck at p with height h: the Fourier series of a triangle',
+  'for (let n = 1; n <= 20; n++) q[n] = 2 * h * Math.sin(n * Math.PI * p) / (n * n * Math.PI * Math.PI * p * (1 - p));',
+  '// each mode is an exactly stepped damped oscillator (stable at any frame rate)',
+  'const w = 2 * Math.PI * f1 * n, g = 1 + .035 * n * n, wd = Math.sqrt(w * w - g * g);',
+  'const e = Math.exp(-g * dt), c = Math.cos(wd * dt), s = Math.sin(wd * dt), x = q[n], u = v[n];',
+  'q[n] = e * (x * c + (u + g * x) * s / wd);',
+  'v[n] = e * (u * c - (wd * x + g * (u + g * x) / wd) * s);',
+  '// shape: y(x) = sum of q[n] * sin(n * pi * x / L); the last 12 shapes are drawn as added light'
+].join('\n');
+
+/* ---------- Cursor swept dice (fx round 8) ---------- */
+/* Dice tray. Original code: a hand-written rigid-body solver (box-box separating axes with clipped face contacts and
+   edge-edge points, sequential impulses with warm starting and friction, split-impulse position correction, sleeping
+   islands, fixed 240 Hz step) and a Canvas 2D renderer with hand-projected rounded dice and recessed pips.
+   Method after Erin Catto's sequential-impulse talks; nothing copied. One rAF loop, no libraries. */
+demos['cursor-swept-dice'] = function (fxSt, fxC) {
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="cursor-swept-block-pile" role="img" aria-label="A tray of dice on green felt. Sweeping the pointer through them pushes them like a hand; a click or tap rolls them."><canvas class="sbp-cv" aria-hidden="true"></canvas></div>';
+  var root = fxSt.firstChild;
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
+    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
+  fxC.settle(10000);   // an autoplay tile sleeps after 10 s without input (one full idle cycle)
+  var SL = 'cursor-swept-block-pile';
+  var cv = root.querySelector('.sbp-cv'), ctx = cv.getContext('2d');
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ===== dice physics (own code): rigid cubes, box-box SAT with clipped face manifolds and edge-edge points,
+  // sequential impulses with warm starting, split-impulse position correction, islands that sleep =====
+  function DiceWorld(o) {
+    var N = o.n, S = o.size, H = S / 2, BR = H * 1.7321;
+    var TW = o.tw, TD = o.td, CEIL = o.ceil, PEAK = CEIL - 0.85;   // a throw lifts a die 0.55 to 1 unit, its centre never above PEAK
+    var G = 34, DT = 1 / 240, ITER = 10, PITER = 4;
+    var MU_F = 0.45, MU_D = 0.3, MU_DS = 0.08, MU_W = 0.2, MU_H = 0.35, E_F = 0.3, E_D = 0.4, E_W = 0.45, E_C = 0.1, E_MIN = 0.9;
+    var SLOP = 0.003, BETA = 0.3, MARG = 0.015, PCAP = 2.5;
+    var SPIN = 1.4, LDMP = 0.02, ADMP = 0.15, VCAP = 17, WCAP = 32;
+    var SLEEP_E = 0.012, SLEEP_T = 0.45, FLAT = 0.99985;   // cos(1 degree): a die only sleeps flat on a face
+    var TILT5 = 0.99619, LEAN_T = 0.1, LEAN_GIVEUP = 5, SLIP_T = 0.15, MU_SLIP = 0.05;    // cos(5 degrees); a lean assist starts after 0.1 s at rest
+    var LEAN_A0 = 0.5, LEAN_K = 2, LEAN_A1 = 1, SP0 = 1.0, SP1 = 1.4, SPK = 3;   // pushes in g: from A0 rising by K per s to A1 on the die, SP0 to SP1 on the dice under it
+    function leanAcc(b) { return G * Math.min(LEAN_A1, LEAN_A0 + LEAN_K * (b.lean - LEAN_T)); }
+    var HAND_TOP = 1.4, HAND_J = 2.2, HAND_BLK = 0.2, HAND_R = o.handR, HKEY = N + 10;   // HAND_BLK: push per step on a die already pressed sideways
+    var seed = o.seed >>> 0;
+    function rnd() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function axes(q, A) {
+      var w = q[0], x = q[1], y = q[2], z = q[3];
+      A[0][0] = 1 - 2 * (y * y + z * z); A[0][1] = 2 * (x * y + w * z); A[0][2] = 2 * (x * z - w * y);
+      A[1][0] = 2 * (x * y - w * z); A[1][1] = 1 - 2 * (x * x + z * z); A[1][2] = 2 * (y * z + w * x);
+      A[2][0] = 2 * (x * z + w * y); A[2][1] = 2 * (y * z - w * x); A[2][2] = 1 - 2 * (x * x + y * y);
+      return A;
+    }
+    function qmul(a, b) { return [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2], a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]]; }
+    function qax(x, y, z, an) { var s = Math.sin(an / 2); return [Math.cos(an / 2), x * s, y * s, z * s]; }
+    function qn(q) { var l = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) || 1; q[0] /= l; q[1] /= l; q[2] /= l; q[3] /= l; return q; }
+
+    var B = [];
+    for (var i = 0; i < N; i++) B.push({ id: i, p: [0, H, 0], q: [1, 0, 0, 0], v: [0, 0, 0], w: [0, 0, 0], pv: [0, 0, 0], pw: [0, 0, 0],
+      mg: 0, op: [0, H, 0], oq: [1, 0, 0, 0], A: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], im: 1, iI: 6 / (S * S), sleep: false, st: 0, nc: 0, nf: 0, blk: 0,
+      lean: 0, leanOn: false, cockT: 0, lx: 0, lz: 0, lw: 0, ldx: 0, ldz: 0 });
+    var hand = { on: false, p: [0, 0, 0], v: [0, 0, 0], r: 0, moving: false };
+    // spins: lean assists started (episodes); hops: always 0 (there is no upward kick any more); maxCock: longest time a
+    // slow die sat tilted over 5 degrees; stuck: dice left to sleep cocked after LEAN_GIVEUP s (last resort)
+    var stats = { maxPen: 0, maxPenEver: 0, minY: 9, outside: 0, steps: 0, nC: 0, spins: 0, hops: 0, maxCock: 0, stuck: 0, track: false };
+
+    // ---------- contacts ----------
+    function mkC() { return { a: -1, b: 0, n: [0, 0, 0], x: [0, 0, 0], ra: [0, 0, 0], rb: [0, 0, 0], t1: [0, 0, 0], t2: [0, 0, 0], sv: [0, 0, 0],
+      pen: 0, cap: 0, mu: 0, e: 0, mN: 0, mT1: 0, mT2: 0, jn: 0, jt1: 0, jt2: 0, jp: 0, bias: 0, key: 0, lp: [0, 0, 0], ia: 0, iia: 0, ib: 0, iib: 0, hand: false, used: false }; }
+    var CUR = [], PRV = [], nC = 0, nP = 0, PK = new Map();
+    function addC(a, b, nx, ny, nz, x, y, z, pen, mu, e, key) {
+      var c = CUR[nC]; if (!c) c = CUR[nC] = mkC(); nC++;
+      c.a = a; c.b = b; c.n[0] = nx; c.n[1] = ny; c.n[2] = nz; c.x[0] = x; c.x[1] = y; c.x[2] = z;
+      c.pen = pen; c.mu = mu; c.e = e; c.key = key; c.jn = c.jt1 = c.jt2 = c.jp = 0; c.hand = a === -2; c.used = false;
+      c.sv[0] = c.sv[1] = c.sv[2] = 0;
+      return c;
+    }
+
+    // box against a half space n.x >= d0 (n points into the room): the cube's 8 corners
+    function plane(b, i, nx, ny, nz, d0, mu, e, pi) {
+      var cd = b.p[0] * nx + b.p[1] * ny + b.p[2] * nz - d0, mg = b.mg; if (cd > BR + mg) return;
+      var A = b.A;
+      for (var k = 0; k < 8; k++) {
+        var sx = k & 1 ? H : -H, sy = k & 2 ? H : -H, sz = k & 4 ? H : -H;
+        var x = b.p[0] + A[0][0] * sx + A[1][0] * sy + A[2][0] * sz, y = b.p[1] + A[0][1] * sx + A[1][1] * sy + A[2][1] * sz, z = b.p[2] + A[0][2] * sx + A[1][2] * sy + A[2][2] * sz;
+        var dist = x * nx + y * ny + z * nz - d0;
+        if (dist < mg) addC(-1, i, nx, ny, nz, x, y, z, -dist, pi === 0 && b.cockT > SLIP_T ? MU_SLIP : mu, e, (N + pi) * 64 + i);
+      }
+    }
+    function bounds(b, i) {
+      plane(b, i, 0, 1, 0, 0, MU_F, E_F, 0);
+      plane(b, i, 1, 0, 0, -TW, MU_W, E_W, 1); plane(b, i, -1, 0, 0, -TW, MU_W, E_W, 2);
+      plane(b, i, 0, 0, 1, -TD, MU_W, E_W, 3); plane(b, i, 0, 0, -1, -TD, MU_W, E_W, 4);
+      plane(b, i, 0, -1, 0, -CEIL, MU_W, E_C, 5);   // a soft lid, only a safety net: throws stay below it
+    }
+
+    // separating axis test over 15 axes. Returns the best (largest) separation and fills SA with the axis data.
+    var RR = new Float64Array(9), SA = { s: 0, kind: 0, i: 0, j: 0, sg: 1, n: [0, 0, 0] }, LV = [0, 0, 0];
+    function sat(a, b, early, MG) {
+      var A = a.A, X = b.A, Tx = b.p[0] - a.p[0], Ty = b.p[1] - a.p[1], Tz = b.p[2] - a.p[2], i, j, s, tl, ra, rb;
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) RR[i * 3 + j] = Math.abs(A[i][0] * X[j][0] + A[i][1] * X[j][1] + A[i][2] * X[j][2]) + 1e-7;
+      var bF = -1e9, fk = 0, fs = 1;
+      for (i = 0; i < 3; i++) {
+        tl = Tx * A[i][0] + Ty * A[i][1] + Tz * A[i][2]; rb = H * (RR[i * 3] + RR[i * 3 + 1] + RR[i * 3 + 2]);
+        s = Math.abs(tl) - H - rb; if (early && s > MG) return s; if (s > bF) { bF = s; fk = i; fs = tl < 0 ? -1 : 1; }
+      }
+      for (j = 0; j < 3; j++) {
+        tl = Tx * X[j][0] + Ty * X[j][1] + Tz * X[j][2]; ra = H * (RR[j] + RR[3 + j] + RR[6 + j]);
+        s = Math.abs(tl) - ra - H; if (early && s > MG) return s; if (s > bF + 1e-4) { bF = s; fk = 3 + j; fs = tl < 0 ? -1 : 1; }
+      }
+      var bE = -1e9, ei = -1, ej = -1, en0 = 0, en1 = 0, en2 = 0;
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
+        var lx = A[i][1] * X[j][2] - A[i][2] * X[j][1], ly = A[i][2] * X[j][0] - A[i][0] * X[j][2], lz = A[i][0] * X[j][1] - A[i][1] * X[j][0];
+        var ll = Math.sqrt(lx * lx + ly * ly + lz * lz); if (ll < 1e-4) continue;
+        lx /= ll; ly /= ll; lz /= ll;
+        tl = Tx * lx + Ty * ly + Tz * lz;
+        ra = H * (Math.abs(A[0][0] * lx + A[0][1] * ly + A[0][2] * lz) + Math.abs(A[1][0] * lx + A[1][1] * ly + A[1][2] * lz) + Math.abs(A[2][0] * lx + A[2][1] * ly + A[2][2] * lz));
+        rb = H * (Math.abs(X[0][0] * lx + X[0][1] * ly + X[0][2] * lz) + Math.abs(X[1][0] * lx + X[1][1] * ly + X[1][2] * lz) + Math.abs(X[2][0] * lx + X[2][1] * ly + X[2][2] * lz));
+        s = Math.abs(tl) - ra - rb; if (early && s > MG) return s;
+        if (s > bE) { bE = s; ei = i; ej = j; var sg = tl < 0 ? -1 : 1; en0 = lx * sg; en1 = ly * sg; en2 = lz * sg; }
+      }
+      // prefer a face axis unless an edge axis is clearly shallower
+      if (ei >= 0 && -bE < 0.95 * -bF - 0.01) { SA.s = bE; SA.kind = 1; SA.i = ei; SA.j = ej; SA.n[0] = en0; SA.n[1] = en1; SA.n[2] = en2; return bE; }
+      SA.s = bF; SA.kind = 0; SA.i = fk; SA.sg = fs; return bF;
+    }
+
+    var DEP = new Float64Array(24), PICK = new Int32Array(4), PX = new Float64Array(24), PY = new Float64Array(24), PZ = new Float64Array(24), QX = new Float64Array(24), QY = new Float64Array(24), QZ = new Float64Array(24);
+    function clip(n, ux, uy, uz, off) {   // keep points with u.x <= off (Sutherland-Hodgman), PX -> QX -> back to PX
+      var m = 0;
+      for (var k = 0; k < n; k++) {
+        var k2 = (k + 1) % n, d1 = PX[k] * ux + PY[k] * uy + PZ[k] * uz - off, d2 = PX[k2] * ux + PY[k2] * uy + PZ[k2] * uz - off;
+        if (d1 <= 0) { QX[m] = PX[k]; QY[m] = PY[k]; QZ[m] = PZ[k]; m++; }
+        if ((d1 < 0) !== (d2 < 0) && d1 !== d2) { var t = d1 / (d1 - d2); QX[m] = PX[k] + (PX[k2] - PX[k]) * t; QY[m] = PY[k] + (PY[k2] - PY[k]) * t; QZ[m] = PZ[k] + (PZ[k2] - PZ[k]) * t; m++; }
+      }
+      for (k = 0; k < m; k++) { PX[k] = QX[k]; PY[k] = QY[k]; PZ[k] = QZ[k]; }
+      return m;
+    }
+    function boxBox(a, b, ia, ib) {
+      var MG = a.mg + b.mg - MARG, s = sat(a, b, true, MG); if (s > MG) return;
+      var key = ia * 64 + ib, mu = MU_D, e = E_D, k;
+      if (SA.kind === 1) {   // edge against edge: one point, midway between the closest points of the two edges
+        var n0 = SA.n[0], n1 = SA.n[1], n2 = SA.n[2], A = a.A, X = b.A, i = SA.i, j = SA.j;
+        var pax = a.p[0], pay = a.p[1], paz = a.p[2], pbx = b.p[0], pby = b.p[1], pbz = b.p[2];
+        for (k = 0; k < 3; k++) if (k !== i) { var sa = (A[k][0] * n0 + A[k][1] * n1 + A[k][2] * n2) > 0 ? H : -H; pax += A[k][0] * sa; pay += A[k][1] * sa; paz += A[k][2] * sa; }
+        for (k = 0; k < 3; k++) if (k !== j) { var sb = (X[k][0] * n0 + X[k][1] * n1 + X[k][2] * n2) > 0 ? -H : H; pbx += X[k][0] * sb; pby += X[k][1] * sb; pbz += X[k][2] * sb; }
+        var d1 = A[i], d2 = X[j], rx = pax - pbx, ry = pay - pby, rz = paz - pbz;
+        var bb = d1[0] * d2[0] + d1[1] * d2[1] + d1[2] * d2[2], c = d1[0] * rx + d1[1] * ry + d1[2] * rz, f = d2[0] * rx + d2[1] * ry + d2[2] * rz;
+        var den = 1 - bb * bb, ss = den > 1e-6 ? (bb * f - c) / den : 0; ss = ss < -H ? -H : ss > H ? H : ss;
+        var tt = bb * ss + f; tt = tt < -H ? -H : tt > H ? H : tt;
+        // an edge resting on an edge is a slippery point: low friction, so a die cannot hang on a neighbour's edge
+        addC(ia, ib, n0, n1, n2, (pax + d1[0] * ss + pbx + d2[0] * tt) / 2, (pay + d1[1] * ss + pby + d2[1] * tt) / 2, (paz + d1[2] * ss + pbz + d2[2] * tt) / 2, -s, MU_DS, e, key);
+        return;
+      }
+      // face contact: reference face on R, incident face on I, clip I's face to R's face
+      var ref = SA.i < 3 ? a : b, inc = SA.i < 3 ? b : a, rk = SA.i % 3, sgn = SA.i < 3 ? SA.sg : -SA.sg;
+      var RA = ref.A, IA = inc.A, nx = RA[rk][0] * sgn, ny = RA[rk][1] * sgn, nz = RA[rk][2] * sgn;   // from ref toward inc
+      var fcx = ref.p[0] + nx * H, fcy = ref.p[1] + ny * H, fcz = ref.p[2] + nz * H;
+      var bj = 0, bd = -1, sj = 1;
+      for (k = 0; k < 3; k++) { var dd = IA[k][0] * nx + IA[k][1] * ny + IA[k][2] * nz; if (Math.abs(dd) > bd) { bd = Math.abs(dd); bj = k; sj = dd > 0 ? -1 : 1; } }
+      var u = IA[(bj + 1) % 3], w = IA[(bj + 2) % 3];
+      var icx = inc.p[0] + IA[bj][0] * sj * H, icy = inc.p[1] + IA[bj][1] * sj * H, icz = inc.p[2] + IA[bj][2] * sj * H;
+      PX[0] = icx + (u[0] + w[0]) * H; PY[0] = icy + (u[1] + w[1]) * H; PZ[0] = icz + (u[2] + w[2]) * H;
+      PX[1] = icx + (-u[0] + w[0]) * H; PY[1] = icy + (-u[1] + w[1]) * H; PZ[1] = icz + (-u[2] + w[2]) * H;
+      PX[2] = icx + (-u[0] - w[0]) * H; PY[2] = icy + (-u[1] - w[1]) * H; PZ[2] = icz + (-u[2] - w[2]) * H;
+      PX[3] = icx + (u[0] - w[0]) * H; PY[3] = icy + (u[1] - w[1]) * H; PZ[3] = icz + (u[2] - w[2]) * H;
+      var m = 4, ru = RA[(rk + 1) % 3], rw = RA[(rk + 2) % 3];
+      var cu = ref.p[0] * ru[0] + ref.p[1] * ru[1] + ref.p[2] * ru[2], cw = ref.p[0] * rw[0] + ref.p[1] * rw[1] + ref.p[2] * rw[2];
+      m = clip(m, ru[0], ru[1], ru[2], cu + H); if (m) m = clip(m, -ru[0], -ru[1], -ru[2], -cu + H);
+      if (m) m = clip(m, rw[0], rw[1], rw[2], cw + H); if (m) m = clip(m, -rw[0], -rw[1], -rw[2], -cw + H);
+      var cn0 = SA.i < 3 ? nx : -nx, cn1 = SA.i < 3 ? ny : -ny, cn2 = SA.i < 3 ? nz : -nz, nk = 0;
+      // dice stacked face on face grip (0.3); a die leaning on a neighbour's side face, or with only a corner or an edge
+      // on it, slips (0.08), as polished dice do
+      if (Math.abs(ny) < 0.7 || bd < 0.985) mu = MU_DS;
+      for (k = 0; k < m; k++) {
+        var dep = (fcx - PX[k]) * nx + (fcy - PY[k]) * ny + (fcz - PZ[k]) * nz;
+        if (dep < -MG) continue;
+        QX[nk] = PX[k] + nx * dep * 0.5; QY[nk] = PY[k] + ny * dep * 0.5; QZ[nk] = PZ[k] + nz * dep * 0.5; DEP[nk] = dep; nk++;
+      }
+      // keep at most 4 points: the deepest, the farthest from it, then the two that span the widest area on either side
+      var pick = PICK, np = 0;
+      if (nk <= 4) { for (k = 0; k < nk; k++) pick[np++] = k; }
+      else {
+        var i0 = 0; for (k = 1; k < nk; k++) if (DEP[k] > DEP[i0]) i0 = k;
+        var i1 = -1, bd2 = -1; for (k = 0; k < nk; k++) { var ddx = QX[k] - QX[i0], ddy = QY[k] - QY[i0], ddz = QZ[k] - QZ[i0], d2 = ddx * ddx + ddy * ddy + ddz * ddz; if (d2 > bd2) { bd2 = d2; i1 = k; } }
+        var i2 = -1, i3 = -1, amax = 0, amin = 0;
+        for (k = 0; k < nk; k++) {
+          var ax1 = QX[i1] - QX[i0], ay1 = QY[i1] - QY[i0], az1 = QZ[i1] - QZ[i0], bx1 = QX[k] - QX[i0], by1 = QY[k] - QY[i0], bz1 = QZ[k] - QZ[i0];
+          var ar = (ay1 * bz1 - az1 * by1) * nx + (az1 * bx1 - ax1 * bz1) * ny + (ax1 * by1 - ay1 * bx1) * nz;
+          if (ar > amax) { amax = ar; i2 = k; } if (ar < amin) { amin = ar; i3 = k; }
+        }
+        pick[np++] = i0; pick[np++] = i1; if (i2 >= 0) pick[np++] = i2; if (i3 >= 0) pick[np++] = i3;
+      }
+      for (k = 0; k < np; k++) { var q = pick[k]; addC(ia, ib, cn0, cn1, cn2, QX[q], QY[q], QZ[q], DEP[q], mu, e, key); }
+    }
+
+    // the hand: a kinematic vertical capsule (radius hand.r) standing on the felt under the pointer
+    function handHit(b, i) {
+      var dx = b.p[0] - hand.p[0], dz = b.p[2] - hand.p[2], R = hand.r + BR + MARG;
+      if (dx * dx + dz * dz > R * R || b.p[1] - BR > HAND_TOP) return;
+      // a fast hand catches a die above its middle (like fingers sweeping across a table), so the push also tips it
+      var hs = Math.sqrt(hand.v[0] * hand.v[0] + hand.v[2] * hand.v[2]), lift = H * 0.6 * (hs < 1.5 ? 0 : hs > 7 ? 1 : (hs - 1.5) / 5.5);
+      var A = b.A, cy = b.p[1] + lift < HAND_TOP ? b.p[1] + lift : HAND_TOP, qx = 0, qy = 0, qz = 0;
+      for (var it = 0; it < 3; it++) {
+        var ex = hand.p[0] - b.p[0], ey = cy - b.p[1], ez = hand.p[2] - b.p[2];
+        qx = b.p[0]; qy = b.p[1]; qz = b.p[2];
+        for (var k = 0; k < 3; k++) { var t = ex * A[k][0] + ey * A[k][1] + ez * A[k][2]; t = t < -H ? -H : t > H ? H : t; qx += A[k][0] * t; qy += A[k][1] * t; qz += A[k][2] * t; }
+        cy = qy < 0 ? 0 : qy > HAND_TOP ? HAND_TOP : qy;
+      }
+      var nx = qx - hand.p[0], ny = qy - cy, nz = qz - hand.p[2], d = Math.sqrt(nx * nx + ny * ny + nz * nz), pen;
+      if (d < 1e-5) { var dl = Math.sqrt(dx * dx + dz * dz) || 1; nx = dx / dl; ny = 0; nz = dz / dl; pen = hand.r; }
+      else { if (d >= hand.r + MARG) return; nx /= d; ny /= d; nz /= d; pen = hand.r - d; }
+      if (ny < 0) { ny *= 0.3; var nl = Math.sqrt(nx * nx + ny * ny + nz * nz); nx /= nl; ny /= nl; nz /= nl; }   // push mostly sideways, never down
+      if (b.sleep) { if (!hand.moving) return; wake(b); }
+      var c = addC(-2, i, nx, ny, nz, qx, qy, qz, pen, MU_H, 0.15, HKEY * 64 + i);
+      c.sv[0] = hand.v[0]; c.sv[1] = hand.v[1]; c.sv[2] = hand.v[2];
+      // the hand yields: its push per step is capped (harder when it moves fast), so a die caught against a wall or
+      // another die slips past the invisible hand instead of being crushed into it
+      c.cap = b.blk ? HAND_BLK : HAND_J * (0.15 + 0.08 * Math.sqrt(hand.v[0] * hand.v[0] + hand.v[2] * hand.v[2]));
+    }
+
+    function wake(b) { if (b.sleep) { b.sleep = false; b.st = 0; b.op[0] = b.p[0]; b.op[1] = b.p[1]; b.op[2] = b.p[2]; } b.st = 0; }
+
+    // ---------- solver ----------
+    function relN(c, d) {
+      var b = B[c.b], vb = b.v, wb = b.w, rb = c.rb;
+      var vx = vb[0] + wb[1] * rb[2] - wb[2] * rb[1], vy = vb[1] + wb[2] * rb[0] - wb[0] * rb[2], vz = vb[2] + wb[0] * rb[1] - wb[1] * rb[0];
+      if (c.a >= 0) { var a = B[c.a], va = a.v, wa = a.w, ra = c.ra; vx -= va[0] + wa[1] * ra[2] - wa[2] * ra[1]; vy -= va[1] + wa[2] * ra[0] - wa[0] * ra[2]; vz -= va[2] + wa[0] * ra[1] - wa[1] * ra[0]; }
+      else { vx -= c.sv[0]; vy -= c.sv[1]; vz -= c.sv[2]; }
+      return vx * d[0] + vy * d[1] + vz * d[2];
+    }
+    function relP(c) {
+      var b = B[c.b], vb = b.pv, wb = b.pw, rb = c.rb, d = c.n;
+      var vx = vb[0] + wb[1] * rb[2] - wb[2] * rb[1], vy = vb[1] + wb[2] * rb[0] - wb[0] * rb[2], vz = vb[2] + wb[0] * rb[1] - wb[1] * rb[0];
+      if (c.a >= 0) { var a = B[c.a], va = a.pv, wa = a.pw, ra = c.ra; vx -= va[0] + wa[1] * ra[2] - wa[2] * ra[1]; vy -= va[1] + wa[2] * ra[0] - wa[0] * ra[2]; vz -= va[2] + wa[0] * ra[1] - wa[1] * ra[0]; }
+      return vx * d[0] + vy * d[1] + vz * d[2];
+    }
+    function imp(c, d, j, ps) {   // impulse j along d: +j on body b, -j on body a
+      var b = B[c.b], rb = c.rb, v = ps ? b.pv : b.v, w = ps ? b.pw : b.w, k;
+      k = j * c.ib; v[0] += d[0] * k; v[1] += d[1] * k; v[2] += d[2] * k;
+      k = j * c.iib; w[0] += (rb[1] * d[2] - rb[2] * d[1]) * k; w[1] += (rb[2] * d[0] - rb[0] * d[2]) * k; w[2] += (rb[0] * d[1] - rb[1] * d[0]) * k;
+      if (c.a >= 0 && c.ia) {
+        var a = B[c.a], ra = c.ra; v = ps ? a.pv : a.v; w = ps ? a.pw : a.w;
+        k = j * c.ia; v[0] -= d[0] * k; v[1] -= d[1] * k; v[2] -= d[2] * k;
+        k = j * c.iia; w[0] -= (ra[1] * d[2] - ra[2] * d[1]) * k; w[1] -= (ra[2] * d[0] - ra[0] * d[2]) * k; w[2] -= (ra[0] * d[1] - ra[1] * d[0]) * k;
+      }
+    }
+    function kEff(c, d) {
+      var rb = c.rb, x = rb[1] * d[2] - rb[2] * d[1], y = rb[2] * d[0] - rb[0] * d[2], z = rb[0] * d[1] - rb[1] * d[0], k = c.ib + c.iib * (x * x + y * y + z * z);
+      if (c.a >= 0) { var ra = c.ra; x = ra[1] * d[2] - ra[2] * d[1]; y = ra[2] * d[0] - ra[0] * d[2]; z = ra[0] * d[1] - ra[1] * d[0]; k += c.ia + c.iia * (x * x + y * y + z * z); }
+      return k > 1e-9 ? 1 / k : 0;
+    }
+    var PAR = new Int32Array(N), MINST = new Float64Array(N), FLATI = new Uint8Array(N), NBX = new Float64Array(N), NBZ = new Float64Array(N), NBN = new Int32Array(N);
+    function find(i) { while (PAR[i] !== i) { PAR[i] = PAR[PAR[i]]; i = PAR[i]; } return i; }
+
+    function step(handFrom, handTo, fr) {
+      var i, j, k, b, a, c;
+      stats.steps++;
+      // a cocked die propped up by other dice (sitting in the gap between them, or on their edges) spreads them: each die
+      // under it is eased outward, so the gap opens and the die drops flat (uses last step's contacts, still in CUR)
+      for (k = 0; k < nC; k++) {
+        c = CUR[k]; if (c.a < 0 || c.jn <= 0) continue;
+        for (var sd = 0; sd < 2; sd++) {
+          var top = B[sd ? c.a : c.b], low = B[sd ? c.b : c.a];
+          if (!top.leanOn || top.p[1] < low.p[1] + 0.15) continue;
+          var ex = low.p[0] - top.p[0], ez = low.p[2] - top.p[2], el = Math.sqrt(ex * ex + ez * ez); if (el < 1e-4) continue;
+          if (low.sleep) wake(low);
+          var sa = G * Math.min(SP1, SP0 + SPK * (top.lean - LEAN_T)) * DT / el; low.v[0] += ex * sa; low.v[2] += ez * sa;
+        }
+      }
+      for (i = 0; i < N; i++) {
+        b = B[i]; b.op[0] = b.p[0]; b.op[1] = b.p[1]; b.op[2] = b.p[2]; b.oq[0] = b.q[0]; b.oq[1] = b.q[1]; b.oq[2] = b.q[2]; b.oq[3] = b.q[3]; b.nc = 0; b.nf = 0;
+        if (b.sleep) continue;
+        b.v[1] -= G * DT;
+        if (b.leanOn) { var la = leanAcc(b) * DT; b.v[0] += b.ldx * la; b.v[2] += b.ldz * la; }
+        var ld = 1 - LDMP * DT, ad = 1 - ADMP * DT;
+        b.v[0] *= ld; b.v[1] *= ld; b.v[2] *= ld; b.w[0] *= ad; b.w[1] *= ad; b.w[2] *= ad;
+        axes(b.q, b.A);
+      }
+      for (i = 0; i < N; i++) { b = B[i]; b.mg = b.sleep ? MARG : MARG + (Math.sqrt(b.v[0] * b.v[0] + b.v[1] * b.v[1] + b.v[2] * b.v[2]) + BR * Math.sqrt(b.w[0] * b.w[0] + b.w[1] * b.w[1] + b.w[2] * b.w[2])) * DT * 1.2; }
+      if (hand.on && handFrom) { for (k = 0; k < 3; k++) hand.p[k] = handFrom[k] + (handTo[k] - handFrom[k]) * fr; }
+      if (hand.on && hand.r < HAND_R) hand.r = Math.min(HAND_R, hand.r + DT * HAND_R / 0.05);   // grows in over 0.05 s of physics time
+      // contacts (swap the pools so last step's impulses can warm start this step)
+      var tmp = PRV; PRV = CUR; CUR = tmp; nP = nC; nC = 0; PK.clear();
+      for (k = 0; k < nP; k++) if (!PK.has(PRV[k].key)) PK.set(PRV[k].key, k);
+      for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
+        a = B[i]; b = B[j]; if (a.sleep && b.sleep) continue;
+        var dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], dz = b.p[2] - a.p[2], rr = 2 * BR + a.mg + b.mg;
+        if (dx * dx + dy * dy + dz * dz > rr * rr) continue;
+        var n0 = nC; boxBox(a, b, i, j);
+        if (nC > n0) { if (a.sleep && b.st < 0.05) wake(a); else if (b.sleep && a.st < 0.05) wake(b); }
+      }
+      if (hand.on && hand.r > 0) for (i = 0; i < N; i++) handHit(B[i], i);
+      for (i = 0; i < N; i++) if (!B[i].sleep) bounds(B[i], i);
+      // prepare: masses, tangents, restitution target, warm start
+      for (k = 0; k < nC; k++) {
+        c = CUR[k]; b = B[c.b]; a = c.a >= 0 ? B[c.a] : null;
+        c.rb[0] = c.x[0] - b.p[0]; c.rb[1] = c.x[1] - b.p[1]; c.rb[2] = c.x[2] - b.p[2];
+        if (a) { c.ra[0] = c.x[0] - a.p[0]; c.ra[1] = c.x[1] - a.p[1]; c.ra[2] = c.x[2] - a.p[2]; }
+        c.ib = b.sleep ? 0 : b.im; c.iib = b.sleep ? 0 : b.iI; c.ia = a && !a.sleep ? a.im : 0; c.iia = a && !a.sleep ? a.iI : 0;
+        var n = c.n, t1 = c.t1, t2 = c.t2;
+        if (Math.abs(n[1]) < 0.9) { t1[0] = -n[2]; t1[1] = 0; t1[2] = n[0]; } else { t1[0] = 0; t1[1] = n[2]; t1[2] = -n[1]; }
+        var tl = Math.sqrt(t1[0] * t1[0] + t1[1] * t1[1] + t1[2] * t1[2]); t1[0] /= tl; t1[1] /= tl; t1[2] /= tl;
+        t2[0] = n[1] * t1[2] - n[2] * t1[1]; t2[1] = n[2] * t1[0] - n[0] * t1[2]; t2[2] = n[0] * t1[1] - n[1] * t1[0];
+        c.mN = kEff(c, n); c.mT1 = kEff(c, t1); c.mT2 = kEff(c, t2);
+        var vn = relN(c, n);
+        c.bias = c.pen < 0 ? c.pen / DT : 0;
+        if (vn < -E_MIN && c.pen - vn * DT > 0) c.bias = Math.max(c.bias, -c.e * vn);
+        b.nc++; if (a) a.nc++; if (c.a === -1 && c.n[1] > 0.9) b.nf++;
+        var A = b.A, ex = c.x[0] - b.p[0], ey = c.x[1] - b.p[1], ez = c.x[2] - b.p[2];
+        c.lp[0] = ex * A[0][0] + ey * A[0][1] + ez * A[0][2]; c.lp[1] = ex * A[1][0] + ey * A[1][1] + ez * A[1][2]; c.lp[2] = ex * A[2][0] + ey * A[2][1] + ez * A[2][2];
+        if (!c.hand) {
+          var st = PK.get(c.key);
+          if (st !== undefined) for (var m = st; m < nP && PRV[m].key === c.key; m++) {
+            var o = PRV[m], ux = o.lp[0] - c.lp[0], uy = o.lp[1] - c.lp[1], uz = o.lp[2] - c.lp[2];
+            if (!o.used && ux * ux + uy * uy + uz * uz < 0.0025) { o.used = true; c.jn = o.jn * 0.95; c.jt1 = o.jt1 * 0.95; c.jt2 = o.jt2 * 0.95; break; }
+          }
+        }
+      }
+      // warm start in a second pass, so every restitution target above was taken from the velocities before any impulse
+      for (k = 0; k < nC; k++) { c = CUR[k]; if (c.jn) { imp(c, c.n, c.jn, false); imp(c, c.t1, c.jt1, false); imp(c, c.t2, c.jt2, false); } }
+      // velocity iterations
+      for (var it = 0; it < ITER; it++) for (k = 0; k < nC; k++) {
+        c = CUR[k];
+        var mf = c.mu * c.jn, d, o0;
+        d = -relN(c, c.t1) * c.mT1; o0 = c.jt1; c.jt1 = Math.max(-mf, Math.min(mf, o0 + d)); imp(c, c.t1, c.jt1 - o0, false);
+        d = -relN(c, c.t2) * c.mT2; o0 = c.jt2; c.jt2 = Math.max(-mf, Math.min(mf, o0 + d)); imp(c, c.t2, c.jt2 - o0, false);
+        d = (c.bias - relN(c, c.n)) * c.mN; o0 = c.jn; c.jn = Math.max(0, o0 + d); if (c.hand && c.jn > c.cap) c.jn = c.cap; imp(c, c.n, c.jn - o0, false);
+      }
+      // position correction through pseudo velocities (split impulse): adds no energy to the real motion
+      for (it = 0; it < PITER; it++) for (k = 0; k < nC; k++) {
+        c = CUR[k]; if (c.pen <= SLOP || c.hand) continue;
+        var tg = Math.min(PCAP, BETA * (c.pen - SLOP) / DT);
+        d = (tg - relP(c)) * c.mN; o0 = c.jp; c.jp = Math.max(0, o0 + d); imp(c, c.n, c.jp - o0, true);
+      }
+      // a die pressed sideways by another die or a wall is 'blocked': next step the hand only leans on it gently
+      for (i = 0; i < N; i++) B[i].blk = 0;
+      for (k = 0; k < nC; k++) { c = CUR[k]; if (c.hand || c.jn < 0.02 || Math.abs(c.n[1]) > 0.7) continue; B[c.b].blk = 1; if (c.a >= 0) B[c.a].blk = 1; }
+      // integrate
+      for (i = 0; i < N; i++) {
+        b = B[i]; if (b.sleep) continue;
+        var v = b.v, w = b.w, vl = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]), wl = Math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2]);
+        if (vl > VCAP) { v[0] *= VCAP / vl; v[1] *= VCAP / vl; v[2] *= VCAP / vl; }
+        if (wl > WCAP) { w[0] *= WCAP / wl; w[1] *= WCAP / wl; w[2] *= WCAP / wl; }
+        if (b.nf) w[1] *= Math.exp(-SPIN * DT);   // felt drag on a die spinning flat; tipping and tumbling stay free
+        b.p[0] += (v[0] + b.pv[0]) * DT; b.p[1] += (v[1] + b.pv[1]) * DT; b.p[2] += (v[2] + b.pv[2]) * DT;
+        var wx = w[0] + b.pw[0], wy = w[1] + b.pw[1], wz = w[2] + b.pw[2], q = b.q, h = 0.5 * DT;
+        var q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+        q[0] += h * (-wx * q1 - wy * q2 - wz * q3); q[1] += h * (wx * q0 + wy * q3 - wz * q2); q[2] += h * (wy * q0 + wz * q1 - wx * q3); q[3] += h * (wz * q0 + wx * q2 - wy * q1);
+        qn(q);
+        b.pv[0] = b.pv[1] = b.pv[2] = b.pw[0] = b.pw[1] = b.pw[2] = 0;
+      }
+      for (i = 0; i < N; i++) { NBX[i] = NBZ[i] = 0; NBN[i] = 0; }
+      for (k = 0; k < nC; k++) { c = CUR[k]; if (c.a < 0) continue; NBX[c.b] += B[c.a].p[0]; NBZ[c.b] += B[c.a].p[2]; NBN[c.b]++; NBX[c.a] += B[c.b].p[0]; NBZ[c.a] += B[c.b].p[2]; NBN[c.a]++; }
+      // sleep: an island of touching dice sleeps when every die in it has been still for SLEEP_T and lies flat
+      for (i = 0; i < N; i++) {
+        b = B[i]; PAR[i] = i; if (b.sleep) continue;
+        var E = b.v[0] * b.v[0] + b.v[1] * b.v[1] + b.v[2] * b.v[2] + 0.2 * (b.w[0] * b.w[0] + b.w[1] * b.w[1] + b.w[2] * b.w[2]);
+        b.st = E < SLEEP_E ? b.st + DT : 0;
+        axes(b.q, b.A);
+        var up = Math.max(Math.abs(b.A[0][1]), Math.abs(b.A[1][1]), Math.abs(b.A[2][1]));
+        FLATI[i] = up > FLAT ? 1 : 0;
+        lean(b, i, up);
+      }
+      for (k = 0; k < nC; k++) {
+        c = CUR[k];
+        if (c.hand && hand.moving) B[c.b].st = 0;
+        if (c.a >= 0 && !B[c.a].sleep && !B[c.b].sleep) { var r1 = find(c.a), r2 = find(c.b); if (r1 !== r2) PAR[r1] = r2; }
+      }
+      for (i = 0; i < N; i++) MINST[i] = 1e9;
+      // (last resort: a die still cocked after LEAN_GIVEUP s of gentle pushing may sleep as it is, so the loop always stops)
+      for (i = 0; i < N; i++) { b = B[i]; if (b.sleep) continue; var r = find(i), sv = FLATI[i] || b.lean > LEAN_GIVEUP ? b.st : 0; if (sv < MINST[r]) MINST[r] = sv; }
+      for (i = 0; i < N; i++) { b = B[i]; if (b.sleep) continue; if (MINST[find(i)] > SLEEP_T) { if (!FLATI[i]) stats.stuck++; b.sleep = true; b.v[0] = b.v[1] = b.v[2] = b.w[0] = b.w[1] = b.w[2] = 0; b.lean = 0; b.leanOn = false; b.cockT = 0; } }
+      // diagnostics: deepest overlap between dice, lowest corner, anything past a wall
+      stats.nC = nC; if (stats.track) measure(false);   // test hook only: overlap and wall checks every step
+    }
+
+    // A die that comes to rest cocked (leaning on a neighbour or a wall) is a real equilibrium for a cube, and real dice
+    // do it too. Here it does not last: after LEAN_T s at rest the die feels a sideways force (0.5 g, growing to at most
+    // 1 g) away from whatever holds it up, so it tips back over its edge or slides off and lands flat; dice that prop it
+    // up from below are eased apart. There is no upward kick, no spin impulse and nothing while the die still moves.
+    function lean(b, i, up) {
+      var v = b.v, w = b.w, slow = b.nc > 0 && v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < 0.36 && w[0] * w[0] + w[1] * w[1] + w[2] * w[2] < 2.25;
+      // cockT (reported): time tilted over 5 degrees while touching something and moving slower than 1.5 units/s, which
+      // also covers a die rocking on an edge. After SLIP_T of that the felt under the die turns slippery (an edge on
+      // cloth skids), so a die wedged on its edge in a narrow gap slumps flat like a ladder sliding out at the foot.
+      if (up < TILT5 && b.nc > 0 && v[0] * v[0] + v[1] * v[1] + v[2] * v[2] < 2.25) { b.cockT += DT; if (b.cockT > stats.maxCock) stats.maxCock = b.cockT; } else b.cockT = 0;
+      if (FLATI[i]) { b.lean = 0; b.leanOn = false; return; }
+      if (!slow) { b.leanOn = false; return; }
+      if (b.lean < LEAN_T && b.lean + DT >= LEAN_T) { stats.spins++; b.lw = 0; }   // one episode
+      b.lean += DT;
+      if (b.lean < LEAN_T) return;
+      // direction: the sideways part of the support normals (everything but the felt and the hand), weighted by load
+      var sx = 0, sz = 0, sj = 0;
+      for (var k = 0; k < nC; k++) {
+        var c = CUR[k], sg = c.b === i ? 1 : c.a === i ? -1 : 0;
+        if (!sg || c.hand || (c.a === -1 && c.n[1] > 0.9)) continue;
+        sx += c.n[0] * sg * c.jn; sz += c.n[2] * sg * c.jn; sj += c.jn;
+      }
+      var l = Math.sqrt(sx * sx + sz * sz);
+      // no clear side this step (the push may have just lifted the die off its support): keep the episode's direction
+      var clear = l >= 0.2 * sj && l > 1e-6;
+      if (!clear && b.lw) { b.leanOn = true; return; }
+      b.lw = clear ? 1 : 0;
+      if (!clear) {   // nothing holds it from the side: push the centre over the face nearest to up, as gravity does
+        var A = b.A, bi = 0, bv = 0;
+        for (k = 0; k < 3; k++) if (Math.abs(A[k][1]) > Math.abs(bv)) { bv = A[k][1]; bi = k; }
+        sx = -A[bi][0] * (bv < 0 ? -1 : 1); sz = -A[bi][2] * (bv < 0 ? -1 : 1); l = Math.sqrt(sx * sx + sz * sz);
+        if (l < 1e-4) { var an = rnd() * 6.2832; sx = Math.cos(an); sz = Math.sin(an); l = 1; }
+      }
+      b.ldx = sx / l; b.ldz = sz / l; b.leanOn = true;   // recomputed every step, as the supports change
+    }
+
+    function measure(full) {
+      var mp = 0, my = 9, out = 0, i, j, k;
+      for (i = 0; i < N; i++) {
+        var b = B[i], A = b.A;
+        for (k = 0; k < 8; k++) {
+          var sx = k & 1 ? H : -H, sy = k & 2 ? H : -H, sz = k & 4 ? H : -H;
+          var x = b.p[0] + A[0][0] * sx + A[1][0] * sy + A[2][0] * sz, y = b.p[1] + A[0][1] * sx + A[1][1] * sy + A[2][1] * sz, z = b.p[2] + A[0][2] * sx + A[1][2] * sy + A[2][2] * sz;
+          if (y < my) my = y; var ox = Math.max(Math.abs(x) - TW, Math.abs(z) - TD); if (ox > out) out = ox;
+        }
+        for (j = i + 1; j < N; j++) {
+          var c = B[j], dx = c.p[0] - b.p[0], dy = c.p[1] - b.p[1], dz = c.p[2] - b.p[2];
+          if (dx * dx + dy * dy + dz * dz > 4 * BR * BR) continue;
+          var s = sat(b, c, false, 0); if (-s > mp) mp = -s;
+        }
+      }
+      stats.maxPen = mp; if (mp > stats.maxPenEver) stats.maxPenEver = mp; stats.minY = my; stats.outside = out;
+      if (my < stats.minYEver || stats.minYEver === undefined) stats.minYEver = my;
+      if (out > (stats.outsideEver || 0)) stats.outsideEver = out;
+    }
+
+    // ---------- setup and actions ----------
+    var FACEQ = [qax(0, 0, 1, Math.PI / 2), qax(0, 0, 1, -Math.PI / 2), [1, 0, 0, 0], qax(1, 0, 0, Math.PI), qax(1, 0, 0, -Math.PI / 2), qax(1, 0, 0, Math.PI / 2)];
+    // FACEQ[f] turns local face f (+x,-x,+y,-y,+z,-z) to face up
+    function arrange() {   // a loose heap: one layer on the felt, a few dice stacked flat on top, all at rest
+      var pos = [], tries = 0, floorN = N - 4, i, k;
+      while (pos.length < floorN && tries < 20000) {
+        tries++;
+        var r = (1.5 + tries * 0.0004) * Math.sqrt(rnd()), an = rnd() * 6.2832, x = Math.cos(an) * r * 1.15, z = Math.sin(an) * r * 0.95;
+        if (Math.abs(x) > TW - 0.7 || Math.abs(z) > TD - 0.7) continue;
+        var ok = true; for (k = 0; k < pos.length; k++) if (Math.hypot(pos[k][0] - x, pos[k][1] - z) < 1.32) { ok = false; break; }
+        if (ok) pos.push([x, z, H]);
+      }
+      var base = pos.slice().sort(function (p1, p2) { return Math.hypot(p1[0], p1[1]) - Math.hypot(p2[0], p2[1]); }), tops = [];
+      for (k = 0; k < base.length && tops.length < N - pos.length; k++) {
+        var ok2 = true; for (var m = 0; m < tops.length; m++) if (Math.hypot(tops[m][0] - base[k][0], tops[m][1] - base[k][1]) < 1.32) ok2 = false;
+        if (ok2) tops.push([base[k][0] + (rnd() - 0.5) * 0.12, base[k][1] + (rnd() - 0.5) * 0.12, H + S + 1e-4]);
+      }
+      pos = pos.concat(tops);
+      for (i = 0; i < N; i++) {
+        var b = B[i], P = pos[i] || [0, 2 + i, 0];
+        b.p = [P[0], P[2], P[1]]; b.q = qn(qmul(qax(0, 1, 0, rnd() * 6.2832), FACEQ[Math.floor(rnd() * 6)]));
+        b.v = [0, 0, 0]; b.w = [0, 0, 0]; b.op = b.p.slice(); b.oq = b.q.slice(); b.sleep = true; b.st = 1; axes(b.q, b.A);
+      }
+      measure(false);
+    }
+    // scoop the dice near (x, z) and throw them up with spin, like a roll from the hand. A die already in the air is
+    // left alone, and a throw sets the upward speed instead of adding to it, so repeated clicks never stack height.
+    // Returns how many dice were in reach (n) and how many were thrown (t).
+    function toss(x, z, rad, all) {
+      var n = 0, t = 0;
+      for (var i = 0; i < N; i++) {
+        var b = B[i], dx = b.p[0] - x, dz = b.p[2] - z, d = Math.sqrt(dx * dx + dz * dz);
+        if (!all && d > rad) continue;
+        n++;
+        if (!b.sleep && b.nc === 0 && b.p[1] > H + 0.05) continue;   // airborne
+        var f = all ? 1 : 1 - 0.45 * d / rad;
+        if (d < 0.2) { var an = rnd() * 6.2832; dx = Math.cos(an); dz = Math.sin(an); d = 1; }
+        // aim back toward the middle a little, so a roll near a wall does not just hit it
+        var hx = dx / d * 1.6 - b.p[0] * 0.35 + (rnd() - 0.5) * 2.2, hz = dz / d * 1.6 - b.p[2] * 0.35 + (rnd() - 0.5) * 2.2;
+        wake(b);
+        b.v[0] = b.v[0] * 0.3 + hx * f; b.v[2] = b.v[2] * 0.3 + hz * f; var top = Math.min(b.p[1] + (0.55 + 0.45 * rnd()) * f, PEAK); b.v[1] = Math.max(b.v[1], Math.sqrt(2 * G * Math.max(0.05, top - b.p[1])));
+        b.w[0] = b.w[0] * 0.3 + (rnd() * 2 - 1) * 16 * f; b.w[1] = b.w[1] * 0.3 + (rnd() * 2 - 1) * 10 * f; b.w[2] = b.w[2] * 0.3 + (rnd() * 2 - 1) * 16 * f;
+        b.lean = 0; b.leanOn = false; b.cockT = 0; t++;
+      }
+      return { n: n, t: t };
+    }
+    function awake() { var n = 0; for (var i = 0; i < N; i++) if (!B[i].sleep) n++; return n; }
+    function upFace(b) {
+      var A = b.A, bi = 0, bv = 0;
+      for (var k = 0; k < 3; k++) if (Math.abs(A[k][1]) > Math.abs(bv)) { bv = A[k][1]; bi = k; }
+      return { f: bi * 2 + (bv > 0 ? 0 : 1), tilt: Math.acos(Math.min(1, Math.abs(bv))) * 57.2958 };
+    }
+    return { B: B, N: N, H: H, S: S, DT: DT, hand: hand, stats: stats, step: step, arrange: arrange, toss: toss, awake: awake, wake: wake,
+      upFace: upFace, measure: measure, axes: axes, rnd: rnd, TW: TW, TD: TD };
+  }
+
+  // ---------- scene constants (tags: see card spec) ----------
+  var N = 14, S = 0.9, H = S / 2, RAD = 0.11;                 // 14 dice, side 0.9, corner radius 0.11 x side
+  var TW = 2.85, TD = 2.95, WALL_H = 0.62, RIM = 0.36;        // tray inside half sizes, wall height, rim width
+  var HAND_R = 0.42, TAU_V = 0.012, MAXSTEP = 24, CEIL = 2.3;   // CEIL: an invisible lid; a die corner at 2.3 by the back wall still projects inside the tile
+  var W = DiceWorld({ n: N, size: S, tw: TW, td: TD, ceil: CEIL, handR: HAND_R, seed: 0x5eed2b1 }), B = W.B, hand = W.hand, DT = W.DT;
+  var FOV = 30 * Math.PI / 180, CAM_D = 13.5, PITCH = 57 * Math.PI / 180, TG = [0, 0.1, 0.25];
+  var FACEV = [3, 4, 1, 6, 2, 5];                               // +x -x +y -y +z -z: opposite faces add to 7, 1-2-3 counter-clockwise
+  var PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };
+  var PIP_K = 0.235 * S, PIP_R = 0.078 * S;
+
+  // ---------- small math ----------
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function nrm(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function axes3(q) {
+    var w = q[0], x = q[1], y = q[2], z = q[3];
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)], [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)], [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]];
+  }
+  function sst(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  function hex(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
+
+  // ---------- materials [estimated, original] ----------
+  var MAT = {
+    ivory: { c: hex('#f2ebdb'), ks: 0.6, sh: 90, env: 0.32, ink: [0.05, 0.05, 0.06], tr: 0 },
+    red:   { c: hex('#b0142a'), ks: 0.9, sh: 90, env: 0.55, ink: [0.97, 0.95, 0.9], tr: 1 }
+  };
+  var L = nrm([-0.5, 0.86, 0.42]), L2 = nrm([0.75, 0.05, 0.6]), LS = nrm([-0.25, 1, 0.25]);   // key, fill, softbox
+  var RIMC = [0.55, 0.5, 0.42], BG = [0.04, 0.12, 0.09];
+  var kinds = []; for (var i = 0; i < N; i++) kinds.push(i < 4 ? 'red' : 'ivory');
+  for (i = kinds.length - 1; i > 0; i--) { var j = Math.floor(W.rnd() * (i + 1)), t0 = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t0; }
+  for (i = 0; i < N; i++) B[i].m = MAT[kinds[i]];
+  W.arrange();   // a settled heap, asleep from the first frame (this is also the reduced-motion still)
+
+  // ---------- camera (fitted to the tile) ----------
+  var Cpos, Fw, Rt, Up, fpx = 1, cx0 = 0, cy0 = 0, Wd = 1, Ht = 1, dpr = 1;
+  var PR = [0, 0, 0];
+  function proj(P) {
+    var dx = P[0] - Cpos[0], dy = P[1] - Cpos[1], dz = P[2] - Cpos[2];
+    var z = dx * Fw[0] + dy * Fw[1] + dz * Fw[2];
+    PR[0] = cx0 + (dx * Rt[0] + dy * Rt[1] + dz * Rt[2]) * fpx / z; PR[1] = cy0 - (dx * Up[0] + dy * Up[1] + dz * Up[2]) * fpx / z; PR[2] = z;
+    return PR;
+  }
+  function camera() {
+    Cpos = [TG[0], TG[1] + CAM_D * Math.sin(PITCH), TG[2] + CAM_D * Math.cos(PITCH)];
+    Fw = nrm([TG[0] - Cpos[0], TG[1] - Cpos[1], TG[2] - Cpos[2]]); Rt = nrm(cross(Fw, [0, 1, 0])); Up = cross(Rt, Fw);
+    // fit the outer rim of the tray into the tile with a small margin
+    fpx = 1; cx0 = 0; cy0 = 0;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, ox = TW + RIM, oz = TD + RIM;
+    for (var k = 0; k < 8; k++) { var p = proj([k & 1 ? ox : -ox, k & 2 ? WALL_H : 0, k & 4 ? oz : -oz]); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+    fpx = Math.min(Wd * 0.95 / (x1 - x0), Ht * 0.95 / (y1 - y0));
+    cx0 = Wd / 2 - (x0 + x1) / 2 * fpx; cy0 = Ht / 2 - (y0 + y1) / 2 * fpx;
+  }
+  function unproj(sx, sy, yh) {   // pointer (device px) to the horizontal plane y = yh
+    var x = (sx - cx0) / fpx, y = -(sy - cy0) / fpx;
+    var d = nrm([Fw[0] + Rt[0] * x + Up[0] * y, Fw[1] + Rt[1] * x + Up[1] * y, Fw[2] + Rt[2] * x + Up[2] * y]);
+    var t = (yh - Cpos[1]) / d[1];
+    return [Cpos[0] + d[0] * t, yh, Cpos[2] + d[2] * t];
+  }
+
+  // ---------- shading ----------
+  function shade(m, n, V, envK, out, flat) {
+    var d1 = Math.max(0, dot(n, L)), d2 = Math.max(0, dot(n, L2));
+    var lam = 0.25 + 0.85 * d1 + 0.2 * d2;
+    var H2 = nrm([L[0] + V[0], L[1] + V[1], L[2] + V[2]]);
+    var sp = flat ? 0 : m.ks * Math.pow(Math.max(0, dot(n, H2)), m.sh);
+    var vn = dot(n, V), rf = [2 * vn * n[0] - V[0], 2 * vn * n[1] - V[1], 2 * vn * n[2] - V[2]];
+    var fr = Math.pow(1 - Math.max(0, Math.min(1, vn)), 3);
+    var env = m.env * envK * sst(0.62, 0.97, dot(rf, LS)) * (0.45 + 0.55 * fr);
+    var rim = 0.22 * fr * sst(0.4, -0.5, n[1]);
+    var sss = m.tr ? 0.32 * (1 - d1) : 0;   // translucent dice: light passes through and lifts the shaded side
+    var w = sp + env;
+    out[0] = m.c[0] * (lam + sss) + w + rim * RIMC[0]; out[1] = m.c[1] * (lam + sss * 0.5) + w + rim * RIMC[1]; out[2] = m.c[2] * (lam + sss * 0.5) + w + rim * RIMC[2];
+    return out;
+  }
+  function css(c, fog) {
+    var r = c[0] + (BG[0] - c[0]) * fog, g = c[1] + (BG[1] - c[1]) * fog, b = c[2] + (BG[2] - c[2]) * fog;
+    return 'rgb(' + Math.round(Math.min(1, Math.max(0, r)) * 255) + ',' + Math.round(Math.min(1, Math.max(0, g)) * 255) + ',' + Math.round(Math.min(1, Math.max(0, b)) * 255) + ')';
+  }
+  function viewTo(P) { return nrm([Cpos[0] - P[0], Cpos[1] - P[1], Cpos[2] - P[2]]); }
+
+  // ---------- one rounded die ----------
+  var SC = new Float32Array(16), C3 = [];
+  for (i = 0; i < 8; i++) C3.push([0, 0, 0]);
+  function hull(n) {
+    var idx = []; for (var i = 0; i < n; i++) idx.push(i);
+    idx.sort(function (a, b) { return SC[a * 2] - SC[b * 2] || SC[a * 2 + 1] - SC[b * 2 + 1]; });
+    function cr(o, a, b) { return (SC[a * 2] - SC[o * 2]) * (SC[b * 2 + 1] - SC[o * 2 + 1]) - (SC[a * 2 + 1] - SC[o * 2 + 1]) * (SC[b * 2] - SC[o * 2]); }
+    var lo = [], up = [], k;
+    for (k = 0; k < n; k++) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], idx[k]) <= 0) lo.pop(); lo.push(idx[k]); }
+    for (k = n - 1; k >= 0; k--) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], idx[k]) <= 0) up.pop(); up.push(idx[k]); }
+    lo.pop(); up.pop(); return lo.concat(up);
+  }
+  function add(P, a, ka, b2, kb, c, kc) { return [P[0] + a[0] * ka + b2[0] * kb + c[0] * kc, P[1] + a[1] * ka + b2[1] * kb + c[1] * kc, P[2] + a[2] * ka + b2[2] * kb + c[2] * kc]; }
+  var c1 = [0, 0, 0], c2 = [0, 0, 0], c3 = [0, 0, 0], FLD = [], FC0 = [], FKL = [], FKD = [];
+
+  function drawDie(m, P, A, fog, idx) {
+    var h = H, rr = RAD * S, e = h - rr, k, l;
+    var pc = proj(P), zc = pc[2], rpx = rr * fpx / zc, pcx = pc[0], pcy = pc[1];
+    var V = viewTo(P);
+    for (var ci = 0; ci < 8; ci++) {
+      var sx = ci & 1 ? 1 : -1, sy = ci & 2 ? 1 : -1, sz = ci & 4 ? 1 : -1;
+      var w3 = add(P, A[0], sx * e, A[1], sy * e, A[2], sz * e); C3[ci] = w3;
+      var pp = proj(w3); SC[ci * 2] = pp[0]; SC[ci * 2 + 1] = pp[1];
+    }
+    var hl = hull(8);
+    var vis = [], N6 = [];
+    for (k = 0; k < 3; k++) for (var sgn = 1; sgn >= -1; sgn -= 2) {
+      var n = [A[k][0] * sgn, A[k][1] * sgn, A[k][2] * sgn], fc = add(P, n, h, n, 0, n, 0);
+      var v = dot(n, [Cpos[0] - fc[0], Cpos[1] - fc[1], Cpos[2] - fc[2]]) > 0;
+      vis.push(v); N6.push(n);
+      var fi = N6.length - 1, ld = [L[0] - n[0] * dot(L, n), L[1] - n[1] * dot(L, n), L[2] - n[2] * dot(L, n)], ldl = Math.sqrt(dot(ld, ld));
+      ld = ldl < 1e-3 ? A[(k + 1) % 3] : [ld[0] / ldl, ld[1] / ldl, ld[2] / ldl];
+      FLD[fi] = ld; FC0[fi] = fc; FKL[fi] = 1.08 + 0.1 * ldl; FKD[fi] = 0.84 - 0.12 * ldl;
+    }
+    var FK = [1, 0];
+    function fkf(fi, p) {   // the face's light falloff factor and lift at p
+      var t = ((p[0] - FC0[fi][0]) * FLD[fi][0] + (p[1] - FC0[fi][1]) * FLD[fi][1] + (p[2] - FC0[fi][2]) * FLD[fi][2]) / e;
+      t = t < -1 ? -1 : t > 1 ? 1 : t; var u = (t + 1) / 2; FK[0] = FKD[fi] + (FKL[fi] - FKD[fi]) * u; FK[1] = 0.03 * u; return FK;
+    }
+    function fsc(fi, p, col) {
+      var t = ((p[0] - FC0[fi][0]) * FLD[fi][0] + (p[1] - FC0[fi][1]) * FLD[fi][1] + (p[2] - FC0[fi][2]) * FLD[fi][2]) / e;
+      t = t < -1 ? -1 : t > 1 ? 1 : t; var u = (t + 1) / 2, kk = FKD[fi] + (FKL[fi] - FKD[fi]) * u, ad = 0.03 * u;
+      col[0] = col[0] * kk + ad; col[1] = col[1] * kk + ad; col[2] = col[2] * kk + ad; return col;
+    }
+    var lx = dot(L, Rt), ly = -dot(L, Up), ll = Math.hypot(lx, ly) || 1; lx /= ll; ly /= ll;
+    var ext = (h + rr) * fpx / zc * 1.2;
+    function hullPath(r) {
+      var nh = hl.length, ar = 0, q;
+      for (q = 0; q < nh; q++) { var a0 = hl[q] * 2, a1 = hl[(q + 1) % nh] * 2; ar += SC[a0] * SC[a1 + 1] - SC[a1] * SC[a0 + 1]; }
+      var sg = ar >= 0 ? 1 : -1, ang = [];
+      for (q = 0; q < nh; q++) { var b0 = hl[q] * 2, b1 = hl[(q + 1) % nh] * 2; ang.push(Math.atan2(-sg * (SC[b1] - SC[b0]), sg * (SC[b1 + 1] - SC[b0 + 1]))); }
+      ctx.beginPath();
+      for (q = 0; q < nh; q++) { var vv = hl[q] * 2; ctx.arc(SC[vv], SC[vv + 1], r, ang[(q + nh - 1) % nh], ang[q], sg < 0); }
+      ctx.closePath();
+    }
+    // silhouette body
+    var g = ctx.createLinearGradient(pcx + lx * ext, pcy + ly * ext, pcx - lx * ext, pcy - ly * ext);
+    shade(m, nrm([L[0] * 0.6 + V[0], L[1] * 0.6 + V[1], L[2] * 0.6 + V[2]]), V, 0, c1, true);
+    shade(m, nrm([-L[0] * 0.5 + V[0] * 0.5, -L[1] * 0.5 + V[1] * 0.5 - 0.3, -L[2] * 0.5 + V[2] * 0.5]), V, 0, c2, true);
+    g.addColorStop(0, css(c1, fog)); g.addColorStop(1, css(c2, fog));
+    hullPath(rpx); ctx.fillStyle = g; ctx.fill();
+    // rounded corners: one shaded disc per corner, under the strips and faces
+    for (ci = 0; ci < 8; ci++) {
+      var csx = ci & 1 ? 1 : -1, csy = ci & 2 ? 1 : -1, csz = ci & 4 ? 1 : -1;
+      if (!(vis[csx > 0 ? 0 : 1] || vis[csy > 0 ? 2 : 3] || vis[csz > 0 ? 4 : 5])) continue;
+      var cw = C3[ci], cpp = proj(cw), cr2 = rr * fpx / cpp[2], cxs = cpp[0], cys = cpp[1];
+      var Vc = viewTo(cw), ax0 = [A[0][0] * csx, A[0][1] * csx, A[0][2] * csx], ax1 = [A[1][0] * csy, A[1][1] * csy, A[1][2] * csy], ax2 = [A[2][0] * csz, A[2][1] * csz, A[2][2] * csz];
+      // the corner is a piece of sphere: shade it at the corner normal, half way to the mean of its three edge tones
+      c1[0] = c1[1] = c1[2] = 0;
+      for (var ee = 0; ee < 3; ee++) { var na = ee === 0 ? ax0 : ee === 1 ? ax1 : ax2, nb = ee === 0 ? ax1 : ee === 1 ? ax2 : ax0;
+        shade(m, nrm([na[0] + nb[0], na[1] + nb[1], na[2] + nb[2]]), Vc, 0.3, c2); c1[0] += c2[0] / 6; c1[1] += c2[1] / 6; c1[2] += c2[2] / 6; }
+      shade(m, nrm([ax0[0] + ax1[0] + ax2[0], ax0[1] + ax1[1] + ax2[1], ax0[2] + ax1[2] + ax2[2]]), Vc, 0.3, c2); c1[0] += c2[0] / 2; c1[1] += c2[1] / 2; c1[2] += c2[2] / 2;
+      c3[0] = c1[0] * 1.04; c3[1] = c1[1] * 1.04; c3[2] = c1[2] * 1.04; c2[0] = c1[0] * 0.95; c2[1] = c1[1] * 0.95; c2[2] = c1[2] * 0.95;
+      var rg = ctx.createRadialGradient(cxs + lx * cr2 * 0.3, cys + ly * cr2 * 0.3, 0, cxs, cys, cr2 * 1.05);
+      rg.addColorStop(0, css(c3, fog)); rg.addColorStop(0.6, css(c1, fog)); rg.addColorStop(1, css(c2, fog));
+      ctx.beginPath(); ctx.arc(cxs, cys, cr2 * 1.02, 0, 6.2832); ctx.fillStyle = rg; ctx.fill();
+    }
+    // bevel strips (silhouette ones first, then the ones between two visible faces)
+    for (var pass = 0; pass < 2; pass++) for (k = 0; k < 3; k++) for (l = k + 1; l < 3; l++) for (var s1 = 0; s1 < 2; s1++) for (var s2 = 0; s2 < 2; s2++) {
+      var f1 = k * 2 + s1, f2 = l * 2 + s2, v1 = vis[f1], v2 = vis[f2];
+      if (!v1 && !v2) continue;
+      if ((v1 && v2) !== (pass === 1)) continue;
+      var n1 = N6[f1], n2 = N6[f2], mm = A[3 - k - l], en = nrm([n1[0] + n2[0], n1[1] + n2[1], n1[2] + n2[2]]);
+      var mid = add(P, n1, e, n2, e, en, rr);
+      var Ve = viewTo(mid), ef = dot(en, Ve);
+      var a1 = add(P, n1, h, n2, e, mm, e), b1 = add(P, n1, h, n2, e, mm, -e), fa = f1, fb = f2;
+      var a2, b2;
+      if (pass === 1) { a2 = add(P, n2, h, n1, e, mm, e); b2 = add(P, n2, h, n1, e, mm, -e); }
+      else {
+        if (ef < 0) continue;
+        if (!v1) { var tf = n1; n1 = n2; n2 = tf; fa = f2; fb = f1; a1 = add(P, n1, h, n2, e, mm, e); b1 = add(P, n1, h, n2, e, mm, -e); }
+        a2 = add(mid, mm, e, mm, 0, mm, 0); b2 = add(mid, mm, -e, mm, 0, mm, 0);
+      }
+      var mA = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2, (a1[2] + b1[2]) / 2], mB = [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, (a2[2] + b2[2]) / 2];
+      var m1 = proj(mA), mx1 = m1[0], my1 = m1[1], m2 = proj(mB);
+      // a rounded edge: the normal turns from one face to the other, so shade it at 9 (or 5) true normals along the
+      // strip, with the faces' own light falloff carried across, so it starts and ends exactly on the face colours
+      var gr = ctx.createLinearGradient(mx1, my1, m2[0], m2[1]);
+      fkf(fa, mA); var kA = FK[0], dA = FK[1], kB = kA, dB = dA;
+      if (pass === 1) { fkf(fb, mB); kB = FK[0]; dB = FK[1]; }
+      var NS = pass === 1 ? 8 : 4, ang = pass === 1 ? 1.5708 : 0.7854;
+      for (var gs2 = 0; gs2 <= NS; gs2++) {
+        var tt2 = gs2 / NS, an2 = tt2 * ang, ca = Math.cos(an2), sa = Math.sin(an2);
+        var nn = nrm([n1[0] * ca + n2[0] * sa, n1[1] * ca + n2[1] * sa, n1[2] * ca + n2[2] * sa]);
+        shade(m, nn, viewTo([mA[0] + (mB[0] - mA[0]) * tt2, mA[1] + (mB[1] - mA[1]) * tt2, mA[2] + (mB[2] - mA[2]) * tt2]), 0.3, c3);
+        var kk2 = kA + (kB - kA) * tt2, ad2 = dA + (dB - dA) * tt2;
+        c3[0] = c3[0] * kk2 + ad2; c3[1] = c3[1] * kk2 + ad2; c3[2] = c3[2] * kk2 + ad2;
+        gr.addColorStop(tt2, css(c3, fog));
+      }
+      // the quad reaches a little under the face(s) it meets, which are drawn on top, so no seam can show
+      var dl0 = rr * 0.25, q4 = [add(P, n1, h, n2, e - dl0, mm, e), pass === 1 ? add(P, n2, h, n1, e - dl0, mm, e) : a2, pass === 1 ? add(P, n2, h, n1, e - dl0, mm, -e) : b2, add(P, n1, h, n2, e - dl0, mm, -e)];
+      ctx.beginPath();
+      for (var qi = 0; qi < 4; qi++) { var qp = proj(q4[qi]); if (qi) ctx.lineTo(qp[0], qp[1]); else ctx.moveTo(qp[0], qp[1]); }
+      ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+    }    // flat faces, each with its pips
+    for (var f = 0; f < 6; f++) {
+      if (!vis[f]) continue;
+      var nf = N6[f], kf = f >> 1, u = A[(kf + 1) % 3], w = A[(kf + 2) % 3];
+      var q0 = add(P, nf, h, u, e, w, e), q1 = add(P, nf, h, u, -e, w, e), q2 = add(P, nf, h, u, -e, w, -e), q3 = add(P, nf, h, u, e, w, -e);
+      var ldf = FLD[f], g0 = add(FC0[f], ldf, e, ldf, 0, ldf, 0), g1 = add(FC0[f], ldf, -e, ldf, 0, ldf, 0);
+      shade(m, nf, viewTo(g0), 0.3, c1); fsc(f, g0, c1); shade(m, nf, viewTo(g1), 0.3, c2); fsc(f, g1, c2);
+      var p0 = proj(g0), x0 = p0[0], y0 = p0[1], p2 = proj(g1);
+      var gf = ctx.createLinearGradient(x0, y0, p2[0], p2[1]);
+      gf.addColorStop(0, css(c1, fog)); gf.addColorStop(1, css(c2, fog));
+      ctx.beginPath();
+      var a = proj(q0); ctx.moveTo(a[0], a[1]); a = proj(q1); ctx.lineTo(a[0], a[1]); a = proj(q2); ctx.lineTo(a[0], a[1]); a = proj(q3); ctx.lineTo(a[0], a[1]); ctx.closePath();
+      ctx.fillStyle = gf; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = gf; ctx.stroke();
+      var fv = dot(nf, viewTo(FC0[f])); if (fv > 0.06) pips(m, f, nf, u, w, (c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2, (c1[2] + c2[2]) / 2, fog, fv);
+    }
+    // occlusion from neighbours: a face that looks at a die close in front of it (beside it, or sitting on it) darkens
+    // toward that die, so stacked and touching dice cast onto each other instead of merging into one shape
+    if (idx >= 0 && qual < 2) for (f = 0; f < 6; f++) {
+      if (!vis[f]) continue;
+      var no = N6[f], ko = f >> 1, uo = A[(ko + 1) % 3], wo = A[(ko + 2) % 3];
+      for (var j = 0; j < N; j++) {
+        if (j === idx) continue;
+        var Pj = RP[j], ddx = Pj[0] - P[0], ddy = Pj[1] - P[1], ddz = Pj[2] - P[2], dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
+        if (dl > 1.7) continue;
+        var ao = ddx * no[0] + ddy * no[1] + ddz * no[2];
+        if (ao < 0.4) continue;   // not in front of this face
+        var kao = Math.min(1, (1.7 - dl) / 0.6) * Math.min(1, (ao - 0.4) / 0.4);
+        if (kao < 0.03) continue;
+        var lu = ddx * uo[0] + ddy * uo[1] + ddz * uo[2], lw = ddx * wo[0] + ddy * wo[1] + ddz * wo[2];
+        lu = lu < -e ? -e : lu > e ? e : lu; lw = lw < -e ? -e : lw > e ? e : lw;
+        var qo = add(FC0[f], uo, lu, wo, lw, wo, 0), pq = proj(qo), pqx = pq[0], pqy = pq[1], ro = S * 0.85 * fpx / pq[2];
+        var go = ctx.createRadialGradient(pqx, pqy, 0, pqx, pqy, ro);
+        go.addColorStop(0, 'rgba(0,0,0,' + (0.42 * kao).toFixed(3) + ')'); go.addColorStop(0.55, 'rgba(0,0,0,' + (0.16 * kao).toFixed(3) + ')'); go.addColorStop(1, 'rgba(0,0,0,0)');
+        var ex2 = e + rr * 0.5;
+        ctx.beginPath();   // fill the face itself with the falloff: no clip, so no save/restore per neighbour
+        var cq = proj(add(P, no, h, uo, ex2, wo, ex2)); ctx.moveTo(cq[0], cq[1]); cq = proj(add(P, no, h, uo, -ex2, wo, ex2)); ctx.lineTo(cq[0], cq[1]);
+        cq = proj(add(P, no, h, uo, -ex2, wo, -ex2)); ctx.lineTo(cq[0], cq[1]); cq = proj(add(P, no, h, uo, ex2, wo, -ex2)); ctx.lineTo(cq[0], cq[1]);
+        ctx.closePath(); ctx.fillStyle = go; ctx.fill();
+      }
+    }
+    // specular streaks along the rounded edges that face the key light or the softbox
+    ctx.lineCap = 'round';
+    for (k = 0; k < 3; k++) for (l = k + 1; l < 3; l++) for (s1 = 0; s1 < 2; s1++) for (s2 = 0; s2 < 2; s2++) {
+      f1 = k * 2 + s1; f2 = l * 2 + s2;
+      if (!vis[f1] && !vis[f2]) continue;
+      n1 = N6[f1]; n2 = N6[f2]; mm = A[3 - k - l];
+      en = nrm([n1[0] + n2[0], n1[1] + n2[1], n1[2] + n2[2]]);
+      mid = add(P, n1, e, n2, e, en, rr * 0.92); Ve = viewTo(mid);
+      if (dot(en, Ve) < 0.05) continue;
+      var Hh = nrm([L[0] + Ve[0], L[1] + Ve[1], L[2] + Ve[2]]);
+      var vn2 = dot(en, Ve), rf = [2 * vn2 * en[0] - Ve[0], 2 * vn2 * en[1] - Ve[1], 2 * vn2 * en[2] - Ve[2]];
+      var I = m.ks * 1.1 * Math.pow(Math.max(0, dot(en, Hh)), m.sh * 0.5) + m.env * 1.2 * sst(0.7, 0.98, dot(rf, LS));
+      I *= 1 - fog;
+      if (I < 0.04) continue;
+      var e1 = proj(add(mid, mm, e * 1.05, mm, 0, mm, 0)), ex1 = e1[0], ey1 = e1[1], e2 = proj(add(mid, mm, -e * 1.05, mm, 0, mm, 0));
+      var a1s = Math.min(0.14, I * 0.12), a2s = Math.min(0.5, I * 0.6);   // soft: a rounded edge, not a bevel
+      var sg1 = ctx.createLinearGradient(ex1, ey1, e2[0], e2[1]);
+      sg1.addColorStop(0, 'rgba(255,255,255,0)'); sg1.addColorStop(0.3, 'rgba(255,255,255,' + a1s.toFixed(3) + ')'); sg1.addColorStop(0.7, 'rgba(255,255,255,' + a1s.toFixed(3) + ')'); sg1.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.moveTo(ex1, ey1); ctx.lineTo(e2[0], e2[1]); ctx.strokeStyle = sg1; ctx.lineWidth = rpx * 0.9; ctx.stroke();
+      var sg2 = ctx.createLinearGradient(ex1, ey1, e2[0], e2[1]);
+      sg2.addColorStop(0.08, 'rgba(255,255,255,0)'); sg2.addColorStop(0.35, 'rgba(255,255,255,' + a2s.toFixed(3) + ')'); sg2.addColorStop(0.65, 'rgba(255,255,255,' + a2s.toFixed(3) + ')'); sg2.addColorStop(0.92, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = sg2; ctx.lineWidth = Math.max(1, rpx * 0.22); ctx.stroke();
+    }
+    // a hairline of shade round the silhouette, where the rounded edge turns away: keeps touching dice apart
+    hullPath(rpx); ctx.lineWidth = Math.max(1, 0.9 * dpr); ctx.strokeStyle = 'rgba(20,14,8,' + (0.3 * (1 - fog * 3)).toFixed(3) + ')'; ctx.stroke();
+  }
+  // recessed pips: a shadowed rim on the side toward the light, the paint, and a faint gloss on the far side.
+  // Each pip is a circle in the face plane, drawn as an ellipse through the local projection of the face axes.
+  var PA = [0, 0, 0], PB = [0, 0, 0];
+  function pips(m, f, nf, u, w, fr, fg, fb, fog, fv) {
+    var list = PIPS[FACEV[f]], ld = FLD[f], lu = dot(ld, u), lw = dot(ld, w), fc = FC0[f];
+    var lum = 0.6 + 0.4 * Math.min(1.2, (fr + fg + fb) / (m.c[0] + m.c[1] + m.c[2]) * 0.8);
+    var ink = m.ink, light = ink[0] > 0.5;
+    var inkC = css([ink[0] * lum, ink[1] * lum, ink[2] * lum], fog);
+    var rimC = css(light ? [fr * 0.55, fg * 0.55, fb * 0.55] : [fr * 0.42, fg * 0.4, fb * 0.37], fog);
+    var lipC = css([Math.min(1, fr * 1.07), Math.min(1, fg * 1.07), Math.min(1, fb * 1.07)], fog);
+    var glA = (light ? 0.18 : 0.26) * fv, shA2 = (light ? 0.5 : 0.35) * fv;
+    for (var k = 0; k < list.length; k++) {
+      var cx = fc[0] + (u[0] * list[k][0] + w[0] * list[k][1]) * PIP_K, cy = fc[1] + (u[1] * list[k][0] + w[1] * list[k][1]) * PIP_K, cz = fc[2] + (u[2] * list[k][0] + w[2] * list[k][1]) * PIP_K;
+      var c = proj([cx, cy, cz]), ox = c[0], oy = c[1];
+      var pu = proj([cx + u[0] * PIP_R, cy + u[1] * PIP_R, cz + u[2] * PIP_R]); PA[0] = pu[0] - ox; PA[1] = pu[1] - oy;
+      var pw = proj([cx + w[0] * PIP_R, cy + w[1] * PIP_R, cz + w[2] * PIP_R]); PB[0] = pw[0] - ox; PB[1] = pw[1] - oy;
+      ctx.setTransform(PA[0], PA[1], PB[0], PB[1], ox, oy);
+      // the drilled hole: a lit lip on the face just past the far edge, the hole's wall in shade on the side toward the
+      // light, the paint, a shadow crescent inside it under the near wall, and the concave paint's gloss on the far side
+      ctx.beginPath(); ctx.arc(-lu * 0.06, -lw * 0.06, 1.06, 0, 6.2832); ctx.arc(lu * 0.03, lw * 0.03, 1.0, 0, 6.2832, true); ctx.fillStyle = lipC; ctx.fill('evenodd');
+      ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fillStyle = rimC; ctx.fill();
+      ctx.beginPath(); ctx.arc(-lu * 0.2, -lw * 0.2, 0.8, 0, 6.2832); ctx.fillStyle = inkC; ctx.fill();
+      if (shA2 > 0.02) { ctx.beginPath(); ctx.arc(-lu * 0.2, -lw * 0.2, 0.8, 0, 6.2832); ctx.arc(-lu * 0.48, -lw * 0.48, 0.8, 0, 6.2832, true); ctx.fillStyle = 'rgba(0,0,0,' + shA2.toFixed(3) + ')'; ctx.fill('evenodd'); }
+      if (glA > 0.02) { ctx.beginPath(); ctx.arc(-lu * 0.2, -lw * 0.2, 0.64, 0, 6.2832); ctx.arc(lu * 0.02, lw * 0.02, 0.64, 0, 6.2832, true); ctx.fillStyle = 'rgba(255,250,240,' + glA.toFixed(3) + ')'; ctx.fill('evenodd'); }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // ---------- the tray: felt, walls and rim, cached per size ----------
+  var bgC = document.createElement('canvas'), fgC = document.createElement('canvas'), glSpr = null;
+  var shA = document.createElement('canvas'), shB = document.createElement('canvas'), shAx = shA.getContext('2d'), shBx = shB.getContext('2d'), SH3 = new Float64Array(24);
+  shA.width = shA.height = shB.width = shB.height = 1;
+  var FELT = [[-TW, 0, -TD], [TW, 0, -TD], [TW, 0, TD], [-TW, 0, TD]];
+  var INNER = [[-TW, 0, TD], [-TW, WALL_H, TD], [-TW, WALL_H, -TD], [TW, WALL_H, -TD], [TW, WALL_H, TD], [TW, 0, TD]];   // felt plus the inner walls
+  function hullFill(g, style) {   // the convex hull of the 8 points in SC, filled
+    var hl = hull(8); g.beginPath(); g.moveTo(SC[hl[0] * 2], SC[hl[0] * 2 + 1]);
+    for (var k = 1; k < hl.length; k++) g.lineTo(SC[hl[k] * 2], SC[hl[k] * 2 + 1]);
+    g.closePath(); g.fillStyle = style; g.fill();
+  }
+  function sprite(r, g, b, mid) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)'); gr.addColorStop(0.5, 'rgba(' + r + ',' + g + ',' + b + ',' + mid + ')'); gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c;
+  }
+  function poly(g, pts) { g.beginPath(); for (var k = 0; k < pts.length; k++) { var p = proj(pts[k]); if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); } g.closePath(); }
+  function lin(g, P0, P1, stops) { var a = proj(P0), ax = a[0], ay = a[1], b = proj(P1), gr = g.createLinearGradient(ax, ay, b[0], b[1]); for (var k = 0; k < stops.length; k += 2) gr.addColorStop(stops[k], stops[k + 1]); return gr; }
+  function buildTray() {
+    bgC.width = fgC.width = Wd; bgC.height = fgC.height = Ht;
+    var g = bgC.getContext('2d'), f = fgC.getContext('2d'), ox = TW + RIM, oz = TD + RIM, wh = WALL_H;
+    g.clearRect(0, 0, Wd, Ht); f.clearRect(0, 0, Wd, Ht);
+    // felt floor: a pool of light from the lamp, darker toward the walls, with a fine speckle for the nap
+    poly(g, [[-TW, 0, -TD], [TW, 0, -TD], [TW, 0, TD], [-TW, 0, TD]]);
+    var c = proj([-0.6, 0, -0.3]), cxp = c[0], cyp = c[1], rad = 4.6 * fpx / c[2];
+    var fl = g.createRadialGradient(cxp, cyp, 0, cxp, cyp, rad);
+    fl.addColorStop(0, '#1f6b50'); fl.addColorStop(0.55, '#155440'); fl.addColorStop(1, '#0b3326');
+    g.fillStyle = fl; g.fill();
+    g.save(); g.clip();
+    var nz = document.createElement('canvas'); nz.width = nz.height = 128; var nx = nz.getContext('2d'), id = nx.createImageData(128, 128), sd = 12345;
+    for (var k = 0; k < id.data.length; k += 4) { sd = (sd * 1103515245 + 12345) & 0x7fffffff; var v = sd % 255; id.data[k] = id.data[k + 1] = id.data[k + 2] = v > 127 ? 255 : 0; id.data[k + 3] = 10 + (v % 9); }
+    nx.putImageData(id, 0, 0); g.fillStyle = g.createPattern(nz, 'repeat'); g.fillRect(0, 0, Wd, Ht);
+    g.restore();
+    // inner walls lined with felt (back and both sides face the camera), each darker at the foot
+    var walls = [[[-TW, 0, -TD], [TW, 0, -TD], [TW, wh, -TD], [-TW, wh, -TD]], [[-TW, 0, -TD], [-TW, 0, TD], [-TW, wh, TD], [-TW, wh, -TD]], [[TW, 0, -TD], [TW, 0, TD], [TW, wh, TD], [TW, wh, -TD]]];
+    var wc = [['#0f4231', '#1b5e47'], ['#0d3a2b', '#175440'], ['#0c3628', '#144c3a']];
+    for (k = 0; k < 3; k++) { var wl = walls[k]; poly(g, wl); g.fillStyle = lin(g, wl[0], wl[3], [0, wc[k][0], 1, wc[k][1]]); g.fill(); }
+    // soft occlusion where the felt meets the walls
+    var aw = 0.45, ao = [[[-TW, 0, -TD], [TW, 0, -TD], [TW, 0, -TD + aw], [-TW, 0, -TD + aw], [0, 0, -TD], [0, 0, -TD + aw]],
+      [[-TW, 0, -TD], [-TW + aw, 0, -TD], [-TW + aw, 0, TD], [-TW, 0, TD], [-TW, 0, 0], [-TW + aw, 0, 0]],
+      [[TW, 0, -TD], [TW - aw, 0, -TD], [TW - aw, 0, TD], [TW, 0, TD], [TW, 0, 0], [TW - aw, 0, 0]],
+      [[-TW, 0, TD], [TW, 0, TD], [TW, 0, TD - aw], [-TW, 0, TD - aw], [0, 0, TD], [0, 0, TD - aw]]];
+    for (k = 0; k < 4; k++) { var a = ao[k]; poly(g, a.slice(0, 4)); g.fillStyle = lin(g, a[4], a[5], [0, 'rgba(0,0,0,0.42)', 1, 'rgba(0,0,0,0)']); g.fill(); }
+    // walnut rim: back and sides behind the dice, the front lip in front of them
+    function rimTop(ctx2, pts, inner, outer) {
+      poly(ctx2, pts); ctx2.fillStyle = lin(ctx2, inner, outer, [0, '#6b4430', 0.25, '#4a2e20', 1, '#2b1a12']); ctx2.fill();
+      var a = proj(pts[0]), ax = a[0], ay = a[1], b = proj(pts[1]);
+      ctx2.beginPath(); ctx2.moveTo(ax, ay); ctx2.lineTo(b[0], b[1]); ctx2.strokeStyle = 'rgba(255,214,170,0.35)'; ctx2.lineWidth = Math.max(1, dpr); ctx2.stroke();
+    }
+    rimTop(g, [[-TW, wh, -TD], [TW, wh, -TD], [ox, wh, -oz], [-ox, wh, -oz]], [0, wh, -TD], [0, wh, -oz]);
+    rimTop(g, [[-TW, wh, TD], [-TW, wh, -TD], [-ox, wh, -oz], [-ox, wh, oz]], [-TW, wh, 0], [-ox, wh, 0]);
+    rimTop(g, [[TW, wh, -TD], [TW, wh, TD], [ox, wh, oz], [ox, wh, -oz]], [TW, wh, 0], [ox, wh, 0]);
+    // front: lip top plus its outer face, drawn over the dice
+    poly(f, [[-ox, wh, oz], [ox, wh, oz], [ox, -0.25, oz], [-ox, -0.25, oz]]); f.fillStyle = lin(f, [0, wh, oz], [0, -0.25, oz], [0, '#3a2418', 1, '#120b08']); f.fill();
+    rimTop(f, [[TW, wh, TD], [-TW, wh, TD], [-ox, wh, oz], [ox, wh, oz]], [0, wh, TD], [0, wh, oz]);
+    glSpr = glSpr || sprite(255, 60, 70, 0.35);
+    shA.width = Math.max(1, Math.round(Wd / 7)); shA.height = Math.max(1, Math.round(Ht / 7));        // cast shadow layer
+    shB.width = Math.max(1, Math.round(Wd / 2.5)); shB.height = Math.max(1, Math.round(Ht / 2.5));    // contact shadow layer
+  }
+
+  // ---------- frame render ----------
+  var order = [], depth = new Float32Array(N), RP = [], RQ = [], RA = [];
+  for (i = 0; i < N; i++) { order.push(i); RP.push([0, 0, 0]); RQ.push([1, 0, 0, 0]); }
+  var glow = { x: 0, y: 0, a: 0 };
+  function render(al) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, Wd, Ht);
+    ctx.drawImage(bgC, 0, 0);
+    var i, b;
+    for (i = 0; i < N; i++) {   // interpolate between the last two physics steps, so 144 Hz looks smooth
+      b = B[i]; var P = RP[i], Q = RQ[i], dq = b.oq[0] * b.q[0] + b.oq[1] * b.q[1] + b.oq[2] * b.q[2] + b.oq[3] * b.q[3], sg = dq < 0 ? -1 : 1;
+      for (var k = 0; k < 3; k++) P[k] = b.op[k] + (b.p[k] - b.op[k]) * al;
+      var ql = 0; for (k = 0; k < 4; k++) { Q[k] = b.oq[k] * sg + (b.q[k] - b.oq[k] * sg) * al; ql += Q[k] * Q[k]; }
+      ql = Math.sqrt(ql); for (k = 0; k < 4; k++) Q[k] /= ql;
+      RA[i] = axes3(Q); depth[i] = proj(P)[2];
+    }
+    // light pool under the pointer, kept on the felt
+    if (glow.a > 0.01) {
+      var gg = ctx.createRadialGradient(glow.x, glow.y, 0, glow.x, glow.y, 60 * dpr);
+      gg.addColorStop(0, 'rgba(190,255,215,' + (0.09 * glow.a).toFixed(3) + ')'); gg.addColorStop(1, 'rgba(190,255,215,0)');
+      ctx.save(); poly(ctx, FELT); ctx.clip();
+      ctx.fillStyle = gg; ctx.fillRect(glow.x - 60 * dpr, glow.y - 60 * dpr, 120 * dpr, 120 * dpr);
+      ctx.restore();
+    }
+    // shadows on the felt, drawn as real shapes into two small canvases and scaled up (the scaling is the blur):
+    // the cast shadow is the die's 8 corners projected along the key light onto the felt, very soft and lighter as the
+    // die rises; the contact shadow is the footprint straight below, tighter and darker, only near the felt
+    if (shA.width > 1) {
+      var ka = shA.width / Wd, kb = shB.width / Wd;
+      shAx.setTransform(1, 0, 0, 1, 0, 0); shAx.clearRect(0, 0, shA.width, shA.height); shAx.setTransform(ka, 0, 0, ka, 0, 0);
+      shBx.setTransform(1, 0, 0, 1, 0, 0); shBx.clearRect(0, 0, shB.width, shB.height); shBx.setTransform(kb, 0, 0, kb, 0, 0);
+      for (i = 0; i < N; i++) {
+        var P0 = RP[i], A0 = RA[i], lo = 9, ci;
+        for (ci = 0; ci < 8; ci++) {
+          var cs = [ci & 1 ? H : -H, ci & 2 ? H : -H, ci & 4 ? H : -H], wx = P0[0] + A0[0][0] * cs[0] + A0[1][0] * cs[1] + A0[2][0] * cs[2], wy = P0[1] + A0[0][1] * cs[0] + A0[1][1] * cs[1] + A0[2][1] * cs[2], wz = P0[2] + A0[0][2] * cs[0] + A0[1][2] * cs[1] + A0[2][2] * cs[2];
+          SH3[ci * 3] = wx; SH3[ci * 3 + 1] = wy; SH3[ci * 3 + 2] = wz; if (wy < lo) lo = wy;
+        }
+        var hb = Math.max(0, lo), aC = 0.62 * Math.max(0, 1 - hb / 2.6);
+        if (aC > 0.01) {
+          for (ci = 0; ci < 8; ci++) { var t = SH3[ci * 3 + 1] / L[1], pc = proj([SH3[ci * 3] - L[0] * t, 0, SH3[ci * 3 + 2] - L[2] * t]); SC[ci * 2] = pc[0]; SC[ci * 2 + 1] = pc[1]; }
+          hullFill(shAx, 'rgba(0,8,4,' + aC.toFixed(3) + ')');
+        }
+        if (hb < 0.4) {
+          for (ci = 0; ci < 8; ci++) { var pd = proj([SH3[ci * 3], 0, SH3[ci * 3 + 2]]); SC[ci * 2] = pd[0]; SC[ci * 2 + 1] = pd[1]; }
+          hullFill(shBx, 'rgba(0,6,3,' + (0.8 * (1 - hb / 0.4)).toFixed(3) + ')');
+        }
+      }
+      // merge the cast layer under the contact layer at the small size, so only one layer is scaled up to the canvas
+      shBx.setTransform(1, 0, 0, 1, 0, 0); shBx.globalCompositeOperation = 'destination-over'; shBx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in shBx) shBx.imageSmoothingQuality = 'high';
+      shBx.drawImage(shA, 0, 0, shB.width, shB.height); shBx.globalCompositeOperation = 'source-over';
+      ctx.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'low';
+      ctx.save(); poly(ctx, INNER); ctx.clip(); ctx.drawImage(shB, 0, 0, Wd, Ht); ctx.restore();
+    }
+    for (i = 0; i < N; i++) {   // a red glow on the felt beside the translucent dice
+      b = B[i]; var hr = Math.max(0, RP[i][1] - H);
+      if (b.m.tr && hr < 1.5) { var c3p = proj([RP[i][0] + L[0] * 0.5, 0, RP[i][2] + L[2] * 0.5 + 0.35]), r3 = S * 0.62 * fpx / c3p[2]; ctx.globalAlpha = 0.3 * (1 - hr / 1.5); ctx.drawImage(glSpr, c3p[0] - r3, c3p[1] - r3 * 0.6, r3 * 2, r3 * 1.2); ctx.globalAlpha = 1; }
+    }
+    order.sort(function (a, c) { return depth[c] - depth[a]; });
+    var zMid = depth[order[N - 1]];
+    for (i = 0; i < N; i++) {
+      var o = order[i], fog = Math.max(0, Math.min(0.14, (depth[o] - zMid) * 0.03));
+      drawDie(B[o].m, RP[o], RA[o], fog, o);
+    }
+    ctx.drawImage(fgC, 0, 0);
+  }
+
+  // ---------- input ----------
+  var ptr = { x: 0, y: 0, in: false, t: -99, dx: 0, dy: 0, down: 0 };
+  function now() { return performance.now() / 1000; }
+  function local(e) { var r = root.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; }
+  var armed = false, wt = 0, gtap = null, lastInput = -99;
+  function armRaw(v) { armed = v; root.classList.toggle('sbp-arm', v); if (!v) ptr.in = false; }
+  function sched() { clearTimeout(wt); wt = setTimeout(function () { arm(false); kick(); }, 4000); }
+  // the last pointer position anywhere on the page, so a pointer that enters the tile already moving brings its speed in
+  var lastDoc = { x: 0, y: 0, t: -99 }, entV = null;
+  fxC.on(document, 'pointermove', function (e) { lastDoc.x = e.clientX; lastDoc.y = e.clientY; lastDoc.t = now(); }, { passive: true });
+  function track(e) {
+    var p = local(e), t = now();
+    if (!ptr.in) {   // entering: estimate the entry speed from the previous page event (device px per second)
+      var dtv = t - lastDoc.t;
+      entV = dtv > 0 && dtv < 0.1 && e.pointerType !== 'touch' ? [(e.clientX - lastDoc.x) * dpr / Math.max(dtv, 1 / 240), (e.clientY - lastDoc.y) * dpr / Math.max(dtv, 1 / 240)] : null;
+    }
+    ptr.x = p[0]; ptr.y = p[1]; ptr.in = true; ptr.t = t; lastInput = t; kick();
+  }
+  root.addEventListener('pointermove', function (e) {
+    if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null;
+    if (e.pointerType === 'touch') { if (!armed) return; sched(); }
+    track(e);
+  });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { ptr.in = false; kick(); } });
+  root.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; if (armed) sched(); return; }
+    if (e.button !== 0) return;
+    track(e); ptr.down = now(); ptr.dx = e.clientX; ptr.dy = e.clientY;
+  });
+  root.addEventListener('pointerup', function (e) {
+    if (gtap && e.pointerId === gtap.id) {   // a tap arms the tile for sweeping and rolls the dice under it
+      if (now() - gtap.t < 0.5) { if (!armed) arm(true); sched(); var p = local(e); roll(p[0], p[1]); }
+      else if (armed) sched();
+      ptr.in = false; gtap = null; return;
+    }
+    if (e.pointerType === 'touch') { if (armed) { ptr.in = false; sched(); } return; }
+    if (ptr.down && now() - ptr.down < 0.4 && Math.hypot(e.clientX - ptr.dx, e.clientY - ptr.dy) < 8) roll(ptr.x, ptr.y);
+    ptr.down = 0;
+  });
+  root.addEventListener('pointercancel', function () { gtap = null; ptr.down = 0; if (armed) ptr.in = false; });
+  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
+  function roll(sx, sy) {   // a click or tap scoops up the dice near it and rolls them (reduced motion: no rolls)
+    lastInput = now(); if (RM) return;
+    var p = unproj(sx, sy, H);
+    if (!W.toss(p[0], p[2], 2.3, false).n) W.toss(p[0], p[2], 3, true);
+    kick();
+  }
+
+  // ---------- idle demo: a sweep through the dice, then a roll, then rest until they sleep ----------
+  var gs = { on: false, t: 0, dir: 1, z: 0, tossed: false }, quietUntil = 0, sleepSince = 0, loadT = now(), gt = 0;
+  function ghostDue() { return Math.max(lastInput + 5, sleepSince + 2.4, quietUntil, loadT + 1.2); }
+  function ghost(dt) {
+    if (RM) return null;
+    if (!gs.on) {
+      if (now() < ghostDue() || W.awake() || (ptr.in && now() - ptr.t < 3)) return null;
+      gs.on = true; gs.t = 0; gs.dir = -gs.dir; gs.z = (W.rnd() - 0.5) * 2.4; gs.tossed = false;
+    }
+    gs.t += dt;
+    if (gs.t > 2.0 && !gs.tossed) { gs.tossed = true; W.toss(0, 0, 3, true); }
+    if (gs.t > 2.05) { gs.on = false; return null; }
+    var u = (gs.t - 0.1) / 1.5; if (u < 0 || u > 1) return null;
+    u = u * u * (3 - 2 * u);
+    return [gs.dir * -(TW - 0.1) + gs.dir * 2 * (TW - 0.1) * u, H, gs.z + 0.7 * Math.sin(u * Math.PI)];
+  }
+
+  // ---------- loop: fixed 240 Hz physics with an accumulator, rendering interpolated, stopped when all dice sleep ----------
+  // quality steps down if frames keep missing vsync on a slow device: 1 = pixel ratio 1.5, 2 = no die-on-die shading
+  var qual = 0, slowN = 0, frN = 0;
+  var vis = true, raf = 0, lastT = 0, acc = 0, stepMs = 0, fc = 0, hFrom = [0, 0, 0], hTo = [0, 0, 0], hv = [0, 0, 0];
+  function frame(ts) {
+    raf = 0; if (!Cpos) return;   // not laid out yet: resize() starts the loop once the tile has a size
+    fc++;
+    var t = ts / 1000, dt = lastT ? Math.min(0.1, Math.max(0, t - lastT)) : 1 / 60;
+    if (lastT && qual < 2 && fxC.mode() >= 3) { frN++; if (t - lastT > 0.026) slowN++; if (frN >= 20) { if (slowN >= 4) { qual++; fit(); } frN = slowN = 0; } }
+    lastT = t;
+    var t0 = performance.now(), k;
+    var src = null, real = false;
+    if (ptr.in && now() - ptr.t < 3) { src = unproj(ptr.x, ptr.y, H); real = true; }
+    else src = ghost(dt);
+    if (src) {
+      src[0] = Math.max(-TW + 0.05, Math.min(TW - 0.05, src[0])); src[2] = Math.max(-TD + 0.05, Math.min(TD - 0.05, src[2]));
+      var fresh = !hand.on || real !== hand.real || now() - hand.last > 0.2;
+      if (fresh) {
+        // a new hand starts as large as the free felt around it allows (full size away from the dice, so a fast flick
+        // that enters from outside meets a full hand), then grows to full size in the physics step
+        var fr0 = HAND_R;
+        for (k = 0; k < N; k++) { var bk = B[k]; if (bk.p[1] > 1.4 + 0.8) continue; fr0 = Math.min(fr0, Math.hypot(bk.p[0] - src[0], bk.p[2] - src[2]) - 0.66); }
+        hand.on = true; hand.r = Math.max(0, fr0); hFrom = src.slice(); hTo = src.slice(); hand.p = src.slice(); hv = [0, 0, 0];
+        if (real && entV) {   // and it moves at the speed the pointer came in with
+          var pb = unproj(ptr.x - entV[0] * 0.02, ptr.y - entV[1] * 0.02, H);
+          for (k = 0; k < 3; k += 2) hv[k] = Math.max(-30, Math.min(30, (src[k] - pb[k]) / 0.02));
+        }
+        entV = null;
+      }
+      var kv = 1 - Math.exp(-dt / TAU_V);
+      for (k = 0; k < 3; k += 2) { var raw = (src[k] - hTo[k]) / Math.max(dt, 1e-3); raw = Math.max(-30, Math.min(30, raw)); if (!fresh) hv[k] += (raw - hv[k]) * kv; }
+      hTo = src; hand.v[0] = hv[0]; hand.v[1] = 0; hand.v[2] = hv[2];
+      hand.moving = Math.abs(hv[0]) + Math.abs(hv[2]) > 0.05;
+      hand.real = real; hand.last = now();
+    } else { hand.on = false; hand.moving = false; }
+    glow.a += ((real ? 1 : 0) - glow.a) * (1 - Math.exp(-dt / 0.12)); if (real) { glow.x = ptr.x; glow.y = ptr.y; }
+    acc += dt;
+    var ns = Math.floor(acc / DT); if (ns > MAXSTEP) { ns = MAXSTEP; acc = ns * DT; }
+    for (k = 0; k < ns; k++) W.step(hFrom, hTo, (k + 1) / ns);
+    acc -= ns * DT;
+    if (ns) hFrom = hTo.slice();
+    var awake = W.awake(); if (awake) sleepSince = now();
+    var busy = awake > 0 || gs.on || (hand.on && (hand.moving || hand.r < HAND_R)) || glow.a > 0.02 && glow.a < 0.98;
+    render(busy ? acc / DT : 1);
+    stepMs = stepMs * 0.9 + (performance.now() - t0) * 0.1;
+    if (vis && busy) raf = requestAnimationFrame(frame);
+    else { lastT = 0; acc = 0; schedGhost(); }
+  }
+  function schedGhost() {
+    clearTimeout(gt); if (RM || !vis) return;
+    gt = setTimeout(kick, Math.max(60, (ghostDue() - now()) * 1000 + 30));
+  }
+  function kick() { if (vis && !raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+
+  // ---------- life cycle ----------
+  function fit() {
+    var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return false;
+    dpr = Math.min(qual ? 1.5 : 2, window.devicePixelRatio || 1);   // up to 2x: crisp pips and edges; 1.5x if frames run late
+    Wd = Math.round(w * dpr); Ht = Math.round(h * dpr);
+    if (cv.width !== Wd || cv.height !== Ht) { cv.width = Wd; cv.height = Ht; }
+    camera(); buildTray(); return true;
+  }
+  function resize() { if (fit() && !raf) { render(1); kick(); } }
+  resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(root); else fxC.on(window, 'resize', resize);
+  function setVis(v) {
+    if (v === vis) return; vis = v;
+    if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; acc = 0; clearTimeout(wt); clearTimeout(gt); arm(false); ptr.in = false; }
+    else kick();
+  }
+  var onScreen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; setVis(onScreen && !document.hidden); }).observe(root);
+  fxC.on(document, 'visibilitychange', function () { setVis(onScreen && !document.hidden); });
+  kick();
+
+  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
+  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
+  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
+  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+};
+CODE['cursor-swept-dice'] = [
+  '// rigid dice at a fixed 1/240 s: contacts from the separating axis test, solved with sequential impulses',
+  'for (let it = 0; it < 10; it++) for (const c of contacts) {',
+  '  const vn = dot(relVel(c), c.n);',
+  '  let dj = -(vn - c.bias) / c.kn;                // normal impulse, accumulated and clamped',
+  '  const old = c.jn; c.jn = Math.max(0, old + dj); dj = c.jn - old;',
+  '  applyImpulse(c.a, c.b, scale(c.n, dj), c.p);',
+  '  // then friction along two tangents, clamped to mu * c.jn',
+  '}',
+  '// the pointer: a kinematic capsule on the felt that moves with the smoothed pointer velocity',
+  'hand.v = lerp(hand.v, (target - hand.p) / dt, 1 - Math.exp(-dt / .012));'
 ].join('\n');

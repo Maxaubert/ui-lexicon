@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-314 effects in 15 groups and 55 subsections. The groups follow what you are building (a button, a form, a list,
+323 effects in 15 groups and 56 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -25,11 +25,11 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `8` | Navigation | 12 | Bars and docks · Tabs and view switches · Steps and paths |
 | `9` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `0` | Feedback and status | 19 | Loading and progress · Badges and alerts · Success and celebration |
-| the key right of `0` | Text and numbers | 23 | Text reveals · Glowing and moving type · Breaking and falling type · Numbers and boards |
-| the next key | Heroes and backgrounds | 31 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
+| the key right of `0` | Text and numbers | 28 | Text reveals · Glowing and moving type · Springy and physical type · Breaking and falling type · Numbers and boards |
+| the next key | Heroes and backgrounds | 32 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
 | the second key right of `P` | Page and scroll | 16 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key next to that one | Images and media | 14 | Compare and reveal · Distort and filter |
-| none | Cursor and pointer | 14 | Cursors and trails · Grab and throw |
+| none | Cursor and pointer | 17 | Cursors and trails · Grab and throw |
 
 Apple native collects the motion of Apple platforms (iOS, iPadOS, macOS and watchOS) rebuilt for the web, with the real
 values from Apple's documentation and WWDC sessions. Liquid Glass has the interactive glass button, glass switch knob
