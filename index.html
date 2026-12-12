@@ -8433,11 +8433,11 @@ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(52,199,1
 [data-slug="elastic-dent-text"] .ed-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* ---------- Fold text (fx round 8) ---------- */
 /* Fold text: letters hang from a crease on their top edge; JS sets each one's angle, shade and fade */
-.fx-demo[data-slug="fold-text"] { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(168deg, #16141d 0%, #0e0d13 55%, #0a090e 100%); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.fx-demo[data-slug="fold-text"] .fdt-row { margin: 0; width: 84%; text-align: center; color: #f4f2f9; font: 700 60px/1.04 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.022em; text-wrap: balance; -webkit-font-smoothing: antialiased; }
+.fx-demo[data-slug="fold-text"] { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #1c1923 0%, #08070b 100%); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.fx-demo[data-slug="fold-text"] .fdt-row { margin: 0; width: 84%; text-align: center; color: #f3efe6; font: 700 60px/1.12 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.022em; text-wrap: balance; -webkit-font-smoothing: antialiased; }
 .fx-demo[data-slug="fold-text"] .fdt-row.fdt-fit { -webkit-box-flex: 0; flex: none; width: -webkit-max-content; width: max-content; white-space: nowrap; }
 .fx-demo[data-slug="fold-text"] .fdt-w { display: inline-block; white-space: nowrap; }
-.fx-demo[data-slug="fold-text"] .fdt-g { display: inline-block; -webkit-transform-origin: 50% 10%; transform-origin: 50% 10%; -webkit-backface-visibility: hidden; backface-visibility: hidden; will-change: transform, opacity; }
+.fx-demo[data-slug="fold-text"] .fdt-g { display: inline-block; -webkit-transform-origin: 50% 10%; transform-origin: 50% 10%; will-change: transform, opacity; }
 .fx-demo[data-slug="fold-text"].fdt-rm .fdt-g { will-change: opacity; }
 /* ---------- Text continuity morph (fx round 8) ---------- */
 [data-slug="text-continuity-morph"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 40%, #1a1a1b 0%, #141414 52%, #0d0d0e 100%); color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; --s: 1; }
@@ -9794,7 +9794,7 @@ var META = {
   'magnetic-letter-field': { c: 2, r: 2, bg: 'ink', hint: 'move across the headline. Letters near the pointer are pushed away, light up and tilt slightly, then spring home with a small wobble when you leave. Left alone, the tile shows all three modes in turn: push, swirl and pull. On touch, tap once to arm, then drag.', act: 'Move' },
   'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, drag a letter with a finger; a finger on the empty room still scrolls the page. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
   'elastic-dent-text': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer toward the letters: the edge that faces it caves in. Inside a stroke, both edges pinch toward the pointer. Press on an edge and drag to stretch it, then release. On touch, tap once to arm, then drag. Left alone, an invisible hand pulls a corner of the T or the S first, then brushes along the top of the word.', act: 'Move or drag' },
-  'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away.', act: 'Move' },
+  'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away. In the gallery it rests flat after a quiet spell.', act: 'Move' },
   'text-continuity-morph': { c: 2, r: 2, bg: 'ink', hint: 'it plays on its own: the total rolls only the changed digits, and the status pill slides the words it keeps (for example "your order" and "today") while the rest cross-fades. Click or tap anywhere to jump to the next values; click again mid-morph and it carries on from where the text is on screen. Hovering with a mouse pauses the autoplay.', act: 'Watch or click' },
   'elastic-drag-stretch': { c: 2, r: 2, bg: 'light', hint: 'grab the card near the top edge and swing it left and right, then stop dead: the bottom keeps going and wobbles back. Grab a corner for a stronger bend. Throw it to watch it glide and settle. On touch, tap once to arm it.', act: 'Drag' },
   'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, drag on the blob to push it. Tap beside it to arm the tile, then you can push from anywhere. It plays a short demo when left alone.', act: 'Hover or drag' },
@@ -65772,9 +65772,9 @@ demos['fold-text'] = function (fxSt, fxC) {
   var A_HIDE = 84, A_REST = 76, A_MAX = 83, A_MIN = -12;   // degrees: start pose, folded-away floor (faint slivers stay), limits
   var BUMP = 60;                                            // deepest refold right under the pointer
   var K = 95, DAMP = 2 * Math.sqrt(95) * 0.6;               // spring: about 0.8 s swing, one small dip past flat
-  var STEP_IN = 0.06, STEP_OUT = 0.04;                      // seconds between neighbours, opening and closing
-  var T_SETTLE = 0.9, T_SWEEP = 1.9, T_HOLD = 1.0, T_CLOSE = 0.7, T_GAP = 0.3, QUIET = 9000;   // QUIET: ms without input after which it stops at the next hold
-  var PAPER = [244, 242, 249], CREASE = [104, 98, 126];
+  var STEP_IN = 0.06, STEP_OUT = 0.05;                      // seconds between neighbours, opening and closing
+  var T_SETTLE = 0.9, T_SWEEP = 1.9, T_HOLD = 1.0, T_CLOSE = 0.7, T_GAP = 0.5, QUIET = 9000;   // QUIET: ms without input after which the gallery tile stops at the next hold
+  var PAPER = [243, 239, 230], CREASE = [104, 98, 126];
 
   // ---- one span per letter, words kept whole ----
   var L = [];
@@ -65798,9 +65798,9 @@ demos['fold-text'] = function (fxSt, fxC) {
     var one = row.offsetWidth, widest = 0;
     [].forEach.call(row.children, function (w) { widest = Math.max(widest, w.offsetWidth); });
     row.classList.remove('fdt-fit');
-    FS = Math.min(82, H * 0.24, 100 * W * 0.82 / Math.max(1, one));
+    FS = Math.min(76, H * 0.24, 100 * W * 0.82 / Math.max(1, one));
     var wrap = FS < 30;
-    if (wrap) FS = Math.min(82, H * 0.19, 100 * W * 0.8 / Math.max(1, widest));
+    if (wrap) FS = Math.min(76, H * 0.19, 100 * W * 0.8 / Math.max(1, widest));
     row.style.whiteSpace = wrap ? '' : 'nowrap';
     row.style.fontSize = FS.toFixed(1) + 'px';
     PER = FS * 5.5;
@@ -65822,8 +65822,8 @@ demos['fold-text'] = function (fxSt, fxC) {
     else {
       var a = o.a, lean = Math.max(0, Math.min(90, a)) * Math.PI / 180;
       tf = 'perspective(' + PER.toFixed(0) + 'px) rotateX(' + a.toFixed(2) + 'deg)';
-      col = mix(PAPER, CREASE, Math.pow(1 - Math.cos(lean), 0.75));   // a sheet tipped away from the light above gets darker
-      var s = Math.max(0, Math.min(1, (89 - a) / 30)); op = (s * s * (3 - 2 * s)).toFixed(3);   // edge-on letters fade out
+      col = mix(PAPER, CREASE, Math.pow(1 - Math.cos(lean), 0.6));   // a sheet tipped away from the light above gets darker
+      var s = 1 - Math.max(0, Math.min(1, (89 - a) / 30)); op = (1 - s * s).toFixed(3);   // edge-on letters fade out
     }
     if (tf !== o.tf) { o.el.style.transform = tf; o.tf = tf; }
     if (col !== o.col) { o.el.style.color = col; o.col = col; }
@@ -65831,8 +65831,10 @@ demos['fold-text'] = function (fxSt, fxC) {
   }
   function paintAll() { for (var i = 0; i < N; i++) paint(L[i]); }
 
-  // ---- loop: open, invisible sweep, hold, close, gap; 9 s after the last input it rests flat and stops asking for frames ----
+  // ---- loop: open, invisible sweep, hold, close, gap; in the gallery, 9 s after the last input it rests flat and stops asking for frames ----
+  // (the inspector copy loops for as long as it is open)
   var phase = 'open', pt = 0, lastIn = performance.now();
+  function inInsp() { var a = fxC.stage && fxC.stage._at; return !!(a && a.insp); }
   var P = { on: false, x: 0, y: 0 }, real = false, clock = 0;
   function advance(dt) {
     pt += dt;
@@ -65843,7 +65845,7 @@ demos['fold-text'] = function (fxSt, fxC) {
     else if (phase === 'hold') {
       if (pt > T_HOLD) {
         if (real) pt = 0;                              // never folds away under a real pointer
-        else if (performance.now() - lastIn > QUIET) phase = 'still';
+        else if (!inInsp() && performance.now() - lastIn > QUIET) phase = 'still';
         else { phase = 'close'; pt = 0; }
       }
     } else if (phase === 'close') {
@@ -65854,7 +65856,7 @@ demos['fold-text'] = function (fxSt, fxC) {
   function ghost() {   // the idle sweep: a pointer nobody sees glides once along the line
     if (phase !== 'sweep' || real) return null;
     var u = Math.min(1, pt / T_SWEEP), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
-    return [box.l - FS * 0.6 + (box.r - box.l + FS * 1.2) * e, box.cy + Math.sin(u * Math.PI * 2) * FS * 0.25];
+    return [box.l - FS + (box.r - box.l + FS * 2) * e, box.cy + Math.sin(u * Math.PI * 2) * FS * 0.25];
   }
   function goals() {
     var g = real && P.on ? [P.x, P.y] : ghost(), sx = FS * 0.9, sy = FS * 1.2;
@@ -65882,10 +65884,10 @@ demos['fold-text'] = function (fxSt, fxC) {
     var busy;
     if (RM) {   // reduced motion: no fold, the letters fade in one after another, then nothing moves
       busy = false;
-      for (var i = 0; i < N; i++) { var o = L[i]; o.fade = Math.max(0, Math.min(1, (clock - i * 0.03) / 0.25)); if (o.fade < 1) busy = true; }
+      for (var i = 0; i < N; i++) { var o = L[i]; o.fade = Math.max(0, Math.min(1, (clock - i * 0.05) / 0.4)); if (o.fade < 1) busy = true; }
     } else {
       advance(dt); goals();
-      busy = integrate(dt) || phase !== 'still' || real;
+      busy = integrate(dt) || (phase !== 'still' && !(real && phase === 'hold'));   // a parked pointer on a settled line asks for no frames; its next move kicks
     }
     paintAll();
     if (busy) rid = frame(tick);
@@ -65899,17 +65901,18 @@ demos['fold-text'] = function (fxSt, fxC) {
     real = true; at(e); poke();
   });
   root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { real = false; P.on = false; kick(); } });
-  var armed = false, tap = null, quiet = 0;
+  var armed = false, tap = null, quiet = 0, tapT = 0;
   function hold() { clearTimeout(quiet); quiet = setTimeout(function () { arm(false); }, 4000); }
   function arm(v) {
     if (v === armed) return;
-    armed = v; root.classList.toggle('fdt-armed', v);
+    armed = v;
     if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); hold(); }
     else { clearTimeout(quiet); real = false; P.on = false; kick(); if (fxC.engaged()) sgSet(fxSt, false); }
   }
   root.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     if (!armed) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    clearTimeout(tapT); tapT = 0;   // a new touch right after the arming tap: its brief refold must not end this drag
     real = true; at(e); hold(); poke();
   });
   function lift(e) {
@@ -65917,7 +65920,7 @@ demos['fold-text'] = function (fxSt, fxC) {
     if (tap && tap.id === e.pointerId) {
       var ok = e.type === 'pointerup' && performance.now() - tap.t < 500 && Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) < 14;
       tap = null;
-      if (ok) { arm(true); real = true; at(e); poke(); setTimeout(function () { if (armed) { real = false; P.on = false; kick(); } }, 300); }   // the arming tap shows a brief refold where it landed
+      if (ok) { arm(true); real = true; at(e); poke(); clearTimeout(tapT); tapT = setTimeout(function () { tapT = 0; if (armed) { real = false; P.on = false; kick(); } }, 300); }   // the arming tap shows a brief refold where it landed
       return;
     }
     if (armed) { real = false; P.on = false; hold(); kick(); }
@@ -65947,9 +65950,9 @@ CODE['fold-text'] = [
   'o.v += (95 * (o.goal - o.a) - 11.7 * o.v) * h;     // 1/120 s substeps',
   'o.a += o.v * h;',
   'el.style.transform = `perspective(${fs * 5.5}px) rotateX(${o.a}deg)`;',
-  'el.style.color = mix(paper, crease, (1 - Math.cos(o.a * Math.PI / 180)) ** 0.75);',
-  'el.style.opacity = smoothstep((89 - o.a) / 30);     // edge-on letters fade out',
-  '// opening: letter n drops its base to 0 at n * 0.06 s; closing: back to 76 at n * 0.04 s'
+  'el.style.color = mix(paper, crease, (1 - Math.cos(o.a * Math.PI / 180)) ** 0.6);',
+  'el.style.opacity = 1 - (1 - clamp01((89 - o.a) / 30)) ** 2;   // edge-on letters fade out',
+  '// opening: letter n drops its base to 0 at n * 0.06 s; closing: back to 76 at n * 0.05 s'
 ].join('\n');
 
 /* ---------- Text continuity morph (fx round 8) ---------- */
@@ -76912,7 +76915,7 @@ HOW['scribble-underline'] = 'Plain SVG and one frame loop for all three words. U
 HOW['magnetic-letter-field'] = 'Each letter of the headline is its own inline-block span, and its home is read once from offsetLeft and offsetTop, so the loop never reads layout. Every frame the field gives each letter a target: with d the distance from the pointer and t = 1 - d / R, the falloff is t squared, and the letter is pushed `f * S` away from the pointer, turned up to 6 degrees and scaled up to 1.08. Swirl uses the tangent instead and pull moves it a little toward the pointer. Each of x, y, rotation and scale chases its target on its own spring (stiffness about 170, damping 12), so letters overshoot once and wobble home. A heat value keeps the strongest recent push and decays by 0.94 a frame; it tints the letter from white to cyan and sets a matching text-shadow. Left alone, an invisible pointer runs one pass per mode, and between passes a sine wave travels along the line. Only transforms change, and colour strings are written only when they differ.';
 HOW['hanging-letters-on-strings'] = 'One canvas and one frame loop with fixed 1/120 s substeps. Each letter is a point mass at its knot on a string from a fixed anchor on the top edge. Gravity pulls it down, and the string pulls back only when it is stretched past its length, so it can go slack, with a stiffness chosen per letter so the entrance drop overshoots about 12 percent. A soft breeze adds two sine terms with a slow gust. Dragging moves the knot toward the pointer with a 0.35 per frame lerp, clamped to the string, and letting go keeps the pointer velocity over the last 80 ms. Each letter turns after its string with a small lag plus its own fixed tilt. Neighbour boxes may not overlap at a similar height, so letters bump each other. Glyphs, their glow and a pre-blurred reflection are cached as sprites; the floor reflection is flipped, squashed and fades with height.';
 HOW['elastic-dent-text'] = 'The word is drawn once on an offscreen canvas at 3 times the size, and marching squares trace its outline, which is resampled into rings of nodes every 4 px. Each node knows its outward normal and how thick the stroke is behind it. Every 1/60 s step a node springs toward its rest place plus a target offset: `vel += (target - disp) * 0.05; vel *= 0.9`, and a coupling term pulls it toward the mean of its neighbours, so the outline stays smooth. Near the pointer the target moves the node inward along its normal (the dent), never more than a third of the stroke, and the target field is smoothed along the outline. A press grabs the nearest node, and nodes nearby follow it with a falloff, so the letter stretches like taffy and rings back on release. The outline is filled with quadratic curves through the node midpoints, with a warm tint and a pink and blue fringe where it is stretched.';
-HOW['fold-text'] = 'Each letter is its own inline-block span, hung from a crease just under its top edge (transform-origin 50% 10%) and turned with `perspective(5.5 em) rotateX(a)`. Every letter has one angle a on a damped spring (stiffness 95, damping ratio 0.6, 1/120 s substeps), so it swings to its goal in about 0.8 s and dips a few degrees past flat before it settles, like stiff paper. The goal is a base angle from the loop plus a bump from the pointer: 60 deg times `exp(-(dx/0.9em)^2 - (dy/1.2em)^2)`, measured from each letter centre, so the letters right under the pointer tip back and their neighbours follow less. The shade is not a second layer: the letter colour moves from near white toward a dull violet by `(1 - cos a)^0.75`, as a sheet tipped away from a light above gets darker, and the letter fades out with a smoothstep as it turns edge-on. The loop opens the letters from left to right 0.06 s apart, sends an invisible pointer once along the line, holds, then closes them 0.04 s apart back to 76 deg, where faint slivers stay. It never closes while a real pointer is on the tile, and 9 s after the last input it rests flat at the end of a hold and stops drawing until the next input.';
+HOW['fold-text'] = 'Each letter is its own inline-block span, hung from a crease just under its top edge (transform-origin 50% 10%) and turned with `perspective(5.5 em) rotateX(a)`. Every letter has one angle a on a damped spring (stiffness 95, damping ratio 0.6, 1/120 s substeps), so it swings to its goal in about 0.8 s and dips a few degrees past flat before it settles, like stiff paper. The goal is a base angle from the loop plus a bump from the pointer: 60 deg times `exp(-(dx/0.9em)^2 - (dy/1.2em)^2)`, measured from each letter centre, so the letters right under the pointer tip back and their neighbours follow less. The shade is not a second layer: the letter colour moves from near white toward a dull violet by `(1 - cos a)^0.6`, as a sheet tipped away from a light above gets darker, and the letter fades out on an ease-out curve as it turns edge-on. The loop opens the letters from left to right 0.06 s apart, sends an invisible pointer once along the line, holds, then closes them 0.05 s apart back to 76 deg, where faint slivers stay. It never closes while a real pointer is on the tile, and in the gallery, 9 s after the last input, it rests flat at the end of a hold and stops drawing until the next input; the inspector copy keeps looping. A pointer parked on a settled line asks for no frames.';
 HOW['text-continuity-morph'] = 'Plain DOM and the Web Animations API, with no frame loop. On a change, every piece of the old label is measured on screen with getBoundingClientRect, its opacity read from the computed style, and the new text is laid out at rest and measured. The status pill keeps runs of 3 or more shared letters in order (the longest common run, then the same left and right of it), and each kept letter animates `translate(old - new)` to none, a FLIP. The other letters cross-fade. The total is keyed by place value around the decimal point, so only changed digits roll: the old one moves one line out of a clip-path mask while the new one rolls in. The label box animates its width with the same 400 ms cubic-bezier(0.19, 1, 0.22, 1). A click mid-morph measures what is on screen and starts from there.';
 HOW['elastic-drag-stretch'] = 'The card is a 9 by 6 grid of point masses. Each node is pulled toward its place in the rigid card by its own spring and tied to its neighbours, with fixed 1/240 s steps. While you hold the card, the stiffness falls off from the grab point (`k = 7 + 1593 * exp(-(d / 125)^2)`), so the part under your hand follows at once and the far side trails, which bends and shears the card. On release the weighting fades over 150 ms to one uniform stiffness, and a stiff spring on the mean offset stops the whole card swaying, so only the bend rings out. No node strays more than 52 px. The card art is one texture on a 25 by 17 WebGL mesh, smoothed from the nodes with Catmull-Rom; the soft shadow is drawn in Canvas 2D from the bent outline. Without WebGL the same mesh is drawn as clipped Canvas 2D triangles.';
 HOW['squishy-soft-body-blob'] = 'The blob is a ring of 28 Verlet points: velocity is the position minus the last position, plus gravity, times 0.99. Each 1/60 s step then runs 10 rounds of constraints, and the moves of each round are averaged. Links between neighbours only pull when stretched past 1.32 times their rest length, so the edge can bunch up and squash. An area constraint compares the shoelace area with the wanted area (1.6 times pi R squared) and moves every point along its outward normal by the difference divided by the perimeter, which keeps the volume. The pointer is a disc that pushes ring points out to its radius, swept from its last to its new place through the rounds, so a fast flick throws the blob. The edge is drawn as quadratic curves through the point midpoints with a gradient, a soft glow and a specular highlight.';

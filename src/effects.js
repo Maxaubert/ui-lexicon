@@ -703,7 +703,7 @@ var META = {
   'magnetic-letter-field': { c: 2, r: 2, bg: 'ink', hint: 'move across the headline. Letters near the pointer are pushed away, light up and tilt slightly, then spring home with a small wobble when you leave. Left alone, the tile shows all three modes in turn: push, swirl and pull. On touch, tap once to arm, then drag.', act: 'Move' },
   'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, drag a letter with a finger; a finger on the empty room still scrolls the page. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
   'elastic-dent-text': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer toward the letters: the edge that faces it caves in. Inside a stroke, both edges pinch toward the pointer. Press on an edge and drag to stretch it, then release. On touch, tap once to arm, then drag. Left alone, an invisible hand pulls a corner of the T or the S first, then brushes along the top of the word.', act: 'Move or drag' },
-  'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away.', act: 'Move' },
+  'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away. In the gallery it rests flat after a quiet spell.', act: 'Move' },
   'text-continuity-morph': { c: 2, r: 2, bg: 'ink', hint: 'it plays on its own: the total rolls only the changed digits, and the status pill slides the words it keeps (for example "your order" and "today") while the rest cross-fades. Click or tap anywhere to jump to the next values; click again mid-morph and it carries on from where the text is on screen. Hovering with a mouse pauses the autoplay.', act: 'Watch or click' },
   'elastic-drag-stretch': { c: 2, r: 2, bg: 'light', hint: 'grab the card near the top edge and swing it left and right, then stop dead: the bottom keeps going and wobbles back. Grab a corner for a stronger bend. Throw it to watch it glide and settle. On touch, tap once to arm it.', act: 'Drag' },
   'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, drag on the blob to push it. Tap beside it to arm the tile, then you can push from anywhere. It plays a short demo when left alone.', act: 'Hover or drag' },
@@ -56681,9 +56681,9 @@ demos['fold-text'] = function (fxSt, fxC) {
   var A_HIDE = 84, A_REST = 76, A_MAX = 83, A_MIN = -12;   // degrees: start pose, folded-away floor (faint slivers stay), limits
   var BUMP = 60;                                            // deepest refold right under the pointer
   var K = 95, DAMP = 2 * Math.sqrt(95) * 0.6;               // spring: about 0.8 s swing, one small dip past flat
-  var STEP_IN = 0.06, STEP_OUT = 0.04;                      // seconds between neighbours, opening and closing
-  var T_SETTLE = 0.9, T_SWEEP = 1.9, T_HOLD = 1.0, T_CLOSE = 0.7, T_GAP = 0.3, QUIET = 9000;   // QUIET: ms without input after which it stops at the next hold
-  var PAPER = [244, 242, 249], CREASE = [104, 98, 126];
+  var STEP_IN = 0.06, STEP_OUT = 0.05;                      // seconds between neighbours, opening and closing
+  var T_SETTLE = 0.9, T_SWEEP = 1.9, T_HOLD = 1.0, T_CLOSE = 0.7, T_GAP = 0.5, QUIET = 9000;   // QUIET: ms without input after which the gallery tile stops at the next hold
+  var PAPER = [243, 239, 230], CREASE = [104, 98, 126];
 
   // ---- one span per letter, words kept whole ----
   var L = [];
@@ -56707,9 +56707,9 @@ demos['fold-text'] = function (fxSt, fxC) {
     var one = row.offsetWidth, widest = 0;
     [].forEach.call(row.children, function (w) { widest = Math.max(widest, w.offsetWidth); });
     row.classList.remove('fdt-fit');
-    FS = Math.min(82, H * 0.24, 100 * W * 0.82 / Math.max(1, one));
+    FS = Math.min(76, H * 0.24, 100 * W * 0.82 / Math.max(1, one));
     var wrap = FS < 30;
-    if (wrap) FS = Math.min(82, H * 0.19, 100 * W * 0.8 / Math.max(1, widest));
+    if (wrap) FS = Math.min(76, H * 0.19, 100 * W * 0.8 / Math.max(1, widest));
     row.style.whiteSpace = wrap ? '' : 'nowrap';
     row.style.fontSize = FS.toFixed(1) + 'px';
     PER = FS * 5.5;
@@ -56731,8 +56731,8 @@ demos['fold-text'] = function (fxSt, fxC) {
     else {
       var a = o.a, lean = Math.max(0, Math.min(90, a)) * Math.PI / 180;
       tf = 'perspective(' + PER.toFixed(0) + 'px) rotateX(' + a.toFixed(2) + 'deg)';
-      col = mix(PAPER, CREASE, Math.pow(1 - Math.cos(lean), 0.75));   // a sheet tipped away from the light above gets darker
-      var s = Math.max(0, Math.min(1, (89 - a) / 30)); op = (s * s * (3 - 2 * s)).toFixed(3);   // edge-on letters fade out
+      col = mix(PAPER, CREASE, Math.pow(1 - Math.cos(lean), 0.6));   // a sheet tipped away from the light above gets darker
+      var s = 1 - Math.max(0, Math.min(1, (89 - a) / 30)); op = (1 - s * s).toFixed(3);   // edge-on letters fade out
     }
     if (tf !== o.tf) { o.el.style.transform = tf; o.tf = tf; }
     if (col !== o.col) { o.el.style.color = col; o.col = col; }
@@ -56740,8 +56740,10 @@ demos['fold-text'] = function (fxSt, fxC) {
   }
   function paintAll() { for (var i = 0; i < N; i++) paint(L[i]); }
 
-  // ---- loop: open, invisible sweep, hold, close, gap; 9 s after the last input it rests flat and stops asking for frames ----
+  // ---- loop: open, invisible sweep, hold, close, gap; in the gallery, 9 s after the last input it rests flat and stops asking for frames ----
+  // (the inspector copy loops for as long as it is open)
   var phase = 'open', pt = 0, lastIn = performance.now();
+  function inInsp() { var a = fxC.stage && fxC.stage._at; return !!(a && a.insp); }
   var P = { on: false, x: 0, y: 0 }, real = false, clock = 0;
   function advance(dt) {
     pt += dt;
@@ -56752,7 +56754,7 @@ demos['fold-text'] = function (fxSt, fxC) {
     else if (phase === 'hold') {
       if (pt > T_HOLD) {
         if (real) pt = 0;                              // never folds away under a real pointer
-        else if (performance.now() - lastIn > QUIET) phase = 'still';
+        else if (!inInsp() && performance.now() - lastIn > QUIET) phase = 'still';
         else { phase = 'close'; pt = 0; }
       }
     } else if (phase === 'close') {
@@ -56763,7 +56765,7 @@ demos['fold-text'] = function (fxSt, fxC) {
   function ghost() {   // the idle sweep: a pointer nobody sees glides once along the line
     if (phase !== 'sweep' || real) return null;
     var u = Math.min(1, pt / T_SWEEP), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
-    return [box.l - FS * 0.6 + (box.r - box.l + FS * 1.2) * e, box.cy + Math.sin(u * Math.PI * 2) * FS * 0.25];
+    return [box.l - FS + (box.r - box.l + FS * 2) * e, box.cy + Math.sin(u * Math.PI * 2) * FS * 0.25];
   }
   function goals() {
     var g = real && P.on ? [P.x, P.y] : ghost(), sx = FS * 0.9, sy = FS * 1.2;
@@ -56791,10 +56793,10 @@ demos['fold-text'] = function (fxSt, fxC) {
     var busy;
     if (RM) {   // reduced motion: no fold, the letters fade in one after another, then nothing moves
       busy = false;
-      for (var i = 0; i < N; i++) { var o = L[i]; o.fade = Math.max(0, Math.min(1, (clock - i * 0.03) / 0.25)); if (o.fade < 1) busy = true; }
+      for (var i = 0; i < N; i++) { var o = L[i]; o.fade = Math.max(0, Math.min(1, (clock - i * 0.05) / 0.4)); if (o.fade < 1) busy = true; }
     } else {
       advance(dt); goals();
-      busy = integrate(dt) || phase !== 'still' || real;
+      busy = integrate(dt) || (phase !== 'still' && !(real && phase === 'hold'));   // a parked pointer on a settled line asks for no frames; its next move kicks
     }
     paintAll();
     if (busy) rid = frame(tick);
@@ -56808,17 +56810,18 @@ demos['fold-text'] = function (fxSt, fxC) {
     real = true; at(e); poke();
   });
   root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { real = false; P.on = false; kick(); } });
-  var armed = false, tap = null, quiet = 0;
+  var armed = false, tap = null, quiet = 0, tapT = 0;
   function hold() { clearTimeout(quiet); quiet = setTimeout(function () { arm(false); }, 4000); }
   function arm(v) {
     if (v === armed) return;
-    armed = v; root.classList.toggle('fdt-armed', v);
+    armed = v;
     if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); hold(); }
     else { clearTimeout(quiet); real = false; P.on = false; kick(); if (fxC.engaged()) sgSet(fxSt, false); }
   }
   root.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     if (!armed) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    clearTimeout(tapT); tapT = 0;   // a new touch right after the arming tap: its brief refold must not end this drag
     real = true; at(e); hold(); poke();
   });
   function lift(e) {
@@ -56826,7 +56829,7 @@ demos['fold-text'] = function (fxSt, fxC) {
     if (tap && tap.id === e.pointerId) {
       var ok = e.type === 'pointerup' && performance.now() - tap.t < 500 && Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) < 14;
       tap = null;
-      if (ok) { arm(true); real = true; at(e); poke(); setTimeout(function () { if (armed) { real = false; P.on = false; kick(); } }, 300); }   // the arming tap shows a brief refold where it landed
+      if (ok) { arm(true); real = true; at(e); poke(); clearTimeout(tapT); tapT = setTimeout(function () { tapT = 0; if (armed) { real = false; P.on = false; kick(); } }, 300); }   // the arming tap shows a brief refold where it landed
       return;
     }
     if (armed) { real = false; P.on = false; hold(); kick(); }
@@ -56856,9 +56859,9 @@ CODE['fold-text'] = [
   'o.v += (95 * (o.goal - o.a) - 11.7 * o.v) * h;     // 1/120 s substeps',
   'o.a += o.v * h;',
   'el.style.transform = `perspective(${fs * 5.5}px) rotateX(${o.a}deg)`;',
-  'el.style.color = mix(paper, crease, (1 - Math.cos(o.a * Math.PI / 180)) ** 0.75);',
-  'el.style.opacity = smoothstep((89 - o.a) / 30);     // edge-on letters fade out',
-  '// opening: letter n drops its base to 0 at n * 0.06 s; closing: back to 76 at n * 0.04 s'
+  'el.style.color = mix(paper, crease, (1 - Math.cos(o.a * Math.PI / 180)) ** 0.6);',
+  'el.style.opacity = 1 - (1 - clamp01((89 - o.a) / 30)) ** 2;   // edge-on letters fade out',
+  '// opening: letter n drops its base to 0 at n * 0.06 s; closing: back to 76 at n * 0.05 s'
 ].join('\n');
 
 /* ---------- Text continuity morph (fx round 8) ---------- */
