@@ -1066,21 +1066,216 @@ var SUB = {
 var TILT_FIRST = 'tilt-card';
 
 /* ---------- runtime helpers ---------- */
+/* Attention: how much frame time a tile gets (perf audit 2026-12-11). x.vis stays geometric (the stage is on screen
+   or within 80 px of it). The mode sits on top of it, per stage, in stage._at:
+   3 engaged: the pointer is over the tile or its card, focus is on the card, it had input in the last 4 s, or it is
+     the inspector copy. Every frame.
+   2 idle: on screen with no recent input. About 30 fps.
+   1 asleep: on screen with no input for 20 s (?idle=ms changes it, for tests; x.settle(ms) makes it sooner for one tile).
+     Autoplay stops on its last frame until
+     the pointer enters, a touch, focus, a resize, the tile coming back into view or the tab coming back. A WebGL tile
+     on a software renderer (SwiftShader, llvmpipe, Microsoft Basic Render) sleeps after its first frames: it plays
+     while the pointer or focus is on it and for 4 s after, and a click keeps it playing.
+     While the inspector is open, every gallery tile behind it is held in this mode (the inspector copy runs).
+   0 off screen: nothing runs.
+   It gates x.loop (the shared tick, which stops when no tile wants frames), x.raf, x.timer, fxGuard frames, n28Vis
+   and n28Pause. A new or resized stage gets 2 frames in any mode, so a canvas is never left blank.
+   x.raf in mode 2 runs at about 30 Hz and gets the number of display frames since its last run as a second argument;
+   a demo that moves a fixed step per call (and ignores it) runs at about half speed while idle, full speed when engaged.
+   Shader tiles (x.glDpr) draw at DPR 1 while idle or asleep and at the screen's DPR (at most 2) while engaged; x.onDpr
+   refits them when that changes. */
+var AT = { IDLE: +((/[?&]idle=(\d+)/.exec(location.search) || [0, 20000])[1]), HOT: 4000, GAP: 29, raf: 0, rid: 0, hov: null, soft: null, fp: 16.7, ft: 0, touchT: -1, moveT: 0, mx: -1, my: -1,
+  insp: false, all: typeof Set === 'function' ? new Set() : null };
 var loops = [];
-(function tick(t) { for (var i = 0; i < loops.length; i++) { var l = loops[i]; if (l.cx.vis) l.fn(t); } requestAnimationFrame(tick); })(0);
+var TEST_PDB = !!navigator.webdriver || /[?&]e2e\b/.test(location.search); // WebGL tiles keep preserveDrawingBuffer only under test: Playwright WebKit captures stale frames without it
+function atStage(t) { // the tile a target belongs to: inside its stage, or anywhere on its card (the name button in the foot is the card's tab stop)
+  if (!t || !t.closest) return null;
+  var s = t.closest('.stage');
+  if (!s) { var c = t.closest('.card'); s = c ? c.querySelector('.stage') : null; }
+  return s && s._at ? s : null;
+}
+function atMode(a, now) {
+  if (!a.vis) return 0;
+  if (a.insp) return 3;
+  if (AT.insp) return 1;   // the inspector is open: the gallery behind it holds its last frame
+  if (a.gl && AT.soft && !a.glOn) return a.hover || a.focus || now - a.hovT < AT.HOT ? 3 : a.drawn || now - a.visAt > 2500 ? 1 : 2; // software GL: plays under the pointer and 4 s after
+  if (a.hover || a.focus || now - a.last < AT.HOT) return 3;
+  return now - a.last < (a.calm || AT.IDLE) ? 2 : 1;
+}
+function atGate(a, t) { // frames for this stage in this frame, decided once per frame: 0 = skip, n = 60 Hz frames since its last run
+  if (a.ft === t) return a.fr;
+  var m = atMode(a, performance.now()), n = 0;
+  if (m === 3) n = 1;
+  else if (m === 2) { if (!a.lr || t - a.lr >= AT.GAP) n = a.lr ? Math.max(1, Math.min(8, Math.round((t - a.lr) / AT.fp))) : 1; } // n: display frames, so 60, 120 or 144 Hz all keep their speed
+  else if (a.grant > 0) { a.grant--; n = 1; }
+  if (n) a.lr = t; else if (m < 2) a.lr = 0;
+  a.ft = t; a.fr = n; a.m = m; return n;
+}
+function atKick() { if (!AT.raf) AT.raf = requestAnimationFrame(tick); }
+function tick(t) { // the shared frame loop: runs while some stage near the screen wants frames
+  AT.raf = 0; var more = false, gap = t - AT.ft; AT.ft = t;
+  if (gap > 4 && gap < 40) AT.fp += (gap - AT.fp) * .1;   // the display's frame period, smoothed
+  for (var i = 0; i < loops.length; i++) {
+    var l = loops[i], a = l.cx.stage._at; if (!a) continue;
+    var n = atGate(a, t);
+    if (n) { if (l.fn.length) l.fn(t); else for (var k = 0; k < n; k++) l.fn(t); } // a loop without t counts frames: give it the skipped ones too
+    if (a.m >= 2 || a.grant > 0) more = true;
+  }
+  if (more) atKick();
+}
+function atUpdate(a) { // after any change: tell subscribers, release parked frames, restart the tick, arm the next timed change
+  var now = performance.now(), m = atMode(a, now), due = 0;
+  a.m = m; clearTimeout(a.tm); a.tm = 0;
+  if (a.vis && !a.insp && !AT.insp) {
+    if (a.gl && AT.soft && !a.glOn) due = a.hover || a.focus ? 0 : now - a.hovT < AT.HOT ? a.hovT + AT.HOT : a.drawn ? 0 : a.visAt + 2500;
+    else if (!a.hover && !a.focus) due = m === 3 ? a.last + AT.HOT : m === 2 ? a.last + (a.calm || AT.IDLE) : 0;
+  }
+  if (due) a.tm = setTimeout(function () { atUpdate(a); }, Math.max(0, due - now) + 5);
+  if (m >= 2) { // shader tiles: the screen's DPR while engaged by a person (not just scrolled in), 1 otherwise; switched only while it draws
+    var hi = a.insp || (!AT.soft && m === 3 && (a.hover || a.focus || now - a.inT < AT.HOT));
+    if (hi !== a.hi) { a.hi = hi; if (a.dpr.length && (window.devicePixelRatio || 1) > 1) { a.grant = Math.max(a.grant, 2); a.dpr.slice().forEach(function (f) { f(); }); } }
+  }
+  if (m >= 2 || a.grant > 0) { atKick(); if (a.park.length) { var p = a.park; a.park = []; p.forEach(function (f) { f(); }); } }
+  a.subs.slice().forEach(function (s) { s(); });
+}
+var VIS_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  var now = performance.now();
+  es.forEach(function (e) {
+    var a = e.target._at; if (!a) return;
+    var v = e.isIntersecting;
+    if (v && !a.vis) { a.last = a.visAt = now; a.grant = Math.max(a.grant, 1); } // coming into view wakes it
+    if (!v) a.glOn = a.drawn = false;   // a GL runner gives its context back off screen: on return it draws a first frame again
+    a.vis = v; a.known = true; atUpdate(a);
+  });
+}, { rootMargin: '80px' }) : null;
+function atAll(wake) { // every live stage: wake (as if it came into view) when asked, then re-decide its mode
+  if (!AT.all) return;
+  var now = performance.now();
+  AT.all.forEach(function (a) { if (wake && a.vis && !a.insp) { a.last = a.visAt = now; a.grant = Math.max(a.grant, 1); } atUpdate(a); });
+}
+function atInspect(on) { if (AT.insp === on) return; AT.insp = on; atAll(!on); } // the shell calls this when the inspector opens and closes
+document.addEventListener('visibilitychange', function () { if (!document.hidden) atAll(true); }); // back from a hidden tab: what is on screen plays again
+var AT_RO = 'ResizeObserver' in window ? new ResizeObserver(function (es) { // a resize clears canvases: give the tile frames to redraw
+  es.forEach(function (e) {
+    var a = e.target._at; if (!a) return;
+    if (!a.sized) { a.sized = true; return; }
+    a.grant = Math.max(a.grant, 2); if (a.vis) a.last = performance.now(); atUpdate(a);
+  });
+}) : null;
+function atInit(stage) {
+  if (stage._at) return stage._at;
+  var insp = stage.classList.contains('in-stage'), now = performance.now(), sure = insp || !VIS_IO;
+  var a = stage._at = { n: 0, vis: sure, known: sure, insp: insp, hover: false, focus: false, last: now, visAt: now, m: 0, ft: -1, fr: 0, lr: 0,
+    grant: 2, tm: 0, park: [], subs: [], sized: false, gl: false, glOn: false, drawn: false, inT: -1e9, hovT: -1e9, hi: false, dpr: [] };
+  if (AT.all) AT.all.add(a);
+  if (VIS_IO) VIS_IO.observe(stage);
+  if (AT_RO) AT_RO.observe(stage);
+  atUpdate(a);
+  return a;
+}
+/* input on a tile, from one set of document listeners for all of them. A scroll inside a tile is not input on its own:
+   autoplay demos scroll their own lists; a person scrolls with a wheel, a finger, a key or the scrollbar, which all count. */
+function atPoke(st, down) {
+  var a = st && st._at; if (!a) return;
+  var was = a.m; a.last = a.inT = performance.now();
+  if (down && a.gl && AT.soft && !a.glOn) { a.glOn = true; was = -1; }
+  if (was < 3) atUpdate(a);
+}
+function atHover(st) {
+  if (st === AT.hov) return;
+  var o = AT.hov, now = performance.now(); AT.hov = st;
+  if (o && o._at) { o._at.hover = false; o._at.last = o._at.inT = o._at.hovT = now; atUpdate(o._at); }
+  if (st) { st._at.hover = true; st._at.last = st._at.inT = now; atUpdate(st._at); }
+}
+document.addEventListener('pointerover', function (e) { // after a tap, WebKit sends mouse-type pointerover at the tap point as the page scrolls: that is not a hover
+  var st = atStage(e.target); if (e.pointerType === 'touch') atPoke(st); else if (AT.touchT < AT.moveT) atHover(st);
+}, true);
+document.addEventListener('pointerout', function (e) { if (e.pointerType !== 'touch' && !e.relatedTarget) atHover(null); }, true);
+document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') { AT.touchT = performance.now(); AT.mx = e.clientX; AT.my = e.clientY; atHover(null); } var st = atStage(e.target); atPoke(st, !!st && st.contains(e.target)); }, true); // a press on the card's foot (open, name) does not start a software-GL tile
+document.addEventListener('pointermove', function (e) { // a real mouse or pen move (the compatibility move WebKit sends at the tap point does not count)
+  if (e.pointerType === 'touch' || (Math.abs(e.clientX - AT.mx) < 1 && Math.abs(e.clientY - AT.my) < 1)) return;
+  AT.mx = e.clientX; AT.my = e.clientY; AT.moveT = performance.now();
+  atHover(atStage(e.target)); // touch, then mouse: the first pointerover after a touch is dropped, so the move decides
+}, { capture: true, passive: true });
+document.addEventListener('keydown', function (e) { var st = atStage(e.target); atPoke(st, e.key !== 'Tab' && !!st && st.contains(e.target)); }, true);   // a key inside the tile also starts a software-GL tile
+['pointermove', 'wheel', 'touchstart', 'input'].forEach(function (ty) { document.addEventListener(ty, function (e) { atPoke(atStage(e.target)); }, { capture: true, passive: true }); });
+document.addEventListener('focusin', function (e) { var st = atStage(e.target); if (st) { st._at.focus = true; atPoke(st); } }, true);
+document.addEventListener('focusout', function (e) {
+  var st = atStage(e.target); if (!st || st === atStage(e.relatedTarget)) return;
+  st._at.focus = false; st._at.last = performance.now(); atUpdate(st._at);
+}, true);
+/* software WebGL: every WebGL context a tile makes says which renderer draws it, and marks its stage as a GL tile */
+function glSoft(gl) {
+  if (AT.soft !== null || !gl || !gl.getParameter) return AT.soft;
+  try { var e = gl.getExtension('WEBGL_debug_renderer_info'), r = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); AT.soft = /swiftshader|llvmpipe|softpipe|basic render|software/i.test(r); }
+  catch (err) { AT.soft = false; }
+  return AT.soft;
+}
+var GLC = typeof WeakSet === 'function' ? new WeakSet() : null;
+(function () {
+  var P = window.HTMLCanvasElement && HTMLCanvasElement.prototype, get = P && P.getContext; if (!get || !GLC) return;
+  P.getContext = function (type) {
+    var c = get.apply(this, arguments), cv = this;
+    if (c && /webgl/.test(type) && !GLC.has(cv)) {
+      GLC.add(cv); glSoft(c);
+      setTimeout(function () { var st = atStage(cv); if (st && !st._at.gl) { st._at.gl = true; atUpdate(st._at); } }, 0); // the demo puts the canvas in its stage first
+    }
+    return c;
+  };
+})();
 
 function Ctx(stage) {
-  var self = this; this.stage = stage; this.vis = true; this.offs = []; this.mine = [];
+  var self = this; this.stage = stage; this.offs = []; this.mine = []; this.rq = {};
   if (!stage._sg) stage._sg = { on: false, via: '', enter: 0, subs: [], scanned: false };
   this.offs.push(function () { if (SG.on === stage) sgSet(stage, false); if (SG.hover === stage) SG.hover = null; });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (e) { self.vis = e[0].isIntersecting; }, { rootMargin: '80px' });
-    io.observe(stage); this.offs.push(function () { io.disconnect(); });
-  }
+  var a = atInit(stage); a.n++;
+  this.offs.push(function () {
+    var q = self.rq; for (var k in q) { if (q[k] > 0) cancelAnimationFrame(q[k]); delete q[k]; }
+    if (--a.n > 0) return;
+    clearTimeout(a.tm); a.subs = []; a.park = []; a.dpr = [];
+    if (AT.all) AT.all.delete(a);
+    if (VIS_IO) VIS_IO.unobserve(stage); if (AT_RO) AT_RO.unobserve(stage);
+    if (AT.hov === stage) AT.hov = null;
+    if (stage._at === a) delete stage._at;
+  });
 }
+Object.defineProperty(Ctx.prototype, 'vis', { get: function () { var a = this.stage._at; return !!a && a.vis; } });
+Ctx.prototype.mode = function () { var a = this.stage._at; return a ? atMode(a, performance.now()) : 0; };
 Ctx.prototype.on = function (t, ev, fn, o) { var self = this; t.addEventListener(ev, fn, o); this.offs.push(function () { t.removeEventListener(ev, fn, o); }); };
-Ctx.prototype.loop = function (fn) { var l = { cx: this, fn: fn }; loops.push(l); this.mine.push(l); };
-Ctx.prototype.timer = function (fn, ms) { var id = setInterval(fn, ms); this.offs.push(function () { clearInterval(id); }); };
+Ctx.prototype.loop = function (fn) { var l = { cx: this, fn: fn }; loops.push(l); this.mine.push(l); atKick(); };
+Ctx.prototype.timer = function (fn, ms) { // skipped while the tile is off screen or asleep
+  var a = this.stage._at, id = setInterval(function () { if (a.vis && atMode(a, performance.now()) >= 2) fn(); }, ms);
+  this.offs.push(function () { clearInterval(id); });
+};
+Ctx.prototype.raf = function (fn) { // requestAnimationFrame under the tile's frame budget; the id is this Ctx's own, for x.caf
+  var q = this.rq, a = this.stage._at, id = ++AT.rid;
+  if (!a) return 0;
+  function run(t) {
+    if (q[id] === undefined) return;
+    var n = atGate(a, t);
+    if (n) { delete q[id]; fn(t, n); return; } // n: display frames since its last run (1 when engaged, about 2 when idle); never more than one call
+    if (a.m < 2 && !(a.grant > 0)) { q[id] = -1; a.park.push(function () { if (q[id] === -1) q[id] = requestAnimationFrame(run); }); return; } // asleep or off screen: wait for a wake
+    q[id] = requestAnimationFrame(run);
+  }
+  q[id] = requestAnimationFrame(run);
+  return id;
+};
+Ctx.prototype.caf = function (id) { var q = this.rq, r = q[id]; if (r > 0) cancelAnimationFrame(r); delete q[id]; };
+Ctx.prototype.onAct = function (fn, geo) { // fn(on) when the tile starts or stops getting frames (geo: only when it comes on or goes off screen)
+  var a = this.stage._at, last, dead = false;
+  function s() { if (dead || !a.known) return; var v = geo ? a.vis : a.m >= 2; if (v !== last) { last = v; fn(v); } }
+  a.subs.push(s);
+  this.offs.push(function () { dead = true; var i = a.subs.indexOf(s); if (i >= 0) a.subs.splice(i, 1); });
+  if (a.known) Promise.resolve().then(s); // after the demo has finished building, like an observer's first report
+};
+Ctx.prototype.glDpr = function (cap) { var a = this.stage._at; return Math.min(a && (a.insp || a.hi) ? cap || 2 : 1, window.devicePixelRatio || 1); }; // shader tiles: 1 while idle, up to 2 while engaged or in the inspector
+Ctx.prototype.onDpr = function (fn) { // fn() when glDpr changes (the tile became engaged or idle): refit the canvas; the tile gets frames to redraw
+  var a = this.stage._at; if (!a) return;
+  a.dpr.push(fn);
+  this.offs.push(function () { var i = a.dpr.indexOf(fn); if (i >= 0) a.dpr.splice(i, 1); });
+};
+Ctx.prototype.settle = function (ms) { var a = this.stage._at; if (a) { a.calm = Math.min(ms, AT.IDLE); atUpdate(a); } }; // an autoplay tile sleeps after ms without input, not 20 s (the inspector copy never sleeps)
+Ctx.prototype.glDrawn = function () { var a = this.stage._at; if (a && !a.drawn) { a.drawn = true; if (a.gl && AT.soft) atUpdate(a); } };
 Ctx.prototype.destroy = function () {
   this.offs.forEach(function (f) { f(); }); this.offs = [];
   var m = this.mine; loops = loops.filter(function (l) { return m.indexOf(l) < 0; });
@@ -1227,6 +1422,7 @@ demos['tilt-card'] = function (st, x) {
   var scene = st.firstChild, card = $('.tcard', st), shadow = $('.tshadow', st), chip = $('.t-chip', st);
   var S = { rx: { p: 0, v: 0, t: 0 }, ry: { p: 0, v: 0, t: 0 }, px: { p: 0, v: 0, t: 0 }, py: { p: 0, v: 0, t: 0 }, sc: { p: 1, v: 0, t: 1 }, go: { p: 0, v: 0, t: 0 } };
   var touched = false, last = 0;
+  x.settle(8000);   // the idle sway sleeps after 8 s without input
   x.pointer(scene, {
     move: function (px, py, e, r) {
       touched = true;
@@ -1236,8 +1432,10 @@ demos['tilt-card'] = function (st, x) {
     },
     leave: function () { S.rx.t = S.ry.t = S.px.t = S.py.t = 0; S.sc.t = 1; S.go.t = 0; }
   });
-  x.loop(function (t) {
-    var dt = clamp((t - last) / 1000, 0, .033); last = t;
+  var clk = 0;
+  x.loop(function (t0) {
+    var dt = clamp((t0 - last) / 1000, 0, .033); last = t0; clk += dt * 1000;
+    var t = clk;   // its own clock: after a sleep the sway goes on where it stopped
     if (!touched && !RM) { S.ry.t = Math.sin(t / 1100) * 14; S.rx.t = Math.cos(t / 1400) * 10; S.px.t = S.ry.t / 25; S.py.t = -S.rx.t / 25; S.go.t = .6; }
     for (var k in S) spring(S[k], dt);
     var cs = card.style;
@@ -1569,7 +1767,7 @@ demos['progressive-blur'] = function (st, x) {
   var cols = ['#c8ff2e', '#ff4fa3', '#3de0ff', '#ffd23a', '#9a7bff', '#ff7a3d', '#4dffb0'], items = ['Moodboard', 'Type specimen', 'Colour study', 'Motion test', 'Icon set', 'Launch page', 'Brand kit', 'Poster draft', 'Wireframes', 'Style tiles', 'Prototype', 'Handoff notes'], rows = '';
   items.forEach(function (n, i) { rows += '<div class="pb-r" style="--cc:' + cols[i % cols.length] + '"><i></i><div>' + n + '<span>' + (3 + i * 2) + ' files, edited today</span></div></div>'; });
   function edge(cls) {
-    var n = 6, bl = [.5, 1, 2, 4, 8, 16], h = '';
+    var n = 3, bl = [1, 4, 16], h = '';   // three backdrop blurs per edge (it was six): about the same ramp, half the layers
     for (var i = 0; i < n; i++) {
       var a = i / n * 100, b = (i + 1) / n * 100, c = (i + 2) / n * 100, d = (i + 3) / n * 100;
       var m = 'linear-gradient(to bottom, transparent ' + a + '%, #000 ' + b + '%, #000 ' + Math.min(c, 100) + '%, transparent ' + Math.min(d, 100) + '%)';
@@ -1580,19 +1778,23 @@ demos['progressive-blur'] = function (st, x) {
   }
   st.innerHTML = '<div class="pb"><div class="pb-s">' + rows + rows + '</div>' + edge('b') + edge('t') + '</div>';
   var s = x.scrollArea($('.pb-s', st)), dir = 1, hold = 0;
+  x.settle(8000);   // the idle drift sleeps after 8 s without input
   x.on(s, 'wheel', function () { hold = 120; }, { passive: true }); x.on(s, 'pointerdown', function () { hold = 200; }); x.on(s, 'touchmove', function () { hold = 200; }, { passive: true });
   x.loop(function () { if (RM || x.engaged()) return; /* engaged: the list is yours, the idle drift stops */ if (hold > 0) { hold--; return; } s.scrollTop += .5 * dir; if (s.scrollTop + s.clientHeight >= s.scrollHeight - 1) dir = -1; else if (s.scrollTop <= 0) dir = 1; });
 };
-CODE['progressive-blur'] = '/* stack layers; each blurs a bit more and is masked to its own band */\n.edge { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none; }\n.edge i { position: absolute; inset: 0; }\n.edge i:nth-child(1) { backdrop-filter: blur(.5px);\n  mask-image: linear-gradient(to bottom, transparent 0%,  #000 16.6%, #000 33%, transparent 50%); }\n.edge i:nth-child(2) { backdrop-filter: blur(1px);\n  mask-image: linear-gradient(to bottom, transparent 16%, #000 33%, #000 50%, transparent 66%); }\n.edge i:nth-child(3) { backdrop-filter: blur(2px);\n  mask-image: linear-gradient(to bottom, transparent 33%, #000 50%, #000 66%, transparent 83%); }\n.edge i:nth-child(4) { backdrop-filter: blur(4px);\n  mask-image: linear-gradient(to bottom, transparent 50%, #000 66%, #000 83%, transparent 100%); }\n.edge i:nth-child(5) { backdrop-filter: blur(8px);\n  mask-image: linear-gradient(to bottom, transparent 66%, #000 83%); }\n.edge i:nth-child(6) { backdrop-filter: blur(16px);\n  mask-image: linear-gradient(to bottom, transparent 83%, #000 100%); }';
+CODE['progressive-blur'] = '/* three stacked layers; each blurs more and is masked to its own band (more layers give a smoother ramp,\n   but each one is another backdrop blur to paint) */\n.edge { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none; }\n.edge i { position: absolute; inset: 0; }\n.edge i:nth-child(1) { backdrop-filter: blur(1px);\n  mask-image: linear-gradient(to bottom, transparent 0%, #000 33%, #000 67%, transparent 100%); }\n.edge i:nth-child(2) { backdrop-filter: blur(4px);\n  mask-image: linear-gradient(to bottom, transparent 33%, #000 67%, #000 100%); }\n.edge i:nth-child(3) { backdrop-filter: blur(16px);\n  mask-image: linear-gradient(to bottom, transparent 67%, #000 100%); }';
 
 demos['gooey-filter'] = function (st, x) {
   var bs = '', sizes = [64, 38, 30, 44, 26, 34, 52];
   sizes.forEach(function (s, i) { bs += '<i class="gy-b" style="width:' + s + 'px;height:' + s + 'px;background:' + (i === 0 ? '#c8ff2e' : ['#9a7bff', '#3de0ff', '#ff4fa3', '#9a7bff', '#3de0ff'][i % 5]) + '"></i>'; });
   st.innerHTML = '<div class="gy"><div class="gy-g">' + bs + '</div><div class="gy-lab">Lime blob follows you. Bring it near the others.</div></div>';
   var gy = $('.gy', st), blobs = [].slice.call(st.querySelectorAll('.gy-b')), mx = null, my = 0, cx = 0, cy = 0, init = false;
+  x.settle(8000);   // the idle orbit sleeps after 8 s without input
+  var clk = 0, lt = 0;
   x.pointer(gy, { move: function (px, py) { mx = px; my = py; }, leave: function () { mx = null; } });
-  x.loop(function (t) {
-    if (RM) t = 0; // reduced motion: no idle orbit
+  x.loop(function (t0) {
+    clk += lt ? Math.min(50, t0 - lt) : 0; lt = t0;   // its own clock: after a sleep the orbit goes on where it stopped
+    var t = RM ? 0 : clk; // reduced motion: no idle orbit
     var W = gy.clientWidth, H = gy.clientHeight, mid = [W / 2, H * .46];
     if (!init) { cx = mid[0]; cy = mid[1]; init = true; }
     var tx = mx === null ? mid[0] + Math.cos(t / 1300) * W * .3 : mx, ty = mx === null ? mid[1] + Math.sin(t / 1700) * H * .25 : my;
@@ -3628,12 +3830,13 @@ demos['fluid-cursor'] = function (st, x) {
   var W = 0, H = 0, vel = null, dye = null, prs = null, dv = null, cu = null, seeded = false;
   function res(r) { var a = cv.width / cv.height, lo = Math.round(r), hi = Math.round(r * (a < 1 ? 1 / a : a)); return a >= 1 ? [hi, lo] : [lo, hi]; }
   function size() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight;
+    var dpr = x.glDpr(2), w = box.clientWidth, h = box.clientHeight;   // DPR 1 in the gallery
     if (!w || !h || gl.isContextLost()) return;
-    var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    var cw = Math.round(w * dpr), ch = Math.round(h * dpr), same = vel && w === W && h === H;
     W = w; H = h;
     if (vel && cw === cv.width && ch === cv.height) return;
     cv.width = cw; cv.height = ch;
+    if (same) return;   // only the DPR changed (engaged or idle): the simulation keeps its buffers and its ink
     try {
       [vel, dye, prs].forEach(function (d) { if (d) { kill(d.r); kill(d.w); } }); [dv, cu].forEach(function (f) { if (f) kill(f); });
       var s = res(128), d = res(Math.min(512, Math.min(cw, ch)));
@@ -3691,7 +3894,7 @@ demos['fluid-cursor'] = function (st, x) {
   });
   x.on(box, 'blur', function () { kp = null; });
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
-  size();
+  size(); x.onDpr(size);
 
   x.loop(function (t) {
     if (!vel || gl.isContextLost()) return;
@@ -4304,7 +4507,7 @@ demos['liquid-glass'] = function (st, x) {
   function aim(tx, ty) { var r = room(); P.x.t = clamp(tx, W / 2 - r[0], W / 2 + r[0]); P.y.t = clamp(ty, H / 2 - r[1], H / 2 + r[1]); }
   function fit() {
     var w = root.clientWidth, h = root.clientHeight; if (!w || !h || !alive) return;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = x.glDpr(2);   // DPR 1 in the gallery
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     var first = !W; W = w; H = h; base = clamp(Math.min(W, H) * .2, 30, 62);
     if (first) { P.x.p = P.x.t = W / 2 + Math.min(W * .3, room()[0]) * .4; P.y.p = P.y.t = H / 2; } else aim(P.x.t, P.y.t);
@@ -4349,6 +4552,7 @@ demos['liquid-glass'] = function (st, x) {
   x.on(root, 'blur', function () { if (!drag) LIFT.t = hover ? .35 : 0; });
   x.on(cv, 'webglcontextlost', function (e) { e.preventDefault(); fallback(); });
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
+  x.onDpr(fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive && W) { paintTex(); dirty = true; } });
   x.offs.push(function () { alive = false; var ext = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
   fit();
@@ -4433,11 +4637,11 @@ demos['metallic-paint'] = function (st, x) {
   var U = {}; ['R', 'T', 'M', 'H'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
   var W = 0, Hh = 0, lost = false;
   function fit() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    var dpr = x.glDpr(2), w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;   // DPR 1 in the gallery
     W = Math.round(w * dpr); Hh = Math.round(h * dpr); cv.width = W; cv.height = Hh; gl.viewport(0, 0, W, Hh);
   }
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(box); x.offs.push(function () { ro.disconnect(); }); }
-  fit();
+  fit(); x.onDpr(fit);
   x.on(cv, 'webglcontextlost', function (e) { e.preventDefault(); lost = true; });
   x.offs.push(function () { var ext = gl.isContextLost() ? null : gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); });
   // pointer in shader space: origin at centre, y up, 1 unit = the short side
@@ -5026,6 +5230,7 @@ demos['datamosh'] = function (st, x) {
   var BS = 16, GAIN = [0, 1, 1, 2];
   st.innerHTML = '<div class="dmo" tabindex="0" role="img" aria-label="Datamosh. Drag to smear, click to reset. Arrow keys smear, Enter resets."><div class="dmo-c"></div><span class="dmo-tag">I-frame</span></div>';
   var box = $('.dmo', st), tag = $('.dmo-tag', st);
+  x.settle(8000);   // the idle smear sleeps after 8 s without input; the pointer or scrolling back wakes it
   var src = document.createElement('canvas'), A = document.createElement('canvas'), B = document.createElement('canvas');
   var sg = src.getContext('2d'), ag = A.getContext('2d'), bg = B.getContext('2d');
   var W = 0, H = 0, cols = 0, rows = 0, T = 1.2, last = 0, acc = 0, tick = 0, frames = 0, hold = 40, seed = 1, calm = 0, burst = 0, bvx = 0, bvy = 0, act = 0;
@@ -5069,10 +5274,10 @@ demos['datamosh'] = function (st, x) {
     pvx = clamp(pvx + d[0] * 7, -16, 16); pvy = clamp(pvy + d[1] * 7, -16, 16);
   });
   x.on(box, 'blur', function () { if (kbIn) { kbIn = false; inside = false; } });
-  function step() {
+  function step(dtT) {
     tick++;
     var ox = dcx, oy = dcy, op = plx;
-    if (!RM) T += 1 / 60;
+    if (!RM) T += dtT;
     scene(T);
     if (hold > 0) { hold--; ag.drawImage(src, 0, 0); pvx = pvy = 0; return; }
     var ddx = dcx - ox, ddy = dcy - oy, dpx = plx - op, moving = inside && Math.abs(pvx) + Math.abs(pvy) > .5;
@@ -5107,20 +5312,21 @@ demos['datamosh'] = function (st, x) {
   }
   x.loop(function (t) {
     if (!W) return;
-    acc = Math.min(acc + clamp((t - last) / 1000, 0, .05), 2 / 60); last = t;
-    var ran = false;
-    while (acc >= 1 / 60 - .001) { step(); acc -= 1 / 60; ran = true; }
+    var dt = clamp((t - last) / 1000, 0, .05), ran = false; last = t;
+    if (x.mode() < 3) { acc = 0; if (dt > 0) { step(Math.min(dt, 2 / 60)); ran = true; } }   // idle: one step per frame (about 30 Hz); the scene keeps its speed
+    else { acc = Math.min(acc + dt, 2 / 60); while (acc >= 1 / 60 - .001) { step(1 / 60); acc -= 1 / 60; ran = true; } }
     if (ran) { cv.g.imageSmoothingEnabled = (window.devicePixelRatio || 1) % 1 > 0; cv.g.drawImage(A, 0, 0); }
   });
 };
-CODE['datamosh'] = '// A, B: two canvases the size of the box (rounded up to whole 16 px blocks). src: the live scene.\nfunction tick() {                              // fixed 60 per second\n  drawScene(src);\n  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {\n    // 1. every block has its own whole-pixel motion vector, so neighbours tear apart\n    const g = [0, 1, 1, 2][hash(i >> 1, j >> 1, seed) & 3];\n    const vx = Math.round(mvx * g), vy = Math.round(mvy * g);   // mv: eased pointer velocity\n    // (the demo also adds a pull near the pointer, idle bursts, and moving shapes that carry their blocks)\n    // 2. it copies that piece of the LAST output, never the fresh picture\n    b.drawImage(A, i * 16 - vx, j * 16 - vy, 16, 16, i * 16, j * 16, 16, 16);\n  }\n  // 3. heal: a few runs of blocks get the fresh picture back, hard edged, no fading\n  for (let k = 0; k < 9; k++) {\n    const x = (Math.random() * cols | 0) * 16, y = (Math.random() * rows | 0) * 16;\n    const w = 16 * (1 + (Math.random() * 4 | 0));\n    b.drawImage(src, x, y, w, 16, x, y, w, 16);\n  }\n  [A, B] = [B, A]; [a, b] = [b, a];\n  out.drawImage(A, 0, 0);\n}\n// a click is the I-frame: the whole clean picture at once\nbox.addEventListener("click", () => a.drawImage(src, 0, 0));';
+CODE['datamosh'] = '// A, B: two canvases the size of the box (rounded up to whole 16 px blocks). src: the live scene.\nfunction tick() {   // 60 steps a second while in use; idle: one per frame at about 30 Hz, asleep after 8 s\n  drawScene(src);\n  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {\n    // 1. every block has its own whole-pixel motion vector, so neighbours tear apart\n    const g = [0, 1, 1, 2][hash(i >> 1, j >> 1, seed) & 3];\n    const vx = Math.round(mvx * g), vy = Math.round(mvy * g);   // mv: eased pointer velocity\n    // (the demo also adds a pull near the pointer, idle bursts, and moving shapes that carry their blocks)\n    // 2. it copies that piece of the LAST output, never the fresh picture\n    b.drawImage(A, i * 16 - vx, j * 16 - vy, 16, 16, i * 16, j * 16, 16, 16);\n  }\n  // 3. heal: a few runs of blocks get the fresh picture back, hard edged, no fading\n  for (let k = 0; k < 9; k++) {\n    const x = (Math.random() * cols | 0) * 16, y = (Math.random() * rows | 0) * 16;\n    const w = 16 * (1 + (Math.random() * 4 | 0));\n    b.drawImage(src, x, y, w, 16, x, y, w, 16);\n  }\n  [A, B] = [B, A]; [a, b] = [b, a];\n  out.drawImage(A, 0, 0);\n}\n// a click is the I-frame: the whole clean picture at once\nbox.addEventListener("click", () => a.drawImage(src, 0, 0));';
 
 /* ===== port g3 ===== */
 demos['ripple-distortion'] = function (st, x) {
   st.innerHTML = '<div class="rpd" tabindex="0" role="button" aria-label="Water ripple. Click, drag or press Enter to send a ripple."><span class="rpd-hint">click or drag the water</span></div>';
   var box = st.firstChild, off = document.createElement('canvas'), og = off.getContext('2d', { willReadFrequently: true });
   var W = 0, H = 0, cw = 0, ch = 0, src = null, img = null, out = null, R = [], hover = false, idle = performance.now(), lastSpawn = -1e4, sx0 = -1e4, sy0 = -1e4, active = false, dirty = true;
-  var SPEED = 190, WAVE = 34, WIDTH = 16, AMP = 5.5, LIFE = 2.8;
+  var SPEED = 190, WAVE = 34, WIDTH = 16, AMP = 5.5, LIFE = 2.8, lastT = 0;
+  x.settle(8000);   // the idle ripples sleep after 8 s without input
   function paint() {
     var w = cw, h = ch, fs = Math.min(w * .24, h * .36), gx;
     og.setTransform(W / w, 0, 0, H / h, 0, 0);
@@ -5164,8 +5370,10 @@ demos['ripple-distortion'] = function (st, x) {
   });
   if (!RM && cw) spawn(cw / 2, ch / 2, .9, performance.now());
   x.loop(function (t) {
+    var gap = lastT ? t - lastT : 16; lastT = t;
+    if (gap > 400) { idle += gap; R.forEach(function (r) { r.b += gap; if (r.k) r.k += gap; }); }   // it slept or was off screen: the ripples carry on where they stopped
     if (!out || !src) return;
-    if (!hover && !RM && t - idle > 1900) { idle = t; spawn(cw * (.15 + Math.random() * .7), ch * (.15 + Math.random() * .7), .75, t); }
+    if (!hover && !RM && !R.length && t - idle > 1900) { idle = t; spawn(cw * (.15 + Math.random() * .7), ch * (.15 + Math.random() * .7), .75, t); }   // idle: a new ripple only once the last one has died
     var fx = W / cw, fy = H / ch, sc = (fx + fy) / 2, P = [], i;
     for (i = R.length - 1; i >= 0; i--) {
       var r = R[i], age = Math.max(0, (t - r.b) / 1000), kill = r.k ? 1 - (t - r.k) / 200 : 1;
@@ -5179,7 +5387,7 @@ demos['ripple-distortion'] = function (st, x) {
       P.push({ x: r.x * fx, y: r.y * fy, f: f, lim: lim, tw: r.tw, th: r.th, o2: (f + lim) * (f + lim), i2: f > lim ? (f - lim) * (f - lim) : 0, top: r.y * fy - f - lim, bot: r.y * fy + f + lim });
     }
     if (!P.length) {
-      if (active || dirty) { out.set(src); cv.g.putImageData(img, 0, 0); active = false; dirty = false; }
+      if (active || dirty) { out.set(src); cv.g.putImageData(img, 0, 0); if (active) idle = t; active = false; dirty = false; }   // the idle rest starts when the last ripple dies
       return;
     }
     active = true; dirty = false;
@@ -7440,7 +7648,8 @@ function adv1Gl(x, host, o) {
   function fit() {
     if (!cv) return;
     var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    var s = o.size(w, h), cw = Math.max(1, Math.round(s[0])), ch = Math.max(1, Math.round(s[1]));
+    var s = o.size(w, h), cap = x.glDpr(2), k = Math.sqrt(Math.min(1, w * h * cap * cap / (s[0] * s[1]))); // device pixels: at most DPR 1 in the gallery, 2 in the inspector
+    var cw = Math.max(1, Math.round(s[0] * k)), ch = Math.max(1, Math.round(s[1] * k));
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; if (R && R.resize) R.resize(cw, ch); }
     dirty = true;
   }
@@ -7473,6 +7682,7 @@ function adv1Gl(x, host, o) {
   } else { near = true; make(); }
   x.offs.push(function () { gone = true; release(); });
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
+  x.onDpr(fit);
   x.loop(function (t) {
     var gap = last ? t - last : 16.7, dt = Math.min(.05, gap / 1000); last = t;
     if (!cv && near && !dead && !gone) make();
@@ -7481,11 +7691,12 @@ function adv1Gl(x, host, o) {
     var ch = o.tick(dt);
     if (!R) return;
     if (ch !== false || dirty) {
-      dirty = false; R.draw();
+      dirty = false; R.draw(); x.glDrawn();
       if (!cv.classList.contains('on')) { var c = cv; requestAnimationFrame(function () { c.classList.add('on'); }); }
     }
-    // slow-frame guard: a smoothed frame gap over 25 ms for a second lowers the scale; a single long gap (a pause, a tab switch) is skipped
-    if (gap > 400) { avg = slowMs = 0; return; }
+    // slow-frame guard: a smoothed frame gap over 25 ms for a second lowers the scale; a single long gap (a pause, a tab switch) is skipped,
+    // and so are idle frames (30 fps on purpose)
+    if (gap > 400 || x.mode() < 3) { avg = slowMs = 0; return; }
     avg = avg ? avg * .85 + gap * .15 : gap;
     slowMs = avg > 25 ? slowMs + gap : 0;
     if (slowMs > 1000 && o.slow) { var r = 16.7 / avg; slowMs = 0; avg = 0; if (o.slow(r)) fit(); }
@@ -7904,7 +8115,7 @@ function adv3Gl(x, host, o) {
   function size() {
     if (!S.gl) return;
     var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    S.dpr = Math.min(o.dpr || 1.5, window.devicePixelRatio || 1);
+    S.dpr = Math.min(o.dpr || 1.5, x.glDpr(2));   // DPR 1 in the gallery
     var cw = Math.round(w * S.dpr), ch = Math.round(h * S.dpr);
     if (S.cv.width !== cw || S.cv.height !== ch) { S.cv.width = cw; S.cv.height = ch; }
     S.W = w; S.H = h; S.gl.viewport(0, 0, cw, ch);
@@ -7937,10 +8148,11 @@ function adv3Gl(x, host, o) {
     S.gl = gl; S.cv = cv; size();
   }
   S.ready = function () { if (S.dead || S.failed) return false; if (!S.gl) build(); return !!S.gl; };
-  S.draw = function () { S.gl.drawArrays(S.gl.TRIANGLES, 0, 3); };
+  S.draw = function () { S.gl.drawArrays(S.gl.TRIANGLES, 0, 3); x.glDrawn(); };
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
-  x.timer(function () { if (x.vis) S.away = 0; else if (++S.away >= 1) release(); }, 1000);
-  x.offs.push(function () { S.dead = true; release(); });
+  x.onDpr(size);
+  x.onAct(function (on) { clearTimeout(S.away); S.away = on ? 0 : setTimeout(release, 1000); }, true);   // about 1 s after it leaves the screen
+  x.offs.push(function () { S.dead = true; clearTimeout(S.away); release(); });
   return S;
 }
 function adv3Ease(k, dt) { return 1 - Math.pow(1 - k, dt * 60); } // a per-frame lerp factor at 60 fps, the same at any frame rate
@@ -8503,7 +8715,7 @@ function adv5Gl(x, host, o) {
   function fit() {
     var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; W = w; H = h;
     if (!cur) return;
-    var s = Math.min(Math.min(2, window.devicePixelRatio || 1), Math.sqrt((o.px || 1.4e6) / (w * h)));
+    var s = Math.min(x.glDpr(2), Math.sqrt((o.px || 1.4e6) / (w * h)));   // DPR 1 in the gallery, up to 2 in the inspector
     var pw = Math.max(1, Math.round(w * s)), ph = Math.max(1, Math.round(h * s));
     if (cur.cv.width !== pw || cur.cv.height !== ph || !cur.sized) { cur.cv.width = pw; cur.cv.height = ph; cur.sized = true; cur.r.size(pw, ph, w, h); }
     if (o.onSize) o.onSize(w, h);
@@ -8523,6 +8735,7 @@ function adv5Gl(x, host, o) {
   function again() { if (near) up(); }
   function down() { glbGive(host); if (!cur) return; var c = cur; cur = null; if (!c.dead) lose(c.gl); c.cv.remove(); }
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(host); x.offs.push(function () { ro.disconnect(); }); }
+  x.onDpr(function () { fit(); if (cur && o.onUp) o.onUp(); });   // onUp marks a still tile dirty, so it draws at the new size
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (en) {
       near = en[en.length - 1].isIntersecting;
@@ -8537,7 +8750,7 @@ function adv5Gl(x, host, o) {
       if (cur && cur.dead) { down(); if (++lost > 4) { failed = true; o.fail(); return false; } up(); }
       if (!cur && near) up(); // the budget took it, or made it wait
       if (!cur || !cur.sized) return false;
-      cur.r.draw(); return true;
+      cur.r.draw(); x.glDrawn(); return true;
     },
     w: function () { return W; }, h: function () { return H; }
   };
@@ -10413,9 +10626,7 @@ CODE['resizable-split-pane'] = [
 /* ===== new 28: bottom sheet, swipe actions, typing indicator, password strength meter, border beam, animated beam, aurora background ===== */
 /* CSS-only loops: a class pauses their animations while the tile is off screen */
 function n28Pause(st, x, root) {
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (e) { root.classList.toggle('n28-off', !e[0].isIntersecting); }, { rootMargin: '80px' });
-  io.observe(st); x.offs.push(function () { io.disconnect(); });
+  x.onAct(function (on) { root.classList.toggle('n28-off', !on); });   // off screen or asleep: the animations hold their frame
 }
 
 demos['bottom-sheet'] = function (st, x) {
@@ -10924,34 +11135,34 @@ CODE['animated-beam'] = [
 ].join('\n');
 
 demos['aurora-background'] = function (st, x) {
-  st.innerHTML = '<div class="aur"><div class="aur-sky" aria-hidden="true"><div class="aur-band"></div><div class="aur-band b2"></div></div>' +
+  st.innerHTML = '<div class="aur"><div class="aur-sky" aria-hidden="true"><div class="aur-band"><i class="aur-c"></i><i class="aur-d"></i></div><div class="aur-band b2"><i class="aur-c"></i><i class="aur-d"></i></div></div>' +
     '<div class="aur-copy"><div class="aur-title">Northern lights</div><div class="aur-sub">Soft bands drift behind your hero</div></div></div>';
   n28Pause(st, x, $('.aur', st));
 };
 CODE['aurora-background'] = [
-  '<section class="hero"><div class="sky"><div class="band"></div></div><h1>Northern lights</h1></section>',
+  '<section class="hero"><div class="sky"><div class="band"><i class="c"></i><i class="d"></i></div></div><h1>Northern lights</h1></section>',
   '',
   '.hero { position: relative; overflow: hidden; background: #0b0c10; }',
   '/* fade the light out toward the edges */',
   '.sky { position: absolute; inset: -20%;',
   '  mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); }',
-  '.band { position: absolute; inset: 0; filter: blur(14px) saturate(1.5);',
-  '  /* dark stripes over colour stripes: the gaps between the dark ones become the bands */',
-  '  background-image:',
-  '    repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%),',
-  '    repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%);',
-  '  background-size: 300% 200%, 200% 100%;',
-  '  animation: drift 22s linear infinite; }',
-  '@keyframes drift { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }',
-  '@media (prefers-reduced-motion: reduce) { .band { animation: none; } }'
+  '.band { position: absolute; inset: 0; overflow: hidden; filter: blur(14px) saturate(1.5); }',
+  '/* colour stripes, and dark stripes over them: the gaps between the dark ones become the bands.',
+  '   Each sits on a layer 5 times the band width and slides by transform, so nothing repaints */',
+  '.band i { position: absolute; left: 0; top: 0; width: 500%; height: 100%; will-change: transform; }',
+  '.c { background: repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%) 0 50% / 40% 100%;',
+  '  animation: drift-c 14.667s linear infinite; }',
+  '.d { background: repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%) 0 50% / 60% 200%;',
+  '  animation: drift-d 11s linear infinite; }',
+  '/* each loop moves exactly one gradient tile, so it wraps without a jump */',
+  '@keyframes drift-c { from { transform: translateX(-10%); } to { transform: translateX(-50%); } }',
+  '@keyframes drift-d { from { transform: translateX(-20%); } to { transform: translateX(-80%); } }',
+  '@media (prefers-reduced-motion: reduce) { .band i { animation: none; } }'
 ].join('\n');
 /* ===== new 28: glitch text, neon text glow, CRT scanlines, Dynamic Island morph, wheel picker, rubber-band overscroll, swipeable card stack ===== */
 /* calls fn(true or false) when the tile comes on or goes off screen; the observer goes with the demo */
-function n28Vis(st, x, fn) {
-  if (!('IntersectionObserver' in window)) { fn(true); return; }
-  var io = new IntersectionObserver(function (e) { fn(e[0].isIntersecting); }, { rootMargin: '80px' });
-  io.observe(st); x.offs.push(function () { io.disconnect(); });
-}
+function n28Vis(st, x, fn) { x.onAct(fn); } // on screen and awake (see Attention); off screen or asleep: false
+function n28Near(st, x, fn) { x.onAct(fn, true); } // only on or off screen: for tiles that give back a WebGL context when false (their x.raf frames sleep on their own)
 
 demos['glitch-text'] = function (st, x) {
   st.innerHTML = '<div class="glt"><div class="glt-scan" aria-hidden="true"></div><div class="glt-word" data-text="SIGNAL LOST">SIGNAL LOST</div></div>';
@@ -12424,12 +12635,12 @@ demos['reaction-diffusion'] = function (st, x) {
     if (S && gh === GH) return false;
     GH = gh; S = GW * GH; cv.width = GW; cv.height = GH;
     U = new Float32Array(S); V = new Float32Array(S); U2 = new Float32Array(S); V2 = new Float32Array(S);
-    img = g.createImageData(GW, GH); D = img.data;
+    img = g.createImageData(GW, GH); D = img.data; ref = new Float32Array(S);
     for (var p = 0; p < S; p++) D[p * 4 + 3] = 255;
     return true;
   }
   var F = 0.0545, K = 0.062, DU = 0.7, DV = 0.35, ITERS = 14;
-  var paint = null, born = 0, fading = false, fadeT = 0, now = performance.now(), lastT = 0;
+  var paint = null, born = 0, fading = false, fadeT = 0, now = performance.now(), lastT = 0, warm = 0, still = false, chk = 0, ref = null;
   /* colour ramp: ink -> violet -> cyan -> cream */
   var LUT = new Uint8ClampedArray(256 * 3), stops = [[0, 15, 15, 18], [0.35, 60, 36, 107], [0.7, 61, 224, 255], [1, 237, 237, 236]];
   for (var i = 0; i < 256; i++) {
@@ -12445,7 +12656,7 @@ demos['reaction-diffusion'] = function (st, x) {
     }
   }
   function seed() {
-    U.fill(1); V.fill(0);
+    U.fill(1); V.fill(0); still = false; chk = 0;
     for (var n = 0; n < 26; n++) dab(8 + Math.floor(Math.random() * (GW - 16)), 8 + Math.floor(Math.random() * (GH - 16)), 3 + Math.floor(Math.random() * 4));
     born = now;
   }
@@ -12484,7 +12695,21 @@ demos['reaction-diffusion'] = function (st, x) {
     if (!S) return;
     if (RM) { seed(); for (var n = 0; n < 1400; n++) step(); render(); return; }
     if (fading) return; fading = true; cv.classList.add('rdf-fade');
-    fadeT = setTimeout(function () { seed(); for (var n = 0; n < 220; n++) step(); render(); cv.classList.remove('rdf-fade'); fading = false; }, 600);
+    fadeT = setTimeout(function () { seed(); warm = 220; grow(); }, 600);
+  }
+  function grow() { /* the 220 warm-up steps run in chunks of 55, one task each, so the restart is no long task */
+    for (var n = 0; n < 55 && warm > 0; n++, warm--) step();
+    if (warm > 0) { fadeT = setTimeout(grow, 0); return; }
+    render(); cv.classList.remove('rdf-fade'); fading = false;
+  }
+  /* once the coral has filled in it only creeps: about every 20 frames compare V; when the mean change is tiny, an idle
+     tile stops stepping (its picture is already the last frame). Engaged, a stroke, a restart or a new size run it again */
+  function settled() {
+    if (++chk < 20) return still;
+    chk = 0; var sum = 0;
+    for (var i = 0; i < S; i++) { var d = V[i] - ref[i]; sum += d < 0 ? -d : d; }
+    ref.set(V);
+    return (still = sum / S < 0.005 && now - born > 8000);   // 8 s after a seed or a stroke at the earliest: the mean hides a small regrowth
   }
   x.offs.push(function () { clearTimeout(fadeT); });
   function boot() { seed(); for (var n = 0; n < (RM ? 1400 : 260); n++) step(); render(); }
@@ -12495,7 +12720,8 @@ demos['reaction-diffusion'] = function (st, x) {
     var gap = lastT ? t - lastT : 16; lastT = t;
     if (gap > 400) born += gap;   // it was off screen: the clock does not run on, so it never restarts the moment it returns
     now = t;
-    if (!S || (RM && !paint)) return;
+    if (!S || (RM && !paint) || warm > 0) return;
+    if (still && !paint && x.mode() < 3) return;   // stable and nobody is using it: hold the picture
     if (paint) {
       var lx = paint.lx == null ? paint.x : paint.lx, ly = paint.ly == null ? paint.y : paint.ly, nn = Math.max(1, Math.ceil(Math.hypot(paint.x - lx, paint.y - ly) / 4));
       for (var q = 1; q <= nn; q++) brush(Math.round(lx + (paint.x - lx) * q / nn), Math.round(ly + (paint.y - ly) * q / nn));
@@ -12503,6 +12729,7 @@ demos['reaction-diffusion'] = function (st, x) {
     }
     for (var n = 0; n < ITERS; n++) step();
     render();
+    if (paint) still = false; else settled();
     if (!paint && !fading && now - born > 26000) restart();   // endless loop: grow for 26 s, then start fresh
   });
   function cell(e) { var r = cv.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - r.left) / r.width * GW), 0, GW - 1), y: clamp(Math.floor((e.clientY - r.top) / r.height * GH), 0, GH - 1) }; }
@@ -17999,6 +18226,7 @@ demos['siri-edge-glow'] = function (st, x) {
     if (window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)')) root.style.setProperty('--sig-spring', 'linear(' + pts.join(', ') + ')');
   })();
   var on = false, vis = true, idleT = 0, offT = 0, userUntil = 0;
+  x.settle(7000);   // one idle pass (wake at 2.4 s, let go at 5.6 s), then it sleeps before the next wake at 8 s
   function set(o) {
     on = o; root.classList.toggle('sig-on', o); hit.setAttribute('aria-pressed', o ? 'true' : 'false');
     if (o && !RM) { content.classList.add('sig-squish'); T.set(function () { content.classList.remove('sig-squish'); }, 110); } // a quick 110 ms squeeze, then the spring back
@@ -18710,6 +18938,7 @@ CODE['light-beam-press-hold'] = [
 
 /* ---------- slider particle pop ---------- */
 demos['slider-particle-pop'] = function (st, x) {
+  var requestAnimationFrame = function (f) { return x.raf(f); }, cancelAnimationFrame = function (id) { x.caf(id); };   // frames under the tile's budget (x.raf)
   st.innerHTML = '<div class="spp">' +
     '<div class="spp-card">' +
     '<div class="spp-lbl">Concert tickets <span>450 kr each</span></div>' +
@@ -26958,13 +27187,12 @@ CODE['momentum-projected-corner-throw'] = [
    setInterval, requestAnimationFrame and the two observers, so closing its dialog (ctx.destroy) stops every one of them
    and nothing new can start afterwards. */
 function fxGuard(ctx) {
-  var dead = false, T = [], I = [], F = [], O = [];
+  var dead = false, T = [], I = [], O = [];
   function drop(a, id) { var i = a.indexOf(id); if (i >= 0) a.splice(i, 1); }
   ctx.offs.push(function () {
     dead = true;
-    T.forEach(function (id) { clearTimeout(id); }); I.forEach(function (id) { clearInterval(id); });
-    F.forEach(function (id) { cancelAnimationFrame(id); }); O.forEach(function (o) { o.disconnect(); });
-    T = []; I = []; F = []; O = [];
+    T.forEach(function (id) { clearTimeout(id); }); I.forEach(function (id) { clearInterval(id); }); O.forEach(function (o) { o.disconnect(); });
+    T = []; I = []; O = [];   // frames: ctx.raf ids, cancelled by the Ctx itself
   });
   function obs(K, cb, o) {
     if (dead) return { observe: function () {}, unobserve: function () {}, disconnect: function () {} };
@@ -26975,8 +27203,8 @@ function fxGuard(ctx) {
     clearTimeout: function (id) { clearTimeout(id); drop(T, id); },
     setInterval: function (fn, ms) { if (dead) return 0; var id = window.setInterval(function () { if (!dead) fn(); }, ms); I.push(id); return id; },
     clearInterval: function (id) { clearInterval(id); drop(I, id); },
-    raf: function (fn) { if (dead) return 0; var id = window.requestAnimationFrame(function (t) { drop(F, id); if (!dead) fn(t); }); F.push(id); return id; },
-    caf: function (id) { cancelAnimationFrame(id); drop(F, id); },
+    raf: function (fn) { if (dead) return 0; return ctx.raf(function (t, n) { if (!dead) fn(t, n); }); },   // under the tile's frame budget (Attention)
+    caf: function (id) { ctx.caf(id); },
     IO: function (cb, o) { return obs(window.IntersectionObserver, cb, o); },
     RO: function (cb) { return obs(window.ResizeObserver, cb); }
   };
@@ -28835,6 +29063,11 @@ demos['glass-lock-slab-swipe-up-unlock'] = function (st0, ctx) {
     }).observe(root);
   } else idleT = setTimeout(startAuto, 400);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+  ctx.settle(8000);   // the idle unlock demo sleeps after 8 s without input
+  ctx.onAct(function (on) {   // its glides run on wall-clock time: asleep, the ghost lets go (no jump on wake); awake, it starts again
+    if (!vis) return;
+    if (!on) { stopAuto(); clearTimeout(idleT); } else if (!drag && !auto) { clearTimeout(idleT); idleT = setTimeout(startAuto, 400); }
+  });
   fit();
 };
 CODE['glass-lock-slab-swipe-up-unlock'] = [
@@ -29890,8 +30123,8 @@ demos['ios-text-loupe'] = function (st0, ctx) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
   function setupGL(c) {   // program and textures on a new context; false when WebGL is missing or the shader fails
-    // preserveDrawingBuffer kept on purpose: without it Playwright WebKit captures a stale frame (the loupe missing or one pose behind)
-    try { gl = c.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true }) || c.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    // preserveDrawingBuffer only under test (TEST_PDB): without it Playwright WebKit captures a stale frame (the loupe missing or one pose behind)
+    try { gl = c.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: TEST_PDB }) || c.getContext('experimental-webgl'); } catch (e) { gl = null; }
     if (!gl) return false;
     var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), prog = null;
     if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
@@ -30136,7 +30369,7 @@ demos['ios-text-loupe'] = function (st0, ctx) {
   // ---------- idle demo, driven by the same fixed-step loop ----------
   // Press the start handle, sweep it left across the line (fast middle, ~450 pt/s peak [measured: 90 pt in 0.2 s]), dwell,
   // sweep back, step up a line and back, let go. Every other cycle drags the end handle to the line end and back.
-  var auto = null, idleT = 0, cycleN = 0;
+  var auto = null, idleT = 0, cycleN = 0, rested = false;
   function finAt(x, y) { fin.style.left = (scr[0] + x * px) + 'px'; fin.style.top = (scr[1] + y * px) + 'px'; }
   function ease(k) { var p = 3.3; return k < .5 ? .5 * Math.pow(2 * k, p) : 1 - .5 * Math.pow(2 - 2 * k, p); }
   function sm(k) { return k * k * (3 - 2 * k); }
@@ -30157,14 +30390,14 @@ demos['ios-text-loupe'] = function (st0, ctx) {
       S.push({ k: 'move', to: [e0[0] - 30, e0[1] + LP], d: .6, e: sm }, { k: 'wait', d: .4 });
       S.push({ k: 'move', to: [e0[0], e0[1]], d: .7, e: ease }, { k: 'wait', d: .3 });
     }
-    S.push({ k: 'lift' }, { k: 'sleep', d: 1.3 });
+    S.push({ k: 'lift' }, { k: 'sleep', d: 5 });
     return S;
   }
   function autoTick(dt) {
     var a = auto;
     for (var guard = 0; guard < 8; guard++) {
       var s = a.S[a.i];
-      if (!s) { cycleN++; a.S = script(cycleN); a.i = 0; a.t = 0; continue; }
+      if (!s) { cycleN++; if (cycleN >= 2 && ctx.mode() < 3) { stopAuto(); rested = true; kick(); return; } a.S = script(cycleN); a.i = 0; a.t = 0; continue; }   // two cycles, then it rests until the pointer comes in or it scrolls back into view
       if (s.k === 'press') { sel = { a: { l: sel0.a.l, x: sel0.a.x }, b: { l: sel0.b.l, x: sel0.b.x } }; car = false; a.f = s.at.slice(); finAt(a.f[0], a.f[1]); fin.className = 'tl-fin on'; grab(s.h, a.f[0], a.f[1], true); a.i++; a.t = 0; continue; }
       if (s.k === 'lift') { fin.className = 'tl-fin'; release(); a.i++; a.t = 0; continue; }
       if (s.k === 'sleep') {
@@ -30194,12 +30427,14 @@ demos['ios-text-loupe'] = function (st0, ctx) {
   function startAuto() {
     if (!vis || !W) return;
     if ((drag && !drag.auto) || press) { idle(); return; }
-    stopAuto();
+    stopAuto(); rested = false;
     if (rmOn) {   // Reduce Motion: no sweeping finger; the loupe simply stands over the start handle, a still of the interaction
       show(sel0.a.x, SL); LX.x = tgtX; LY.x = tgtY; LX.v = LY.v = 0; SC.x = 1; SC.v = 0; alpha = 1; rmStill = true; kick(); return;
     }
     cycleN = 0; auto = { S: script(0), i: 0, t: 0, f: [0, 0] }; kick();
   }
+  function unrest() { if (auto && auto.sleep) { auto.wake = true; kick(); } else if (rested && vis && !auto && !drag && !press) startAuto(); }   // the rest between cycles ends too
+  ctx.on(root, 'pointerenter', unrest); ctx.on(root, 'focusin', unrest);   // a rested demo plays again when the pointer or focus comes in
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       vis = es[es.length - 1].isIntersecting;
@@ -32080,6 +32315,7 @@ demos['ios-spatial-scene-parallax'] = function (st0, ctx) {
   var tx = 0, ty = 0, vx = 0, vy = 0, gx = 0, gy = 0, resp = .1;
   var src = 'none';   // none | auto | mouse | touch | key
   var DT = 1 / 240, acc = 0, last = 0, raf = 0, vis = true, frozen = false, at = 0;
+  ctx.settle(8000);   // the idle sway sleeps after 8 s without input
   function kick() { if (!raf && vis && built) { last = 0; raf = requestAnimationFrame(frame); } }
   function frame(t) {
     raf = 0; if (!vis) return;
@@ -35206,6 +35442,7 @@ CODE['ipad-pointer-morph-and-snap'] = [
 
 /* ---------- iPad pointer lift and highlight (Apple native, iPadOS 13.4 and later) ---------- */
 demos['ipad-pointer-lift-and-highlight'] = function (st0, fx) {
+  var requestAnimationFrame = function (f) { return fx.raf(f); }, cancelAnimationFrame = function (id) { fx.caf(id); };   // frames under the tile's budget (x.raf)
   st0.innerHTML = '<div class="apl"><div class="st"><div class="ip-dev"><div class="ip-scr" role="application" aria-label="iPad screen. Move the pointer over the toolbar buttons and the Dock icons, click to press."><div class="ip-bar"><span class="ip-btn ip-hl" data-kind="hl"><span class="ip-in"><i class="ip-chev"></i>Back</span></span><b class="ip-title">Notes</b><span class="ip-right"><span class="ip-btn ip-hl ip-sq" data-kind="hl"><span class="ip-in"><i class="ip-share"></i></span></span><span class="ip-btn ip-hl ip-sq" data-kind="hl"><span class="ip-in"><i class="ip-plus"></i></span></span></span></div><div class="ip-doc"><i style="width:62%"></i><i style="width:84%"></i><i style="width:71%"></i><i style="width:40%"></i></div><div class="ip-doc2" aria-hidden="true"></div><div class="ip-dock"><span class="ip-ic ip-msg" data-kind="lift" data-c="#34c759"><span class="ip-g"></span></span><span class="ip-ic ip-saf" data-kind="lift" data-c="#1e90ff"><span class="ip-g"></span></span><span class="ip-ic ip-mus" data-kind="lift" data-c="#ff3b5c"><span class="ip-g"></span></span><span class="ip-ic ip-mail" data-kind="lift" data-c="#2f8cff"><span class="ip-g"></span></span><span class="ip-ic ip-fil" data-kind="lift" data-c="#3aa3ff"><span class="ip-g"></span></span></div><div class="ip-plat" aria-hidden="true"><span class="ip-spec"></span></div></div></div><p class="ip-hint">Point at a toolbar button or a Dock icon</p></div></div>';
   var root = st0.firstChild;
   var tms = [];   // every timeout this demo starts, so destroy can clear them all
@@ -36038,6 +36275,7 @@ CODE['watch-honeycomb-app-grid'] = [
 
 /* ---------- venom button ---------- */
 demos['venom-button'] = function (st, x) {
+  var requestAnimationFrame = function (f) { return x.raf(f); }, cancelAnimationFrame = function (id) { x.caf(id); };   // frames under the tile's budget (x.raf)
   st.innerHTML = '<div class="vnb"><div class="vnb-stage"><div class="vnb-title" aria-hidden="true">SLIME</div><svg class="vnb-sv" aria-hidden="true" focusable="false"><defs></defs><g class="vnb-goo"><rect class="vnb-pill"></rect></g></svg><button class="vnb-btn" type="button"><span>Get tickets</span><svg class="vnb-tk" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3.5v2M15 7v2M15 10.5v2" stroke="currentColor" stroke-width="1.6"/></svg></button><p class="vnb-cap">Members go free.<br>Timed entry every 20 minutes.</p><canvas class="vnb-cv" aria-hidden="true"></canvas></div><div class="vnb-hint">Bring the cursor close, then pull away to snap the goo</div></div>';
   var NS = 'http://www.w3.org/2000/svg', uid = 0, root = st.firstChild;
   (function () {
@@ -36514,6 +36752,7 @@ demos['venom-button'] = function (st, x) {
     if (window.ResizeObserver) { var ro = new ResizeObserver(layout); ro.observe(stage); x.offs.push(function () { ro.disconnect(); }); }
     layout();
     n28Vis(root, x, function (v) { vis = v; if (vis) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+    x.settle(8000);   // the ghost glove sleeps after 8 s without input
     if (mq && mq.addEventListener) x.on(mq, 'change', function (ev) { RM = ev.matches; root.classList.toggle('vnb-rm', RM); if (RM) { wob = 0; draw(); } else kick(); });
     x.offs.push(function () { vis = false; clearTimeout(disarmT); if (raf) cancelAnimationFrame(raf); raf = 0; });
   })();
@@ -37329,6 +37568,7 @@ CODE['image-accordion'] = [
 
 /* ---------- depth-map parallax ---------- */
 demos['depth-map-parallax'] = function (st, x) {
+  var requestAnimationFrame = function (f) { return x.raf(f); }, cancelAnimationFrame = function (id) { x.caf(id); };   // frames under the tile's budget (x.raf)
   st.innerHTML = '<div class="dmp"><div class="dmp-stage"><div class="dmp-card"><div class="dmp-top"><span><b>No. 14</b> The winter issue</span><span class="dmp-nav">Stories <i>Stockists</i> <em>Subscribe</em></span></div><div class="dmp-copy"><h3>Come in from the cold</h3><p>Twelve glasshouses to spend the winter in, at 26&nbsp;&deg;C</p><span class="dmp-btn">Read the issue</span></div><div class="dmp-photo" tabindex="0" role="img" aria-label="A flat photo with a depth map. Move the pointer over it, or use the arrow keys, and near parts shift more than far parts."><svg class="dmp-cur" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14l3.6-3.4 2.6 5.6 2.2-1-2.6-5.4H12z" fill="#fff" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/></svg></div><div class="dmp-foot"><span class="dmp-hint">move over the photo</span><button type="button" class="dmp-chip" aria-pressed="false">depth map</button></div></div></div></div>';
   var root = st.firstChild, gone = false;
   var stage = root.querySelector('.dmp-stage'), photo = root.querySelector('.dmp-photo'), cv = null;
@@ -38099,6 +38339,7 @@ CODE['exploded-view-scroll'] = [
 
 /* ---------- liquid distortion scroll ---------- */
 demos['liquid-distortion-scroll'] = function (stg, xc) {
+  var requestAnimationFrame = function (f) { return xc.raf(f); }, cancelAnimationFrame = function (id) { xc.caf(id); };   // frames under the tile's budget (x.raf)
   stg.innerHTML = '<div class="lds"><div class="lds-box" tabindex="0" role="slider" aria-label="Liquid distortion scroll. Drag up or press the down arrow to scroll to the next section. Move the pointer to smear the photo." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="photo"><canvas class="lds-cv" aria-hidden="true"></canvas><svg class="lds-cur" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v16.2l4.1-3.9 2.7 6.3 2.6-1.1-2.7-6.2h5.7z"/></svg><div class="lds-bar" aria-hidden="true"><i></i></div><span class="lds-hint">drag up to scroll, move to smear</span></div></div>';
   var root = stg.firstChild;
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -38522,7 +38763,7 @@ demos['liquid-distortion-scroll'] = function (stg, xc) {
   }
   function kick() { if (!raf && visible && !document.hidden && cw) { prevT = 0; raf = requestAnimationFrame(frame); } }
 
-  n28Vis(root, xc, function (v) {
+  n28Near(root, xc, function (v) {
     visible = v; clearTimeout(farT);
     if (visible) { make(); kick(); } else { disarm(); if (raf) { cancelAnimationFrame(raf); raf = 0; } farT = setTimeout(release, 700); }
   });
@@ -43565,6 +43806,7 @@ CODE['android-circle-to-search'] = [
 
 /* ===== Heroes: pictures made of points and characters (particle portrait, dither explosion, ASCII animation) ===== */
 demos['particle-portrait'] = function (stg, xc) {
+  var requestAnimationFrame = function (f) { return xc.raf(f); }, cancelAnimationFrame = function (id) { xc.caf(id); };   // frames under the tile's budget (x.raf)
   stg.innerHTML = '<div class="ppt" tabindex="0" role="img" aria-label="Particle portrait. A photo of a young man with dark curly hair and a dark t-shirt, rebuilt from about twenty thousand small points with real depth, so the face sways gently in 3D in front of a big pixel headline. Moving the pointer over the face pushes the points away and they spring back. Click, Enter or Space plays the scroll: the camera pushes in until the face turns into a dot grid, then it dissolves into a speckle cloud.">' +
     '<canvas class="ppt-bg" aria-hidden="true"></canvas>' +
     '<div class="ppt-card" aria-hidden="true"><div class="ppt-ct">Remembered <i>week</i></div>' +
@@ -43941,7 +44183,8 @@ demos['particle-portrait'] = function (stg, xc) {
   if (!RM && window.matchMedia && matchMedia('(pointer: coarse)').matches) hint.textContent = 'tap, then drag over the face; tap again to dolly in';
   if (RM) { hint.textContent = 'reduced motion: a still dotted portrait, click to see the close-up'; render(0); }
   S.vis = false;   // the observer says when the tile is near the screen; only then is a WebGL context taken
-  n28Vis(root, xc, function (on) {
+  xc.settle(8000);   // the auto demo sleeps after 8 s without input; its context stays, so the still frame stays
+  n28Near(root, xc, function (on) {
     S.vis = on; clearTimeout(farT);
     if (on) { make(); start(); } else { stop(); disarm(); farT = setTimeout(release, 700); }
   });
@@ -43972,6 +44215,7 @@ CODE['particle-portrait'] = [
   'gl_PointSize = size * uF / (uD - p.z);'
 ].join('\n');
 demos['dither-explosion'] = function (stg, xc) {
+  var requestAnimationFrame = function (f) { return xc.raf(f); }, cancelAnimationFrame = function (id) { xc.caf(id); };   // frames under the tile's budget (x.raf)
   stg.innerHTML = '<div class="dxe" tabindex="0" role="button" aria-label="Eclipse drawn in dots. Press Enter to burst it.">' +
     '<canvas class="dxe-cv" aria-hidden="true"></canvas>' +
     '<svg class="dxe-ghost" viewBox="0 0 10 15" aria-hidden="true"><path d="M.6.6v11.6l2.9-2.7 1.9 4.4 1.7-.7-1.9-4.3h3.9z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>' +
@@ -44405,7 +44649,7 @@ demos['dither-explosion'] = function (stg, xc) {
     if (sleepT) { clearTimeout(sleepT); sleepT = 0; }
     last = 0; raf = requestAnimationFrame(frame);
   }
-  n28Vis(root, xc, function (on) {
+  n28Near(root, xc, function (on) {
     vis = on; clearTimeout(farT);
     if (vis) { make(); start(); }
     else {
@@ -44439,6 +44683,7 @@ CODE['dither-explosion'] = [
   'vec2 p = aHome + dir * mix(s0, s1, along) + vec2(-dir.y, dir.x) * across;'
 ].join('\n');
 demos['ascii-animation'] = function (stg, xc) {
+  var requestAnimationFrame = function (f) { return xc.raf(f); }, cancelAnimationFrame = function (id) { xc.caf(id); };   // frames under the tile's budget (x.raf)
   stg.innerHTML = '<div class="asa"><div class="asa-fr" tabindex="0" role="img" aria-label="A horse and rider galloping, drawn live in pale text characters on a dark panel, after Muybridge\'s 1878 photographs. Hover or drag to slow it down, click or press Enter to see the source silhouette.">' +
     '<canvas class="asa-cv" aria-hidden="true"></canvas><div class="asa-hd" aria-hidden="true">EVERY STRIDE<br>CLOCKED</div>' +
     '<div class="asa-sp" aria-hidden="true"><b>x1.0</b><i>speed</i></div><div class="asa-cap" aria-hidden="true">All four hooves off the ground</div>' +
@@ -44670,7 +44915,8 @@ demos['ascii-animation'] = function (stg, xc) {
   }
 
   /* ---------- loop: continuous phase, every display frame, paused offscreen ---------- */
-  var raf = 0, last = 0, visible = false;
+  var raf = 0, last = 0, lastR = 0, visible = false;
+  xc.settle(8000);   // the gallop sleeps after 8 s without input
   function step(dt) {
     speed += (target - speed) * (1 - Math.exp(-dt * 5));
     phase = (phase + dt * speed / STRIDE) % 1;
@@ -44683,10 +44929,11 @@ demos['ascii-animation'] = function (stg, xc) {
   function frame(t) {
     raf = 0;
     var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
-    step(dt); render(dt);
+    step(dt);
+    if (xc.mode() >= 3 || !lastR || t - lastR >= 50) { lastR = t; render(dt); }   // idle: the read-back and the glyphs at about 15 Hz; engaged: every frame
     if (visible && !gone && !RMQ.matches) raf = requestAnimationFrame(frame);
   }
-  function wake() { if (!raf && visible && !gone && !RMQ.matches) { last = 0; raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf && visible && !gone && !RMQ.matches) { last = 0; lastR = 0; raf = requestAnimationFrame(frame); } }
   var stillPhase = 0.15;                                                        // reduced motion: Muybridge's airborne frame, held; arrows step it by hand
   function still() { if (raf) { cancelAnimationFrame(raf); raf = 0; } phase = stillPhase; speed = target = 1; reveal = revealHold > 0 ? 1 : 0; render(0); }
   function start() {
@@ -48781,7 +49028,7 @@ demos['fluid-ink-text'] = function (fxSt, fxC) {
 
   function resize() {
     if (!gl) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = fxC.glDpr(2);   // DPR 1 in the gallery
     var w = Math.max(2, Math.round((root.clientWidth || 320) * dpr)), h = Math.max(2, Math.round((root.clientHeight || 260) * dpr));
     needResize = false;
     if (w === W && h === H) return;
@@ -48960,6 +49207,7 @@ demos['fluid-ink-text'] = function (fxSt, fxC) {
   fxC.on(document, 'visibilitychange', function () { show(onScreen && !document.hidden); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { needResize = true; kick(); }).observe(root);
   else fxC.on(window, 'resize', function () { needResize = true; kick(); });
+  fxC.onDpr(function () { needResize = true; kick(); });
   show(onScreen && !document.hidden);
   // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
   // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
@@ -52007,8 +52255,9 @@ demos['thrown-physical-cards'] = function (fxSt, fxC) {
     if (!v) { if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(idleT); stopAuto(); if (joint) release(); pend = null; arm(false); }
     else { if (!asleep) wake(); scheduleAuto(2600); }
   }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setVis(es[es.length - 1].isIntersecting); }).observe(root);
-  fxC.on(document, 'visibilitychange', function () { setVis(!document.hidden); });
+  var ioVis = !('IntersectionObserver' in window);
+  if (!ioVis) new IntersectionObserver(function (es) { ioVis = es[es.length - 1].isIntersecting; setVis(ioVis && !document.hidden); }).observe(root);
+  fxC.on(document, 'visibilitychange', function () { setVis(ioVis && !document.hidden); });   // a tab switch keeps an off-screen tile stopped
 
   // ---------- start ----------
   initScene();

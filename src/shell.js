@@ -270,7 +270,7 @@ CATS.forEach(function (c) {
         '<div class="foot"><button class="name" aria-label="Open ' + esc(e.name) + '"><i class="d"></i><span class="t">' + esc(e.name) + '</span></button>' +
         '<button class="fx-open" type="button" tabindex="-1" aria-label="Open details for ' + esc(e.name) + '" data-tip="Open details">' + svgI(ICON.open) + '</button></div>';
       var stage = $('.stage', card);
-      if (e.live) { var cx = new Ctx(stage); demos[e.id](stage, cx); e.cx = cx; }
+      if (e.live) { card._fx = e; stage.innerHTML = still(e); }   // the still stands in until the demo is built (mountCard below)
       else { stage.innerHTML = still(e); stage.classList.add('nodemo'); stage.addEventListener('click', function () { openInsp(e.id); }); }
       $('.name', card).addEventListener('click', function () { openInsp(e.id); });
       $('.fx-open', card).addEventListener('click', function () { openInsp(e.id); });
@@ -284,8 +284,71 @@ CATS.forEach(function (c) {
 /* the J/K order follows the page, box by box */
 cards.sort(function (a, b) { return a.card.compareDocumentPosition(b.card) & 2 ? 1 : -1; });
 
-/* hints go on once the grid is in the page, so the scroll guard can measure each stage */
-cards.forEach(function (e) { if (e.live) actHint(e, $('.stage', e.card), $('.stw', e.card), e.cx); });
+/* Lazy mount (perf audit 2026-12-11): a live demo is built when its card comes within one screen of the view, from one
+   shared observer, so the page does not build 300 demos at load. Observer hits go in a queue that builds the cards in
+   view first, then the nearest, one or more per frame within about 8 ms, so a jump (End, a group key, the scrollbar)
+   never builds a whole screen in one long task. Until then the card shows its still. From load on, the rest are built
+   in idle time (about 5 s on a desktop, longer on a tablet), so later jumps find them ready; a built tile off screen
+   costs nothing (Attention keeps it at mode 0).
+   While the inspector is open the gallery builds nothing; it catches up on close. The hint goes on once the demo is in
+   the page, so the scroll guard can measure its stage. The inspector builds its own copy (openInsp), and a Tab press
+   builds the cards around the focus first, so keyboard focus never skips a demo that is not built yet. */
+function mountCard(e) {
+  if (!e || !e.live || e.cx) return;
+  var stage = $('.stage', e.card);
+  if (MOUNT_IO) MOUNT_IO.unobserve(e.card);
+  var i = MQ.indexOf(e); if (i >= 0) MQ.splice(i, 1);
+  stage.textContent = '';   // the still goes
+  var cx = e.cx = new Ctx(stage); demos[e.id](stage, cx);
+  actHint(e, stage, $('.stw', e.card), cx);
+}
+var MQ = [], mqRaf = 0;
+function mqKick() { if (!mqRaf && MQ.length) mqRaf = requestAnimationFrame(mqRun); }
+function mqRun() {
+  mqRaf = 0; if (AT.insp) return;   // closeInsp kicks it again
+  var h = window.innerHeight, mid = h / 2, d = new Map();
+  MQ = MQ.filter(function (e) { // read every rect before building anything
+    if (e.cx) return false;
+    var r = e.card.getBoundingClientRect();
+    d.set(e, r.bottom > 0 && r.top < h && r.height ? -1 : Math.abs(r.top + r.height / 2 - mid));
+    return true;
+  });
+  MQ.sort(function (a, b) { return d.get(a) - d.get(b); });
+  var t0 = performance.now();
+  while (MQ.length) { mountCard(MQ[0]); if (performance.now() - t0 > 8) break; }
+  mqKick();
+}
+var MOUNT_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (en) {
+    var e = en.target._fx; if (!e || e.cx) return;
+    var i = MQ.indexOf(e);
+    if (en.isIntersecting) { if (i < 0) MQ.push(e); } else if (i >= 0) MQ.splice(i, 1);   // passed by before its turn: idle time builds it
+  });
+  mqKick();
+}, { rootMargin: '100% 0px' }) : null;
+cards.forEach(function (e) { if (!e.live) return; if (MOUNT_IO) MOUNT_IO.observe(e.card); else mountCard(e); });
+/* idle prebuild: in page order, a few ms at a time, never while the screen still waits for its cards or the inspector
+   is open. Hidden cards (a search, a view) are left to the observer. */
+var ric = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 1000 }); }
+  : function (f) { setTimeout(function () { var t = performance.now(); f({ didTimeout: false, timeRemaining: function () { return Math.max(0, 12 - (performance.now() - t)); } }); }, 20); }; // Safari: 12 ms slices
+var idleI = 0;
+function idleBuild(dl) {
+  if (AT.insp || MQ.length) { setTimeout(function () { ric(idleBuild); }, 250); return; }
+  var one = dl.didTimeout;   // a busy page still moves on, one card per call
+  while (idleI < cards.length && (one || dl.timeRemaining() > 2)) {
+    var e = cards[idleI++]; if (!e.live || e.cx || e.card.hidden) continue;
+    mountCard(e); if (one) break;
+  }
+  if (idleI < cards.length) ric(idleBuild);
+}
+function idleStart() { ric(idleBuild); }
+if (document.readyState === 'complete') idleStart(); else window.addEventListener('load', idleStart);
+document.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Tab' || body.classList.contains('inspecting')) return;
+  var f = document.activeElement, i = 0;
+  if (f && f !== document.body) { for (; i < cards.length; i++) if (cards[i].card.contains(f) || (f.compareDocumentPosition(cards[i].card) & 4)) break; }
+  for (var k = Math.max(0, i - 2); k < Math.min(cards.length, i + 3); k++) if (!cards[k].card.hidden) mountCard(cards[k]);
+}, true);
 
 var emptyEl = el('<div class="empty" hidden><b></b><span>Try a shorter word, or another name for it, like glow, tilt or blur.</span><br><button type="button">Clear search</button></div>');
 content.appendChild(emptyEl);
@@ -649,7 +712,7 @@ function openInsp(id, keepFocus) {
     var cb = $('.copy', inBody); cb.addEventListener('click', function () { copyText(code, e.name + ' code copied', cb); });
   }
   inBody.scrollTop = 0; $('.in-text', inBody).scrollTop = 0;
-  if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); }
+  if (!wasOpen) { lockPage(true); body.classList.add('inspecting'); atInspect(true); }   // the gallery behind holds still
   updatePos(); writeHash();
   /* focus always lands in the dialog: on open, and when the element that had it was replaced */
   if (!wasOpen || !keepFocus || !insp.contains(document.activeElement)) TT.quiet(function () { $('#close').focus({ preventScroll: true }); });
@@ -666,6 +729,7 @@ function closeInsp(silent) {
   body.classList.remove('inspecting'); lockPage(false);   // inert goes first, so focus can return to the card
   S.cur = null;
   if (drCtx) { drCtx.destroy(); drCtx = null; }
+  atInspect(false); if (!e.card.hidden) mountCard(e); mqKick();   // the gallery plays again; the card behind is built before it gets focus
   closeT = setTimeout(function () { if (!S.cur) inBody.innerHTML = ''; }, 300);
   writeHash();
   if (!silent && !e.card.hidden) $('.name', e.card).focus({ preventScroll: true });
