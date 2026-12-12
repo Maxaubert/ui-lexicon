@@ -7972,17 +7972,13 @@ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(52,199,1
 [data-slug="elastic-dent-text"] .ed-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 [data-slug="elastic-dent-text"] .ed-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* ---------- Fold text (fx round 8) ---------- */
-[data-slug="fold-text"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 95% at 50% 46%, #17141f 0%, #0f0d15 58%, #09080d 100%); -webkit-user-select: none; user-select: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
-[data-slug="fold-text"].ft-arm { touch-action: none; }
-[data-slug="fold-text"] .ft-stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
-[data-slug="fold-text"] .ft-line { margin: 0; padding: 0; width: 86%; text-align: center; color: #f6f4fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; font-size: 48px; -webkit-font-smoothing: antialiased; text-wrap: balance; }
-[data-slug="fold-text"] .ft-word { display: inline-block; white-space: nowrap; }
-[data-slug="fold-text"] .ft-seg { display: inline-block; vertical-align: baseline; -webkit-perspective: 700px; perspective: 700px; }
-[data-slug="fold-text"] .ft-pc { display: inline-block; position: relative; -webkit-transform-origin: 50% 0%; transform-origin: 50% 0%; -webkit-backface-visibility: hidden; backface-visibility: hidden; opacity: 0; -webkit-transform: rotateX(-92deg); transform: rotateX(-92deg); will-change: transform, opacity; }
-[data-slug="fold-text"] .ft-pc::after { content: attr(data-text); position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.22) 42%, rgba(255,255,255,.26) 100%); -webkit-background-clip: text; background-clip: text; opacity: var(--fc, 0); pointer-events: none; }
-[data-slug="fold-text"].ft-rm .ft-pc { -webkit-transform: none; transform: none; will-change: opacity; }
-[data-slug="fold-text"].ft-rm .ft-pc::after { display: none; }
-[data-slug="fold-text"] .ft-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Fold text: letters hang from a crease on their top edge; JS sets each one's angle, shade and fade */
+.fx-demo[data-slug="fold-text"] { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(168deg, #16141d 0%, #0e0d13 55%, #0a090e 100%); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.fx-demo[data-slug="fold-text"] .fdt-row { margin: 0; width: 84%; text-align: center; color: #f4f2f9; font: 700 60px/1.04 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.022em; text-wrap: balance; -webkit-font-smoothing: antialiased; }
+.fx-demo[data-slug="fold-text"] .fdt-row.fdt-fit { -webkit-box-flex: 0; flex: none; width: -webkit-max-content; width: max-content; white-space: nowrap; }
+.fx-demo[data-slug="fold-text"] .fdt-w { display: inline-block; white-space: nowrap; }
+.fx-demo[data-slug="fold-text"] .fdt-g { display: inline-block; -webkit-transform-origin: 50% 10%; transform-origin: 50% 10%; -webkit-backface-visibility: hidden; backface-visibility: hidden; will-change: transform, opacity; }
+.fx-demo[data-slug="fold-text"].fdt-rm .fdt-g { will-change: opacity; }
 /* ---------- Text continuity morph (fx round 8) ---------- */
 [data-slug="text-continuity-morph"] { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 100% at 50% 40%, #1a1a1b 0%, #141414 52%, #0d0d0e 100%); color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; --s: 1; }
 [data-slug="text-continuity-morph"] .tcm-stack { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--s) * 16px); padding-bottom: calc(var(--s) * 6px); }

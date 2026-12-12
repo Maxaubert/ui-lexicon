@@ -701,13 +701,13 @@ var META = {
   'spring-shape-morph': { c: 2, r: 2, bg: 'ink', hint: 'it steps through the shapes by itself. Hover with the mouse or tap the badge to jump to the next shape at once; tap again mid-morph and it starts from wherever it is. Press and hold to squeeze it', act: 'Hover or tap' },
   'scribble-underline': { c: 2, r: 2, bg: 'light', hint: 'hover a word, then move to the next one: each gets a different scribble and the old one wipes away. Moving down onto the scribble keeps it. On touch, tap a word; a scroll swipe never draws. With the keyboard, Tab through the words. It plays by itself when left alone', act: 'Hover' },
   'magnetic-letter-field': { c: 2, r: 2, bg: 'ink', hint: 'move across the headline. Letters near the pointer are pushed away, light up and tilt slightly, then spring home with a small wobble when you leave. Left alone, the tile shows all three modes in turn: push, swirl and pull. On touch, tap once to arm, then drag.', act: 'Move' },
-  'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, tap once to arm the tile, then drag a letter with a finger; until then a swipe scrolls the page, and a finger on the empty room always does. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
+  'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, drag a letter with a finger; a finger on the empty room still scrolls the page. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
   'elastic-dent-text': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer toward the letters: the edge that faces it caves in. Inside a stroke, both edges pinch toward the pointer. Press on an edge and drag to stretch it, then release. On touch, tap once to arm, then drag. Left alone, an invisible hand pulls a corner of the T or the S first, then brushes along the top of the word.', act: 'Move or drag' },
   'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away.', act: 'Move' },
   'text-continuity-morph': { c: 2, r: 2, bg: 'ink', hint: 'it plays on its own: the total rolls only the changed digits, and the status pill slides the words it keeps (for example "your order" and "today") while the rest cross-fades. Click or tap anywhere to jump to the next values; click again mid-morph and it carries on from where the text is on screen. Hovering with a mouse pauses the autoplay.', act: 'Watch or click' },
   'elastic-drag-stretch': { c: 2, r: 2, bg: 'light', hint: 'grab the card near the top edge and swing it left and right, then stop dead: the bottom keeps going and wobbles back. Grab a corner for a stronger bend. Throw it to watch it glide and settle. On touch, tap once to arm it.', act: 'Drag' },
-  'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, tap once to arm the tile (the tap also pokes the blob), then drag to push it from anywhere; until then a swipe scrolls the page. It plays a short demo when left alone.', act: 'Hover or drag' },
-  'plucked-strings-that-ring': { c: 2, r: 2, bg: 'ink', hint: 'press on a string and drag up or down, then let go. Click or tap a string for a small strike. Sweep the pointer fast across the strings to strum them all. On touch, tap once to arm the tile (a tap on a string strikes it), then drag a string, or swipe across the strings to strum (it gives the page its scroll back after 4 s or a tap outside). Left alone it plucks one string, then sweeps all four.', act: 'Drag or click' },
+  'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, drag on the blob to push it. Tap beside it to arm the tile, then you can push from anywhere. It plays a short demo when left alone.', act: 'Hover or drag' },
+  'plucked-strings-that-ring': { c: 2, r: 2, bg: 'ink', hint: 'press on a string and drag up or down, then let go. Click or tap a string for a small strike. Sweep the pointer fast across the strings to strum them all. On touch, drag a string with a finger. To strum, tap empty space once to arm the tile, then swipe across the strings (it gives the page its scroll back after 4 s or a tap outside). Left alone it plucks one string, then sweeps all four.', act: 'Drag or click' },
   'cursor-swept-dice': { c: 2, r: 2, bg: 'ink', hint: 'sweep the pointer through the dice to push them; a fast flick throws them. Click to roll the dice near the pointer. On touch, a tap rolls the dice and arms the tile, then a drag sweeps them; the tile disarms after 4 s so the page scrolls again.', act: 'Move or click' },
   'keycap-press-with-synthesized-click': { c: 2, r: 2, bg: 'light', hint: 'press and hold a key with the mouse or a finger, then let go: a deep thock plays on press and a lighter tick on release. A is a deep thock, S creamy and tactile, D bright and clacky, the wide key heavier with a stabiliser rattle. Type A, S or D, or Tab to a key and press Space or Enter. On touch, the first tap arms the tile and plays that key. Sound starts only after your first press.', act: 'Click or type' },
   'inertial-rotary-dial': { c: 2, r: 2, bg: 'ink', hint: 'drag around the knob and let go while still moving to throw it; hold still before letting go to place it gently. Grab it mid-spin to stop it. Sound clicks after your first touch. On touch, tap once to arm it. Arrow keys step one notch.', act: 'Drag' },
@@ -51746,7 +51746,7 @@ demos['dot-grid-shockwave'] = function (fxSt, fxC) {
       for (k = 0; k < N; k++) { vx[k] += ax[k] * h; vy[k] += ay[k] * h; ox[k] += vx[k] * h; oy[k] += vy[k] * h; }
     }
     // glow energy [source + measured]: 0.85 |v|/380 + 0.35 |offset| / (2.2 pitch), fast decay (~0.25 s to idle)
-    var dec = Math.exp(-dt / 0.07), decIn = Math.exp(-dt / 0.018);   // inside a ring the glow drops at once so it reads as a thin front [estimated: React Bits click sheet]
+    var dec = Math.exp(-dt / 0.07), decIn = Math.exp(-dt / 0.018);   // inside a ring the glow drops at once so it reads as a thin front [estimated]
     for (k = 0; k < N; k++) {
       var v = Math.sqrt(vx[k] * vx[k] + vy[k] * vy[k]), o = Math.sqrt(ox[k] * ox[k] + oy[k] * oy[k]);
       var e = Math.min(1, en[k] + (0.85 * v / 380 + 0.35 * o / (2.2 * P)) * (1 - 0.9 * sup[k]));
@@ -56063,12 +56063,11 @@ demos['hanging-letters-on-strings'] = function (fxSt, fxC) {
     kick();
   }
   var lastMove = null;
-  // Touch: the first tap arms the tile (the site engages it on the tap), so a swipe before that always scrolls the page.
-  // Armed, a finger on a letter grabs it at once (its touchstart is cancelled); a finger on the empty room still scrolls the page.
+  // Touch: a finger on a letter grabs it at once (its touchstart is cancelled, so the page does not scroll);
+  // a finger on the empty room scrolls the page as usual. No tap-to-arm step, nothing to learn.
   function slop(e) { return e.pointerType === 'mouse' ? 8 : 16; }
   cv.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
-    if (e.pointerType === 'touch' && !fxC.engaged()) { idle(); return; }   // not armed yet: this touch is a tap or a page swipe
     user();
     var p = loc(e);
     var i = hitTest(p[0], p[1], slop(e)); if (i < 0) { idle(); return; }
@@ -56081,9 +56080,8 @@ demos['hanging-letters-on-strings'] = function (fxSt, fxC) {
     var tt = e.changedTouches && e.changedTouches[0]; if (!tt) return false;
     var p = loc(tt); return hitTest(p[0], p[1], 16) >= 0;
   }
-  cv.addEventListener('touchstart', function (e) { if (fxC.engaged() && touchHit(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchstart', function (e) { if (touchHit(e) && e.cancelable) e.preventDefault(); }, { passive: false });
   cv.addEventListener('touchmove', function (e) { if (drag && !drag.sim && e.cancelable) e.preventDefault(); }, { passive: false });
-  fxC.dragArea(cv);   // a finger swipe scrolls the page until the tile is tapped
   cv.addEventListener('pointermove', function (e) {
     var p = loc(e);
     if (drag && !drag.sim && e.pointerId === drag.id) {
@@ -56668,229 +56666,199 @@ CODE['elastic-dent-text'] = [
   'vx[i] += (tx[i] - (x[i] - rx[i])) * .05 + mean(neighbours) * .18;',
   'vx[i] *= .9; x[i] += vx[i];'
 ].join('\n');
-
-/* ---------- Fold text (fx round 8) ---------- */
-/* Fold text. Re-implementation of a public MIT + Commons Clause component (React Bits FoldText: structure, values and formulas taken from the source,
-   re-written in vanilla JS) and Josh Comeau's "Folding the DOM" notes. DOM + CSS 3D only, one rAF loop. */
+/* ---------- Fold text (fx round 8) ----------
+   A headline whose letters hang from a crease along their top edge. Each letter has one angle on a damped spring.
+   The spring's rest angle is the loop's base (folded away or flat) plus a bump from the pointer, so the unfold,
+   the refold under the pointer and the relax all come from the same motion. Written from the visible behaviour. */
 demos['fold-text'] = function (fxSt, fxC) {
-  fxSt.innerHTML = '<div class="fx-demo" data-slug="fold-text"><div class="ft-stage"><h3 class="ft-line" aria-hidden="true"></h3><span class="ft-sr">Paper thin ideas</span></div></div>';
-  var root = fxSt.firstChild;
-  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
-    requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
-  fxC.settle(8000);   // an autoplay tile sleeps after 8 s without input (one full idle cycle)
-  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  if (RM) root.classList.add('ft-rm');
-
   var TEXT = 'Paper thin ideas';
-  var DUR = 0.65, STAG = 0.045, ANG = 92;            // [source] tween 0.65 s, stagger 0.045 s, fold angle 92 deg
-  var HOLD = 1.4, OUTK = 0.75, GAP = 0.35;            // [source loop mode] hold 1.4 s, refold at 0.75 x duration, 0.35 s pause
-  var PMIN = 0.2;                                     // [estimated] the loop folds back only to 20 %, so the tile is never empty
-  var CREASE = 0.8;                                   // [estimated] crease strength (source 0.55), so the crease reads on near-white letters
-  var RAD = 140, TILT = 65, R_UP = 14, R_DN = 6;      // [source] radius 140 px, rates 14 / 6 per s; [estimated] refold 65 deg (source 45) so the hinge reads at tile size
-  var AMAX = 86;                                      // [estimated] a refolded letter never passes 86 deg, so backface-hidden letters never vanish
-  var SWEEP = 1.7;                                    // [estimated] idle ghost-pointer sweep across the line during the hold
-  var RM_DUR = 0.22, RM_STAG = 0.02;                  // [source] reduced motion fade
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="fold-text" role="img" aria-label="Paper thin ideas. A headline whose letters swing down one by one from a crease on their top edge, and tip back again near the pointer."><p class="fdt-row" aria-hidden="true"></p></div>';
+  var root = fxSt.firstChild, row = root.querySelector('.fdt-row');
+  var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, frame = G_.raf;   // frames run under the tile's budget and stop for good when it closes
+  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null, RM = !!(mq && mq.matches);
 
-  var line = root.querySelector('.ft-line');
-  var pcs = [], segs = [];
-  TEXT.split(' ').forEach(function (w, wi) {
-    if (wi) line.appendChild(document.createTextNode(' '));
-    var ws = document.createElement('span'); ws.className = 'ft-word';
-    for (var i = 0; i < w.length; i++) {
-      var s = document.createElement('span'); s.className = 'ft-seg';
-      var p = document.createElement('span'); p.className = 'ft-pc'; p.textContent = w[i]; p.setAttribute('data-text', w[i]);
-      s.appendChild(p); ws.appendChild(s); pcs.push(p); segs.push(s);
+  // tuning (own values, picked by eye at tile size)
+  var A_HIDE = 84, A_REST = 76, A_MAX = 83, A_MIN = -12;   // degrees: start pose, folded-away floor (faint slivers stay), limits
+  var BUMP = 60;                                            // deepest refold right under the pointer
+  var K = 95, DAMP = 2 * Math.sqrt(95) * 0.6;               // spring: about 0.8 s swing, one small dip past flat
+  var STEP_IN = 0.06, STEP_OUT = 0.04;                      // seconds between neighbours, opening and closing
+  var T_SETTLE = 0.9, T_SWEEP = 1.9, T_HOLD = 1.0, T_CLOSE = 0.7, T_GAP = 0.3, QUIET = 9000;   // QUIET: ms without input after which it stops at the next hold
+  var PAPER = [244, 242, 249], CREASE = [104, 98, 126];
+
+  // ---- one span per letter, words kept whole ----
+  var L = [];
+  TEXT.split(' ').forEach(function (word, wi) {
+    if (wi) row.appendChild(document.createTextNode(' '));
+    var w = document.createElement('span'); w.className = 'fdt-w';
+    for (var k = 0; k < word.length; k++) {
+      var g = document.createElement('span'); g.className = 'fdt-g'; g.textContent = word[k];
+      w.appendChild(g);
+      L.push({ el: g, n: L.length, a: A_HIDE, v: 0, base: A_HIDE, goal: A_HIDE, x: 0, y: 0, tf: '', col: '', op: '' });
     }
-    line.appendChild(ws);
+    row.appendChild(w);
   });
-  var N = pcs.length;
-  var r = new Float32Array(N), aim = new Float32Array(N), cx = new Float32Array(N), cy = new Float32Array(N);
-  var last = []; for (var k = 0; k < N; k++) last.push({ t: '', o: '', c: '' });
-  var box = { l: 0, t: 0, r: 0, b: 0 };
+  var N = L.length;
 
-  // ---------- layout: one line at up to 80 px [source size] when it fits at 34 px or more, else two balanced lines ----------
+  // ---- size: one line when it fits at a readable size, else two balanced lines; centres measured here, never per frame ----
+  var W = 0, H = 0, FS = 40, PER = 220, box = { l: 0, r: 0, cy: 0 };
   function fit() {
-    var W = root.clientWidth, H = root.clientHeight; if (!W || !H) return;
-    line.style.whiteSpace = 'nowrap'; line.style.lineHeight = ''; line.style.fontSize = '100px';
-    var one = Math.min(80, 100 * line.clientWidth / Math.max(1, line.scrollWidth), H * 0.4);
-    if (one >= 34) { line.style.fontSize = Math.floor(one) + 'px'; measure(); return; }
-    line.style.whiteSpace = ''; line.style.lineHeight = '1.04';
-    var lo = 14, hi = 80;
-    for (var it = 0; it < 9; it++) {
-      var m = (lo + hi) / 2; line.style.fontSize = m + 'px';
-      var ok = line.scrollWidth <= line.clientWidth + 0.5 && line.offsetHeight <= H * 0.6 && line.offsetHeight <= m * 2.3;
-      if (ok) lo = m; else hi = m;
-    }
-    line.style.fontSize = Math.floor(lo) + 'px';
-    measure();
-  }
-  function measure() {
-    var rr = root.getBoundingClientRect();
-    var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+    W = root.clientWidth; H = root.clientHeight; if (!W || !H) return;
+    row.classList.add('fdt-fit'); row.style.fontSize = '100px';
+    var one = row.offsetWidth, widest = 0;
+    [].forEach.call(row.children, function (w) { widest = Math.max(widest, w.offsetWidth); });
+    row.classList.remove('fdt-fit');
+    FS = Math.min(82, H * 0.24, 100 * W * 0.82 / Math.max(1, one));
+    var wrap = FS < 30;
+    if (wrap) FS = Math.min(82, H * 0.19, 100 * W * 0.8 / Math.max(1, widest));
+    row.style.whiteSpace = wrap ? '' : 'nowrap';
+    row.style.fontSize = FS.toFixed(1) + 'px';
+    PER = FS * 5.5;
+    var l = 1e9, r = -1e9, t = 0;
     for (var i = 0; i < N; i++) {
-      var b = segs[i].getBoundingClientRect();
-      cx[i] = b.left - rr.left + b.width / 2; cy[i] = b.top - rr.top + b.height / 2;
-      L = Math.min(L, b.left - rr.left); T = Math.min(T, b.top - rr.top); R = Math.max(R, b.right - rr.left); B = Math.max(B, b.bottom - rr.top);
+      var e = L[i].el;
+      L[i].x = e.offsetLeft + e.offsetWidth / 2; L[i].y = e.offsetTop + e.offsetHeight * 0.55;
+      l = Math.min(l, e.offsetLeft); r = Math.max(r, e.offsetLeft + e.offsetWidth); t += L[i].y;
     }
-    box.l = L; box.t = T; box.r = R; box.b = B;
+    box = { l: l, r: r, cy: t / N };
+    paintAll(); kick();
   }
 
-  // ---------- pointer (real or ghost) ----------
-  var ptr = { x: 0, y: 0, on: false, t: -1e9 };   // real pointer in tile coords
-  var ghost = { x: 0, y: 0, on: false };
-  function setAims(px, py, on) {
-    var near = on && px > box.l - RAD && px < box.r + RAD && py > box.t - RAD && py < box.b + RAD;
-    for (var i = 0; i < N; i++) {
-      if (!near) { aim[i] = 0; continue; }
-      var d = Math.hypot(px - cx[i], py - cy[i]) / RAD;
-      aim[i] = d < 1 ? 1 - d * d * (3 - 2 * d) : 0;    // 1 - smoothstep(d) [source]
+  // ---- drawing ----
+  function mix(c0, c1, u) { return 'rgb(' + Math.round(c0[0] + (c1[0] - c0[0]) * u) + ',' + Math.round(c0[1] + (c1[1] - c0[1]) * u) + ',' + Math.round(c0[2] + (c1[2] - c0[2]) * u) + ')'; }
+  function paint(o) {
+    var tf, col, op;
+    if (RM) { tf = 'none'; col = ''; op = o.fade.toFixed(3); }
+    else {
+      var a = o.a, lean = Math.max(0, Math.min(90, a)) * Math.PI / 180;
+      tf = 'perspective(' + PER.toFixed(0) + 'px) rotateX(' + a.toFixed(2) + 'deg)';
+      col = mix(PAPER, CREASE, Math.pow(1 - Math.cos(lean), 0.75));   // a sheet tipped away from the light above gets darker
+      var s = Math.max(0, Math.min(1, (89 - a) / 30)); op = (s * s * (3 - 2 * s)).toFixed(3);   // edge-on letters fade out
     }
-    return near;
+    if (tf !== o.tf) { o.el.style.transform = tf; o.tf = tf; }
+    if (col !== o.col) { o.el.style.color = col; o.col = col; }
+    if (op !== o.op) { o.el.style.opacity = op; o.op = op; }
   }
-  function onMove(e) {
-    if (e.pointerType === 'touch' && !armed) return;
-    var rr = root.getBoundingClientRect();
-    ptr.x = e.clientX - rr.left; ptr.y = e.clientY - rr.top; ptr.on = true; ptr.t = now();
-    if (armed) sched();
-    kick();
-  }
-  fxC.on(window, 'pointermove', onMove, { passive: true });
-  fxC.on(window, 'scroll', function () { if (ptr.on) { ptr.on = false; kick(); } }, { passive: true, capture: true });
-  fxC.on(document, 'pointerleave', function () { ptr.on = false; kick(); });
-  fxC.on(document.documentElement, 'mouseleave', function () { ptr.on = false; kick(); });
+  function paintAll() { for (var i = 0; i < N; i++) paint(L[i]); }
 
-  // touch: tap to arm, then drag a finger over the letters; outside touch or 4 s idle disarms
-  var armed = false, wt = 0, gtap = null;
-  function armRaw(v) { armed = v; root.classList.toggle('ft-arm', v); if (!v) { ptr.on = false; kick(); } }
-  function sched() { clearTimeout(wt); wt = setTimeout(function () { arm(false); }, 4000); }
+  // ---- loop: open, invisible sweep, hold, close, gap; 9 s after the last input it rests flat and stops asking for frames ----
+  var phase = 'open', pt = 0, lastIn = performance.now();
+  var P = { on: false, x: 0, y: 0 }, real = false, clock = 0;
+  function advance(dt) {
+    pt += dt;
+    if (phase === 'open') {
+      for (var i = 0; i < N; i++) if (pt >= i * STEP_IN) L[i].base = 0;
+      if (pt > (N - 1) * STEP_IN + T_SETTLE) { phase = 'sweep'; pt = 0; }
+    } else if (phase === 'sweep') { if (pt > T_SWEEP) { phase = 'hold'; pt = 0; } }
+    else if (phase === 'hold') {
+      if (pt > T_HOLD) {
+        if (real) pt = 0;                              // never folds away under a real pointer
+        else if (performance.now() - lastIn > QUIET) phase = 'still';
+        else { phase = 'close'; pt = 0; }
+      }
+    } else if (phase === 'close') {
+      for (var j = 0; j < N; j++) if (pt >= j * STEP_OUT) L[j].base = A_REST;
+      if (pt > (N - 1) * STEP_OUT + T_CLOSE) { phase = 'gap'; pt = 0; }
+    } else if (phase === 'gap') { if (pt > T_GAP) { phase = 'open'; pt = 0; } }
+  }
+  function ghost() {   // the idle sweep: a pointer nobody sees glides once along the line
+    if (phase !== 'sweep' || real) return null;
+    var u = Math.min(1, pt / T_SWEEP), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+    return [box.l - FS * 0.6 + (box.r - box.l + FS * 1.2) * e, box.cy + Math.sin(u * Math.PI * 2) * FS * 0.25];
+  }
+  function goals() {
+    var g = real && P.on ? [P.x, P.y] : ghost(), sx = FS * 0.9, sy = FS * 1.2;
+    for (var i = 0; i < N; i++) {
+      var o = L[i], b = 0;
+      if (g) { var dx = (o.x - g[0]) / sx, dy = (o.y - g[1]) / sy, q = dx * dx + dy * dy; if (q < 9) b = BUMP * Math.exp(-q); }
+      o.goal = Math.max(A_MIN, Math.min(A_MAX, o.base + b));
+    }
+  }
+  function integrate(dt) {
+    var n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, moving = false;
+    for (var i = 0; i < N; i++) {
+      var o = L[i];
+      for (var k = 0; k < n; k++) { o.v += (K * (o.goal - o.a) - DAMP * o.v) * h; o.a += o.v * h; }
+      if (o.a > A_MAX) { o.a = A_MAX; if (o.v > 0) o.v = 0; } else if (o.a < A_MIN) { o.a = A_MIN; if (o.v < 0) o.v = 0; }
+      if (Math.abs(o.v) > 0.05 || Math.abs(o.goal - o.a) > 0.05) moving = true;
+    }
+    return moving;
+  }
+  var rid = 0, last = 0;
+  function kick() { if (!rid) { last = 0; rid = frame(tick); } }
+  function tick(t) {
+    rid = 0;
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 1 / 60; last = t; clock += dt;   // substeps keep the spring stable at any frame gap
+    var busy;
+    if (RM) {   // reduced motion: no fold, the letters fade in one after another, then nothing moves
+      busy = false;
+      for (var i = 0; i < N; i++) { var o = L[i]; o.fade = Math.max(0, Math.min(1, (clock - i * 0.03) / 0.25)); if (o.fade < 1) busy = true; }
+    } else {
+      advance(dt); goals();
+      busy = integrate(dt) || phase !== 'still' || real;
+    }
+    paintAll();
+    if (busy) rid = frame(tick);
+  }
+  function poke() { lastIn = performance.now(); if (phase === 'still') { phase = 'hold'; pt = 0; } kick(); }
+
+  // ---- input: a mouse or pen refolds on hover; a finger arms the tile with a tap, then drags ----
+  function at(e) { var b = root.getBoundingClientRect(); P.x = e.clientX - b.left; P.y = e.clientY - b.top; P.on = true; }
+  root.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') { if (armed && real) { at(e); hold(); kick(); } return; }
+    real = true; at(e); poke();
+  });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { real = false; P.on = false; kick(); } });
+  var armed = false, tap = null, quiet = 0;
+  function hold() { clearTimeout(quiet); quiet = setTimeout(function () { arm(false); }, 4000); }
+  function arm(v) {
+    if (v === armed) return;
+    armed = v; root.classList.toggle('fdt-armed', v);
+    if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); hold(); }
+    else { clearTimeout(quiet); real = false; P.on = false; kick(); if (fxC.engaged()) sgSet(fxSt, false); }
+  }
   root.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
-    if (!armed) { gtap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() }; return; }
-    sched(); onMove(e);
+    if (!armed) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; return; }
+    real = true; at(e); hold(); poke();
   });
-  root.addEventListener('pointermove', function (e) { if (gtap && e.pointerId === gtap.id && Math.hypot(e.clientX - gtap.x, e.clientY - gtap.y) > 8) gtap = null; });
-  root.addEventListener('pointerup', function (e) {
-    if (gtap && e.pointerId === gtap.id) { if (now() - gtap.t < 0.5) { arm(true); sched(); onMove(e); } gtap = null; return; }
-    if (e.pointerType === 'touch' && armed) { ptr.on = false; sched(); kick(); }
-  });
-  root.addEventListener('pointercancel', function () { gtap = null; });
-  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) { clearTimeout(wt); arm(false); } }, true);
-
-  // ---------- timeline ----------
-  function now() { return performance.now() / 1000; }
-  var span = (N - 1) * STAG;
-  var T_IN = DUR + span, T_OUT = DUR * OUTK + span;
-  var phase = 'in', pt = 0, p0 = 0;     // phase time; p0 = where the unfold starts (0 on load, PMIN in the loop)
-  var vis = true, raf = 0, lastT = 0;
-  function e3(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); }   // power3.out [source]
-  // a real pointer near the line holds the loop for as long as it stays there, moving or parked (no time limit)
-  function userNear() { return ptr.on && setAims(ptr.x, ptr.y, true); }
-
-  function step(dt) {
-    pt += dt;
-    if (RM) { if (phase === 'in' && pt > RM_DUR + (N - 1) * RM_STAG) phase = 'rest'; return; }
-    if (phase === 'in' && pt >= T_IN) { phase = 'hold'; pt = 0; }
-    else if (phase === 'hold') {
-      var near = userNear();
-      if (near) { pt = Math.min(pt, 0.4); }            // never fold away while someone is playing with it
-      else if (pt >= HOLD + SWEEP + 0.5) { phase = 'out'; pt = 0; }
+  function lift(e) {
+    if (e.pointerType !== 'touch') return;
+    if (tap && tap.id === e.pointerId) {
+      var ok = e.type === 'pointerup' && performance.now() - tap.t < 500 && Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) < 14;
+      tap = null;
+      if (ok) { arm(true); real = true; at(e); poke(); setTimeout(function () { if (armed) { real = false; P.on = false; kick(); } }, 300); }   // the arming tap shows a brief refold where it landed
+      return;
     }
-    else if (phase === 'out' && pt >= T_OUT + GAP) { phase = 'in'; pt = 0; p0 = PMIN; }
+    if (armed) { real = false; P.on = false; hold(); kick(); }
   }
-  function prog(i) {
-    if (RM) { var t = (pt - i * RM_STAG) / RM_DUR; return t < 0 ? 0 : t > 1 ? 1 : t; }
-    if (phase === 'in') return p0 + (1 - p0) * e3((pt - i * STAG) / DUR);
-    // fold back: raw 1 -> 0 through power2.in [source], stopped at PMIN so faint folded slivers stay [estimated]
-    if (phase === 'out') { var u = (pt - i * STAG) / (DUR * OUTK); u = u < 0 ? 0 : u > 1 ? 1 : u; return 1 - (1 - PMIN) * u * u; }
-    return 1;
-  }
-  function ghostPos() {
-    // idle demo: a soft invisible pointer sweeps left to right through the middle of the line during the hold
-    ghost.on = false;
-    if (phase !== 'hold' || pt < 0.35 || pt > 0.35 + SWEEP || (ptr.on && now() - ptr.t < 3)) return;
-    var u = (pt - 0.35) / SWEEP; u = u * u * (3 - 2 * u);
-    ghost.x = box.l - RAD * 0.6 + (box.r - box.l + RAD * 1.2) * u;
-    ghost.y = box.t + (box.b - box.t) * 0.5;
-    ghost.on = true;
-  }
-
-  function render(dt) {
-    var busy = false;
-    if (!RM) {
-      ghostPos();
-      if (!(ptr.on && setAims(ptr.x, ptr.y, true))) { if (ghost.on) setAims(ghost.x, ghost.y, true); else setAims(0, 0, false); }
-    }
-    for (var i = 0; i < N; i++) {
-      var p = prog(i), tf, op, cr;
-      if (RM) { op = p.toFixed(3); tf = ''; cr = ''; if (p < 1) busy = true; }
-      else {
-        var a = aim[i], rate = a > r[i] ? R_UP : R_DN;
-        r[i] += (a - r[i]) * (1 - Math.exp(-rate * dt));
-        if (Math.abs(a - r[i]) < 0.0005) r[i] = a;
-        if (r[i] !== a) busy = true;
-        var tilt = r[i] * TILT;
-        var ang = Math.min((1 - p) * ANG + tilt, Math.max((1 - p) * ANG, AMAX));
-        var sh = CREASE * Math.min(1, Math.max(0, 1 - p + tilt / 90));
-        tf = ang < 0.05 ? 'none' : 'rotateX(' + (-ang).toFixed(2) + 'deg)';
-        op = Math.min(1, Math.max(0, p)).toFixed(3);
-        cr = sh.toFixed(3);
-      }
-      var c = last[i], st = pcs[i].style;
-      if (c.t !== tf) { st.webkitTransform = tf; st.transform = tf; c.t = tf; }
-      if (c.o !== op) { st.opacity = op; c.o = op; }
-      if (c.c !== cr) { st.setProperty('--fc', cr); c.c = cr; }
-    }
-    return busy;
-  }
-
-  function frame(ts) {
-    raf = 0;
-    var t = ts / 1000, dt = lastT ? Math.min(0.064, t - lastT) : 1 / 60;   // dt clamp 64 ms [source]
-    lastT = t;
-    step(dt);
-    var busy = render(dt);
-    var more = vis && (RM ? (phase === 'in' || busy) : true);
-    if (more) raf = requestAnimationFrame(frame); else lastT = 0;
-  }
-  function kick() { if (vis && !raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
-
-  // ---------- life cycle ----------
-  fit();
-  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(root);
-  else fxC.on(window, 'resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fxC.on(window, 'scroll', function () { if (vis) measure(); }, { passive: true });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      var v = es[es.length - 1].isIntersecting;
-      if (v === vis) return; vis = v;
-      if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; clearTimeout(wt); arm(false); }
-      else { measure(); if (!RM) { phase = 'in'; pt = 0; } kick(); }
-    }).observe(root);
-  }
-  render(0);
-  kick();
-
-  // the tile's armed state and the site's engaged state move together: arming engages the tile, and a release on either
-  // side (the demo's own 4 s idle, leaving the tile, a tap elsewhere) hands the wheel and the swipe back to the page
-  function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
-  function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
+  root.addEventListener('pointerup', lift);
+  root.addEventListener('pointercancel', lift);
+  fxC.on(document, 'pointerdown', function (e) { if (armed && !root.contains(e.target)) arm(false); }, true);
   fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
-  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); sched(); } } else if (armed) arm(false); });
+  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) arm(true); } else if (armed) arm(false); });
+  fxC.onAct(function (on) { if (on) poke(); });   // waking up or coming back into view plays the loop again
+
+  if (mq) {
+    var onRM = function () { RM = mq.matches; root.classList.toggle('fdt-rm', RM); for (var i = 0; i < N; i++) { L[i].tf = ''; L[i].fade = 1; } clock = 9; kick(); };
+    if (mq.addEventListener) fxC.on(mq, 'change', onRM); else if (mq.addListener) { mq.addListener(onRM); fxC.offs.push(function () { mq.removeListener(onRM); }); }
+  }
+  for (var i0 = 0; i0 < N; i0++) L[i0].fade = 0;
+  root.classList.toggle('fdt-rm', RM);
+  if ('ResizeObserver' in window) G_.RO(fit).observe(root); else fxC.on(window, 'resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit(); paintAll(); kick();
 };
 CODE['fold-text'] = [
-  '.seg { display: inline-block; perspective: 700px; }',
-  '.pc { display: inline-block; transform-origin: 50% 0%; backface-visibility: hidden; }',
-  '.pc::after { content: attr(data-text); position: absolute; inset: 0; color: transparent;',
-  '  background: linear-gradient(180deg, rgba(0,0,0,.58), rgba(0,0,0,.22) 42%, rgba(255,255,255,.26));',
-  '  background-clip: text; opacity: var(--fc); }   /* the crease */',
-  '',
-  '// per letter i: unfold with a stagger, refold near the pointer',
-  'const p = 1 - (1 - clamp((t - i * .045) / .65, 0, 1)) ** 3;',
-  'r[i] += (aim[i] - r[i]) * (1 - Math.exp(-(aim[i] > r[i] ? 14 : 6) * dt));   // aim = 1 - smoothstep(d / 140)',
-  'const tilt = r[i] * 65, ang = Math.min((1 - p) * 92 + tilt, 86);',
-  'pc[i].style.transform = `rotateX(${-ang}deg)`; pc[i].style.opacity = p;',
-  'pc[i].style.setProperty(\'--fc\', .8 * clamp(1 - p + tilt / 90, 0, 1));'
+  '// each letter: an inline-block span that hangs from its top edge (transform-origin: 50% 10%)',
+  '// one angle per letter on a damped spring; the loop sets base, the pointer adds a bump',
+  'const bump = 60 * Math.exp(-((dx / (0.9 * fs)) ** 2 + (dy / (1.2 * fs)) ** 2));',
+  'o.goal = Math.min(83, o.base + bump);              // base: 84 folded, 0 flat, 76 folded away',
+  'o.v += (95 * (o.goal - o.a) - 11.7 * o.v) * h;     // 1/120 s substeps',
+  'o.a += o.v * h;',
+  'el.style.transform = `perspective(${fs * 5.5}px) rotateX(${o.a}deg)`;',
+  'el.style.color = mix(paper, crease, (1 - Math.cos(o.a * Math.PI / 180)) ** 0.75);',
+  'el.style.opacity = smoothstep((89 - o.a) / 30);     // edge-on letters fade out',
+  '// opening: letter n drops its base to 0 at n * 0.06 s; closing: back to 76 at n * 0.04 s'
 ].join('\n');
 
 /* ---------- Text continuity morph (fx round 8) ---------- */
@@ -57999,10 +57967,10 @@ demos['squishy-soft-body-blob'] = function (fxSt, fxC) {
   cv.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
     user();
-    // touch: until the tile is armed a finger scrolls the page, and a tap pokes the blob and arms the tile;
-    // armed, a finger pushes at once (its touchstart is cancelled, so the page does not scroll)
+    // touch: a finger that lands on the blob pushes at once (its touchstart is cancelled, so the page does not scroll);
+    // a finger on empty space scrolls the page, and a tap there pokes the blob and arms the tile
     if (ptr.press && e.pointerId !== ptr.id) return;   // one finger at a time; extra fingers are ignored
-    if (e.pointerType === 'touch' && !armed) { if (!tap || nowS() - tap.t > 1) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: nowS(), p: loc(e) }; idle(); return; }
+    if (e.pointerType === 'touch' && !armed && !onBlob(e)) { if (!tap || nowS() - tap.t > 1) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: nowS(), p: loc(e) }; idle(); return; }
     if (e.pointerType === 'touch' && armed) sched();
     ptr.press = true; ptr.id = e.pointerId; ptr.touch = e.pointerType === 'touch'; ptr.t0 = nowS(); ptr.cx0 = e.clientX; ptr.cy0 = e.clientY; ptr.mv = false; ptrAt(e, true);
     if (!ptr.sw) ptr.in0 = inPoly(ptr.x, ptr.y); else { ptr.sw = false; ptr.in0 = true; }
@@ -58025,10 +57993,11 @@ demos['squishy-soft-body-blob'] = function (fxSt, fxC) {
     idle();
   }
   cv.addEventListener('pointerup', up);
+  function onBlob(e) { var p = loc(e); return inPoly(p[0], p[1]); }
   cv.addEventListener('touchstart', function (e) {
     if (!e.cancelable) return;
     var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
-    if (armed || (ptr.press && ptr.touch)) e.preventDefault();
+    if (armed || (ptr.press && ptr.touch) || onBlob(t0)) e.preventDefault();
   }, { passive: false });
   cv.addEventListener('touchmove', function (e) { if (ptr.press && ptr.touch && e.cancelable) e.preventDefault(); }, { passive: false });
   // focus lost mid-press (alt-tab, a dialog): let go instead of sticking
@@ -58414,9 +58383,9 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
     if (e.button > 0) return;
     user();
     var p = loc(e), now = performance.now();
-    // touch: until the tile is armed a finger scrolls the page, and a tap arms it (a tap on a string also strikes it);
-    // armed, a finger on a string grabs it at once and a finger beside the strings strums
-    if (e.pointerType === 'touch' && !armed && !(grab && !grab.sim)) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now }; return; }
+    // touch: a finger that lands on a string grabs it at once (its touchstart is cancelled, so the page does not scroll);
+    // a finger on empty space scrolls the page, and a tap there arms the tile for strumming
+    if (e.pointerType === 'touch' && !armed && !(grab && !grab.sim) && nearS(p[0], p[1], TOUCH_R) < 0) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now }; return; }
     if (!down[e.pointerId]) { down[e.pointerId] = 1; nDown++; }
     if (grab && !grab.sim) pts[e.pointerId] = newPt(p[0], p[1], now, true);   // a second finger may strum while the first holds a string
     else {
@@ -58451,7 +58420,7 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
       if (performance.now() - tap.t < 500) {
         arm(true); sched();
         // the arming tap is answered at once: on a string it gives the same small strike as a click [estimated: own addition, so the first touch is not silent]
-        var p = loc(e), k = nearS(p[0], p[1], TOUCH_R); if (k >= 0) strike(STR[k], p[0], p[1]);
+        var p = loc(e), k = nearS(p[0], p[1]); if (k >= 0) strike(STR[k], p[0], p[1]);
       }
       tap = null; idle(); return;
     }
@@ -58463,11 +58432,13 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
     idle();
   }
   root.addEventListener('pointerup', up);
-  // any touch while a string is held or the tile is armed: no page scroll (before the arming tap a swipe always scrolls the page)
+  // touch on a string, or any touch while a string is held or the tile is armed: no page scroll
+  function touchP(t) { var rc = root.getBoundingClientRect(); return [t.clientX - rc.left, t.clientY - rc.top]; }
   root.addEventListener('touchstart', function (e) {
     if (!e.cancelable) return;
     var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
-    if (armed || (grab && !grab.sim)) e.preventDefault();
+    var p = touchP(t0);
+    if (armed || (grab && !grab.sim) || nearS(p[0], p[1], TOUCH_R) >= 0) e.preventDefault();
   }, { passive: false });
   root.addEventListener('touchmove', function (e) { if (grab && !grab.sim && e.cancelable) e.preventDefault(); }, { passive: false });
   // focus lost mid-drag (alt-tab, a dialog): let go instead of sticking
