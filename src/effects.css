@@ -3049,15 +3049,26 @@ body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the c
 /* aurora background */
 .aur { position: absolute; inset: 0; overflow: hidden; background: #0b0c10; }
 .aur-sky { position: absolute; inset: -20%; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 60% 15%, #000 15%, transparent 75%); }
-.aur-band { position: absolute; inset: 0; opacity: .9; filter: blur(14px) saturate(1.5); background-image: repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%), repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%); background-size: 300% 200%, 200% 100%; background-position: 50% 50%, 50% 50%; animation: aur-drift 22s linear infinite; }
-.aur-band.b2 { opacity: .5; mix-blend-mode: screen; filter: blur(26px); background-size: 200% 100%, 150% 100%; animation-duration: 34s; animation-direction: reverse; }
-@keyframes aur-drift { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }
+.aur-band { position: absolute; inset: 0; overflow: hidden; opacity: .9; filter: blur(14px) saturate(1.5); }
+.aur-band.b2 { opacity: .5; mix-blend-mode: screen; filter: blur(26px); }
+/* each band's two gradients (colour, then the dark gaps over it) sit on their own layer, 5 times the band's width, and slide by
+   transform, so the compositor moves them and nothing repaints. Each loop is one gradient tile long, at the old background-position
+   speed (22 s and 34 s over 3 band widths per stripe layer); the times and starts below follow from the tile sizes */
+.aur-c, .aur-d { position: absolute; left: 0; top: 0; width: 500%; height: 100%; background-position: 0 50%; will-change: transform; }
+.aur-c { background-image: repeating-linear-gradient(100deg, #2bffb0 10%, #3de0ff 15%, #7b8bff 20%, #c084fc 25%, #2bd3a0 30%); background-size: 40% 100%; transform: translateX(-10%); animation: aur-c1 14.667s linear infinite; }
+.aur-d { background-image: repeating-linear-gradient(100deg, #0b0c10 0%, #0b0c10 7%, transparent 10%, transparent 12%, #0b0c10 16%); background-size: 60% 200%; transform: translateX(-20%); animation: aur-d1 11s linear infinite; }
+.b2 .aur-c { background-size: 30% 100%; transform: translateX(-5%); animation: aur-c2 34s linear infinite; }
+.b2 .aur-d { background-size: 40% 100%; transform: translateX(-10%); animation: aur-d2 22.667s linear -11.333s infinite; }
+@keyframes aur-c1 { from { transform: translateX(-10%); } to { transform: translateX(-50%); } }
+@keyframes aur-d1 { from { transform: translateX(-20%); } to { transform: translateX(-80%); } }
+@keyframes aur-c2 { from { transform: translateX(-35%); } to { transform: translateX(-5%); } }
+@keyframes aur-d2 { from { transform: translateX(-50%); } to { transform: translateX(-10%); } }
 .aur-copy { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; }
 .aur-title { font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
 .aur-sub { font-size: 12.5px; color: #b5bac4; }
 
 /* the CSS loops pause while their tile is off screen */
-.n28-off .tyi-dots i, .n28-off .tyi-m, .n28-off .bbm-beam, .n28-off .abm-pu path, .n28-off .aur-band { animation-play-state: paused; }
+.n28-off .tyi-dots i, .n28-off .tyi-m, .n28-off .bbm-beam, .n28-off .abm-pu path, .n28-off .aur-c, .n28-off .aur-d { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .swa-row, .swa-row.anim .swa-face, .swa-act.del, .psm-bar i::after, .psm-rules li::before, .psm-sl { transition-duration: .01s !important; }
   .swa-row.new { animation: none; }
@@ -3066,7 +3077,7 @@ body.compact .swa-hint { display: none; } /* small tiles: the Drag chip in the c
   .bbm-beam { animation: none; offset-distance: 30%; }
   .bbm-beam.b2 { offset-distance: 80%; }
   .abm-pu path { animation: none; stroke-dasharray: none; stroke-opacity: .6; }
-  .aur-band { animation: none; }
+  .aur-c, .aur-d { animation: none; }
 }
 
 /* ===== new 28: glitch text, neon text glow, CRT scanlines, Dynamic Island morph, wheel picker, rubber-band overscroll, swipeable card stack ===== */
