@@ -8066,16 +8066,15 @@ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(52,199,1
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-ring { position: absolute; left: 0; top: 0; width: 240px; height: 240px; display: block; overflow: visible; }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-ring:not(.ird-dyn) { will-change: transform; }
 /* the turned spot-face the knob sits in: a faint machined disc, a groove for the value arc and a dark well with a lit lower lip */
-.fx-demo[data-slug="inertial-rotary-dial"] .ird-spot { fill: url(#ird-g-spot); }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-grv { fill: none; stroke: rgba(0,0,0,.55); stroke-width: 7; stroke-linecap: round; }
-.fx-demo[data-slug="inertial-rotary-dial"] .ird-glp { fill: none; stroke: url(#ird-g-glip); stroke-width: .7; stroke-linecap: round; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-glp { fill: none; stroke-width: .7; stroke-linecap: round; }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-tr { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 2.2; stroke-linecap: round; transition: stroke .25s; }
 .fx-demo[data-slug="inertial-rotary-dial"].ird-hov .ird-tr { stroke: rgba(255,255,255,.11); }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-arc { fill: none; stroke: #7fcdff; stroke-width: 2.2; stroke-linecap: round; transition: stroke .14s; }
 .fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-arc { stroke: #a8dcff; }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-glow { fill: none; stroke: rgba(108,196,255,.16); stroke-width: 6; stroke-linecap: round; transition: stroke .2s; }
 .fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-glow { stroke: rgba(108,196,255,.3); }
-.fx-demo[data-slug="inertial-rotary-dial"] .ird-well { fill: url(#ird-g-well); stroke: url(#ird-g-lip); stroke-width: 1; }
+.fx-demo[data-slug="inertial-rotary-dial"] .ird-well { stroke-width: 1; }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-wlb { fill: none; stroke: rgba(127,205,255,.2); stroke-width: 1; opacity: 0; transition: opacity .14s; }
 .fx-demo[data-slug="inertial-rotary-dial"].ird-drag .ird-wlb { opacity: 1; }
 .fx-demo[data-slug="inertial-rotary-dial"] .ird-mt line { stroke: rgba(255,255,255,.24); stroke-width: .7; stroke-linecap: round; transition: stroke .2s; }

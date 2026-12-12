@@ -23,7 +23,7 @@ var CATS = [
   { id: 'nav', title: 'Navigation', blurb: 'Getting around: header bars and docks, tabs and view switches, steps and paths. Site menus and the command palette are under Menus and overlays.', color: '#4dffb0' },
   { id: 'menus', title: 'Menus and overlays', blurb: 'Every menu and anything that floats over the page: action menus and tooltips, site menus and launchers, press-and-hold menus, dialogs, drawers and sheets.', color: '#ffd23a' },
   { id: 'feedback', title: 'Feedback and status', blurb: 'Telling the user what is happening: loading and progress, badges and alerts, success and celebration, and game feel (shake, hit-stop, loot reveals). Button loading states (Stateful button) are under Buttons and actions.', color: '#ff7a3d' },
-  { id: 'text', title: 'Text and numbers', blurb: 'Headings, labels and figures: how words come in, how type and signs glow and move, how letters break apart and fall, and how numbers change.', color: '#ff4fa3', keys: 'headline heading title' },
+  { id: 'text', title: 'Text and numbers', blurb: 'Headings, labels and figures: how words come in, how type and signs glow and move, how letters spring, swing and fold like real objects, how they break apart and fall, and how numbers change.', color: '#ff4fa3', keys: 'headline heading title' },
   { id: 'heroes', title: 'Heroes and backgrounds', blurb: 'The opening block of a page and what sits behind content: the hero and its centrepiece, animated backgrounds, 3D backdrops, and simulations that react to the pointer.', color: '#5b9dff' },
   { id: 'page', title: 'Page and scroll', blurb: 'The page as a whole: what happens as you scroll, pinned and paged scrolling, and transitions between pages and themes. Window open and close (Genie effect) is under Menus and overlays.', color: '#12b5a6' },
   { id: 'media', title: 'Images and media', blurb: 'Things to do with a picture: compare, zoom and uncover it, then distort and filter it.', color: '#e07bff' },
@@ -359,7 +359,7 @@ var E = [
   ['inputs', 'Slot reels with cascade stop', 'slot machine, spinning reels, staggered reel stop, fruit machine, jackpot reels, one-armed bandit', 'A slot machine drawn in code: a chrome-rimmed red cabinet with a bulb-lit marquee, five ivory reels (three in a tall or square tile) behind curved glass, a red payline, LED credit and win meters, a SPIN button and a pull lever. The reels wind back, spin into a motion smear and stop one by one from left to right; each overshoots its symbol a little and springs back, and the last reel crawls so the deciding symbol creeps across the payline. Every third spin lines up a win: gold rings frame the winning row while the other rows dim, the bulbs flash, the JACKPOT sign glows and the win meter counts up.', 'new'],
   ['inputs', 'Vinyl tonearm drop', 'turntable, record player, needle drop, tonearm, vinyl scratch deck, wind-down record', 'A top-down turntable that works like a real manual record player, with sound made in code. START STOP spins the platter up with inertia and lets it coast down. Music plays only while the needle is on a spinning record, and its pitch and tempo follow the platter, so starting and stopping give the classic wind-up and wind-down.', 'new'],
   ['heroes', 'Domino chain', 'domino effect, toppling dominoes, chain reaction, falling slabs, domino run', 'A row of ivory dominoes in a shallow 3/4 view on a dark, glossy floor, pip faces and lit top edges showing. Knock one and each slab tips the next, handing on its speed, until the row slumps into a leaning stack; then they stand back up from the end with a small springy overshoot.', 'new'],
-  ['heroes', 'Drag-to-turn puzzle cube', 'Rubik cube, magic cube, 3x3 puzzle, twisty puzzle, speed cube, ray traced cube', 'A glossy 3x3 puzzle cube, ray traced live: rounded plastic cubies standing on a glossy floor, crisp soft-box reflections that slide across the tiles, glinting edges, cubies mirrored in each other and in the floor, and traced contact shadows. Grab any sticker and the row under your finger turns with it; when the layer lands in place it locks with one short, crisp plastic click, louder for a faster snap. Flick to finish a turn, let go early and it springs back. Drag the space around the cube to orbit it, with inertia and a tilt that never goes over the top.', 'new'],
+  ['heroes', 'Drag-to-turn puzzle cube', 'magic cube, 3x3 puzzle, twisty puzzle, speed cube, ray traced cube', 'A glossy 3x3 puzzle cube, ray traced live: rounded plastic cubies standing on a glossy floor, crisp soft-box reflections that slide across the tiles, glinting edges, cubies mirrored in each other and in the floor, and traced contact shadows. Grab any sticker and the row under your finger turns with it; when the layer lands in place it locks with one short, crisp plastic click, louder for a faster snap. Flick to finish a turn, let go early and it springs back. Drag the space around the cube to orbit it, with inertia and a tilt that never goes over the top.', 'new'],
   ['feedback', 'Trauma screen shake', 'screen shake, camera shake, trauma shake, impact shake, juice, Perlin shake', 'A live traffic card that gets slammed like a game camera. Each hit is a traffic spike: the last bar jumps, the number ticks up and the card shakes with trauma squared on smooth noise, so one hit is a clear nudge and fast hits stack into a heavy slam with roll that settles over two seconds.', 'new'],
   ['feedback', 'Hit-stop and damage numbers', 'hit stop, hit pause, freeze frame, damage numbers, floating combat text, impact frames, HP bar drain', 'A bronze practice post on a teal sparring card takes hits the way fighting games do: a cream flash on the contact frame, a few frozen frames with the shake rattling inside them, a knockback slide and tilt, sparks and bronze chips, and a damage number that pops and floats while the segmented HP bar drains behind a ghost trail.', 'new'],
   ['feedback', 'Loot chest light rays', 'loot box, chest opening, god rays, rarity reveal, treasure chest, item reveal', 'A treasure chest shakes, pops its lid and throws spinning light rays, sparks and a glowing item into the air, all in the colour of the loot\'s rarity. Each open steps up the rarity, from a grey common sword to a gold legendary crown with more rays and sparks.', 'new'],
@@ -701,13 +701,13 @@ var META = {
   'spring-shape-morph': { c: 2, r: 2, bg: 'ink', hint: 'it steps through the shapes by itself. Hover with the mouse or tap the badge to jump to the next shape at once; tap again mid-morph and it starts from wherever it is. Press and hold to squeeze it', act: 'Hover or tap' },
   'scribble-underline': { c: 2, r: 2, bg: 'light', hint: 'hover a word, then move to the next one: each gets a different scribble and the old one wipes away. Moving down onto the scribble keeps it. On touch, tap a word; a scroll swipe never draws. With the keyboard, Tab through the words. It plays by itself when left alone', act: 'Hover' },
   'magnetic-letter-field': { c: 2, r: 2, bg: 'ink', hint: 'move across the headline. Letters near the pointer are pushed away, light up and tilt slightly, then spring home with a small wobble when you leave. Left alone, the tile shows all three modes in turn: push, swirl and pull. On touch, tap once to arm, then drag.', act: 'Move' },
-  'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, drag a letter with a finger; a finger on the empty room still scrolls the page. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
+  'hanging-letters-on-strings': { c: 2, r: 2, bg: 'ink', hint: 'drag a letter, let go, it swings. Move the mouse across the word to pluck the letters one by one. On touch, tap once to arm the tile, then drag a letter with a finger; until then a swipe scrolls the page, and a finger on the empty room always does. Left alone, an invisible hand pulls a letter now and then, or brushes across the word.', act: 'Drag' },
   'elastic-dent-text': { c: 2, r: 2, bg: 'ink', hint: 'move the pointer toward the letters: the edge that faces it caves in. Inside a stroke, both edges pinch toward the pointer. Press on an edge and drag to stretch it, then release. On touch, tap once to arm, then drag. Left alone, an invisible hand pulls a corner of the T or the S first, then brushes along the top of the word.', act: 'Move or drag' },
   'fold-text': { c: 2, r: 2, bg: 'ink', hint: 'watch the line unfold from left to right, then run the pointer along the words: letters under it tip back and the ones beside it follow less. On touch, tap the tile once, then drag a finger over the letters. Left alone it loops: unfold, a slow invisible sweep, hold, fold away.', act: 'Move' },
   'text-continuity-morph': { c: 2, r: 2, bg: 'ink', hint: 'it plays on its own: the total rolls only the changed digits, and the status pill slides the words it keeps (for example "your order" and "today") while the rest cross-fades. Click or tap anywhere to jump to the next values; click again mid-morph and it carries on from where the text is on screen. Hovering with a mouse pauses the autoplay.', act: 'Watch or click' },
   'elastic-drag-stretch': { c: 2, r: 2, bg: 'light', hint: 'grab the card near the top edge and swing it left and right, then stop dead: the bottom keeps going and wobbles back. Grab a corner for a stronger bend. Throw it to watch it glide and settle. On touch, tap once to arm it.', act: 'Drag' },
-  'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, drag on the blob to push it. Tap beside it to arm the tile, then you can push from anywhere. It plays a short demo when left alone.', act: 'Hover or drag' },
-  'plucked-strings-that-ring': { c: 2, r: 2, bg: 'ink', hint: 'press on a string and drag up or down, then let go. Click or tap a string for a small strike. Sweep the pointer fast across the strings to strum them all. On touch, drag a string with a finger. To strum, tap empty space once to arm the tile, then swipe across the strings (it gives the page its scroll back after 4 s or a tap outside). Left alone it plucks one string, then sweeps all four.', act: 'Drag or click' },
+  'squishy-soft-body-blob': { c: 2, r: 2, bg: 'light', hint: 'move the mouse over the blob to push it with a glass disc. Press and drag to push harder (a press that starts on the blob shoves it from inside), flick across it to throw it. On touch, tap once to arm the tile (the tap also pokes the blob), then drag to push it from anywhere; until then a swipe scrolls the page. It plays a short demo when left alone.', act: 'Hover or drag' },
+  'plucked-strings-that-ring': { c: 2, r: 2, bg: 'ink', hint: 'press on a string and drag up or down, then let go. Click or tap a string for a small strike. Sweep the pointer fast across the strings to strum them all. On touch, tap once to arm the tile (a tap on a string strikes it), then drag a string, or swipe across the strings to strum (it gives the page its scroll back after 4 s or a tap outside). Left alone it plucks one string, then sweeps all four.', act: 'Drag or click' },
   'cursor-swept-dice': { c: 2, r: 2, bg: 'ink', hint: 'sweep the pointer through the dice to push them; a fast flick throws them. Click to roll the dice near the pointer. On touch, a tap rolls the dice and arms the tile, then a drag sweeps them; the tile disarms after 4 s so the page scrolls again.', act: 'Move or click' },
   'keycap-press-with-synthesized-click': { c: 2, r: 2, bg: 'light', hint: 'press and hold a key with the mouse or a finger, then let go: a deep thock plays on press and a lighter tick on release. A is a deep thock, S creamy and tactile, D bright and clacky, the wide key heavier with a stabiliser rattle. Type A, S or D, or Tab to a key and press Space or Enter. On touch, the first tap arms the tile and plays that key. Sound starts only after your first press.', act: 'Click or type' },
   'inertial-rotary-dial': { c: 2, r: 2, bg: 'ink', hint: 'drag around the knob and let go while still moving to throw it; hold still before letting go to place it gently. Grab it mid-spin to stop it. Sound clicks after your first touch. On touch, tap once to arm it. Arrow keys step one notch.', act: 'Drag' },
@@ -718,12 +718,12 @@ var META = {
   'trauma-screen-shake': { c: 2, r: 2, bg: 'ink', hint: 'click once for a nudge, click fast for a heavy slam: each hit is a traffic spike, so the last bar jumps and the number climbs with the shake. Tab to the card and press Space or Enter. On touch, the first tap arms the tile.', act: 'Click' },
   'hit-stop-and-damage-numbers': { c: 2, r: 2, bg: 'ink', hint: 'click or tap the card to strike the post. Click fast to build a combo: the shake grows with every hit and every third hit in a row is a heavy blow with a longer freeze, a bigger amber number and more sparks. Drain the bar to knock it out. With the card focused, Space or Enter strikes too.', act: 'Click' },
   'loot-chest-light-rays': { c: 2, r: 2, bg: 'ink', hint: 'click or tap the chest to open it. A click while it opens is remembered: the prize shows briefly, then the next chest opens. A click while the prize shows closes it and opens the next one. It also loops by itself, starting with the legendary crown. Tab to it and press Enter or Space. On touch, the first tap arms the tile.', act: 'Click' },
-  'scroll-marker-highlight': { c: 2, r: 2, bg: 'light', hint: 'watch it scroll by itself: each coloured phrase is marked when it rises past the lower part of the tile. Click or tap the tile to take over, then scroll with the wheel, drag, or use the arrow keys (keys also work when the tile has keyboard focus from Tab); scroll up to see a mark wipe back out. When the tile is not armed, keys scroll the page.', act: 'Scroll' },
-  'glide-scroll-with-momentum': { c: 2, r: 2, bg: 'light', hint: 'it scrolls and throws by itself until you touch it. Click or tap the tile to arm it, then use the wheel or trackpad, drag and flick the page, or the arrow, Space and Page keys. Flick hard to see the pictures lean and stretch, then settle back as it lands. At either end, a continued wheel scroll passes to the real page after a short 300 ms pause.', act: 'Scroll or drag' },
-  'route-drawn-by-scroll': { c: 2, r: 2, bg: 'light', hint: 'it scrolls itself until you touch it. Click or tap the tile to arm it, then scroll with the wheel or trackpad, drag up and down on touch, or use the arrow, Space and Page keys (keys also work when the tile has keyboard focus from Tab). Scroll back up to undraw the route. At either end the next wheel gesture scrolls the real page. When the tile is not armed, keys scroll the page as usual.', act: 'Scroll' },
-  'scroll-folding-cardboard-box': { c: 2, r: 2, bg: 'light', hint: 'drag up and down over the box, or click it once and then scroll over it: it folds shut, and unfolds when you reverse. At either end the wheel goes back to the page. On touch, tap the tile once, then drag. Left alone it folds and unfolds on its own while the camera sways from side to side.', act: 'Drag or scroll' },
-  'portal-zoom-card': { c: 2, r: 2, bg: 'ink', hint: 'click or tap any card to open it. Press the round back button, press Escape or click the dark edge to return. Keyboard: Tab to a card and press Enter. It plays by itself when left alone.', act: 'Click' },
-  'spring-shared-element': { c: 2, r: 2, bg: 'ink', hint: 'tap any card to open it. Tap Back, the header picture or press Escape to return. Tap again while it is still flying to turn it around halfway; the demo shows this as its second move. Keyboard: Tab to a card and press Enter.', act: 'Click' },
+  'scroll-marker-highlight': { c: 2, r: 2, bg: 'light', hc: 'br', hint: 'watch it scroll by itself: each coloured phrase is marked when it rises past the lower part of the tile. Rest the pointer on the tile, or click or tap it, to take over, then scroll with the wheel, drag, or use the arrow keys (keys also work when the tile has keyboard focus from Tab); scroll up to see a mark wipe back out. When the tile is not armed, keys scroll the page.', act: 'Scroll' },
+  'glide-scroll-with-momentum': { c: 2, r: 2, bg: 'light', hc: 'bl', hint: 'it scrolls and throws by itself until you touch it. Rest the pointer on the tile, or click or tap it, to arm it, then use the wheel or trackpad, drag and flick the page, or the arrow, Space and Page keys. Flick hard to see the pictures lean and stretch, then settle back as it lands. At either end, a continued wheel scroll passes to the real page after a short 300 ms pause.', act: 'Scroll or drag' },
+  'route-drawn-by-scroll': { c: 2, r: 2, bg: 'light', hint: 'it scrolls itself until you touch it. Rest the pointer on the tile, or click or tap it, to arm it, then scroll with the wheel or trackpad, drag up and down on touch, or use the arrow, Space and Page keys (keys also work when the tile has keyboard focus from Tab). Scroll back up to undraw the route. At either end the next wheel gesture scrolls the real page. When the tile is not armed, keys scroll the page as usual.', act: 'Scroll' },
+  'scroll-folding-cardboard-box': { c: 2, r: 2, bg: 'light', hint: 'drag up and down over the box, or rest the pointer on it (or click it once) and then scroll over it: it folds shut, and unfolds when you reverse. At either end the wheel goes back to the page. On touch, tap the tile once, then drag. Left alone it folds and unfolds on its own while the camera sways from side to side.', act: 'Drag or scroll' },
+  'portal-zoom-card': { c: 2, r: 2, bg: 'ink', hc: 'tr', hint: 'click or tap any card to open it. Press the round back button, press Escape or click the dark edge to return. Keyboard: Tab to a card and press Enter. It plays by itself when left alone.', act: 'Click' },
+  'spring-shared-element': { c: 2, r: 2, bg: 'ink', hc: 'tr', hint: 'tap any card to open it. Tap Back, the header picture or press Escape to return. Tap again while it is still flying to turn it around halfway; the demo shows this as its second move. Keyboard: Tab to a card and press Enter.', act: 'Click' },
   'paper-fold-transition': { c: 2, r: 2, bg: 'light', hint: 'click the card to fold the trip details away, and click the red boarding pass to unfold them again. Drag up or down on the card to scrub the fold by hand, then let go or flick to finish it. On touch, tap once, then drag. Left alone it folds and unfolds on a loop.', act: 'Click or drag' },
   'page-curl-book': { c: 2, r: 2, bg: 'light', hint: 'drag a page from anywhere on it and it stays under your finger; let go before the spine and it falls back, past the spine and it lands, flick it and it lands with your speed. Click the right or left page to turn one page, hold half a second to flip through several, arrow keys also turn. Hover a corner to see it lift. On touch, tap the tile once, then drag. Left alone it opens the cover and turns a page every few seconds, then riffles back.', act: 'Drag or click' }
 };
@@ -1149,7 +1149,7 @@ var TILT_FIRST = 'tilt-card';
 /* ---------- runtime helpers ---------- */
 /* Attention: how much frame time a tile gets (perf audit 2026-12-11). x.vis stays geometric (the stage is on screen
    or within 80 px of it). The mode sits on top of it, per stage, in stage._at:
-   3 engaged: the pointer is over the tile or its card, focus is on the card, it had input in the last 4 s, or it is
+   3 engaged: the pointer is over the tile or its card, keyboard focus is on the card (focus that came from a key, not a click), it had input in the last 4 s, or it is
      the inspector copy. Every frame.
    2 idle: on screen with no recent input. About 30 fps.
    1 asleep: on screen with no input for 20 s (?idle=ms changes it, for tests; x.settle(ms) makes it sooner for one tile).
@@ -1165,7 +1165,7 @@ var TILT_FIRST = 'tilt-card';
    a demo that moves a fixed step per call (and ignores it) runs at about half speed while idle, full speed when engaged.
    Shader tiles (x.glDpr) draw at DPR 1 while idle or asleep and at the screen's DPR (at most 2) while engaged; x.onDpr
    refits them when that changes. */
-var AT = { IDLE: +((/[?&]idle=(\d+)/.exec(location.search) || [0, 20000])[1]), HOT: 4000, GAP: 29, raf: 0, rid: 0, hov: null, soft: null, fp: 16.7, ft: 0, touchT: -1, moveT: 0, mx: -1, my: -1,
+var AT = { IDLE: +((/[?&]idle=(\d+)/.exec(location.search) || [0, 20000])[1]), HOT: 4000, GAP: 29, raf: 0, rid: 0, hov: null, soft: null, fp: 16.7, ft: 0, touchT: -1, moveT: 0, mx: -1, my: -1, keyT: -1, downT: -1,
   insp: false, all: typeof Set === 'function' ? new Set() : null };
 var loops = [];
 var TEST_PDB = !!navigator.webdriver || /[?&]e2e\b/.test(location.search); // WebGL tiles keep preserveDrawingBuffer only under test: Playwright WebKit captures stale frames without it
@@ -1272,15 +1272,15 @@ document.addEventListener('pointerover', function (e) { // after a tap, WebKit s
   var st = atStage(e.target); if (e.pointerType === 'touch') atPoke(st); else if (AT.touchT < AT.moveT) atHover(st);
 }, true);
 document.addEventListener('pointerout', function (e) { if (e.pointerType !== 'touch' && !e.relatedTarget) atHover(null); }, true);
-document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') { AT.touchT = performance.now(); AT.mx = e.clientX; AT.my = e.clientY; atHover(null); } var st = atStage(e.target); atPoke(st, !!st && st.contains(e.target)); }, true); // a press on the card's foot (open, name) does not start a software-GL tile
+document.addEventListener('pointerdown', function (e) { AT.downT = performance.now(); if (e.pointerType === 'touch') { AT.touchT = performance.now(); AT.mx = e.clientX; AT.my = e.clientY; atHover(null); } var st = atStage(e.target); atPoke(st, !!st && st.contains(e.target)); }, true); // a press on the card's foot (open, name) does not start a software-GL tile
 document.addEventListener('pointermove', function (e) { // a real mouse or pen move (the compatibility move WebKit sends at the tap point does not count)
   if (e.pointerType === 'touch' || (Math.abs(e.clientX - AT.mx) < 1 && Math.abs(e.clientY - AT.my) < 1)) return;
   AT.mx = e.clientX; AT.my = e.clientY; AT.moveT = performance.now();
   atHover(atStage(e.target)); // touch, then mouse: the first pointerover after a touch is dropped, so the move decides
 }, { capture: true, passive: true });
-document.addEventListener('keydown', function (e) { var st = atStage(e.target); atPoke(st, e.key !== 'Tab' && !!st && st.contains(e.target)); }, true);   // a key inside the tile also starts a software-GL tile
+document.addEventListener('keydown', function (e) { AT.keyT = performance.now(); var st = atStage(e.target); atPoke(st, e.key !== 'Tab' && !!st && st.contains(e.target)); }, true);   // a key inside the tile also starts a software-GL tile
 ['pointermove', 'wheel', 'touchstart', 'input'].forEach(function (ty) { document.addEventListener(ty, function (e) { atPoke(atStage(e.target)); }, { capture: true, passive: true }); });
-document.addEventListener('focusin', function (e) { var st = atStage(e.target); if (st) { st._at.focus = true; atPoke(st); } }, true);
+document.addEventListener('focusin', function (e) { var st = atStage(e.target); if (st) { st._at.focus = AT.keyT > AT.downT; atPoke(st); } }, true);   // focus from a click or tap (or a demo focusing itself on a press) counts as one input (4 s), not as engaged forever
 document.addEventListener('focusout', function (e) {
   var st = atStage(e.target); if (!st || st === atStage(e.relatedTarget)) return;
   st._at.focus = false; st._at.last = performance.now(); atUpdate(st._at);
@@ -1411,6 +1411,7 @@ function sgDwell() {
   clearTimeout(SG.timer);
   var st = SG.hover; if (!st || !st._sg || st._sg.on) return;
   if (SG.moveT < SG.pageT) return; // the page scrolled under a still pointer: wait for a real move
+  if (AT.touchT >= AT.moveT) return; // after a touch, only a real mouse move can start a hover rest (WebKit sends mouse-type events at the tap point)
   var wait = Math.max(st._sg.enter + 350, SG.last + 500) - performance.now();
   if (wait > 0) { SG.timer = setTimeout(sgDwell, wait + 10); return; }
   var under = SG.mx >= 0 ? document.elementFromPoint(SG.mx, SG.my) : null; // the page may have moved another tile under the pointer
@@ -17379,14 +17380,14 @@ demos['slingshot-drag'] = function (st, x) {
     var d = Math.hypot(dx, dy); if (d < 1e-6) return [0, 0];
     var c = R * Math.tanh(d / R); return [dx / d * c, dy / d * c];
   }
-  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  function kick() { if (!raf && vis) { last = performance.now(); acc = 0; raf = x.raf(frame); } }
   function frame(t) {
     raf = 0;
     var d = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; acc += d;
     while (acc >= DT) { step(DT); acc -= DT; }
     var busy = draw(acc / DT);
     place();
-    if (busy) raf = requestAnimationFrame(frame);
+    if (busy && !raf) raf = x.raf(frame);   // a release inside step() may already have asked for the next frame
   }
   function step(dt) {
     simT += dt;
@@ -17590,8 +17591,8 @@ demos['slingshot-drag'] = function (st, x) {
     idleT = T.set(function () { if (vis && !dragging && !flying.length && pouch.mode === 'rest') startAuto(); else schedule(); }, 3200);
   }
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(root); x.offs.push(function () { ro.disconnect(); }); }
-  n28Vis(st, x, function (v) { vis = v; if (!v) { T.clear(idleT); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { kick(); schedule(); } });
-  x.offs.push(function () { vis = false; T.all(); cancelAnimationFrame(raf); raf = 0; });
+  n28Vis(st, x, function (v) { vis = v; if (!v) { T.clear(idleT); if (raf) { x.caf(raf); raf = 0; } } else { kick(); schedule(); } });
+  x.offs.push(function () { vis = false; T.all(); x.caf(raf); raf = 0; });
   size(); schedule();
 };
 CODE['slingshot-drag'] = [
@@ -56062,11 +56063,12 @@ demos['hanging-letters-on-strings'] = function (fxSt, fxC) {
     kick();
   }
   var lastMove = null;
-  // Touch: a finger on a letter grabs it at once (its touchstart is cancelled, so the page does not scroll);
-  // a finger on the empty room scrolls the page as usual. No tap-to-arm step, nothing to learn.
+  // Touch: the first tap arms the tile (the site engages it on the tap), so a swipe before that always scrolls the page.
+  // Armed, a finger on a letter grabs it at once (its touchstart is cancelled); a finger on the empty room still scrolls the page.
   function slop(e) { return e.pointerType === 'mouse' ? 8 : 16; }
   cv.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
+    if (e.pointerType === 'touch' && !fxC.engaged()) { idle(); return; }   // not armed yet: this touch is a tap or a page swipe
     user();
     var p = loc(e);
     var i = hitTest(p[0], p[1], slop(e)); if (i < 0) { idle(); return; }
@@ -56079,8 +56081,9 @@ demos['hanging-letters-on-strings'] = function (fxSt, fxC) {
     var tt = e.changedTouches && e.changedTouches[0]; if (!tt) return false;
     var p = loc(tt); return hitTest(p[0], p[1], 16) >= 0;
   }
-  cv.addEventListener('touchstart', function (e) { if (touchHit(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchstart', function (e) { if (fxC.engaged() && touchHit(e) && e.cancelable) e.preventDefault(); }, { passive: false });
   cv.addEventListener('touchmove', function (e) { if (drag && !drag.sim && e.cancelable) e.preventDefault(); }, { passive: false });
+  fxC.dragArea(cv);   // a finger swipe scrolls the page until the tile is tapped
   cv.addEventListener('pointermove', function (e) {
     var p = loc(e);
     if (drag && !drag.sim && e.pointerId === drag.id) {
@@ -57996,10 +57999,10 @@ demos['squishy-soft-body-blob'] = function (fxSt, fxC) {
   cv.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
     user();
-    // touch: a finger that lands on the blob pushes at once (its touchstart is cancelled, so the page does not scroll);
-    // a finger on empty space scrolls the page, and a tap there pokes the blob and arms the tile
+    // touch: until the tile is armed a finger scrolls the page, and a tap pokes the blob and arms the tile;
+    // armed, a finger pushes at once (its touchstart is cancelled, so the page does not scroll)
     if (ptr.press && e.pointerId !== ptr.id) return;   // one finger at a time; extra fingers are ignored
-    if (e.pointerType === 'touch' && !armed && !onBlob(e)) { if (!tap || nowS() - tap.t > 1) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: nowS(), p: loc(e) }; idle(); return; }
+    if (e.pointerType === 'touch' && !armed) { if (!tap || nowS() - tap.t > 1) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: nowS(), p: loc(e) }; idle(); return; }
     if (e.pointerType === 'touch' && armed) sched();
     ptr.press = true; ptr.id = e.pointerId; ptr.touch = e.pointerType === 'touch'; ptr.t0 = nowS(); ptr.cx0 = e.clientX; ptr.cy0 = e.clientY; ptr.mv = false; ptrAt(e, true);
     if (!ptr.sw) ptr.in0 = inPoly(ptr.x, ptr.y); else { ptr.sw = false; ptr.in0 = true; }
@@ -58022,11 +58025,10 @@ demos['squishy-soft-body-blob'] = function (fxSt, fxC) {
     idle();
   }
   cv.addEventListener('pointerup', up);
-  function onBlob(e) { var p = loc(e); return inPoly(p[0], p[1]); }
   cv.addEventListener('touchstart', function (e) {
     if (!e.cancelable) return;
     var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
-    if (armed || (ptr.press && ptr.touch) || onBlob(t0)) e.preventDefault();
+    if (armed || (ptr.press && ptr.touch)) e.preventDefault();
   }, { passive: false });
   cv.addEventListener('touchmove', function (e) { if (ptr.press && ptr.touch && e.cancelable) e.preventDefault(); }, { passive: false });
   // focus lost mid-press (alt-tab, a dialog): let go instead of sticking
@@ -58412,9 +58414,9 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
     if (e.button > 0) return;
     user();
     var p = loc(e), now = performance.now();
-    // touch: a finger that lands on a string grabs it at once (its touchstart is cancelled, so the page does not scroll);
-    // a finger on empty space scrolls the page, and a tap there arms the tile for strumming
-    if (e.pointerType === 'touch' && !armed && !(grab && !grab.sim) && nearS(p[0], p[1], TOUCH_R) < 0) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now }; return; }
+    // touch: until the tile is armed a finger scrolls the page, and a tap arms it (a tap on a string also strikes it);
+    // armed, a finger on a string grabs it at once and a finger beside the strings strums
+    if (e.pointerType === 'touch' && !armed && !(grab && !grab.sim)) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now }; return; }
     if (!down[e.pointerId]) { down[e.pointerId] = 1; nDown++; }
     if (grab && !grab.sim) pts[e.pointerId] = newPt(p[0], p[1], now, true);   // a second finger may strum while the first holds a string
     else {
@@ -58449,7 +58451,7 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
       if (performance.now() - tap.t < 500) {
         arm(true); sched();
         // the arming tap is answered at once: on a string it gives the same small strike as a click [estimated: own addition, so the first touch is not silent]
-        var p = loc(e), k = nearS(p[0], p[1]); if (k >= 0) strike(STR[k], p[0], p[1]);
+        var p = loc(e), k = nearS(p[0], p[1], TOUCH_R); if (k >= 0) strike(STR[k], p[0], p[1]);
       }
       tap = null; idle(); return;
     }
@@ -58461,13 +58463,11 @@ demos['plucked-strings-that-ring'] = function (fxSt, fxC) {
     idle();
   }
   root.addEventListener('pointerup', up);
-  // touch on a string, or any touch while a string is held or the tile is armed: no page scroll
-  function touchP(t) { var rc = root.getBoundingClientRect(); return [t.clientX - rc.left, t.clientY - rc.top]; }
+  // any touch while a string is held or the tile is armed: no page scroll (before the arming tap a swipe always scrolls the page)
   root.addEventListener('touchstart', function (e) {
     if (!e.cancelable) return;
     var t0 = e.changedTouches && e.changedTouches[0]; if (!t0) return;
-    var p = touchP(t0);
-    if (armed || (grab && !grab.sim) || nearS(p[0], p[1], TOUCH_R) >= 0) e.preventDefault();
+    if (armed || (grab && !grab.sim)) e.preventDefault();
   }, { passive: false });
   root.addEventListener('touchmove', function (e) { if (grab && !grab.sim && e.cancelable) e.preventDefault(); }, { passive: false });
   // focus lost mid-drag (alt-tab, a dialog): let go instead of sticking
@@ -59091,7 +59091,8 @@ demos['cursor-swept-dice'] = function (fxSt, fxC) {
     fpx = 1; cx0 = 0; cy0 = 0;
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, ox = TW + RIM, oz = TD + RIM;
     for (var k = 0; k < 8; k++) { var p = proj([k & 1 ? ox : -ox, k & 2 ? WALL_H : 0, k & 4 ? oz : -oz]); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
-    fpx = Math.min(Wd * 0.95 / (x1 - x0), Ht * 0.95 / (y1 - y0));
+    var S = Math.min(Wd, Ht);   // fitted in the largest centred square, as in the square original, so a wide tile keeps the margin round the tray
+    fpx = Math.min(S * 0.95 / (x1 - x0), S * 0.95 / (y1 - y0));
     cx0 = Wd / 2 - (x0 + x1) / 2 * fpx; cy0 = Ht / 2 - (y0 + y1) / 2 * fpx;
   }
   function unproj(sx, sy, yh) {   // pointer (device px) to the horizontal plane y = yh
@@ -59650,7 +59651,7 @@ demos['keycap-press-with-synthesized-click'] = function (fxSt, fxC) {
   var plY = 0, plV = 0, plPy = -1;
 
   // ---------- sound: live Web Audio synthesis, no samples ----------
-  // One press = 4 layers [source: keysnd research recipe, built from enthusiast and vendor descriptions; most numbers estimated]:
+  // One press = 4 layers [source: enthusiast and vendor descriptions of switch sounds; most numbers estimated]:
   // 1 a short filtered noise tick, 2 a sine body that drops in pitch plus a lowpassed noise thump (the loudest layer),
   // 3 plate and case rings (noise through narrow band-pass filters), 4 a separate, quieter top-out on release.
   // Optional extras per key: a tactile bump before bottom-out, a quiet 2.7 kHz ping, stabiliser rattle ticks.
@@ -60033,7 +60034,9 @@ CODE['keycap-press-with-synthesized-click'] = [
 
 /* ---------- Inertial rotary dial (fx round 8) ---------- */
 demos['inertial-rotary-dial'] = function (fxSt, fxC) {
-  fxSt.innerHTML = '<div class="fx-demo" data-slug="inertial-rotary-dial"><div class="ird-st"><svg class="ird-ring" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="ird-g-well" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#08090b"/><stop offset=".86" stop-color="#0b0c0e"/><stop offset="1" stop-color="#17181b"/></radialGradient><!-- lips lit along the key light axis (upper left, -128 deg): the wall facing the light, lower right, catches it --><linearGradient id="ird-g-lip" x1=".192" y1=".106" x2=".808" y2=".894"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".55" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="ird-g-spot" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff" stop-opacity=".028"/><stop offset=".97" stop-color="#fff" stop-opacity=".012"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="ird-g-glip" x1=".192" y1=".106" x2=".808" y2=".894"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs><circle class="ird-spot" cx="120" cy="120" r="108"/><circle class="ird-grv" cx="120" cy="120" r="68"/><circle class="ird-glp" cx="120" cy="120" r="71.6"/><circle class="ird-tr" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><circle class="ird-well" cx="120" cy="120" r="60.5"/><circle class="ird-wlb" cx="120" cy="120" r="60.5"/><g class="ird-mt"></g><g class="ird-num"></g></svg><div class="ird-sh"></div><svg class="ird-ring ird-dyn" viewBox="0 0 240 240" aria-hidden="true"><circle class="ird-glow" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><circle class="ird-arc" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><g class="ird-ticks"></g></svg><div class="ird-k"><div class="ird-body"></div><div class="ird-rot"><canvas class="ird-kn"></canvas></div><canvas class="ird-face"></canvas><div class="ird-veil"></div><div class="ird-pw"><i class="ird-ptr"><canvas class="ird-pc"></canvas></i></div><div class="ird-light"></div></div><span class="ird-fin" aria-hidden="true"></span><div class="ird-hit" tabindex="0" role="slider" aria-label="Rotary dial with weight. Drag around the knob and let go while moving to spin it; it glides, clicks into notches and bounces off the end stops. Arrow keys step one notch." aria-valuemin="0" aria-valuemax="10" aria-valuenow="4"></div></div></div>';
+  var IRG = 'ird' + Math.random().toString(36).slice(2, 7) + '-';   // gradient ids per copy, so the gallery tile and the inspector copy never share one
+  fxSt.innerHTML = '<div class="fx-demo" data-slug="inertial-rotary-dial"><div class="ird-st"><svg class="ird-ring" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="' + IRG + 'well" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#08090b"/><stop offset=".86" stop-color="#0b0c0e"/><stop offset="1" stop-color="#17181b"/></radialGradient><!-- lips lit along the key light axis (upper left, -128 deg): the wall facing the light, lower right, catches it --><linearGradient id="' + IRG + 'lip" x1=".192" y1=".106" x2=".808" y2=".894"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".55" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="' + IRG + 'spot" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff" stop-opacity=".028"/><stop offset=".97" stop-color="#fff" stop-opacity=".012"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="' + IRG + 'glip" x1=".192" y1=".106" x2=".808" y2=".894"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs><circle class="ird-spot" cx="120" cy="120" r="108"/><circle class="ird-grv" cx="120" cy="120" r="68"/><circle class="ird-glp" cx="120" cy="120" r="71.6"/><circle class="ird-tr" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><circle class="ird-well" cx="120" cy="120" r="60.5"/><circle class="ird-wlb" cx="120" cy="120" r="60.5"/><g class="ird-mt"></g><g class="ird-num"></g></svg><div class="ird-sh"></div><svg class="ird-ring ird-dyn" viewBox="0 0 240 240" aria-hidden="true"><circle class="ird-glow" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><circle class="ird-arc" cx="120" cy="120" r="68" transform="rotate(135 120 120)"/><g class="ird-ticks"></g></svg><div class="ird-k"><div class="ird-body"></div><div class="ird-rot"><canvas class="ird-kn"></canvas></div><canvas class="ird-face"></canvas><div class="ird-veil"></div><div class="ird-pw"><i class="ird-ptr"><canvas class="ird-pc"></canvas></i></div><div class="ird-light"></div></div><span class="ird-fin" aria-hidden="true"></span><div class="ird-hit" tabindex="0" role="slider" aria-label="Rotary dial with weight. Drag around the knob and let go while moving to spin it; it glides, clicks into notches and bounces off the end stops. Arrow keys step one notch." aria-valuemin="0" aria-valuemax="10" aria-valuenow="4"></div></div></div>';
+  [['.ird-spot', 'fill', 'spot'], ['.ird-glp', 'stroke', 'glip'], ['.ird-well', 'fill', 'well'], ['.ird-well', 'stroke', 'lip']].forEach(function (g) { fxSt.querySelector(g[0]).style[g[1]] = 'url(#' + IRG + g[2] + ')'; });
   var root = fxSt.firstChild;
   var G_ = fxGuard(fxC), setTimeout = G_.setTimeout, clearTimeout = G_.clearTimeout, setInterval = G_.setInterval, clearInterval = G_.clearInterval,
     requestAnimationFrame = G_.raf, cancelAnimationFrame = G_.caf, IntersectionObserver = G_.IO, ResizeObserver = G_.RO;   // all stop for good when the demo is closed; frames run under the tile's budget
@@ -60952,8 +60955,8 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
   var PX = 700, PY = 150;            // tonearm bearing
   var CX = 340, CY = 350;            // platter centre
   var L = 420;                       // pivot to stylus
-  var R_REC = 302;                   // record radius: 72 % of plinth width [measured: mv-play-0, 313 of 432 px]
-  var R_LBL = 105;                   // label edge [measured: mv-play-0, 106 px label]
+  var R_REC = 302;                   // record radius: 72 % of plinth width [measured: 313 of 432 px in the reference]
+  var R_LBL = 105;                   // label edge [measured: 106 px label in the reference]
   function angFor(r) {               // arm angle (deg, 0 = hanging straight down) that puts the stylus on groove radius r
     var dx = CX - PX, dy = CY - PY, Dd = Math.hypot(dx, dy), base = Math.atan2(dy, dx);
     var phi = Math.acos(cl((L * L + Dd * Dd - r * r) / (2 * L * Dd), -1, 1));
@@ -61126,7 +61129,7 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
       c.beginPath(); c.arc(CX, CY, r, 0, 7); c.lineWidth = .9;
       c.strokeStyle = 'rgba(255,255,255,' + (.022 + rnd(j + 7) * .03).toFixed(3) + ')'; c.stroke();
     }
-    [262, 228, 196, 160].forEach(function (b) {   // track gaps: smooth darker bands with a faint lit edge [measured: 4 rings in mv-play-0]
+    [262, 228, 196, 160].forEach(function (b) {   // track gaps: smooth darker bands with a faint lit edge [measured: 4 rings in the reference]
       c.beginPath(); c.arc(CX, CY, b, 0, 7); c.lineWidth = 4.5; c.strokeStyle = '#060607'; c.stroke();
       c.beginPath(); c.arc(CX, CY, b + 2.8, 0, 7); c.lineWidth = .9; c.strokeStyle = 'rgba(255,255,255,.07)'; c.stroke();
     });
@@ -61231,7 +61234,7 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
     rr(c, -22, -114, 44, 58, 7); c.rect(-4.5, -60, 9, L - 2);
     hs(c);
   }
-  function hs(c) {                 // headshell outline: axis tilted toward the groove tangent [measured: mv-drag-1]
+  function hs(c) {                 // headshell outline: axis tilted toward the groove tangent [measured: from the reference]
     c.moveTo(-6, L - 72); c.lineTo(13, L - 70); c.lineTo(8, L + 2); c.lineTo(-6, L + 4); c.closePath();
   }
   // record layer: groove patches and the label, drawn once; the CSS transform turns it
@@ -61633,6 +61636,7 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
     var E = eng; if (!E) return;
     var live = E.off || (vis && awake && !document.hidden);      // offscreen or a hidden tab counts as not playing
     var groove = mode === 'play', play = groove && !auto && live;
+    if (play && !E.off && E.ctx.state === 'suspended') { var rp = E.ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); }   // the context wakes only when the record should sound
     if (E.sync) { E.sync = false; E.pm = groove; }      // back from offscreen: no thump or click for the reset itself
     var rate = recOm / OM_PLAY, r = Math.max(.02, rate * (1 + .0016 * Math.sin(recA * D2R + .6)));   // record warp: a slow wow once per turn
     if (groove && !E.pm && !auto && live) thumpSnd(E, t, (rate < .05 ? .55 : 1) * soft);   // needle touches down
@@ -61672,13 +61676,13 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
   }
   ['pointerdown', 'pointerup', 'click', 'keydown'].forEach(function (ty) { root.addEventListener(ty, unlock); });   // bubble: after the tile's own handlers
   fxC.on(document, 'visibilitychange', function () {
-    if (document.hidden) hush(); else if (eng && vis) { var p = eng.ctx.resume(); if (p && p.catch) p.catch(function () {}); kick(); }
+    if (document.hidden) hush(); else if (vis) kick();   // the audio resumes in audioUpdate, only when the needle is in the groove
   });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       vis = es[es.length - 1].isIntersecting;
-      if (vis) { dirty = true; kick(); clearTimeout(idleT); if (eng && !eng.off) { var rp = eng.ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } if (!RM && !held) idleT = setTimeout(startAuto, 100); }
+      if (vis) { dirty = true; kick(); clearTimeout(idleT); if (!RM && !held) idleT = setTimeout(startAuto, 100); }
       else {
         clearTimeout(idleT); arm(false); hush();
         if (!RM) { resetRest(); render(); }   // nothing keeps animating offscreen
@@ -61691,7 +61695,7 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
   fxC.onAct(function (on) {
     awake = on;
     if (!on) hush();
-    else if (vis) { if (eng && !eng.off && !document.hidden) { var p = eng.ctx.resume(); if (p && p.catch) p.catch(function () {}); } dirty = true; kick(); }
+    else if (vis) { dirty = true; kick(); }
   });
   fxC.offs.push(function () { if (eng && !eng.off && eng.ctx.close) { try { eng.ctx.close(); } catch (x) {} } eng = null; });   // closing the dialog ends the audio context
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else fxC.on(window, 'resize', fit);
@@ -63129,7 +63133,7 @@ demos['hit-stop-and-damage-numbers'] = function (fxSt, fxC) {
 
   // ---------- constants (times in 60 Hz frames, so the feel is the same at any refresh rate) ----------
   var F = 1000 / 60, CW = 300, CH = 210;
-  var STOP_N = 5, STOP_H = 6, STOP_KILL = 3, STOP_CAP = 8;    // hit-stop frames [estimated: owner brief 80 ms blended with Cobo 4 f]; kill +3 [source: Cobo]; max-extend cap 8 [source: godot-hitstop]
+  var STOP_N = 5, STOP_H = 6, STOP_KILL = 3, STOP_CAP = 8;    // hit-stop frames [estimated: an 80 ms target blended with Cobo 4 f]; kill +3 [source: Cobo]; max-extend cap 8 [source: godot-hitstop]
   var FL_N = 8, FL_H = 11, FL_HOLD_N = 3, FL_HOLD_H = 4;      // flash 8 / 11 frames [source: Cobo]; solid hold 3 / 4 frames then ease out [estimated]
   var TR_N = .35, TR_H = .6, TR_DECAY = 2.4;                  // trauma per hit and decay per second [source: dev.to each-touch]
   var SH_BASE = 5, SH_MAX = 18, SH_ROT = 1, SH_ROT_MAX = 2.0, SH_HZ = 18; // 5 px / 1 deg base [source: Cobo], 18 px / .035 rad cap [source: dev.to], 18 Hz = 1.5 cycles in 83 ms [estimated]
@@ -64435,7 +64439,7 @@ demos['scroll-marker-highlight'] = function (fxSt, fxC) {
   function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
   function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
   fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
-  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); } } else { if (armed) arm(false); } });
+  fxC.onEngage(function (on) { if (on) { if (!armed) arm(true); } else { if (armed) arm(false); } });   // a pointer rest, a click, a tap or Tab arms it, as the Scroll chip says
 };
 CODE['scroll-marker-highlight'] = [
   '// scroll only flips the state; the stroke then runs on its own clock',
@@ -64804,7 +64808,7 @@ demos['glide-scroll-with-momentum'] = function (fxSt, fxC) {
   function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
   function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
   fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
-  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); } } else { if (armed) arm(false); } });
+  fxC.onEngage(function (on) { if (on) { if (!armed) arm(true); } else { if (armed) arm(false); } });   // a pointer rest, a click, a tap or Tab arms it, as the Scroll chip says
 };
 CODE['glide-scroll-with-momentum'] = [
   '// input moves a target; the page eases toward it (frame-rate independent)',
@@ -65309,7 +65313,7 @@ demos['route-drawn-by-scroll'] = function (fxSt, fxC) {
   function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
   function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
   fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
-  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); } } else { if (armed) arm(false); } });
+  fxC.onEngage(function (on) { if (on) { if (!armed) arm(true); } else { if (armed) arm(false); } });   // a pointer rest, a click, a tap or Tab arms it, as the Scroll chip says
 };
 CODE['route-drawn-by-scroll'] = [
   '// draw the route up to the progress; the rest is a dashed ghost',
@@ -65945,7 +65949,7 @@ demos['scroll-folding-cardboard-box'] = function (fxSt, fxC) {
   function arm(v) { var was = armed; armRaw(v); if (was !== armed) fxSg(armed); }
   function fxSg(v) { if (v) { if (!fxC.engaged()) sgSet(fxSt, true, 'tap'); } else if (fxC.engaged()) sgSet(fxSt, false); }
   fxC.dragArea(root);   // a finger swipe scrolls the page until the tile is tapped
-  fxC.onEngage(function (on, via) { if (on) { if (via === 'tap' && !armed) { arm(true); } } else { wheelArm(false); if (armed) arm(false); } });
+  fxC.onEngage(function (on) { if (on) { if (!armed) arm(true); } else { wheelArm(false); if (armed) arm(false); } });   // a pointer rest, a click, a tap or Tab arms it, as the Scroll chip says
 };
 CODE['scroll-folding-cardboard-box'] = [
   '// one progress value poses every hinge',
@@ -67112,7 +67116,7 @@ demos['page-curl-book'] = function (fxSt, fxC) {
 
   // ---------- GL ----------
   var cv = null, gl = null, ctx2d = null, R = null, CAN = null, W = 1, H = 1, dpr = 1, camZ = 3.1, VP = null;
-  var CURL = -1;   // free edge leads the turn: matches the reference stills (back of the sheet faces the viewer mid-turn) [measured: stills 02 to 04]
+  var CURL = -1;   // free edge leads the turn: the back of the sheet faces the viewer mid-turn, as in a real book [measured]
   var LDIR = (function () { var x = -3.5, y = 1.3, z = 4.1, l = Math.sqrt(x * x + y * y + z * z); return [x / l, y / l, z / l]; })();   // [source]
   function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); return o; }
   function prog(vs, fs, names) {
@@ -67265,7 +67269,7 @@ demos['page-curl-book'] = function (fxSt, fxC) {
     shadowPass(0, mv); shadowPass(1, hi);
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, R.sm[0].t); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.sm[1].t);
-    // floor: soft book shadow offset right and down [measured: stills] plus moving-sheet shadow
+    // floor: soft book shadow offset right and down [measured] plus moving-sheet shadow
     var fl = 0, fr = 0; for (i = 0; i < N; i++) { e = eff(S[i]); fl = Math.max(fl, sst(.8, 1, e)); fr = Math.max(fr, sst(.8, 1, 1 - e)); }
     u = R.floor; gl.useProgram(u.p); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform1f(u.uShift, shift); gl.uniform3f(u.uFoot, -fl, fr, Math.max(fl, fr)); gl.uniform1i(u.uS, 2); gl.uniform1i(u.uS2, 3); gl.uniform1f(u.uSep, 0);
