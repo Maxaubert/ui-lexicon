@@ -70064,7 +70064,7 @@ demos['vinyl-tonearm-drop'] = function (fxSt, fxC) {
   // ---------- physics constants ----------
   var OM33 = 200, OM45 = 270;        // 33 1/3 rpm = 200 deg/s, 45 rpm = 270 deg/s [doc]
   var OM_PLAY = RM ? OM33 / 2 : OM33; // half visual speed under reduced motion (the sound keeps its normal pitch)
-  // spin-up tau 0.42 s plus the record's slip lag, about 1.8 s to 95 % speed [estimated: belt decks 2 to 4 s, owner asked 1 to 2 s]; coast with a
+  // spin-up tau 0.42 s plus the record's slip lag, about 1.8 s to 95 % speed [estimated: belt decks 2 to 4 s, kept to 1 to 2 s]; coast with a
   // little bearing friction: about 8 s to a stop free, about 6 s with the needle dragging in the groove [estimated]
   var K_UP = 2.4, K_COAST = .42, K_DRAG = .6, FRIC = 3, K_SLIP = 3.2;
   var SIDE = 60;                     // seconds from lead-in to the last music groove at 33 [estimated: a real side is about 20 min]
@@ -75633,7 +75633,7 @@ demos['paper-fold-transition'] = function (fxSt, fxC) {
   var TOT = M0 + MD;                     // 1.9 s forward
   var REV = 1.15;                        // reverse plays 15 % faster [estimated]
   var DIM = 0.25;                        // max dim of the page behind [spec: 25 %, source used 70 %]
-  var SMID = 0.9, YMID = 0.56;           // mid-fold: page shrinks to 90 % and the stub sits at 56 % of card height [estimated from stills: source .8 / ~60 %]
+  var SMID = 0.9, YMID = 0.56;           // mid-fold: page shrinks to 90 % and the stub sits at 56 % of card height [estimated: source .8 / ~60 %]
   var DZ = 0.6;                          // px between stacked layers (source: translateZ(-1px))
   var PERSP = 900;                      // px, slightly deeper than the source 800 px [estimated: spec]
   var OV = 1;                            // px overlap between strips to hide seams (source: 2 % overlap)
