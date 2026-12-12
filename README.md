@@ -9,7 +9,7 @@ lets you search for it, talk about it and build it.
 
 ## What is in it
 
-332 effects in 15 groups and 58 subsections. The groups follow what you are building (a button, a form, a list,
+340 effects in 15 groups and 58 subsections. The groups follow what you are building (a button, a form, a list,
 a menu), not the technique behind the effect. Inside each subsection the effects run from the plain, basic version (where one exists) to
 the more playful or advanced ones, so the common pattern and its fancy variants sit side by side.
 
@@ -21,13 +21,13 @@ the more playful or advanced ones, so the common pattern and its fancy variants 
 | `4` | Buttons and actions | 29 | Button basics · Press feedback · Hover effects · Confirm and change state · Animated icons |
 | `5` | Inputs and forms | 28 | Text fields · Passwords, codes and validation · Choices and switches · Sliders and pickers · Keys, knobs and machines |
 | `6` | Lists and collections | 32 | Lists and trees · Swipe and pull · Drag, drop and reorder · Grids and panes · Carousels and galleries |
-| `7` | Cards and panels | 23 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
+| `7` | Cards and panels | 24 | Card hover and light · 3D and tactile cards · Card stacks · Surfaces and materials |
 | `8` | Navigation | 12 | Bars and docks · Tabs and view switches · Steps and paths |
 | `9` | Menus and overlays | 21 | Action menus and tooltips · Site menus and launchers · Press-and-hold menus · Dialogs and banners · Drawers, sheets and windows |
 | `0` | Feedback and status | 22 | Loading and progress · Badges and alerts · Success and celebration · Game feel |
 | the key right of `0` | Text and numbers | 28 | Text reveals · Glowing and moving type · Springy and physical type · Breaking and falling type · Numbers and boards |
 | the next key | Heroes and backgrounds | 34 | Hero section and centrepieces · Animated backgrounds · 3D backdrops · Interactive simulations |
-| the second key right of `P` | Page and scroll | 16 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
+| the second key right of `P` | Page and scroll | 23 | Scroll reveals and progress · Pinned and paged scrolling · Page and theme transitions |
 | the key next to that one | Images and media | 14 | Compare and reveal · Distort and filter |
 | none | Cursor and pointer | 17 | Cursors and trails · Grab and throw |
 
