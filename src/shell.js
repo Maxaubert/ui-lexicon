@@ -41,6 +41,7 @@ var SUBICON = {
   'Passwords, codes and validation': 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2',
   'Choices and switches': 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   'Sliders and pickers': 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  'Keys, knobs and machines': 'M3 8h8v8H3zM5.5 10.5h3v3h-3zM13 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0zM17 12l2.2-2.2',
   /* Lists and collections */
   'Lists and trees': 'M4 4h6v4H4zM7 8v10h4M7 13h4M11 11h9v4h-9zM11 16h9v4h-9z',
   'Swipe and pull': 'M12 3v9M8 8l4 4 4-4M4 16c3 3.5 13 3.5 16 0M7 21h10',
@@ -66,9 +67,11 @@ var SUBICON = {
   'Loading and progress': 'M21 12a9 9 0 1 1-6.2-8.6',
   'Badges and alerts': 'M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM13 5H5v15h15v-8',
   'Success and celebration': 'M4 20l4-11 7 7zM14 4l1 2M20 10l-2 1M17 3l-1 3M21 7l-3 1',
+  'Game feel': 'M12 3l1.8 5.2L19 7l-3.2 4.4L20 15l-5.3-.3L12 20l-2.7-5.3L4 15l4.2-3.6L5 7l5.2 1.2z',
   /* Text and numbers */
   'Text reveals': 'M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   'Glowing and moving type': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  'Springy and physical type': 'M12 2v3M12 5l-3 1.5 6 1.5-6 1.5 6 1.5-3 1.5M7 21l5-8 5 8M8.8 18h6.4',
   'Breaking and falling type': 'M4 4h8M8 4v6M15 10l4 2-2 4-4-2zM8.5 14.5l3 .8-.8 3-3-.8zM3 21h18',
   'Numbers and boards': 'M10 4L8 20M16 4l-2 16M5 9h15M4 15h15',
   /* Heroes and backgrounds */
